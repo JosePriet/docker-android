@@ -292,7 +292,8 @@ public final class ModUpdate {
                     s.append(s.length() > 0 ? "\n" : "").append("• ").append(n.length() > 0 ? n : p.id);
                 }
             }
-            s.append("\n\n").append(tr("Size")).append(": ").append(sz > 0 && sz < m.apkSize ? "~" : "").append(mb(sz));
+            // "~" only for a game patch (it may not fit the installed copy; then the full APK comes); pack sizes are exact
+            s.append("\n\n").append(tr("Size")).append(": ").append(game && sz > 0 && sz < m.apkSize ? "~" : "").append(mb(sz));
             new AlertDialog.Builder(a).setTitle(tr("Update available")).setMessage(s.toString())
                 .setPositiveButton(tr("Download update"), new android.content.DialogInterface.OnClickListener() {
                     public void onClick(android.content.DialogInterface d, int w) {
@@ -692,7 +693,12 @@ public final class ModUpdate {
     // ------------------------------------------------------------------ small helpers
     static String tr(String s) { try { return ModLang.tr(s); } catch (Throwable t) { return s; } }
 
-    static String mb(long b) { return String.format(java.util.Locale.US, "%.1f MB", b / 1048576.0); }
+    /** Download sizes: KB under 1 MB (a small pack showed "0.0 MB"), else MB with one decimal; Spanish uses a decimal comma. */
+    static String mb(long b) {
+        java.util.Locale l = ModLang.spanish() ? new java.util.Locale("es", "ES") : java.util.Locale.US;
+        if (b < 1048576) return Math.max(1, (b + 1023) / 1024) + " KB";
+        return String.format(l, "%.1f MB", b / 1048576.0);
+    }
 
     static long parseLong(String s) { try { return Long.parseLong(s.trim()); } catch (Throwable t) { return -1; } }
 

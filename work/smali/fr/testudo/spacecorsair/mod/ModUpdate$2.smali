@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 297
+    .line 298
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$a:Landroid/app/Activity;
 
     iput-boolean p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$game:Z
@@ -57,12 +57,12 @@
     .registers 5
 
     .prologue
-    .line 299
+    .line 300
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->show(Landroid/app/Activity;)V
 
-    .line 300
+    .line 301
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$a:Landroid/app/Activity;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;
@@ -72,6 +72,6 @@
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->work(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$300(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
 
-    .line 301
+    .line 302
     return-void
 .end method
