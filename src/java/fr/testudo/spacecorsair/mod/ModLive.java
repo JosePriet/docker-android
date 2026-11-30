@@ -53,6 +53,7 @@ public final class ModLive {
         try {
             ModVfx.tick(nowMs);   // visual upgrade: delayed secondary blasts
             drawFx();
+            ModScars.frame();   // damage states: per-frame mark budget, persistent debris
         } catch (Throwable t) {
             // effects never break the frame
         }
@@ -210,6 +211,7 @@ public final class ModLive {
         boolean pousee = e instanceof Ennemis ? ((Ennemis) e).isPousee
             : e instanceof fr.testudo.spacecorsair.business.world.civil.CivilShip && ((fr.testudo.spacecorsair.business.world.civil.CivilShip) e).isPousee;
         living(e, d, enemy, pousee ? 1.0f : 0.15f, false);
+        ModScars.draw(e, d, true);   // damage states: hit marks by weapon family, HP-stage scorch and cracks
         ModV34.shieldDraw(e, sizeOf(d));
         if (enemy) {
             int boss = ModBoss.kindOf(e);

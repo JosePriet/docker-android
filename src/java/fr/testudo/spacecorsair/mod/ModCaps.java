@@ -436,8 +436,9 @@ public final class ModCaps {
                 }
             }
 
-            ModMonolith.over(ps);   // v38: Monolith s4/s5 heat, flame tongues, hit reactions
             fr.testudo.spacecorsair.display.Drawable hd = ps.getDrawableObject();
+            ModScars.draw(ps, hd, false);   // damage states: hit marks (the stage decals above are the player's own)
+            ModMonolith.over(ps);   // v38: Monolith s4/s5 heat, flame tongues, hit reactions
             if (hd != null) ModLive.living(ps, hd, false, thrust, true);
             ModShield.draw(ps);
             ModTitan.drawTurrets(ps, p);

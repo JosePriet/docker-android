@@ -963,10 +963,15 @@ public class ModArt {
             float cx = w / 2.0f, cy = h / 2.0f, best = 0;
             float[] prof = new float[BANDS * 2];        // v30: per row band, visible x span (fractions of the width)
             for (int i = 0; i < BANDS; i++) { prof[2 * i] = 2; prof[2 * i + 1] = -1; }
+            int[] cellN = new int[GRID * GRID], cellIn = new int[GRID * GRID];   // damage states: opaque share per grid cell
             for (int y = 0; y < h; y += step) {
                 int band = Math.min(BANDS - 1, y * BANDS / h);
+                int gy = Math.min(GRID - 1, y * GRID / h);
                 for (int x = 0; x < w; x += step) {
+                    int gc = gy * GRID + Math.min(GRID - 1, x * GRID / w);
+                    cellN[gc]++;
                     if ((b.getPixel(x, y) >>> 24) > 40) {
+                        cellIn[gc]++;
                         float dx = x - cx, dy = y - cy, d = dx * dx + dy * dy;
                         if (d > best) best = d;
                         float fx = x / (float) w;
@@ -977,6 +982,7 @@ public class ModArt {
             }
             if (best > 0) EXTENT.put(t, (float) (2.0 * Math.sqrt(best) / Math.max(w, h)));
             PROFILE.put(t, prof);
+            INTERIOR.put(t, interiorGrid(cellN, cellIn));
         } catch (Throwable e) {
             // unknown extent: the shield uses its default size
         }
@@ -994,6 +1000,42 @@ public class ModArt {
         out[0] = p[2 * band];
         out[1] = p[2 * band + 1];
         return out;
+    }
+
+    // ------------------------------------------------------------------ damage states: interior grid (ModScars)
+    static final int GRID = 32;
+    private static final java.util.Map<Texture, byte[]> INTERIOR = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<Texture, byte[]>());
+
+    /**
+     * GRID x GRID cells (row 0 = top of the image), each the distance in cells to the nearest cell that is not solid hull
+     * (a cell is solid when at least 85% of its samples are opaque); 0 = edge or empty. Hit marks snap to cells deep
+     * enough for their size, so a decal never hangs off the hull into space.
+     */
+    static byte[] interiorGrid(int[] n, int[] in) {
+        int g = GRID, big = 127;
+        int[] d = new int[g * g];
+        for (int i = 0; i < d.length; i++) d[i] = n[i] > 0 && in[i] >= n[i] * 0.85f ? big : 0;
+        // two-pass chamfer (4-neighbour) distance to the nearest non-solid cell; the image border counts as outside
+        for (int y = 0; y < g; y++) for (int x = 0; x < g; x++) {
+            int i = y * g + x;
+            if (d[i] == 0) continue;
+            int up = y > 0 ? d[i - g] : 0, lf = x > 0 ? d[i - 1] : 0;
+            d[i] = Math.min(d[i], Math.min(up, lf) + 1);
+        }
+        for (int y = g - 1; y >= 0; y--) for (int x = g - 1; x >= 0; x--) {
+            int i = y * g + x;
+            if (d[i] == 0) continue;
+            int dn = y < g - 1 ? d[i + g] : 0, rt = x < g - 1 ? d[i + 1] : 0;
+            d[i] = Math.min(d[i], Math.min(dn, rt) + 1);
+        }
+        byte[] out = new byte[g * g];
+        for (int i = 0; i < out.length; i++) out[i] = (byte) Math.min(big, d[i]);
+        return out;
+    }
+
+    /** The interior grid of a measured texture (see interiorGrid), or null when the texture was not loaded by the mod. */
+    static byte[] interior(Texture t) {
+        return t == null ? null : INTERIOR.get(t);
     }
 
     /** Measured extent for a texture, or a negative number when unknown. */
