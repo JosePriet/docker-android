@@ -7,6 +7,9 @@ Branch claude/project-thread-0fm5bo (head after this entry): ModCcef (owner spec
 # Handoff (2026-11-27): content updates phase 2 CODED (PR into sc-mod-workspace, not merged, not released)
 Branch claude/project-thread-u2nyvr. Packs can now carry data/tune.txt (ModTune, 27 balance keys), data/text.json (ModTables: mission/lore/faction/rep text), lang/en.json, music/<raw>.ogg (hooks60_music). ModContent.prune frees the installed update APK, old-build packs, stale .part; sfx read from the APK without a cache copy. Publishing: tools/updates/README.md. Changes: /mnt/project-files/audits/v46-content-phase2-changes.md. Left: emulator run with a test pack, owner OK, merge.
 
+# Handoff (2026-11-30): test branch claude/project-thread-m8enqo = sc-mod-workspace dbcb48f + PR #14 + size-text fix (3966e2e)
+sc-mod-workspace dbcb48f: Codex test harness 44/44 (codex/tools/b2-07/run_tests.sh). PR #14 (in-game updates) is NOT in sc-mod-workspace: when the owner OKs it, push claude/project-thread-m8enqo to sc-mod-workspace (carries PR #14 + the KB size fix). Phone test list: /mnt/project-files/space-corsair/phone-test-all.md (APK v46-test3).
+
 # Handoff (2026-11-23): Codex batch 2 + CCEF MERGED into sc-mod-workspace (not released)
 628df49. Details: /mnt/project-files/audits/v46-test1-changes.md. Test APK v46-test1 build 53: /mnt/project-files/space-corsair/v46-test1/ (+ phone-test-checklist.md). Emulator run sc-v46t1 pushed (emulator-tests ee91c6b), results on emulator-results.
 Left: two-agent check on 628df49, Blastron/GA test APKs (their PR #2 merged), compare owner phone results, directive audit, then bump release/VERSION. Codex PR #8 (art, base master) untouched.
