@@ -319,10 +319,21 @@ public final class ModWreck extends Element {
         // venting and sparks from the breach while hot, smoke when shot up
         if (now > nextVent && !derelict) {
             nextVent = now + 500 + (long) (Math.random() * 1600 / Math.max(0.3f, heat));
-            float ly = cutTop ? -h / 2 : h / 2;
-            b.set((float) (Math.random() - 0.5) * w * 0.6f, ly).applyRotatation(Math.toRadians(spin)).add(position);
+            float ly = cutTop ? -h / 2 : h / 2, lx = (float) (Math.random() - 0.5) * w * 0.6f;
+            if (piece != null) {   // damage states: hand-drawn piece: vent from solid hull near its break, not the box edge
+                boolean found = false;
+                for (int k = 0; k < 6 && !found; k++) {
+                    float fu = 0.1f + 0.8f * (float) Math.random();
+                    float fv = (cutTop || !cutBottom ? 0.02f : 0.73f) + 0.25f * (float) Math.random();
+                    if (piece.solid(fu, fv)) { lx = (fu - 0.5f) * w; ly = (fv - 0.5f) * h; found = true; }
+                }
+                if (!found) lx = Float.NaN;
+            }
+            if (!Float.isNaN(lx)) {
+            b.set(lx, ly).applyRotatation(Math.toRadians(spin)).add(position);
             ModLive.fx("fx_vent_sheet", 4, 16, b.x, b.y, w * 0.3f, 900, 0.8f, 0.85f, 0.9f, true);
             if (Math.random() < heat) ModLive.fx("fx_sparks_sheet", 4, 16, b.x, b.y, w * 0.22f, 420, 1.0f, 0.8f, 0.45f, true);
+            }
         }
         if (hp < 0.5f && Math.random() < 0.06) {
             b.set((float) (Math.random() - 0.5) * w * 0.5f, (float) (Math.random() - 0.5) * h * 0.5f).applyRotatation(Math.toRadians(spin)).add(position);
@@ -561,7 +572,7 @@ public final class ModWreck extends Element {
         boolean[] grp = new boolean[1];
         float s = Math.max(W, H);
         ModLive.fx("fx_explosion_big_sheet", 8, 64, e.position.x, e.position.y, s * 1.35f, 1300, 1.0f, 0.8f, 0.5f, true);
-        debris(e.position, e.speed, s, blown ? 14 : 8);
+        debris(e.position, e.speed, s, debrisN(blown ? 14 : 8));
         for (int i = 0; i < n; i++) {
             ModWreck w = new ModWreck();
             w.group = grp;
@@ -613,7 +624,7 @@ public final class ModWreck extends Element {
         int cls = e instanceof PlayerShip ? playerClass((PlayerShip) e) : sizeClass(e);
         boolean blown = ps.length >= 3 && vi == count - 1;
         ModLive.fx("fx_explosion_big_sheet", 8, 64, e.position.x, e.position.y, s * 1.35f, 1300, 1.0f, 0.8f, 0.5f, true);
-        debris(e.position, e.speed, s, blown ? 14 : ps.length == 1 ? 5 : 8);
+        debris(e.position, e.speed, s, debrisN(blown ? 14 : ps.length == 1 ? 5 : 8));
         boolean[] grp = new boolean[1];
         ModWreck[] out = new ModWreck[ps.length];
         for (int i = 0; i < ps.length; i++) {
@@ -640,7 +651,7 @@ public final class ModWreck extends Element {
         }
         if (hull.debris && !visualOnly && ModVfx.quality() != ModVfx.LOW) {
             String dt = "wreck_" + art + "_debris";
-            for (int k = 0; k < 8; k++) {   // the sheet's 8 chunks (4 x 2), flung out slowly, gone after a minute
+            for (int k = 0, nk = debrisN(8); k < nk; k++) {   // the sheet's 8 chunks (4 x 2), flung out slowly, gone after a minute
                 double ang = Math.random() * Math.PI * 2;
                 float sp = 15 + (float) Math.random() * 35;
                 ModScars.debris(dt, 4, 2, k, e.position.x + (float) Math.cos(ang) * s * 0.2f, e.position.y + (float) Math.sin(ang) * s * 0.2f,
@@ -651,20 +662,27 @@ public final class ModWreck extends Element {
     }
 
     /** Damage states: while a hull with variant art is badly hurt, decode the variant its damage points to ahead of the kill. */
-    static void prefetchVariant(Element e, String art) {
+    static void prefetchVariant(Element e, String art, int quality) {
         ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
-        if (hull == null) return;
+        if (hull == null || hull.variants.length == 0) return;
         int fam = ModScars.killFamily(e);
-        int vi = fam == ModScars.RAIL || fam == ModScars.LASER || fam == ModScars.LANCE ? 0
-            : fam == ModScars.MISSILE || fam == ModScars.ARTY ? hull.variants.length - 1 : Math.min(1, hull.variants.length - 1);
+        int last = hull.variants.length - 1;
+        int vi = quality == ModVfx.LOW ? Math.min(1, last)   // Low always breaks into the same variant (breakUpVariant)
+            : fam == ModScars.RAIL || fam == ModScars.LASER || fam == ModScars.LANCE ? 0
+            : fam == ModScars.MISSILE || fam == ModScars.ARTY ? last : Math.min(1, last);
         ModArt.ready(variantTex(art, vi));
+    }
+
+    /** Damage states: Medium quality throws half the debris (proposal section 5); High and Low (the look before) all of it. */
+    static int debrisN(int n) {
+        return ModVfx.quality() == ModVfx.MEDIUM ? (n + 1) / 2 : n;
     }
 
     /** Frigates: no wreck, 3-6 plates from the generic debris sheet drift off and fade over 20 s (owner Q2). */
     static void frigateDebris(Element e, Drawable d) {
         float s = ModLive.sizeOf(d);
         if (s <= 0) return;
-        int n = 3 + (int) (Math.random() * 4);
+        int n = debrisN(3 + (int) (Math.random() * 4));
         for (int k = 0; k < n; k++) {
             double ang = Math.random() * Math.PI * 2;
             float sp = 10 + (float) Math.random() * 30;

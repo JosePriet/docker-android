@@ -87,7 +87,10 @@ public final class ModScars {
 
     /** Sector change: marks belong to the ships of the old sector. */
     static void onLevel() {
-        STATES.clear();
+        synchronized (STATES) {   // the player's own hull keeps its marks and damage history across sectors
+            java.util.Iterator<Element> it = STATES.keySet().iterator();
+            while (it.hasNext()) if (!(it.next() instanceof PlayerShip)) it.remove();
+        }
         debrisN = 0;
         java.util.Arrays.fill(dTex, null);
     }
@@ -280,16 +283,17 @@ public final class ModScars {
     static void draw(Element e, Drawable d, boolean stages) {
         try {
             int q = ModVfx.quality();
-            if (q == ModVfx.LOW || d == null) return;
+            if (d == null) return;
             if (!(e instanceof Ennemis || e instanceof CivilShip || e instanceof PlayerShip) || Mod.isDrone(e)) return;
             int cls = cls(e);
             if (cls < 1) return;
+            float hp = e.maxLife > 0 ? Math.max(0, Math.min(1, e.life / e.maxLife)) : 1;
+            if (hp < 0.4f) ModWreck.prefetchVariant(e, ModArt.artOf(d.myTexture), q);   // its wreck art is decoded before the kill
+            if (q == ModVfx.LOW) return;
             float W = dimW(d), H = dimH(d);
             if (W <= 0 || H <= 0) return;
-            float hp = e.maxLife > 0 ? Math.max(0, Math.min(1, e.life / e.maxLife)) : 1;
             float alpha = Math.max(0, Math.min(1, e.a));
-            if (hp < 0.4f) ModWreck.prefetchVariant(e, ModArt.artOf(d.myTexture));   // its wreck art is decoded before the kill
-            if (stages && ModCapitals.cap(e) == null) drawStages(e, d, W, H, hp, cls, alpha);
+            if (stages && ModCapitals.cap(e) == null) drawStages(e, d, W, H, hp, cls, alpha, q == ModVfx.HIGH);
             State s = STATES.get(e);
             if (s == null || s.n == 0) return;
             heal(s, hp);
@@ -347,11 +351,17 @@ public final class ModScars {
             int o = order[k];
             u[k] = s.u[o]; v[k] = s.v[o]; sz[k] = s.size[o]; r[k] = s.rot[o]; c[k] = s.cell[o]; b[k] = s.born[o];
         }
-        for (int k = 0; k < keep; k++) {
-            s.u[k] = u[k]; s.v[k] = v[k]; s.size[k] = sz[k]; s.rot[k] = r[k]; s.cell[k] = c[k]; s.born[k] = b[k];
+        for (int k = 0; k < keep; k++) {   // stored oldest first, so the ring overwrites the oldest once it is full again
+            int o = keep - 1 - k;
+            s.u[k] = u[o]; s.v[k] = v[o]; s.size[k] = sz[o]; s.rot[k] = r[o]; s.cell[k] = c[o]; s.born[k] = b[o];
         }
         s.n = keep;
         s.next = 0;
+        if (keep == 0) {   // fully repaired (or a new life): the damage history starts over
+            java.util.Arrays.fill(s.share, 0);
+            java.util.Arrays.fill(s.pend, 0);
+            s.killFam = -1;
+        }
     }
 
     // ------------------------------------------------------------------ HP stages (hulls without their own stage layer)
@@ -391,12 +401,15 @@ public final class ModScars {
         return a;
     }
 
-    private static void drawStages(Element e, Drawable d, float W, float H, float hp, int cls, float alpha) {
+    private static void drawStages(Element e, Drawable d, float W, float H, float hp, int cls, float alpha, boolean glow) {
         int stage = hp < 0.25f ? 3 : hp < 0.5f ? 2 : hp < 0.75f ? 1 : 0;
         if (stage == 0) return;
         float[] an = anchors(d.myTexture);
         if (an == null) return;
         int n = Math.min(an.length / 2, stage == 1 ? 2 : stage == 2 ? 4 : 7);
+        int fcap = FRAME_CAP[glow ? 1 : 0];
+        if (frameDrawn >= fcap) return;   // stage decals share the per-frame mark budget
+        frameDrawn += n;
         float side = Math.max(W, H);
         float ds = Math.max(30, side * (cls >= 3 ? 0.12f : 0.16f));
         long t = System.currentTimeMillis();
@@ -404,9 +417,9 @@ public final class ModScars {
             ModFx.local(e.position, e.spin, (an[2 * k] - 0.5f) * W, (an[2 * k + 1] - 0.5f) * H, tmp2);
             ModFx.spr("fx_scorch", tmp2.x, tmp2.y, ds, ds, e.spin + k * 67, 1, 1, 1, 0.85f * alpha, false);
             if (stage >= 2 && k % 2 == 0) {
-                float glow = 0.55f + 0.45f * (float) Math.sin(t / 130.0d + k);
-                ModFx.spr("fx_crack", tmp2.x, tmp2.y, ds * 1.3f, ds * 1.3f, e.spin + k * 41, 1, 1, 1, (0.6f + 0.4f * glow) * alpha, false);
-                ModFx.spr("fx_glow", tmp2.x, tmp2.y, ds * 0.9f, ds * 0.9f, 0, 1.0f, 0.45f, 0.1f, 0.25f * glow * alpha, true);
+                float pulse = 0.55f + 0.45f * (float) Math.sin(t / 130.0d + k);
+                ModFx.spr("fx_crack", tmp2.x, tmp2.y, ds * 1.3f, ds * 1.3f, e.spin + k * 41, 1, 1, 1, (0.6f + 0.4f * pulse) * alpha, false);
+                if (glow) ModFx.spr("fx_glow", tmp2.x, tmp2.y, ds * 0.9f, ds * 0.9f, 0, 1.0f, 0.45f, 0.1f, 0.25f * pulse * alpha, true);   // High only
             }
         }
     }

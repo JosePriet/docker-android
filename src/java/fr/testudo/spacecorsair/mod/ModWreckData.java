@@ -12,7 +12,8 @@ final class ModWreckData {
         /** True when (fu, fv), fractions of the piece box, lies on solid hull (decals stay off the breaks). */
         boolean solid(float fu, float fv) {
             int gx = (int) (fu * 16), gy = (int) (fv * 16);
-            if (gx < 0 || gy < 0 || gx > 15 || gy > 15) return false;
+            if (!(fu >= 0 && fv >= 0)) return false;   // (int) truncates toward 0: -0.05 would land in cell 0
+            if (gx > 15 || gy > 15) return false;
             int b = gy * 16 + gx;
             return (mask[3 - b / 64] >>> (b % 64) & 1L) != 0;
         }

@@ -41,14 +41,14 @@
 
     const/4 v9, 0x4
 
-    .line 27
+    .line 28
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
-    .line 39
+    .line 40
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "albatros"
@@ -65,7 +65,7 @@
 
     fill-array-data v6, :array_100
 
-    .line 41
+    .line 42
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -94,7 +94,7 @@
 
     fill-array-data v6, :array_118
 
-    .line 42
+    .line 43
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -127,7 +127,7 @@
 
     fill-array-data v6, :array_130
 
-    .line 44
+    .line 45
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -156,7 +156,7 @@
 
     fill-array-data v6, :array_148
 
-    .line 45
+    .line 46
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -189,7 +189,7 @@
 
     fill-array-data v6, :array_160
 
-    .line 47
+    .line 48
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -218,7 +218,7 @@
 
     fill-array-data v6, :array_178
 
-    .line 48
+    .line 49
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -247,7 +247,7 @@
 
     fill-array-data v6, :array_190
 
-    .line 49
+    .line 50
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
@@ -274,13 +274,13 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 39
+    .line 40
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 50
+    .line 51
     return-void
 
-    .line 39
+    .line 40
     :array_100
     .array-data 4
         0x3eae7ff6
@@ -289,7 +289,7 @@
         0x3f3a8049
     .end array-data
 
-    .line 41
+    .line 42
     :array_10c
     .array-data 4
         0x0
@@ -306,7 +306,7 @@
         0x3f69c044    # 0.91309f
     .end array-data
 
-    .line 42
+    .line 43
     :array_124
     .array-data 4
         0x3ea2007e    # 0.31641f
@@ -323,7 +323,7 @@
         0x3f01c044    # 0.50684f
     .end array-data
 
-    .line 44
+    .line 45
     :array_13c
     .array-data 4
         0x0
@@ -340,7 +340,7 @@
         0x3f69ffd6    # 0.91406f
     .end array-data
 
-    .line 45
+    .line 46
     :array_154
     .array-data 4
         0x3eac0054    # 0.33594f
@@ -357,7 +357,7 @@
         0x3ea7ff58    # 0.32812f
     .end array-data
 
-    .line 47
+    .line 48
     :array_16c
     .array-data 4
         0x3ea87fcc    # 0.3291f
@@ -374,7 +374,7 @@
         0x3f3abfdb
     .end array-data
 
-    .line 48
+    .line 49
     :array_184
     .array-data 4
         0x0
@@ -391,7 +391,7 @@
         0x3f6cffeb    # 0.92578f
     .end array-data
 
-    .line 49
+    .line 50
     :array_19c
     .array-data 4
         0x3f13404f    # 0.5752f
@@ -415,7 +415,7 @@
     .registers 1
 
     .prologue
-    .line 29
+    .line 30
     return-object p0
 .end method
 
@@ -427,16 +427,16 @@
 
     const/4 v6, 0x4
 
-    .line 32
+    .line 33
     new-array v1, v6, [J
 
-    .line 33
+    .line 34
     const/4 v0, 0x0
 
     :goto_6
     if-ge v0, v6, :cond_2f
 
-    .line 34
+    .line 35
     mul-int/lit8 v2, v0, 0x10
 
     mul-int/lit8 v3, v0, 0x10
@@ -475,12 +475,12 @@
 
     aput-wide v2, v1, v0
 
-    .line 33
+    .line 34
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_6
 
-    .line 35
+    .line 36
     :cond_2f
     return-object v1
 .end method

@@ -47,9 +47,12 @@ public class VScar {
         boolean newest = true;
         for (int i = 0; i < s.n; i++) newest &= s.u[i] >= 5;
         is("the newest marks stay", newest);
+        is("kept marks oldest first (ring overwrites the oldest)", s.u[0] == 5 && s.u[4] == 9 && s.next == 0);
+        s.share[ModScars.RAIL] = 50; s.killFam = ModScars.RAIL;
         s.lastHp = 0.85f;
         ModScars.heal(s, 1.0f);
         is("full hull: no marks", s.n == 0);
+        is("full hull: damage history reset", s.killFam == -1 && s.share[ModScars.RAIL] == 0);
         s.n = 4; s.lastHp = 0.6f;
         ModScars.heal(s, 0.55f);
         is("taking damage removes nothing", s.n == 4);

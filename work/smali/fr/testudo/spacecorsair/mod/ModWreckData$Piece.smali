@@ -45,11 +45,13 @@
     .registers 9
 
     .prologue
-    const/16 v3, 0xf
-
-    const/4 v0, 0x0
+    const/16 v5, 0xf
 
     const/high16 v2, 0x41800000    # 16.0f
+
+    const/4 v4, 0x0
+
+    const/4 v0, 0x0
 
     .line 14
     mul-float v1, p1, v2
@@ -61,26 +63,31 @@
     float-to-int v2, v2
 
     .line 15
-    if-ltz v1, :cond_12
+    cmpl-float v3, p1, v4
 
-    if-ltz v2, :cond_12
+    if-ltz v3, :cond_13
 
-    if-gt v1, v3, :cond_12
+    cmpl-float v3, p2, v4
 
-    if-le v2, v3, :cond_13
+    if-gez v3, :cond_14
 
-    .line 17
-    :cond_12
-    :goto_12
+    .line 18
+    :cond_13
+    :goto_13
     return v0
 
     .line 16
-    :cond_13
+    :cond_14
+    if-gt v1, v5, :cond_13
+
+    if-gt v2, v5, :cond_13
+
+    .line 17
     mul-int/lit8 v2, v2, 0x10
 
     add-int/2addr v1, v2
 
-    .line 17
+    .line 18
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;->mask:[J
 
     div-int/lit8 v3, v1, 0x40
@@ -101,9 +108,9 @@
 
     cmp-long v1, v2, v4
 
-    if-eqz v1, :cond_12
+    if-eqz v1, :cond_13
 
     const/4 v0, 0x1
 
-    goto :goto_12
+    goto :goto_13
 .end method
