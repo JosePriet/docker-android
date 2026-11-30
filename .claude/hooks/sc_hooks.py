@@ -4,15 +4,17 @@
 Usage (from settings.json):  python3 sc_hooks.py <mode>
   pre-bash   PreToolUse on Bash: rule guards + trims noisy build/diff output
   pre-read   PreToolUse on Read: blocks binaries and whole reads of huge files
+  pre-mcp    PreToolUse on GitHub MCP tools: no writes to GitHub Releases or the `releases` branch
+  pre-agent  PreToolUse on Agent/Task: every subagent names its model
   stop       Stop: once-per-session reminders (two-agent check on big code changes; long threads)
   start      SessionStart: a few lines of rules
 
 Fails open: any internal error lets the tool call run unchanged.
 Bypass for the soft guards: put SC_HOOK_OK=1 in the command (key and Downloads guards cannot be bypassed).
 """
-import json, os, re, shlex, subprocess, sys, time
+import hashlib, json, os, re, shlex, subprocess, sys, time
 
-AUDITS = "/mnt/project-files/audits"
+AUDITS = os.environ.get("SC_HOOK_AUDITS", "/mnt/project-files/audits")  # env override: tests only
 BIG_READ_BYTES = 256 * 1024
 BIN_EXT = {".apk", ".aab", ".obb", ".dex", ".jar", ".class", ".so", ".arsc", ".p12", ".jks",
            ".keystore", ".zip", ".gz", ".tgz", ".tar", ".7z", ".rar", ".bin", ".dll", ".exe",
@@ -108,6 +110,238 @@ def simple_body(cmd):
     return m.group(1).strip() if m else None
 
 
+def cmd_dir(cmd, cwd):
+    """The directory the command runs in after a leading `cd <dir> &&`."""
+    m = re.match(r"\s*cd\s+(\"[^\"]+\"|'[^']+'|\S+)\s*&&", cmd)
+    return os.path.join(cwd, os.path.expanduser(m.group(1).strip("\"'"))) if m else cwd
+
+
+def _sha256(read):
+    h = hashlib.sha256()
+    for b in iter(lambda: read(1 << 20), b""):
+        h.update(b)
+    return h.hexdigest()
+
+
+def sha256_file(path):
+    with open(path, "rb") as fh:
+        return _sha256(fh.read)
+
+
+def sha256_blob(top, spec):
+    """SHA-256 of a file in a commit (`<commit>:<path>`), or None if it is not there."""
+    try:
+        p = subprocess.Popen(["git", "cat-file", "blob", spec], cwd=top, stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL)
+        sha = _sha256(p.stdout.read)
+        return sha if p.wait(timeout=15) == 0 else None
+    except Exception:
+        return None
+
+
+def release_audit_problem(ver, sha):
+    """Why the audits do not cover release `ver` (None when they do). Owner 2026-11-21: one directive audit per
+    release covering everything in it, plus the final pre-release two-agent check. Audit 2026-11-30: files merely
+    named for the version passed even when stale, so the directive audit must name the SHA-256 of the exact APK
+    being published. `-test` versions are owner test pre-releases (not the latest release) and need none of it."""
+    if "-test" in ver.lower():
+        return None
+    if not os.path.isdir(AUDITS):
+        return "%s is not reachable, so the audits for release %s cannot be checked." % (AUDITS, ver)
+    names = os.listdir(AUDITS)
+
+    def files(kind):  # <ver>-<kind> or <ver>-<anything>-<kind>; <ver>-test* files belong to test builds
+        found = []
+        for n in names:
+            if not n.lower().startswith(ver.lower() + "-"):
+                continue
+            rest = n[len(ver) + 1:].lower()
+            if not rest.startswith("test") and (rest == kind or rest.endswith("-" + kind)):
+                found.append(n)
+        return found
+
+    missing = []
+    if not files("changes.md"):
+        missing.append("%s-*changes.md listing everything in the release" % ver)
+    if not files("two-agent-check.md"):
+        missing.append("%s-*two-agent-check.md from the final pre-release two-agent check" % ver)
+    audits = files("directive-audit.md")
+    if not audits:
+        missing.append("%s-*directive-audit.md, the once-per-release directive audit" % ver)
+    elif not sha:
+        missing.append("a readable APK, so its SHA-256 can be matched against %s" % ", ".join(audits))
+    elif not any(sha in open(os.path.join(AUDITS, n), errors="replace").read().lower() for n in audits):
+        missing.append("the APK's SHA-256 %s written in %s (the audit must be done on this exact APK; an older "
+                       "audit for the same version does not count)" % (sha, " or ".join(sorted(audits))))
+    if not missing:
+        return None
+    return ("Release %s is not covered by its audits. Missing in %s: %s. No bypass: do the audit, then publish."
+            % (ver, AUDITS, "; ".join(missing)))
+
+
+PUSH_OPT_ARG = {"-o", "--push-option", "--repo", "--receive-pack", "--exec"}
+
+
+def push_sources(seg, top):
+    """What a `git push` segment sends to branch `releases`: a list of source refs (None = deletes the branch)."""
+    a = seg.split()
+    try:
+        i = a.index("push")
+    except ValueError:
+        return []
+    opts, pos, skip = [], [], False
+    for x in a[i + 1:]:
+        if skip:
+            skip = False
+        elif x.startswith("-"):
+            opts.append(x.split("=")[0])
+            skip = x in PUSH_OPT_ARG
+        else:
+            pos.append(x)
+    cur = git(["symbolic-ref", "--short", "-q", "HEAD"], top).strip()
+    srcs = []
+    if set(opts) & {"--all", "--branches", "--mirror"} \
+            and git(["rev-parse", "--verify", "-q", "refs/heads/releases"], top).strip():
+        srcs.append("refs/heads/releases")
+    refspecs = pos[1:]
+    if not pos[1:] and not srcs and cur == "releases":
+        srcs.append("HEAD")
+    deleting = bool(set(opts) & {"-d", "--delete"})
+    for r in refspecs:
+        r = r.lstrip("+")
+        src, dst = r.split(":", 1) if ":" in r else (r, r)
+        dst = re.sub(r"^refs/heads/", "", dst)
+        if dst in ("HEAD", "@"):
+            dst = cur
+        if dst == "releases":
+            srcs.append(None if deleting or not src else src)
+    return srcs
+
+
+def check_publish(top, src, bypass):
+    """Pushing `src` to `releases`: a release/VERSION change publishes a GitHub Release (and the APK becomes the
+    latest download), so it needs the exact version's audits (no bypass) and the owner's word."""
+    if src is None:
+        if not bypass:
+            deny("Deleting the `releases` branch removes every published APK link: owner's word first. If given, "
+                 "rerun with SC_HOOK_OK=1 in front.")
+        return
+    commit = git(["rev-parse", "--verify", "-q", src + "^{commit}"], top).strip()
+    if not commit:
+        deny("Cannot resolve %s in %s to check what this push to `releases` publishes." % (src, top))
+    if subprocess.run(["git", "cat-file", "-e", commit + ":.github/workflows/release.yml"], cwd=top,
+                      capture_output=True).returncode != 0:
+        return  # not the release branch layout of this project (no release workflow in it)
+    base = git(["rev-parse", "--verify", "-q", "refs/remotes/origin/releases"], top).strip()
+    if base == commit:
+        return
+    changed = git(["diff", "--name-only", base, commit], top).split() if base else None
+    ver_changed = changed is None or "release/VERSION" in changed
+    if not ver_changed:
+        if any(f.startswith("release/") for f in changed):
+            if not bypass:
+                deny("This push changes release/ on `releases`, which re-runs the release workflow and republishes "
+                     "the current version. Owner's word first; if given, rerun with SC_HOOK_OK=1 in front.")
+        elif not bypass:
+            deny("Pushing to `releases` without a release/VERSION change: the workflow will not publish. Bump "
+                 "release/VERSION, or rerun with SC_HOOK_OK=1 if no release is intended.")
+        return
+    ver = git(["show", commit + ":release/VERSION"], top).strip()
+    if not re.match(r"^[A-Za-z0-9._-]+$", ver):
+        deny("release/VERSION in %s is missing or malformed (%r)." % (src, ver[:40]))
+    sha = sha256_blob(top, "%s:apk/space-corsair-mod-signed-%s.apk" % (commit, ver))
+    if sha is None:
+        deny("This push publishes %s but %s has no apk/space-corsair-mod-signed-%s.apk (the workflow would fail). "
+             "Run scripts/release.sh first." % (ver, src, ver))
+    prob = release_audit_problem(ver, sha)
+    if prob:
+        deny(prob)
+    if bypass:
+        return
+    if changed is not None and "-test" not in ver.lower() and "updates/spec-stable.json" not in changed \
+            and git(["ls-tree", "--name-only", base, "updates/spec-stable.json"], top).strip():
+        deny("New release without an update-channel bump: raise seq and set apk in updates/spec-stable.json "
+             "(tools/updates/manifest_sign.py). Rerun with SC_HOOK_OK=1 if this release skips the channel.")
+    deny("This push publishes GitHub Release %s. Releases need the owner's word in this thread. If given, rerun "
+         "with SC_HOOK_OK=1 in front." % ver)
+
+
+GH_API_WRITE_RE = re.compile(r"(?:-X|--method)[\s=]*['\"]?(?:POST|PUT|PATCH|DELETE)\b|"
+                             r"\s(?:-f|-F|--field|--raw-field|--input)(?:\s|=)", re.I)
+GH_API_RELEASE_RE = re.compile(r"/releases(?:[/?'\"\s]|$)|refs/heads/releases\b|contents/release/|"
+                               r"/merges\b[\s\S]*\bbase=['\"]?releases\b|/contents/[\s\S]*\bbranch=['\"]?releases\b|"
+                               r"/branches/releases\b", re.I)
+
+
+def publish_guards(cmd, cwd, segs, bypass):
+    """Every path that publishes a Space Corsair release besides release.sh (which is checked above)."""
+    # git push to `releases` (current branch, refspec, HEAD:releases, --all/--mirror) from any repo or worktree.
+    d = cwd
+    for seg in segs:
+        m = re.match(r"cd\s+(\S+)$", seg)
+        if m:  # quoted dirs are blanked by segments(); fall back to the leading `cd "<dir>" &&`
+            d = os.path.join(d, os.path.expanduser(m.group(1))) if m.group(1) != "Q" else cmd_dir(cmd, cwd)
+            continue
+        if not PUSH_RE.match(seg):
+            continue
+        mc = re.search(r"\bgit\s+(?:-c\s+\S+\s+)*-C\s+(\S+)", seg)
+        top = git(["rev-parse", "--show-toplevel"], os.path.join(d, os.path.expanduser(mc.group(1))) if mc else d).strip()
+        if top:
+            for src in push_sources(seg, top):
+                check_publish(top, src, bypass)
+    # gh porcelain and raw API calls cannot be checked against the audits: they are not a way to publish.
+    for seg in segs:
+        if re.match(r"gh\s+release\s+(?:create|edit|delete|delete-asset|upload)\b", seg):
+            deny("GitHub Releases are published only by pushing a release/VERSION bump to `releases` (that push is "
+                 "audit-checked). `gh release` cannot be checked, so it is blocked; the owner can edit releases on "
+                 "GitHub.")
+        if re.match(r"gh\s+workflow\s+run\s+release\b", seg) and not bypass:
+            deny("Running the release workflow republishes the version in release/VERSION on `releases`. Owner's "
+                 "word first; if given, rerun with SC_HOOK_OK=1 in front.")
+    for m in re.finditer(r"\bgh\s+api\b([^;&|\n]*)", cmd):
+        s = m.group(1)
+        if not GH_API_WRITE_RE.search(s) or not re.search(r"docker-android|\{repo\}", s, re.I):
+            continue
+        w = re.search(r"actions/workflows/([^/\s'\"]+)/dispatches", s)
+        if w:
+            if re.match(r"release(?:\.ya?ml)?$", w.group(1)):
+                if not bypass:
+                    deny("Dispatching the release workflow republishes the version in release/VERSION on `releases`. "
+                         "Owner's word first; if given, rerun with SC_HOOK_OK=1 in front.")
+            elif re.match(r"\d+$", w.group(1)):
+                deny("Name the workflow file (e.g. netgame.yml) instead of its numeric id, so the release workflow "
+                     "can be told apart.")
+            continue
+        if GH_API_RELEASE_RE.search(s):
+            deny("This API call writes GitHub Releases, the `releases` branch or release/ files directly, which "
+                 "skips the audit check. Publish only by pushing a release/VERSION bump to `releases` (or "
+                 "scripts/release.sh); the owner can edit releases on GitHub.")
+
+
+def pre_mcp(data):
+    """GitHub MCP tools: no writes to the `releases` branch or to GitHub Releases (they skip the audit check)."""
+    name = (data.get("tool_name") or "").lower()
+    ti = data.get("tool_input") or {}
+    short = name.rsplit("__", 1)[-1]
+    if "github" not in name or re.match(r"(?:get|list|search)_", short):
+        return
+    if ti.get("repo") and "docker-android" not in str(ti.get("repo")).lower():
+        return
+    vals = {k: str(v) for k, v in ti.items() if k in ("branch", "base", "ref", "head", "target_commitish")}
+    if "release" in short or any(re.sub(r"^refs/heads/", "", v) == "releases" for v in vals.values()):
+        deny("GitHub tools may not write GitHub Releases or the `releases` branch: that skips the release audit "
+             "check. Publish only by pushing a release/VERSION bump to `releases` with git (audit-checked).")
+
+
+def pre_agent(data):
+    """Owner policy 2026-11-21: every subagent names its model (hooks cannot choose a thread's own model)."""
+    ti = data.get("tool_input") or {}
+    if ti.get("model") or ti.get("subagent_type") == "fork":
+        return
+    deny("Pass `model` to every subagent (owner policy): opus for coding/debugging, sonnet for docs, audits, "
+         "prompts, packaging and verification, haiku for lookups and simple searches. Retry with model set.")
+
+
 def pre_bash(data):
     cmd = (data.get("tool_input") or {}).get("command", "") or ""
     cwd = data.get("cwd") or os.getcwd()
@@ -138,17 +372,31 @@ def pre_bash(data):
         a = g.split()
         if len(a) > 2 and re.search(r"(^|[-_.])dev([-_.]|$)|/private/", a[2], re.I):
             deny("Never publish the DEV APK. Release the public build.")
-    for g in rel:  # Owner 2026-11-21: one directive audit per release, covering everything in it (no bypass).
-        a = g.split()
-        ver = a[1] if len(a) > 1 else ""
-        ver = ver if ver[:1] in ("v", "V") else "v" + ver
-        names = os.listdir(AUDITS) if os.path.isdir(AUDITS) else None
-        if names is not None and not all(any(n.startswith(ver + "-") and n.endswith(x) for n in names)
-                                         for x in ("-changes.md", "-directive-audit.md")):
-            deny("Release %s needs %s/%s-*changes.md (everything in the release) and %s-*directive-audit.md (the "
-                 "once-per-release audit) plus the final two-agent check before publishing." % (ver, AUDITS, ver, ver))
+    calls = []  # (version, apk) of each release.sh call; quotes kept so a quoted APK path still resolves
+    for m in re.finditer(r"release\.sh\s+([^;&|\n]*)", cmd) if rel else ():
+        try:
+            a = shlex.split(m.group(1))
+        except ValueError:
+            a = m.group(1).split()
+        if a and re.match(r"[vV]?\d", a[0]):
+            calls.append(a)
+    if rel and not calls:
+        deny("Could not read the version and APK of this release.sh call, so its audits cannot be checked. Run it "
+             "as `scripts/release.sh v<ver> <apk> \"<notes>\"` on its own.")
+    for a in calls:  # Owner 2026-11-21 + audit 2026-11-30: audits for this exact version and APK (no bypass).
+        ver = a[0] if a[0][:1] in ("v", "V") else "v" + a[0]
+        apk = os.path.join(cmd_dir(cmd, cwd), os.path.expanduser(a[1])) if len(a) > 1 else ""
+        try:
+            sha = sha256_file(apk)
+        except OSError:
+            sha = None
+        prob = release_audit_problem(ver, sha)
+        if prob:
+            deny(prob)
     if rel and not bypass:
         deny("Releases need the owner's word in this thread. If given, rerun with SC_HOOK_OK=1 in front.")
+    # 1e. Every other way to publish (owner audit 2026-11-30: v44/v45 went out by pushing `releases` directly).
+    publish_guards(cmd, cwd, segs, bypass)
     if not bypass and any(re.match(r"wrangler\s+(?:deploy|publish)\b|npm\s+run\s+deploy\b", g) for g in segs):
         deny("Deploying the rendezvous service changes production: owner's word first. If given, rerun with "
              "SC_HOOK_OK=1 in front.")
@@ -181,18 +429,6 @@ def pre_bash(data):
             if lossy:
                 deny("Lossy WebP in shipped art: %s. Art is lossless only (scripts/losslessify.py on the "
                      "original, never re-encode a lossy file)." % ", ".join(sorted(lossy)[:5]))
-            # 4. Release workflow publishes only when release/VERSION changes.
-            branch = git(["rev-parse", "--abbrev-ref", "HEAD"], top).strip()
-            if is_push and not bypass and (branch == "releases" or re.search(r"\breleases\b", cmd)) \
-                    and git(["rev-parse", "--verify", "-q", "origin/releases"], top).strip():
-                changed = git(["diff", "--name-only", "origin/releases", "HEAD"], top).split()
-                if "release/VERSION" not in changed:
-                    deny("Pushing to `releases` without a release/VERSION change: the workflow will not publish. "
-                         "Bump release/VERSION, or rerun with SC_HOOK_OK=1 if no release is intended.")
-                if "updates/spec-stable.json" not in changed \
-                        and git(["ls-tree", "--name-only", "origin/releases", "updates/spec-stable.json"], top).strip():
-                    deny("New release without an update-channel bump: raise seq and set apk in updates/spec-stable.json "
-                         "(tools/updates/manifest_sign.py). Rerun with SC_HOOK_OK=1 if this release skips the channel.")
 
     if bypass:
         return
@@ -250,11 +486,43 @@ def pre_read(data):
 CODE_EXT = {".java", ".py", ".smali", ".js", ".mjs", ".ts", ".sh", ".cs", ".kt", ".gradle", ".c", ".cpp", ".h", ".yml", ".yaml"}
 BIG_CODE_LINES = 150
 LONG_TRANSCRIPT_BYTES = 3 * 1024 * 1024
+LONG_ACTIVE_MIN = 90          # minutes of actual work (gaps over IDLE_GAP_MIN, e.g. waiting for the owner, not counted)
+IDLE_GAP_MIN = 10
+ALERTS = os.environ.get("SC_HOOK_ALERTS", "/mnt/project-files/claude-hooks/alerts")
+EXEMPT_FILE = os.environ.get("SC_HOOK_EXEMPT", "/mnt/project-files/claude-hooks/long-thread-exempt.txt")  # one thread id (cmsg_...) per line
+EXEMPT_THREADS = {"cmsg_01WsKU1QDf3zp22Jj9g4R6yv1VXBChnoHMyyWkoudSJMu2"}  # directive-audit thread (owner 2026-11-20)
+TS_RE = re.compile(r'"timestamp"\s*:\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')
+MODEL_RE = re.compile(r'"model"\s*:\s*"(claude-[\w.-]+)"')
+THREAD_RE = re.compile(r'thread ts=\\*"(cmsg_[A-Za-z0-9]+)')
+
+
+def active_minutes(stamps):
+    """Minutes of work: sum of gaps between transcript entries, leaving out idle gaps (waiting on the owner,
+    a PR, a reminder)."""
+    total, prev = 0.0, None
+    for t in sorted(stamps):
+        if prev is not None and t - prev <= IDLE_GAP_MIN * 60:
+            total += t - prev
+        prev = t
+    return int(total // 60)
+
+
+def long_thread_alert(sid, thread, minutes, mb, model, reasons):
+    """Appends one line to the shared alerts file the coordinator reads for the owner's status card."""
+    try:
+        os.makedirs(ALERTS, exist_ok=True)
+        with open(os.path.join(ALERTS, "long-threads.md"), "a") as fh:
+            fh.write("- %s thread %s session %s: %s (%d active min, %d MB, model %s)\n"
+                     % (time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), thread or "-", sid, " and ".join(reasons),
+                        minutes, mb, model or "?"))
+    except OSError:
+        pass
 
 
 def stop(data):
     """Owner 2026-11-21: two-agent check only for big code changes (>=150 code lines edited this session) and the
-    final pre-release check; plus a once-per-session nudge when a non-audit thread has grown long."""
+    final pre-release check; plus a once-per-session alert when a thread (not the audit thread) runs long: by
+    active time (audit 2026-11-30: size alone missed long threads) or by transcript size."""
     if data.get("stop_hook_active"):
         return
     sid = re.sub(r"[^\w-]", "", str(data.get("session_id") or ""))
@@ -263,12 +531,20 @@ def stop(data):
         return
     tmp = os.environ.get("TMPDIR", "/tmp")
     m_verify, m_long = os.path.join(tmp, "sc-hooks-stop-" + sid), os.path.join(tmp, "sc-hooks-long-" + sid)
-    agents, code_lines, audit_thread = 0, 0, False
+    agents, code_lines, stamps, model = 0, 0, [], ""
     with open(tp, errors="replace") as f:
         head = f.read(20000)
-        audit_thread = bool(re.search(r"directive audit|Audit each version", head, re.I))
         f.seek(0)
         for line in f:
+            t = TS_RE.search(line)
+            if t:
+                try:
+                    stamps.append(time.mktime(time.strptime(t.group(1), "%Y-%m-%dT%H:%M:%S")))
+                except ValueError:
+                    pass
+            if '"assistant"' in line:
+                mm = MODEL_RE.search(line)
+                model = mm.group(1) if mm else model
             if '"tool_use"' not in line:
                 continue
             try:
@@ -292,21 +568,44 @@ def stop(data):
              "[project hook, once] Big code change (~%d lines edited) with %d subagent(s). Owner rule: big code "
              "changes get the two-agent check (one verifies, a second cross-checks). Do it now, or say why not."
              % (code_lines, agents)})
-    if not audit_thread and os.path.getsize(tp) > LONG_TRANSCRIPT_BYTES and not os.path.exists(m_long):
-        open(m_long, "w").close()
-        out({"decision": "block", "reason":
-             "[project hook, once] This thread is long (%d MB of history, re-sent every turn). Owner rule: don't "
-             "keep threads alive too long. Finish or hand off (update HANDOFF.md), and tell the owner in your reply "
-             "that the thread has run long." % (os.path.getsize(tp) // 1048576)})
+    if os.path.exists(m_long):
+        return
+    tm = THREAD_RE.search(head)
+    thread = tm.group(1) if tm else ""
+    exempt = set(EXEMPT_THREADS)
+    try:
+        exempt |= set(open(EXEMPT_FILE).read().split())
+    except OSError:
+        pass
+    if thread in exempt or (not thread and re.search(r"directive audit|Audit each version", head, re.I)):
+        return
+    minutes, size = active_minutes(stamps), os.path.getsize(tp)
+    reasons = []
+    if minutes >= LONG_ACTIVE_MIN:
+        reasons.append("%d minutes of active work" % minutes)
+    if size > LONG_TRANSCRIPT_BYTES:
+        reasons.append("%d MB of history re-sent every turn" % (size // 1048576))
+    if not reasons:
+        return
+    open(m_long, "w").close()
+    long_thread_alert(sid, thread, minutes, size // 1048576, model, reasons)
+    out({"decision": "block", "reason":
+         "[project hook, once] This thread has run long (%s). Owner rule: threads are short-lived and the owner is "
+         "told when one runs long. Tell the owner now in one line: in a project thread that means "
+         "mcp__hearthbot__post_message (plain text is not delivered there), elsewhere your reply. Say what is left, "
+         "then finish or hand off (HANDOFF.md). Logged to %s/long-threads.md for the coordinator's status card."
+         % (" and ".join(reasons), ALERTS)})
 
 
-def start(_):
+def start(data):
+    model = str((data or {}).get("model") or "")
     out({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext":
          "Project hooks enforce the mechanical rules; a blocked call says why; `SC_HOOK_OK=1 <cmd>` passes soft "
          "guards for real exceptions. Owner policy 2026-11-21: two-agent check only for big code changes and the "
-         "final pre-release check; one directive audit per release. Models: Opus 5.5 for coding; Sonnet 5.5 for "
+         "final pre-release check; one directive audit per release, done on the exact APK (its SHA-256 in "
+         "audits/<ver>-*directive-audit.md). Models: Opus 5.5 for coding; Sonnet 5.5 for "
          "docs, audits, prompts, packaging, subagent verification; Haiku 5.5 for lookups and simple searches. "
-         "Subagents: pass `model` accordingly."}})
+         "Subagents: pass `model` accordingly." + (" This session started on %s." % model[:60] if model else "")}})
 
 
 def main():
@@ -316,7 +615,8 @@ def main():
     except Exception:
         data = {}
     try:
-        {"pre-bash": pre_bash, "pre-read": pre_read, "stop": stop, "start": start}.get(mode, lambda d: None)(data)
+        {"pre-bash": pre_bash, "pre-read": pre_read, "pre-mcp": pre_mcp, "pre-agent": pre_agent, "stop": stop,
+         "start": start}.get(mode, lambda d: None)(data)
     except SystemExit:
         raise
     except Exception:
