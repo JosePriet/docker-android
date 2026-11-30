@@ -122,7 +122,49 @@ sh("git", "checkout", "-q", "releases", cwd=repo)
 sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
 write(os.path.join(repo, "release/NOTES.md"), "v45 better notes\n")
 sh("git", "commit", "-qam", "notes", cwd=repo)
-case("NOTES-only push republishes: owner's word", "pre-bash", bash("git push", repo), "deny", "republishes")
+case("NOTES-only push republishes v45: audit-checked", "pre-bash", bash("SC_HOOK_OK=1 git push", repo), "deny",
+     "Release v45 is not covered")
+write(os.path.join(AUD, "v45-changes.md"), "x\n")
+write(os.path.join(AUD, "v45-two-agent-check.md"), "x\n")
+write(os.path.join(AUD, "v45-directive-audit.md"), hashlib.sha256(b"APK45").hexdigest() + "\n")
+case("NOTES-only push with v45 audits: owner's word", "pre-bash", bash("git push", repo), "deny", "Release v45")
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, "apk/space-corsair-mod-signed-v45.apk"), "SWAPPED")
+sh("git", "commit", "-qam", "swap", cwd=repo)
+case("swapped APK of the current version: audit-checked", "pre-bash", bash("SC_HOOK_OK=1 git push", repo), "deny",
+     "exact APK")
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, "updates/channel-stable/manifest.txt"), "m\n")
+sh("git", "add", ".", cwd=repo); sh("git", "commit", "-qm", "channel", cwd=repo)
+case("updates/ push publishes the channel: owner's word", "pre-bash", bash("git push", repo), "deny",
+     "in-game update channel")
+case("updates/ push + SC_HOOK_OK (v45 audited)", "pre-bash", bash("SC_HOOK_OK=1 git push", repo), "allow")
+# verifier 1 bypasses
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, "release/VERSION"), "v49\n")
+write(os.path.join(repo, "apk/space-corsair-mod-signed-v49.apk"), "APK49")
+sh("git", "add", "-A", cwd=repo)
+case("commit + push in one command", "pre-bash", bash('git add -A && git commit -qm "Release v49" && git push', repo),
+     "deny", "command of its own")
+case("commit -a + push origin releases", "pre-bash", bash("git commit -qam bump && git push origin releases", repo),
+     "deny", "command of its own")
+sh("git", "commit", "-qm", "v49", cwd=repo)
+case('git -C "<quoted path>" push', "pre-bash", bash('git -C "%s" push origin releases' % repo, T), "deny", "v49")
+case('cd "$WT" && git push origin releases', "pre-bash", bash('cd "$WT" && git push origin releases', T), "deny",
+     "literally")
+case('git -C "$WT" push', "pre-bash", bash('git -C "$WT" push origin "$BRANCH"', T), "deny", "literally")
+case("quoted refspec", "pre-bash", bash('git push origin "releases"', repo), "deny", "v49")
+case("quoted HEAD:releases", "pre-bash", bash("git push origin 'HEAD:releases'", repo), "deny", "v49")
+case("push > log 2>&1", "pre-bash", bash("git push origin releases > /tmp/log 2>&1", repo), "deny", "v49")
+os.makedirs(os.path.join(AUD, "v49-x-directive-audit.md"))
+write(os.path.join(AUD, "v49-changes.md"), "x\n")
+write(os.path.join(AUD, "v49-two-agent-check.md"), "x\n")
+case("audit name that is a directory: fails closed", "pre-bash", bash("SC_HOOK_OK=1 git push", repo), "deny", "v49")
+sh("git", "checkout", "-q", "sc-mod-workspace", cwd=repo)
+case("work branch: add + commit + push", "pre-bash", bash('git add -A && git commit -qm "x" && git push', repo), "allow")
+case("checkout releases + push from the work branch", "pre-bash", bash("git checkout releases && git push", repo),
+     "deny", "command of its own")
+sh("git", "checkout", "-q", "releases", cwd=repo)
 sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
 write(os.path.join(repo, "README.md"), "table\n")
 sh("git", "add", ".", cwd=repo); sh("git", "commit", "-qm", "readme", cwd=repo)
@@ -160,6 +202,21 @@ case("gh api releases of another repo", "pre-bash",
 case("gh release create", "pre-bash", bash("gh release create v46 x.apk", T), "deny", "gh release")
 case("gh workflow run release.yml", "pre-bash", bash("gh workflow run release.yml --ref releases", T), "deny",
      "owner's word")
+case("gh workflow run -R repo \"release.yml\"", "pre-bash",
+     bash('gh workflow run -R JosePriet/docker-android "release.yml" --ref releases', T), "deny", "owner's word")
+case("gh run rerun", "pre-bash", bash("gh run rerun 123", T), "deny", "owner's word")
+case("gh api :owner/:repo releases", "pre-bash", bash("gh api -X POST repos/:owner/:repo/releases -f tag_name=v46", T),
+     "deny", "skips the audit")
+case("gh api GET with -f", "pre-bash",
+     bash("gh api -X GET repos/JosePriet/docker-android/releases -f per_page=100", T), "allow")
+case("gh api comment mentioning /releases", "pre-bash",
+     bash('gh api -X POST repos/JosePriet/docker-android/issues/3/comments -f body="see the /releases page"', T), "allow")
+case("gh api git/refs create releases", "pre-bash",
+     bash("gh api repos/JosePriet/docker-android/git/refs -f ref=refs/heads/releases -f sha=abc", T), "deny", "audit")
+case("gh release upload to another repo", "pre-bash",
+     bash("gh release upload v2 x.apk -R JosePriet/blastron-offline", T), "allow")
+case("gh api rerun of an unknown run", "pre-bash",
+     bash("gh api -X POST repos/JosePriet/docker-android/actions/runs/1/rerun", T), "deny", "owner's word")
 
 # --- MCP GitHub tools ---
 mcp = lambda tool, **ti: {"tool_name": tool, "tool_input": dict({"owner": "JosePriet", "repo": "docker-android"}, **ti)}

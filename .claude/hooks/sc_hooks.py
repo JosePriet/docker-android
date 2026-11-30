@@ -146,9 +146,17 @@ def release_audit_problem(ver, sha):
     being published. `-test` versions are owner test pre-releases (not the latest release) and need none of it."""
     if "-test" in ver.lower():
         return None
-    if not os.path.isdir(AUDITS):
+    try:
+        names = os.listdir(AUDITS)
+    except OSError:
         return "%s is not reachable, so the audits for release %s cannot be checked." % (AUDITS, ver)
-    names = os.listdir(AUDITS)
+
+    def text(n):
+        try:
+            with open(os.path.join(AUDITS, n), errors="replace") as fh:
+                return fh.read().lower()
+        except OSError:
+            return ""
 
     def files(kind):  # <ver>-<kind> or <ver>-<anything>-<kind>; <ver>-test* files belong to test builds
         found = []
@@ -170,7 +178,7 @@ def release_audit_problem(ver, sha):
         missing.append("%s-*directive-audit.md, the once-per-release directive audit" % ver)
     elif not sha:
         missing.append("a readable APK, so its SHA-256 can be matched against %s" % ", ".join(audits))
-    elif not any(sha in open(os.path.join(AUDITS, n), errors="replace").read().lower() for n in audits):
+    elif not any(sha in text(n) for n in audits):
         missing.append("the APK's SHA-256 %s written in %s (the audit must be done on this exact APK; an older "
                        "audit for the same version does not count)" % (sha, " or ".join(sorted(audits))))
     if not missing:
@@ -180,17 +188,64 @@ def release_audit_problem(ver, sha):
 
 
 PUSH_OPT_ARG = {"-o", "--push-option", "--repo", "--receive-pack", "--exec"}
+WRAPPERS = {"exec", "env", "command", "time", "nohup", "sudo", "then", "do", "else", "if", "while", "!"}
+UNRESOLVED = re.compile(r"[$`*?]")
 
 
-def push_sources(seg, top):
-    """What a `git push` segment sends to branch `releases`: a list of source refs (None = deletes the branch)."""
-    a = seg.split()
+def token_segments(cmd):
+    """Simple commands as token lists, quotes removed (shlex), heredoc bodies dropped, leading env assignments and
+    wrappers stripped, redirections dropped. None if the command cannot be parsed."""
+    cmd = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n[\s\S]*?\n\s*\1\s*(?=\n|$)", "", cmd)
     try:
-        i = a.index("push")
+        lx = shlex.shlex(cmd, posix=True, punctuation_chars=";&|()<>\n")
+        lx.whitespace, lx.whitespace_split, lx.commenters = " \t\r", True, ""
+        toks = list(lx)
     except ValueError:
-        return []
+        return None
+    segs, cur = [], []
+    for t in toks + [";"]:
+        if t and set(t) <= set(";&|()\n"):
+            while cur and (cur[0] in WRAPPERS or re.match(r"^[A-Za-z_]\w*=", cur[0])
+                           or (cur[0] == "timeout" and len(cur) > 1)):
+                cur = cur[2:] if cur[0] == "timeout" else cur[1:]
+            if cur:
+                segs.append(cur)
+            cur = []
+        else:
+            cur.append(t)
+    out_ = []
+    for s in segs:  # drop redirections (`> log`, `2>&1` leftovers)
+        keep, skip = [], False
+        for t in s:
+            if skip:
+                skip = False
+            elif t and set(t) <= set("<>"):
+                skip = True
+            elif not re.match(r"^\d*$", t) or not keep or keep[-1] != "":
+                keep.append(t)
+        out_.append(keep)
+    return out_
+
+
+def git_parts(tokens):
+    """(['-C' dirs], subcommand, args) of a git command, or None."""
+    if not tokens or tokens[0] != "git":
+        return None
+    dirs, i = [], 1
+    while i < len(tokens) and tokens[i].startswith("-"):
+        if tokens[i] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace") and i + 1 < len(tokens):
+            if tokens[i] == "-C":
+                dirs.append(tokens[i + 1])
+            i += 2
+        else:
+            i += 1
+    return (dirs, tokens[i], tokens[i + 1:]) if i < len(tokens) else None
+
+
+def push_sources(args, top):
+    """What `git push <args>` sends to branch `releases`: a list of source refs (None = deletes the branch)."""
     opts, pos, skip = [], [], False
-    for x in a[i + 1:]:
+    for x in args:
         if skip:
             skip = False
         elif x.startswith("-"):
@@ -203,11 +258,10 @@ def push_sources(seg, top):
     if set(opts) & {"--all", "--branches", "--mirror"} \
             and git(["rev-parse", "--verify", "-q", "refs/heads/releases"], top).strip():
         srcs.append("refs/heads/releases")
-    refspecs = pos[1:]
     if not pos[1:] and not srcs and cur == "releases":
         srcs.append("HEAD")
     deleting = bool(set(opts) & {"-d", "--delete"})
-    for r in refspecs:
+    for r in pos[1:]:
         r = r.lstrip("+")
         src, dst = r.split(":", 1) if ":" in r else (r, r)
         dst = re.sub(r"^refs/heads/", "", dst)
@@ -218,9 +272,14 @@ def push_sources(seg, top):
     return srcs
 
 
+def changed_apk_versions(changed):
+    return {m.group(1) for f in changed for m in [re.match(r"apk/space-corsair-mod-signed-(.+)\.apk$", f)] if m}
+
+
 def check_publish(top, src, bypass):
-    """Pushing `src` to `releases`: a release/VERSION change publishes a GitHub Release (and the APK becomes the
-    latest download), so it needs the exact version's audits (no bypass) and the owner's word."""
+    """Pushing `src` to `releases`. The release workflow runs on any change under release/ and publishes the
+    APK of the version in release/VERSION; the channel workflow runs on updates/ and ships to players in game.
+    Both need the exact version's audits (no bypass) and the owner's word."""
     if src is None:
         if not bypass:
             deny("Deleting the `releases` branch removes every published APK link: owner's word first. If given, "
@@ -231,90 +290,179 @@ def check_publish(top, src, bypass):
         deny("Cannot resolve %s in %s to check what this push to `releases` publishes." % (src, top))
     if subprocess.run(["git", "cat-file", "-e", commit + ":.github/workflows/release.yml"], cwd=top,
                       capture_output=True).returncode != 0:
-        return  # not the release branch layout of this project (no release workflow in it)
+        return  # not this project's release branch layout (no release workflow in it)
     base = git(["rev-parse", "--verify", "-q", "refs/remotes/origin/releases"], top).strip()
     if base == commit:
         return
     changed = git(["diff", "--name-only", base, commit], top).split() if base else None
-    ver_changed = changed is None or "release/VERSION" in changed
-    if not ver_changed:
-        if any(f.startswith("release/") for f in changed):
-            if not bypass:
-                deny("This push changes release/ on `releases`, which re-runs the release workflow and republishes "
-                     "the current version. Owner's word first; if given, rerun with SC_HOOK_OK=1 in front.")
-        elif not bypass:
-            deny("Pushing to `releases` without a release/VERSION change: the workflow will not publish. Bump "
-                 "release/VERSION, or rerun with SC_HOOK_OK=1 if no release is intended.")
-        return
     ver = git(["show", commit + ":release/VERSION"], top).strip()
-    if not re.match(r"^[A-Za-z0-9._-]+$", ver):
-        deny("release/VERSION in %s is missing or malformed (%r)." % (src, ver[:40]))
-    sha = sha256_blob(top, "%s:apk/space-corsair-mod-signed-%s.apk" % (commit, ver))
-    if sha is None:
-        deny("This push publishes %s but %s has no apk/space-corsair-mod-signed-%s.apk (the workflow would fail). "
-             "Run scripts/release.sh first." % (ver, src, ver))
-    prob = release_audit_problem(ver, sha)
-    if prob:
-        deny(prob)
+    release_run = changed is None or any(f.startswith("release/") for f in changed) \
+        or ver in changed_apk_versions(changed)
+    channel_run = changed is None or any(f.startswith("updates/") for f in changed)
+    vers = set()
+    if release_run:
+        if not re.match(r"^[A-Za-z0-9._-]+$", ver):
+            deny("release/VERSION in %s is missing or malformed (%r)." % (src, ver[:40]))
+        vers.add(ver)
+    if channel_run:
+        try:
+            spec = json.loads(git(["show", commit + ":updates/spec-stable.json"], top) or "{}")
+            cv = str(((spec.get("apk") or {}).get("version")) or "")
+        except ValueError:
+            deny("updates/spec-stable.json in %s is not valid JSON; the in-game update channel would break." % src)
+        if cv:
+            vers.add(cv)
+    for v in sorted(vers):
+        sha = sha256_blob(top, "%s:apk/space-corsair-mod-signed-%s.apk" % (commit, v))
+        if sha is None:
+            deny("This push publishes %s but %s has no apk/space-corsair-mod-signed-%s.apk (the workflow would "
+                 "fail). Run scripts/release.sh first." % (v, src, v))
+        prob = release_audit_problem(v, sha)
+        if prob:
+            deny(prob)
     if bypass:
         return
-    if changed is not None and "-test" not in ver.lower() and "updates/spec-stable.json" not in changed \
+    if not release_run and not channel_run:
+        deny("Pushing to `releases` without a release/VERSION change: the workflow will not publish. Bump "
+             "release/VERSION, or rerun with SC_HOOK_OK=1 if no release is intended.")
+    if changed is not None and "release/VERSION" in changed and "-test" not in ver.lower() \
+            and "updates/spec-stable.json" not in changed \
             and git(["ls-tree", "--name-only", base, "updates/spec-stable.json"], top).strip():
         deny("New release without an update-channel bump: raise seq and set apk in updates/spec-stable.json "
              "(tools/updates/manifest_sign.py). Rerun with SC_HOOK_OK=1 if this release skips the channel.")
-    deny("This push publishes GitHub Release %s. Releases need the owner's word in this thread. If given, rerun "
-         "with SC_HOOK_OK=1 in front." % ver)
+    what = []
+    if release_run:
+        what.append("GitHub Release %s" % ver)
+    if channel_run:
+        what.append("the in-game update channel")
+    deny("This push publishes %s. Publishing needs the owner's word in this thread. If given, rerun with "
+         "SC_HOOK_OK=1 in front." % " and ".join(what))
 
 
-GH_API_WRITE_RE = re.compile(r"(?:-X|--method)[\s=]*['\"]?(?:POST|PUT|PATCH|DELETE)\b|"
-                             r"\s(?:-f|-F|--field|--raw-field|--input)(?:\s|=)", re.I)
-GH_API_RELEASE_RE = re.compile(r"/releases(?:[/?'\"\s]|$)|refs/heads/releases\b|contents/release/|"
-                               r"/merges\b[\s\S]*\bbase=['\"]?releases\b|/contents/[\s\S]*\bbranch=['\"]?releases\b|"
-                               r"/branches/releases\b", re.I)
+def gh_api_parts(args):
+    """(endpoint, method, fields) of `gh api <args>`."""
+    endpoint, method, fields, i = "", "", [], 0
+    val_opts = {"-X", "--method", "-f", "-F", "--field", "--raw-field", "-H", "--header", "--input", "-q", "--jq",
+                "-t", "--template", "--hostname", "--cache", "-p", "--preview"}
+    while i < len(args):
+        a = args[i]
+        k, eq, v = a.partition("=") if a.startswith("--") else (a, "", "")
+        if k in val_opts:
+            if not eq:
+                v = args[i + 1] if i + 1 < len(args) else ""
+                i += 1
+            if k in ("-X", "--method"):
+                method = v.upper()
+            elif k in ("-f", "-F", "--field", "--raw-field"):
+                fields.append(v)
+            elif k == "--input":
+                fields.append("<input>")
+        elif re.match(r"-[XfF].", a):  # -XPOST, -fkey=val
+            if a[1] == "X":
+                method = a[2:].upper()
+            else:
+                fields.append(a[2:])
+        elif not a.startswith("-") and not endpoint:
+            endpoint = a
+        i += 1
+    return endpoint, method or ("POST" if fields else "GET"), fields
 
 
-def publish_guards(cmd, cwd, segs, bypass):
-    """Every path that publishes a Space Corsair release besides release.sh (which is checked above)."""
-    # git push to `releases` (current branch, refspec, HEAD:releases, --all/--mirror) from any repo or worktree.
-    d = cwd
-    for seg in segs:
-        m = re.match(r"cd\s+(\S+)$", seg)
-        if m:  # quoted dirs are blanked by segments(); fall back to the leading `cd "<dir>" &&`
-            d = os.path.join(d, os.path.expanduser(m.group(1))) if m.group(1) != "Q" else cmd_dir(cmd, cwd)
+def run_workflow_path(endpoint):
+    """Workflow file of an Actions run (`.../actions/runs/<id>/...`), '' if it cannot be looked up."""
+    m = re.search(r"(repos/[^/]+/[^/]+)/actions/runs/(\d+)", endpoint)
+    if not m or ":" in m.group(1) or "{" in m.group(1):
+        return ""
+    try:
+        r = subprocess.run(["gh", "api", "%s/actions/runs/%s" % m.groups(), "--jq", ".path"], capture_output=True,
+                           text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 else ""
+    except Exception:
+        return ""
+
+
+OWNERS_WORD = " Owner's word first; if given, rerun with SC_HOOK_OK=1 in front."
+
+
+def publish_guards(cmd, cwd, bypass):
+    """Every path that publishes a Space Corsair release or update besides release.sh (checked above)."""
+    segs = token_segments(cmd)
+    if segs is None:
+        if re.search(r"\breleases\b|\bgh\s", cmd):
+            deny("This command could not be parsed (unbalanced quotes?), so its release checks cannot run.")
+        return
+    mentions_rel = any("releases" in t for s in segs for t in s)
+    d, earlier = cwd, 0
+    for s in segs:
+        if s[0] == "cd":
+            tgt = s[1] if len(s) > 1 else "~"
+            d = os.path.join(d, os.path.expanduser(tgt)) if not UNRESOLVED.search(tgt) else None
             continue
-        if not PUSH_RE.match(seg):
+        g = git_parts(s)
+        if not g or g[1] != "push":
+            earlier += 1
             continue
-        mc = re.search(r"\bgit\s+(?:-c\s+\S+\s+)*-C\s+(\S+)", seg)
-        top = git(["rev-parse", "--show-toplevel"], os.path.join(d, os.path.expanduser(mc.group(1))) if mc else d).strip()
-        if top:
-            for src in push_sources(seg, top):
-                check_publish(top, src, bypass)
-    # gh porcelain and raw API calls cannot be checked against the audits: they are not a way to publish.
-    for seg in segs:
-        if re.match(r"gh\s+release\s+(?:create|edit|delete|delete-asset|upload)\b", seg):
-            deny("GitHub Releases are published only by pushing a release/VERSION bump to `releases` (that push is "
-                 "audit-checked). `gh release` cannot be checked, so it is blocked; the owner can edit releases on "
-                 "GitHub.")
-        if re.match(r"gh\s+workflow\s+run\s+release\b", seg) and not bypass:
-            deny("Running the release workflow republishes the version in release/VERSION on `releases`. Owner's "
-                 "word first; if given, rerun with SC_HOOK_OK=1 in front.")
-    for m in re.finditer(r"\bgh\s+api\b([^;&|\n]*)", cmd):
-        s = m.group(1)
-        if not GH_API_WRITE_RE.search(s) or not re.search(r"docker-android|\{repo\}", s, re.I):
+        dirs, _, args = g
+        where = d
+        for x in dirs:
+            where = os.path.join(where, os.path.expanduser(x)) if where and not UNRESOLVED.search(x) else None
+        top = git(["rev-parse", "--show-toplevel"], where).strip() if where else ""
+        cur = git(["symbolic-ref", "--short", "-q", "HEAD"], top).strip() if top else ""
+        if where is None or any(UNRESOLVED.search(a) for a in args):
+            deny("Cannot tell which repo or branch this push goes to (a variable or wildcard in the path or "
+                 "refspec). Write them out literally so the release checks can run.")
+        if not top:
+            earlier += 1
+            continue  # not a git repo: the push fails on its own
+        srcs = push_sources(args, top)
+        if (srcs or cur == "releases" or mentions_rel) and earlier:
+            deny("Push to `releases` in a command of its own, after the commit/checkout, so the hook checks what "
+                 "is actually pushed (e.g. `cd <worktree> && git push origin releases`).")
+        for src in srcs:
+            check_publish(top, src, bypass)
+        earlier += 1
+    for s in segs:
+        if s[:2] == ["gh", "release"] and len(s) > 2 and s[2] in ("create", "edit", "delete", "delete-asset", "upload"):
+            rr = [s[i + 1] for i in range(len(s) - 1) if s[i] in ("-R", "--repo")] + \
+                 [a.split("=", 1)[1] for a in s if a.startswith("--repo=")]
+            if rr and not any("docker-android" in r.lower() for r in rr):
+                continue
+            deny("Space Corsair releases are published only by pushing a release/VERSION bump to `releases` (that "
+                 "push is audit-checked). `gh release` cannot be checked, so it is blocked; the owner can edit "
+                 "releases on GitHub.")
+        if s[:3] == ["gh", "workflow", "run"] and any(re.match(r"(?:release|channel)(?:\.ya?ml)?$", a) for a in s[3:]):
+            if not bypass:
+                deny("Running the release or channel workflow republishes what is on `releases`." + OWNERS_WORD)
+        if s[:3] == ["gh", "run", "rerun"] and not bypass:
+            deny("Re-running an Actions run can republish a release. Use `gh api -X POST "
+                 "repos/JosePriet/docker-android/actions/runs/<id>/rerun` (the hook checks which workflow it is), "
+                 "or, for the release/channel workflow, get the owner's word and rerun with SC_HOOK_OK=1 in front.")
+        if s[:2] != ["gh", "api"]:
             continue
-        w = re.search(r"actions/workflows/([^/\s'\"]+)/dispatches", s)
+        endpoint, method, fields = gh_api_parts(s[2:])
+        if method == "GET" or not re.search(r"docker-android|\{repo\}|:repo\b", endpoint, re.I):
+            continue
+        fl = " ".join(fields)
+        w = re.search(r"actions/workflows/([^/]+)/dispatches", endpoint)
         if w:
-            if re.match(r"release(?:\.ya?ml)?$", w.group(1)):
-                if not bypass:
-                    deny("Dispatching the release workflow republishes the version in release/VERSION on `releases`. "
-                         "Owner's word first; if given, rerun with SC_HOOK_OK=1 in front.")
-            elif re.match(r"\d+$", w.group(1)):
+            if re.match(r"\d+$", w.group(1)):
                 deny("Name the workflow file (e.g. netgame.yml) instead of its numeric id, so the release workflow "
                      "can be told apart.")
+            if re.match(r"(?:release|channel)(?:\.ya?ml)?$", w.group(1)) and not bypass:
+                deny("Dispatching the release or channel workflow republishes what is on `releases`." + OWNERS_WORD)
             continue
-        if GH_API_RELEASE_RE.search(s):
-            deny("This API call writes GitHub Releases, the `releases` branch or release/ files directly, which "
-                 "skips the audit check. Publish only by pushing a release/VERSION bump to `releases` (or "
+        if re.search(r"/actions/runs/\d+/rerun", endpoint):
+            path = run_workflow_path(endpoint)
+            if not bypass and (not path or re.search(r"/(?:release|channel)\.ya?ml$", path)):
+                deny("This re-runs %s, which can republish a release." % (path or "a workflow the hook could not "
+                     "identify") + OWNERS_WORD)
+            continue
+        if re.search(r"/releases(?:/|$)|refs/heads/releases$|/contents/(?:release|updates)/|/branches/releases(?:/|$)",
+                     endpoint) or (re.search(r"/git/refs$", endpoint) and "refs/heads/releases" in fl) \
+                or (re.search(r"/contents/", endpoint) and re.search(r"\bbranch=releases\b", fl)) \
+                or (re.search(r"/merges$", endpoint) and re.search(r"\bbase=releases\b", fl)):
+            deny("This API call writes GitHub Releases, the `releases` branch or its release/updates files directly, "
+                 "which skips the audit check. Publish only by pushing to `releases` with git (or "
                  "scripts/release.sh); the owner can edit releases on GitHub.")
 
 
@@ -396,7 +544,14 @@ def pre_bash(data):
     if rel and not bypass:
         deny("Releases need the owner's word in this thread. If given, rerun with SC_HOOK_OK=1 in front.")
     # 1e. Every other way to publish (owner audit 2026-11-30: v44/v45 went out by pushing `releases` directly).
-    publish_guards(cmd, cwd, segs, bypass)
+    try:
+        publish_guards(cmd, cwd, bypass)
+    except SystemExit:
+        raise
+    except Exception as e:  # a release guard must not fail open
+        if re.search(r"\breleases?\b|\bgh\s|release\.sh", cmd):
+            deny("The release checks failed (%s: %s), so this command is blocked. Fix the cause or ask the owner."
+                 % (type(e).__name__, str(e)[:120]))
     if not bypass and any(re.match(r"wrangler\s+(?:deploy|publish)\b|npm\s+run\s+deploy\b", g) for g in segs):
         deny("Deploying the rendezvous service changes production: owner's word first. If given, rerun with "
              "SC_HOOK_OK=1 in front.")
