@@ -1,8 +1,8 @@
 sc-manifest=1
-seq=21
-apk.version=v46-test3
+seq=31
+apk.version=v46-test4
 apk.build=53
-apk.sha256=11fe691b75aae0307d78ff63acd30971aab7c8f9e1e5de1bbca78febf10af8c8
+apk.sha256=1dd506a3645f496f93035375fd14ec26c763c50b796ce31f72fadc32ecef77ae
 apk.size=91757545
 apk.url=https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/apks/space-corsair.apk
 pack=53|1|content-53-1|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/upd/content-53-1.zip|f141a64971c715362e473a8825b271956ce58ff921524b2627a8332a78f2901a|422|Emulator test pack|Paquete de prueba
