@@ -53,6 +53,9 @@ public class VScar {
         ModScars.heal(s, 1.0f);
         is("full hull: no marks", s.n == 0);
         is("full hull: damage history reset", s.killFam == -1 && s.share[ModScars.RAIL] == 0);
+        s.killFam = ModScars.MISSILE; s.lastHp = 0.9f;
+        ModScars.heal(s, 1.0f);
+        is("full hull without marks also resets the history", s.killFam == -1);
         s.n = 4; s.lastHp = 0.6f;
         ModScars.heal(s, 0.55f);
         is("taking damage removes nothing", s.n == 4);

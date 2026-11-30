@@ -289,6 +289,10 @@ public final class ModScars {
             if (cls < 1) return;
             float hp = e.maxLife > 0 ? Math.max(0, Math.min(1, e.life / e.maxLife)) : 1;
             if (hp < 0.4f) ModWreck.prefetchVariant(e, ModArt.artOf(d.myTexture), q);   // its wreck art is decoded before the kill
+            if (hp >= 0.995f) {   // full hull (repaired, or the player's new life): no marks and a fresh damage history, any quality
+                State h = STATES.get(e);
+                if (h != null && (h.n > 0 || h.killFam >= 0)) { h.lastHp = 0; heal(h, 1.0f); }
+            }
             if (q == ModVfx.LOW) return;
             float W = dimW(d), H = dimH(d);
             if (W <= 0 || H <= 0) return;
@@ -333,7 +337,12 @@ public final class ModScars {
     static void heal(State s, float hp) {
         if (hp <= s.lastHp + 0.001f) return;
         int keep = (int) Math.ceil((1.0f - hp) / STAMP_FRAC - 0.01f);
-        if (hp >= 0.995f) keep = 0;
+        if (hp >= 0.995f) {   // fully repaired (or a new life): the damage history starts over
+            keep = 0;
+            java.util.Arrays.fill(s.share, 0);
+            java.util.Arrays.fill(s.pend, 0);
+            s.killFam = -1;
+        }
         if (s.n <= keep) return;
         // keep the newest `keep` marks
         int cap = s.n;
@@ -357,11 +366,6 @@ public final class ModScars {
         }
         s.n = keep;
         s.next = 0;
-        if (keep == 0) {   // fully repaired (or a new life): the damage history starts over
-            java.util.Arrays.fill(s.share, 0);
-            java.util.Arrays.fill(s.pend, 0);
-            s.killFam = -1;
-        }
     }
 
     // ------------------------------------------------------------------ HP stages (hulls without their own stage layer)
