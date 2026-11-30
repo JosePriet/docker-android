@@ -6065,7 +6065,7 @@
 
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModCcef;->lastLevel:Ljava/lang/Object;
 
-    if-nez v1, :cond_5f
+    if-nez v1, :cond_63
 
     :goto_26
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->onLevel(Lfr/testudo/spacecorsair/game/levels/LevelId;)V
@@ -6077,18 +6077,22 @@
     .line 318
     sget v0, Lfr/testudo/spacecorsair/mod/ModCcef;->phase:I
 
-    if-nez v0, :cond_39
+    if-nez v0, :cond_3d
+
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
+
+    if-nez v0, :cond_3d
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModCcef;->guestChase()Z
 
     move-result v0
 
-    if-eqz v0, :cond_39
+    if-eqz v0, :cond_3d
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->boost(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
     .line 319
-    :cond_39
+    :cond_3d
     sget v0, Lfr/testudo/spacecorsair/mod/ModCcef;->phase:I
 
     if-eqz v0, :cond_7
@@ -6111,7 +6115,7 @@
     .line 321
     sget v0, Lfr/testudo/spacecorsair/mod/ModCcef;->phase:I
 
-    if-ne v0, v3, :cond_62
+    if-ne v0, v3, :cond_66
 
     .line 322
     iget-object v0, v1, Lfr/testudo/spacecorsair/game/levels/Level;->id:Lfr/testudo/spacecorsair/game/levels/LevelId;
@@ -6132,13 +6136,13 @@
     goto :goto_7
 
     .line 316
-    :cond_5f
+    :cond_63
     iget-object v0, v1, Lfr/testudo/spacecorsair/game/levels/Level;->id:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
     goto :goto_26
 
     .line 326
-    :cond_62
+    :cond_66
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModCcef;->clock:J
 
     add-long/2addr v2, p1
@@ -6151,7 +6155,7 @@
     .line 328
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModCcef;->achGiven:Z
 
-    if-nez v0, :cond_81
+    if-nez v0, :cond_85
 
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModCcef;->clock:J
 
@@ -6159,7 +6163,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_81
+    if-eqz v0, :cond_85
 
     const/4 v0, 0x1
 
@@ -6172,7 +6176,7 @@
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->log(Ljava/lang/String;)V
 
     .line 329
-    :cond_81
+    :cond_85
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModCcef;->slowTimer:J
 
     sub-long/2addr v2, p1
@@ -6184,7 +6188,7 @@
 
     cmp-long v0, v2, v8
 
-    if-gtz v0, :cond_ac
+    if-gtz v0, :cond_b0
 
     const-wide/16 v2, 0x3e8
 
@@ -6196,13 +6200,13 @@
 
     move-result v0
 
-    if-eqz v0, :cond_9d
+    if-eqz v0, :cond_a1
 
     const/4 v0, 0x1
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->lockPortals(Lfr/testudo/spacecorsair/game/levels/Level;Z)V
 
-    :cond_9d
+    :cond_a1
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModCcef;->clock:J
 
     const-wide/16 v4, 0x3e8
@@ -6215,17 +6219,17 @@
 
     cmp-long v0, v2, v8
 
-    if-nez v0, :cond_ac
+    if-nez v0, :cond_b0
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModCcef;->save()V
 
     .line 331
-    :cond_ac
+    :cond_b0
     sget v0, Lfr/testudo/spacecorsair/mod/ModCcef;->phase:I
 
     const/4 v2, 0x2
 
-    if-ne v0, v2, :cond_c3
+    if-ne v0, v2, :cond_c7
 
     .line 332
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModCcef;->warpLeft:J
@@ -6239,18 +6243,18 @@
 
     cmp-long v0, v2, v8
 
-    if-gtz v0, :cond_bf
+    if-gtz v0, :cond_c3
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->land(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
     .line 334
-    :cond_bf
+    :cond_c3
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModCcef;->landed:Z
 
     if-eqz v0, :cond_7
 
     .line 336
-    :cond_c3
+    :cond_c7
     invoke-static {v1, p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->scanShots(Lfr/testudo/spacecorsair/game/levels/Level;Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
     .line 337
@@ -6264,8 +6268,8 @@
 
     move v1, v0
 
-    :goto_cf
-    if-ltz v1, :cond_13a
+    :goto_d3
+    if-ltz v1, :cond_13e
 
     .line 338
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->squad:Ljava/util/ArrayList;
@@ -6281,7 +6285,7 @@
 
     cmpg-float v2, v2, v6
 
-    if-gtz v2, :cond_109
+    if-gtz v2, :cond_10d
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->squad:Ljava/util/ArrayList;
 
@@ -6318,18 +6322,18 @@
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->log(Ljava/lang/String;)V
 
     .line 337
-    :goto_105
+    :goto_109
     add-int/lit8 v0, v1, -0x1
 
     move v1, v0
 
-    goto :goto_cf
+    goto :goto_d3
 
     .line 340
-    :cond_109
+    :cond_10d
     iget-boolean v2, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->removed:Z
 
-    if-eqz v2, :cond_124
+    if-eqz v2, :cond_128
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModCcef;->squad:Ljava/util/ArrayList;
 
@@ -6349,10 +6353,10 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->log(Ljava/lang/String;)V
 
-    goto :goto_105
+    goto :goto_109
 
     .line 341
-    :cond_124
+    :cond_128
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->immune(Lfr/testudo/spacecorsair/business/Element;)V
 
     .line 342
@@ -6361,27 +6365,27 @@
     move-result-object v2
 
     .line 343
-    if-eqz v2, :cond_136
+    if-eqz v2, :cond_13a
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModView;->outside(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v3
 
-    if-nez v3, :cond_136
+    if-nez v3, :cond_13a
 
     invoke-static {p0, v0, v2, p1, p2}, Lfr/testudo/spacecorsair/mod/ModPolice;->missiles(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/business/ennemis/Ennemis;[JJ)V
 
     .line 344
-    :cond_136
+    :cond_13a
     invoke-static {v0, v1, p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModCcef;->aim(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;ILfr/testudo/spacecorsair/business/player/PlayerShip;J)V
 
-    goto :goto_105
+    goto :goto_109
 
     .line 346
-    :cond_13a
+    :cond_13e
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    if-eqz v0, :cond_16a
+    if-eqz v0, :cond_16e
 
     .line 347
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
@@ -6390,7 +6394,7 @@
 
     cmpg-float v0, v0, v6
 
-    if-gtz v0, :cond_187
+    if-gtz v0, :cond_18b
 
     const/4 v0, 0x0
 
@@ -6427,21 +6431,21 @@
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->log(Ljava/lang/String;)V
 
     .line 351
-    :cond_16a
-    :goto_16a
+    :cond_16e
+    :goto_16e
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->toLand:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_176
+    if-eqz v0, :cond_17a
 
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModCcef;->titanToLand:Z
 
-    if-eqz v0, :cond_1a1
+    if-eqz v0, :cond_1a5
 
-    :cond_176
+    :cond_17a
     sget v0, Lfr/testudo/spacecorsair/mod/ModCcef;->phase:I
 
     const/4 v1, 0x3
@@ -6463,12 +6467,12 @@
     goto/16 :goto_7
 
     .line 348
-    :cond_187
+    :cond_18b
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->removed:Z
 
-    if-eqz v0, :cond_19b
+    if-eqz v0, :cond_19f
 
     const/4 v0, 0x0
 
@@ -6484,18 +6488,18 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModCcef;->titanLife:F
 
-    goto :goto_16a
+    goto :goto_16e
 
     .line 349
-    :cond_19b
+    :cond_19f
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->immune(Lfr/testudo/spacecorsair/business/Element;)V
 
-    goto :goto_16a
+    goto :goto_16e
 
     .line 352
-    :cond_1a1
+    :cond_1a5
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCcef;->squad:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -6509,8 +6513,8 @@
     if-nez v0, :cond_7
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->win(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
-    :try_end_1b0
-    .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_1b0} :catch_16
+    :try_end_1b4
+    .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_1b4} :catch_16
 
     goto/16 :goto_7
 .end method

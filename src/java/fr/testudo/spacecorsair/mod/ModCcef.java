@@ -315,7 +315,7 @@ public final class ModCcef {
             Level lvl = ObjectRegistry.INSTANCE.game.currentLevel;
             if (lvl != lastLevel) { lastLevel = lvl; onLevel(lvl == null ? null : lvl.id); }
             test(ps);
-            if (phase == NONE && guestChase()) boost(ps);   // co-op guest: +10% turn while the host's chase runs
+            if (phase == NONE && !ps.isDocked && guestChase()) boost(ps);   // co-op guest: +10% turn while the host's chase runs
             if (phase == NONE || lvl == null) return;
             if (ps.isDocked || ObjectRegistry.INSTANCE.game.mapMode) return;
             if (phase == PENDING) {
