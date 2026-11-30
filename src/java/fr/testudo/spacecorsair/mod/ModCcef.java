@@ -111,6 +111,11 @@ public final class ModCcef {
         return kills >= EVADE_KILLS;
     }
 
+    /** Before the evasion starts: the kite band's far edge, kept within 80% of the visible radius (ModV35 on-screen spacing). */
+    public static float screenFar(float far, float view) {
+        return Math.min(far, view * 0.8f);
+    }
+
     /** Owner 2026-11-22 02:54: the hunt follows the player through up to 5 sectors (warp-out or gate), then loses the trail. */
     public static final int FOLLOW_SECTORS = 5;
 
@@ -172,6 +177,32 @@ public final class ModCcef {
     /** Chase running (countdown or squad on the field): player boosts, no regular police, no new traffic. */
     public static boolean chase() {
         return phase == WARP || phase == HUNT;
+    }
+
+    // ------------------------------------------------------------------ co-op guest (audit 2026-11-30: the guest got no chase boosts)
+    /** Guest phone: the host's chase flag from its latest frame, and when it arrived. */
+    private static volatile boolean hostChase;
+    private static volatile long hostChaseAt;
+
+    /** ModLan guest frame reader: the host says whether its CCEF chase runs. */
+    static void hostChase(boolean on) {
+        hostChase = on;
+        hostChaseAt = System.currentTimeMillis();
+    }
+
+    /** The host's flag counts while frames keep coming (a lost link drops the boost within 2 s). */
+    public static boolean guestFresh(boolean on, long at, long now) {
+        return on && now - at <= 2000;
+    }
+
+    /** Guest phone in a linked co-op game while the host runs a CCEF chase: the guest gets the same hidden player boosts. */
+    static boolean guestChase() {
+        return ON && ModLan.role == ModLan.GUEST && ModLan.connected && guestFresh(hostChase, hostChaseAt, System.currentTimeMillis());
+    }
+
+    /** Host: the flag sent to the guest with each frame (never in a duel). */
+    static boolean chaseForGuest() {
+        return ON && chase() && !ModLan.pvp;
     }
 
     /** The squad has landed in this sector: lockdown (warp +50%) and the radar signature. */
@@ -284,6 +315,7 @@ public final class ModCcef {
             Level lvl = ObjectRegistry.INSTANCE.game.currentLevel;
             if (lvl != lastLevel) { lastLevel = lvl; onLevel(lvl == null ? null : lvl.id); }
             test(ps);
+            if (phase == NONE && guestChase()) boost(ps);   // co-op guest: +10% turn while the host's chase runs
             if (phase == NONE || lvl == null) return;
             if (ps.isDocked || ObjectRegistry.INSTANCE.game.mapMode) return;
             if (phase == PENDING) {
@@ -535,7 +567,7 @@ public final class ModCcef {
 
     /** ModShield.rate: the player's shield recharges at the stock rate during the chase. Negative = not in a chase. */
     public static float shieldRate(float f) {
-        return chase() ? f * ModV34.levelShield() : -1f;
+        return chase() || guestChase() ? f * ModV34.levelShield() : -1f;   // co-op guest too (audit 2026-11-30)
     }
 
     /** ModTestMode.jumpTime: hyperdrive charge under the lockdown. */
@@ -677,8 +709,8 @@ public final class ModCcef {
 
     /**
      * Smali-hooked path (ModV35.ai, end of Ennemis.doPhysic): CCEF steering. True = handled (the stock police / on-screen
-     * layers are skipped). PR #6 range-band kiting tuned harder (band 55-80% of gun range, always on), sidesteps incoming
-     * player shots, and once the player has destroyed 2 CCEF ships, hit and run from just outside the visible screen
+     * layers are skipped). PR #6 range-band kiting tuned harder (band 55-80% of gun range, kept on the player's screen until
+     * the evasion starts), sidesteps incoming player shots, and once the player has destroyed 2 CCEF ships, hit and run from just outside the visible screen
      * (sniping from there when its guns reach).
      */
     public static boolean ai(Ennemis e, long j) {
@@ -697,6 +729,11 @@ public final class ModCcef {
                 s[1] -= j;
                 if (s[1] <= 0) { s[0] = s[0] == 0 ? 1 : 0; s[1] = s[0] == 1 ? 2500 : 3000 + (float) (Math.random() * 2000); }
                 if (out > 0 && s[0] == 0) { near = out; far = out * 1.2f; }   // out of sight, then a fast run in to fire
+            } else if (onPlayer) {
+                // owner 01:02: before 2 kills CCEF "fights normally": the kite band stays on the player's screen (the
+                // 2026-11-18 on-screen spacing of every other enemy), so no CCEF hull sits out of view yet
+                far = screenFar(far, ModView.radius());
+                near = Math.min(near, far * 0.7f);
             }
             ModTitanAI.rangePoint(goal, e.position, tg.position, near, far);
             // orbit: slide the band point sideways so it never sits still in the player's line of fire

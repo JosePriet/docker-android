@@ -29,7 +29,9 @@ public final class VCCEF {
         ok(ModCcef.REWARD_CREDITS == 10000000 && ModCcef.REWARD_NEUTRAL_CORES == 10 && ModCcef.REWARD_FACTION_CORES == 2 && ModCcef.REWARD_ALIEN == 20, "kill rewards");
         ok(near(ModCcef.hideRadius(1000, 100, 1200), 1200f), "hides just past the default view");
         ok(ModCcef.hideRadius(4000, 100, 1200) == 0, "a titan's wide view: small ship stays in sight");
+        ok(near(ModCcef.screenFar(1200, 1000), 800f) && near(ModCcef.screenFar(600, 1000), 600f), "before 2 kills: kite band within 80% of the visible radius");
         ok(!ModCcef.chase(), "no chase at rest");
+        ok(ModCcef.guestFresh(true, 1000, 2500) && !ModCcef.guestFresh(true, 1000, 3001) && !ModCcef.guestFresh(false, 1000, 1500), "co-op guest boost: host chase flag, 2 s fresh");
         System.out.println("VCCEF VALUES-OK (" + n + ")");
     }
 }
