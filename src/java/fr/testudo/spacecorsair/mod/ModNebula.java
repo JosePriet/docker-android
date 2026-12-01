@@ -58,9 +58,11 @@ public final class ModNebula {
         int cells = (x1 - x0 + 1) * (y1 - y0 + 1);
         float fade = cells > 16 ? 16f / cells : 1f;
         if (fade < 0.15f) return;
-        int cx = (int) Math.floor(lx / T), cy = (int) Math.floor(ly / T);
-        x0 = Math.max(x0, cx - 1); x1 = Math.min(x1, cx + 2);
-        y0 = Math.max(y0, cy - 1); y1 = Math.min(y1, cy + 2);
+        if (cells > 16) {   // the 4x4 cells nearest the camera, centred
+            int cx = Math.round(lx / T) - 2, cy = Math.round(ly / T) - 2;
+            x0 = Math.max(x0, cx); x1 = Math.min(x1, cx + 3);
+            y0 = Math.max(y0, cy); y1 = Math.min(y1, cy + 3);
+        }
         for (int ix = x0; ix <= x1; ix++) {
             for (int iy = y0; iy <= y1; iy++) {
                 int h = hash(ix, iy, L);

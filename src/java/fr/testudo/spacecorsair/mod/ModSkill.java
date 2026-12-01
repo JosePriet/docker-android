@@ -106,13 +106,15 @@ public final class ModSkill {
 
     /** Per skill: uptime when it is ready again; a hull swap cannot reset a running cooldown. */
     private static final long[] readyAt = new long[3];
+    private static long errAt;
 
     /** Mod.tick, every frame after ModTitan.tick. Own try: a skill fault never skips the anchor/Hornet ticks after it. */
     static void tick(PlayerShip ps, long j) {
         try {
             tick0(ps, j);
         } catch (Throwable t) {
-            ModDev.ev("skill", "tick error " + t);
+            long now = SystemClock.uptimeMillis();
+            if (now - errAt > 5000) { errAt = now; ModDev.ev("skill", "tick error " + t); }
             if (state == TELE) { state = COOL; timer = COOL_MS[Math.max(0, owner)]; coolTotal = timer; }
         }
     }
