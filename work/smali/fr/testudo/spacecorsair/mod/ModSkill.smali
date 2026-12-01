@@ -578,7 +578,7 @@
 
     if-nez v0, :cond_11
 
-    .line 771
+    .line 774
     :cond_10
     :goto_10
     return-void
@@ -652,33 +652,42 @@
 
     invoke-direct {v3, v2, v2, v4}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 750
-    const/high16 v2, 0x42d80000    # 108.0f
+    .line 752
+    const/high16 v2, 0x41c00000    # 24.0f
+
+    mul-float/2addr v2, v0
+
+    float-to-int v2, v2
+
+    iput v2, v3, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    .line 753
+    const/high16 v2, 0x43960000    # 300.0f
 
     mul-float/2addr v0, v2
 
     float-to-int v0, v0
 
-    iput v0, v3, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+    iput v0, v3, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 751
+    .line 754
     invoke-virtual {p0, v1, v3}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 752
+    .line 755
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSkill;->btn:Ljava/lang/ref/WeakReference;
 
-    .line 753
+    .line 756
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSkill;->uiAct:Ljava/lang/ref/WeakReference;
 
-    .line 754
+    .line 757
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -687,19 +696,19 @@
 
     invoke-direct {v0, v2}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 755
+    .line 758
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModSkill$2;
 
     invoke-direct {v2, p0, v1, v0}, Lfr/testudo/spacecorsair/mod/ModSkill$2;-><init>(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;Landroid/os/Handler;)V
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_78
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_78} :catch_79
+    :try_end_7e
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_7e} :catch_7f
 
     goto :goto_10
 
-    .line 768
-    :catch_79
+    .line 771
+    :catch_7f
     move-exception v0
 
     goto :goto_10
@@ -2859,7 +2868,7 @@
 
     const/4 v4, 0x0
 
-    .line 881
+    .line 884
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
     move-result v0
@@ -2878,12 +2887,12 @@
 
     move-result-object v0
 
-    .line 885
+    .line 888
     :cond_15
     :goto_15
     return-object v0
 
-    .line 882
+    .line 885
     :cond_16
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
@@ -2901,7 +2910,7 @@
 
     move-result-object v0
 
-    .line 883
+    .line 886
     const-string v1, ".0"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -2920,7 +2929,7 @@
 
     move-result-object v0
 
-    .line 884
+    .line 887
     :cond_38
     mul-float v1, p0, v5
 
@@ -2960,7 +2969,7 @@
 
     move-result-object v0
 
-    .line 885
+    .line 888
     :cond_5d
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
@@ -6008,7 +6017,7 @@
     .registers 3
 
     .prologue
-    .line 877
+    .line 880
     rem-int/lit16 v0, p0, 0x3e8
 
     if-nez v0, :cond_b
@@ -6339,10 +6348,10 @@
 
     const/4 v3, 0x2
 
-    .line 861
+    .line 864
     if-nez p0, :cond_4c
 
-    .line 862
+    .line 865
     const-string v0, "<b>Overload Burst</b> (skill button): a {0} s charge, then a ring blast {1} wide around the ship: it destroys enemy shots and missiles inside it, deals {2} s of your laser damage to every enemy in it (titans, flagships, capitals and bosses take at most {3}% of their hull), silences their guns for {4} s and throws light ships back. Cooldown: {5} s."
 
     const/4 v1, 0x6
@@ -6353,7 +6362,7 @@
 
     aget v2, v2, p0
 
-    .line 863
+    .line 866
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModSkill;->sec(I)Ljava/lang/String;
 
     move-result-object v2
@@ -6410,20 +6419,20 @@
 
     aput-object v3, v1, v2
 
-    .line 862
+    .line 865
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLang;->fmt(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 873
+    .line 876
     :goto_4b
     return-object v0
 
-    .line 865
+    .line 868
     :cond_4c
     if-ne p0, v4, :cond_9a
 
-    .line 866
+    .line 869
     const-string v0, "<b>Lock-On Barrage</b> (skill button): paints up to {0} enemies within {1} over {2} s, then fires {3} homing missiles at each. Each missile deals {4}x your missile damage (titans, flagships, capitals and bosses take at most {5}% of their hull per missile). Cooldown: {6} s."
 
     const/4 v1, 0x7
@@ -6432,7 +6441,7 @@
 
     const/4 v2, 0x6
 
-    .line 867
+    .line 870
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -6499,18 +6508,18 @@
 
     aput-object v3, v1, v2
 
-    .line 866
+    .line 869
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLang;->fmt(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     goto :goto_4b
 
-    .line 869
+    .line 872
     :cond_9a
     if-ne p0, v3, :cond_df
 
-    .line 870
+    .line 873
     const-string v0, "<b>Bulwark Field</b> (skill button): after a {0} s deploy, places a shield dome {1} wide for {2} s. While your ship stays inside it, enemy hits deal {3}% less damage. Cooldown: {4} s."
 
     const/4 v1, 0x5
@@ -6521,7 +6530,7 @@
 
     aget v2, v2, p0
 
-    .line 871
+    .line 874
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModSkill;->sec(I)Ljava/lang/String;
 
     move-result-object v2
@@ -6572,14 +6581,14 @@
 
     aput-object v2, v1, v7
 
-    .line 870
+    .line 873
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLang;->fmt(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     goto/16 :goto_4b
 
-    .line 873
+    .line 876
     :cond_df
     const-string v0, ""
 

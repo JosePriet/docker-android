@@ -747,7 +747,10 @@ public final class ModSkill {
             });
             int s = (int) (62 * d);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-            lp.bottomMargin = (int) (108 * d);   // above the DOOMSDAY button (64 dp)
+            // bottom row, 150 dp right of centre: clear of the hull (screen centre), the DOOMSDAY button and the fire stick
+            // (emulator run sc-vfx6: at 108 dp above centre it sat on the player's hull)
+            lp.bottomMargin = (int) (24 * d);
+            lp.leftMargin = (int) (300 * d);   // CENTER_HORIZONTAL offsets by half the margin
             act.addContentView(bt, lp);
             btn = new java.lang.ref.WeakReference<SkillButton>(bt);
             uiAct = new java.lang.ref.WeakReference<Activity>(act);
