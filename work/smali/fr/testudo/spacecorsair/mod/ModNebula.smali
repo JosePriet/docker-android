@@ -132,8 +132,8 @@
     .line 19
     :array_64
     .array-data 4
-        0x3e4ccccd    # 0.2f
-        0x3df5c28f    # 0.12f
+        0x3e851eb8    # 0.26f
+        0x3e3851ec    # 0.18f
     .end array-data
 
     .line 22
@@ -187,7 +187,7 @@
     .registers 2
 
     .prologue
-    .line 84
+    .line 86
     sget v0, Lfr/testudo/spacecorsair/mod/ModNebula;->levelHash:I
 
     const v1, 0x7fffffff
@@ -325,7 +325,7 @@
     .registers 5
 
     .prologue
-    .line 88
+    .line 90
     sget v0, Lfr/testudo/spacecorsair/mod/ModNebula;->levelHash:I
 
     const v1, 0x466f45d
@@ -346,22 +346,22 @@
 
     xor-int/2addr v0, v1
 
-    .line 89
+    .line 91
     ushr-int/lit8 v1, v0, 0xd
 
     xor-int/2addr v0, v1
 
-    .line 90
+    .line 92
     const v1, 0x5bd1e995
 
     mul-int/2addr v0, v1
 
-    .line 91
+    .line 93
     ushr-int/lit8 v1, v0, 0xf
 
     xor-int/2addr v0, v1
 
-    .line 92
+    .line 94
     return v0
 .end method
 
@@ -501,7 +501,7 @@
 
     if-gez v8, :cond_74
 
-    .line 81
+    .line 83
     :cond_6e
     return-void
 
@@ -517,7 +517,7 @@
     :cond_74
     const/16 v8, 0x10
 
-    if-le v9, v8, :cond_195
+    if-le v9, v8, :cond_1a4
 
     .line 62
     div-float v8, v23, v21
@@ -581,7 +581,7 @@
     :goto_ab
     move/from16 v0, v18
 
-    if-gt v0, v15, :cond_18f
+    if-gt v0, v15, :cond_19e
 
     .line 68
     move/from16 v0, v19
@@ -738,7 +738,7 @@
 
     and-int/lit8 v4, v4, 0x1
 
-    if-nez v4, :cond_184
+    if-nez v4, :cond_182
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->base()I
 
@@ -806,19 +806,19 @@
 
     mul-float v7, v22, v4
 
-    .line 78
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModNebula;->TEX:[Ljava/lang/String;
+    .line 79
+    sget-object v10, Lfr/testudo/spacecorsair/mod/ModNebula;->TEX:[Ljava/lang/String;
 
-    ushr-int/lit8 v8, v8, 0x10
+    if-nez p0, :cond_18d
 
-    const v10, 0xffff
+    ushr-int/lit8 v4, v8, 0x10
 
-    and-int/2addr v8, v10
+    and-int/lit8 v4, v4, 0x1
 
-    rem-int/lit8 v8, v8, 0x3
+    :goto_170
+    aget-object v4, v10, v4
 
-    aget-object v4, v4, v8
-
+    .line 80
     const/4 v8, 0x0
 
     aget v10, v12, v8
@@ -840,7 +840,7 @@
     goto/16 :goto_be
 
     .line 74
-    :cond_184
+    :cond_182
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->base()I
 
     move-result v4
@@ -855,15 +855,41 @@
 
     goto :goto_133
 
+    .line 79
+    :cond_18d
+    ushr-int/lit8 v4, v8, 0x10
+
+    and-int/lit8 v11, v4, 0x1
+
+    ushr-int/lit8 v4, v8, 0x11
+
+    and-int/lit8 v4, v4, 0x3
+
+    if-nez v4, :cond_19c
+
+    const/4 v4, 0x1
+
+    :goto_198
+    mul-int/2addr v4, v11
+
+    rsub-int/lit8 v4, v4, 0x2
+
+    goto :goto_170
+
+    :cond_19c
+    const/4 v4, 0x0
+
+    goto :goto_198
+
     .line 66
-    :cond_18f
+    :cond_19e
     add-int/lit8 v7, v19, 0x1
 
     move/from16 v19, v7
 
     goto/16 :goto_a3
 
-    :cond_195
+    :cond_1a4
     move v15, v4
 
     move/from16 v16, v5

@@ -265,6 +265,11 @@ public final class ModSkill {
         return e instanceof Ennemis && ModV35.enemyClass((Ennemis) e) >= ModShips.CAPITAL;
     }
 
+    /** Gemini skill art (2026-12-01) is on the GPU; else the older stand-in is drawn. */
+    private static boolean art(String n) {
+        return ModArt.ready(n) != null;
+    }
+
     private static float radiusOf(Element e) {
         try {
             Vector2 d = e.getPhysicDimension();
@@ -315,6 +320,7 @@ public final class ModSkill {
         ModVfx.particleRing("fx_ring_blast", x, y, sz * 0.4f, R * 2, 520, c, 0.95f);
         ModVfx.particleRing("fx_ring_streak", x, y, sz * 0.3f, R * 2.2f, 420, new float[]{1, 0.9f, 0.7f}, 0.7f);
         ModFx.part("fx_glow", x, y, 0, 0, 260, sz, R * 1.2f, c[0], c[1], c[2], 0.55f, true, true);
+        ModFx.part("fx_skill_surge", x, y, 0, 0, 360, sz * 0.8f, R * 1.5f, 1.0f, 0.85f, 0.6f, 0.9f, true, true);   // Gemini lightning burst
         for (int i = 0; i < 18; i++) {
             float an = (float) (Math.random() * Math.PI * 2), sp = ModFx.rnd(1500, 3200);
             ModFx.part("fx_spark", x, y, (float) Math.cos(an) * sp, (float) Math.sin(an) * sp, 420, 30, 8, 1.0f, 0.8f, 0.45f, 1.0f, true, true);
@@ -473,7 +479,7 @@ public final class ModSkill {
         float dx = target.position.x - domeX, dy = target.position.y - domeY;
         if (dx * dx + dy * dy > domeR * domeR) return dmg;
         if (p != null) {
-            ModFx.part("vfx_shield_hit", p.position.x, p.position.y, 0, 0, 220, 80, 200, COL[BULWARK][0], COL[BULWARK][1], COL[BULWARK][2], 0.8f, true, true);
+            ModFx.part(art("fx_skill_shield_hit") ? "fx_skill_shield_hit" : "vfx_shield_hit", p.position.x, p.position.y, 0, 0, 220, 80, 200, COL[BULWARK][0], COL[BULWARK][1], COL[BULWARK][2], 0.8f, true, true);
         }
         return dmg * BULWARK_TAKEN;
     }
@@ -501,6 +507,9 @@ public final class ModSkill {
                 String ring = ModArt.ready("fx_ring_double") != null ? "fx_ring_double" : "fx_ring";
                 ModFx.spr(ring, ps.position.x, ps.position.y, R * 2 * (1 - 0.7f * f), R * 2 * (1 - 0.7f * f), (t / 6.0f) % 360, c[0], c[1], c[2], 0.35f + 0.5f * f, true);
                 ModFx.spr("fx_core", ps.position.x, ps.position.y, sz * (0.4f + 0.8f * f), sz * (0.4f + 0.8f * f), 0, 1, 0.9f, 0.7f, 0.5f + 0.5f * f, true);
+                // Gemini charge streaks pull in over the telegraph
+                float cs = R * 2 * (1 - 0.75f * f);
+                ModFx.spr("fx_skill_charge", ps.position.x, ps.position.y, cs, cs, -(t / 8.0f) % 360, c[0], c[1], c[2], 0.35f + 0.5f * f, true);
                 if (Math.random() < 0.7) {
                     float an = (float) (Math.random() * Math.PI * 2), r0 = R * ModFx.rnd(0.6f, 1.0f);
                     float px = ps.position.x + (float) Math.cos(an) * r0, py = ps.position.y + (float) Math.sin(an) * r0;
@@ -518,12 +527,14 @@ public final class ModSkill {
                     float lockA = Math.min(1, (f - when) * 6);
                     float rs = Math.max(160, radiusOf(e) * 2.8f) * (1.6f - 0.6f * lockA);
                     ModFx.spr("fx_ring", e.position.x, e.position.y, rs, rs, (t / 4.0f) % 360, c[0], c[1], c[2], 0.9f * lockA, true);
-                    ModFx.spr("fx_plus", e.position.x, e.position.y, rs * 0.7f, rs * 0.7f, 45, 1, 0.9f, 0.85f, 0.8f * lockA, true);
-                    ModFx.line(ps.position.x, ps.position.y, e.position.x, e.position.y, c[0], c[1], c[2], 0.35f * lockA);
+                    if (art("fx_skill_lockon")) ModFx.spr("fx_skill_lockon", e.position.x, e.position.y, rs * 0.9f, rs * 0.9f, 0, 1, 0.9f, 0.85f, 0.9f * lockA, true);
+                    else ModFx.spr("fx_plus", e.position.x, e.position.y, rs * 0.7f, rs * 0.7f, 45, 1, 0.9f, 0.85f, 0.8f * lockA, true);
+                    if (art("fx_skill_telegraph_strip")) ModFx.strip("fx_skill_telegraph_strip", e.position.x, e.position.y, ps.position.x, ps.position.y, 70, c[0], c[1], c[2], 0.6f * lockA, true);
+                    else ModFx.line(ps.position.x, ps.position.y, e.position.x, e.position.y, c[0], c[1], c[2], 0.35f * lockA);
                 }
             } else {
                 float R = Math.max(BULWARK_RADIUS, sz * 1.6f);
-                ModFx.spr("fx_hex", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, (t / 30.0f) % 360, c[0], c[1], c[2], 0.25f + 0.3f * f, true);
+                ModFx.spr(art("fx_skill_shield_dome") ? "fx_skill_shield_dome" : "fx_hex", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, (t / 30.0f) % 360, c[0], c[1], c[2], 0.25f + 0.3f * f, true);
                 ModFx.spr("fx_ring", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, 0, c[0], c[1], c[2], 0.6f, true);
             }
         }
@@ -535,6 +546,7 @@ public final class ModSkill {
                     if (e.removed) continue;
                     float rs = Math.max(160, radiusOf(e) * 2.8f);
                     ModFx.spr("fx_ring", e.position.x, e.position.y, rs, rs, (t / 4.0f) % 360, c[0], c[1], c[2], 0.5f, true);
+                    ModFx.spr("fx_skill_lockon", e.position.x, e.position.y, rs * 0.9f, rs * 0.9f, 0, 1, 0.9f, 0.85f, 0.55f, true);
                 }
             }
             for (int i = 0; i < MN; i++) {
@@ -552,7 +564,8 @@ public final class ModSkill {
             float pulse = 0.5f + 0.5f * (float) Math.sin(t / 260.0d);
             float d = domeR * 2;
             ModFx.spr("vfx_shield_bubble", domeX, domeY, d, d, 0, c[0], c[1], c[2], (0.28f + 0.08f * pulse) * fade, true);
-            ModFx.spr("fx_hex", domeX, domeY, d * 0.98f, d * 0.98f, (t / 90.0f) % 360, c[0], c[1], c[2], (0.12f + 0.06f * pulse) * fade, true);
+            if (art("fx_skill_shield_dome")) ModFx.spr("fx_skill_shield_dome", domeX, domeY, d, d, (t / 90.0f) % 360, c[0], c[1], c[2], (0.30f + 0.10f * pulse) * fade, true);
+            else ModFx.spr("fx_hex", domeX, domeY, d * 0.98f, d * 0.98f, (t / 90.0f) % 360, c[0], c[1], c[2], (0.12f + 0.06f * pulse) * fade, true);
             String rim = ModArt.ready("fx_ring_double") != null ? "fx_ring_double" : "fx_ring";
             ModFx.spr(rim, domeX, domeY, d * 1.02f, d * 1.02f, -(t / 70.0f) % 360, c[0], c[1], c[2], 0.5f * fade, true);
             if (life < 0.2f && (t / 120) % 2 == 0) ModFx.spr("fx_ring", domeX, domeY, d, d, 0, 1, 1, 1, 0.3f * fade, true);   // about to drop

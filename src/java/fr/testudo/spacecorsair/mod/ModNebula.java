@@ -9,14 +9,14 @@ import fr.testudo.spacecorsair.engine.Vector2;
  * with haze in front of it. Tint per sector (from the level name), cloud placement fixed per sector (hashed grid).
  * High: both layers; Medium: the far layer; Low: none. Queued from ModLive.frame, before every ship, so they sit under
  * all elements. Cost is additive fill: each layer covers about 1.3 screens at most.
- * Art: bg_nebula_1..3 are procedural placeholders (Claude 2026-11-30) until Gemini nebula layers ship under the same names.
+ * Art: bg_nebula_1 far/diffuse, 2 mid/filaments, 3 near/wisps (Gemini 2026-12-01, greyscale additive, edges 0).
  */
 public final class ModNebula {
     private ModNebula() {}
 
     static final float[] PARALLAX = {0.15f, 0.35f};   // far, near
     static final float[] TILE = {6000f, 4200f};       // grid spacing in layer space
-    static final float[] ALPHA = {0.20f, 0.12f};
+    static final float[] ALPHA = {0.26f, 0.18f};
     static final float SIZE = 1.25f;                  // cloud sprite = this x the spacing (soft edges overlap)
     static final String[] TEX = {"bg_nebula_1", "bg_nebula_2", "bg_nebula_3"};
     private static final float[][] PALETTE = {
@@ -75,7 +75,9 @@ public final class ModNebula {
                 float rot = ((h >>> 20) & 511) * (360f / 512f);
                 float a = fade * ALPHA[L] * (0.7f + 0.3f * (((h >>> 24) & 15) / 15.0f));
                 float s = S * (0.85f + 0.3f * (((h >>> 28) & 7) / 7.0f));
-                ModFx.spr(TEX[((h >>> 16) & 0xFFFF) % 3], wx, wy, s, s, rot, c[0], c[1], c[2], a, true);
+                // far layer: diffuse cloud or filaments; near layer: wisps or filaments (Gemini README 2026-12-01)
+                String tex = TEX[L == 0 ? ((h >>> 16) & 1) : 2 - ((h >>> 16) & 1) * (((h >>> 17) & 3) == 0 ? 1 : 0)];
+                ModFx.spr(tex, wx, wy, s, s, rot, c[0], c[1], c[2], a, true);
             }
         }
     }
