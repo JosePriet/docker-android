@@ -1,6 +1,6 @@
 # Space Corsair mod: working rules
 
-Mechanical rules are enforced by hooks (`.claude/hooks/sc_hooks.py`; active in every project thread via `/mnt/project-files/claude-hooks/`): no binaries or whole reads of files >256 KB, build output and long diffs trimmed to a log, keys never in git, release.sh needs `audits/<ver>-*changes.md` + `<ver>-*directive-audit.md`, smali patches never re-run, lossless WebP only, release.sh / wrangler deploy need the owner's word, DEV APK never released, `releases` pushes need release/VERSION + update-channel seq bumps, no deletes in the owner's Downloads, inline sed -i/python file rewrites blocked (use Edit), two-agent reminder on big code changes, long-thread nudge. A blocked call says why; `SC_HOOK_OK=1 <cmd>` passes the soft ones when the exception is legitimate.
+Mechanical rules are enforced by hooks (`.claude/hooks/sc_hooks.py`; active in every project thread via `/mnt/project-files/claude-hooks/`): no binaries or whole reads of files >256 KB, build output and long diffs trimmed to a log, keys never in git, every publish path (release.sh, any push to `releases` that changes release/VERSION) needs `audits/<ver>-*changes.md`, `<ver>-*two-agent-check.md` and `<ver>-*directive-audit.md` naming the APK's SHA-256 (no bypass; `-test` versions exempt), `gh release`/API/MCP writes to releases blocked, smali patches never re-run, lossless WebP only, publishing / wrangler deploy need the owner's word, DEV APK never released, `releases` pushes need release/VERSION + update-channel seq bumps, subagents must name a model, no deletes in the owner's Downloads, inline sed -i/python file rewrites blocked (use Edit), two-agent reminder on big code changes, long-thread alert (90 active minutes or 3 MB; logged to `/mnt/project-files/claude-hooks/alerts/long-threads.md`). Tests: `python3 .claude/hooks/test_sc_hooks.py`. A blocked call says why; `SC_HOOK_OK=1 <cmd>` passes the soft ones when the exception is legitimate.
 
 ## Project
 Android game mod (Space Corsair 1.5.1). Java mod code is compiled, dexed and merged into the patched game smali, then the APK is rebuilt and signed.
@@ -25,7 +25,7 @@ Android game mod (Space Corsair 1.5.1). Java mod code is compiled, dexed and mer
 ## Commands
 - Build + checks: `MODVER_NAME=v45 bash scripts/check.sh 52` (build number, shown name). Runs `build.sh` (javac, dex, smali, JVM `-Xverify:all` tests V17 V30 V34 V35 V37W V42 V44S V49 ..., Spanish locale, version stamp, signing); prints PASS/FAIL; log `out/build-v<version>.log`; exit code preserved.
 - Emulator test: APK to `tests/apks/space-corsair.apk` on branch `emulator-tests`, set the matrix tag, push; results on `emulator-results`. Free-tier minutes: batch fixes, one run per update.
-- Release: `scripts/release.sh v<version> <apk> "<notes>"` (needs a worktree of `releases`), then bump `release/VERSION`.
+- Release: `scripts/release.sh v<version> <apk> "<notes>"` (needs a worktree of `releases`), then bump `release/VERSION`. Before it: final two-agent check (`audits/<ver>-*two-agent-check.md`) and the directive audit done on that exact APK, with its `sha256sum` in `audits/<ver>-*directive-audit.md`; the hooks refuse both steps otherwise.
 
 ## Working rules
 - Start with the relevant files; grep before reading; widen only when needed or asked.

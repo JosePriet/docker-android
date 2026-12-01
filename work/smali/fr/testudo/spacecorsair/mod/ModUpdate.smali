@@ -32,6 +32,17 @@
 
 .field private static volatile busy:Z
 
+.field private static front:Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ref/WeakReference",
+            "<",
+            "Landroid/app/Activity;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static volatile last:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
 
 .field private static menuLabel:Landroid/widget/TextView;
@@ -80,22 +91,22 @@
     return-object v0
 .end method
 
-.method static synthetic access$100(Ljava/lang/String;)V
+.method static synthetic access$100(Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
     .registers 1
 
     .prologue
     .line 60
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->toast(Ljava/lang/String;)V
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->prompt(Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
 
     return-void
 .end method
 
-.method static synthetic access$1000(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
-    .registers 2
+.method static synthetic access$1000(Landroid/app/Activity;)V
+    .registers 1
 
     .prologue
     .line 60
-    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->work(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->restart(Landroid/app/Activity;)V
 
     return-void
 .end method
@@ -130,7 +141,17 @@
     return-void
 .end method
 
-.method static synthetic access$300(Ljava/lang/String;)V
+.method static synthetic access$300(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
+    .registers 2
+
+    .prologue
+    .line 60
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->work(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
+
+    return-void
+.end method
+
+.method static synthetic access$400(Ljava/lang/String;)V
     .registers 1
 
     .prologue
@@ -140,7 +161,7 @@
     return-void
 .end method
 
-.method static synthetic access$400(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
+.method static synthetic access$500(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
     .registers 3
 
     .prologue
@@ -150,7 +171,7 @@
     return-void
 .end method
 
-.method static synthetic access$502(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+.method static synthetic access$602(Ljava/lang/Runnable;)Ljava/lang/Runnable;
     .registers 1
 
     .prologue
@@ -160,7 +181,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$602(Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$702(Ljava/lang/String;)Ljava/lang/String;
     .registers 1
 
     .prologue
@@ -170,7 +191,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$702(Z)Z
+.method static synthetic access$802(Z)Z
     .registers 1
 
     .prologue
@@ -180,22 +201,12 @@
     return p0
 .end method
 
-.method static synthetic access$800()V
+.method static synthetic access$900()V
     .registers 0
 
     .prologue
     .line 60
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
-
-    return-void
-.end method
-
-.method static synthetic access$900(Landroid/app/Activity;)V
-    .registers 1
-
-    .prologue
-    .line 60
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->restart(Landroid/app/Activity;)V
 
     return-void
 .end method
@@ -701,15 +712,15 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 655
+    .line 700
     const-string v4, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
-    .line 656
+    .line 701
     new-instance v5, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v5}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 658
+    .line 703
     invoke-virtual {p0}, Ljava/lang/String;->toCharArray()[C
 
     move-result-object v6
@@ -727,22 +738,22 @@
 
     aget-char v3, v6, v2
 
-    .line 659
+    .line 704
     invoke-virtual {v4, v3}, Ljava/lang/String;->indexOf(I)I
 
     move-result v3
 
-    .line 660
+    .line 705
     if-gez v3, :cond_1d
 
-    .line 658
+    .line 703
     :cond_1a
     :goto_1a
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_10
 
-    .line 661
+    .line 706
     :cond_1d
     shl-int/lit8 v1, v1, 0x6
 
@@ -750,7 +761,7 @@
 
     add-int/lit8 v0, v0, 0x6
 
-    .line 662
+    .line 707
     const/16 v3, 0x8
 
     if-lt v0, v3, :cond_1a
@@ -765,7 +776,7 @@
 
     goto :goto_1a
 
-    .line 664
+    .line 709
     :cond_30
     invoke-virtual {v5}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
@@ -836,18 +847,18 @@
     .registers 7
 
     .prologue
-    .line 613
+    .line 658
     new-instance v0, Landroid/widget/Button;
 
     invoke-direct {v0, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    .line 614
+    .line 659
     invoke-virtual {v0, p1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 615
+    .line 660
     invoke-virtual {v0, p2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 616
+    .line 661
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -858,7 +869,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 617
+    .line 662
     return-object v0
 .end method
 
@@ -948,10 +959,10 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 313
+    .line 357
     move v2, v1
 
-    .line 314
+    .line 358
     :goto_2
     :try_start_2
     invoke-static/range {p0 .. p5}, Lfr/testudo/spacecorsair/mod/ModUpdate;->download1(Ljava/lang/String;Ljava/io/File;JLjava/lang/String;Lfr/testudo/spacecorsair/mod/ModUpdate$Progress;)V
@@ -960,11 +971,11 @@
 
     return-void
 
-    .line 315
+    .line 359
     :catch_6
     move-exception v3
 
-    .line 316
+    .line 360
     new-instance v4, Ljava/io/File;
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -991,7 +1002,7 @@
 
     invoke-direct {v4, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 317
+    .line 361
     invoke-virtual {v4}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -1018,7 +1029,7 @@
 
     move v0, v1
 
-    .line 318
+    .line 362
     :goto_3c
     const-string v5, "update"
 
@@ -1066,7 +1077,7 @@
 
     invoke-static {v5, v4}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 319
+    .line 363
     const/4 v4, 0x6
 
     if-ge v2, v4, :cond_81
@@ -1089,7 +1100,7 @@
 
     if-eqz v3, :cond_8f
 
-    .line 320
+    .line 364
     :cond_81
     new-instance v0, Ljava/io/IOException;
 
@@ -1103,13 +1114,13 @@
 
     throw v0
 
-    .line 317
+    .line 361
     :cond_8d
     const/4 v0, 0x0
 
     goto :goto_3c
 
-    .line 322
+    .line 366
     :cond_8f
     if-nez v0, :cond_98
 
@@ -1121,7 +1132,7 @@
 
     invoke-static {v4, v5}, Ljava/lang/Thread;->sleep(J)V
 
-    .line 313
+    .line 357
     :cond_98
     add-int/lit8 v0, v2, 0x1
 
@@ -1139,7 +1150,7 @@
     .end annotation
 
     .prologue
-    .line 328
+    .line 372
     new-instance v10, Ljava/io/File;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1166,7 +1177,7 @@
 
     invoke-direct {v10, v4}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 329
+    .line 373
     invoke-virtual {v10}, Ljava/io/File;->isFile()Z
 
     move-result v4
@@ -1177,7 +1188,7 @@
 
     move-result-wide v4
 
-    .line 330
+    .line 374
     :goto_26
     cmp-long v6, v4, p2
 
@@ -1187,7 +1198,7 @@
 
     const-wide/16 v4, 0x0
 
-    .line 331
+    .line 375
     :cond_2f
     move-object/from16 v0, p0
 
@@ -1195,7 +1206,7 @@
 
     move-result-object v11
 
-    .line 332
+    .line 376
     invoke-virtual {v11}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v6
@@ -1212,35 +1223,35 @@
 
     const/4 v6, 0x1
 
-    .line 333
+    .line 377
     :goto_44
     if-nez v6, :cond_48
 
     const-wide/16 v4, 0x0
 
-    .line 334
+    .line 378
     :cond_48
     invoke-virtual {v11}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v12
 
-    .line 335
+    .line 379
     new-instance v13, Ljava/io/FileOutputStream;
 
     invoke-direct {v13, v10, v6}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
 
-    .line 337
+    .line 381
     const/high16 v6, 0x10000
 
     :try_start_53
     new-array v14, v6, [B
 
-    .line 338
+    .line 382
     const-wide/16 v6, 0x0
 
     move-wide v8, v4
 
-    .line 339
+    .line 383
     :goto_58
     invoke-virtual {v12, v14}, Ljava/io/InputStream;->read([B)I
 
@@ -1248,7 +1259,7 @@
 
     if-lez v4, :cond_95
 
-    .line 340
+    .line 384
     const/4 v5, 0x0
 
     invoke-virtual {v13, v14, v5, v4}, Ljava/io/OutputStream;->write([BII)V
@@ -1257,7 +1268,7 @@
 
     add-long/2addr v4, v8
 
-    .line 341
+    .line 385
     cmp-long v8, v4, p2
 
     if-lez v8, :cond_80
@@ -1272,7 +1283,7 @@
     :try_end_70
     .catchall {:try_start_53 .. :try_end_70} :catchall_70
 
-    .line 344
+    .line 388
     :catchall_70
     move-exception v4
 
@@ -1284,19 +1295,19 @@
 
     throw v4
 
-    .line 329
+    .line 373
     :cond_7b
     const-wide/16 v4, 0x0
 
     goto :goto_26
 
-    .line 332
+    .line 376
     :cond_7e
     const/4 v6, 0x0
 
     goto :goto_44
 
-    .line 342
+    .line 386
     :cond_80
     if-eqz p5, :cond_d9
 
@@ -1323,7 +1334,7 @@
 
     goto :goto_58
 
-    .line 344
+    .line 388
     :cond_95
     invoke-virtual {v13}, Ljava/io/OutputStream;->close()V
 
@@ -1331,7 +1342,7 @@
 
     invoke-virtual {v11}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 345
+    .line 389
     invoke-virtual {v10}, Ljava/io/File;->length()J
 
     move-result-wide v4
@@ -1348,7 +1359,7 @@
 
     throw v4
 
-    .line 346
+    .line 390
     :cond_ae
     invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModContent;->sha256(Ljava/io/File;)Ljava/lang/String;
 
@@ -1372,11 +1383,11 @@
 
     throw v4
 
-    .line 347
+    .line 391
     :cond_c5
     invoke-virtual/range {p1 .. p1}, Ljava/io/File;->delete()Z
 
-    .line 348
+    .line 392
     move-object/from16 v0, p1
 
     invoke-virtual {v10, v0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
@@ -1393,7 +1404,7 @@
 
     throw v4
 
-    .line 349
+    .line 393
     :cond_d8
     return-void
 
@@ -1409,7 +1420,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 352
+    .line 396
     :try_start_1
     invoke-virtual {p0}, Ljava/io/File;->getUsableSpace()J
     :try_end_4
@@ -1767,23 +1778,23 @@
 
     const/16 v10, 0xa
 
-    .line 550
+    .line 595
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 551
+    .line 596
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v6
 
-    .line 552
+    .line 597
     sget-object v7, Lfr/testudo/spacecorsair/mod/ModUpdate;->last:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
 
-    .line 553
+    .line 598
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 554
+    .line 599
     const-string v0, "Game version"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1810,7 +1821,7 @@
 
     invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 555
+    .line 600
     const-string v0, "Content"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1837,7 +1848,7 @@
 
     invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 556
+    .line 601
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModUpdate;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -1848,7 +1859,7 @@
 
     move-result-wide v0
 
-    .line 557
+    .line 602
     cmp-long v3, v0, v4
 
     if-lez v3, :cond_91
@@ -1887,7 +1898,7 @@
 
     const/16 v8, 0x20
 
-    .line 558
+    .line 603
     invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v3
@@ -1910,7 +1921,7 @@
 
     invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 559
+    .line 604
     :cond_91
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
 
@@ -1932,16 +1943,16 @@
 
     invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 560
+    .line 605
     :cond_a6
     if-eqz v7, :cond_110
 
-    .line 561
+    .line 606
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
     move-result v3
 
-    .line 562
+    .line 607
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModUpdate;->myBuild(Landroid/content/Context;)I
 
     move-result v0
@@ -1968,7 +1979,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;
 
-    .line 563
+    .line 608
     if-eqz v3, :cond_ec
 
     iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->es:Ljava/lang/String;
@@ -1981,7 +1992,7 @@
 
     iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->es:Ljava/lang/String;
 
-    .line 564
+    .line 609
     :goto_d0
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
@@ -2011,13 +2022,13 @@
 
     goto :goto_b8
 
-    .line 563
+    .line 608
     :cond_ec
     iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->en:Ljava/lang/String;
 
     goto :goto_d0
 
-    .line 566
+    .line 611
     :cond_ef
     invoke-static {v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate;->gameUpdate(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)Z
 
@@ -2051,7 +2062,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 568
+    .line 613
     :cond_110
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -2063,7 +2074,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 569
+    .line 614
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->busy:Z
 
     if-eqz v0, :cond_12d
@@ -2080,11 +2091,11 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 602
+    .line 647
     :goto_12c
     return-void
 
-    .line 570
+    .line 615
     :cond_12d
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->restartNeeded:Z
 
@@ -2096,9 +2107,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$11;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$12;
 
-    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$11;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$12;-><init>(Landroid/app/Activity;)V
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
 
@@ -2106,7 +2117,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 571
+    .line 616
     :cond_143
     if-eqz v7, :cond_1b3
 
@@ -2124,7 +2135,7 @@
 
     if-nez v0, :cond_1b3
 
-    .line 573
+    .line 618
     invoke-static {v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate;->missing(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)Ljava/util/List;
 
     move-result-object v0
@@ -2159,7 +2170,7 @@
 
     goto :goto_15c
 
-    .line 574
+    .line 619
     :cond_16f
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2216,9 +2227,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$12;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$13;
 
-    invoke-direct {v1, p0, v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate$12;-><init>(Landroid/app/Activity;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
+    invoke-direct {v1, p0, v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate$13;-><init>(Landroid/app/Activity;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
 
@@ -2226,7 +2237,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 578
+    .line 623
     :cond_1b3
     if-eqz v7, :cond_22c
 
@@ -2236,10 +2247,10 @@
 
     if-eqz v0, :cond_22c
 
-    .line 579
+    .line 624
     iget-wide v0, v7, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
 
-    .line 580
+    .line 625
     iget-object v2, v7, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->patches:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2271,13 +2282,13 @@
 
     goto :goto_1c4
 
-    .line 574
+    .line 619
     :cond_1d8
     const-string v0, ""
 
     goto :goto_19f
 
-    .line 581
+    .line 626
     :cond_1db
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2330,26 +2341,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$13;
-
-    invoke-direct {v1, p0, v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate$13;-><init>(Landroid/app/Activity;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
-
-    invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 584
-    const-string v0, "Download the full game in the browser"
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$14;
 
-    invoke-direct {v1, v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate$14;-><init>(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
+    invoke-direct {v1, p0, v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate$14;-><init>(Landroid/app/Activity;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
 
@@ -2357,9 +2351,8 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 586
-    :cond_22c
-    const-string v0, "Check now"
+    .line 629
+    const-string v0, "Download the full game in the browser"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
 
@@ -2367,7 +2360,7 @@
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$15;
 
-    invoke-direct {v1, p0, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$15;-><init>(Landroid/app/Activity;Landroid/content/Context;)V
+    invoke-direct {v1, v6, v7}, Lfr/testudo/spacecorsair/mod/ModUpdate$15;-><init>(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
 
@@ -2375,8 +2368,9 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 589
-    const-string v0, "Undo last update"
+    .line 631
+    :cond_22c
+    const-string v0, "Check now"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
 
@@ -2384,7 +2378,7 @@
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$16;
 
-    invoke-direct {v1, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$16;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, p0, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$16;-><init>(Landroid/app/Activity;Landroid/content/Context;)V
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
 
@@ -2392,12 +2386,29 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 595
+    .line 634
+    const-string v0, "Undo last update"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$17;
+
+    invoke-direct {v1, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$17;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 640
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModContent;->safeMode(Landroid/content/Context;)Z
 
     move-result v1
 
-    .line 596
+    .line 641
     if-eqz v1, :cond_26d
 
     const-string v0, "Use downloaded content again"
@@ -2407,9 +2418,9 @@
     move-result-object v0
 
     :goto_25c
-    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$17;
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$18;
 
-    invoke-direct {v2, v6, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate$17;-><init>(Landroid/content/Context;Z)V
+    invoke-direct {v2, v6, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate$18;-><init>(Landroid/content/Context;Z)V
 
     invoke-static {p0, v0, v2}, Lfr/testudo/spacecorsair/mod/ModUpdate;->button(Landroid/content/Context;Ljava/lang/String;Landroid/view/View$OnClickListener;)Landroid/widget/Button;
 
@@ -2419,13 +2430,13 @@
 
     goto/16 :goto_12c
 
-    .line 581
+    .line 626
     :cond_26a
     const-string v0, ""
 
     goto :goto_1f8
 
-    .line 596
+    .line 641
     :cond_26d
     const-string v0, "Use built-in content only"
 
@@ -2439,6 +2450,23 @@
     move-wide v0, v2
 
     goto/16 :goto_16d
+.end method
+
+.method static front(Landroid/app/Activity;)V
+    .registers 2
+
+    .prologue
+    .line 271
+    if-eqz p0, :cond_9
+
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->front:Ljava/lang/ref/WeakReference;
+
+    :cond_9
+    return-void
 .end method
 
 .method static gameUpdate(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)Z
@@ -2484,30 +2512,30 @@
     .end annotation
 
     .prologue
-    .line 274
+    .line 318
     const-wide/16 v0, -0x1
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->open(Ljava/lang/String;J)Ljava/net/HttpURLConnection;
 
     move-result-object v1
 
-    .line 275
+    .line 319
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v2
 
-    .line 277
+    .line 321
     :try_start_a
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 278
+    .line 322
     const/16 v3, 0x2000
 
     new-array v3, v3, [B
 
-    .line 279
+    .line 323
     :cond_13
     invoke-virtual {v2, v3}, Ljava/io/InputStream;->read([B)I
 
@@ -2535,7 +2563,7 @@
     :try_end_2b
     .catchall {:try_start_a .. :try_end_2b} :catchall_2b
 
-    .line 281
+    .line 325
     :catchall_2b
     move-exception v0
 
@@ -2545,7 +2573,7 @@
 
     throw v0
 
-    .line 280
+    .line 324
     :cond_33
     :try_start_33
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -2554,12 +2582,12 @@
 
     move-result-object v0
 
-    .line 281
+    .line 325
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 280
+    .line 324
     return-object v0
 .end method
 
@@ -2577,34 +2605,34 @@
 
     const v10, 0x3f051eb8    # 0.52f
 
-    .line 499
+    .line 544
     const/16 v7, 0x80
 
-    .line 500
+    .line 545
     sget-object v0, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     invoke-static {v7, v7, v0}, Landroid/graphics/Bitmap;->createBitmap(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
 
     move-result-object v8
 
-    .line 501
+    .line 546
     new-instance v0, Landroid/graphics/Canvas;
 
     invoke-direct {v0, v8}, Landroid/graphics/Canvas;-><init>(Landroid/graphics/Bitmap;)V
 
-    .line 502
+    .line 547
     new-instance v5, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
 
     invoke-direct {v5, v1}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 503
+    .line 548
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 504
+    .line 549
     int-to-float v1, v7
 
     const v2, 0x3d4ccccd    # 0.05f
@@ -2613,12 +2641,12 @@
 
     invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 505
+    .line 550
     const v1, -0xd13b10
 
     invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 506
+    .line 551
     new-instance v1, Landroid/graphics/RectF;
 
     int-to-float v2, v7
@@ -2643,7 +2671,7 @@
 
     invoke-direct {v1, v2, v3, v4, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 507
+    .line 552
     const/4 v2, 0x0
 
     move v6, v2
@@ -2671,23 +2699,23 @@
 
     goto :goto_4a
 
-    .line 508
+    .line 553
     :cond_5c
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 509
+    .line 554
     const/4 v1, -0x1
 
     invoke-virtual {v5, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 510
+    .line 555
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 511
+    .line 556
     int-to-float v2, v7
 
     mul-float/2addr v2, v12
@@ -2730,7 +2758,7 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 512
+    .line 557
     int-to-float v2, v7
 
     const/high16 v3, 0x3f000000    # 0.5f
@@ -2769,10 +2797,10 @@
 
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 513
+    .line 558
     invoke-virtual {v0, v1, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 514
+    .line 559
     return-object v8
 .end method
 
@@ -2793,7 +2821,7 @@
 
     const/4 v9, 0x0
 
-    .line 406
+    .line 451
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x15
@@ -2804,11 +2832,11 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->openLink(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 441
+    .line 486
     :goto_f
     return-void
 
-    .line 407
+    .line 452
     :cond_10
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->receiver:Z
 
@@ -2818,9 +2846,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$5;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$6;
 
-    invoke-direct {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate$5;-><init>()V
+    invoke-direct {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate$6;-><init>()V
 
     new-instance v2, Landroid/content/IntentFilter;
 
@@ -2830,16 +2858,16 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
 
-    .line 423
+    .line 468
     :cond_27
     sput-boolean v10, Lfr/testudo/spacecorsair/mod/ModUpdate;->receiver:Z
 
-    .line 424
+    .line 469
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 425
+    .line 470
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -2858,14 +2886,14 @@
 
     move-result-object v1
 
-    .line 426
+    .line 471
     const-string v0, "android.content.pm.PackageInstaller$SessionParams"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 427
+    .line 472
     new-array v2, v10, [Ljava/lang/Class;
 
     sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -2888,7 +2916,7 @@
 
     move-result-object v2
 
-    .line 428
+    .line 473
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
@@ -2917,7 +2945,7 @@
 
     move-result v2
 
-    .line 429
+    .line 474
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -2946,7 +2974,7 @@
 
     move-result-object v1
 
-    .line 430
+    .line 475
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -3001,18 +3029,18 @@
 
     check-cast v0, Ljava/io/OutputStream;
 
-    .line 431
+    .line 476
     new-instance v3, Ljava/io/FileInputStream;
 
     invoke-direct {v3, p1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 433
+    .line 478
     const/high16 v4, 0x10000
 
     :try_start_d0
     new-array v4, v4, [B
 
-    .line 434
+    .line 479
     :goto_d2
     invoke-virtual {v3, v4}, Ljava/io/InputStream;->read([B)I
 
@@ -3028,7 +3056,7 @@
 
     goto :goto_d2
 
-    .line 436
+    .line 481
     :catchall_dd
     move-exception v1
 
@@ -3038,7 +3066,7 @@
 
     throw v1
 
-    .line 435
+    .line 480
     :cond_e5
     :try_start_e5
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -3073,33 +3101,33 @@
     :try_end_100
     .catchall {:try_start_e5 .. :try_end_100} :catchall_dd
 
-    .line 436
+    .line 481
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
 
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
 
-    .line 437
+    .line 482
     new-instance v0, Landroid/content/Intent;
 
     const-string v3, "fr.testudo.spacecorsair.mod.UPDATE_INSTALL"
 
     invoke-direct {v0, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 438
+    .line 483
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v3
 
     invoke-virtual {v0, v3}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 439
+    .line 484
     const/high16 v3, 0x8000000
 
     invoke-static {p0, v2, v0, v3}, Landroid/app/PendingIntent;->getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
 
     move-result-object v0
 
-    .line 440
+    .line 485
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -3133,7 +3161,7 @@
     .registers 10
 
     .prologue
-    .line 650
+    .line 695
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v1, "%.1f MB"
@@ -3167,7 +3195,7 @@
     .registers 9
 
     .prologue
-    .line 455
+    .line 500
     if-eqz p1, :cond_10
 
     if-eqz p2, :cond_10
@@ -3185,38 +3213,38 @@
 
     if-eqz v1, :cond_11
 
-    .line 486
+    .line 531
     :cond_10
     :goto_10
     return-void
 
-    .line 456
+    .line 501
     :cond_11
     new-instance v3, Landroid/widget/LinearLayout;
 
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 457
+    .line 502
     const-string v1, "corsair_upd_entry"
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 458
+    .line 503
     const/4 v1, 0x1
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 459
+    .line 504
     const/16 v1, 0x11
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 460
+    .line 505
     invoke-virtual {p2}, Landroid/view/ViewGroup;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v2
 
-    .line 461
+    .line 506
     instance-of v1, v2, Landroid/widget/LinearLayout$LayoutParams;
 
     if-eqz v1, :cond_af
@@ -3229,7 +3257,7 @@
 
     iget v1, v1, Landroid/widget/LinearLayout$LayoutParams;->weight:F
 
-    .line 462
+    .line 507
     :goto_32
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -3241,31 +3269,31 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 463
+    .line 508
     const/4 v1, 0x0
 
     invoke-virtual {p2, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 464
+    .line 509
     new-instance v2, Landroid/widget/ImageView;
 
     invoke-direct {v2, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 465
+    .line 510
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->icon()Landroid/graphics/Bitmap;
 
     move-result-object v4
 
     invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 466
+    .line 511
     sget-object v4, Landroid/widget/ImageView$ScaleType;->FIT_XY:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 467
+    .line 512
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {v1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -3276,10 +3304,10 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 468
+    .line 513
     invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 469
+    .line 514
     const/4 v1, 0x1
 
     invoke-virtual {p2, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -3288,12 +3316,12 @@
 
     check-cast v1, Landroid/widget/TextView;
 
-    .line 470
+    .line 515
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 471
+    .line 516
     const/4 v4, 0x0
 
     invoke-virtual {v1}, Landroid/widget/TextView;->getTextSize()F
@@ -3302,21 +3330,21 @@
 
     invoke-virtual {v2, v4, v5}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 472
+    .line 517
     invoke-virtual {v1}, Landroid/widget/TextView;->getTextColors()Landroid/content/res/ColorStateList;
 
     move-result-object v4
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
-    .line 473
+    .line 518
     invoke-virtual {v1}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
 
     move-result-object v4
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 474
+    .line 519
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {v1}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -3327,23 +3355,23 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 475
+    .line 520
     invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 476
+    .line 521
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->menuLabel:Landroid/widget/TextView;
 
-    .line 477
+    .line 522
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshLabel()V
 
-    .line 478
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$6;
+    .line 523
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$7;
 
-    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$6;-><init>(Landroid/content/Context;)V
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$7;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 484
+    .line 529
     invoke-virtual {p1, p2}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v1
@@ -3356,13 +3384,13 @@
 
     goto/16 :goto_10
 
-    .line 485
+    .line 530
     :catch_ac
     move-exception v1
 
     goto/16 :goto_10
 
-    .line 461
+    .line 506
     :cond_af
     const/high16 v1, 0x3f800000    # 1.0f
 
@@ -3642,10 +3670,10 @@
 .end method
 
 .method public static onActivity(Landroid/app/Activity;)V
-    .registers 7
+    .registers 4
 
     .prologue
-    .line 249
+    .line 253
     :try_start_0
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->autoDone:Z
 
@@ -3653,30 +3681,30 @@
 
     if-nez p0, :cond_7
 
-    .line 262
+    .line 266
     :cond_6
     :goto_6
     return-void
 
-    .line 250
+    .line 254
     :cond_7
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->autoDone:Z
 
-    .line 251
+    .line 255
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
 
-    .line 252
+    .line 256
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
-    .line 253
+    .line 257
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->notice:Ljava/lang/String;
 
     if-eqz v0, :cond_22
@@ -3689,43 +3717,17 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->toast(Ljava/lang/String;)V
 
-    .line 254
+    .line 258
     :cond_22
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModUpdate;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object v2
-
-    const-string v3, "checked"
-
-    const-wide/16 v4, 0x0
-
-    invoke-interface {v2, v3, v4, v5}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
-
-    move-result-wide v2
-
-    sub-long/2addr v0, v2
-
-    const-wide/32 v2, 0x44aa200
-
-    cmp-long v0, v0, v2
-
-    if-ltz v0, :cond_6
-
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->onWifi(Landroid/content/Context;)Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->online(Landroid/content/Context;)Z
 
     move-result v0
 
     if-eqz v0, :cond_6
 
-    .line 255
+    .line 259
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$1;
@@ -3736,30 +3738,28 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 260
+    .line 264
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
-    :try_end_53
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_53} :catch_54
+    :try_end_39
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_39} :catch_3a
 
     goto :goto_6
 
-    .line 261
-    :catch_54
+    .line 265
+    :catch_3a
     move-exception v0
 
     goto :goto_6
 .end method
 
-.method private static onWifi(Landroid/content/Context;)Z
-    .registers 5
+.method private static online(Landroid/content/Context;)Z
+    .registers 3
 
     .prologue
     const/4 v1, 0x1
 
-    const/4 v2, 0x0
-
-    .line 266
-    :try_start_2
+    .line 309
+    :try_start_1
     const-string v0, "connectivity"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -3768,47 +3768,41 @@
 
     check-cast v0, Landroid/net/ConnectivityManager;
 
-    .line 267
+    .line 310
     invoke-virtual {v0}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;
 
     move-result-object v0
 
-    .line 268
-    if-eqz v0, :cond_1e
+    .line 311
+    if-eqz v0, :cond_17
 
     invoke-virtual {v0}, Landroid/net/NetworkInfo;->isConnected()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_1e
-
-    invoke-virtual {v0}, Landroid/net/NetworkInfo;->getType()I
-    :try_end_19
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_19} :catch_20
+    :try_end_12
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_12} :catch_19
 
     move-result v0
 
-    if-ne v0, v1, :cond_1e
+    if-eqz v0, :cond_17
 
     move v0, v1
 
-    .line 269
-    :goto_1d
+    .line 312
+    :goto_16
     return v0
 
-    :cond_1e
-    move v0, v2
+    .line 311
+    :cond_17
+    const/4 v0, 0x0
 
-    .line 268
-    goto :goto_1d
+    goto :goto_16
 
-    .line 269
-    :catch_20
+    .line 312
+    :catch_19
     move-exception v0
 
-    move v0, v2
+    move v0, v1
 
-    goto :goto_1d
+    goto :goto_16
 .end method
 
 .method private static open(Ljava/lang/String;J)Ljava/net/HttpURLConnection;
@@ -3822,16 +3816,16 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 286
+    .line 330
     move v1, v2
 
-    .line 287
+    .line 331
     :goto_2
     const/4 v0, 0x6
 
     if-ge v1, v0, :cond_9b
 
-    .line 288
+    .line 332
     new-instance v0, Ljava/net/URL;
 
     invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -3842,30 +3836,30 @@
 
     check-cast v0, Ljava/net/HttpURLConnection;
 
-    .line 289
+    .line 333
     invoke-virtual {v0, v2}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 290
+    .line 334
     const/16 v3, 0x3a98
 
     invoke-virtual {v0, v3}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 291
+    .line 335
     const/16 v3, 0x7530
 
     invoke-virtual {v0, v3}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 292
+    .line 336
     const-string v3, "User-Agent"
 
     const-string v4, "SpaceCorsairMod"
 
     invoke-virtual {v0, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 293
+    .line 337
     invoke-virtual {v0, v2}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
 
-    .line 294
+    .line 338
     const-wide/16 v4, 0x0
 
     cmp-long v3, p1, v4
@@ -3900,13 +3894,13 @@
 
     invoke-virtual {v0, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 295
+    .line 339
     :cond_4b
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v3
 
-    .line 296
+    .line 340
     const/16 v4, 0x12c
 
     if-lt v3, v4, :cond_72
@@ -3915,17 +3909,17 @@
 
     if-ge v3, v4, :cond_72
 
-    .line 297
+    .line 341
     const-string v3, "Location"
 
     invoke-virtual {v0, v3}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 298
+    .line 342
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 299
+    .line 343
     if-eqz p0, :cond_6a
 
     const-string v0, "https://"
@@ -3945,7 +3939,7 @@
 
     throw v0
 
-    .line 303
+    .line 347
     :cond_72
     const/16 v1, 0xc8
 
@@ -3981,7 +3975,7 @@
 
     throw v0
 
-    .line 287
+    .line 331
     :cond_96
     add-int/lit8 v0, v1, 0x1
 
@@ -3989,7 +3983,7 @@
 
     goto/16 :goto_2
 
-    .line 306
+    .line 350
     :cond_9b
     new-instance v0, Ljava/io/IOException;
 
@@ -3999,7 +3993,7 @@
 
     throw v0
 
-    .line 304
+    .line 348
     :cond_a3
     return-object v0
 .end method
@@ -4008,7 +4002,7 @@
     .registers 5
 
     .prologue
-    .line 445
+    .line 490
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -4020,21 +4014,21 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 446
+    .line 491
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 447
+    .line 492
     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_13
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_13} :catch_14
 
-    .line 449
+    .line 494
     :goto_13
     return-void
 
-    .line 448
+    .line 493
     :catch_14
     move-exception v0
 
@@ -4523,7 +4517,7 @@
     .registers 3
 
     .prologue
-    .line 652
+    .line 697
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -4550,7 +4544,7 @@
     .registers 4
 
     .prologue
-    .line 641
+    .line 686
     const-class v1, Lfr/testudo/spacecorsair/mod/ModUpdate;
 
     monitor-enter v1
@@ -4593,7 +4587,7 @@
     .registers 6
 
     .prologue
-    .line 635
+    .line 680
     const-class v1, Lfr/testudo/spacecorsair/mod/ModUpdate;
 
     monitor-enter v1
@@ -4648,28 +4642,395 @@
     return-object v0
 .end method
 
+.method private static prompt(Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
+    .registers 15
+
+    .prologue
+    const-wide/16 v4, 0x0
+
+    const/4 v0, 0x0
+
+    .line 275
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModUpdate;->front:Ljava/lang/ref/WeakReference;
+
+    if-eqz v1, :cond_2a
+
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->front:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/Activity;
+
+    move-object v8, v0
+
+    .line 276
+    :goto_10
+    if-eqz v8, :cond_20
+
+    invoke-virtual {v8}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-nez v0, :cond_20
+
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->busy:Z
+
+    if-nez v0, :cond_20
+
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->restartNeeded:Z
+
+    if-eqz v0, :cond_2c
+
+    :cond_20
+    const-string v0, "A game update is ready. Open the menu, then Updates."
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->toast(Ljava/lang/String;)V
+
+    .line 305
+    :goto_29
+    return-void
+
+    :cond_2a
+    move-object v8, v0
+
+    .line 275
+    goto :goto_10
+
+    .line 278
+    :cond_2c
+    :try_start_2c
+    invoke-virtual {v8}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v9
+
+    .line 279
+    invoke-static {v9, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->gameUpdate(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)Z
+
+    move-result v10
+
+    .line 281
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 282
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
+
+    move-result v12
+
+    .line 283
+    if-eqz v10, :cond_de
+
+    .line 284
+    iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
+
+    .line 285
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->patches:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_47
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5a
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;
+
+    iget-wide v6, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;->size:J
+
+    invoke-static {v2, v3, v6, v7}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v2
+
+    goto :goto_47
+
+    .line 286
+    :cond_5a
+    const-string v0, "New game version"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ": "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkVersion:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 295
+    :cond_6f
+    const-string v0, "\n\n"
+
+    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "Size"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ": "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    cmp-long v0, v2, v4
+
+    if-lez v0, :cond_12b
+
+    iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
+
+    cmp-long v0, v2, v4
+
+    if-gez v0, :cond_12b
+
+    const-string v0, "~"
+
+    :goto_91
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->mb(J)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 296
+    new-instance v0, Landroid/app/AlertDialog$Builder;
+
+    invoke-direct {v0, v8}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "Update available"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const-string v1, "Download update"
+
+    .line 297
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$2;
+
+    invoke-direct {v2, v8, v10, v9, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$2;-><init>(Landroid/app/Activity;ZLandroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const-string v1, "Later"
+
+    .line 303
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    :try_end_d0
+    .catch Ljava/lang/Throwable; {:try_start_2c .. :try_end_d0} :catch_d2
+
+    goto/16 :goto_29
+
+    .line 304
+    :catch_d2
+    move-exception v0
+
+    const-string v0, "A game update is ready. Open the menu, then Updates."
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->toast(Ljava/lang/String;)V
+
+    goto/16 :goto_29
+
+    .line 288
+    :cond_de
+    :try_start_de
+    invoke-static {v9, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->missing(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v13
+
+    move-wide v2, v4
+
+    :cond_e7
+    :goto_e7
+    invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6f
+
+    invoke-interface {v13}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;
+
+    .line 289
+    if-eqz v0, :cond_e7
+
+    .line 290
+    iget-wide v6, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->size:J
+
+    add-long/2addr v6, v2
+
+    .line 291
+    if-eqz v12, :cond_122
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->es:Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_122
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->es:Ljava/lang/String;
+
+    .line 292
+    :goto_104
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_125
+
+    const-string v2, "\n"
+
+    :goto_10c
+    invoke-virtual {v11, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, "\u2022 "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    if-lez v3, :cond_128
+
+    move-object v0, v1
+
+    :goto_11d
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-wide v2, v6
+
+    .line 293
+    goto :goto_e7
+
+    .line 291
+    :cond_122
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->en:Ljava/lang/String;
+
+    goto :goto_104
+
+    .line 292
+    :cond_125
+    const-string v2, ""
+
+    goto :goto_10c
+
+    :cond_128
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->id:Ljava/lang/String;
+
+    goto :goto_11d
+
+    .line 295
+    :cond_12b
+    const-string v0, ""
+    :try_end_12d
+    .catch Ljava/lang/Throwable; {:try_start_de .. :try_end_12d} :catch_d2
+
+    goto/16 :goto_91
+.end method
+
 .method static refreshLabel()V
     .registers 4
 
     .prologue
-    .line 490
+    .line 535
     :try_start_0
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModUpdate;->menuLabel:Landroid/widget/TextView;
 
-    .line 491
+    .line 536
     if-nez v1, :cond_5
 
-    .line 496
+    .line 541
     :goto_4
     return-void
 
-    .line 492
+    .line 537
     :cond_5
     invoke-virtual {v1}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 493
+    .line 538
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->restartNeeded:Z
 
     if-nez v2, :cond_15
@@ -4685,7 +5046,7 @@
     :cond_15
     const/4 v0, 0x1
 
-    .line 494
+    .line 539
     :goto_16
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4718,19 +5079,19 @@
 
     goto :goto_4
 
-    .line 495
+    .line 540
     :catch_35
     move-exception v0
 
     goto :goto_4
 
-    .line 493
+    .line 538
     :cond_37
     const/4 v0, 0x0
 
     goto :goto_16
 
-    .line 494
+    .line 539
     :cond_39
     const-string v0, ""
     :try_end_3b
@@ -4743,7 +5104,7 @@
     .registers 1
 
     .prologue
-    .line 637
+    .line 682
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->panelRefresh:Ljava/lang/Runnable;
 
     if-eqz v0, :cond_7
@@ -4758,7 +5119,7 @@
     .registers 9
 
     .prologue
-    .line 622
+    .line 667
     :try_start_0
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -4772,15 +5133,15 @@
 
     move-result-object v0
 
-    .line 623
+    .line 668
     if-eqz v0, :cond_2f
 
-    .line 624
+    .line 669
     const v1, 0x10008000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 625
+    .line 670
     const/16 v1, 0x1267
 
     const/high16 v2, 0x10000000
@@ -4789,7 +5150,7 @@
 
     move-result-object v1
 
-    .line 626
+    .line 671
     const-string v0, "alarm"
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -4798,7 +5159,7 @@
 
     check-cast v0, Landroid/app/AlarmManager;
 
-    .line 627
+    .line 672
     const/4 v2, 0x1
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -4813,7 +5174,7 @@
     :try_end_2f
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_2f} :catch_40
 
-    .line 631
+    .line 676
     :cond_2f
     :goto_2f
     const/4 v0, 0x1
@@ -4823,26 +5184,26 @@
     :try_end_33
     .catch Ljava/lang/Throwable; {:try_start_30 .. :try_end_33} :catch_3e
 
-    .line 632
+    .line 677
     :goto_33
-    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$19;
 
-    invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate$18;-><init>()V
+    invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate$19;-><init>()V
 
     const-wide/16 v2, 0x7d0
 
     invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->post2(Ljava/lang/Runnable;J)V
 
-    .line 633
+    .line 678
     return-void
 
-    .line 631
+    .line 676
     :catch_3e
     move-exception v0
 
     goto :goto_33
 
-    .line 629
+    .line 674
     :catch_40
     move-exception v0
 
@@ -4860,7 +5221,7 @@
     .prologue
     const/4 v9, 0x1
 
-    .line 357
+    .line 401
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->myBuild(Landroid/content/Context;)I
 
     move-result v0
@@ -4869,10 +5230,10 @@
 
     move-result-object v4
 
-    .line 358
+    .line 402
     const-wide/16 v0, 0x0
 
-    .line 359
+    .line 403
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->missing(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)Ljava/util/List;
 
     move-result-object v2
@@ -4911,7 +5272,7 @@
 
     goto :goto_14
 
-    .line 360
+    .line 404
     :cond_2a
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->dir(Landroid/content/Context;)Ljava/io/File;
 
@@ -4935,13 +5296,13 @@
 
     throw v0
 
-    .line 361
+    .line 405
     :cond_40
     new-instance v7, Ljava/util/ArrayList;
 
     invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    .line 362
+    .line 406
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v8
@@ -4961,14 +5322,14 @@
 
     check-cast v6, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;
 
-    .line 363
+    .line 407
     iget-object v0, v6, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->id:Ljava/lang/String;
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModContent;->packFile(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v1
 
-    .line 364
+    .line 408
     invoke-virtual {v1}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -4997,7 +5358,7 @@
 
     if-nez v0, :cond_86
 
-    .line 365
+    .line 409
     :cond_78
     iget-object v0, v6, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->url:Ljava/lang/String;
 
@@ -5005,13 +5366,13 @@
 
     iget-object v4, v6, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->sha:Ljava/lang/String;
 
-    new-instance v5, Lfr/testudo/spacecorsair/mod/ModUpdate$2;
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModUpdate$3;
 
-    invoke-direct {v5, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$2;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;)V
+    invoke-direct {v5, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$3;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;)V
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModUpdate;->download(Ljava/lang/String;Ljava/io/File;JLjava/lang/String;Lfr/testudo/spacecorsair/mod/ModUpdate$Progress;)V
 
-    .line 367
+    .line 411
     :cond_86
     iget-object v0, v6, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->id:Ljava/lang/String;
 
@@ -5023,7 +5384,7 @@
 
     move-result-object v0
 
-    .line 368
+    .line 412
     if-eqz v0, :cond_c4
 
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
@@ -5074,7 +5435,7 @@
 
     throw v1
 
-    .line 369
+    .line 413
     :cond_c4
     const/4 v0, 0x2
 
@@ -5094,14 +5455,14 @@
 
     goto/16 :goto_49
 
-    .line 371
+    .line 415
     :cond_d5
     invoke-static {p0, v7}, Lfr/testudo/spacecorsair/mod/ModContent;->setChain(Landroid/content/Context;Ljava/util/List;)V
 
-    .line 372
+    .line 416
     sput-boolean v9, Lfr/testudo/spacecorsair/mod/ModUpdate;->restartNeeded:Z
 
-    .line 373
+    .line 417
     const-string v0, "Content updated. Restart the game to apply it. If it does not open again by itself, open it from the home screen."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -5110,7 +5471,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
 
-    .line 374
+    .line 418
     const-string v0, "update"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5137,7 +5498,7 @@
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 375
+    .line 419
     return-void
 
     :cond_ff
@@ -5155,7 +5516,7 @@
     .end annotation
 
     .prologue
-    .line 379
+    .line 423
     new-instance v2, Ljava/io/File;
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->dir(Landroid/content/Context;)Ljava/io/File;
@@ -5166,17 +5527,46 @@
 
     invoke-direct {v2, v0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 380
+    .line 424
     invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
 
-    .line 381
+    .line 425
     new-instance v6, Ljava/io/File;
 
     const-string v0, "new.apk"
 
     invoke-direct {v6, v2, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 382
+    .line 426
+    new-instance v0, Ljava/io/File;
+
+    const-string v1, "build.txt"
+
+    invoke-direct {v0, v2, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v3, p1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkBuild:I
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v3, "\n"
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModContent;->writeText(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 427
     new-instance v7, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageCodePath()Ljava/lang/String;
@@ -5185,7 +5575,7 @@
 
     invoke-direct {v7, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 383
+    .line 428
     const-string v0, "Checking the installed game..."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -5194,27 +5584,27 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->setStatus(Ljava/lang/String;)V
 
-    .line 384
+    .line 429
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModContent;->sha256(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 385
+    .line 430
     const/4 v4, 0x0
 
-    .line 386
+    .line 431
     iget-object v0, p1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->patches:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v3
 
-    :goto_32
+    :goto_51
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_48
+    if-eqz v0, :cond_67
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -5228,29 +5618,29 @@
 
     move-result v5
 
-    if-eqz v5, :cond_ea
+    if-eqz v5, :cond_109
 
-    :goto_46
+    :goto_65
     move-object v4, v0
 
-    goto :goto_32
+    goto :goto_51
 
-    .line 387
-    :cond_48
+    .line 432
+    :cond_67
     iget-wide v8, p1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
 
-    if-eqz v4, :cond_61
+    if-eqz v4, :cond_80
 
     iget-wide v0, v4, Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;->size:J
 
-    :goto_4e
+    :goto_6d
     add-long/2addr v0, v8
 
     invoke-static {v2, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->enoughSpace(Ljava/io/File;J)Z
 
     move-result v0
 
-    if-nez v0, :cond_64
+    if-nez v0, :cond_83
 
     new-instance v0, Ljava/io/IOException;
 
@@ -5264,18 +5654,18 @@
 
     throw v0
 
-    :cond_61
+    :cond_80
     const-wide/16 v0, 0x0
 
-    goto :goto_4e
+    goto :goto_6d
 
-    .line 388
-    :cond_64
+    .line 433
+    :cond_83
     invoke-virtual {v6}, Ljava/io/File;->isFile()Z
 
     move-result v0
 
-    if-eqz v0, :cond_80
+    if-eqz v0, :cond_9f
 
     invoke-virtual {v6}, Ljava/io/File;->length()J
 
@@ -5285,7 +5675,7 @@
 
     cmp-long v0, v0, v8
 
-    if-nez v0, :cond_80
+    if-nez v0, :cond_9f
 
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModContent;->sha256(Ljava/io/File;)Ljava/lang/String;
 
@@ -5297,33 +5687,33 @@
 
     move-result v0
 
-    if-nez v0, :cond_ae
+    if-nez v0, :cond_cd
 
-    .line 389
-    :cond_80
-    if-eqz v4, :cond_cd
+    .line 434
+    :cond_9f
+    if-eqz v4, :cond_ec
 
-    .line 390
+    .line 435
     new-instance v1, Ljava/io/File;
 
     const-string v0, "update.scp"
 
     invoke-direct {v1, v2, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 391
+    .line 436
     iget-object v0, v4, Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;->url:Ljava/lang/String;
 
     iget-wide v2, v4, Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;->size:J
 
     iget-object v4, v4, Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;->sha:Ljava/lang/String;
 
-    new-instance v5, Lfr/testudo/spacecorsair/mod/ModUpdate$3;
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModUpdate$4;
 
-    invoke-direct {v5}, Lfr/testudo/spacecorsair/mod/ModUpdate$3;-><init>()V
+    invoke-direct {v5}, Lfr/testudo/spacecorsair/mod/ModUpdate$4;-><init>()V
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModUpdate;->download(Ljava/lang/String;Ljava/io/File;JLjava/lang/String;Lfr/testudo/spacecorsair/mod/ModUpdate$Progress;)V
 
-    .line 392
+    .line 437
     const-string v0, "Building the new game version..."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -5332,24 +5722,24 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->setStatus(Ljava/lang/String;)V
 
-    .line 393
+    .line 438
     new-instance v0, Ljava/io/FileInputStream;
 
     invoke-direct {v0, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 394
-    :try_start_a5
+    .line 439
+    :try_start_c4
     invoke-static {v7, v0, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate;->applyPatch(Ljava/io/File;Ljava/io/InputStream;Ljava/io/File;)V
-    :try_end_a8
-    .catchall {:try_start_a5 .. :try_end_a8} :catchall_c5
+    :try_end_c7
+    .catchall {:try_start_c4 .. :try_end_c7} :catchall_e4
 
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
-    .line 399
-    :cond_ae
-    :goto_ae
+    .line 444
+    :cond_cd
+    :goto_cd
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModContent;->sha256(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v0
@@ -5360,7 +5750,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_dd
+    if-nez v0, :cond_fc
 
     invoke-virtual {v6}, Ljava/io/File;->delete()Z
 
@@ -5372,8 +5762,8 @@
 
     throw v0
 
-    .line 394
-    :catchall_c5
+    .line 439
+    :catchall_e4
     move-exception v2
 
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
@@ -5382,26 +5772,26 @@
 
     throw v2
 
-    .line 396
-    :cond_cd
+    .line 441
+    :cond_ec
     iget-object v0, p1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkUrl:Ljava/lang/String;
 
     iget-wide v2, p1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
 
     iget-object v4, p1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSha:Ljava/lang/String;
 
-    new-instance v5, Lfr/testudo/spacecorsair/mod/ModUpdate$4;
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModUpdate$5;
 
-    invoke-direct {v5}, Lfr/testudo/spacecorsair/mod/ModUpdate$4;-><init>()V
+    invoke-direct {v5}, Lfr/testudo/spacecorsair/mod/ModUpdate$5;-><init>()V
 
     move-object v1, v6
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModUpdate;->download(Ljava/lang/String;Ljava/io/File;JLjava/lang/String;Lfr/testudo/spacecorsair/mod/ModUpdate$Progress;)V
 
-    goto :goto_ae
+    goto :goto_cd
 
-    .line 400
-    :cond_dd
+    .line 445
+    :cond_fc
     const-string v0, "Opening the installer..."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -5410,23 +5800,23 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->setStatus(Ljava/lang/String;)V
 
-    .line 401
+    .line 446
     invoke-static {p0, v6, p1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->install(Landroid/content/Context;Ljava/io/File;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
 
-    .line 402
+    .line 447
     return-void
 
-    :cond_ea
+    :cond_109
     move-object v0, v4
 
-    goto/16 :goto_46
+    goto/16 :goto_65
 .end method
 
 .method private static setStatus(Ljava/lang/String;)V
     .registers 1
 
     .prologue
-    .line 639
+    .line 684
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
@@ -5438,29 +5828,29 @@
     .registers 5
 
     .prologue
-    .line 518
+    .line 563
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
 
-    .line 519
+    .line 564
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
-    .line 520
+    .line 565
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 521
+    .line 566
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 522
+    .line 567
     const/high16 v1, 0x41800000    # 16.0f
 
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -5477,18 +5867,18 @@
 
     float-to-int v1, v1
 
-    .line 523
+    .line 568
     invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 524
+    .line 569
     new-instance v1, Landroid/widget/ScrollView;
 
     invoke-direct {v1, p0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 525
+    .line 570
     invoke-virtual {v1, v0}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 526
+    .line 571
     new-instance v2, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -5523,27 +5913,27 @@
 
     move-result-object v1
 
-    .line 527
-    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$7;
+    .line 572
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$8;
 
-    invoke-direct {v2, p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate$7;-><init>(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
+    invoke-direct {v2, p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate$8;-><init>(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
 
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->panelRefresh:Ljava/lang/Runnable;
 
-    .line 528
-    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$8;
+    .line 573
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModUpdate$9;
 
-    invoke-direct {v2}, Lfr/testudo/spacecorsair/mod/ModUpdate$8;-><init>()V
+    invoke-direct {v2}, Lfr/testudo/spacecorsair/mod/ModUpdate$9;-><init>()V
 
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 529
+    .line 574
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->fill(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
 
-    .line 530
+    .line 575
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
 
-    .line 531
+    .line 576
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->last:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
 
     if-nez v0, :cond_74
@@ -5552,13 +5942,13 @@
 
     if-nez v0, :cond_74
 
-    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$9;
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$10;
 
-    invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate$9;-><init>()V
+    invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate$10;-><init>()V
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->work(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
 
-    .line 532
+    .line 577
     :cond_74
     return-void
 .end method
@@ -5567,27 +5957,27 @@
     .registers 5
 
     .prologue
-    .line 605
+    .line 650
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 606
+    .line 651
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 607
+    .line 652
     const v1, -0x1f1f20
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 608
+    .line 653
     const/4 v1, 0x2
 
     const/high16 v2, 0x41600000    # 14.0f
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 609
+    .line 654
     return-object v0
 .end method
 
@@ -5595,14 +5985,14 @@
     .registers 2
 
     .prologue
-    .line 644
-    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$19;
+    .line 689
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$20;
 
-    invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$19;-><init>(Ljava/lang/String;)V
+    invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$20;-><init>(Ljava/lang/String;)V
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->post(Ljava/lang/Runnable;)V
 
-    .line 645
+    .line 690
     return-void
 .end method
 
@@ -5610,7 +6000,7 @@
     .registers 2
 
     .prologue
-    .line 648
+    .line 693
     :try_start_0
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
     :try_end_3
@@ -5689,36 +6079,36 @@
     .registers 5
 
     .prologue
-    .line 537
+    .line 582
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->busy:Z
 
     if-eqz v0, :cond_5
 
-    .line 547
+    .line 592
     :goto_4
     return-void
 
-    .line 538
+    .line 583
     :cond_5
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->busy:Z
 
-    .line 539
+    .line 584
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
 
-    .line 540
+    .line 585
     new-instance v0, Ljava/lang/Thread;
 
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$10;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$11;
 
-    invoke-direct {v1, p1}, Lfr/testudo/spacecorsair/mod/ModUpdate$10;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
+    invoke-direct {v1, p1}, Lfr/testudo/spacecorsair/mod/ModUpdate$11;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
 
     const-string v2, "update-job"
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 546
+    .line 591
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     goto :goto_4

@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 3381
+    .line 3384
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLan$48;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLan$48;->val$ip:Landroid/widget/EditText;
@@ -49,7 +49,7 @@
     .registers 6
 
     .prologue
-    .line 3382
+    .line 3385
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$48;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLan$48;->val$ip:Landroid/widget/EditText;
