@@ -264,5 +264,46 @@ case("audit thread exempt", "stop",
 write(os.path.join(T, "exempt.txt"), "cmsg_A5\n")
 case("thread in exempt file", "stop", stop("s5", transcript("t5", "cmsg_A5", 300)), "allow")
 
+# --- cross-check (verifier 2) findings ---
+sh("git", "checkout", "-q", "releases", cwd=repo)
+sh("git", "fetch", "-q", "origin", cwd=repo)
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, "release/VERSION"), "v50\n")
+write(os.path.join(repo, "apk/space-corsair-mod-signed-v50.apk"), "APK50")
+sh("git", "add", "-A", cwd=repo); sh("git", "commit", "-qm", "v50", cwd=repo)
+case("comment with an apostrophe, then push", "pre-bash", bash("# push the bump, it's ready\ngit push", repo),
+     "deny", "v50")
+case("pushd <repo> && git push", "pre-bash", bash("pushd %s && git push origin releases" % repo, T), "deny", "v50")
+case("GIT_DIR=... git push", "pre-bash", bash("GIT_DIR=%s/.git git push origin releases" % repo, T), "deny", "git -C")
+case("bash -c 'git push'", "pre-bash", bash("bash -c 'cd %s && git push origin releases'" % repo, T), "deny", "v50")
+case("bash -c 'scripts/release.sh ...'", "pre-bash", bash("bash -c 'scripts/release.sh v50 /x/y.apk n'", T), "deny",
+     "v50")
+case("bash -x scripts/release.sh", "pre-bash", bash("bash -x scripts/release.sh v50 /x/y.apk n", T), "deny", "v50")
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, "apk/space-corsair-mod-signed-v51.apk"), "APK51")
+write(os.path.join(repo, "README.md"), "row v51\n")
+sh("git", "add", "-A", cwd=repo); sh("git", "commit", "-qm", "raw apk", cwd=repo)
+case("raw APK added without VERSION change: audit-checked", "pre-bash", bash("SC_HOOK_OK=1 git push", repo), "deny",
+     "v51")
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, "apk/space-corsair-mod-signed-v47-test1.apk"), "T")
+write(os.path.join(repo, "updates/spec-stable.json"), '{"seq": 3, "apk": {"version": "v47-test1"}}\n')
+sh("git", "add", "-A", cwd=repo); sh("git", "commit", "-qm", "chan", cwd=repo)
+case("test APK on the stable channel: audit-checked", "pre-bash", bash("SC_HOOK_OK=1 git push", repo), "deny",
+     "v47-test1")
+sh("git", "reset", "-q", "--hard", "origin/releases", cwd=repo)
+write(os.path.join(repo, ".github/workflows/release.yml"), "name: release\n# changed\n")
+sh("git", "commit", "-qam", "wf", cwd=repo)
+case("workflow change: owner's word", "pre-bash", bash("git push", repo), "deny", "owner's word")
+sh("git", "checkout", "-q", "sc-mod-workspace", cwd=repo)
+case("work branch push, message mentions releases", "pre-bash",
+     bash('git add -A && git commit -qm "explain how releases work" && git push origin sc-mod-workspace', repo), "allow")
+case("fetch releases then push work branch", "pre-bash",
+     bash("git fetch origin releases && git push origin sc-mod-workspace", repo), "allow")
+case("gh pr list with apostrophe comment", "pre-bash", bash("gh pr list # what's open", T), "allow")
+case("gh workflow run <numeric id>", "pre-bash", bash("gh workflow run 12345 --ref releases", T), "deny", "numeric")
+case("commit message with #12 then push work branch", "pre-bash",
+     bash('git commit -qm "fix #12" && git push origin sc-mod-workspace', repo), "allow")
+
 print("\n%d failed" % len(fails) if fails else "\nall passed")
 sys.exit(1 if fails else 0)

@@ -139,12 +139,12 @@ def sha256_blob(top, spec):
         return None
 
 
-def release_audit_problem(ver, sha):
+def release_audit_problem(ver, sha, allow_test=True):
     """Why the audits do not cover release `ver` (None when they do). Owner 2026-11-21: one directive audit per
     release covering everything in it, plus the final pre-release two-agent check. Audit 2026-11-30: files merely
     named for the version passed even when stale, so the directive audit must name the SHA-256 of the exact APK
     being published. `-test` versions are owner test pre-releases (not the latest release) and need none of it."""
-    if "-test" in ver.lower():
+    if allow_test and "-test" in ver.lower():
         return None
     try:
         names = os.listdir(AUDITS)
@@ -192,13 +192,14 @@ WRAPPERS = {"exec", "env", "command", "time", "nohup", "sudo", "then", "do", "el
 UNRESOLVED = re.compile(r"[$`*?]")
 
 
-def token_segments(cmd):
-    """Simple commands as token lists, quotes removed (shlex), heredoc bodies dropped, leading env assignments and
-    wrappers stripped, redirections dropped. None if the command cannot be parsed."""
+def token_segments(cmd, depth=0):
+    """Simple commands as token lists, quotes removed (shlex), heredoc bodies and # comments dropped, leading env
+    assignments and wrappers stripped, redirections dropped, `bash -c '<script>'` expanded into its own commands.
+    None if the command cannot be parsed."""
     cmd = re.sub(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n[\s\S]*?\n\s*\1\s*(?=\n|$)", "", cmd)
-    try:
-        lx = shlex.shlex(cmd, posix=True, punctuation_chars=";&|()<>\n")
-        lx.whitespace, lx.whitespace_split, lx.commenters = " \t\r", True, ""
+    try:  # newlines doubled: a comment swallows one, the other still ends the command
+        lx = shlex.shlex(cmd.replace("\n", "\n\n"), posix=True, punctuation_chars=";&|()<>\n")
+        lx.whitespace, lx.whitespace_split, lx.commenters = " \t\r", True, "#"
         toks = list(lx)
     except ValueError:
         return None
@@ -213,6 +214,16 @@ def token_segments(cmd):
             cur = []
         else:
             cur.append(t)
+    expanded = []
+    for s in segs:  # bash -c / sh -c '<script>': check the script's own commands
+        if s[0] in ("bash", "sh") and "-c" in s[1:-1] and depth < 3:
+            inner = token_segments(s[s.index("-c") + 1], depth + 1)
+            if inner is None:
+                return None
+            expanded += inner
+        else:
+            expanded.append(s)
+    segs = expanded
     out_ = []
     for s in segs:  # drop redirections (`> log`, `2>&1` leftovers)
         keep, skip = [], False
@@ -296,28 +307,34 @@ def check_publish(top, src, bypass):
         return
     changed = git(["diff", "--name-only", base, commit], top).split() if base else None
     ver = git(["show", commit + ":release/VERSION"], top).strip()
-    release_run = changed is None or any(f.startswith("release/") for f in changed) \
-        or ver in changed_apk_versions(changed)
-    channel_run = changed is None or any(f.startswith("updates/") for f in changed)
-    vers = set()
+    kept = git(["diff", "--name-only", "--diff-filter=d", base, commit], top).split() if base else \
+        git(["ls-tree", "-r", "--name-only", commit, "apk/"], top).split()
+    workflows = changed is None or any(f.startswith(".github/workflows/") for f in changed)
+    apk_path = lambda v: "apk/space-corsair-mod-signed-%s.apk" % v
+    # every APK added or changed is a public download (README links), audited like a release
+    vers = {v: (apk_path(v), True) for v in changed_apk_versions(kept)}
+    release_run = workflows or any(f.startswith("release/") for f in changed) or ver in vers
+    channel_run = workflows or any(f.startswith("updates/") for f in changed)
     if release_run:
         if not re.match(r"^[A-Za-z0-9._-]+$", ver):
             deny("release/VERSION in %s is missing or malformed (%r)." % (src, ver[:40]))
-        vers.add(ver)
+        vers[ver] = (apk_path(ver), True)
     if channel_run:
         try:
             spec = json.loads(git(["show", commit + ":updates/spec-stable.json"], top) or "{}")
-            cv = str(((spec.get("apk") or {}).get("version")) or "")
-        except ValueError:
-            deny("updates/spec-stable.json in %s is not valid JSON; the in-game update channel would break." % src)
-        if cv:
-            vers.add(cv)
+            sa = spec.get("apk") or {}
+            cv, cp = str(sa.get("version") or ""), str(sa.get("path") or "")
+        except (ValueError, AttributeError):
+            deny("updates/spec-stable.json in %s is not valid; the in-game update channel would break." % src)
+        if cv:  # the stable channel goes to every player: no -test exemption
+            vers[cv] = (cp or apk_path(cv), False)
     for v in sorted(vers):
-        sha = sha256_blob(top, "%s:apk/space-corsair-mod-signed-%s.apk" % (commit, v))
+        path, allow_test = vers[v]
+        sha = sha256_blob(top, "%s:%s" % (commit, path))
         if sha is None:
-            deny("This push publishes %s but %s has no apk/space-corsair-mod-signed-%s.apk (the workflow would "
-                 "fail). Run scripts/release.sh first." % (v, src, v))
-        prob = release_audit_problem(v, sha)
+            deny("This push publishes %s but %s has no %s (the workflow would fail). Run scripts/release.sh "
+                 "first." % (v, src, path))
+        prob = release_audit_problem(v, sha, allow_test)
         if prob:
             deny(prob)
     if bypass:
@@ -388,13 +405,19 @@ def publish_guards(cmd, cwd, bypass):
     """Every path that publishes a Space Corsair release or update besides release.sh (checked above)."""
     segs = token_segments(cmd)
     if segs is None:
-        if re.search(r"\breleases\b|\bgh\s", cmd):
+        if PUSH_RE.search(cmd) or re.search(r"\bgh\s+(?:release|workflow|run|api)\b", cmd):
             deny("This command could not be parsed (unbalanced quotes?), so its release checks cannot run.")
         return
-    mentions_rel = any("releases" in t for s in segs for t in s)
+    if PUSH_RE.search(cmd) and re.search(r"\bGIT_DIR=|\bGIT_WORK_TREE=|--git-dir|--work-tree", cmd):
+        deny("Push with `git -C <worktree>` (or cd) instead of GIT_DIR/--git-dir, so the release checks can see "
+             "which branch is pushed.")
+    # an earlier command that switches to `releases` (checkout/switch/worktree/reset) changes what a push sends
+    mentions_rel = any(g and g[1] in ("checkout", "switch", "worktree", "reset", "stash")
+                       and any(re.sub(r"^(?:\S*:)?(?:refs/heads/|origin/)?", "", a) == "releases" for a in g[2])
+                       for g in (git_parts(s) for s in segs))
     d, earlier = cwd, 0
     for s in segs:
-        if s[0] == "cd":
+        if s[0] in ("cd", "pushd"):
             tgt = s[1] if len(s) > 1 else "~"
             d = os.path.join(d, os.path.expanduser(tgt)) if not UNRESOLVED.search(tgt) else None
             continue
@@ -430,8 +453,20 @@ def publish_guards(cmd, cwd, bypass):
             deny("Space Corsair releases are published only by pushing a release/VERSION bump to `releases` (that "
                  "push is audit-checked). `gh release` cannot be checked, so it is blocked; the owner can edit "
                  "releases on GitHub.")
-        if s[:3] == ["gh", "workflow", "run"] and any(re.match(r"(?:release|channel)(?:\.ya?ml)?$", a) for a in s[3:]):
-            if not bypass:
+        if s[:3] == ["gh", "workflow", "run"]:
+            name, i = "", 3
+            while i < len(s):
+                if s[i] in ("-R", "--repo", "-r", "--ref", "-f", "-F", "--raw-field", "--field", "--json"):
+                    i += 2
+                    continue
+                if not s[i].startswith("-"):
+                    name = s[i]
+                    break
+                i += 1
+            if re.match(r"\d+$", name):
+                deny("Name the workflow file (e.g. netgame.yml) instead of its numeric id, so the release workflow "
+                     "can be told apart.")
+            if re.match(r"(?:release|channel)(?:\.ya?ml)?$", name) and not bypass:
                 deny("Running the release or channel workflow republishes what is on `releases`." + OWNERS_WORD)
         if s[:3] == ["gh", "run", "rerun"] and not bypass:
             deny("Re-running an Actions run can republish a release. Use `gh api -X POST "
@@ -515,23 +550,22 @@ def pre_bash(data):
             deny("%s is already applied (work/HOOKS_APPLIED.txt). Never run a smali patch twice; write a new "
                  "hooksNN script, run it once, log it." % m.group(1))
     # 1d. Never publish the DEV build (no bypass); releases and production deploys need the owner's word.
-    rel = [g for g in segs if re.match(r"(?:\S*/)?release\.sh\b", g)]
-    for g in rel:
-        a = g.split()
-        if len(a) > 2 and re.search(r"(^|[-_.])dev([-_.]|$)|/private/", a[2], re.I):
+    tsegs = token_segments(cmd)
+    if tsegs is None and "release.sh" in cmd:
+        deny("This command could not be parsed (unbalanced quotes?), so its release.sh checks cannot run.")
+    rel = []  # arguments of each release.sh call (also via `bash [-x] release.sh` and `bash -c '...'`)
+    for t in tsegs or []:
+        while t and (t[0] in ("bash", "sh") or (t[0].startswith("-") and len(t) > 1)):
+            t = t[1:]
+        if t and re.match(r"(?:\S*/)?release\.sh$", t[0]):
+            rel.append(t[1:])
+    for a in rel:
+        if len(a) > 1 and re.search(r"(^|[-_.])dev([-_.]|$)|/private/", a[1], re.I):
             deny("Never publish the DEV APK. Release the public build.")
-    calls = []  # (version, apk) of each release.sh call; quotes kept so a quoted APK path still resolves
-    for m in re.finditer(r"release\.sh\s+([^;&|\n]*)", cmd) if rel else ():
-        try:
-            a = shlex.split(m.group(1))
-        except ValueError:
-            a = m.group(1).split()
-        if a and re.match(r"[vV]?\d", a[0]):
-            calls.append(a)
-    if rel and not calls:
-        deny("Could not read the version and APK of this release.sh call, so its audits cannot be checked. Run it "
-             "as `scripts/release.sh v<ver> <apk> \"<notes>\"` on its own.")
-    for a in calls:  # Owner 2026-11-21 + audit 2026-11-30: audits for this exact version and APK (no bypass).
+        if len(a) < 2 or not re.match(r"[vV]?\d", a[0]) or UNRESOLVED.search(a[0] + a[1]):
+            deny("Could not read the version and APK of this release.sh call, so its audits cannot be checked. Run "
+                 "it as `scripts/release.sh v<ver> <apk> \"<notes>\"` with both written out literally.")
+    for a in rel:  # Owner 2026-11-21 + audit 2026-11-30: audits for this exact version and APK (no bypass).
         ver = a[0] if a[0][:1] in ("v", "V") else "v" + a[0]
         apk = os.path.join(cmd_dir(cmd, cwd), os.path.expanduser(a[1])) if len(a) > 1 else ""
         try:
