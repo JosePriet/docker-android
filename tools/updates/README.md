@@ -65,8 +65,8 @@ Two asset packs, one folder each (neither ships in the APK; step 4 above does no
   (no re-download). It may only ADD modart/ files the APK does not ship, and never removes anything (pack_build.py and
   ModContent.validate refuse otherwise). A newer set = a new id (wrecks-2) and the old id in `revoked`.
 - The game must work without it (the code falls back to built-in art).
-- Caveat: right after a game update, an old-build pack still in the active chain turns the whole chain off until the
-  player opens Updates (the chain is rewritten without a download).
+- After a game update, ModContent.prune deletes the old-build content packs and clears the chains that used them, but
+  keeps asset packs (build 0) and their place in the chain, so downloaded art stays on without a visit to Updates.
 
 ## Game update
 1. Build and release the APK as usual (scripts/release.sh, release/VERSION).
