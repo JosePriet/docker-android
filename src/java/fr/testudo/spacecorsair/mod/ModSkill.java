@@ -104,16 +104,35 @@ public final class ModSkill {
         return c == ModShips.BATTLESHIP ? BURST : c == ModShips.CAPITAL ? BARRAGE : c == ModShips.TITAN ? BULWARK : NONE;
     }
 
-    /** Mod.tick, every frame after ModTitan.tick. */
+    /** Per skill: uptime when it is ready again; a hull swap cannot reset a running cooldown. */
+    private static final long[] readyAt = new long[3];
+    private static long errAt;
+
+    /** Mod.tick, every frame after ModTitan.tick. Own try: a skill fault never skips the anchor/Hornet ticks after it. */
     static void tick(PlayerShip ps, long j) {
+        try {
+            tick0(ps, j);
+        } catch (Throwable t) {
+            long now = SystemClock.uptimeMillis();
+            if (now - errAt > 5000) { errAt = now; ModDev.ev("skill", "tick error " + t); }
+            if (state == TELE) { state = COOL; timer = COOL_MS[Math.max(0, owner)]; coolTotal = timer; }
+        }
+    }
+
+    private static void tick0(PlayerShip ps, long j) {
         int k = skillOf(ps);
         boolean map = ObjectRegistry.INSTANCE.game.mapMode;
         if (k != owner) {
+            long now = SystemClock.uptimeMillis();
+            if (owner >= 0) {
+                int left = state == COOL ? timer : state == READY ? 0 : COOL_MS[owner] / 3;
+                readyAt[owner] = now + left;
+            }
             clear();
             owner = k;
             state = COOL;
-            timer = FIRST_MS;
-            coolTotal = timer;
+            timer = k >= 0 ? (int) Math.max(FIRST_MS, readyAt[k] - now) : FIRST_MS;
+            coolTotal = Math.max(timer, FIRST_MS);
         }
         boolean guest = ModLan.connected && ModLan.guestActive();
         uiSkill = k;
@@ -138,13 +157,19 @@ public final class ModSkill {
                 if (request) {
                     request = false;
                     if (ps.isDocked) break;
+                    if (k == BARRAGE) {
+                        paint(ps);
+                        if (painted.isEmpty()) {   // nothing in range: keep the charge
+                            Mod.floatText(ps, ModLang.tr("NO TARGETS"), 1.0f, 0.6f, 0.5f);
+                            break;
+                        }
+                    }
                     state = TELE;
                     timer = TELE_MS[k];
-                    painted.clear();
+                    if (k != BARRAGE) painted.clear();
                     ModSound.play("doom_charge", 0.7f, 1.3f, 400);
                     Mod.floatText(ps, ModLang.tr(NAME[k]).toUpperCase(), COL[k][0], COL[k][1], COL[k][2]);
                     ModDev.ev("skill", "telegraph " + NAME[k]);
-                    if (k == BARRAGE) paint(ps);
                 }
                 break;
             case TELE:
@@ -190,25 +215,33 @@ public final class ModSkill {
     }
 
     private static void cast(PlayerShip ps, int k) {
-        float sz = size(ps);
-        ModQol.addShake(SHAKE_CAST[k]);
-        cutIn(ps, ModLang.tr(NAME[k]), COL[k]);
-        flash(COL[k], k == BURST ? 0.45f : 0.3f);
+        // state first: if an effect throws, the skill still goes on cooldown instead of re-casting every frame
+        if (k == BURST) { state = COOL; timer = COOL_MS[k]; coolTotal = timer; }
+        else { state = ACTIVE; activeMs = k == BARRAGE ? 1800 : BULWARK_MS; }
         ModDev.ev("skill", "cast " + NAME[k]);
-        if (k == BURST) {
-            burst(ps, sz);
-            state = COOL; timer = COOL_MS[k]; coolTotal = timer;
-            ModSound.play("doom_nova", 0.9f, 1.25f, 500);
-        } else if (k == BARRAGE) {
-            launch(ps, sz);
-            state = ACTIVE; activeMs = 1800;
-            ModSound.play("doom_charge", 0.6f, 1.8f, 300);
-        } else {
-            domeX = ps.position.x; domeY = ps.position.y;
-            domeR = Math.max(BULWARK_RADIUS, sz * 1.6f);
-            state = ACTIVE; activeMs = BULWARK_MS;
-            ModSound.play("repair", 0.9f, 0.6f, 600);
-            ModVfx.particleRing("fx_ring_double", domeX, domeY, domeR * 0.3f, domeR * 2.2f, 600, COL[k], 0.8f);
+        float sz = size(ps);
+        try {
+            ModQol.addShake(SHAKE_CAST[k]);
+            cutIn(ps, ModLang.tr(NAME[k]), COL[k]);
+            flash(COL[k], k == BURST ? 0.45f : 0.3f);
+        } catch (Throwable t) {
+            // no cut-in
+        }
+        try {
+            if (k == BURST) {
+                burst(ps, sz);
+                ModSound.play("doom_nova", 0.9f, 1.25f, 500);
+            } else if (k == BARRAGE) {
+                launch(ps, sz);
+                ModSound.play("doom_charge", 0.6f, 1.8f, 300);
+            } else {
+                domeX = ps.position.x; domeY = ps.position.y;
+                domeR = Math.max(BULWARK_RADIUS, sz * 1.6f);
+                ModSound.play("repair", 0.9f, 0.6f, 600);
+                ModVfx.particleRing("fx_ring_double", domeX, domeY, domeR * 0.3f, domeR * 2.2f, 600, COL[k], 0.8f);
+            }
+        } catch (Throwable t) {
+            ModDev.ev("skill", "cast error " + t);
         }
     }
 
@@ -230,6 +263,11 @@ public final class ModSkill {
     static boolean big(Element e) {
         if (ModCapitals.cap(e) != null || ModBoss.isBoss(e) || ModTitan.isTitanClass(e)) return true;
         return e instanceof Ennemis && ModV35.enemyClass((Ennemis) e) >= ModShips.CAPITAL;
+    }
+
+    /** Gemini skill art (2026-12-01) is on the GPU; else the older stand-in is drawn. */
+    private static boolean art(String n) {
+        return ModArt.ready(n) != null;
     }
 
     private static float radiusOf(Element e) {
@@ -263,6 +301,7 @@ public final class ModSkill {
         if (shot == null) shot = new LaserBeam();
         shot.sender = ps;
         shot.level = ps.level;
+        shot.position.setSameAs(e.position);   // hit sparks and decals land on the target
         shot.destroyedOnImpact = false;
         shot.ignoreImactDecalOnTarget = true;
         shot.mass = 0.0f;
@@ -281,6 +320,7 @@ public final class ModSkill {
         ModVfx.particleRing("fx_ring_blast", x, y, sz * 0.4f, R * 2, 520, c, 0.95f);
         ModVfx.particleRing("fx_ring_streak", x, y, sz * 0.3f, R * 2.2f, 420, new float[]{1, 0.9f, 0.7f}, 0.7f);
         ModFx.part("fx_glow", x, y, 0, 0, 260, sz, R * 1.2f, c[0], c[1], c[2], 0.55f, true, true);
+        ModFx.part("fx_skill_surge", x, y, 0, 0, 360, sz * 0.8f, R * 1.5f, 1.0f, 0.85f, 0.6f, 0.9f, true, true);   // Gemini lightning burst
         for (int i = 0; i < 18; i++) {
             float an = (float) (Math.random() * Math.PI * 2), sp = ModFx.rnd(1500, 3200);
             ModFx.part("fx_spark", x, y, (float) Math.cos(an) * sp, (float) Math.sin(an) * sp, 420, 30, 8, 1.0f, 0.8f, 0.45f, 1.0f, true, true);
@@ -296,6 +336,7 @@ public final class ModSkill {
                 if (!(e instanceof Projectile) || e.removed || e instanceof LaserBeam) continue;
                 Projectile p = (Projectile) e;
                 if (p.sender == null || p.sender.isPlayer || Mod.isDrone(p.sender) || p.lifeTimeInMilli <= 0) continue;
+                if (ModV35.standing(p.sender) != -1) continue;   // allied and neutral shots fly on
                 if (p.position.distance(ps.position) > R) continue;
                 p.lifeTimeInMilli = 0;
                 p.damage = 0;
@@ -376,8 +417,11 @@ public final class ModSkill {
         ModDev.ev("skill", "barrage missiles " + slot);
     }
 
+    private static int exhaustTick;
+
     private static void tickMissiles(PlayerShip ps, long j) {
         float dt = j / 1000.0f;
+        exhaustTick++;
         for (int i = 0; i < MN; i++) {
             if (!mon[i]) continue;
             if (mdelay[i] > 0) { mdelay[i] -= j; continue; }
@@ -416,8 +460,8 @@ public final class ModSkill {
             mx[i] += mvx[i] * dt;
             my[i] += mvy[i] * dt;
             if (mage[i] > 4000) mon[i] = false;
-            // exhaust trail
-            ModFx.part("fx_glow", mx[i], my[i], 0, 0, 380, 26, 60, 1.0f, 0.55f, 0.25f, 0.5f, true, false);
+            // exhaust trail, every third frame (24 missiles x 60 fps would drain the particle pool)
+            if ((exhaustTick + i) % 3 == 0) ModFx.part("fx_glow", mx[i], my[i], 0, 0, 380, 26, 60, 1.0f, 0.55f, 0.25f, 0.5f, true, false);
         }
     }
 
@@ -435,13 +479,21 @@ public final class ModSkill {
         float dx = target.position.x - domeX, dy = target.position.y - domeY;
         if (dx * dx + dy * dy > domeR * domeR) return dmg;
         if (p != null) {
-            ModFx.part("vfx_shield_hit", p.position.x, p.position.y, 0, 0, 220, 80, 200, COL[BULWARK][0], COL[BULWARK][1], COL[BULWARK][2], 0.8f, true, true);
+            ModFx.part(art("fx_skill_shield_hit") ? "fx_skill_shield_hit" : "vfx_shield_hit", p.position.x, p.position.y, 0, 0, 220, 80, 200, COL[BULWARK][0], COL[BULWARK][1], COL[BULWARK][2], 0.8f, true, true);
         }
         return dmg * BULWARK_TAKEN;
     }
 
     // ------------------------------------------------------------------ drawing (game thread, ModCaps.drawOver)
     static void drawOver(PlayerShip ps) {
+        try {
+            drawOver0(ps);
+        } catch (Throwable t) {
+            // no skill visuals this frame
+        }
+    }
+
+    private static void drawOver0(PlayerShip ps) {
         int k = owner;
         if (k == NONE || ps == null) return;
         long t = System.currentTimeMillis();
@@ -455,6 +507,9 @@ public final class ModSkill {
                 String ring = ModArt.ready("fx_ring_double") != null ? "fx_ring_double" : "fx_ring";
                 ModFx.spr(ring, ps.position.x, ps.position.y, R * 2 * (1 - 0.7f * f), R * 2 * (1 - 0.7f * f), (t / 6.0f) % 360, c[0], c[1], c[2], 0.35f + 0.5f * f, true);
                 ModFx.spr("fx_core", ps.position.x, ps.position.y, sz * (0.4f + 0.8f * f), sz * (0.4f + 0.8f * f), 0, 1, 0.9f, 0.7f, 0.5f + 0.5f * f, true);
+                // Gemini charge streaks pull in over the telegraph
+                float cs = R * 2 * (1 - 0.75f * f);
+                ModFx.spr("fx_skill_charge", ps.position.x, ps.position.y, cs, cs, -(t / 8.0f) % 360, c[0], c[1], c[2], 0.35f + 0.5f * f, true);
                 if (Math.random() < 0.7) {
                     float an = (float) (Math.random() * Math.PI * 2), r0 = R * ModFx.rnd(0.6f, 1.0f);
                     float px = ps.position.x + (float) Math.cos(an) * r0, py = ps.position.y + (float) Math.sin(an) * r0;
@@ -472,12 +527,14 @@ public final class ModSkill {
                     float lockA = Math.min(1, (f - when) * 6);
                     float rs = Math.max(160, radiusOf(e) * 2.8f) * (1.6f - 0.6f * lockA);
                     ModFx.spr("fx_ring", e.position.x, e.position.y, rs, rs, (t / 4.0f) % 360, c[0], c[1], c[2], 0.9f * lockA, true);
-                    ModFx.spr("fx_plus", e.position.x, e.position.y, rs * 0.7f, rs * 0.7f, 45, 1, 0.9f, 0.85f, 0.8f * lockA, true);
-                    ModFx.line(ps.position.x, ps.position.y, e.position.x, e.position.y, c[0], c[1], c[2], 0.35f * lockA);
+                    if (art("fx_skill_lockon")) ModFx.spr("fx_skill_lockon", e.position.x, e.position.y, rs * 0.9f, rs * 0.9f, 0, 1, 0.9f, 0.85f, 0.9f * lockA, true);
+                    else ModFx.spr("fx_plus", e.position.x, e.position.y, rs * 0.7f, rs * 0.7f, 45, 1, 0.9f, 0.85f, 0.8f * lockA, true);
+                    if (art("fx_skill_telegraph_strip")) ModFx.strip("fx_skill_telegraph_strip", e.position.x, e.position.y, ps.position.x, ps.position.y, 70, c[0], c[1], c[2], 0.6f * lockA, true);
+                    else ModFx.line(ps.position.x, ps.position.y, e.position.x, e.position.y, c[0], c[1], c[2], 0.35f * lockA);
                 }
             } else {
                 float R = Math.max(BULWARK_RADIUS, sz * 1.6f);
-                ModFx.spr("fx_hex", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, (t / 30.0f) % 360, c[0], c[1], c[2], 0.25f + 0.3f * f, true);
+                ModFx.spr(art("fx_skill_shield_dome") ? "fx_skill_shield_dome" : "fx_hex", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, (t / 30.0f) % 360, c[0], c[1], c[2], 0.25f + 0.3f * f, true);
                 ModFx.spr("fx_ring", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, 0, c[0], c[1], c[2], 0.6f, true);
             }
         }
@@ -489,6 +546,7 @@ public final class ModSkill {
                     if (e.removed) continue;
                     float rs = Math.max(160, radiusOf(e) * 2.8f);
                     ModFx.spr("fx_ring", e.position.x, e.position.y, rs, rs, (t / 4.0f) % 360, c[0], c[1], c[2], 0.5f, true);
+                    ModFx.spr("fx_skill_lockon", e.position.x, e.position.y, rs * 0.9f, rs * 0.9f, 0, 1, 0.9f, 0.85f, 0.55f, true);
                 }
             }
             for (int i = 0; i < MN; i++) {
@@ -506,7 +564,8 @@ public final class ModSkill {
             float pulse = 0.5f + 0.5f * (float) Math.sin(t / 260.0d);
             float d = domeR * 2;
             ModFx.spr("vfx_shield_bubble", domeX, domeY, d, d, 0, c[0], c[1], c[2], (0.28f + 0.08f * pulse) * fade, true);
-            ModFx.spr("fx_hex", domeX, domeY, d * 0.98f, d * 0.98f, (t / 90.0f) % 360, c[0], c[1], c[2], (0.12f + 0.06f * pulse) * fade, true);
+            if (art("fx_skill_shield_dome")) ModFx.spr("fx_skill_shield_dome", domeX, domeY, d, d, (t / 90.0f) % 360, c[0], c[1], c[2], (0.30f + 0.10f * pulse) * fade, true);
+            else ModFx.spr("fx_hex", domeX, domeY, d * 0.98f, d * 0.98f, (t / 90.0f) % 360, c[0], c[1], c[2], (0.12f + 0.06f * pulse) * fade, true);
             String rim = ModArt.ready("fx_ring_double") != null ? "fx_ring_double" : "fx_ring";
             ModFx.spr(rim, domeX, domeY, d * 1.02f, d * 1.02f, -(t / 70.0f) % 360, c[0], c[1], c[2], 0.5f * fade, true);
             if (life < 0.2f && (t / 120) % 2 == 0) ModFx.spr("fx_ring", domeX, domeY, d, d, 0, 1, 1, 1, 0.3f * fade, true);   // about to drop
@@ -599,7 +658,7 @@ public final class ModSkill {
         long fa0 = flashAt, ca0 = cutAt;
         if (fa0 == 0 && ca0 == 0) return;
         try {
-            if (ObjectRegistry.INSTANCE.game.mapMode) return;
+            if (ObjectRegistry.INSTANCE.game.mapMode || ObjectRegistry.INSTANCE.config.hideHud) return;
             long now = SystemClock.uptimeMillis();
             float W = GameRenderer.screenMidWidthX * 2, Hh = GameRenderer.screenMidWidthY * 2;
             Texture solid = ModArt.texture("fx_core");
@@ -688,7 +747,10 @@ public final class ModSkill {
             });
             int s = (int) (62 * d);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
-            lp.bottomMargin = (int) (108 * d);   // above the DOOMSDAY button (64 dp)
+            // bottom row, 150 dp right of centre: clear of the hull (screen centre), the DOOMSDAY button and the fire stick
+            // (emulator run sc-vfx6: at 108 dp above centre it sat on the player's hull)
+            lp.bottomMargin = (int) (24 * d);
+            lp.leftMargin = (int) (300 * d);   // CENTER_HORIZONTAL offsets by half the margin
             act.addContentView(bt, lp);
             btn = new java.lang.ref.WeakReference<SkillButton>(bt);
             uiAct = new java.lang.ref.WeakReference<Activity>(act);
