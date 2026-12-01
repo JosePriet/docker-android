@@ -126,6 +126,7 @@ public class VScar {
         }
         is("all " + ModWreckData.HULLS.size() + " hulls: boxes, no atlas overlap, masks " + why, allOk);
         is("refit stages use the base hull's wrecks", "monolith".equals(ModWreck.wreckArt("monolith_stage4")) && "albatros".equals(ModWreck.wreckArt("albatros")) && ModWreck.wreckArt(null) == null);
+        is("police flagships use their source's wrecks", "cap_varn".equals(ModWreck.wreckArt("pol_cap_varn")) && "cap_varn".equals(ModWreck.wreckArt("pol_cap_varn[2]")));
         ModWreckData.Hull mo = ModWreckData.HULLS.get("monolith");
         is("monolith: pieces 3, 3, 4 + debris", mo != null && mo.variants.length == 3 && mo.variants[0].length == 3 && mo.variants[1].length == 3 && mo.variants[2].length == 4 && mo.debris);
 
