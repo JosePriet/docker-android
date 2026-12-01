@@ -43,6 +43,19 @@
 
 .field static final GEN_TAG:Ljava/lang/String; = "g43"
 
+.field static final GRID:I = 0x20
+
+.field private static final INTERIOR:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map",
+            "<",
+            "Lfr/testudo/spacecorsair/display/Texture;",
+            "[B>;"
+        }
+    .end annotation
+.end field
+
 .field private static final LOCK:Ljava/lang/Object;
 
 .field private static final MAX_READY:I = 0x3
@@ -140,6 +153,8 @@
 .field static volatile freeReq:Z
 
 .field private static gen:I
+
+.field private static genSwept:Z
 
 .field public static heavyTurret:Lfr/testudo/spacecorsair/display/Drawable;
 
@@ -262,35 +277,35 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->GEN_LOADER:Lfr/testudo/spacecorsair/mod/ModPoliceGen$Loader;
 
-    .line 617
+    .line 637
     new-instance v0, Ljava/lang/Object;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
-    .line 618
+    .line 638
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->queue:Ljava/util/ArrayList;
 
-    .line 619
+    .line 639
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->ready:Ljava/util/ArrayList;
 
-    .line 710
+    .line 730
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->turrets:Ljava/util/Map;
 
-    .line 728
+    .line 748
     const/4 v0, 0x6
 
     new-array v0, v0, [Ljava/lang/String;
@@ -325,7 +340,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_TURRETS:[Ljava/lang/String;
 
-    .line 729
+    .line 749
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_TURRETS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -344,7 +359,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_NAMES:[[Ljava/lang/String;
 
-    .line 731
+    .line 751
     new-array v3, v7, [Ljava/lang/String;
 
     const-string v0, "s"
@@ -361,7 +376,7 @@
 
     move v0, v1
 
-    .line 732
+    .line 752
     :goto_87
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_TURRETS:[Ljava/lang/String;
 
@@ -371,7 +386,7 @@
 
     move v2, v1
 
-    .line 733
+    .line 753
     :goto_8d
     if-ge v2, v7, :cond_bb
 
@@ -419,13 +434,13 @@
 
     goto :goto_8d
 
-    .line 732
+    .line 752
     :cond_bb
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_87
 
-    .line 737
+    .line 757
     :cond_be
     new-instance v0, Ljava/util/HashMap;
 
@@ -433,10 +448,10 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->familyDrawables:Ljava/util/Map;
 
-    .line 738
+    .line 758
     sput v8, Lfr/testudo/spacecorsair/mod/ModArt;->memoKey:I
 
-    .line 775
+    .line 795
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -447,14 +462,14 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->ORIGTEX:Ljava/util/Map;
 
-    .line 890
+    .line 910
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->ORIG:Ljava/util/Map;
 
-    .line 956
+    .line 976
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -465,7 +480,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->EXTENT:Ljava/util/Map;
 
-    .line 986
+    .line 1012
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -475,6 +490,17 @@
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->PROFILE:Ljava/util/Map;
+
+    .line 1027
+    new-instance v0, Ljava/util/WeakHashMap;
+
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
+
+    invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v0
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->INTERIOR:Ljava/util/Map;
 
     return-void
 .end method
@@ -513,16 +539,16 @@
     .registers 2
 
     .prologue
-    .line 779
+    .line 799
     if-nez p0, :cond_4
 
     const/4 v0, 0x0
 
-    .line 781
+    .line 801
     :goto_3
     return-object v0
 
-    .line 780
+    .line 800
     :cond_4
     instance-of v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
@@ -534,7 +560,7 @@
 
     goto :goto_3
 
-    .line 781
+    .line 801
     :cond_d
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->ORIGTEX:Ljava/util/Map;
 
@@ -743,17 +769,17 @@
 
     const/4 v0, 0x0
 
-    .line 833
-    .line 835
+    .line 853
+    .line 855
     :try_start_2
     new-instance v2, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v2}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 836
+    .line 856
     if-lez p2, :cond_32
 
-    .line 837
+    .line 857
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModArt;->open(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
     :try_end_c
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_c} :catch_48
@@ -761,24 +787,24 @@
 
     move-result-object v1
 
-    .line 838
+    .line 858
     const/4 v4, 0x1
 
     :try_start_e
     iput-boolean v4, v2, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 839
+    .line 859
     const/4 v4, 0x0
 
     invoke-static {v1, v4, v2}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 840
+    .line 860
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_e .. :try_end_17} :catch_63
     .catchall {:try_start_e .. :try_end_17} :catchall_5f
 
-    .line 842
+    .line 862
     :try_start_17
     iget v1, v2, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
@@ -790,7 +816,7 @@
 
     move v2, v3
 
-    .line 843
+    .line 863
     :goto_20
     mul-int/lit8 v1, v2, 0x2
 
@@ -804,29 +830,29 @@
 
     goto :goto_20
 
-    .line 844
+    .line 864
     :cond_2a
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 845
+    .line 865
     iput v2, v1, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
     move-object v2, v1
 
-    .line 847
+    .line 867
     :cond_32
     sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
     iput-object v1, v2, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 848
+    .line 868
     const/4 v1, 0x0
 
     iput-boolean v1, v2, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
 
-    .line 849
+    .line 869
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModArt;->open(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
     :try_end_3c
     .catch Ljava/lang/Throwable; {:try_start_17 .. :try_end_3c} :catch_48
@@ -834,7 +860,7 @@
 
     move-result-object v1
 
-    .line 850
+    .line 870
     const/4 v3, 0x0
 
     :try_start_3e
@@ -845,7 +871,7 @@
 
     move-result-object v0
 
-    .line 854
+    .line 874
     if-eqz v1, :cond_47
 
     :try_start_44
@@ -853,18 +879,18 @@
     :try_end_47
     .catch Ljava/lang/Exception; {:try_start_44 .. :try_end_47} :catch_5b
 
-    .line 852
+    .line 872
     :cond_47
     :goto_47
     return-object v0
 
-    .line 851
+    .line 871
     :catch_48
     move-exception v1
 
     move-object v1, v0
 
-    .line 854
+    .line 874
     :goto_4a
     if-eqz v1, :cond_47
 
@@ -895,12 +921,12 @@
     :try_end_5a
     .catch Ljava/lang/Exception; {:try_start_57 .. :try_end_5a} :catch_5d
 
-    .line 855
+    .line 875
     :cond_5a
     :goto_5a
     throw v2
 
-    .line 854
+    .line 874
     :catch_5b
     move-exception v1
 
@@ -920,7 +946,7 @@
 
     goto :goto_55
 
-    .line 851
+    .line 871
     :catch_63
     move-exception v2
 
@@ -1134,7 +1160,7 @@
 
     const/4 v3, 0x0
 
-    .line 660
+    .line 680
     :goto_3
     :try_start_3
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModArt;->hold:Z
@@ -1149,16 +1175,16 @@
 
     goto :goto_3
 
-    .line 685
+    .line 705
     :catch_d
     move-exception v0
 
-    .line 686
+    .line 706
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 687
+    .line 707
     :try_start_11
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->queue:Ljava/util/ArrayList;
 
@@ -1185,7 +1211,7 @@
 
     goto :goto_17
 
-    .line 690
+    .line 710
     :catchall_27
     move-exception v0
 
@@ -1195,7 +1221,7 @@
 
     throw v0
 
-    .line 661
+    .line 681
     :cond_2a
     :try_start_2a
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
@@ -1204,7 +1230,7 @@
     :try_end_2d
     .catch Ljava/lang/Throwable; {:try_start_2a .. :try_end_2d} :catch_d
 
-    .line 662
+    .line 682
     :goto_2d
     :try_start_2d
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->queue:Ljava/util/ArrayList;
@@ -1221,7 +1247,7 @@
 
     goto :goto_2d
 
-    .line 664
+    .line 684
     :catchall_3b
     move-exception v0
 
@@ -1234,7 +1260,7 @@
     :try_end_3e
     .catch Ljava/lang/Throwable; {:try_start_3d .. :try_end_3e} :catch_d
 
-    .line 663
+    .line 683
     :cond_3e
     :try_start_3e
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->queue:Ljava/util/ArrayList;
@@ -1247,12 +1273,12 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
-    .line 664
+    .line 684
     monitor-exit v1
     :try_end_48
     .catchall {:try_start_3e .. :try_end_48} :catchall_3b
 
-    .line 668
+    .line 688
     :try_start_48
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
@@ -1276,7 +1302,7 @@
     :try_end_55
     .catchall {:try_start_4b .. :try_end_55} :catchall_83
 
-    .line 669
+    .line 689
     :try_start_55
     iget-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->resident:Z
 
@@ -1292,7 +1318,7 @@
 
     move-result-object v1
 
-    .line 673
+    .line 693
     :goto_61
     :try_start_61
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
@@ -1301,16 +1327,16 @@
     :try_end_64
     .catch Ljava/lang/Throwable; {:try_start_61 .. :try_end_64} :catch_d
 
-    .line 674
+    .line 694
     const/4 v5, 0x0
 
     :try_start_65
     iput-boolean v5, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->queued:Z
 
-    .line 675
+    .line 695
     if-eqz v1, :cond_7c
 
-    .line 676
+    .line 696
     iget-boolean v5, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->resident:Z
 
     if-nez v5, :cond_79
@@ -1327,11 +1353,11 @@
 
     if-lt v5, v6, :cond_89
 
-    .line 677
+    .line 697
     :cond_79
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 683
+    .line 703
     :cond_7c
     :goto_7c
     monitor-exit v4
@@ -1353,7 +1379,7 @@
     :cond_81
     move v1, v3
 
-    .line 668
+    .line 688
     goto :goto_54
 
     :catchall_83
@@ -1369,21 +1395,21 @@
     :try_end_86
     .catch Ljava/lang/Throwable; {:try_start_85 .. :try_end_86} :catch_86
 
-    .line 670
+    .line 690
     :catch_86
     move-exception v1
 
     move-object v1, v2
 
-    .line 671
+    .line 691
     goto :goto_61
 
-    .line 679
+    .line 699
     :cond_89
     :try_start_89
     iput-object v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->pending:Landroid/graphics/Bitmap;
 
-    .line 680
+    .line 700
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->ready:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -1392,24 +1418,24 @@
 
     goto :goto_7c
 
-    .line 688
+    .line 708
     :cond_91
     :try_start_91
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->queue:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 689
+    .line 709
     const/4 v0, 0x0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->decoder:Ljava/lang/Thread;
 
-    .line 690
+    .line 710
     monitor-exit v1
     :try_end_9a
     .catchall {:try_start_91 .. :try_end_9a} :catchall_27
 
-    .line 692
+    .line 712
     return-void
 
     :cond_9b
@@ -1422,12 +1448,12 @@
     .registers 2
 
     .prologue
-    .line 1001
+    .line 1063
     if-nez p0, :cond_8
 
     const/4 v0, 0x0
 
-    .line 1002
+    .line 1064
     :goto_3
     if-nez v0, :cond_11
 
@@ -1436,7 +1462,7 @@
     :goto_7
     return v0
 
-    .line 1001
+    .line 1063
     :cond_8
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->EXTENT:Ljava/util/Map;
 
@@ -1448,7 +1474,7 @@
 
     goto :goto_3
 
-    .line 1002
+    .line 1064
     :cond_11
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
@@ -1533,7 +1559,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 753
+    .line 773
     if-ltz p0, :cond_8
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_TURRETS:[Ljava/lang/String;
@@ -1542,18 +1568,18 @@
 
     if-lt p0, v0, :cond_9
 
-    .line 767
+    .line 787
     :cond_8
     :goto_8
     return-object v1
 
-    .line 754
+    .line 774
     :cond_9
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModArt;->sizeIndex(I)I
 
     move-result v2
 
-    .line 755
+    .line 775
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->textures:Ljava/util/Map;
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_NAMES:[[Ljava/lang/String;
@@ -1568,10 +1594,10 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 756
+    .line 776
     if-eqz v0, :cond_8
 
-    .line 757
+    .line 777
     mul-int/lit8 v1, p0, 0x3
 
     add-int/2addr v1, v2
@@ -1586,10 +1612,10 @@
 
     or-int/2addr v2, v1
 
-    .line 758
+    .line 778
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->memoTurret:Lfr/testudo/spacecorsair/display/Drawable;
 
-    .line 759
+    .line 779
     sget v3, Lfr/testudo/spacecorsair/mod/ModArt;->memoKey:I
 
     if-ne v2, v3, :cond_34
@@ -1600,7 +1626,7 @@
 
     if-eq v3, v0, :cond_8
 
-    .line 760
+    .line 780
     :cond_34
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->familyDrawables:Ljava/util/Map;
 
@@ -1614,14 +1640,14 @@
 
     check-cast v1, Lfr/testudo/spacecorsair/display/Drawable;
 
-    .line 761
+    .line 781
     if-eqz v1, :cond_46
 
     iget-object v3, v1, Lfr/testudo/spacecorsair/display/Drawable;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
     if-eq v3, v0, :cond_5a
 
-    .line 762
+    .line 782
     :cond_46
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModArt$Art;
 
@@ -1633,7 +1659,7 @@
 
     invoke-direct {v1, v3, v0, v4}, Lfr/testudo/spacecorsair/mod/ModArt$Art;-><init>(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/display/Texture;Z)V
 
-    .line 763
+    .line 783
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->familyDrawables:Ljava/util/Map;
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1642,11 +1668,11 @@
 
     invoke-interface {v0, v3, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 765
+    .line 785
     :cond_5a
     sput v2, Lfr/testudo/spacecorsair/mod/ModArt;->memoKey:I
 
-    .line 766
+    .line 786
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->memoTurret:Lfr/testudo/spacecorsair/display/Drawable;
 
     goto :goto_8
@@ -1656,7 +1682,7 @@
     .registers 4
 
     .prologue
-    .line 748
+    .line 768
     if-ltz p0, :cond_7
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->FAMILY_TURRETS:[Ljava/lang/String;
@@ -1668,7 +1694,7 @@
     :cond_7
     const/4 v0, 0x0
 
-    .line 749
+    .line 769
     :goto_8
     return-object v0
 
@@ -1692,14 +1718,14 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 558
+    .line 578
     sget v0, Lfr/testudo/spacecorsair/mod/ModArt;->frame:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModArt;->frame:I
 
-    .line 559
+    .line 579
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModArt;->freeReq:Z
 
     if-eqz v0, :cond_10
@@ -1708,12 +1734,12 @@
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModArt;->freeUnused(Ljavax/microedition/khronos/opengles/GL10;)V
 
-    .line 561
+    .line 581
     :cond_10
     :try_start_10
     sget-object v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->BASIC_TEXTURE:Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 562
+    .line 582
     instance-of v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
     if-eqz v1, :cond_1b
@@ -1722,18 +1748,18 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->use(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)V
 
-    .line 563
+    .line 583
     :cond_1b
     const/4 v0, 0x0
 
-    .line 564
+    .line 584
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
     :try_end_1f
     .catch Ljava/lang/Throwable; {:try_start_10 .. :try_end_1f} :catch_44
 
-    .line 565
+    .line 585
     :try_start_1f
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->ready:Ljava/util/ArrayList;
 
@@ -1753,39 +1779,39 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
-    .line 566
+    .line 586
     :cond_30
     monitor-exit v1
     :try_end_31
     .catchall {:try_start_1f .. :try_end_31} :catchall_41
 
-    .line 567
+    .line 587
     if-eqz v0, :cond_40
 
-    .line 568
+    .line 588
     :try_start_33
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->resident:Z
 
     if-eqz v1, :cond_46
 
-    .line 569
+    .line 589
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModArt;->takePending(Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 570
+    .line 590
     if-eqz v0, :cond_40
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
     :try_end_40
     .catch Ljava/lang/Throwable; {:try_start_33 .. :try_end_40} :catch_44
 
-    .line 581
+    .line 601
     :cond_40
     :goto_40
     return-void
 
-    .line 566
+    .line 586
     :catchall_41
     move-exception v0
 
@@ -1797,13 +1823,13 @@
     :try_start_43
     throw v0
 
-    .line 578
+    .line 598
     :catch_44
     move-exception v0
 
     goto :goto_40
 
-    .line 571
+    .line 591
     :cond_46
     iget v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->failedGen:I
 
@@ -1811,18 +1837,18 @@
 
     if-eq v1, v2, :cond_50
 
-    .line 572
+    .line 592
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->upload(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)V
 
     goto :goto_40
 
-    .line 574
+    .line 594
     :cond_50
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModArt;->takePending(Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 575
+    .line 595
     if-eqz v0, :cond_40
 
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->recycle()V
@@ -1988,7 +2014,7 @@
     .prologue
     const/16 v4, 0x80
 
-    .line 918
+    .line 938
     if-eqz p2, :cond_8
 
     :try_start_4
@@ -1996,12 +2022,12 @@
 
     if-nez v0, :cond_9
 
-    .line 940
+    .line 960
     :cond_8
     :goto_8
     return-object p1
 
-    .line 919
+    .line 939
     :cond_9
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->appCtx:Landroid/content/Context;
 
@@ -2013,10 +2039,10 @@
 
     move-result-object v1
 
-    .line 920
+    .line 940
     if-nez v1, :cond_59
 
-    .line 922
+    .line 942
     :try_start_13
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->appCtx:Landroid/content/Context;
 
@@ -2030,7 +2056,7 @@
 
     move-result-object v0
 
-    .line 923
+    .line 943
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2079,7 +2105,7 @@
 
     if-eqz v1, :cond_8
 
-    .line 924
+    .line 944
     :cond_51
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->ORIGTEX:Ljava/util/Map;
 
@@ -2089,23 +2115,23 @@
 
     goto :goto_8
 
-    .line 925
+    .line 945
     :catch_57
     move-exception v0
 
     goto :goto_8
 
-    .line 928
+    .line 948
     :cond_59
     :try_start_59
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModArt;->decodeFull(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 929
+    .line 949
     if-eqz v0, :cond_8
 
-    .line 930
+    .line 950
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v2
@@ -2114,7 +2140,7 @@
 
     move-result v3
 
-    .line 931
+    .line 951
     if-lt v2, v4, :cond_89
 
     if-lt v3, v4, :cond_89
@@ -2131,7 +2157,7 @@
 
     if-nez v2, :cond_89
 
-    .line 932
+    .line 952
     const/16 v2, 0xde1
 
     const v3, 0x8191
@@ -2140,7 +2166,7 @@
 
     invoke-interface {p0, v2, v3, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexParameterf(IIF)V
 
-    .line 933
+    .line 953
     const/16 v2, 0xde1
 
     const/16 v3, 0x2801
@@ -2149,7 +2175,7 @@
 
     invoke-interface {p0, v2, v3, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexParameterf(IIF)V
 
-    .line 935
+    .line 955
     :cond_89
     if-eqz p1, :cond_90
 
@@ -2157,11 +2183,11 @@
 
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 936
+    .line 956
     :cond_90
     invoke-static {p2, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->measure(Lfr/testudo/spacecorsair/display/Texture;Landroid/graphics/Bitmap;)V
 
-    .line 937
+    .line 957
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->ORIGTEX:Ljava/util/Map;
 
     invoke-interface {v2, p2, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -2170,64 +2196,78 @@
 
     move-object p1, v0
 
-    .line 938
+    .line 958
     goto/16 :goto_8
 
-    .line 939
+    .line 959
     :catch_9b
     move-exception v0
 
     goto/16 :goto_8
 .end method
 
-.method private static generated(Ljava/lang/String;)Landroid/graphics/Bitmap;
-    .registers 12
+.method static genFile(Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String;
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/util/Set",
+            "<",
+            "Ljava/lang/String;",
+            ">;)",
+            "Ljava/lang/String;"
+        }
+    .end annotation
 
     .prologue
-    const/4 v1, 0x0
+    .line 511
+    if-nez p1, :cond_33
 
-    .line 504
-    .line 506
-    :try_start_1
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->appCtx:Landroid/content/Context;
+    const/4 v0, 0x0
 
-    .line 507
-    new-instance v2, Ljava/io/File;
+    .line 512
+    :goto_3
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "_"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "g43"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    if-eqz v0, :cond_38
+
+    const-string v2, "_stage"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_38
+
+    const-string v0, "_s5"
+
+    :goto_24
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v3, "artgen"
+    const-string v1, ".png"
 
-    invoke-direct {v2, v0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    .line 508
-    new-instance v3, Ljava/io/File;
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v4, "_"
-
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v4, "g43"
-
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v4, ".png"
-
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2235,163 +2275,279 @@
 
     move-result-object v0
 
-    invoke-direct {v3, v2, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    return-object v0
 
-    .line 509
+    .line 511
+    :cond_33
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->sourceOf(Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_3
+
+    .line 512
+    :cond_38
+    const-string v0, "_s1"
+
+    goto :goto_24
+.end method
+
+.method private static generated(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    .registers 12
+
+    .prologue
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    .line 516
+    .line 518
+    :try_start_2
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->appCtx:Landroid/content/Context;
+
+    .line 519
+    new-instance v4, Ljava/io/File;
+
+    invoke-virtual {v2}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
+
+    move-result-object v2
+
+    const-string v3, "artgen"
+
+    invoke-direct {v4, v2, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 520
+    sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModArt;->genSwept:Z
+
+    if-nez v2, :cond_34
+
+    .line 521
+    const/4 v2, 0x1
+
+    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModArt;->genSwept:Z
+    :try_end_16
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_16} :catch_ec
+
+    .line 523
+    :try_start_16
+    invoke-virtual {v4}, Ljava/io/File;->listFiles()[Ljava/io/File;
+
+    move-result-object v2
+
+    .line 524
+    if-eqz v2, :cond_34
+
+    array-length v3, v2
+
+    :goto_1d
+    if-ge v0, v3, :cond_34
+
+    aget-object v5, v2, v0
+
+    invoke-virtual {v5}, Ljava/io/File;->getName()Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v7, "_g43.png"
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_30
+
+    invoke-virtual {v5}, Ljava/io/File;->delete()Z
+    :try_end_30
+    .catch Ljava/lang/Throwable; {:try_start_16 .. :try_end_30} :catch_33
+
+    :cond_30
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1d
+
+    .line 525
+    :catch_33
+    move-exception v0
+
+    .line 527
+    :cond_34
+    :try_start_34
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->assetNames:Ljava/util/Set;
+
+    .line 528
+    if-eqz v2, :cond_126
+
+    new-instance v0, Ljava/io/File;
+
+    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModArt;->genFile(Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {v0, v4, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    move-object v3, v0
+
+    .line 529
+    :goto_42
+    if-eqz v3, :cond_61
+
     invoke-virtual {v3}, Ljava/io/File;->isFile()Z
 
     move-result v0
 
-    if-eqz v0, :cond_4f
+    if-eqz v0, :cond_61
 
-    .line 510
+    .line 530
     new-instance v0, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 511
-    sget-object v4, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+    .line 531
+    sget-object v2, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
-    iput-object v4, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
+    iput-object v2, v0, Landroid/graphics/BitmapFactory$Options;->inPreferredConfig:Landroid/graphics/Bitmap$Config;
 
-    .line 512
-    const/4 v4, 0x0
+    .line 532
+    const/4 v2, 0x0
 
-    iput-boolean v4, v0, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
+    iput-boolean v2, v0, Landroid/graphics/BitmapFactory$Options;->inScaled:Z
 
-    .line 513
+    .line 533
     invoke-virtual {v3}, Ljava/io/File;->getPath()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-static {v4, v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+    invoke-static {v2, v0}, Landroid/graphics/BitmapFactory;->decodeFile(Ljava/lang/String;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 514
-    if-eqz v0, :cond_4f
+    .line 534
+    if-eqz v0, :cond_61
 
-    .line 540
-    :goto_4e
+    .line 560
+    :goto_60
     return-object v0
 
-    .line 516
-    :cond_4f
+    .line 536
+    :cond_61
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v4
+    move-result-wide v6
 
-    .line 517
+    .line 537
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->GEN_LOADER:Lfr/testudo/spacecorsair/mod/ModPoliceGen$Loader;
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->make(Ljava/lang/String;Lfr/testudo/spacecorsair/mod/ModPoliceGen$Loader;)Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
 
     move-result-object v0
 
-    .line 518
-    if-nez v0, :cond_5d
+    .line 538
+    if-nez v0, :cond_6f
 
     move-object v0, v1
 
-    goto :goto_4e
+    goto :goto_60
 
-    .line 519
-    :cond_5d
-    iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
+    .line 539
+    :cond_6f
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
-    iget v7, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->w:I
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->w:I
 
     iget v0, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->h:I
 
     sget-object v8, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
 
-    invoke-static {v6, v7, v0, v8}, Landroid/graphics/Bitmap;->createBitmap([IIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
+    invoke-static {v2, v5, v0, v8}, Landroid/graphics/Bitmap;->createBitmap([IIILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 520
+    .line 540
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-    :try_end_6c
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_6c} :catch_d8
+    :try_end_7e
+    .catch Ljava/lang/Throwable; {:try_start_34 .. :try_end_7e} :catch_ec
 
-    move-result-wide v6
+    move-result-wide v8
 
-    .line 523
-    :try_start_6d
-    invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
+    .line 542
+    if-eqz v3, :cond_b7
 
-    .line 524
-    new-instance v8, Ljava/io/File;
+    .line 543
+    :try_start_81
+    invoke-virtual {v4}, Ljava/io/File;->mkdirs()Z
 
-    new-instance v9, Ljava/lang/StringBuilder;
+    .line 544
+    new-instance v5, Ljava/io/File;
 
-    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    invoke-virtual {v9, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    move-result-object v9
+    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
 
     const-string v10, ".tmp"
 
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v9
+    move-result-object v2
 
-    invoke-virtual {v9}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v9
+    move-result-object v2
 
-    invoke-direct {v8, v2, v9}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    invoke-direct {v5, v4, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 525
+    .line 545
     new-instance v2, Ljava/io/FileOutputStream;
 
-    invoke-direct {v2, v8}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-    :try_end_8d
-    .catch Ljava/lang/Throwable; {:try_start_6d .. :try_end_8d} :catch_f8
-    .catchall {:try_start_6d .. :try_end_8d} :catchall_102
+    invoke-direct {v2, v5}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    :try_end_a1
+    .catch Ljava/lang/Throwable; {:try_start_81 .. :try_end_a1} :catch_10c
+    .catchall {:try_start_81 .. :try_end_a1} :catchall_116
 
-    .line 526
-    :try_start_8d
-    sget-object v9, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
+    .line 546
+    :try_start_a1
+    sget-object v4, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
 
     const/16 v10, 0x64
 
-    invoke-virtual {v0, v9, v10, v2}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
+    invoke-virtual {v0, v4, v10, v2}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
 
-    move-result v9
+    move-result v4
 
-    if-eqz v9, :cond_9e
+    if-eqz v4, :cond_b2
 
-    .line 527
+    .line 547
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
-    :try_end_9a
-    .catch Ljava/lang/Throwable; {:try_start_8d .. :try_end_9a} :catch_110
-    .catchall {:try_start_8d .. :try_end_9a} :catchall_10e
+    :try_end_ae
+    .catch Ljava/lang/Throwable; {:try_start_a1 .. :try_end_ae} :catch_124
+    .catchall {:try_start_a1 .. :try_end_ae} :catchall_122
 
-    .line 529
-    :try_start_9a
-    invoke-virtual {v8, v3}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
-    :try_end_9d
-    .catch Ljava/lang/Throwable; {:try_start_9a .. :try_end_9d} :catch_f8
-    .catchall {:try_start_9a .. :try_end_9d} :catchall_102
+    .line 549
+    :try_start_ae
+    invoke-virtual {v5, v3}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
+    :try_end_b1
+    .catch Ljava/lang/Throwable; {:try_start_ae .. :try_end_b1} :catch_10c
+    .catchall {:try_start_ae .. :try_end_b1} :catchall_116
 
     move-object v2, v1
 
-    .line 534
-    :cond_9e
-    if-eqz v2, :cond_a3
+    .line 554
+    :cond_b2
+    if-eqz v2, :cond_b7
 
-    :try_start_a0
+    :try_start_b4
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
-    :try_end_a3
-    .catch Ljava/lang/Exception; {:try_start_a0 .. :try_end_a3} :catch_10a
-    .catch Ljava/lang/Throwable; {:try_start_a0 .. :try_end_a3} :catch_d8
+    :try_end_b7
+    .catch Ljava/lang/Exception; {:try_start_b4 .. :try_end_b7} :catch_11e
+    .catch Ljava/lang/Throwable; {:try_start_b4 .. :try_end_b7} :catch_ec
 
-    .line 536
-    :cond_a3
-    :goto_a3
-    :try_start_a3
+    .line 556
+    :cond_b7
+    :goto_b7
+    :try_start_b7
     const-string v2, "artgen"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2402,13 +2558,13 @@
 
     move-result-object v3
 
-    const-string v8, " "
+    const-string v4, " "
 
-    invoke-virtual {v3, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
-    sub-long v4, v6, v4
+    sub-long v4, v8, v6
 
     invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
@@ -2424,7 +2580,7 @@
 
     move-result-wide v4
 
-    sub-long/2addr v4, v6
+    sub-long/2addr v4, v8
 
     invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
@@ -2441,16 +2597,16 @@
     move-result-object v3
 
     invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_d6
-    .catch Ljava/lang/Throwable; {:try_start_a3 .. :try_end_d6} :catch_d8
+    :try_end_ea
+    .catch Ljava/lang/Throwable; {:try_start_b7 .. :try_end_ea} :catch_ec
 
-    goto/16 :goto_4e
+    goto/16 :goto_60
 
-    .line 538
-    :catch_d8
+    .line 558
+    :catch_ec
     move-exception v0
 
-    .line 539
+    .line 559
     const-string v2, "artgen"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2479,75 +2635,80 @@
 
     move-object v0, v1
 
-    .line 540
-    goto/16 :goto_4e
+    .line 560
+    goto/16 :goto_60
 
-    .line 531
-    :catch_f8
-    move-exception v2
-
-    move-object v2, v1
-
-    .line 534
-    :goto_fa
-    if-eqz v2, :cond_a3
-
-    :try_start_fc
-    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
-    :try_end_ff
-    .catch Ljava/lang/Exception; {:try_start_fc .. :try_end_ff} :catch_100
-    .catch Ljava/lang/Throwable; {:try_start_fc .. :try_end_ff} :catch_d8
-
-    goto :goto_a3
-
-    :catch_100
-    move-exception v2
-
-    goto :goto_a3
-
-    :catchall_102
-    move-exception v0
-
-    move-object v2, v1
-
-    :goto_104
-    if-eqz v2, :cond_109
-
-    :try_start_106
-    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
-    :try_end_109
-    .catch Ljava/lang/Exception; {:try_start_106 .. :try_end_109} :catch_10c
-    .catch Ljava/lang/Throwable; {:try_start_106 .. :try_end_109} :catch_d8
-
-    .line 535
-    :cond_109
-    :goto_109
-    :try_start_109
-    throw v0
-    :try_end_10a
-    .catch Ljava/lang/Throwable; {:try_start_109 .. :try_end_10a} :catch_d8
-
-    .line 534
-    :catch_10a
-    move-exception v2
-
-    goto :goto_a3
-
+    .line 551
     :catch_10c
     move-exception v2
 
-    goto :goto_109
+    move-object v2, v1
 
-    :catchall_10e
+    .line 554
+    :goto_10e
+    if-eqz v2, :cond_b7
+
+    :try_start_110
+    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
+    :try_end_113
+    .catch Ljava/lang/Exception; {:try_start_110 .. :try_end_113} :catch_114
+    .catch Ljava/lang/Throwable; {:try_start_110 .. :try_end_113} :catch_ec
+
+    goto :goto_b7
+
+    :catch_114
+    move-exception v2
+
+    goto :goto_b7
+
+    :catchall_116
     move-exception v0
 
-    goto :goto_104
+    move-object v2, v1
 
-    .line 531
-    :catch_110
+    :goto_118
+    if-eqz v2, :cond_11d
+
+    :try_start_11a
+    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
+    :try_end_11d
+    .catch Ljava/lang/Exception; {:try_start_11a .. :try_end_11d} :catch_120
+    .catch Ljava/lang/Throwable; {:try_start_11a .. :try_end_11d} :catch_ec
+
+    .line 555
+    :cond_11d
+    :goto_11d
+    :try_start_11d
+    throw v0
+    :try_end_11e
+    .catch Ljava/lang/Throwable; {:try_start_11d .. :try_end_11e} :catch_ec
+
+    .line 554
+    :catch_11e
+    move-exception v2
+
+    goto :goto_b7
+
+    :catch_120
+    move-exception v2
+
+    goto :goto_11d
+
+    :catchall_122
+    move-exception v0
+
+    goto :goto_118
+
+    .line 551
+    :catch_124
     move-exception v3
 
-    goto :goto_fa
+    goto :goto_10e
+
+    :cond_126
+    move-object v3, v1
+
+    goto/16 :goto_42
 .end method
 
 .method public static hasArt(Ljava/lang/String;)Z
@@ -2590,12 +2751,12 @@
     .registers 3
 
     .prologue
-    .line 704
+    .line 724
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 705
+    .line 725
     :try_start_3
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->pending:Landroid/graphics/Bitmap;
 
@@ -2613,7 +2774,7 @@
 
     goto :goto_8
 
-    .line 706
+    .line 726
     :catchall_c
     move-exception v0
 
@@ -2624,11 +2785,292 @@
     throw v0
 .end method
 
+.method static interior(Lfr/testudo/spacecorsair/display/Texture;)[B
+    .registers 2
+
+    .prologue
+    .line 1058
+    if-nez p0, :cond_4
+
+    const/4 v0, 0x0
+
+    :goto_3
+    return-object v0
+
+    :cond_4
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->INTERIOR:Ljava/util/Map;
+
+    invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [B
+
+    goto :goto_3
+.end method
+
+.method static interiorGrid([I[I)[B
+    .registers 14
+
+    .prologue
+    const/16 v11, 0x400
+
+    const/16 v5, 0x1f
+
+    const/4 v1, 0x0
+
+    .line 1035
+    const/16 v7, 0x20
+
+    const/16 v3, 0x7f
+
+    .line 1036
+    new-array v8, v11, [I
+
+    move v0, v1
+
+    .line 1037
+    :goto_c
+    array-length v2, v8
+
+    if-ge v0, v2, :cond_29
+
+    aget v2, p0, v0
+
+    if-lez v2, :cond_27
+
+    aget v2, p1, v0
+
+    int-to-float v2, v2
+
+    aget v4, p0, v0
+
+    int-to-float v4, v4
+
+    const v6, 0x3f59999a    # 0.85f
+
+    mul-float/2addr v4, v6
+
+    cmpl-float v2, v2, v4
+
+    if-ltz v2, :cond_27
+
+    move v2, v3
+
+    :goto_22
+    aput v2, v8, v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_c
+
+    :cond_27
+    move v2, v1
+
+    goto :goto_22
+
+    :cond_29
+    move v6, v1
+
+    .line 1039
+    :goto_2a
+    if-ge v6, v7, :cond_5f
+
+    move v4, v1
+
+    :goto_2d
+    if-ge v4, v7, :cond_5b
+
+    .line 1040
+    mul-int v0, v6, v7
+
+    add-int v9, v0, v4
+
+    .line 1041
+    aget v0, v8, v9
+
+    if-nez v0, :cond_3b
+
+    .line 1039
+    :goto_37
+    add-int/lit8 v0, v4, 0x1
+
+    move v4, v0
+
+    goto :goto_2d
+
+    .line 1042
+    :cond_3b
+    if-lez v6, :cond_57
+
+    sub-int v0, v9, v7
+
+    aget v0, v8, v0
+
+    move v2, v0
+
+    :goto_42
+    if-lez v4, :cond_59
+
+    add-int/lit8 v0, v9, -0x1
+
+    aget v0, v8, v0
+
+    .line 1043
+    :goto_48
+    aget v10, v8, v9
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    invoke-static {v10, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    aput v0, v8, v9
+
+    goto :goto_37
+
+    :cond_57
+    move v2, v1
+
+    .line 1042
+    goto :goto_42
+
+    :cond_59
+    move v0, v1
+
+    goto :goto_48
+
+    .line 1039
+    :cond_5b
+    add-int/lit8 v0, v6, 0x1
+
+    move v6, v0
+
+    goto :goto_2a
+
+    :cond_5f
+    move v6, v5
+
+    .line 1045
+    :goto_60
+    if-ltz v6, :cond_95
+
+    move v4, v5
+
+    :goto_63
+    if-ltz v4, :cond_91
+
+    .line 1046
+    mul-int v0, v6, v7
+
+    add-int v9, v0, v4
+
+    .line 1047
+    aget v0, v8, v9
+
+    if-nez v0, :cond_71
+
+    .line 1045
+    :goto_6d
+    add-int/lit8 v0, v4, -0x1
+
+    move v4, v0
+
+    goto :goto_63
+
+    .line 1048
+    :cond_71
+    if-ge v6, v5, :cond_8d
+
+    add-int v0, v9, v7
+
+    aget v0, v8, v0
+
+    move v2, v0
+
+    :goto_78
+    if-ge v4, v5, :cond_8f
+
+    add-int/lit8 v0, v9, 0x1
+
+    aget v0, v8, v0
+
+    .line 1049
+    :goto_7e
+    aget v10, v8, v9
+
+    invoke-static {v2, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x1
+
+    invoke-static {v10, v0}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    aput v0, v8, v9
+
+    goto :goto_6d
+
+    :cond_8d
+    move v2, v1
+
+    .line 1048
+    goto :goto_78
+
+    :cond_8f
+    move v0, v1
+
+    goto :goto_7e
+
+    .line 1045
+    :cond_91
+    add-int/lit8 v0, v6, -0x1
+
+    move v6, v0
+
+    goto :goto_60
+
+    .line 1051
+    :cond_95
+    new-array v0, v11, [B
+
+    .line 1052
+    :goto_97
+    array-length v2, v0
+
+    if-ge v1, v2, :cond_a6
+
+    aget v2, v8, v1
+
+    invoke-static {v3, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    int-to-byte v2, v2
+
+    aput-byte v2, v0, v1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_97
+
+    .line 1053
+    :cond_a6
+    return-object v0
+.end method
+
 .method public static isModTurret(Lfr/testudo/spacecorsair/display/Drawable;)Z
     .registers 2
 
     .prologue
-    .line 771
+    .line 791
     if-eqz p0, :cond_12
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->EMPTY:Lfr/testudo/spacecorsair/mod/ModFx$Sprite;
@@ -2731,17 +3173,17 @@
     .registers 2
 
     .prologue
-    .line 786
+    .line 806
     if-nez p0, :cond_4
 
     const/4 v0, 0x0
 
-    .line 789
+    .line 809
     :cond_3
     :goto_3
     return-object v0
 
-    .line 787
+    .line 807
     :cond_4
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->textures:Ljava/util/Map;
 
@@ -2751,10 +3193,10 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 788
+    .line 808
     if-nez v0, :cond_3
 
-    .line 789
+    .line 809
     const/4 v0, 0x0
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->lazy(Ljava/lang/String;I)Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
@@ -3913,276 +4355,354 @@
 .end method
 
 .method static measure(Lfr/testudo/spacecorsair/display/Texture;Landroid/graphics/Bitmap;)V
-    .registers 16
+    .registers 20
 
     .prologue
-    const/4 v5, 0x0
+    .line 981
+    if-eqz p0, :cond_a
 
-    const/4 v3, 0x0
+    if-eqz p1, :cond_a
 
-    const/high16 v2, 0x40000000    # 2.0f
+    :try_start_4
+    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Bitmap;->isRecycled()Z
 
-    .line 961
-    if-eqz p0, :cond_e
+    move-result v2
 
-    if-eqz p1, :cond_e
+    if-eqz v2, :cond_b
 
-    :try_start_8
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->isRecycled()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_f
-
-    .line 983
-    :cond_e
-    :goto_e
+    .line 1009
+    :cond_a
+    :goto_a
     return-void
 
-    .line 962
-    :cond_f
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
+    .line 982
+    :cond_b
+    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v6
 
-    invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
+    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v7
 
-    const/4 v0, 0x1
+    const/4 v2, 0x1
 
     invoke-static {v6, v7}, Ljava/lang/Math;->max(II)I
 
-    move-result v1
+    move-result v3
 
-    div-int/lit16 v1, v1, 0xa0
+    div-int/lit16 v3, v3, 0xa0
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
 
     move-result v8
 
-    .line 963
-    int-to-float v0, v6
+    .line 983
+    int-to-float v2, v6
 
-    div-float v9, v0, v2
+    const/high16 v3, 0x40000000    # 2.0f
 
-    int-to-float v0, v7
+    div-float v9, v2, v3
 
-    div-float v10, v0, v2
+    int-to-float v2, v7
 
-    .line 964
-    const/16 v0, 0x40
+    const/high16 v3, 0x40000000    # 2.0f
 
-    new-array v11, v0, [F
+    div-float v10, v2, v3
 
-    move v0, v3
+    const/4 v2, 0x0
 
-    .line 965
-    :goto_2d
-    const/16 v1, 0x20
+    .line 984
+    const/16 v3, 0x40
 
-    if-ge v0, v1, :cond_42
+    new-array v11, v3, [F
 
-    mul-int/lit8 v1, v0, 0x2
+    .line 985
+    const/4 v3, 0x0
 
-    const/high16 v2, 0x40000000    # 2.0f
+    :goto_2e
+    const/16 v4, 0x20
 
-    aput v2, v11, v1
+    if-ge v3, v4, :cond_43
 
-    mul-int/lit8 v1, v0, 0x2
+    mul-int/lit8 v4, v3, 0x2
 
-    add-int/lit8 v1, v1, 0x1
+    const/high16 v5, 0x40000000    # 2.0f
 
-    const/high16 v2, -0x40800000    # -1.0f
+    aput v5, v11, v4
 
-    aput v2, v11, v1
+    mul-int/lit8 v4, v3, 0x2
 
-    add-int/lit8 v0, v0, 0x1
+    add-int/lit8 v4, v4, 0x1
 
-    goto :goto_2d
+    const/high16 v5, -0x40800000    # -1.0f
 
-    :cond_42
+    aput v5, v11, v4
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_2e
+
+    .line 986
+    :cond_43
+    const/16 v3, 0x400
+
+    new-array v12, v3, [I
+
+    const/16 v3, 0x400
+
+    new-array v13, v3, [I
+
+    .line 987
+    const/4 v3, 0x0
+
+    move v5, v3
+
+    :goto_4d
+    if-ge v5, v7, :cond_ca
+
+    .line 988
+    const/16 v3, 0x1f
+
+    mul-int/lit8 v4, v5, 0x20
+
+    div-int/2addr v4, v7
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v14
+
+    .line 989
+    const/16 v3, 0x1f
+
+    mul-int/lit8 v4, v5, 0x20
+
+    div-int/2addr v4, v7
+
+    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
+
+    move-result v15
+
+    .line 990
+    const/4 v3, 0x0
+
     move v4, v3
 
-    move v0, v5
+    :goto_63
+    if-ge v4, v6, :cond_c6
 
-    .line 966
-    :goto_44
-    if-ge v4, v7, :cond_8f
+    .line 991
+    mul-int/lit8 v3, v15, 0x20
 
-    .line 967
-    const/16 v1, 0x1f
+    const/16 v16, 0x1f
 
-    mul-int/lit8 v2, v4, 0x20
+    mul-int/lit8 v17, v4, 0x20
 
-    div-int/2addr v2, v7
+    div-int v17, v17, v6
 
-    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+    invoke-static/range {v16 .. v17}, Ljava/lang/Math;->min(II)I
 
-    move-result v12
+    move-result v16
+
+    add-int v3, v3, v16
+
+    .line 992
+    aget v16, v12, v3
+
+    add-int/lit8 v16, v16, 0x1
+
+    aput v16, v12, v3
+
+    .line 993
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v4, v5}, Landroid/graphics/Bitmap;->getPixel(II)I
+
+    move-result v16
+
+    ushr-int/lit8 v16, v16, 0x18
+
+    const/16 v17, 0x28
+
+    move/from16 v0, v16
+
+    move/from16 v1, v17
+
+    if-le v0, v1, :cond_c2
+
+    .line 994
+    aget v16, v13, v3
+
+    add-int/lit8 v16, v16, 0x1
+
+    aput v16, v13, v3
+
+    .line 995
+    int-to-float v3, v4
+
+    sub-float/2addr v3, v9
+
+    int-to-float v0, v5
+
+    move/from16 v16, v0
+
+    sub-float v16, v16, v10
+
+    mul-float/2addr v3, v3
+
+    mul-float v16, v16, v16
+
+    add-float v3, v3, v16
+
+    .line 996
+    cmpl-float v16, v3, v2
+
+    if-lez v16, :cond_a0
 
     move v2, v3
 
-    .line 968
-    :goto_50
-    if-ge v2, v6, :cond_8b
+    .line 997
+    :cond_a0
+    int-to-float v3, v4
 
-    .line 969
-    invoke-virtual {p1, v2, v4}, Landroid/graphics/Bitmap;->getPixel(II)I
+    int-to-float v0, v6
 
-    move-result v1
+    move/from16 v16, v0
 
-    ushr-int/lit8 v1, v1, 0x18
+    div-float v3, v3, v16
 
-    const/16 v13, 0x28
+    .line 998
+    mul-int/lit8 v16, v14, 0x2
 
-    if-le v1, v13, :cond_87
+    aget v16, v11, v16
 
-    .line 970
-    int-to-float v1, v2
+    cmpg-float v16, v3, v16
 
-    sub-float/2addr v1, v9
+    if-gez v16, :cond_b2
 
-    int-to-float v13, v4
+    mul-int/lit8 v16, v14, 0x2
 
-    sub-float/2addr v13, v10
+    aput v3, v11, v16
 
-    mul-float/2addr v1, v1
+    .line 999
+    :cond_b2
+    mul-int/lit8 v16, v14, 0x2
 
-    mul-float/2addr v13, v13
+    add-int/lit8 v16, v16, 0x1
 
-    add-float/2addr v1, v13
+    aget v16, v11, v16
 
-    .line 971
-    cmpl-float v13, v1, v0
+    cmpl-float v16, v3, v16
 
-    if-lez v13, :cond_68
+    if-lez v16, :cond_c2
 
-    move v0, v1
+    mul-int/lit8 v16, v14, 0x2
 
-    .line 972
-    :cond_68
-    int-to-float v1, v2
+    add-int/lit8 v16, v16, 0x1
 
-    int-to-float v13, v6
+    aput v3, v11, v16
 
-    div-float/2addr v1, v13
+    .line 990
+    :cond_c2
+    add-int v3, v4, v8
 
-    .line 973
-    mul-int/lit8 v13, v12, 0x2
+    move v4, v3
 
-    aget v13, v11, v13
+    goto :goto_63
 
-    cmpg-float v13, v1, v13
+    .line 987
+    :cond_c6
+    add-int v3, v5, v8
 
-    if-gez v13, :cond_77
+    move v5, v3
 
-    mul-int/lit8 v13, v12, 0x2
+    goto :goto_4d
 
-    aput v1, v11, v13
+    .line 1003
+    :cond_ca
+    const/4 v3, 0x0
 
-    .line 974
-    :cond_77
-    mul-int/lit8 v13, v12, 0x2
+    cmpl-float v3, v2, v3
 
-    add-int/lit8 v13, v13, 0x1
+    if-lez v3, :cond_e9
 
-    aget v13, v11, v13
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModArt;->EXTENT:Ljava/util/Map;
 
-    cmpl-float v13, v1, v13
+    const-wide/high16 v4, 0x4000000000000000L    # 2.0
 
-    if-lez v13, :cond_87
+    float-to-double v8, v2
 
-    mul-int/lit8 v13, v12, 0x2
+    invoke-static {v8, v9}, Ljava/lang/Math;->sqrt(D)D
 
-    add-int/lit8 v13, v13, 0x1
+    move-result-wide v8
 
-    aput v1, v11, v13
-
-    .line 968
-    :cond_87
-    add-int v1, v2, v8
-
-    move v2, v1
-
-    goto :goto_50
-
-    .line 966
-    :cond_8b
-    add-int v1, v4, v8
-
-    move v4, v1
-
-    goto :goto_44
-
-    .line 978
-    :cond_8f
-    cmpl-float v1, v0, v5
-
-    if-lez v1, :cond_ab
-
-    sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->EXTENT:Ljava/util/Map;
-
-    const-wide/high16 v2, 0x4000000000000000L    # 2.0
-
-    float-to-double v4, v0
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->sqrt(D)D
-
-    move-result-wide v4
-
-    mul-double/2addr v2, v4
+    mul-double/2addr v4, v8
 
     invoke-static {v6, v7}, Ljava/lang/Math;->max(II)I
 
-    move-result v0
+    move-result v2
 
-    int-to-double v4, v0
+    int-to-double v6, v2
 
-    div-double/2addr v2, v4
+    div-double/2addr v4, v6
 
-    double-to-float v0, v2
+    double-to-float v2, v4
 
-    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    move-result-object v0
+    move-result-object v2
 
-    invoke-interface {v1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    move-object/from16 v0, p0
 
-    .line 979
-    :cond_ab
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->PROFILE:Ljava/util/Map;
+    invoke-interface {v3, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-interface {v0, p0, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_b0
-    .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_b0} :catch_b2
+    .line 1004
+    :cond_e9
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->PROFILE:Ljava/util/Map;
 
-    goto/16 :goto_e
+    move-object/from16 v0, p0
 
-    .line 980
-    :catch_b2
-    move-exception v0
+    invoke-interface {v2, v0, v11}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto/16 :goto_e
+    .line 1005
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->INTERIOR:Ljava/util/Map;
+
+    invoke-static {v12, v13}, Lfr/testudo/spacecorsair/mod/ModArt;->interiorGrid([I[I)[B
+
+    move-result-object v3
+
+    move-object/from16 v0, p0
+
+    invoke-interface {v2, v0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_fb
+    .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_fb} :catch_fd
+
+    goto/16 :goto_a
+
+    .line 1006
+    :catch_fd
+    move-exception v2
+
+    goto/16 :goto_a
 .end method
 
 .method public static missile(Lfr/testudo/spacecorsair/business/projectiles/Missile;)Lfr/testudo/spacecorsair/display/Drawable;
     .registers 2
 
     .prologue
-    .line 718
+    .line 738
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->missile(Lfr/testudo/spacecorsair/business/projectiles/Missile;)Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v0
 
-    .line 719
+    .line 739
     if-eqz v0, :cond_7
 
-    .line 721
+    .line 741
     :goto_6
     return-object v0
 
-    .line 720
+    .line 740
     :cond_7
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModArt;->devActive:Z
 
@@ -4207,7 +4727,7 @@
 
     goto :goto_6
 
-    .line 721
+    .line 741
     :cond_1b
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->devMissile:Lfr/testudo/spacecorsair/display/Drawable;
 
@@ -4220,16 +4740,16 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 811
+    .line 831
     if-nez p0, :cond_5
 
     move-object v0, v1
 
-    .line 813
+    .line 833
     :goto_4
     return-object v0
 
-    .line 812
+    .line 832
     :cond_5
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->textures:Ljava/util/Map;
 
@@ -4271,7 +4791,7 @@
     :cond_28
     move-object v0, v1
 
-    .line 813
+    .line 833
     goto :goto_4
 .end method
 
@@ -4284,7 +4804,7 @@
     .end annotation
 
     .prologue
-    .line 820
+    .line 840
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4313,7 +4833,7 @@
 
     move-result-object v0
 
-    .line 821
+    .line 841
     if-nez v0, :cond_3c
 
     new-instance v0, Ljava/lang/StringBuilder;
@@ -4344,15 +4864,15 @@
 
     move-result-object v0
 
-    .line 822
+    .line 842
     :cond_3c
     if-eqz v0, :cond_3f
 
-    .line 827
+    .line 847
     :goto_3e
     return-object v0
 
-    .line 823
+    .line 843
     :cond_3f
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4402,7 +4922,7 @@
 
     throw v0
 
-    .line 825
+    .line 845
     :cond_71
     :try_start_71
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
@@ -4441,11 +4961,11 @@
 
     goto :goto_3e
 
-    .line 826
+    .line 846
     :catch_93
     move-exception v0
 
-    .line 827
+    .line 847
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -4487,23 +5007,23 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 894
+    .line 914
     if-eqz p0, :cond_5
 
     if-nez p1, :cond_6
 
-    .line 907
+    .line 927
     :cond_5
     :goto_5
     return-object v0
 
-    .line 895
+    .line 915
     :cond_6
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->ORIG:Ljava/util/Map;
 
     monitor-enter v2
 
-    .line 896
+    .line 916
     :try_start_9
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->ORIG:Ljava/util/Map;
 
@@ -4533,7 +5053,7 @@
 
     goto :goto_5
 
-    .line 908
+    .line 928
     :catchall_23
     move-exception v0
 
@@ -4543,7 +5063,7 @@
 
     throw v0
 
-    .line 899
+    .line 919
     :cond_26
     :try_start_26
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4572,12 +5092,12 @@
 
     move-result-object v1
 
-    .line 900
+    .line 920
     invoke-static {p0, v1}, Lfr/testudo/spacecorsair/mod/ModArt;->open(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object v3
 
-    .line 901
+    .line 921
     invoke-virtual {v3}, Ljava/io/InputStream;->close()V
     :try_end_48
     .catch Ljava/lang/Throwable; {:try_start_26 .. :try_end_48} :catch_54
@@ -4585,7 +5105,7 @@
 
     move-object v0, v1
 
-    .line 906
+    .line 926
     :goto_49
     :try_start_49
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->ORIG:Ljava/util/Map;
@@ -4596,14 +5116,14 @@
 
     invoke-interface {v1, v3, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 907
+    .line 927
     monitor-exit v2
     :try_end_53
     .catchall {:try_start_49 .. :try_end_53} :catchall_23
 
     goto :goto_5
 
-    .line 903
+    .line 923
     :catch_54
     move-exception v1
 
@@ -4616,7 +5136,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 946
+    .line 966
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
     move-result-object v1
@@ -4629,19 +5149,19 @@
 
     move-result-object v1
 
-    .line 947
+    .line 967
     if-nez v1, :cond_10
 
-    .line 952
+    .line 972
     :cond_f
     :goto_f
     return v0
 
-    .line 948
+    .line 968
     :cond_10
     if-lez p2, :cond_21
 
-    .line 949
+    .line 969
     :goto_12
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
@@ -4651,18 +5171,18 @@
 
     move-result-object v1
 
-    .line 950
+    .line 970
     if-eqz v1, :cond_f
 
-    .line 951
+    .line 971
     invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    .line 952
+    .line 972
     const/4 v0, 0x1
 
     goto :goto_f
 
-    .line 948
+    .line 968
     :cond_21
     const/high16 v2, 0x43b40000    # 360.0f
 
@@ -4732,7 +5252,7 @@
     .registers 5
 
     .prologue
-    .line 627
+    .line 647
     instance-of v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
     if-eqz v0, :cond_8
@@ -4741,21 +5261,21 @@
 
     if-nez v0, :cond_9
 
-    .line 649
+    .line 669
     :cond_8
     :goto_8
     return-void
 
-    .line 628
+    .line 648
     :cond_9
     check-cast p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
-    .line 629
+    .line 649
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->resident:Z
 
     if-nez v0, :cond_8
 
-    .line 631
+    .line 651
     :try_start_f
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
@@ -4763,7 +5283,7 @@
     :try_end_12
     .catch Ljava/lang/Throwable; {:try_start_f .. :try_end_12} :catch_28
 
-    .line 632
+    .line 652
     :try_start_12
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->queued:Z
 
@@ -4788,7 +5308,7 @@
 
     goto :goto_8
 
-    .line 645
+    .line 665
     :catchall_25
     move-exception v0
 
@@ -4801,20 +5321,20 @@
     :try_end_28
     .catch Ljava/lang/Throwable; {:try_start_27 .. :try_end_28} :catch_28
 
-    .line 646
+    .line 666
     :catch_28
     move-exception v0
 
     goto :goto_8
 
-    .line 633
+    .line 653
     :cond_2a
     :try_start_2a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->decoder:Ljava/lang/Thread;
 
     if-nez v0, :cond_47
 
-    .line 634
+    .line 654
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModArt$2;
@@ -4825,39 +5345,39 @@
 
     invoke-direct {v0, v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 637
+    .line 657
     const/4 v2, 0x1
 
     invoke-virtual {v0, v2}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 638
+    .line 658
     const/4 v2, 0x2
 
     invoke-virtual {v0, v2}, Ljava/lang/Thread;->setPriority(I)V
 
-    .line 639
+    .line 659
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 640
+    .line 660
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->decoder:Ljava/lang/Thread;
 
-    .line 642
+    .line 662
     :cond_47
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->queued:Z
 
-    .line 643
+    .line 663
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->queue:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 644
+    .line 664
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
     invoke-virtual {v0}, Ljava/lang/Object;->notifyAll()V
 
-    .line 645
+    .line 665
     monitor-exit v1
     :try_end_55
     .catchall {:try_start_2a .. :try_end_55} :catchall_25
@@ -4869,7 +5389,7 @@
     .registers 2
 
     .prologue
-    .line 653
+    .line 673
     if-eqz p0, :cond_d
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->textures:Ljava/util/Map;
@@ -4882,7 +5402,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModArt;->prefetch(Lfr/testudo/spacecorsair/display/Texture;)V
 
-    .line 654
+    .line 674
     :cond_d
     return-void
 .end method
@@ -4891,11 +5411,11 @@
     .registers 3
 
     .prologue
-    .line 548
+    .line 568
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->BASIC_TEXTURE:Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 549
+    .line 569
     instance-of v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
     if-eqz v1, :cond_b
@@ -4904,17 +5424,17 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->use(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)V
 
-    .line 550
+    .line 570
     :cond_b
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModArt;->scanQueue(Ljavax/microedition/khronos/opengles/GL10;)V
     :try_end_e
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_e} :catch_f
 
-    .line 554
+    .line 574
     :goto_e
     return-void
 
-    .line 551
+    .line 571
     :catch_f
     move-exception v0
 
@@ -5207,31 +5727,31 @@
     .registers 4
 
     .prologue
-    .line 797
+    .line 817
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModArt;->lazyTex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
 
     move-result-object v0
 
-    .line 798
+    .line 818
     instance-of v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
     if-nez v1, :cond_9
 
-    .line 802
+    .line 822
     :cond_8
     :goto_8
     return-object v0
 
-    .line 799
+    .line 819
     :cond_9
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
-    .line 800
+    .line 820
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->resident:Z
 
     if-nez v1, :cond_8
 
-    .line 801
+    .line 821
     iget v1, v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->failedGen:I
 
     sget v2, Lfr/testudo/spacecorsair/mod/ModArt;->gen:I
@@ -5240,7 +5760,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModArt;->prefetch(Lfr/testudo/spacecorsair/display/Texture;)V
 
-    .line 802
+    .line 822
     :cond_18
     const/4 v0, 0x0
 
@@ -5253,32 +5773,32 @@
     .prologue
     const/4 v5, 0x1
 
-    .line 588
+    .line 608
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModArt;->scanOff:Z
 
     if-eqz v0, :cond_6
 
-    .line 614
+    .line 634
     :cond_5
     :goto_5
     return-void
 
-    .line 590
+    .line 610
     :cond_6
     :try_start_6
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->gameRenderer:Lfr/testudo/spacecorsair/engine/GameRenderer;
 
-    .line 591
+    .line 611
     if-eqz v1, :cond_5
 
-    .line 592
+    .line 612
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->fQueue:Ljava/lang/reflect/Field;
 
     if-nez v0, :cond_2c
 
-    .line 593
+    .line 613
     const-class v0, Lfr/testudo/spacecorsair/engine/GameRenderer;
 
     const-string v2, "renderQueue"
@@ -5287,7 +5807,7 @@
 
     move-result-object v0
 
-    .line 594
+    .line 614
     const-class v2, Lfr/testudo/spacecorsair/engine/GameRenderer;
 
     const-string v3, "renderQueueSize"
@@ -5296,23 +5816,23 @@
 
     move-result-object v2
 
-    .line 595
+    .line 615
     const/4 v3, 0x1
 
     invoke-virtual {v0, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 596
+    .line 616
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 597
+    .line 617
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->fSize:Ljava/lang/reflect/Field;
 
-    .line 598
+    .line 618
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->fQueue:Ljava/lang/reflect/Field;
 
-    .line 600
+    .line 620
     :cond_2c
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->fQueue:Ljava/lang/reflect/Field;
 
@@ -5322,10 +5842,10 @@
 
     check-cast v0, [Lfr/testudo/spacecorsair/display/RenderElement;
 
-    .line 601
+    .line 621
     if-eqz v0, :cond_5
 
-    .line 602
+    .line 622
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->fSize:Ljava/lang/reflect/Field;
 
     invoke-virtual {v2, v1}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
@@ -5338,7 +5858,7 @@
 
     move-result v3
 
-    .line 603
+    .line 623
     const/4 v1, 0x0
 
     move v2, v1
@@ -5346,13 +5866,13 @@
     :goto_43
     if-ge v2, v3, :cond_5
 
-    .line 604
+    .line 624
     aget-object v1, v0, v2
 
-    .line 605
+    .line 625
     if-nez v1, :cond_4d
 
-    .line 603
+    .line 623
     :cond_49
     :goto_49
     add-int/lit8 v1, v2, 0x1
@@ -5361,17 +5881,17 @@
 
     goto :goto_43
 
-    .line 606
+    .line 626
     :cond_4d
     iget-object v1, v1, Lfr/testudo/spacecorsair/display/RenderElement;->drawable:Lfr/testudo/spacecorsair/display/Drawable;
 
-    .line 607
+    .line 627
     if-eqz v1, :cond_49
 
-    .line 608
+    .line 628
     iget-object v1, v1, Lfr/testudo/spacecorsair/display/Drawable;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 609
+    .line 629
     instance-of v4, v1, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
     if-eqz v4, :cond_49
@@ -5384,11 +5904,11 @@
 
     goto :goto_49
 
-    .line 611
+    .line 631
     :catch_5d
     move-exception v0
 
-    .line 612
+    .line 632
     sput-boolean v5, Lfr/testudo/spacecorsair/mod/ModArt;->scanOff:Z
 
     goto :goto_5
@@ -5398,12 +5918,12 @@
     .registers 3
 
     .prologue
-    .line 860
+    .line 880
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->shipIcon(Landroid/widget/ImageView;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;I)V
 
-    .line 861
+    .line 881
     return-void
 .end method
 
@@ -5411,19 +5931,19 @@
     .registers 6
 
     .prologue
-    .line 868
+    .line 888
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModShips;->hull(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
     move-result-object v1
 
-    .line 869
+    .line 889
     if-nez v1, :cond_12
 
     if-eqz p0, :cond_12
 
     if-eqz p1, :cond_12
 
-    .line 870
+    .line 890
     :try_start_a
     invoke-virtual {p1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getDrawableId()I
 
@@ -5433,32 +5953,32 @@
     :try_end_11
     .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_11} :catch_4e
 
-    .line 887
+    .line 907
     :cond_11
     :goto_11
     return-void
 
-    .line 873
+    .line 893
     :cond_12
     if-eqz v1, :cond_11
 
     if-eqz p0, :cond_11
 
-    .line 876
+    .line 896
     if-gtz p2, :cond_31
 
-    .line 877
+    .line 897
     :try_start_18
     invoke-virtual {p0}, Landroid/widget/ImageView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    .line 878
+    .line 898
     if-nez v0, :cond_45
 
     const/4 v0, 0x0
 
-    .line 879
+    .line 899
     :goto_1f
     if-gtz v0, :cond_2f
 
@@ -5478,11 +5998,11 @@
 
     float-to-int v0, v0
 
-    .line 880
+    .line 900
     :cond_2f
     mul-int/lit8 p2, v0, 0x2
 
-    .line 882
+    .line 902
     :cond_31
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
@@ -5496,20 +6016,20 @@
 
     move-result-object v0
 
-    .line 883
+    .line 903
     if-eqz v0, :cond_11
 
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     goto :goto_11
 
-    .line 884
+    .line 904
     :catch_43
     move-exception v0
 
     goto :goto_11
 
-    .line 878
+    .line 898
     :cond_45
     iget v2, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
 
@@ -5523,7 +6043,7 @@
 
     goto :goto_1f
 
-    .line 870
+    .line 890
     :catch_4e
     move-exception v0
 
@@ -5619,7 +6139,7 @@
 
     const/4 v1, 0x1
 
-    .line 742
+    .line 762
     if-eqz p0, :cond_b
 
     if-eq p0, v1, :cond_b
@@ -5637,7 +6157,7 @@
     :goto_c
     return v0
 
-    .line 743
+    .line 763
     :cond_d
     if-eq p0, v0, :cond_12
 
@@ -5659,22 +6179,22 @@
 
     const/4 v1, 0x0
 
-    .line 990
+    .line 1016
     if-nez p0, :cond_9
 
     move-object v0, v1
 
-    .line 991
+    .line 1017
     :goto_5
     if-nez v0, :cond_12
 
     move-object p2, v1
 
-    .line 996
+    .line 1022
     :goto_8
     return-object p2
 
-    .line 990
+    .line 1016
     :cond_9
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModArt;->PROFILE:Ljava/util/Map;
 
@@ -5686,7 +6206,7 @@
 
     goto :goto_5
 
-    .line 992
+    .line 1018
     :cond_12
     const/16 v2, 0x1f
 
@@ -5704,7 +6224,7 @@
 
     move-result v2
 
-    .line 993
+    .line 1019
     mul-int/lit8 v3, v2, 0x2
 
     add-int/lit8 v3, v3, 0x1
@@ -5723,7 +6243,7 @@
 
     goto :goto_8
 
-    .line 994
+    .line 1020
     :cond_30
     mul-int/lit8 v1, v2, 0x2
 
@@ -5731,7 +6251,7 @@
 
     aput v1, p2, v5
 
-    .line 995
+    .line 1021
     const/4 v1, 0x1
 
     mul-int/lit8 v2, v2, 0x2
@@ -5749,34 +6269,34 @@
     .registers 4
 
     .prologue
-    .line 695
+    .line 715
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModArt;->LOCK:Ljava/lang/Object;
 
     monitor-enter v1
 
-    .line 696
+    .line 716
     :try_start_3
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->pending:Landroid/graphics/Bitmap;
 
-    .line 697
+    .line 717
     const/4 v2, 0x0
 
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;->pending:Landroid/graphics/Bitmap;
 
-    .line 698
+    .line 718
     if-eqz v0, :cond_f
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModArt;->ready:Ljava/util/ArrayList;
 
     invoke-virtual {v2, p0}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    .line 699
+    .line 719
     :cond_f
     monitor-exit v1
 
     return-object v0
 
-    .line 700
+    .line 720
     :catchall_11
     move-exception v0
 
@@ -5791,7 +6311,7 @@
     .registers 2
 
     .prologue
-    .line 806
+    .line 826
     if-nez p0, :cond_4
 
     const/4 v0, 0x0
@@ -5815,7 +6335,7 @@
     .registers 2
 
     .prologue
-    .line 725
+    .line 745
     if-nez p0, :cond_4
 
     const/4 v0, 0x0
