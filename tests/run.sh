@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = VFX ] || [ "$STAGE" = VFX2 ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = VFX ] || [ "$STAGE" = VFX2 ] || [ "$STAGE" = VFX3 ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -553,6 +553,40 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     back 3; return 1
   }
   T=/data/local/tmp
+  # ---- Visual upgrade items 4-9 (2026-12-01): skill button + cut-in + each new skill on its class (Tempest battleship,
+  # Nebula Moth capital, Leviathan titan), death effects by class, trails, nebula, settings rows. Videos out/vfx3_*.mp4;
+  # evidence logcat "ModTest skill" / "ModTest vfx" (hitstop, slowmo).
+  if [ "$STAGE" = VFX3 ]; then
+    LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    rec() { timeout 200 adb shell screenrecord --time-limit $2 --bit-rate 8000000 /sdcard/$1.mp4 >/dev/null 2>&1 & }
+    pull() { sleep 3; timeout 60 adb pull /sdcard/$1.mp4 $OUT/$1.mp4 >/dev/null 2>&1; log "pulled $1: $(stat -c %s $OUT/$1.mp4 2>/dev/null)"; }
+    a shell am start -n $PKG/.activity.SettingsActivity_ >/dev/null; sleep 4
+    for i in $(seq 1 14); do dump settings_vq; grep -q 'text="Skill cut-in' $OUT/last.xml && break; swipe 1140 800 1140 500 500; sleep 1; done
+    shot settings_visual; log "EVIDENCE settings: $(grep -oE 'text="(Visual quality[^"]*|Offer lower[^"]*|Skill cut-in[^"]*|Hit-stop[^"]*)"' $OUT/last.xml | tr '\n' ' ')"
+    back 3
+    put corsair_ccef_god 1; put corsair_vfx_q 2; put corsair_skill_ready 1
+    n=0
+    for H in "hullTempest|Tempest|tempest" "hullMoth|Nebula Moth|moth" "hullLeviathan|Leviathan|leviathan"; do
+      id=${H%%|*}; rest=${H#*|}; nm=${rest%%|*}; tag=${rest#*|}
+      if fly $id "$nm" $tag; then
+        sleep 4; shot ${tag}_flying; dump ${tag}_btn
+        log "EVIDENCE $tag button: skill view=$(grep -c 'content-desc="Skill"' $OUT/last.xml)"
+        put corsair_spawn defensor,elite,$tag; sleep 2; put corsair_spawn albatros,x$tag; sleep 2; put corsair_spawn frelon,elite,$tag; sleep 4
+        n=$((n+1)); rec vfx3_skill_$tag 16; sleep 1; put corsair_skill ${tag}_$n
+        sleep 0.8; shot ${tag}_tele; sleep 0.6; shot ${tag}_cast1; sleep 0.5; shot ${tag}_cast2; sleep 3; shot ${tag}_after; sleep 9; pull vfx3_skill_$tag
+        log "EVIDENCE $tag skill: $(grep -E "ModTest.*(skill|vfx (hitstop|slowmo))" $LG | sed 's/^.*): //' | tail -6 | tr '\n' ' ')"
+        rec vfx3_kills_$tag 10; put corsair_kill 1; sleep 9; pull vfx3_kills_$tag; a shell "rm -f $T/corsair_kill $T/corsair_spawn"
+      fi
+    done
+    # death effect by class side by side (frigate, destroyer, cruiser-size spawns), then a flagship preview
+    put corsair_spawn frelon,elite,cls; sleep 2; put corsair_spawn defensor,cls; sleep 2; put corsair_spawn albatros,elite,cls; sleep 3
+    rec vfx3_deaths_by_class 12; sleep 1; put corsair_kill 1; sleep 10; pull vfx3_deaths_by_class; a shell "rm -f $T/corsair_kill"
+    put corsair_capital reaver; sleep 6; rec vfx3_flagship_death 12; sleep 1; put corsair_vfx_boom flagship_3; sleep 10; pull vfx3_flagship_death
+    grep -E "ModTest|ModDev|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/vfx3_events.txt
+    a shell "rm -f $T/corsair_capital $T/corsair_ccef_god $T/corsair_vfx_q $T/corsair_spawn $T/corsair_skill $T/corsair_skill_ready"
+    finish; exit 0
+  fi
   # ---- v43a-16 (owner 2026-11-15): Hornet forms II-V, floating wings, wing shields, Stinger, crystal drive
   if [ "$STAGE" = V49H ]; then
     LG=$OUT/logcat_live.txt
