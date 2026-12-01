@@ -1,0 +1,44 @@
+[4s] install
+[5s] launch fr.testudo.spacecorsair
+[27s] shot launch ok
+[37s] cancel exit prompt
+[45s] shot after_back ok
+[59s] shot steering ok
+[59s] direct: BuyInapp gift
+[79s] tap 'id/txtGift' at 620 926
+[90s] tap 'id/btnGift' at 1253 939
+[96s] shot gift_box_redeemed ok
+[102s] direct: Settings
+[109s] shot settings_v36 ok
+[111s] seekbars on settings: 3
+[138s] cancel exit prompt
+[148s] shot shots_start ok
+[179s] shot enemy_reaver ok
+[182s] pulled shots_enemy_flak_reaver: 803102
+[182s] EVIDENCE enemy_reaver: shots live=64 flak=528 bit=2635 | player flak bursts=0
+[213s] shot enemy_kretari ok
+[216s] pulled shots_enemy_spines_kretari: 557356
+[216s] EVIDENCE enemy_kretari: shots live=51 auto=2 flak=659 spines=588 bit=3288 | player flak bursts=0
+[246s] shot enemy_varn ok
+[249s] pulled shots_enemy_disintegrator_varn: 767712
+[249s] EVIDENCE enemy_varn: shots live=60 auto=2 flak=659 spines=627 disint=501 bit=3288 | player flak bursts=0
+[279s] shot enemy_ironclad ok
+[282s] pulled shots_enemy_artillery_ironclad: 731126
+[282s] EVIDENCE enemy_ironclad: shots live=7 auto=2 flak=659 spines=627 arty=51 disint=595 bit=3288 | player flak bursts=0
+[313s] shot enemy_helion ok
+[316s] pulled shots_enemy_solar_lance_helion: 811997
+[316s] EVIDENCE enemy_helion: shots live=21 auto=2 flak=659 spines=627 arty=56 lance=263 disint=595 bit=3288 | player flak bursts=0
+[347s] shot enemy_spartan ok
+[350s] pulled shots_enemy_rail_spartan: 621056
+[350s] EVIDENCE enemy_spartan: shots live=2 rail=77 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288 | player flak bursts=0
+[380s] shot enemy_warden ok
+[383s] pulled shots_enemy_arc_warden: 632344
+[384s] EVIDENCE enemy_warden: shots live=3 rail=124 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=80 laser=2 bit=3288 | player flak bursts=0
+[418s] shot phoenix ok
+[423s] pulled shots_phoenix: 1225076
+[423s] EVIDENCE phoenix: shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288 | player flak bursts=0
+[490s] shot pirates ok
+[493s] pulled shots_enemy_stock_lasers_missiles: 878104
+[493s] EVIDENCE pirates: shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288 | player flak bursts=0
+[497s] done; errors: 162 lines
+112 frames

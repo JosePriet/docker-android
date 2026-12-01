@@ -1,0 +1,355 @@
+12-01 13:24:06.938 D/AndroidRuntime( 2535): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:06.944 I/AndroidRuntime( 2535): Using default boot image
+12-01 13:24:06.944 I/AndroidRuntime( 2535): Leaving lock profiling enabled
+12-01 13:24:07.049 D/AndroidRuntime( 2535): Calling main entry com.android.commands.monkey.Monkey
+12-01 13:24:07.281 I/AndroidRuntime( 2535): VM exiting with result code 0.
+12-01 13:24:09.213 I/ModTest ( 2559): v40test profile main
+12-01 13:24:09.235 I/ModTest ( 2559): v40test loaded main level 0 xp 0 ships 1 credits 200 parts 0 sectors 0 done missions 0
+12-01 13:24:09.269 I/ModTest ( 2559): fresh mod progress cleared: 1 keys
+12-01 13:24:09.967 I/ModTest ( 2559): update manifest seq 1 apk v45/52 packs 0
+12-01 13:24:16.117 I/ModTest ( 2559): audio bal42 sfx=0.7
+12-01 13:24:16.185 I/ModTest ( 2559): audio mus42 music=1.0
+12-01 13:24:22.527 I/ModTest ( 2559): shots live=0
+12-01 13:24:23.362 I/ModTest ( 2559): art freed 0 textures on sector change
+12-01 13:24:27.538 I/ModTest ( 2559): shots live=0
+12-01 13:24:28.954 D/AndroidRuntime( 2750): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:28.968 I/AndroidRuntime( 2750): Using default boot image
+12-01 13:24:28.968 I/AndroidRuntime( 2750): Leaving lock profiling enabled
+12-01 13:24:29.437 D/AndroidRuntime( 2750): Calling main entry com.android.commands.input.Input
+12-01 13:24:31.086 D/AndroidRuntime( 2750): Shutting down VM
+12-01 13:24:35.179 D/AndroidRuntime( 2783): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:35.189 I/AndroidRuntime( 2783): Using default boot image
+12-01 13:24:35.189 I/AndroidRuntime( 2783): Leaving lock profiling enabled
+12-01 13:24:35.679 D/AndroidRuntime( 2783): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:24:37.407 D/AndroidRuntime( 2783): Shutting down VM
+12-01 13:24:38.324 D/AndroidRuntime( 2817): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:38.330 I/AndroidRuntime( 2817): Using default boot image
+12-01 13:24:38.330 I/AndroidRuntime( 2817): Leaving lock profiling enabled
+12-01 13:24:38.644 D/AndroidRuntime( 2817): Calling main entry com.android.commands.input.Input
+12-01 13:24:38.689 D/AndroidRuntime( 2817): Shutting down VM
+12-01 13:24:38.975 I/ModTest ( 2559): shots live=0
+12-01 13:24:41.063 I/ModTest ( 2559): vfx fps 33 slow 0 q 2
+12-01 13:24:43.985 I/ModTest ( 2559): shots live=0
+12-01 13:24:46.186 I/ModTest ( 2559): vfx fps 40 slow 0 q 2
+12-01 13:24:46.619 D/AndroidRuntime( 2855): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:46.637 I/AndroidRuntime( 2855): Using default boot image
+12-01 13:24:46.637 I/AndroidRuntime( 2855): Leaving lock profiling enabled
+12-01 13:24:47.439 D/AndroidRuntime( 2855): Calling main entry com.android.commands.input.Input
+12-01 13:24:48.989 I/ModTest ( 2559): shots live=0
+12-01 13:24:49.471 D/AndroidRuntime( 2855): Shutting down VM
+12-01 13:24:50.525 D/AndroidRuntime( 2879): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:50.555 I/AndroidRuntime( 2879): Using default boot image
+12-01 13:24:50.555 I/AndroidRuntime( 2879): Leaving lock profiling enabled
+12-01 13:24:51.259 D/AndroidRuntime( 2879): Calling main entry com.android.commands.input.Input
+12-01 13:24:51.362 I/ModTest ( 2559): vfx fps 39 slow 0 q 2
+12-01 13:24:53.353 D/AndroidRuntime( 2879): Shutting down VM
+12-01 13:24:54.001 I/ModTest ( 2559): shots live=0
+12-01 13:24:54.201 D/AndroidRuntime( 2909): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:54.205 I/AndroidRuntime( 2909): Using default boot image
+12-01 13:24:54.205 I/AndroidRuntime( 2909): Leaving lock profiling enabled
+12-01 13:24:54.403 D/AndroidRuntime( 2909): Calling main entry com.android.commands.input.Input
+12-01 13:24:56.444 D/AndroidRuntime( 2909): Shutting down VM
+12-01 13:24:56.714 I/ModTest ( 2559): vfx fps 30 slow 0 q 2
+12-01 13:24:59.008 I/ModTest ( 2559): shots live=0
+12-01 13:25:06.333 D/AndroidRuntime( 2977): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:06.341 I/AndroidRuntime( 2977): Using default boot image
+12-01 13:25:06.341 I/AndroidRuntime( 2977): Leaving lock profiling enabled
+12-01 13:25:06.636 D/AndroidRuntime( 2977): Calling main entry com.android.commands.input.Input
+12-01 13:25:07.125 D/AndroidRuntime( 2977): Shutting down VM
+12-01 13:25:08.735 D/AndroidRuntime( 3003): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:08.737 I/AndroidRuntime( 3003): Using default boot image
+12-01 13:25:08.737 I/AndroidRuntime( 3003): Leaving lock profiling enabled
+12-01 13:25:09.196 D/AndroidRuntime( 3003): Calling main entry com.android.commands.input.Input
+12-01 13:25:09.506 D/AndroidRuntime( 3003): Shutting down VM
+12-01 13:25:11.156 D/AndroidRuntime( 3020): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:11.159 I/AndroidRuntime( 3020): Using default boot image
+12-01 13:25:11.159 I/AndroidRuntime( 3020): Leaving lock profiling enabled
+12-01 13:25:11.678 D/AndroidRuntime( 3020): Calling main entry com.android.commands.input.Input
+12-01 13:25:11.986 D/AndroidRuntime( 3020): Shutting down VM
+12-01 13:25:13.690 D/AndroidRuntime( 3055): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:13.701 I/AndroidRuntime( 3055): Using default boot image
+12-01 13:25:13.701 I/AndroidRuntime( 3055): Leaving lock profiling enabled
+12-01 13:25:14.007 D/AndroidRuntime( 3055): Calling main entry com.android.commands.input.Input
+12-01 13:25:14.326 D/AndroidRuntime( 3055): Shutting down VM
+12-01 13:25:16.075 D/AndroidRuntime( 3081): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:16.082 I/AndroidRuntime( 3081): Using default boot image
+12-01 13:25:16.082 I/AndroidRuntime( 3081): Leaving lock profiling enabled
+12-01 13:25:16.329 D/AndroidRuntime( 3081): Calling main entry com.android.commands.input.Input
+12-01 13:25:16.640 D/AndroidRuntime( 3081): Shutting down VM
+12-01 13:25:18.352 D/AndroidRuntime( 3107): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:18.358 I/AndroidRuntime( 3107): Using default boot image
+12-01 13:25:18.359 I/AndroidRuntime( 3107): Leaving lock profiling enabled
+12-01 13:25:18.627 D/AndroidRuntime( 3107): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:19.884 D/AndroidRuntime( 3107): Shutting down VM
+12-01 13:25:20.800 D/AndroidRuntime( 3144): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:20.806 I/AndroidRuntime( 3144): Using default boot image
+12-01 13:25:20.806 I/AndroidRuntime( 3144): Leaving lock profiling enabled
+12-01 13:25:21.074 D/AndroidRuntime( 3144): Calling main entry com.android.commands.input.Input
+12-01 13:25:21.170 D/AndroidRuntime( 3144): Shutting down VM
+12-01 13:25:23.957 D/AndroidRuntime( 3170): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:23.963 I/AndroidRuntime( 3170): Using default boot image
+12-01 13:25:23.963 I/AndroidRuntime( 3170): Leaving lock profiling enabled
+12-01 13:25:24.212 D/AndroidRuntime( 3170): Calling main entry com.android.commands.input.Input
+12-01 13:25:25.564 D/AndroidRuntime( 3170): Shutting down VM
+12-01 13:25:27.249 D/AndroidRuntime( 3198): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:27.254 I/AndroidRuntime( 3198): Using default boot image
+12-01 13:25:27.254 I/AndroidRuntime( 3198): Leaving lock profiling enabled
+12-01 13:25:27.589 D/AndroidRuntime( 3198): Calling main entry com.android.commands.input.Input
+12-01 13:25:27.692 D/AndroidRuntime( 3198): Shutting down VM
+12-01 13:25:29.541 D/AndroidRuntime( 3224): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:29.548 I/AndroidRuntime( 3224): Using default boot image
+12-01 13:25:29.548 I/AndroidRuntime( 3224): Leaving lock profiling enabled
+12-01 13:25:29.831 D/AndroidRuntime( 3224): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:30.997 D/AndroidRuntime( 3224): Shutting down VM
+12-01 13:25:31.797 D/AndroidRuntime( 3246): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:31.803 I/AndroidRuntime( 3246): Using default boot image
+12-01 13:25:31.803 I/AndroidRuntime( 3246): Leaving lock profiling enabled
+12-01 13:25:32.091 D/AndroidRuntime( 3246): Calling main entry com.android.commands.input.Input
+12-01 13:25:32.160 D/AndroidRuntime( 3246): Shutting down VM
+12-01 13:25:37.261 D/AndroidRuntime( 3276): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:37.267 I/AndroidRuntime( 3276): Using default boot image
+12-01 13:25:37.267 I/AndroidRuntime( 3276): Leaving lock profiling enabled
+12-01 13:25:37.500 D/AndroidRuntime( 3276): Calling main entry com.android.commands.input.Input
+12-01 13:25:37.640 D/AndroidRuntime( 3276): Shutting down VM
+12-01 13:25:37.805 I/ModTest ( 2559): shots live=0
+12-01 13:25:38.805 I/ModTest ( 2559): vfx fps 43 slow 0 q 2
+12-01 13:25:41.409 D/AndroidRuntime( 3301): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:41.415 I/AndroidRuntime( 3301): Using default boot image
+12-01 13:25:41.415 I/AndroidRuntime( 3301): Leaving lock profiling enabled
+12-01 13:25:41.730 D/AndroidRuntime( 3301): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:42.820 I/ModTest ( 2559): shots live=0
+12-01 13:25:42.898 D/AndroidRuntime( 3301): Shutting down VM
+12-01 13:25:47.067 I/ModTest ( 2559): vfx fps 42 slow 0 q 2
+12-01 13:25:47.828 I/ModTest ( 2559): shots live=0
+12-01 13:25:50.408 D/AndroidRuntime( 3350): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:50.413 I/AndroidRuntime( 3350): Using default boot image
+12-01 13:25:50.413 I/AndroidRuntime( 3350): Leaving lock profiling enabled
+12-01 13:25:50.594 D/AndroidRuntime( 3350): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:51.749 D/AndroidRuntime( 3350): Shutting down VM
+12-01 13:25:52.085 I/ModTest ( 2559): vfx fps 60 slow 0 q 2
+12-01 13:25:52.425 D/AndroidRuntime( 3372): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:52.429 I/AndroidRuntime( 3372): Using default boot image
+12-01 13:25:52.429 I/AndroidRuntime( 3372): Leaving lock profiling enabled
+12-01 13:25:52.574 D/AndroidRuntime( 3372): Calling main entry com.android.commands.input.Input
+12-01 13:25:52.606 D/AndroidRuntime( 3372): Shutting down VM
+12-01 13:25:52.838 I/ModTest ( 2559): shots live=0
+12-01 13:25:56.248 D/AndroidRuntime( 3396): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:56.255 I/AndroidRuntime( 3396): Using default boot image
+12-01 13:25:56.255 I/AndroidRuntime( 3396): Leaving lock profiling enabled
+12-01 13:25:56.707 D/AndroidRuntime( 3396): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:57.151 I/ModTest ( 2559): vfx fps 54 slow 0 q 2
+12-01 13:25:57.747 D/AndroidRuntime( 3396): Shutting down VM
+12-01 13:25:57.851 I/ModTest ( 2559): shots live=0
+12-01 13:26:02.196 I/ModTest ( 2559): vfx fps 56 slow 0 q 2
+12-01 13:26:02.858 I/ModTest ( 2559): shots live=0
+12-01 13:26:07.253 I/ModTest ( 2559): vfx fps 51 slow 0 q 2
+12-01 13:26:07.863 I/ModTest ( 2559): shots live=0
+12-01 13:26:12.292 I/ModTest ( 2559): vfx fps 56 slow 0 q 2
+12-01 13:26:12.870 I/ModTest ( 2559): shots live=0
+12-01 13:26:13.594 D/AndroidRuntime( 3428): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:13.604 I/AndroidRuntime( 3428): Using default boot image
+12-01 13:26:13.604 I/AndroidRuntime( 3428): Leaving lock profiling enabled
+12-01 13:26:14.116 D/AndroidRuntime( 3428): Calling main entry com.android.commands.input.Input
+12-01 13:26:14.208 D/AndroidRuntime( 3428): Shutting down VM
+12-01 13:26:17.970 D/AndroidRuntime( 3452): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:17.975 I/AndroidRuntime( 3452): Using default boot image
+12-01 13:26:17.975 I/AndroidRuntime( 3452): Leaving lock profiling enabled
+12-01 13:26:18.200 D/AndroidRuntime( 3452): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:26:19.414 D/AndroidRuntime( 3452): Shutting down VM
+12-01 13:26:20.075 D/AndroidRuntime( 3474): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:20.079 I/AndroidRuntime( 3474): Using default boot image
+12-01 13:26:20.079 I/AndroidRuntime( 3474): Leaving lock profiling enabled
+12-01 13:26:20.262 D/AndroidRuntime( 3474): Calling main entry com.android.commands.input.Input
+12-01 13:26:20.340 D/AndroidRuntime( 3474): Shutting down VM
+12-01 13:26:20.461 I/ModTest ( 2559): shots live=0
+12-01 13:26:23.475 I/ModTest ( 2559): vfx quality 2
+12-01 13:26:24.485 I/ModTest ( 2559): vfx fps 49 slow 0 q 2
+12-01 13:26:25.466 I/ModTest ( 2559): shots live=0
+12-01 13:26:29.533 I/ModTest ( 2559): vfx fps 46 slow 0 q 2
+12-01 13:26:30.483 I/ModTest ( 2559): shots live=0
+12-01 13:26:34.642 I/ModTest ( 2559): vfx fps 49 slow 0 q 2
+12-01 13:26:35.490 I/ModTest ( 2559): shots live=0
+12-01 13:26:40.454 I/ModTest ( 2559): vfx fps 3 slow 2650 q 2
+12-01 13:26:40.496 I/ModTest ( 2559): shots live=112 flak=30 bit=130
+12-01 13:26:45.503 I/ModTest ( 2559): shots live=46 flak=95 bit=395
+12-01 13:26:46.631 I/ModTest ( 2559): vfx fps 27 slow 0 q 2
+12-01 13:26:50.520 I/ModTest ( 2559): shots live=73 flak=232 bit=1130
+12-01 13:26:51.929 I/ModTest ( 2559): vfx fps 44 slow 0 q 2
+12-01 13:26:55.593 I/ModTest ( 2559): shots live=89 flak=375 bit=1810
+12-01 13:26:57.192 I/ModTest ( 2559): vfx fps 39 slow 2069 q 2
+12-01 13:27:00.605 I/ModTest ( 2559): shots live=64 flak=528 bit=2635
+12-01 13:27:02.247 I/ModTest ( 2559): vfx fps 34 slow 0 q 2
+12-01 13:27:05.682 I/ModTest ( 2559): shots live=123 auto=1 flak=659 bit=3214
+12-01 13:27:07.432 I/ModTest ( 2559): vfx fps 8 slow 1181 q 2
+12-01 13:27:11.624 I/ModTest ( 2559): shots live=59 auto=2 flak=659 spines=60 bit=3288
+12-01 13:27:12.672 I/ModTest ( 2559): vfx fps 23 slow 1080 q 2
+12-01 13:27:16.632 I/ModTest ( 2559): shots live=60 auto=2 flak=659 spines=162 bit=3288
+12-01 13:27:17.824 I/ModTest ( 2559): vfx fps 18 slow 0 q 2
+12-01 13:27:21.881 I/ModTest ( 2559): shots live=59 auto=2 flak=659 spines=258 bit=3288
+12-01 13:27:23.117 I/ModTest ( 2559): vfx fps 17 slow 0 q 2
+12-01 13:27:26.971 I/ModTest ( 2559): shots live=56 auto=2 flak=659 spines=357 bit=3288
+12-01 13:27:28.419 I/ModTest ( 2559): vfx fps 49 slow 0 q 2
+12-01 13:27:32.004 I/ModTest ( 2559): shots live=55 auto=2 flak=659 spines=468 bit=3288
+12-01 13:27:33.457 I/ModTest ( 2559): vfx fps 49 slow 0 q 2
+12-01 13:27:37.018 I/ModTest ( 2559): shots live=51 auto=2 flak=659 spines=588 bit=3288
+12-01 13:27:38.559 I/ModTest ( 2559): vfx fps 52 slow 0 q 2
+12-01 13:27:42.023 I/ModTest ( 2559): shots live=0 auto=2 flak=659 spines=627 bit=3288
+12-01 13:27:43.607 I/ModTest ( 2559): vfx fps 56 slow 0 q 2
+12-01 13:27:47.036 I/ModTest ( 2559): shots live=9 auto=2 flak=659 spines=627 disint=15 bit=3288
+12-01 13:27:48.846 I/ModTest ( 2559): vfx fps 30 slow 0 q 2
+12-01 13:27:52.041 I/ModTest ( 2559): shots live=53 auto=2 flak=659 spines=627 disint=138 bit=3288
+12-01 13:27:53.921 I/ModTest ( 2559): vfx fps 54 slow 0 q 2
+12-01 13:27:57.042 I/ModTest ( 2559): shots live=69 auto=2 flak=659 spines=627 disint=261 bit=3288
+12-01 13:27:58.951 I/ModTest ( 2559): vfx fps 49 slow 0 q 2
+12-01 13:28:02.061 I/ModTest ( 2559): shots live=71 auto=2 flak=659 spines=627 disint=385 bit=3288
+12-01 13:28:04.082 I/ModTest ( 2559): vfx fps 29 slow 0 q 2
+12-01 13:28:07.076 I/ModTest ( 2559): shots live=60 auto=2 flak=659 spines=627 disint=501 bit=3288
+12-01 13:28:09.153 I/ModTest ( 2559): vfx fps 51 slow 0 q 2
+12-01 13:28:12.083 I/ModTest ( 2559): shots live=37 auto=2 flak=659 spines=627 disint=595 bit=3288
+12-01 13:28:14.232 I/ModTest ( 2559): vfx fps 56 slow 0 q 2
+12-01 13:28:17.094 I/ModTest ( 2559): shots live=0 auto=2 flak=659 spines=627 disint=595 bit=3288
+12-01 13:28:20.458 I/ModTest ( 2559): vfx fps 44 slow 2322 q 2
+12-01 13:28:22.098 I/ModTest ( 2559): shots live=13 auto=2 flak=659 spines=627 arty=13 disint=595 bit=3288
+12-01 13:28:26.070 I/ModTest ( 2559): vfx fps 24 slow 0 q 2
+12-01 13:28:27.109 I/ModTest ( 2559): shots live=4 auto=2 flak=659 spines=627 arty=21 disint=595 bit=3288
+12-01 13:28:31.123 I/ModTest ( 2559): vfx fps 38 slow 0 q 2
+12-01 13:28:32.118 I/ModTest ( 2559): shots live=7 auto=2 flak=659 spines=627 arty=30 disint=595 bit=3288
+12-01 13:28:36.663 I/ModTest ( 2559): vfx fps 37 slow 0 q 2
+12-01 13:28:37.130 I/ModTest ( 2559): shots live=6 auto=2 flak=659 spines=627 arty=38 disint=595 bit=3288
+12-01 13:28:41.695 I/ModTest ( 2559): vfx fps 46 slow 0 q 2
+12-01 13:28:42.146 I/ModTest ( 2559): shots live=7 auto=2 flak=659 spines=627 arty=51 disint=595 bit=3288
+12-01 13:28:46.893 I/ModTest ( 2559): vfx fps 45 slow 1139 q 2
+12-01 13:28:47.149 I/ModTest ( 2559): shots live=0 auto=2 flak=659 spines=627 arty=56 disint=595 bit=3288
+12-01 13:28:52.045 I/ModTest ( 2559): vfx fps 11 slow 1076 q 2
+12-01 13:28:52.174 I/ModTest ( 2559): shots live=8 auto=2 flak=659 spines=627 arty=56 lance=8 disint=595 bit=3288
+12-01 13:28:57.185 I/ModTest ( 2559): shots live=24 auto=2 flak=659 spines=627 arty=56 lance=64 disint=595 bit=3288
+12-01 13:28:57.423 I/ModTest ( 2559): vfx fps 33 slow 1112 q 2
+12-01 13:29:02.314 I/ModTest ( 2559): shots live=21 auto=2 flak=659 spines=627 arty=56 lance=112 disint=595 bit=3288
+12-01 13:29:02.482 I/ModTest ( 2559): vfx fps 52 slow 0 q 2
+12-01 13:29:07.319 I/ModTest ( 2559): shots live=24 auto=2 flak=659 spines=627 arty=56 lance=161 disint=595 bit=3288
+12-01 13:29:07.754 I/ModTest ( 2559): vfx fps 43 slow 0 q 2
+12-01 13:29:12.333 I/ModTest ( 2559): shots live=24 auto=2 flak=659 spines=627 arty=56 lance=206 disint=595 bit=3288
+12-01 13:29:13.367 I/ModTest ( 2559): vfx fps 46 slow 0 q 2
+12-01 13:29:17.340 I/ModTest ( 2559): shots live=21 auto=2 flak=659 spines=627 arty=56 lance=263 disint=595 bit=3288
+12-01 13:29:18.408 I/ModTest ( 2559): vfx fps 50 slow 0 q 2
+12-01 13:29:22.348 I/ModTest ( 2559): shots live=0 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 bit=3288
+12-01 13:29:24.398 I/ModTest ( 2559): vfx fps 40 slow 0 q 2
+12-01 13:29:27.372 I/ModTest ( 2559): shots live=5 rail=8 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 bit=3288
+12-01 13:29:29.966 I/ModTest ( 2559): vfx fps 28 slow 0 q 2
+12-01 13:29:32.375 I/ModTest ( 2559): shots live=4 rail=26 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288
+12-01 13:29:35.178 I/ModTest ( 2559): vfx fps 29 slow 0 q 2
+12-01 13:29:37.403 I/ModTest ( 2559): shots live=1 rail=40 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288
+12-01 13:29:40.302 I/ModTest ( 2559): vfx fps 48 slow 0 q 2
+12-01 13:29:42.406 I/ModTest ( 2559): shots live=0 rail=60 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288
+12-01 13:29:45.687 I/ModTest ( 2559): vfx fps 8 slow 1353 q 2
+12-01 13:29:47.417 I/ModTest ( 2559): shots live=2 rail=77 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288
+12-01 13:29:50.729 I/ModTest ( 2559): vfx fps 39 slow 0 q 2
+12-01 13:29:52.435 I/ModTest ( 2559): shots live=1 rail=95 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288
+12-01 13:29:55.791 I/ModTest ( 2559): vfx fps 46 slow 0 q 2
+12-01 13:29:57.452 I/ModTest ( 2559): shots live=0 rail=96 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 laser=2 bit=3288
+12-01 13:30:00.875 I/ModTest ( 2559): vfx fps 21 slow 1017 q 2
+12-01 13:30:02.468 I/ModTest ( 2559): shots live=4 rail=100 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=12 laser=2 bit=3288
+12-01 13:30:05.913 I/ModTest ( 2559): vfx fps 52 slow 0 q 2
+12-01 13:30:07.493 I/ModTest ( 2559): shots live=2 rail=106 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=27 laser=2 bit=3288
+12-01 13:30:10.972 I/ModTest ( 2559): vfx fps 39 slow 0 q 2
+12-01 13:30:12.495 I/ModTest ( 2559): shots live=4 rail=112 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=45 laser=2 bit=3288
+12-01 13:30:16.477 I/ModTest ( 2559): vfx fps 25 slow 1354 q 2
+12-01 13:30:17.528 I/ModTest ( 2559): shots live=3 rail=118 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=63 laser=2 bit=3288
+12-01 13:30:21.844 I/ModTest ( 2559): vfx fps 30 slow 0 q 2
+12-01 13:30:22.539 I/ModTest ( 2559): shots live=3 rail=124 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=80 laser=2 bit=3288
+12-01 13:30:26.871 I/ModTest ( 2559): vfx fps 47 slow 0 q 2
+12-01 13:30:27.551 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:30:28.675 I/ModTest ( 2559): lance test: unlocked, Mk III given
+12-01 13:30:31.934 I/ModTest ( 2559): vfx fps 53 slow 0 q 2
+12-01 13:30:32.564 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:30:36.959 I/ModTest ( 2559): vfx fps 55 slow 0 q 2
+12-01 13:30:37.571 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:30:38.697 D/AndroidRuntime( 4594): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:38.713 I/AndroidRuntime( 4594): Using default boot image
+12-01 13:30:38.713 I/AndroidRuntime( 4594): Leaving lock profiling enabled
+12-01 13:30:39.462 D/AndroidRuntime( 4594): Calling main entry com.android.commands.input.Input
+12-01 13:30:39.587 D/AndroidRuntime( 4594): Shutting down VM
+12-01 13:30:41.414 D/AndroidRuntime( 4626): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:41.438 I/AndroidRuntime( 4626): Using default boot image
+12-01 13:30:41.438 I/AndroidRuntime( 4626): Leaving lock profiling enabled
+12-01 13:30:42.065 I/ModTest ( 2559): vfx fps 43 slow 0 q 2
+12-01 13:30:42.207 D/AndroidRuntime( 4626): Calling main entry com.android.commands.input.Input
+12-01 13:30:42.328 D/AndroidRuntime( 4626): Shutting down VM
+12-01 13:30:42.666 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:30:43.279 D/AndroidRuntime( 4656): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:43.281 I/AndroidRuntime( 4656): Using default boot image
+12-01 13:30:43.281 I/AndroidRuntime( 4656): Leaving lock profiling enabled
+12-01 13:30:43.547 D/AndroidRuntime( 4656): Calling main entry com.android.commands.input.Input
+12-01 13:30:43.587 D/AndroidRuntime( 4656): Shutting down VM
+12-01 13:30:47.094 I/ModTest ( 2559): vfx fps 36 slow 0 q 2
+12-01 13:30:47.829 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:30:52.183 I/ModTest ( 2559): vfx fps 29 slow 0 q 2
+12-01 13:30:52.843 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:30:53.263 D/AndroidRuntime( 4740): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:53.276 I/AndroidRuntime( 4740): Using default boot image
+12-01 13:30:53.276 I/AndroidRuntime( 4740): Leaving lock profiling enabled
+12-01 13:30:53.694 D/AndroidRuntime( 4740): Calling main entry com.android.commands.input.Input
+12-01 13:30:53.729 D/AndroidRuntime( 4740): Shutting down VM
+12-01 13:30:57.246 I/ModTest ( 2559): vfx fps 40 slow 0 q 2
+12-01 13:30:57.846 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:02.400 I/ModTest ( 2559): vfx fps 43 slow 0 q 2
+12-01 13:31:02.849 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:07.610 I/ModTest ( 2559): vfx fps 37 slow 0 q 2
+12-01 13:31:07.949 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:09.574 I/ModDev  ( 2559): goto tutorial -> pirate bay via genesis
+12-01 13:31:09.723 I/ModTest ( 2559): art freed 69 textures on sector change
+12-01 13:31:11.751 I/ModTest ( 2559): poi GENESIS outpost=x:-6459.6304 y:1287.8037 mining=x:5161.956 y:-2195.9014 base=x:980.8512 y:4486.0986 wrecks=x:-2554.4702 y:-5760.1
+12-01 13:31:12.912 I/ModTest ( 2559): vfx fps 17 slow 0 q 2
+12-01 13:31:12.951 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:14.115 I/ModTest ( 2559): traffic GENESIS traders=0/3 patrols=0/4
+12-01 13:31:14.544 I/ModDev  ( 2559): goto genesis -> pirate bay via thor passing
+12-01 13:31:14.845 I/ModTest ( 2559): art freed 12 textures on sector change
+12-01 13:31:16.111 I/ModTest ( 2559): poi THOR_PASSING outpost=x:-477.56082 y:-6174.3125 mining=x:-519.0911 y:5175.0737 base=x:-4591.359 y:2052.2415 wrecks=x:4706.546 y:-2678.4302
+12-01 13:31:17.974 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:18.139 I/ModTest ( 2559): vfx fps 32 slow 1107 q 2
+12-01 13:31:18.738 I/ModTest ( 2559): traffic THOR_PASSING traders=0/3 patrols=0/4
+12-01 13:31:19.225 I/ModDev  ( 2559): goto thor passing -> pirate bay via ventohigh
+12-01 13:31:19.497 I/ModTest ( 2559): art freed 5 textures on sector change
+12-01 13:31:21.341 I/ModTest ( 2559): poi VENTOHIGH outpost=x:5986.4756 y:-3748.3008 mining=x:-5529.8564 y:3408.519 base=x:-6209.7515 y:-3032.8083 wrecks=x:5919.2104 y:3573.2634
+12-01 13:31:22.979 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:23.322 I/ModTest ( 2559): vfx fps 25 slow 1006 q 2
+12-01 13:31:23.814 I/ModTest ( 2559): traffic VENTOHIGH traders=0/10 patrols=0/4
+12-01 13:31:24.095 I/ModDev  ( 2559): goto ventohigh -> pirate bay via constellation
+12-01 13:31:24.186 I/ModTest ( 2559): art freed 12 textures on sector change
+12-01 13:31:25.685 I/ModTest ( 2559): poi CONSTELLATION outpost=x:-1775.0188 y:-5857.0405 mining=x:-1885.6047 y:5662.1387 base=x:-5711.3906 y:-1300.566 wrecks=x:6932.886 y:2264.6648
+12-01 13:31:28.036 I/ModTest ( 2559): shots live=0 rail=128 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:28.244 I/ModTest ( 2559): traffic CONSTELLATION traders=0/3 patrols=0/4
+12-01 13:31:28.438 I/ModTest ( 2559): vfx fps 33 slow 0 q 2
+12-01 13:31:28.905 I/ModDev  ( 2559): goto constellation -> pirate bay via pirate bay
+12-01 13:31:29.025 I/ModTest ( 2559): art freed 8 textures on sector change
+12-01 13:31:30.701 I/ModTest ( 2559): poi PIRATE_BAY outpost=x:-1834.0176 y:-5108.2466 mining=x:3157.3157 y:4028.3923 base=x:-4473.009 y:1981.8627 wrecks=x:4030.7537 y:-2450.9233
+12-01 13:31:33.047 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:33.186 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:33.580 I/ModTest ( 2559): vfx fps 43 slow 0 q 2
+12-01 13:31:33.720 I/ModDev  ( 2559): goto arrived PIRATE_BAY
+12-01 13:31:37.242 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:38.061 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:38.663 I/ModTest ( 2559): vfx fps 49 slow 0 q 2
+12-01 13:31:41.277 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:43.067 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:43.811 I/ModTest ( 2559): vfx fps 36 slow 0 q 2
+12-01 13:31:45.982 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:48.097 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:48.881 I/ModTest ( 2559): vfx fps 45 slow 0 q 2
+12-01 13:31:49.997 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:53.100 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:53.928 I/ModTest ( 2559): vfx fps 42 slow 0 q 2
+12-01 13:31:54.018 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:58.106 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:31:58.139 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:31:58.992 I/ModTest ( 2559): vfx fps 50 slow 0 q 2
+12-01 13:32:02.498 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:32:03.121 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:32:04.258 I/ModTest ( 2559): vfx fps 51 slow 0 q 2
+12-01 13:32:06.507 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:32:08.133 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:32:09.318 I/ModTest ( 2559): vfx fps 39 slow 0 q 2
+12-01 13:32:10.533 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4
+12-01 13:32:13.192 I/ModTest ( 2559): shots live=0 rail=129 auto=2 flak=659 spines=627 arty=56 lance=267 disint=595 arc=94 laser=2 bit=3288
+12-01 13:32:14.360 I/ModTest ( 2559): vfx fps 52 slow 0 q 2
+12-01 13:32:14.536 I/ModTest ( 2559): traffic PIRATE_BAY traders=0/0 patrols=0/4

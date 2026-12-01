@@ -1,0 +1,81 @@
+[6s] install
+[7s] launch fr.testudo.spacecorsair
+[27s] shot launch ok
+[33s] cancel exit prompt
+[39s] shot after_back ok
+[50s] shot steering ok
+[50s] direct: BuyInapp gift
+[67s] tap 'id/txtGift' at 620 926
+[76s] tap 'id/btnGift' at 1253 939
+[80s] shot gift_box_redeemed ok
+[86s] direct: Settings
+[90s] shot settings_v36 ok
+[92s] seekbars on settings: 3
+[118s] cancel exit prompt
+[127s] shot shots_start ok
+[152s] shot small_rail ok
+[157s] pulled shots_small_rail: 511501
+[157s] EVIDENCE small_rail: shots live=0 rail=18 | player flak bursts=0
+[178s] shot small_autocannon ok
+[183s] pulled shots_small_autocannon: 466971
+[183s] EVIDENCE small_autocannon: shots live=0 rail=18 auto=182 | player flak bursts=0
+[204s] shot small_flak ok
+[209s] pulled shots_small_flak: 489826
+[209s] EVIDENCE small_flak: shots live=0 rail=18 auto=182 flak=142 bit=373 | player flak bursts=0
+[229s] shot small_spines ok
+[234s] pulled shots_small_spines: 540321
+[235s] EVIDENCE small_spines: shots live=0 rail=18 auto=182 flak=142 spines=146 bit=373 | player flak bursts=0
+[256s] shot small_artillery ok
+[261s] pulled shots_small_artillery: 644529
+[261s] EVIDENCE small_artillery: shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 bit=373 | player flak bursts=0
+[282s] shot small_blaster ok
+[288s] pulled shots_small_blaster: 667603
+[288s] EVIDENCE small_blaster: shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 bit=373 | player flak bursts=0
+[309s] shot small_solar_lance ok
+[314s] pulled shots_small_solar_lance: 709280
+[314s] EVIDENCE small_solar_lance: shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 bit=373 | player flak bursts=0
+[335s] shot small_disintegrator ok
+[340s] pulled shots_small_disintegrator: 639113
+[340s] EVIDENCE small_disintegrator: shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 bit=373 | player flak bursts=0
+[360s] shot small_arc ok
+[366s] pulled shots_small_arc: 587297
+[366s] EVIDENCE small_arc: shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373 | player flak bursts=0
+[380s] Leviathan page found=1
+[385s] tap '^(Use|USE)' at 1971 1008
+[405s] shot leviathan_s5 ok
+[405s] EVIDENCE refit: v38refit hullLeviathan level 10 stage 5 turrets 6
+[432s] shot large_rail ok
+[437s] pulled shots_large_rail: 358348
+[437s] EVIDENCE large_rail: shots live=0 rail=102 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373 | player flak bursts=0
+[459s] shot large_autocannon ok
+[464s] pulled shots_large_autocannon: 411360
+[465s] EVIDENCE large_autocannon: shots live=0 rail=102 auto=674 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373 | player flak bursts=0
+[488s] shot large_flak ok
+[493s] pulled shots_large_flak: 407299
+[493s] EVIDENCE large_flak: shots live=0 rail=102 auto=674 flak=574 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253 | player flak bursts=0
+[516s] shot large_spines ok
+[521s] pulled shots_large_spines: 381770
+[521s] EVIDENCE large_spines: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253 | player flak bursts=0
+[544s] shot large_artillery ok
+[550s] pulled shots_large_artillery: 409432
+[550s] EVIDENCE large_artillery: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=74 lance=32 disint=106 arc=38 bit=1253 | player flak bursts=0
+[572s] shot large_blaster ok
+[578s] pulled shots_large_blaster: 403512
+[578s] EVIDENCE large_blaster: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=32 disint=106 arc=38 bit=1253 | player flak bursts=0
+[600s] shot large_solar_lance ok
+[605s] pulled shots_large_solar_lance: 417767
+[605s] EVIDENCE large_solar_lance: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=106 arc=38 bit=1253 | player flak bursts=0
+[627s] shot large_disintegrator ok
+[632s] pulled shots_large_disintegrator: 396042
+[632s] EVIDENCE large_disintegrator: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=38 bit=1253 | player flak bursts=0
+[655s] shot large_arc ok
+[661s] pulled shots_large_arc: 418883
+[661s] EVIDENCE large_arc: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=158 bit=1253 | player flak bursts=0
+[685s] shot medq_large_artillery ok
+[690s] pulled shots_medq_large_artillery: 516339
+[691s] EVIDENCE medq_large_artillery: shots live=0 rail=102 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253 | player flak bursts=0
+[714s] shot medq_large_rail ok
+[719s] pulled shots_medq_large_rail: 369169
+[719s] EVIDENCE medq_large_rail: shots live=0 rail=186 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253 | player flak bursts=0
+[722s] done; errors: 605 lines
+167 frames

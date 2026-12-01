@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 752996 Realtime: 752996
+
+** MEMINFO in pid 2527 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    35423    35352        0        0    37764    44476    36160     4179
+  Dalvik Heap    14157    14032        0        0    17984    20672    10336    10336
+ Dalvik Other     2059     1300        0        0     3544                           
+        Stack      824      824        0        0      840                           
+       Ashmem    10009     9068        0        0    11064                           
+    Other dev      116        0      116        0      324                           
+     .so mmap     4821      256      576        0    45032                           
+    .jar mmap     1980        0      176        0    24756                           
+    .apk mmap     1240        0      148        0    25140                           
+    .ttf mmap      313        0      100        0      928                           
+    .dex mmap     3118       12     3092        0     3248                           
+    .oat mmap     1157        0        8        0    16304                           
+    .art mmap     2018     1388        4        0    19988                           
+   Other mmap      375       36       68        0     2704                           
+      Unknown      417      400        0        0      844                           
+        TOTAL    78027    62668     4288        0    78027    65148    46496    14515
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    15424                          37972
+         Native Heap:    35352                          37764
+                Code:     4368                         116960

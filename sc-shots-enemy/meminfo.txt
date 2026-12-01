@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 529360 Realtime: 529360
+
+** MEMINFO in pid 2559 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    22669    22596        0        0    25100    34336    24833     5199
+  Dalvik Heap    14961    14836        0        0    18792    20876    10438    10438
+ Dalvik Other     1839     1072        0        0     3332                           
+        Stack      940      940        0        0      956                           
+       Ashmem    10041     8848        0        0    11348                           
+    Other dev      116        0      116        0      324                           
+     .so mmap     4685      256      476        0    44320                           
+    .jar mmap     1866        0      136        0    24168                           
+    .apk mmap     1180        0       76        0    25776                           
+    .ttf mmap      150        0        0        0      608                           
+    .dex mmap     2990       12     2964        0     3120                           
+    .oat mmap     1146        0       12        0    16340                           
+    .art mmap     1963     1332        0        0    19992                           
+   Other mmap      358       36       64        0     2692                           
+      Unknown      413      396        0        0      844                           
+        TOTAL    65317    50324     3844        0    65317    55212    35271    15637
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    16168                          38784
+         Native Heap:    22596                          25100
+                Code:     3932                         115900

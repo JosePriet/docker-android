@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{deb4a8f u0 fr.testudo.spacecorsair/.activity.Main t9}

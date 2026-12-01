@@ -1,0 +1,843 @@
+12-01 13:23:40.061 D/AndroidRuntime( 2505): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:23:40.064 I/AndroidRuntime( 2505): Using default boot image
+12-01 13:23:40.067 I/AndroidRuntime( 2505): Leaving lock profiling enabled
+12-01 13:23:40.315 D/AndroidRuntime( 2505): Calling main entry com.android.commands.monkey.Monkey
+12-01 13:23:40.405 I/AndroidRuntime( 2505): VM exiting with result code 0.
+12-01 13:23:41.345 I/ModTest ( 2527): v40test profile main
+12-01 13:23:41.356 I/ModTest ( 2527): v40test loaded main level 0 xp 0 ships 1 credits 200 parts 0 sectors 0 done missions 0
+12-01 13:23:41.357 I/ModTest ( 2527): fresh mod progress cleared: 1 keys
+12-01 13:23:42.119 I/ModTest ( 2527): update manifest seq 1 apk v45/52 packs 0
+12-01 13:23:46.305 I/ModTest ( 2527): audio bal42 sfx=0.7
+12-01 13:23:46.315 I/ModTest ( 2527): audio mus42 music=1.0
+12-01 13:23:48.159 I/ModTest ( 2527): shots live=0
+12-01 13:23:48.268 I/ModTest ( 2527): art freed 0 textures on sector change
+12-01 13:23:53.155 I/ModTest ( 2527): vfx fps 39 slow 0 q 2
+12-01 13:23:53.175 I/ModTest ( 2527): shots live=0
+12-01 13:23:58.192 I/ModTest ( 2527): shots live=0
+12-01 13:23:58.370 I/ModTest ( 2527): vfx fps 38 slow 0 q 2
+12-01 13:23:59.740 D/AndroidRuntime( 2851): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:23:59.748 I/AndroidRuntime( 2851): Using default boot image
+12-01 13:23:59.748 I/AndroidRuntime( 2851): Leaving lock profiling enabled
+12-01 13:23:59.909 D/AndroidRuntime( 2851): Calling main entry com.android.commands.input.Input
+12-01 13:24:00.576 D/AndroidRuntime( 2851): Shutting down VM
+12-01 13:24:04.123 D/AndroidRuntime( 2877): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:04.125 I/AndroidRuntime( 2877): Using default boot image
+12-01 13:24:04.125 I/AndroidRuntime( 2877): Leaving lock profiling enabled
+12-01 13:24:04.227 D/AndroidRuntime( 2877): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:24:05.272 D/AndroidRuntime( 2877): Shutting down VM
+12-01 13:24:05.859 D/AndroidRuntime( 2899): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:05.861 I/AndroidRuntime( 2899): Using default boot image
+12-01 13:24:05.861 I/AndroidRuntime( 2899): Leaving lock profiling enabled
+12-01 13:24:05.950 D/AndroidRuntime( 2899): Calling main entry com.android.commands.input.Input
+12-01 13:24:05.955 D/AndroidRuntime( 2899): Shutting down VM
+12-01 13:24:06.053 I/ModTest ( 2527): shots live=0
+12-01 13:24:10.091 I/ModTest ( 2527): vfx fps 45 slow 0 q 2
+12-01 13:24:11.140 I/ModTest ( 2527): shots live=0
+12-01 13:24:11.758 D/AndroidRuntime( 2924): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:11.761 I/AndroidRuntime( 2924): Using default boot image
+12-01 13:24:11.761 I/AndroidRuntime( 2924): Leaving lock profiling enabled
+12-01 13:24:11.966 D/AndroidRuntime( 2924): Calling main entry com.android.commands.input.Input
+12-01 13:24:14.006 D/AndroidRuntime( 2924): Shutting down VM
+12-01 13:24:14.570 D/AndroidRuntime( 2943): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:14.575 I/AndroidRuntime( 2943): Using default boot image
+12-01 13:24:14.575 I/AndroidRuntime( 2943): Leaving lock profiling enabled
+12-01 13:24:14.737 D/AndroidRuntime( 2943): Calling main entry com.android.commands.input.Input
+12-01 13:24:15.179 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:24:16.147 I/ModTest ( 2527): shots live=0
+12-01 13:24:16.774 D/AndroidRuntime( 2943): Shutting down VM
+12-01 13:24:17.443 D/AndroidRuntime( 2962): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:17.445 I/AndroidRuntime( 2962): Using default boot image
+12-01 13:24:17.445 I/AndroidRuntime( 2962): Leaving lock profiling enabled
+12-01 13:24:17.591 D/AndroidRuntime( 2962): Calling main entry com.android.commands.input.Input
+12-01 13:24:19.653 D/AndroidRuntime( 2962): Shutting down VM
+12-01 13:24:20.236 I/ModTest ( 2527): vfx fps 46 slow 0 q 2
+12-01 13:24:21.223 I/ModTest ( 2527): shots live=0
+12-01 13:24:28.369 D/AndroidRuntime( 3017): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:28.371 I/AndroidRuntime( 3017): Using default boot image
+12-01 13:24:28.371 I/AndroidRuntime( 3017): Leaving lock profiling enabled
+12-01 13:24:28.438 D/AndroidRuntime( 3017): Calling main entry com.android.commands.input.Input
+12-01 13:24:28.843 D/AndroidRuntime( 3017): Shutting down VM
+12-01 13:24:30.324 D/AndroidRuntime( 3036): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:30.327 I/AndroidRuntime( 3036): Using default boot image
+12-01 13:24:30.327 I/AndroidRuntime( 3036): Leaving lock profiling enabled
+12-01 13:24:30.398 D/AndroidRuntime( 3036): Calling main entry com.android.commands.input.Input
+12-01 13:24:30.750 D/AndroidRuntime( 3036): Shutting down VM
+12-01 13:24:32.277 D/AndroidRuntime( 3055): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:32.280 I/AndroidRuntime( 3055): Using default boot image
+12-01 13:24:32.283 I/AndroidRuntime( 3055): Leaving lock profiling enabled
+12-01 13:24:32.362 D/AndroidRuntime( 3055): Calling main entry com.android.commands.input.Input
+12-01 13:24:32.668 D/AndroidRuntime( 3055): Shutting down VM
+12-01 13:24:34.154 D/AndroidRuntime( 3078): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:34.156 I/AndroidRuntime( 3078): Using default boot image
+12-01 13:24:34.156 I/AndroidRuntime( 3078): Leaving lock profiling enabled
+12-01 13:24:34.228 D/AndroidRuntime( 3078): Calling main entry com.android.commands.input.Input
+12-01 13:24:34.535 D/AndroidRuntime( 3078): Shutting down VM
+12-01 13:24:36.012 D/AndroidRuntime( 3097): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:36.014 I/AndroidRuntime( 3097): Using default boot image
+12-01 13:24:36.014 I/AndroidRuntime( 3097): Leaving lock profiling enabled
+12-01 13:24:36.081 D/AndroidRuntime( 3097): Calling main entry com.android.commands.input.Input
+12-01 13:24:36.385 D/AndroidRuntime( 3097): Shutting down VM
+12-01 13:24:37.864 D/AndroidRuntime( 3116): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:37.866 I/AndroidRuntime( 3116): Using default boot image
+12-01 13:24:37.866 I/AndroidRuntime( 3116): Leaving lock profiling enabled
+12-01 13:24:37.934 D/AndroidRuntime( 3116): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:24:38.965 D/AndroidRuntime( 3116): Shutting down VM
+12-01 13:24:39.490 D/AndroidRuntime( 3139): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:39.492 I/AndroidRuntime( 3139): Using default boot image
+12-01 13:24:39.492 I/AndroidRuntime( 3139): Leaving lock profiling enabled
+12-01 13:24:39.560 D/AndroidRuntime( 3139): Calling main entry com.android.commands.input.Input
+12-01 13:24:39.571 D/AndroidRuntime( 3139): Shutting down VM
+12-01 13:24:42.169 D/AndroidRuntime( 3162): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:42.172 I/AndroidRuntime( 3162): Using default boot image
+12-01 13:24:42.172 I/AndroidRuntime( 3162): Leaving lock profiling enabled
+12-01 13:24:42.255 D/AndroidRuntime( 3162): Calling main entry com.android.commands.input.Input
+12-01 13:24:43.674 D/AndroidRuntime( 3162): Shutting down VM
+12-01 13:24:45.237 D/AndroidRuntime( 3185): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:45.240 I/AndroidRuntime( 3185): Using default boot image
+12-01 13:24:45.240 I/AndroidRuntime( 3185): Leaving lock profiling enabled
+12-01 13:24:45.314 D/AndroidRuntime( 3185): Calling main entry com.android.commands.input.Input
+12-01 13:24:45.331 D/AndroidRuntime( 3185): Shutting down VM
+12-01 13:24:46.905 D/AndroidRuntime( 3204): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:46.908 I/AndroidRuntime( 3204): Using default boot image
+12-01 13:24:46.908 I/AndroidRuntime( 3204): Leaving lock profiling enabled
+12-01 13:24:46.988 D/AndroidRuntime( 3204): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:24:48.090 D/AndroidRuntime( 3204): Shutting down VM
+12-01 13:24:48.621 D/AndroidRuntime( 3227): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:48.624 I/AndroidRuntime( 3227): Using default boot image
+12-01 13:24:48.624 I/AndroidRuntime( 3227): Leaving lock profiling enabled
+12-01 13:24:48.694 D/AndroidRuntime( 3227): Calling main entry com.android.commands.input.Input
+12-01 13:24:48.700 D/AndroidRuntime( 3227): Shutting down VM
+12-01 13:24:52.938 D/AndroidRuntime( 3261): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:52.941 I/AndroidRuntime( 3261): Using default boot image
+12-01 13:24:52.941 I/AndroidRuntime( 3261): Leaving lock profiling enabled
+12-01 13:24:53.026 D/AndroidRuntime( 3261): Calling main entry com.android.commands.input.Input
+12-01 13:24:53.121 D/AndroidRuntime( 3261): Shutting down VM
+12-01 13:24:53.128 I/ModTest ( 2527): shots live=0
+12-01 13:24:56.145 I/ModTest ( 2527): vfx fps 59 slow 0 q 2
+12-01 13:24:56.779 D/AndroidRuntime( 3283): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:24:56.782 I/AndroidRuntime( 3283): Using default boot image
+12-01 13:24:56.782 I/AndroidRuntime( 3283): Leaving lock profiling enabled
+12-01 13:24:56.898 D/AndroidRuntime( 3283): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:24:57.951 D/AndroidRuntime( 3283): Shutting down VM
+12-01 13:24:58.144 I/ModTest ( 2527): shots live=0
+12-01 13:25:01.167 I/ModTest ( 2527): vfx fps 61 slow 0 q 2
+12-01 13:25:03.283 D/AndroidRuntime( 3318): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:03.285 I/AndroidRuntime( 3318): Using default boot image
+12-01 13:25:03.285 I/AndroidRuntime( 3318): Leaving lock profiling enabled
+12-01 13:25:03.356 D/AndroidRuntime( 3318): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:04.380 D/AndroidRuntime( 3318): Shutting down VM
+12-01 13:25:04.945 D/AndroidRuntime( 3340): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:04.947 I/AndroidRuntime( 3340): Using default boot image
+12-01 13:25:04.947 I/AndroidRuntime( 3340): Leaving lock profiling enabled
+12-01 13:25:05.018 D/AndroidRuntime( 3340): Calling main entry com.android.commands.input.Input
+12-01 13:25:05.046 D/AndroidRuntime( 3340): Shutting down VM
+12-01 13:25:05.130 I/ModTest ( 2527): shots live=0
+12-01 13:25:08.720 D/AndroidRuntime( 3366): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:08.723 I/AndroidRuntime( 3366): Using default boot image
+12-01 13:25:08.723 I/AndroidRuntime( 3366): Leaving lock profiling enabled
+12-01 13:25:08.831 D/AndroidRuntime( 3366): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:09.919 D/AndroidRuntime( 3366): Shutting down VM
+12-01 13:25:10.148 I/ModTest ( 2527): vfx fps 59 slow 0 q 2
+12-01 13:25:10.152 I/ModTest ( 2527): shots live=0
+12-01 13:25:15.163 I/ModTest ( 2527): shots live=0
+12-01 13:25:15.180 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:25:20.167 I/ModTest ( 2527): shots live=0
+12-01 13:25:20.279 I/ModTest ( 2527): vfx fps 48 slow 0 q 2
+12-01 13:25:25.174 I/ModTest ( 2527): shots live=0
+12-01 13:25:25.322 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:25:25.727 D/AndroidRuntime( 3400): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:25.732 I/AndroidRuntime( 3400): Using default boot image
+12-01 13:25:25.732 I/AndroidRuntime( 3400): Leaving lock profiling enabled
+12-01 13:25:25.889 D/AndroidRuntime( 3400): Calling main entry com.android.commands.input.Input
+12-01 13:25:25.910 D/AndroidRuntime( 3400): Shutting down VM
+12-01 13:25:29.410 D/AndroidRuntime( 3424): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:29.412 I/AndroidRuntime( 3424): Using default boot image
+12-01 13:25:29.412 I/AndroidRuntime( 3424): Leaving lock profiling enabled
+12-01 13:25:29.486 D/AndroidRuntime( 3424): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:25:30.510 D/AndroidRuntime( 3424): Shutting down VM
+12-01 13:25:31.087 D/AndroidRuntime( 3448): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:31.089 I/AndroidRuntime( 3448): Using default boot image
+12-01 13:25:31.089 I/AndroidRuntime( 3448): Leaving lock profiling enabled
+12-01 13:25:31.157 D/AndroidRuntime( 3448): Calling main entry com.android.commands.input.Input
+12-01 13:25:31.161 D/AndroidRuntime( 3448): Shutting down VM
+12-01 13:25:31.225 I/ModTest ( 2527): shots live=0
+12-01 13:25:34.349 I/ModTest ( 2527): vfx quality 2
+12-01 13:25:36.226 I/ModTest ( 2527): shots live=0
+12-01 13:25:36.369 I/ModTest ( 2527): vfx fps 49 slow 0 q 2
+12-01 13:25:41.685 I/ModTest ( 2527): vfx fps 22 slow 0 q 2
+12-01 13:25:41.687 I/ModTest ( 2527): shots live=0
+12-01 13:25:46.691 I/ModTest ( 2527): shots live=0
+12-01 13:25:46.730 D/AndroidRuntime( 3510): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:46.732 I/AndroidRuntime( 3510): Using default boot image
+12-01 13:25:46.732 I/AndroidRuntime( 3510): Leaving lock profiling enabled
+12-01 13:25:46.845 D/AndroidRuntime( 3510): Calling main entry com.android.commands.input.Input
+12-01 13:25:46.874 D/AndroidRuntime( 3510): Shutting down VM
+12-01 13:25:47.674 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:48.400 D/AndroidRuntime( 3536): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:48.406 I/AndroidRuntime( 3536): Using default boot image
+12-01 13:25:48.406 I/AndroidRuntime( 3536): Leaving lock profiling enabled
+12-01 13:25:48.717 D/AndroidRuntime( 3536): Calling main entry com.android.commands.input.Input
+12-01 13:25:48.760 I/ModTest ( 2527): vfx fps 60 slow 0 q 2
+12-01 13:25:48.769 D/AndroidRuntime( 3536): Shutting down VM
+12-01 13:25:48.937 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:49.928 D/AndroidRuntime( 3562): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:50.003 I/AndroidRuntime( 3562): Using default boot image
+12-01 13:25:50.003 I/AndroidRuntime( 3562): Leaving lock profiling enabled
+12-01 13:25:50.212 D/AndroidRuntime( 3562): Calling main entry com.android.commands.input.Input
+12-01 13:25:50.275 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:50.368 D/AndroidRuntime( 3562): Shutting down VM
+12-01 13:25:51.579 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:51.748 I/ModTest ( 2527): shots live=0 rail=8
+12-01 13:25:52.887 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:53.801 I/ModTest ( 2527): vfx fps 40 slow 0 q 2
+12-01 13:25:54.387 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:55.913 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:56.756 I/ModTest ( 2527): shots live=2 rail=16
+12-01 13:25:57.251 I/ModTest ( 2527): shield Albatros absorbed 82 of 82, left 12938/13020
+12-01 13:25:58.836 I/ModTest ( 2527): vfx fps 42 slow 0 q 2
+12-01 13:25:59.081 D/AndroidRuntime( 3640): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:25:59.086 I/AndroidRuntime( 3640): Using default boot image
+12-01 13:25:59.086 I/AndroidRuntime( 3640): Leaving lock profiling enabled
+12-01 13:25:59.233 D/AndroidRuntime( 3640): Calling main entry com.android.commands.input.Input
+12-01 13:25:59.262 D/AndroidRuntime( 3640): Shutting down VM
+12-01 13:26:01.769 I/ModTest ( 2527): shots live=0 rail=18
+12-01 13:26:03.872 I/ModTest ( 2527): vfx fps 53 slow 0 q 2
+12-01 13:26:06.778 I/ModTest ( 2527): shots live=0 rail=18
+12-01 13:26:08.918 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:26:11.792 I/ModTest ( 2527): shots live=0 rail=18
+12-01 13:26:12.945 D/AndroidRuntime( 3694): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:12.952 I/AndroidRuntime( 3694): Using default boot image
+12-01 13:26:12.952 I/AndroidRuntime( 3694): Leaving lock profiling enabled
+12-01 13:26:13.133 D/AndroidRuntime( 3694): Calling main entry com.android.commands.input.Input
+12-01 13:26:13.171 D/AndroidRuntime( 3694): Shutting down VM
+12-01 13:26:13.966 I/ModTest ( 2527): vfx fps 34 slow 0 q 2
+12-01 13:26:14.637 D/AndroidRuntime( 3725): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:14.640 I/AndroidRuntime( 3725): Using default boot image
+12-01 13:26:14.640 I/AndroidRuntime( 3725): Leaving lock profiling enabled
+12-01 13:26:14.728 D/AndroidRuntime( 3725): Calling main entry com.android.commands.input.Input
+12-01 13:26:14.769 D/AndroidRuntime( 3725): Shutting down VM
+12-01 13:26:15.798 D/AndroidRuntime( 3746): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:15.801 I/AndroidRuntime( 3746): Using default boot image
+12-01 13:26:15.801 I/AndroidRuntime( 3746): Leaving lock profiling enabled
+12-01 13:26:15.994 D/AndroidRuntime( 3746): Calling main entry com.android.commands.input.Input
+12-01 13:26:16.037 D/AndroidRuntime( 3746): Shutting down VM
+12-01 13:26:16.848 I/ModTest ( 2527): shots live=9 rail=18 auto=50
+12-01 13:26:19.180 I/ModTest ( 2527): vfx fps 44 slow 0 q 2
+12-01 13:26:21.903 I/ModTest ( 2527): shots live=11 rail=18 auto=130
+12-01 13:26:24.467 I/ModTest ( 2527): vfx fps 37 slow 1040 q 2
+12-01 13:26:25.118 D/AndroidRuntime( 3823): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:25.121 I/AndroidRuntime( 3823): Using default boot image
+12-01 13:26:25.121 I/AndroidRuntime( 3823): Leaving lock profiling enabled
+12-01 13:26:25.400 D/AndroidRuntime( 3823): Calling main entry com.android.commands.input.Input
+12-01 13:26:25.438 D/AndroidRuntime( 3823): Shutting down VM
+12-01 13:26:26.914 I/ModTest ( 2527): shots live=0 rail=18 auto=182
+12-01 13:26:29.652 I/ModTest ( 2527): vfx fps 42 slow 0 q 2
+12-01 13:26:31.930 I/ModTest ( 2527): shots live=0 rail=18 auto=182
+12-01 13:26:34.713 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:26:36.948 I/ModTest ( 2527): shots live=0 rail=18 auto=182
+12-01 13:26:39.229 D/AndroidRuntime( 3888): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:39.232 I/AndroidRuntime( 3888): Using default boot image
+12-01 13:26:39.232 I/AndroidRuntime( 3888): Leaving lock profiling enabled
+12-01 13:26:39.393 D/AndroidRuntime( 3888): Calling main entry com.android.commands.input.Input
+12-01 13:26:39.419 D/AndroidRuntime( 3888): Shutting down VM
+12-01 13:26:39.759 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:26:40.279 D/AndroidRuntime( 3914): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:40.282 I/AndroidRuntime( 3914): Using default boot image
+12-01 13:26:40.282 I/AndroidRuntime( 3914): Leaving lock profiling enabled
+12-01 13:26:40.407 D/AndroidRuntime( 3914): Calling main entry com.android.commands.input.Input
+12-01 13:26:40.434 D/AndroidRuntime( 3914): Shutting down VM
+12-01 13:26:41.879 D/AndroidRuntime( 3942): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:41.882 I/AndroidRuntime( 3942): Using default boot image
+12-01 13:26:41.882 I/AndroidRuntime( 3942): Leaving lock profiling enabled
+12-01 13:26:42.156 I/ModTest ( 2527): shots live=10 rail=18 auto=182 flak=37 bit=82
+12-01 13:26:42.202 D/AndroidRuntime( 3942): Calling main entry com.android.commands.input.Input
+12-01 13:26:42.343 D/AndroidRuntime( 3942): Shutting down VM
+12-01 13:26:44.901 I/ModTest ( 2527): vfx fps 43 slow 0 q 2
+12-01 13:26:47.168 I/ModTest ( 2527): shots live=11 rail=18 auto=182 flak=91 bit=246
+12-01 13:26:49.977 I/ModTest ( 2527): vfx fps 33 slow 0 q 2
+12-01 13:26:51.068 D/AndroidRuntime( 4018): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:26:51.071 I/AndroidRuntime( 4018): Using default boot image
+12-01 13:26:51.071 I/AndroidRuntime( 4018): Leaving lock profiling enabled
+12-01 13:26:51.484 D/AndroidRuntime( 4018): Calling main entry com.android.commands.input.Input
+12-01 13:26:51.566 D/AndroidRuntime( 4018): Shutting down VM
+12-01 13:26:52.170 I/ModTest ( 2527): shots live=10 rail=18 auto=182 flak=142 bit=368
+12-01 13:26:55.077 I/ModTest ( 2527): vfx fps 47 slow 0 q 2
+12-01 13:26:57.184 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 bit=373
+12-01 13:27:00.134 I/ModTest ( 2527): vfx fps 43 slow 0 q 2
+12-01 13:27:02.227 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 bit=373
+12-01 13:27:05.226 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:27:05.474 D/AndroidRuntime( 4076): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:05.478 I/AndroidRuntime( 4076): Using default boot image
+12-01 13:27:05.478 I/AndroidRuntime( 4076): Leaving lock profiling enabled
+12-01 13:27:05.616 D/AndroidRuntime( 4076): Calling main entry com.android.commands.input.Input
+12-01 13:27:05.666 D/AndroidRuntime( 4076): Shutting down VM
+12-01 13:27:06.784 D/AndroidRuntime( 4104): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:06.786 I/AndroidRuntime( 4104): Using default boot image
+12-01 13:27:06.786 I/AndroidRuntime( 4104): Leaving lock profiling enabled
+12-01 13:27:06.910 D/AndroidRuntime( 4104): Calling main entry com.android.commands.input.Input
+12-01 13:27:06.950 D/AndroidRuntime( 4104): Shutting down VM
+12-01 13:27:07.232 I/ModTest ( 2527): shots live=14 rail=18 auto=182 flak=142 spines=24 bit=373
+12-01 13:27:07.958 D/AndroidRuntime( 4125): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:07.967 I/AndroidRuntime( 4125): Using default boot image
+12-01 13:27:07.967 I/AndroidRuntime( 4125): Leaving lock profiling enabled
+12-01 13:27:08.150 D/AndroidRuntime( 4125): Calling main entry com.android.commands.input.Input
+12-01 13:27:08.253 D/AndroidRuntime( 4125): Shutting down VM
+12-01 13:27:10.423 I/ModTest ( 2527): vfx fps 43 slow 0 q 2
+12-01 13:27:12.241 I/ModTest ( 2527): shots live=16 rail=18 auto=182 flak=142 spines=88 bit=373
+12-01 13:27:15.716 I/ModTest ( 2527): vfx fps 34 slow 0 q 2
+12-01 13:27:16.946 D/AndroidRuntime( 4215): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:16.972 I/AndroidRuntime( 4215): Using default boot image
+12-01 13:27:16.972 I/AndroidRuntime( 4215): Leaving lock profiling enabled
+12-01 13:27:17.268 I/ModTest ( 2527): shots live=20 rail=18 auto=182 flak=142 spines=144 bit=373
+12-01 13:27:17.289 D/AndroidRuntime( 4215): Calling main entry com.android.commands.input.Input
+12-01 13:27:17.324 D/AndroidRuntime( 4215): Shutting down VM
+12-01 13:27:20.784 I/ModTest ( 2527): vfx fps 52 slow 0 q 2
+12-01 13:27:22.273 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 bit=373
+12-01 13:27:25.861 I/ModTest ( 2527): vfx fps 53 slow 0 q 2
+12-01 13:27:27.290 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 bit=373
+12-01 13:27:30.720 D/AndroidRuntime( 4277): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:30.723 I/AndroidRuntime( 4277): Using default boot image
+12-01 13:27:30.723 I/AndroidRuntime( 4277): Leaving lock profiling enabled
+12-01 13:27:30.851 D/AndroidRuntime( 4277): Calling main entry com.android.commands.input.Input
+12-01 13:27:30.889 D/AndroidRuntime( 4277): Shutting down VM
+12-01 13:27:30.948 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:27:32.158 D/AndroidRuntime( 4302): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:32.164 I/AndroidRuntime( 4302): Using default boot image
+12-01 13:27:32.164 I/AndroidRuntime( 4302): Leaving lock profiling enabled
+12-01 13:27:32.307 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=2 bit=373
+12-01 13:27:32.355 D/AndroidRuntime( 4302): Calling main entry com.android.commands.input.Input
+12-01 13:27:32.417 D/AndroidRuntime( 4302): Shutting down VM
+12-01 13:27:33.324 D/AndroidRuntime( 4327): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:33.326 I/AndroidRuntime( 4327): Using default boot image
+12-01 13:27:33.326 I/AndroidRuntime( 4327): Leaving lock profiling enabled
+12-01 13:27:33.478 D/AndroidRuntime( 4327): Calling main entry com.android.commands.input.Input
+12-01 13:27:33.519 D/AndroidRuntime( 4327): Shutting down VM
+12-01 13:27:33.649 I/AndroidRuntime( 4327): NOTE: attach of thread 'Binder:4327_1' failed
+12-01 13:27:36.137 I/ModTest ( 2527): vfx fps 35 slow 0 q 2
+12-01 13:27:37.348 I/ModTest ( 2527): shots live=2 rail=18 auto=182 flak=142 spines=146 arty=6 bit=373
+12-01 13:27:41.559 I/ModTest ( 2527): vfx fps 52 slow 1156 q 2
+12-01 13:27:42.355 I/ModTest ( 2527): shots live=2 rail=18 auto=182 flak=142 spines=146 arty=10 bit=373
+12-01 13:27:42.482 D/AndroidRuntime( 4419): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:42.485 I/AndroidRuntime( 4419): Using default boot image
+12-01 13:27:42.485 I/AndroidRuntime( 4419): Leaving lock profiling enabled
+12-01 13:27:42.895 D/AndroidRuntime( 4419): Calling main entry com.android.commands.input.Input
+12-01 13:27:42.934 D/AndroidRuntime( 4419): Shutting down VM
+12-01 13:27:42.969 I/AndroidRuntime( 4419): NOTE: attach of thread 'Binder:4419_1' failed
+12-01 13:27:46.602 I/ModTest ( 2527): vfx fps 47 slow 0 q 2
+12-01 13:27:47.372 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 bit=373
+12-01 13:27:51.916 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:27:52.388 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 bit=373
+12-01 13:27:56.945 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:27:57.265 D/AndroidRuntime( 4480): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:57.268 I/AndroidRuntime( 4480): Using default boot image
+12-01 13:27:57.268 I/AndroidRuntime( 4480): Leaving lock profiling enabled
+12-01 13:27:57.378 D/AndroidRuntime( 4480): Calling main entry com.android.commands.input.Input
+12-01 13:27:57.406 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 bit=373
+12-01 13:27:57.489 D/AndroidRuntime( 4480): Shutting down VM
+12-01 13:27:58.535 D/AndroidRuntime( 4505): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:27:58.538 I/AndroidRuntime( 4505): Using default boot image
+12-01 13:27:58.538 I/AndroidRuntime( 4505): Leaving lock profiling enabled
+12-01 13:27:59.142 D/AndroidRuntime( 4505): Calling main entry com.android.commands.input.Input
+12-01 13:27:59.236 D/AndroidRuntime( 4505): Shutting down VM
+12-01 13:28:00.434 D/AndroidRuntime( 4531): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:00.437 I/AndroidRuntime( 4531): Using default boot image
+12-01 13:28:00.438 I/AndroidRuntime( 4531): Leaving lock profiling enabled
+12-01 13:28:00.676 D/AndroidRuntime( 4531): Calling main entry com.android.commands.input.Input
+12-01 13:28:00.755 D/AndroidRuntime( 4531): Shutting down VM
+12-01 13:28:02.337 I/ModTest ( 2527): vfx fps 31 slow 0 q 2
+12-01 13:28:02.417 I/ModTest ( 2527): shots live=10 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=30 bit=373
+12-01 13:28:07.518 I/ModTest ( 2527): vfx fps 34 slow 0 q 2
+12-01 13:28:07.524 I/ModTest ( 2527): shots live=10 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=60 bit=373
+12-01 13:28:09.733 D/AndroidRuntime( 4615): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:09.738 I/AndroidRuntime( 4615): Using default boot image
+12-01 13:28:09.738 I/AndroidRuntime( 4615): Leaving lock profiling enabled
+12-01 13:28:10.013 D/AndroidRuntime( 4615): Calling main entry com.android.commands.input.Input
+12-01 13:28:10.035 D/AndroidRuntime( 4615): Shutting down VM
+12-01 13:28:12.548 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 bit=373
+12-01 13:28:12.644 I/ModTest ( 2527): vfx fps 37 slow 0 q 2
+12-01 13:28:17.564 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 bit=373
+12-01 13:28:17.682 I/ModTest ( 2527): vfx fps 57 slow 0 q 2
+12-01 13:28:22.573 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 bit=373
+12-01 13:28:22.731 I/ModTest ( 2527): vfx fps 57 slow 0 q 2
+12-01 13:28:23.779 D/AndroidRuntime( 4672): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:23.786 I/AndroidRuntime( 4672): Using default boot image
+12-01 13:28:23.786 I/AndroidRuntime( 4672): Leaving lock profiling enabled
+12-01 13:28:24.112 D/AndroidRuntime( 4672): Calling main entry com.android.commands.input.Input
+12-01 13:28:24.376 D/AndroidRuntime( 4672): Shutting down VM
+12-01 13:28:25.829 D/AndroidRuntime( 4705): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:25.835 I/AndroidRuntime( 4705): Using default boot image
+12-01 13:28:25.835 I/AndroidRuntime( 4705): Leaving lock profiling enabled
+12-01 13:28:26.108 D/AndroidRuntime( 4705): Calling main entry com.android.commands.input.Input
+12-01 13:28:26.137 D/AndroidRuntime( 4705): Shutting down VM
+12-01 13:28:27.128 D/AndroidRuntime( 4732): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:27.134 I/AndroidRuntime( 4732): Using default boot image
+12-01 13:28:27.134 I/AndroidRuntime( 4732): Leaving lock profiling enabled
+12-01 13:28:27.584 I/ModTest ( 2527): shots live=3 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=10 bit=373
+12-01 13:28:27.611 D/AndroidRuntime( 4732): Calling main entry com.android.commands.input.Input
+12-01 13:28:27.687 D/AndroidRuntime( 4732): Shutting down VM
+12-01 13:28:28.059 I/ModTest ( 2527): vfx fps 40 slow 0 q 2
+12-01 13:28:32.595 I/ModTest ( 2527): shots live=4 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=22 bit=373
+12-01 13:28:33.097 I/ModTest ( 2527): vfx fps 52 slow 0 q 2
+12-01 13:28:36.564 D/AndroidRuntime( 4825): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:36.567 I/AndroidRuntime( 4825): Using default boot image
+12-01 13:28:36.567 I/AndroidRuntime( 4825): Leaving lock profiling enabled
+12-01 13:28:36.805 D/AndroidRuntime( 4825): Calling main entry com.android.commands.input.Input
+12-01 13:28:36.836 D/AndroidRuntime( 4825): Shutting down VM
+12-01 13:28:37.599 I/ModTest ( 2527): shots live=2 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 bit=373
+12-01 13:28:38.413 I/ModTest ( 2527): vfx fps 57 slow 0 q 2
+12-01 13:28:42.607 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 bit=373
+12-01 13:28:43.444 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:28:47.621 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 bit=373
+12-01 13:28:48.455 I/ModTest ( 2527): vfx fps 46 slow 0 q 2
+12-01 13:28:50.471 D/AndroidRuntime( 4875): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:50.473 I/AndroidRuntime( 4875): Using default boot image
+12-01 13:28:50.473 I/AndroidRuntime( 4875): Leaving lock profiling enabled
+12-01 13:28:50.637 D/AndroidRuntime( 4875): Calling main entry com.android.commands.input.Input
+12-01 13:28:50.661 D/AndroidRuntime( 4875): Shutting down VM
+12-01 13:28:52.127 D/AndroidRuntime( 4907): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:52.136 I/AndroidRuntime( 4907): Using default boot image
+12-01 13:28:52.136 I/AndroidRuntime( 4907): Leaving lock profiling enabled
+12-01 13:28:52.355 D/AndroidRuntime( 4907): Calling main entry com.android.commands.input.Input
+12-01 13:28:52.388 D/AndroidRuntime( 4907): Shutting down VM
+12-01 13:28:52.818 I/ModTest ( 2527): shots live=18 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=18 bit=373
+12-01 13:28:53.490 I/ModTest ( 2527): vfx fps 31 slow 0 q 2
+12-01 13:28:53.895 D/AndroidRuntime( 4931): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:28:53.897 I/AndroidRuntime( 4931): Using default boot image
+12-01 13:28:53.897 I/AndroidRuntime( 4931): Leaving lock profiling enabled
+12-01 13:28:53.994 D/AndroidRuntime( 4931): Calling main entry com.android.commands.input.Input
+12-01 13:28:54.039 D/AndroidRuntime( 4931): Shutting down VM
+12-01 13:28:57.845 I/ModTest ( 2527): shots live=20 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=62 bit=373
+12-01 13:28:58.531 I/ModTest ( 2527): vfx fps 44 slow 0 q 2
+12-01 13:29:02.696 D/AndroidRuntime( 5021): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:02.706 I/AndroidRuntime( 5021): Using default boot image
+12-01 13:29:02.706 I/AndroidRuntime( 5021): Leaving lock profiling enabled
+12-01 13:29:02.862 I/ModTest ( 2527): shots live=19 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 bit=373
+12-01 13:29:02.897 D/AndroidRuntime( 5021): Calling main entry com.android.commands.input.Input
+12-01 13:29:02.918 D/AndroidRuntime( 5021): Shutting down VM
+12-01 13:29:03.579 I/ModTest ( 2527): vfx fps 49 slow 0 q 2
+12-01 13:29:07.873 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 bit=373
+12-01 13:29:08.624 I/ModTest ( 2527): vfx fps 57 slow 0 q 2
+12-01 13:29:12.906 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 bit=373
+12-01 13:29:13.689 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:29:16.136 D/AndroidRuntime( 5073): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:16.139 I/AndroidRuntime( 5073): Using default boot image
+12-01 13:29:16.139 I/AndroidRuntime( 5073): Leaving lock profiling enabled
+12-01 13:29:16.287 D/AndroidRuntime( 5073): Calling main entry com.android.commands.input.Input
+12-01 13:29:16.331 D/AndroidRuntime( 5073): Shutting down VM
+12-01 13:29:16.419 I/AndroidRuntime( 5073): NOTE: attach of thread 'Binder:5073_2' failed
+12-01 13:29:17.288 D/AndroidRuntime( 5104): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:17.290 I/AndroidRuntime( 5104): Using default boot image
+12-01 13:29:17.290 I/AndroidRuntime( 5104): Leaving lock profiling enabled
+12-01 13:29:17.605 D/AndroidRuntime( 5104): Calling main entry com.android.commands.input.Input
+12-01 13:29:17.770 D/AndroidRuntime( 5104): Shutting down VM
+12-01 13:29:18.017 I/ModTest ( 2527): shots live=6 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=6 bit=373
+12-01 13:29:18.678 D/AndroidRuntime( 5129): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:18.684 I/AndroidRuntime( 5129): Using default boot image
+12-01 13:29:18.684 I/AndroidRuntime( 5129): Leaving lock profiling enabled
+12-01 13:29:18.767 I/ModTest ( 2527): vfx fps 29 slow 0 q 2
+12-01 13:29:19.074 D/AndroidRuntime( 5129): Calling main entry com.android.commands.input.Input
+12-01 13:29:19.101 D/AndroidRuntime( 5129): Shutting down VM
+12-01 13:29:23.045 I/ModTest ( 2527): shots live=9 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=22 bit=373
+12-01 13:29:24.047 I/ModTest ( 2527): vfx fps 39 slow 0 q 2
+12-01 13:29:28.176 I/ModTest ( 2527): shots live=8 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=36 bit=373
+12-01 13:29:28.239 D/AndroidRuntime( 5212): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:28.242 I/AndroidRuntime( 5212): Using default boot image
+12-01 13:29:28.242 I/AndroidRuntime( 5212): Leaving lock profiling enabled
+12-01 13:29:28.357 D/AndroidRuntime( 5212): Calling main entry com.android.commands.input.Input
+12-01 13:29:28.404 D/AndroidRuntime( 5212): Shutting down VM
+12-01 13:29:29.175 I/ModTest ( 2527): vfx fps 36 slow 2115 q 2
+12-01 13:29:33.179 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:29:34.218 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:29:38.195 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:29:39.253 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:29:43.207 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:29:51.384 D/AndroidRuntime( 5304): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:51.387 I/AndroidRuntime( 5304): Using default boot image
+12-01 13:29:51.387 I/AndroidRuntime( 5304): Leaving lock profiling enabled
+12-01 13:29:51.458 D/AndroidRuntime( 5304): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:29:52.486 D/AndroidRuntime( 5304): Shutting down VM
+12-01 13:29:52.982 D/AndroidRuntime( 5327): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:52.984 I/AndroidRuntime( 5327): Using default boot image
+12-01 13:29:52.984 I/AndroidRuntime( 5327): Leaving lock profiling enabled
+12-01 13:29:53.053 D/AndroidRuntime( 5327): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:29:54.083 D/AndroidRuntime( 5327): Shutting down VM
+12-01 13:29:54.596 D/AndroidRuntime( 5350): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:54.598 I/AndroidRuntime( 5350): Using default boot image
+12-01 13:29:54.598 I/AndroidRuntime( 5350): Leaving lock profiling enabled
+12-01 13:29:54.668 D/AndroidRuntime( 5350): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:29:55.705 D/AndroidRuntime( 5350): Shutting down VM
+12-01 13:29:56.194 D/AndroidRuntime( 5373): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:56.197 I/AndroidRuntime( 5373): Using default boot image
+12-01 13:29:56.197 I/AndroidRuntime( 5373): Leaving lock profiling enabled
+12-01 13:29:56.267 D/AndroidRuntime( 5373): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:29:57.304 D/AndroidRuntime( 5373): Shutting down VM
+12-01 13:29:57.817 D/AndroidRuntime( 5396): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:29:57.819 I/AndroidRuntime( 5396): Using default boot image
+12-01 13:29:57.819 I/AndroidRuntime( 5396): Leaving lock profiling enabled
+12-01 13:29:57.894 D/AndroidRuntime( 5396): Calling main entry com.android.commands.input.Input
+12-01 13:29:57.905 D/AndroidRuntime( 5396): Shutting down VM
+12-01 13:29:58.363 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:29:58.926 I/ModTest ( 2527): chain links=1 factor=1.0
+12-01 13:29:58.927 I/ModTest ( 2527): vfx hitstop
+12-01 13:29:59.374 I/ModTest ( 2527): vfx fps 50 slow 0 q 2
+12-01 13:30:06.341 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:06.977 D/AndroidRuntime( 5427): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:06.980 I/AndroidRuntime( 5427): Using default boot image
+12-01 13:30:06.980 I/AndroidRuntime( 5427): Leaving lock profiling enabled
+12-01 13:30:07.193 D/AndroidRuntime( 5427): Calling main entry com.android.commands.uiautomator.Launcher
+12-01 13:30:08.264 D/AndroidRuntime( 5427): Shutting down VM
+12-01 13:30:08.348 I/ModTest ( 2527): vfx fps 61 slow 0 q 2
+12-01 13:30:09.855 I/ModTest ( 2527): v38 leviathan stage 5 turrets 6
+12-01 13:30:09.855 I/ModTest ( 2527): v38refit hullLeviathan level 10 stage 5 turrets 6
+12-01 13:30:11.806 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:14.602 I/ModTest ( 2527): vfx fps 42 slow 2963 q 2
+12-01 13:30:15.471 I/ModTest ( 2527): v39anchor plant stage 5 charge 100 cap 351
+12-01 13:30:16.956 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:19.977 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:30:21.961 I/ModTest ( 2527): shots live=0 rail=18 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:24.867 D/AndroidRuntime( 5482): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:24.876 I/AndroidRuntime( 5482): Using default boot image
+12-01 13:30:24.879 I/AndroidRuntime( 5482): Leaving lock profiling enabled
+12-01 13:30:25.011 I/ModTest ( 2527): vfx fps 52 slow 0 q 2
+12-01 13:30:25.074 D/AndroidRuntime( 5482): Calling main entry com.android.commands.input.Input
+12-01 13:30:25.107 D/AndroidRuntime( 5482): Shutting down VM
+12-01 13:30:26.590 D/AndroidRuntime( 5504): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:26.593 I/AndroidRuntime( 5504): Using default boot image
+12-01 13:30:26.593 I/AndroidRuntime( 5504): Leaving lock profiling enabled
+12-01 13:30:26.861 D/AndroidRuntime( 5504): Calling main entry com.android.commands.input.Input
+12-01 13:30:26.963 I/ModTest ( 2527): shots live=3 rail=30 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:27.036 D/AndroidRuntime( 5504): Shutting down VM
+12-01 13:30:28.183 D/AndroidRuntime( 5529): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:28.189 I/AndroidRuntime( 5529): Using default boot image
+12-01 13:30:28.189 I/AndroidRuntime( 5529): Leaving lock profiling enabled
+12-01 13:30:28.449 D/AndroidRuntime( 5529): Calling main entry com.android.commands.input.Input
+12-01 13:30:28.489 D/AndroidRuntime( 5529): Shutting down VM
+12-01 13:30:30.393 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:30:32.023 I/ModTest ( 2527): shots live=32 rail=66 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:35.439 I/ModTest ( 2527): vfx fps 45 slow 0 q 2
+12-01 13:30:37.040 I/ModTest ( 2527): shots live=36 rail=90 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:37.358 D/AndroidRuntime( 5571): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:37.361 I/AndroidRuntime( 5571): Using default boot image
+12-01 13:30:37.361 I/AndroidRuntime( 5571): Leaving lock profiling enabled
+12-01 13:30:37.722 D/AndroidRuntime( 5571): Calling main entry com.android.commands.input.Input
+12-01 13:30:37.752 D/AndroidRuntime( 5571): Shutting down VM
+12-01 13:30:40.518 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:30:42.047 I/ModTest ( 2527): shots live=12 rail=102 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:45.586 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:30:47.062 I/ModTest ( 2527): shots live=0 rail=102 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:50.622 I/ModTest ( 2527): vfx fps 57 slow 0 q 2
+12-01 13:30:52.071 I/ModTest ( 2527): shots live=0 rail=102 auto=182 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:30:53.162 D/AndroidRuntime( 5627): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:53.165 I/AndroidRuntime( 5627): Using default boot image
+12-01 13:30:53.165 I/AndroidRuntime( 5627): Leaving lock profiling enabled
+12-01 13:30:53.352 D/AndroidRuntime( 5627): Calling main entry com.android.commands.input.Input
+12-01 13:30:53.373 D/AndroidRuntime( 5627): Shutting down VM
+12-01 13:30:54.180 D/AndroidRuntime( 5646): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:54.187 I/AndroidRuntime( 5646): Using default boot image
+12-01 13:30:54.187 I/AndroidRuntime( 5646): Leaving lock profiling enabled
+12-01 13:30:54.313 D/AndroidRuntime( 5646): Calling main entry com.android.commands.input.Input
+12-01 13:30:54.351 D/AndroidRuntime( 5646): Shutting down VM
+12-01 13:30:55.676 I/ModTest ( 2527): vfx fps 37 slow 0 q 2
+12-01 13:30:55.792 D/AndroidRuntime( 5672): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:30:55.798 I/AndroidRuntime( 5672): Using default boot image
+12-01 13:30:55.798 I/AndroidRuntime( 5672): Leaving lock profiling enabled
+12-01 13:30:56.064 D/AndroidRuntime( 5672): Calling main entry com.android.commands.input.Input
+12-01 13:30:56.189 D/AndroidRuntime( 5672): Shutting down VM
+12-01 13:30:57.080 I/ModTest ( 2527): shots live=105 rail=102 auto=338 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:31:00.826 I/ModTest ( 2527): vfx fps 53 slow 0 q 2
+12-01 13:31:02.098 I/ModTest ( 2527): shots live=132 rail=102 auto=542 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:31:05.134 D/AndroidRuntime( 5724): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:05.138 I/AndroidRuntime( 5724): Using default boot image
+12-01 13:31:05.138 I/AndroidRuntime( 5724): Leaving lock profiling enabled
+12-01 13:31:05.472 D/AndroidRuntime( 5724): Calling main entry com.android.commands.input.Input
+12-01 13:31:05.494 D/AndroidRuntime( 5724): Shutting down VM
+12-01 13:31:05.887 I/ModTest ( 2527): vfx fps 53 slow 0 q 2
+12-01 13:31:07.116 I/ModTest ( 2527): shots live=60 rail=102 auto=674 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:31:10.929 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:31:12.126 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:31:15.952 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:31:17.136 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=142 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=373
+12-01 13:31:20.814 D/AndroidRuntime( 5782): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:20.818 I/AndroidRuntime( 5782): Using default boot image
+12-01 13:31:20.818 I/AndroidRuntime( 5782): Leaving lock profiling enabled
+12-01 13:31:20.979 D/AndroidRuntime( 5782): Calling main entry com.android.commands.input.Input
+12-01 13:31:20.991 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:31:21.000 D/AndroidRuntime( 5782): Shutting down VM
+12-01 13:31:22.148 I/ModTest ( 2527): shots live=58 rail=102 auto=674 flak=178 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=443
+12-01 13:31:22.191 D/AndroidRuntime( 5805): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:22.194 I/AndroidRuntime( 5805): Using default boot image
+12-01 13:31:22.194 I/AndroidRuntime( 5805): Leaving lock profiling enabled
+12-01 13:31:22.522 D/AndroidRuntime( 5805): Calling main entry com.android.commands.input.Input
+12-01 13:31:22.556 D/AndroidRuntime( 5805): Shutting down VM
+12-01 13:31:23.448 D/AndroidRuntime( 5823): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:23.455 I/AndroidRuntime( 5823): Using default boot image
+12-01 13:31:23.455 I/AndroidRuntime( 5823): Leaving lock profiling enabled
+12-01 13:31:23.708 D/AndroidRuntime( 5823): Calling main entry com.android.commands.input.Input
+12-01 13:31:23.750 D/AndroidRuntime( 5823): Shutting down VM
+12-01 13:31:26.029 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:31:27.152 I/ModTest ( 2527): shots live=102 rail=102 auto=674 flak=343 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=824
+12-01 13:31:31.074 I/ModTest ( 2527): vfx fps 43 slow 0 q 2
+12-01 13:31:32.157 I/ModTest ( 2527): shots live=108 rail=102 auto=674 flak=540 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1158
+12-01 13:31:32.670 D/AndroidRuntime( 5873): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:32.686 I/AndroidRuntime( 5873): Using default boot image
+12-01 13:31:32.686 I/AndroidRuntime( 5873): Leaving lock profiling enabled
+12-01 13:31:32.809 D/AndroidRuntime( 5873): Calling main entry com.android.commands.input.Input
+12-01 13:31:32.829 D/AndroidRuntime( 5873): Shutting down VM
+12-01 13:31:36.130 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:31:37.167 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:31:41.169 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:31:42.170 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:31:46.229 I/ModTest ( 2527): vfx fps 52 slow 0 q 2
+12-01 13:31:47.179 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=146 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:31:49.323 D/AndroidRuntime( 5935): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:49.330 I/AndroidRuntime( 5935): Using default boot image
+12-01 13:31:49.330 I/AndroidRuntime( 5935): Leaving lock profiling enabled
+12-01 13:31:49.583 D/AndroidRuntime( 5935): Calling main entry com.android.commands.input.Input
+12-01 13:31:49.617 D/AndroidRuntime( 5935): Shutting down VM
+12-01 13:31:50.742 D/AndroidRuntime( 5956): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:50.748 I/AndroidRuntime( 5956): Using default boot image
+12-01 13:31:50.748 I/AndroidRuntime( 5956): Leaving lock profiling enabled
+12-01 13:31:51.068 D/AndroidRuntime( 5956): Calling main entry com.android.commands.input.Input
+12-01 13:31:51.123 D/AndroidRuntime( 5956): Shutting down VM
+12-01 13:31:51.278 I/ModTest ( 2527): vfx fps 50 slow 0 q 2
+12-01 13:31:52.191 I/ModTest ( 2527): shots live=78 rail=102 auto=674 flak=574 spines=254 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:31:52.191 D/AndroidRuntime( 5977): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:31:52.195 I/AndroidRuntime( 5977): Using default boot image
+12-01 13:31:52.195 I/AndroidRuntime( 5977): Leaving lock profiling enabled
+12-01 13:31:52.394 D/AndroidRuntime( 5977): Calling main entry com.android.commands.input.Input
+12-01 13:31:52.444 D/AndroidRuntime( 5977): Shutting down VM
+12-01 13:31:56.498 I/ModTest ( 2527): vfx fps 48 slow 0 q 2
+12-01 13:31:57.203 I/ModTest ( 2527): shots live=108 rail=102 auto=674 flak=574 spines=422 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:01.144 D/AndroidRuntime( 6022): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:01.157 I/AndroidRuntime( 6022): Using default boot image
+12-01 13:32:01.157 I/AndroidRuntime( 6022): Leaving lock profiling enabled
+12-01 13:32:01.560 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:32:01.690 D/AndroidRuntime( 6022): Calling main entry com.android.commands.input.Input
+12-01 13:32:01.718 D/AndroidRuntime( 6022): Shutting down VM
+12-01 13:32:02.246 I/ModTest ( 2527): shots live=108 rail=102 auto=674 flak=574 spines=590 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:06.587 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:32:07.260 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:11.618 I/ModTest ( 2527): vfx fps 59 slow 0 q 2
+12-01 13:32:12.271 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:16.671 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:32:17.272 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=10 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:17.480 D/AndroidRuntime( 6079): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:17.484 I/AndroidRuntime( 6079): Using default boot image
+12-01 13:32:17.484 I/AndroidRuntime( 6079): Leaving lock profiling enabled
+12-01 13:32:17.681 D/AndroidRuntime( 6079): Calling main entry com.android.commands.input.Input
+12-01 13:32:17.708 D/AndroidRuntime( 6079): Shutting down VM
+12-01 13:32:18.985 D/AndroidRuntime( 6103): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:18.995 I/AndroidRuntime( 6103): Using default boot image
+12-01 13:32:18.995 I/AndroidRuntime( 6103): Leaving lock profiling enabled
+12-01 13:32:19.341 D/AndroidRuntime( 6103): Calling main entry com.android.commands.input.Input
+12-01 13:32:19.512 D/AndroidRuntime( 6103): Shutting down VM
+12-01 13:32:20.970 D/AndroidRuntime( 6127): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:20.972 I/AndroidRuntime( 6127): Using default boot image
+12-01 13:32:20.973 I/AndroidRuntime( 6127): Leaving lock profiling enabled
+12-01 13:32:21.543 D/AndroidRuntime( 6127): Calling main entry com.android.commands.input.Input
+12-01 13:32:21.609 D/AndroidRuntime( 6127): Shutting down VM
+12-01 13:32:21.726 I/ModTest ( 2527): vfx fps 43 slow 0 q 2
+12-01 13:32:22.287 I/ModTest ( 2527): shots live=1 rail=102 auto=674 flak=574 spines=590 arty=22 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:26.966 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:32:27.294 I/ModTest ( 2527): shots live=12 rail=102 auto=674 flak=574 spines=590 arty=34 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:30.870 D/AndroidRuntime( 6172): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:30.873 I/AndroidRuntime( 6172): Using default boot image
+12-01 13:32:30.873 I/AndroidRuntime( 6172): Leaving lock profiling enabled
+12-01 13:32:31.190 D/AndroidRuntime( 6172): Calling main entry com.android.commands.input.Input
+12-01 13:32:31.239 D/AndroidRuntime( 6172): Shutting down VM
+12-01 13:32:32.193 I/ModTest ( 2527): vfx fps 47 slow 0 q 2
+12-01 13:32:32.310 I/ModTest ( 2527): shots live=12 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:37.278 I/ModTest ( 2527): vfx fps 58 slow 0 q 2
+12-01 13:32:37.313 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:42.321 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=74 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:42.338 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:32:45.886 D/AndroidRuntime( 6236): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:45.894 I/AndroidRuntime( 6236): Using default boot image
+12-01 13:32:45.894 I/AndroidRuntime( 6236): Leaving lock profiling enabled
+12-01 13:32:46.041 D/AndroidRuntime( 6236): Calling main entry com.android.commands.input.Input
+12-01 13:32:46.067 D/AndroidRuntime( 6236): Shutting down VM
+12-01 13:32:47.094 D/AndroidRuntime( 6260): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:47.101 I/AndroidRuntime( 6260): Using default boot image
+12-01 13:32:47.101 I/AndroidRuntime( 6260): Leaving lock profiling enabled
+12-01 13:32:47.329 I/ModTest ( 2527): shots live=24 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=98 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:47.355 D/AndroidRuntime( 6260): Calling main entry com.android.commands.input.Input
+12-01 13:32:47.368 I/ModTest ( 2527): vfx fps 35 slow 0 q 2
+12-01 13:32:47.421 D/AndroidRuntime( 6260): Shutting down VM
+12-01 13:32:49.558 D/AndroidRuntime( 6279): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:49.560 I/AndroidRuntime( 6279): Using default boot image
+12-01 13:32:49.560 I/AndroidRuntime( 6279): Leaving lock profiling enabled
+12-01 13:32:49.864 D/AndroidRuntime( 6279): Calling main entry com.android.commands.input.Input
+12-01 13:32:49.910 D/AndroidRuntime( 6279): Shutting down VM
+12-01 13:32:52.341 I/ModTest ( 2527): shots live=24 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=170 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:52.403 I/ModTest ( 2527): vfx fps 47 slow 0 q 2
+12-01 13:32:57.393 I/ModTest ( 2527): shots live=24 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=242 lance=32 disint=106 arc=38 bit=1253
+12-01 13:32:57.449 I/ModTest ( 2527): vfx fps 43 slow 0 q 2
+12-01 13:32:59.244 D/AndroidRuntime( 6328): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:32:59.254 I/AndroidRuntime( 6328): Using default boot image
+12-01 13:32:59.254 I/AndroidRuntime( 6328): Leaving lock profiling enabled
+12-01 13:32:59.433 D/AndroidRuntime( 6328): Calling main entry com.android.commands.input.Input
+12-01 13:32:59.504 D/AndroidRuntime( 6328): Shutting down VM
+12-01 13:33:02.439 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=32 disint=106 arc=38 bit=1253
+12-01 13:33:02.495 I/ModTest ( 2527): vfx fps 38 slow 0 q 2
+12-01 13:33:07.446 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=32 disint=106 arc=38 bit=1253
+12-01 13:33:07.549 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:33:12.469 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=32 disint=106 arc=38 bit=1253
+12-01 13:33:12.613 I/ModTest ( 2527): vfx fps 57 slow 0 q 2
+12-01 13:33:14.046 D/AndroidRuntime( 6387): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:14.049 I/AndroidRuntime( 6387): Using default boot image
+12-01 13:33:14.049 I/AndroidRuntime( 6387): Leaving lock profiling enabled
+12-01 13:33:14.197 D/AndroidRuntime( 6387): Calling main entry com.android.commands.input.Input
+12-01 13:33:14.255 D/AndroidRuntime( 6387): Shutting down VM
+12-01 13:33:15.426 D/AndroidRuntime( 6410): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:15.428 I/AndroidRuntime( 6410): Using default boot image
+12-01 13:33:15.428 I/AndroidRuntime( 6410): Leaving lock profiling enabled
+12-01 13:33:15.623 D/AndroidRuntime( 6410): Calling main entry com.android.commands.input.Input
+12-01 13:33:15.680 D/AndroidRuntime( 6410): Shutting down VM
+12-01 13:33:16.705 D/AndroidRuntime( 6434): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:16.710 I/AndroidRuntime( 6434): Using default boot image
+12-01 13:33:16.710 I/AndroidRuntime( 6434): Leaving lock profiling enabled
+12-01 13:33:16.879 D/AndroidRuntime( 6434): Calling main entry com.android.commands.input.Input
+12-01 13:33:16.926 D/AndroidRuntime( 6434): Shutting down VM
+12-01 13:33:17.502 I/ModTest ( 2527): shots live=12 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=56 disint=106 arc=38 bit=1253
+12-01 13:33:17.667 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:33:22.519 I/ModTest ( 2527): shots live=12 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=92 disint=106 arc=38 bit=1253
+12-01 13:33:22.892 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:33:25.855 D/AndroidRuntime( 6484): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:25.868 I/AndroidRuntime( 6484): Using default boot image
+12-01 13:33:25.868 I/AndroidRuntime( 6484): Leaving lock profiling enabled
+12-01 13:33:26.295 D/AndroidRuntime( 6484): Calling main entry com.android.commands.input.Input
+12-01 13:33:26.338 D/AndroidRuntime( 6484): Shutting down VM
+12-01 13:33:27.534 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=106 arc=38 bit=1253
+12-01 13:33:27.935 I/ModTest ( 2527): vfx fps 48 slow 0 q 2
+12-01 13:33:32.556 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=106 arc=38 bit=1253
+12-01 13:33:32.991 I/ModTest ( 2527): vfx fps 53 slow 0 q 2
+12-01 13:33:37.567 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=106 arc=38 bit=1253
+12-01 13:33:38.002 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:33:41.170 D/AndroidRuntime( 6543): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:41.173 I/AndroidRuntime( 6543): Using default boot image
+12-01 13:33:41.173 I/AndroidRuntime( 6543): Leaving lock profiling enabled
+12-01 13:33:41.331 D/AndroidRuntime( 6543): Calling main entry com.android.commands.input.Input
+12-01 13:33:41.374 D/AndroidRuntime( 6543): Shutting down VM
+12-01 13:33:42.299 D/AndroidRuntime( 6570): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:42.309 I/AndroidRuntime( 6570): Using default boot image
+12-01 13:33:42.309 I/AndroidRuntime( 6570): Leaving lock profiling enabled
+12-01 13:33:42.581 I/ModTest ( 2527): shots live=32 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=142 arc=38 bit=1253
+12-01 13:33:42.587 D/AndroidRuntime( 6570): Calling main entry com.android.commands.input.Input
+12-01 13:33:42.637 D/AndroidRuntime( 6570): Shutting down VM
+12-01 13:33:43.043 I/ModTest ( 2527): vfx fps 50 slow 0 q 2
+12-01 13:33:43.744 D/AndroidRuntime( 6594): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:43.750 I/AndroidRuntime( 6594): Using default boot image
+12-01 13:33:43.750 I/AndroidRuntime( 6594): Leaving lock profiling enabled
+12-01 13:33:44.489 D/AndroidRuntime( 6594): Calling main entry com.android.commands.input.Input
+12-01 13:33:44.550 D/AndroidRuntime( 6594): Shutting down VM
+12-01 13:33:47.585 I/ModTest ( 2527): shots live=60 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=238 arc=38 bit=1253
+12-01 13:33:48.501 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:33:52.599 I/ModTest ( 2527): shots live=72 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=346 arc=38 bit=1253
+12-01 13:33:53.391 D/AndroidRuntime( 6641): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:33:53.410 I/AndroidRuntime( 6641): Using default boot image
+12-01 13:33:53.410 I/AndroidRuntime( 6641): Leaving lock profiling enabled
+12-01 13:33:53.713 I/ModTest ( 2527): vfx fps 44 slow 0 q 2
+12-01 13:33:53.879 D/AndroidRuntime( 6641): Calling main entry com.android.commands.input.Input
+12-01 13:33:53.950 D/AndroidRuntime( 6641): Shutting down VM
+12-01 13:33:54.273 I/AndroidRuntime( 6641): NOTE: attach of thread 'Binder:6641_1' failed
+12-01 13:33:57.604 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=38 bit=1253
+12-01 13:33:58.860 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:34:02.614 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=38 bit=1253
+12-01 13:34:03.907 I/ModTest ( 2527): vfx fps 55 slow 0 q 2
+12-01 13:34:07.622 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=38 bit=1253
+12-01 13:34:08.194 D/AndroidRuntime( 6694): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:08.200 I/AndroidRuntime( 6694): Using default boot image
+12-01 13:34:08.203 I/AndroidRuntime( 6694): Leaving lock profiling enabled
+12-01 13:34:08.330 D/AndroidRuntime( 6694): Calling main entry com.android.commands.input.Input
+12-01 13:34:08.356 D/AndroidRuntime( 6694): Shutting down VM
+12-01 13:34:08.942 I/ModTest ( 2527): vfx fps 54 slow 0 q 2
+12-01 13:34:09.226 D/AndroidRuntime( 6714): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:09.230 I/AndroidRuntime( 6714): Using default boot image
+12-01 13:34:09.230 I/AndroidRuntime( 6714): Leaving lock profiling enabled
+12-01 13:34:09.378 D/AndroidRuntime( 6714): Calling main entry com.android.commands.input.Input
+12-01 13:34:09.424 D/AndroidRuntime( 6714): Shutting down VM
+12-01 13:34:11.041 D/AndroidRuntime( 6737): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:11.043 I/AndroidRuntime( 6737): Using default boot image
+12-01 13:34:11.043 I/AndroidRuntime( 6737): Leaving lock profiling enabled
+12-01 13:34:12.114 D/AndroidRuntime( 6737): Calling main entry com.android.commands.input.Input
+12-01 13:34:12.201 D/AndroidRuntime( 6737): Shutting down VM
+12-01 13:34:12.630 I/ModTest ( 2527): shots live=24 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=74 bit=1253
+12-01 13:34:14.063 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:34:17.644 I/ModTest ( 2527): shots live=24 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=122 bit=1253
+12-01 13:34:19.095 I/ModTest ( 2527): vfx fps 42 slow 0 q 2
+12-01 13:34:21.412 D/AndroidRuntime( 6799): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:21.415 I/AndroidRuntime( 6799): Using default boot image
+12-01 13:34:21.415 I/AndroidRuntime( 6799): Leaving lock profiling enabled
+12-01 13:34:21.740 D/AndroidRuntime( 6799): Calling main entry com.android.commands.input.Input
+12-01 13:34:21.772 D/AndroidRuntime( 6799): Shutting down VM
+12-01 13:34:22.652 I/ModTest ( 2527): shots live=24 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:24.214 I/ModTest ( 2527): vfx fps 51 slow 0 q 2
+12-01 13:34:27.657 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:29.273 I/ModTest ( 2527): vfx fps 56 slow 0 q 2
+12-01 13:34:32.661 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:34.329 I/ModTest ( 2527): vfx quality 1
+12-01 13:34:34.329 I/ModTest ( 2527): vfx fps 56 slow 0 q 1
+12-01 13:34:37.676 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=46 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:39.352 D/AndroidRuntime( 6854): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:39.360 I/AndroidRuntime( 6854): Using default boot image
+12-01 13:34:39.360 I/AndroidRuntime( 6854): Leaving lock profiling enabled
+12-01 13:34:39.408 I/ModTest ( 2527): vfx fps 53 slow 0 q 1
+12-01 13:34:39.524 D/AndroidRuntime( 6854): Calling main entry com.android.commands.input.Input
+12-01 13:34:39.557 D/AndroidRuntime( 6854): Shutting down VM
+12-01 13:34:40.860 D/AndroidRuntime( 6883): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:40.862 I/AndroidRuntime( 6883): Using default boot image
+12-01 13:34:40.862 I/AndroidRuntime( 6883): Leaving lock profiling enabled
+12-01 13:34:41.365 D/AndroidRuntime( 6883): Calling main entry com.android.commands.input.Input
+12-01 13:34:41.441 D/AndroidRuntime( 6883): Shutting down VM
+12-01 13:34:41.515 I/AndroidRuntime( 6883): NOTE: attach of thread 'Binder:6883_2' failed
+12-01 13:34:42.450 D/AndroidRuntime( 6908): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:42.456 I/AndroidRuntime( 6908): Using default boot image
+12-01 13:34:42.456 I/AndroidRuntime( 6908): Leaving lock profiling enabled
+12-01 13:34:42.630 D/AndroidRuntime( 6908): Calling main entry com.android.commands.input.Input
+12-01 13:34:42.667 D/AndroidRuntime( 6908): Shutting down VM
+12-01 13:34:42.694 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=58 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:44.445 I/ModTest ( 2527): vfx fps 45 slow 0 q 1
+12-01 13:34:47.705 I/ModTest ( 2527): shots live=12 rail=102 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:49.655 I/ModTest ( 2527): vfx fps 56 slow 0 q 1
+12-01 13:34:51.523 D/AndroidRuntime( 6956): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:34:51.529 I/AndroidRuntime( 6956): Using default boot image
+12-01 13:34:51.529 I/AndroidRuntime( 6956): Leaving lock profiling enabled
+12-01 13:34:51.759 D/AndroidRuntime( 6956): Calling main entry com.android.commands.input.Input
+12-01 13:34:51.784 D/AndroidRuntime( 6956): Shutting down VM
+12-01 13:34:52.719 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:54.719 I/ModTest ( 2527): vfx fps 54 slow 0 q 1
+12-01 13:34:57.729 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:34:59.772 I/ModTest ( 2527): vfx fps 57 slow 0 q 1
+12-01 13:35:02.744 I/ModTest ( 2527): shots live=0 rail=102 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:35:04.825 I/ModTest ( 2527): vfx fps 55 slow 0 q 1
+12-01 13:35:06.744 D/AndroidRuntime( 7022): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:35:06.747 I/AndroidRuntime( 7022): Using default boot image
+12-01 13:35:06.747 I/AndroidRuntime( 7022): Leaving lock profiling enabled
+12-01 13:35:06.886 D/AndroidRuntime( 7022): Calling main entry com.android.commands.input.Input
+12-01 13:35:06.911 D/AndroidRuntime( 7022): Shutting down VM
+12-01 13:35:07.752 I/ModTest ( 2527): shots live=0 rail=114 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:35:08.038 D/AndroidRuntime( 7044): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:35:08.042 I/AndroidRuntime( 7044): Using default boot image
+12-01 13:35:08.042 I/AndroidRuntime( 7044): Leaving lock profiling enabled
+12-01 13:35:08.703 D/AndroidRuntime( 7044): Calling main entry com.android.commands.input.Input
+12-01 13:35:08.734 D/AndroidRuntime( 7044): Shutting down VM
+12-01 13:35:09.707 D/AndroidRuntime( 7067): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:35:09.709 I/AndroidRuntime( 7067): Using default boot image
+12-01 13:35:09.709 I/AndroidRuntime( 7067): Leaving lock profiling enabled
+12-01 13:35:09.867 I/ModTest ( 2527): vfx fps 52 slow 0 q 1
+12-01 13:35:10.400 D/AndroidRuntime( 7067): Calling main entry com.android.commands.input.Input
+12-01 13:35:10.441 D/AndroidRuntime( 7067): Shutting down VM
+12-01 13:35:12.815 I/ModTest ( 2527): shots live=24 rail=138 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:35:14.922 I/ModTest ( 2527): vfx fps 58 slow 0 q 1
+12-01 13:35:17.822 I/ModTest ( 2527): shots live=36 rail=174 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:35:19.317 D/AndroidRuntime( 7108): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-01 13:35:19.320 I/AndroidRuntime( 7108): Using default boot image
+12-01 13:35:19.320 I/AndroidRuntime( 7108): Leaving lock profiling enabled
+12-01 13:35:19.456 D/AndroidRuntime( 7108): Calling main entry com.android.commands.input.Input
+12-01 13:35:19.516 D/AndroidRuntime( 7108): Shutting down VM
+12-01 13:35:19.938 I/ModTest ( 2527): vfx fps 50 slow 0 q 1
+12-01 13:35:22.835 I/ModTest ( 2527): shots live=12 rail=186 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:35:24.989 I/ModTest ( 2527): vfx fps 47 slow 0 q 1
+12-01 13:35:27.846 I/ModTest ( 2527): shots live=0 rail=186 auto=674 flak=574 spines=590 arty=70 blaster=278 lance=116 disint=370 arc=158 bit=1253
+12-01 13:35:30.025 I/ModTest ( 2527): vfx fps 59 slow 0 q 1
+12-01 13:35:32.067 I/ModTest ( 2527): vfx quality 2
