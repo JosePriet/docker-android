@@ -31,8 +31,8 @@ public final class VCCEF {
         ok(ModCcef.hideRadius(4000, 100, 1200) == 0, "a titan's wide view: small ship stays in sight");
         ok(near(ModCcef.screenFar(1200, 1000), 800f) && near(ModCcef.screenFar(600, 1000), 600f), "before 2 kills: kite band within 80% of the visible radius");
         ok(!ModCcef.chase(), "no chase at rest");
-        ok(ModCcef.sweepZone(13, false, false) && ModCcef.sweepZone(16, false, false) && !ModCcef.sweepZone(12, false, false), "zone sweeps in sectors topping L13+");
-        ok(!ModCcef.sweepZone(16, true, false) && !ModCcef.sweepZone(16, false, true), "no sweeps in police-free sectors or pirate havens");
+        ok(ModCcef.sweepZone(20, false, false) && ModCcef.sweepZone(40, false, false) && !ModCcef.sweepZone(19, false, false), "zone sweeps in sectors topping L20+");
+        ok(!ModCcef.sweepZone(28, true, false) && !ModCcef.sweepZone(28, false, true), "no sweeps in police-free sectors or pirate havens");
         ok(near(ModCcef.SWEEP_CHANCE, 0.1f), "1 visit in 10");
         ok(ModCcef.guestFresh(true, 1000, 2500) && !ModCcef.guestFresh(true, 1000, 3001) && !ModCcef.guestFresh(false, 1000, 1500), "co-op guest boost: host chase flag, 2 s fresh");
         System.out.println("VCCEF VALUES-OK (" + n + ")");

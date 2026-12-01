@@ -76,7 +76,7 @@
 
 .field static final SWEEP_MAX_MS:J = 0x2bf20L
 
-.field public static final SWEEP_MIN_TOP:I = 0xd
+.field public static final SWEEP_MIN_TOP:I = 0x14
 
 .field static final SWEEP_RETRY_MS:J = 0x1388L
 
@@ -7471,7 +7471,7 @@
 
     .prologue
     .line 252
-    const/16 v0, 0xd
+    const/16 v0, 0x14
 
     if-lt p0, v0, :cond_a
 

@@ -235,11 +235,11 @@ public final class ModCcef {
     }
 
     // ================================================================== zone sweeps (owner pick 2026-11-30 22:54 UTC)
-    // Spec "hunts ... high-level zones where regular police struggle": in sectors topping at L13+ (no sector tops above
-    // 16; the card's L20 does not exist), 1 visit in 10 a CCEF squad warps in and clears the hostile NPC ships. It never
+    // Spec "hunts ... high-level zones where regular police struggle": in sectors topping at L20+ on the v57 0-40 world
+    // (ModV34.boot rescales every sector band: e.g. Eternity/Orion 28, Delta Node 31, Omicron Prime 34, Highway 37), 1 visit in 10 a CCEF squad warps in and clears the hostile NPC ships. It never
     // hits the player's side. The first player hit on one of its ships turns it into the full hunt (Council notice,
     // lockdown, titan after the 20 s warp-in, the usual clock and rewards). Pirate havens and police-free sectors: none.
-    public static final int SWEEP_MIN_TOP = 13;           // owner pick (card default L20 corrected to the L16 cap: top band 13-16)
+    public static final int SWEEP_MIN_TOP = 20;           // owner pick: L20+ (runtime sector top, after ModV34.boot)
     public static final float SWEEP_CHANCE = 0.1f;        // owner pick: 1 visit in 10
     static final long SWEEP_DELAY_MS = 15000;             // [Claude pick] after entering: the sector's own ships spawn first
     static final long SWEEP_RETRY_MS = 5000;              // [Claude pick] no criminal yet: look again, up to 12 times (1 min)
@@ -247,7 +247,7 @@ public final class ModCcef {
     static final long SWEEP_IDLE_MS = 10000;              // [Claude pick] nothing left to hunt for 10 s: the squad warps out
     static final long SWEEP_MAX_MS = 180000;              // [Claude pick] a sweep never stays longer than 3 min
 
-    /** A sector where CCEF may sweep: top level 13+, police work there (not safe, not a pirate haven). */
+    /** A sector where CCEF may sweep: top level 20+, police work there (not safe, not a pirate haven). */
     public static boolean sweepZone(int sectorTop, boolean safe, boolean lawless) {
         return sectorTop >= SWEEP_MIN_TOP && !safe && !lawless;
     }
