@@ -39,14 +39,14 @@ final class ModWreckData {
     static {
         HULLS.put("albatros", new Hull(new Piece[][] {
             new Piece[] {
-                new Piece(f(0.34082f, 0.10742f, 0.65527f, 0.72852f), f(0.00000f, 0.00000f, 0.31445f, 0.62109f), m("0000001c03fe7ffe7ffe7ffe7ffe7ffe7ff63ffc1ff00fe00ff007e007e00000")),
-                new Piece(f(0.37500f, 0.64746f, 0.64355f, 0.91309f), f(0.31641f, 0.00000f, 0.58496f, 0.26562f), m("000007f81ffc1ffc1ffc1ffe1ffe3ffe3ffe3ffe7ff07fc07e007c0070000000"))},
+                new Piece(f(0.33984f, 0.10352f, 0.65820f, 0.73047f), f(0.00000f, 0.00000f, 0.31836f, 0.62695f), m("0000003c03fe7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff00ff007e007e00000")),
+                new Piece(f(0.37402f, 0.64844f, 0.64453f, 0.91309f), f(0.32031f, 0.00000f, 0.59082f, 0.26465f), m("00800ff81ffc1ffc1ffe1ffe3ffe3ffe3ffe7ffc7fe07fc07e007c0070000000"))},
             new Piece[] {
-                new Piece(f(0.32812f, 0.10449f, 0.66211f, 0.50684f), f(0.00000f, 0.00000f, 0.33398f, 0.80469f), m("00007c007f727fe87fe83ff83ffc1ff00fe00fe00ff00fe007e007e000400000")),
-                new Piece(f(0.33594f, 0.52930f, 0.66504f, 0.91406f), f(0.33594f, 0.00000f, 0.66504f, 0.76953f), m("04200ff01ff81ff81ff81ffc3ffc3ffc7ffe7ffe7ffe7ffe63fe21bc00080000"))},
+                new Piece(f(0.32910f, 0.10352f, 0.66211f, 0.50684f), f(0.00000f, 0.00000f, 0.33301f, 0.80664f), m("00007c007f727ffc7ff83ff83ffc1ff80fe00fe00ff00fe007e007e002400000")),
+                new Piece(f(0.33594f, 0.53027f, 0.66504f, 0.91504f), f(0.33496f, 0.00000f, 0.66406f, 0.76953f), m("04200ff01ff81ff81ff83ffc3ffc3ffc7ffe7ffe7ffe7ffe73fe21fe00080000"))},
             new Piece[] {
-                new Piece(f(0.37598f, 0.08594f, 0.62012f, 0.32812f), f(0.32910f, 0.00000f, 0.57324f, 0.48438f), m("000027b67ffc3ff80ff02fe03ff83ff81ff81ff01ff00ff00db00d2004000000")),
-                new Piece(f(0.33398f, 0.36328f, 0.66113f, 0.72949f), f(0.00000f, 0.00000f, 0.32715f, 0.73242f), m("00000ff81ff87ff07fe27ff6c7fe47fe5ffe7ffc7dfe7ffe6ffc7ffc3ffc0000")),
-                new Piece(f(0.36035f, 0.76562f, 0.62695f, 0.92578f), f(0.57520f, 0.00000f, 0.84180f, 0.32031f), m("00000fe01ff03ff83ff83ffc3ffc3ffc1ffc4ffc4ffc7ffe3ffe3ffe7c060000"))}}, false));
+                new Piece(f(0.37500f, 0.08691f, 0.62207f, 0.32812f), f(0.33105f, 0.00000f, 0.57812f, 0.48242f), m("000077b67ffe3ffc0ff83fe83ff83ff81ff81ff01ff00ff00ff00d2004000000")),
+                new Piece(f(0.33398f, 0.36133f, 0.66309f, 0.73047f), f(0.00000f, 0.00000f, 0.32910f, 0.73828f), m("00000ff81ff87ff27ff27ff647fe47fe7ffe7ffe7ffe7ffe7ffe7ffc3ffc0000")),
+                new Piece(f(0.36133f, 0.76465f, 0.62695f, 0.92773f), f(0.58008f, 0.00000f, 0.84570f, 0.32617f), m("00000ff01ff83ff83ff83ffc3ffc3ffc3ffc4ffc4ffc7ffe7ffe7ffe7c060000"))}}, false));
     }
 }
