@@ -1,0 +1,52 @@
+[5s] install
+[6s] launch fr.testudo.spacecorsair
+[26s] shot launch ok
+[33s] cancel exit prompt
+[41s] shot after_back ok
+[55s] shot steering ok
+[55s] direct: BuyInapp gift
+[72s] tap 'id/txtGift' at 620 926
+[82s] tap 'id/btnGift' at 1253 939
+[86s] shot gift_box_redeemed ok
+[92s] direct: Settings
+[99s] shot settings_v36 ok
+[101s] seekbars on settings: 3
+[136s] shot settings_visual ok
+[136s] EVIDENCE settings: text="Visual quality (effects)" text="Offer lower quality when the game runs slowly" text="Skill cut-in banners" text="Hit-stop and slow motion on big hits (single player)" 
+[151s] Tempest page found=1
+[156s] tap '^(Use|USE)' at 1971 1008
+[176s] shot tempest_flying ok
+[178s] EVIDENCE tempest button: skill view=1
+[196s] shot tempest_tele ok
+[204s] shot tempest_cast1 ok
+[209s] shot tempest_cast2 ok
+[217s] shot tempest_after ok
+[229s] pulled vfx3_skill_tempest: 559357
+[229s] EVIDENCE tempest skill: skill test press tempest_2 skill telegraph Overload Burst skill cast Overload Burst vfx hitstop vfx slowmo 650 
+[241s] pulled vfx3_kills_tempest: 321429
+[250s] Nebula Moth page found=1
+[255s] tap '^(Use|USE)' at 1971 1008
+[276s] shot moth_flying ok
+[278s] EVIDENCE moth button: skill view=1
+[298s] shot moth_tele ok
+[305s] shot moth_cast1 ok
+[311s] shot moth_cast2 ok
+[320s] shot moth_after ok
+[332s] pulled vfx3_skill_moth: 384403
+[332s] EVIDENCE moth skill: skill painted 4 skill telegraph Lock-On Barrage skill cast Lock-On Barrage skill barrage missiles 8 vfx slowmo 450 skill cooldown Lock-On Barrage 
+[345s] pulled vfx3_kills_moth: 340942
+[355s] Leviathan page found=1
+[360s] tap '^(Use|USE)' at 1971 1008
+[379s] shot leviathan_flying ok
+[382s] EVIDENCE leviathan button: skill view=1
+[401s] shot leviathan_tele ok
+[412s] shot leviathan_cast1 ok
+[417s] shot leviathan_cast2 ok
+[426s] shot leviathan_after ok
+[438s] pulled vfx3_skill_leviathan: 503073
+[438s] EVIDENCE leviathan skill: skill cooldown Lock-On Barrage vfx hitstop skill test press leviathan_14 skill telegraph Bulwark Field skill cast Bulwark Field skill cooldown Bulwark Field 
+[450s] pulled vfx3_kills_leviathan: 297117
+[472s] pulled vfx3_deaths_by_class: 353499
+[493s] pulled vfx3_flagship_death: 389870
+[497s] done; errors: 303 lines
+117 frames
