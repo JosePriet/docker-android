@@ -33,3 +33,4 @@ hooks57c_ownedships 2026-11-19: SpaceObjectType.canEquip -> ModV34.ownedShip fir
 hooks58_ccef 2026-11-22: Achievement.escapeCertainDeath (secret CCEF achievement, ordinal 0x6d) + getLocalizedLabel/Desc -> ModCcef.achText (CCEF hunt)
 hooks61_shots 2026-12-01: EnergyLaser.getDrawableObject -> ModShots.laser first, onImpactWithElement -> ModShots.laserHit (v60 weapon shot looks)
 hooks62_laserhit 2026-12-01: EnergyLaser.onImpactWithElement skips the stock red particles when ModShots.laserHit drew the hit
+hooks60_music 2026-11-27: MusicManager.initMusic MediaPlayer.create x7 -> ModSound.music (content packs: music/<raw name>.ogg replaces a track)
