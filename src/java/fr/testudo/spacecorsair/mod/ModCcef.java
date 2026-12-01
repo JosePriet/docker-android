@@ -259,6 +259,7 @@ public final class ModCcef {
     private static boolean criminal(Element e) {
         if (!(e instanceof Ennemis) || e.removed || e.life <= 0 || isCcef(e) || Mod.isDrone(e) || ModAegisDrones.isDrone(e) || ModPolice.isPolice(e)) return false;
         if (e instanceof fr.testudo.spacecorsair.business.ennemis.FixedTourelle || ModCapitals.cap(e) != null) return false;
+        if (e.isMissionObjective || ModSector.factionShip(e)) return false;   // mission targets stay the player's; faction wings are not criminals
         return !ModBoss.isBoss(e) && ModBoss.kindOf(e) < 0;
     }
 
