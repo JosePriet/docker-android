@@ -41,10 +41,10 @@
     .registers 2
 
     .prologue
-    .line 806
+    .line 811
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 810
+    .line 815
     const/16 v0, 0x8
 
     new-array v0, v0, [F

@@ -154,7 +154,11 @@
     .registers 3
 
     .prologue
-    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModShots;->laserHit(Lfr/testudo/spacecorsair/business/projectiles/Projectile;Lfr/testudo/spacecorsair/business/Element;)V
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModShots;->laserHit(Lfr/testudo/spacecorsair/business/projectiles/Projectile;Lfr/testudo/spacecorsair/business/Element;)Z
+    move-result v0
+    if-eqz v0, :mod_laserhit_stock
+    return-void
+    :mod_laserhit_stock
     const/4 v0, 0x1
 
     .line 64

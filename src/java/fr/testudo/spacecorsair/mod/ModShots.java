@@ -101,7 +101,8 @@ public final class ModShots {
         }
     }
 
-    /** Weapon look of a shot, -1 = not ours (Phoenix Lance bolts, alien shots). */
+    /** Weapon look of a shot, -1 = not ours (Phoenix Lance bolts; alien shots are other Projectile classes).
+     *  An EnergyBullet with no mod family is a stock gun (player starter guns, pirates): the stock laser look. */
     static int catOf(Projectile p) {
         if (p == null) return -1;
         if (p instanceof EnergyLaser) return LASER;
@@ -155,9 +156,9 @@ public final class ModShots {
 
     private static Shot track(Projectile p, int cat, boolean muzzle) {
         Shot s = live.get(p);
+        boolean listed = s != null;   // a pooled projectile fired again: same Shot, already in the list
         if (s != null) {
             if (!muzzle) return s;
-            list.remove(s);   // a pooled projectile fired again
         } else if (live.size() >= MAX_LIVE) {
             return null;
         }
@@ -184,7 +185,7 @@ public final class ModShots {
         if (p.sender != null && c == null) { c = new int[1]; count.put(p.sender, c); }
         s.n = c == null ? 0 : c[0]++;
         live.put(p, s);
-        list.add(s);
+        if (!listed) list.add(s);
         if (cat >= 0 && cat < seen.length) seen[cat]++;
         return s;
     }
@@ -198,6 +199,8 @@ public final class ModShots {
     static void spawned(java.util.List<?> toAdd) {
         if (toAdd == null || toAdd.isEmpty()) return;
         try {
+            long t = System.currentTimeMillis();
+            if (t - drawnAt > 500 && list.size() > 100) { prune(t); drawnAt = t; }
             boolean map = mapMode();
             for (int i = 0; i < toAdd.size(); i++) {
                 Object o = toAdd.get(i);
@@ -225,7 +228,8 @@ public final class ModShots {
     /** ModTitan.bullet (EnergyBullet.getDrawableObject) and the EnergyLaser hook: draws the shot, returns ModFx.EMPTY. */
     static Drawable bullet(Projectile p) {
         try {
-            if (p == null || p.removed) return null;
+            if (p == null) return null;
+            if (p.removed) return live.containsKey(p) ? ModFx.EMPTY : null;   // hit this frame: no stock sprite flash
             Shot s = live.get(p);
             if (s == null) {
                 int cat = catOf(p);
@@ -244,14 +248,15 @@ public final class ModShots {
         }
     }
 
-    /** Hook: EnergyLaser.getDrawableObject (hooks60_shots). Null keeps the stock sprite. */
+    /** Hook: EnergyLaser.getDrawableObject (hooks61_shots). Null keeps the stock sprite. */
     public static Drawable laser(Projectile p) {
         return bullet(p);
     }
 
-    /** Hook: EnergyLaser.onImpactWithElement (hooks60_shots), before the stock red particles. */
-    public static void laserHit(Projectile p, Element target) {
-        impact(p, target);
+    /** Hook: EnergyLaser.onImpactWithElement (hooks61_shots), before the stock red particles. */
+    public static boolean laserHit(Projectile p, Element target) {
+        // true = the stock red particles are skipped (hooks62_laserhit); Low quality keeps them
+        return impact(p, target) && quality() != ModVfx.LOW && !mapMode();
     }
 
     /** ModWeapons.onImpact (every EnergyBullet hit): true = drawn here (ModVfx.impact skipped). */
@@ -273,7 +278,7 @@ public final class ModShots {
             if (budgetImpact-- <= 0) return true;
             hit(s, target, x, y);
         } catch (Throwable t) {
-            // stock impact
+            return false;   // the ModVfx impact instead
         }
         return true;
     }
@@ -858,6 +863,25 @@ public final class ModShots {
     private static int budgetMuzzle = 24, budgetImpact = 24, budgetTrail = 40, budgetLight = 2;
     private static long lastLog;
 
+    private static long drawnAt;
+
+    /** Retire shots whose projectile is gone (pooled objects are re-tracked by spawned). From draw, and from spawned
+     *  when draw has not run for a while (player dead or docked: the per-frame draw hangs off the player's ship). */
+    private static void prune(long now) {
+        for (int i = list.size() - 1; i >= 0; i--) {
+            Shot s = list.get(i);
+            if (s.p != null && !s.p.removed && now - s.t0 < 10000 && live.get(s.p) == s) continue;
+            if (!s.hit && quality() != ModVfx.LOW && (s.cat == RAIL || s.cat == LASER || s.cat == LANCE)) endLine(s, s.lx, s.ly);
+            if (s.p != null && live.get(s.p) == s) live.remove(s.p);
+            int last = list.size() - 1;   // swap-remove: order does not matter
+            list.set(i, list.get(last));
+            list.remove(last);
+            s.p = null;
+            s.sender = null;
+            if (spare.size() < 200) spare.add(s);
+        }
+    }
+
     /** Once per frame from ModWeapons.drawArcs (ModCaps.drawOver): fading lines, emitters, beams, charge glows, cleanup. */
     static void draw(long j) {
         long now = System.currentTimeMillis();
@@ -866,17 +890,8 @@ public final class ModShots {
             budgetImpact = 24;
             budgetTrail = 40;
             budgetLight = 2;
-            // retire shots whose projectile is gone (pooled objects are re-tracked by spawned)
-            for (int i = list.size() - 1; i >= 0; i--) {
-                Shot s = list.get(i);
-                if (s.p != null && !s.p.removed && now - s.t0 < 10000 && live.get(s.p) == s) continue;
-                if (!s.hit && quality() != ModVfx.LOW && (s.cat == RAIL || s.cat == LASER || s.cat == LANCE)) endLine(s, s.lx, s.ly);
-                if (live.get(s.p) == s) live.remove(s.p);
-                list.remove(i);
-                s.p = null;
-                s.sender = null;
-                if (spare.size() < 200) spare.add(s);
-            }
+            prune(now);
+            drawnAt = now;
             if (mapMode()) return;
             for (int i = 0; i < GN; i++) {
                 if (gLife[i] <= 0) continue;
@@ -988,5 +1003,7 @@ public final class ModShots {
         for (int i = 0; i < EN; i++) { eLife[i] = 0; eOn[i] = null; }
         guns.clear();
         lastHit.clear();
+        beamTmp.clear();
+        beamDone.clear();
     }
 }
