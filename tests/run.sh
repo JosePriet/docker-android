@@ -600,7 +600,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     # aim stick held up-right of its centre: the skill button (big hulls) sits on the stick's lower half
     fire() { a shell input motionevent DOWN 1990 790; sleep 0.2; a shell input motionevent MOVE 1990 720; sleep 0.2; a shell input motionevent MOVE 1992 640; sleep $1; a shell input motionevent UP 1992 640; }
     kill_all() { put corsair_kill 1; sleep 3; a shell "rm -f $T/corsair_kill"; sleep 1; }
-    ev_shots() { log "EVIDENCE $1: $(grep -E "ModTest.*shots" $LG | tail -1 | sed 's/^.*): //')"; }
+    ev_shots() { log "EVIDENCE $1: $(grep -E "ModTest.*shots" $LG | tail -1 | sed 's/^.*): //') | player flak bursts=$(grep -c "player flak burst" $LG)"; }
     sleep 15; need start; a shell input keyevent KEYCODE_BACK; sleep 3; noexit
     put corsair_ccef_god 1; put corsair_vfx_q 2; sleep 3; shot shots_start
     # invincible targets (",inv"): every shot lands, nothing dies, no wrecks, loot or level-up text in the videos
@@ -621,6 +621,10 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
         log "EVIDENCE refit: $(grep -E "ModTest.*v38refit" $LG | tail -1 | sed 's/^.*): //')"
         targets large
         for W in $WEAPONS; do clip ${W%%:*} large_${W#*:} 8; done
+        # v60b: Medium visual quality keeps the bigger impacts and the rail lingering trail (reduced)
+        put corsair_vfx_q 1; sleep 2
+        clip modArtillery medq_large_artillery 8; clip modRailgun medq_large_rail 8
+        put corsair_vfx_q 2
       fi
     else
       # enemy flagships at 29% hull turn on the player; the player holds fire so only their shots are on screen
