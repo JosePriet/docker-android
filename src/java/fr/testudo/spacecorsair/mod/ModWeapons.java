@@ -261,7 +261,7 @@ public final class ModWeapons {
             b.b = col[2];
             b.a = 1.0f;
             b.lifeTimeInMilli = (long) (b.lifeTimeInMilli * STAT[f][4]);
-            ModFx.part("fx_core", b.position.x, b.position.y, 0, 0, 120, 30, f == ARTY ? 120 : f == RAIL ? 90 : 50, COLOR[f][0], COLOR[f][1], COLOR[f][2], 0.9f, true, true);
+            // v60: the muzzle effect is ModShots.spawned's (per weapon look)
         } catch (Throwable t) {
             return;
         }
@@ -343,8 +343,10 @@ public final class ModWeapons {
             if (ModLance.onImpact(b, target)) return;   // v43a-17 Phoenix Lance (no family)
             if (ModEnemyGuns.lanceRepeat(b, target)) return;   // audit F3: a Helion flagship lance passing through
             int f = familyOf(b);
-            if (f < 0 || target == null) return;
-            ModVfx.impact(b, target, f);   // visual upgrade: sparks, flash, impact art (wrapped)
+            if (target == null) return;
+            boolean drawn = ModShots.impact(b, target);   // v60: impact per weapon look (stock bullets too)
+            if (f < 0) return;
+            if (!drawn) ModVfx.impact(b, target, f);   // visual upgrade: sparks, flash, impact art (wrapped)
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             float[] c = COLOR[f];
             boolean mine = b.sender == ps;          // v33: flagship batteries fire the families too: no splash/chains on the player's side
@@ -428,6 +430,13 @@ public final class ModWeapons {
     }
 
     /** v43a-15: enemy disintegrator ramp 0..1 (ModEnemyGuns Varn bolts thicken with it). */
+    /** v60: the player's disintegrator ramp 0..1 (ModShots beam width / colour), draining like the damage bonus. */
+    static float playerRamp() {
+        long gap = rampLast == 0 ? Long.MAX_VALUE : System.currentTimeMillis() - rampLast;
+        if (gap <= 1000) return rampLevel;
+        return Math.max(0.0f, rampLevel - (gap - 1000) / 3000.0f);
+    }
+
     static float enemyRamp() {
         long now = System.currentTimeMillis();
         if (rampTargetE == null || now - rampLastE > 1000) return 0;
@@ -442,6 +451,7 @@ public final class ModWeapons {
 
     /** Per frame from ModCaps.drawOver: lightning arcs. */
     static void drawArcs(long j) {
+        ModShots.draw(j);   // v60: fading shot lines, beams, emitters, charge glows
         for (int k = 0; k < 8; k++) {
             int i = k * 6;
             if (arcs[i + 4] <= 0) continue;

@@ -403,7 +403,8 @@ public class ModPolice {
             policeGuns(toAdd);
         } finally {
             ModEnemyGuns.swap(toAdd);   // v43a-15: every other faction ship + signatures (after the police swap)
-            ModVfx.spawned(toAdd);   // visual upgrade: muzzle flashes (wrapped)
+            ModShots.spawned(toAdd);   // v60: shot tracking + muzzle per weapon look (wrapped)
+            ModVfx.spawned(toAdd);   // visual upgrade: muzzle flashes (wrapped; skips ModShots' shots)
             ModLan.added(toAdd);   // v49: the LAN guest mirrors its shots to the host
         }
     }

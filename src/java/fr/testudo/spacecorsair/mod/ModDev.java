@@ -305,7 +305,8 @@ public final class ModDev {
                     if (a.length > 1 && a[1].equals("elite")) e.setElite();
                     e.position.set(-420 + i * 300 + (spawnN % 3) * 280, -560 - (spawnN % 2) * 180).applyRotatation(Math.toRadians(ps.spin)).add(ps.position);
                     e.updateSapCoords();
-                    e.setIaDisabled();
+                    if (!v.contains(",ai")) e.setIaDisabled();   // v60: ",ai" leaves the AI on (stock lasers + missiles in the shot videos)
+                    if (v.contains(",inv")) e.invincible = true;   // v60: a target that soaks every shot (no wrecks or loot in the videos)
                     e.addToCurrentLevel();
                 }
             }

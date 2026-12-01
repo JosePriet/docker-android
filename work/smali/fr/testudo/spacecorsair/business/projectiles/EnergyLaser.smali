@@ -78,6 +78,11 @@
     .registers 2
 
     .prologue
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShots;->laser(Lfr/testudo/spacecorsair/business/projectiles/Projectile;)Lfr/testudo/spacecorsair/display/Drawable;
+    move-result-object v0
+    if-eqz v0, :mod_shots_stock
+    return-object v0
+    :mod_shots_stock
     .line 38
     sget-object v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyLaser;->drawable:Lfr/testudo/spacecorsair/display/Drawable;
 
@@ -149,6 +154,11 @@
     .registers 3
 
     .prologue
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModShots;->laserHit(Lfr/testudo/spacecorsair/business/projectiles/Projectile;Lfr/testudo/spacecorsair/business/Element;)Z
+    move-result v0
+    if-eqz v0, :mod_laserhit_stock
+    return-void
+    :mod_laserhit_stock
     const/4 v0, 0x1
 
     .line 64
