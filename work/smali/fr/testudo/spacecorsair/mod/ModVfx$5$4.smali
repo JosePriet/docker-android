@@ -1,4 +1,4 @@
-.class Lfr/testudo/spacecorsair/mod/ModVfx$3$4;
+.class Lfr/testudo/spacecorsair/mod/ModVfx$5$4;
 .super Ljava/lang/Object;
 .source "ModVfx.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModVfx$3;->run()V
+    value = Lfr/testudo/spacecorsair/mod/ModVfx$5;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModVfx$3;
+.field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModVfx$5;
 
 .field final synthetic val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -26,7 +26,7 @@
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModVfx$3;Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModVfx$5;Ljava/util/concurrent/atomic/AtomicBoolean;Z)V
     .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -35,12 +35,12 @@
     .end annotation
 
     .prologue
-    .line 265
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$4;->this$0:Lfr/testudo/spacecorsair/mod/ModVfx$3;
+    .line 285
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->this$0:Lfr/testudo/spacecorsair/mod/ModVfx$5;
 
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$4;->val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
 
-    iput-boolean p3, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$4;->val$resume:Z
+    iput-boolean p3, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->val$resume:Z
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -53,8 +53,8 @@
     .registers 5
 
     .prologue
-    .line 266
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$4;->val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
+    .line 286
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
 
@@ -66,7 +66,7 @@
 
     if-eqz v0, :cond_f
 
-    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$4;->val$resume:Z
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->val$resume:Z
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModVfx;->done(Z)V
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModVfx;->access$000(Z)V

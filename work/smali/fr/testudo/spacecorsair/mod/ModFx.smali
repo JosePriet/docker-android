@@ -233,7 +233,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->at:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 283
+    .line 285
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
@@ -246,7 +246,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->lb:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 319
+    .line 321
     const/16 v0, 0x17
 
     new-array v0, v0, [Ljava/lang/String;
@@ -385,12 +385,12 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->TEXTURES:[Ljava/lang/String;
 
-    .line 330
+    .line 332
     new-array v0, v4, [Ljava/lang/String;
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->ptex:[Ljava/lang/String;
 
-    .line 331
+    .line 333
     new-array v0, v4, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->px:[F
@@ -407,7 +407,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pvy:[F
 
-    .line 332
+    .line 334
     new-array v0, v4, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->plife:[F
@@ -424,7 +424,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->ps1:[F
 
-    .line 333
+    .line 335
     new-array v0, v4, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pr:[F
@@ -441,7 +441,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pa:[F
 
-    .line 334
+    .line 336
     new-array v0, v4, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->prot:[F
@@ -458,7 +458,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pstretch:[F
 
-    .line 335
+    .line 337
     new-array v0, v4, [Z
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->padd:[Z
@@ -467,7 +467,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pover:[Z
 
-    .line 377
+    .line 379
     new-array v0, v5, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->bx:[F
@@ -484,7 +484,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->brot:[F
 
-    .line 378
+    .line 380
     new-array v0, v5, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->bage:[F
@@ -505,7 +505,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->bb:[F
 
-    .line 462
+    .line 464
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
@@ -595,10 +595,10 @@
     .prologue
     const/16 v2, 0x800
 
-    .line 304
+    .line 306
     float-to-int v1, p1
 
-    .line 305
+    .line 307
     if-ltz v1, :cond_7
 
     if-lt v1, v2, :cond_12
@@ -612,12 +612,12 @@
 
     invoke-direct {v0, v1, p0}, Lfr/testudo/spacecorsair/display/Drawable;-><init>(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/display/Texture;)V
 
-    .line 315
+    .line 317
     :cond_11
     :goto_11
     return-object v0
 
-    .line 306
+    .line 308
     :cond_12
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->arrows:[Lfr/testudo/spacecorsair/display/Drawable;
 
@@ -627,25 +627,25 @@
 
     if-eq v0, p0, :cond_20
 
-    .line 307
+    .line 309
     :cond_1a
     new-array v0, v2, [Lfr/testudo/spacecorsair/display/Drawable;
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->arrows:[Lfr/testudo/spacecorsair/display/Drawable;
 
-    .line 308
+    .line 310
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModFx;->arrowTex:Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 310
+    .line 312
     :cond_20
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->arrows:[Lfr/testudo/spacecorsair/display/Drawable;
 
     aget-object v0, v0, v1
 
-    .line 311
+    .line 313
     if-nez v0, :cond_11
 
-    .line 312
+    .line 314
     new-instance v0, Lfr/testudo/spacecorsair/display/Drawable;
 
     new-instance v2, Lfr/testudo/spacecorsair/engine/Vector2;
@@ -654,7 +654,7 @@
 
     invoke-direct {v0, v2, p0}, Lfr/testudo/spacecorsair/display/Drawable;-><init>(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/display/Texture;)V
 
-    .line 313
+    .line 315
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModFx;->arrows:[Lfr/testudo/spacecorsair/display/Drawable;
 
     aput-object v0, v2, v1
@@ -666,7 +666,7 @@
     .registers 13
 
     .prologue
-    .line 386
+    .line 388
     const-string v0, "vfx_explosion_sheet"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFx;->tex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
@@ -675,11 +675,11 @@
 
     if-nez v0, :cond_9
 
-    .line 390
+    .line 392
     :goto_8
     return-void
 
-    .line 387
+    .line 389
     :cond_9
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->booms:I
 
@@ -693,7 +693,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModFx;->booms:I
 
-    .line 388
+    .line 390
     :goto_15
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->bx:[F
 
@@ -721,7 +721,7 @@
 
     aput v2, v1, v0
 
-    .line 389
+    .line 391
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->bage:[F
 
     const/4 v2, 0x0
@@ -752,7 +752,7 @@
 
     goto :goto_8
 
-    .line 387
+    .line 389
     :cond_4c
     invoke-static {}, Ljava/lang/Math;->random()D
 
@@ -810,13 +810,13 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 457
+    .line 459
     sput v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
-    .line 458
+    .line 460
     sput v0, Lfr/testudo/spacecorsair/mod/ModFx;->booms:I
 
-    .line 459
+    .line 461
     return-void
 .end method
 
@@ -824,7 +824,7 @@
     .registers 4
 
     .prologue
-    .line 424
+    .line 426
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->ptex:[Ljava/lang/String;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->ptex:[Ljava/lang/String;
@@ -865,7 +865,7 @@
 
     aput v1, v0, p1
 
-    .line 425
+    .line 427
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->plife:[F
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->plife:[F
@@ -898,7 +898,7 @@
 
     aput v1, v0, p1
 
-    .line 426
+    .line 428
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pr:[F
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->pr:[F
@@ -931,7 +931,7 @@
 
     aput v1, v0, p1
 
-    .line 427
+    .line 429
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->prot:[F
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->prot:[F
@@ -964,7 +964,7 @@
 
     aput v1, v0, p1
 
-    .line 428
+    .line 430
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->padd:[Z
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->padd:[Z
@@ -981,7 +981,7 @@
 
     aput-boolean v1, v0, p1
 
-    .line 429
+    .line 431
     return-void
 .end method
 
@@ -989,7 +989,7 @@
     .registers 15
 
     .prologue
-    .line 433
+    .line 435
     if-nez p0, :cond_f
 
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
@@ -1006,11 +1006,11 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/engine/RenderQueue;->addToWaitingQueue(Lfr/testudo/spacecorsair/engine/Vector2;ZLfr/testudo/spacecorsair/display/Drawable;F)V
 
-    .line 434
+    .line 436
     :cond_f
     if-eqz p0, :cond_56
 
-    .line 435
+    .line 437
     const/4 v0, 0x0
 
     move v13, v0
@@ -1020,7 +1020,7 @@
 
     if-ge v13, v0, :cond_56
 
-    .line 436
+    .line 438
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->bage:[F
 
     aget v0, v0, v13
@@ -1031,7 +1031,7 @@
 
     div-float/2addr v0, v1
 
-    .line 437
+    .line 439
     const/16 v1, 0x3f
 
     const/high16 v2, 0x42800000    # 64.0f
@@ -1044,7 +1044,7 @@
 
     move-result v3
 
-    .line 438
+    .line 440
     const-string v0, "vfx_explosion_sheet"
 
     const/16 v1, 0x8
@@ -1085,14 +1085,14 @@
 
     invoke-static/range {v0 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->flip(Ljava/lang/String;IIIFFFFFFFFZ)V
 
-    .line 435
+    .line 437
     add-int/lit8 v0, v13, 0x1
 
     move v13, v0
 
     goto :goto_13
 
-    .line 441
+    .line 443
     :cond_56
     const/4 v0, 0x0
 
@@ -1103,14 +1103,14 @@
 
     if-ge v11, v0, :cond_13a
 
-    .line 442
+    .line 444
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pover:[Z
 
     aget-boolean v0, v0, v11
 
     if-eq v0, p0, :cond_66
 
-    .line 441
+    .line 443
     :goto_62
     add-int/lit8 v0, v11, 0x1
 
@@ -1118,7 +1118,7 @@
 
     goto :goto_58
 
-    .line 443
+    .line 445
     :cond_66
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pmax:[F
 
@@ -1156,7 +1156,7 @@
 
     move-result v0
 
-    .line 444
+    .line 446
     :goto_86
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->ps0:[F
 
@@ -1176,7 +1176,7 @@
 
     add-float v3, v1, v2
 
-    .line 445
+    .line 447
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->pa:[F
 
     aget v1, v1, v11
@@ -1194,7 +1194,7 @@
     :goto_a5
     mul-float v9, v1, v0
 
-    .line 446
+    .line 448
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pstretch:[F
 
     aget v0, v0, v11
@@ -1205,7 +1205,7 @@
 
     if-lez v0, :cond_114
 
-    .line 447
+    .line 449
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pvx:[F
 
     aget v0, v0, v11
@@ -1236,7 +1236,7 @@
 
     double-to-float v4, v0
 
-    .line 448
+    .line 450
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pvy:[F
 
     aget v0, v0, v11
@@ -1263,7 +1263,7 @@
 
     sub-float v5, v0, v1
 
-    .line 449
+    .line 451
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->ptex:[Ljava/lang/String;
 
     aget-object v0, v0, v11
@@ -1304,13 +1304,13 @@
 
     goto/16 :goto_62
 
-    .line 443
+    .line 445
     :cond_107
     const/high16 v0, 0x3f800000    # 1.0f
 
     goto/16 :goto_86
 
-    .line 445
+    .line 447
     :cond_10b
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -1322,7 +1322,7 @@
 
     goto :goto_a5
 
-    .line 451
+    .line 453
     :cond_114
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->ptex:[Ljava/lang/String;
 
@@ -1362,7 +1362,7 @@
 
     goto/16 :goto_62
 
-    .line 454
+    .line 456
     :cond_13a
     return-void
 .end method
@@ -1721,7 +1721,7 @@
     .registers 3
 
     .prologue
-    .line 370
+    .line 372
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pdrag:[F
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModFx;->last:I
@@ -1735,7 +1735,7 @@
     .registers 4
 
     .prologue
-    .line 372
+    .line 374
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->prot:[F
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModFx;->last:I
@@ -1755,7 +1755,7 @@
     .registers 3
 
     .prologue
-    .line 371
+    .line 373
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pstretch:[F
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModFx;->last:I
@@ -1769,16 +1769,16 @@
     .registers 16
 
     .prologue
-    .line 287
+    .line 289
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
 
     if-gtz v0, :cond_5
 
-    .line 292
+    .line 294
     :goto_4
     return-void
 
-    .line 288
+    .line 290
     :cond_5
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
 
@@ -1786,17 +1786,17 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
 
-    .line 289
+    .line 291
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->la:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {v0, p0, p1}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 290
+    .line 292
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->lb:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {v0, p2, p3}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 291
+    .line 293
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->renderQueue:Lfr/testudo/spacecorsair/engine/RenderQueue;
@@ -1824,7 +1824,7 @@
     .registers 9
 
     .prologue
-    .line 466
+    .line 468
     invoke-virtual {p4, p2, p3}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-result-object v0
@@ -1841,7 +1841,7 @@
 
     invoke-virtual {v0, p0}, Lfr/testudo/spacecorsair/engine/Vector2;->add(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 467
+    .line 469
     return-object p4
 .end method
 
@@ -1849,18 +1849,18 @@
     .registers 22
 
     .prologue
-    .line 344
+    .line 346
     const/4 v0, 0x0
 
     cmpl-float v0, p5, v0
 
     if-gtz v0, :cond_6
 
-    .line 365
+    .line 367
     :goto_5
     return-void
 
-    .line 346
+    .line 348
     :cond_6
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
@@ -1868,20 +1868,20 @@
 
     if-ge v0, v1, :cond_79
 
-    .line 347
+    .line 349
     sget v2, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
     add-int/lit8 v0, v2, 0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
-    .line 357
+    .line 359
     :cond_12
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->ptex:[Ljava/lang/String;
 
     aput-object p0, v0, v2
 
-    .line 358
+    .line 360
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->px:[F
 
     aput p1, v0, v2
@@ -1898,7 +1898,7 @@
 
     aput p4, v0, v2
 
-    .line 359
+    .line 361
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->plife:[F
 
     aput p5, v0, v2
@@ -1915,7 +1915,7 @@
 
     aput p7, v0, v2
 
-    .line 360
+    .line 362
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pr:[F
 
     aput p8, v0, v2
@@ -1932,7 +1932,7 @@
 
     aput p11, v0, v2
 
-    .line 361
+    .line 363
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->prot:[F
 
     invoke-static {}, Ljava/lang/Math;->random()D
@@ -1965,7 +1965,7 @@
 
     aput v1, v0, v2
 
-    .line 362
+    .line 364
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pdrag:[F
 
     const/4 v1, 0x0
@@ -1978,7 +1978,7 @@
 
     aput v1, v0, v2
 
-    .line 363
+    .line 365
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->padd:[Z
 
     aput-boolean p12, v0, v2
@@ -1987,19 +1987,19 @@
 
     aput-boolean p13, v0, v2
 
-    .line 364
+    .line 366
     sput v2, Lfr/testudo/spacecorsair/mod/ModFx;->last:I
 
     goto :goto_5
 
-    .line 350
+    .line 352
     :cond_79
     const/4 v2, 0x0
 
-    .line 351
+    .line 353
     const v1, 0x7f7fffff    # Float.MAX_VALUE
 
-    .line 352
+    .line 354
     const/4 v3, 0x0
 
     :goto_7e
@@ -2007,7 +2007,7 @@
 
     if-ge v3, v0, :cond_12
 
-    .line 353
+    .line 355
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pmax:[F
 
     aget v0, v0, v3
@@ -2028,7 +2028,7 @@
 
     div-float/2addr v0, v4
 
-    .line 354
+    .line 356
     :goto_94
     cmpg-float v4, v0, v1
 
@@ -2036,7 +2036,7 @@
 
     move v2, v3
 
-    .line 352
+    .line 354
     :goto_99
     add-int/lit8 v3, v3, 0x1
 
@@ -2044,7 +2044,7 @@
 
     goto :goto_7e
 
-    .line 353
+    .line 355
     :cond_9d
     const/4 v0, 0x0
 
@@ -2060,23 +2060,23 @@
     .registers 22
 
     .prologue
-    .line 267
+    .line 269
     iput p3, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->w:F
 
-    .line 268
+    .line 270
     iput p4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->h:F
 
-    .line 269
+    .line 271
     move/from16 v0, p10
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->additive:Z
 
-    .line 270
+    .line 272
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModFx;->at:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {v1, p1, p2}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 271
+    .line 273
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->renderQueue:Lfr/testudo/spacecorsair/engine/RenderQueue;
@@ -2107,7 +2107,7 @@
 
     invoke-virtual/range {v1 .. v10}, Lfr/testudo/spacecorsair/engine/RenderQueue;->addToWaitingQueue(Lfr/testudo/spacecorsair/engine/Vector2;ZLfr/testudo/spacecorsair/display/Drawable;FZFFFF)V
 
-    .line 272
+    .line 274
     return-void
 .end method
 
@@ -2133,7 +2133,7 @@
     .registers 4
 
     .prologue
-    .line 471
+    .line 473
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v0
@@ -2437,12 +2437,12 @@
     .registers 22
 
     .prologue
-    .line 276
+    .line 278
     sub-float v0, p3, p1
 
     sub-float v1, p4, p2
 
-    .line 277
+    .line 279
     mul-float v2, v0, v0
 
     mul-float v3, v1, v1
@@ -2457,18 +2457,18 @@
 
     double-to-float v4, v2
 
-    .line 278
+    .line 280
     const/high16 v2, 0x3f800000    # 1.0f
 
     cmpg-float v2, v4, v2
 
     if-gez v2, :cond_16
 
-    .line 281
+    .line 283
     :goto_15
     return-void
 
-    .line 279
+    .line 281
     :cond_16
     float-to-double v2, v1
 
@@ -2488,7 +2488,7 @@
 
     sub-float v5, v0, v1
 
-    .line 280
+    .line 282
     add-float v0, p1, p3
 
     const/high16 v1, 0x40000000    # 2.0f
@@ -2524,47 +2524,56 @@
     .registers 6
 
     .prologue
+    const/4 v0, 0x0
+
     .line 257
+    const v1, 0x3c23d70a    # 0.01f
+
+    cmpg-float v1, p1, v1
+
+    if-lez v1, :cond_c
+
+    sget v1, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
+
+    if-gtz v1, :cond_d
+
+    .line 265
+    :cond_c
+    :goto_c
+    return-object v0
+
+    .line 258
+    :cond_d
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModFx;->tex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
 
     move-result-object v1
 
-    .line 258
-    if-eqz v1, :cond_11
-
-    const v0, 0x3c23d70a    # 0.01f
-
-    cmpg-float v0, p1, v0
-
-    if-lez v0, :cond_11
-
-    sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
-
-    if-gtz v0, :cond_13
-
-    :cond_11
-    const/4 v0, 0x0
-
-    .line 263
-    :goto_12
-    return-object v0
-
     .line 259
-    :cond_13
+    if-nez v1, :cond_17
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModArt;->ready(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
+
+    move-result-object v1
+
+    .line 260
+    :cond_17
+    if-eqz v1, :cond_c
+
+    .line 261
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
 
     add-int/lit8 v0, v0, -0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
 
-    .line 260
+    .line 262
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->RING:[Lfr/testudo/spacecorsair/mod/ModFx$Sprite;
 
     sget v2, Lfr/testudo/spacecorsair/mod/ModFx;->ringPos:I
 
     aget-object v0, v0, v2
 
-    .line 261
+    .line 263
     sget v2, Lfr/testudo/spacecorsair/mod/ModFx;->ringPos:I
 
     add-int/lit8 v2, v2, 0x1
@@ -2577,17 +2586,17 @@
 
     sput v2, Lfr/testudo/spacecorsair/mod/ModFx;->ringPos:I
 
-    .line 262
+    .line 264
     iput-object v1, v0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
-    goto :goto_12
+    goto :goto_c
 .end method
 
 .method static tex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
     .registers 2
 
     .prologue
-    .line 325
+    .line 327
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModArt;->texture(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
 
     move-result-object v0
@@ -2603,7 +2612,7 @@
 
     const/4 v6, 0x0
 
-    .line 394
+    .line 396
     long-to-float v0, p0
 
     const/high16 v2, 0x447a0000    # 1000.0f
@@ -2612,13 +2621,13 @@
 
     move v0, v1
 
-    .line 395
+    .line 397
     :goto_8
     sget v3, Lfr/testudo/spacecorsair/mod/ModFx;->booms:I
 
     if-ge v0, v3, :cond_85
 
-    .line 396
+    .line 398
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->bage:[F
 
     aget v4, v3, v0
@@ -2629,7 +2638,7 @@
 
     aput v4, v3, v0
 
-    .line 397
+    .line 399
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->bage:[F
 
     aget v3, v3, v0
@@ -2642,14 +2651,14 @@
 
     if-ltz v3, :cond_82
 
-    .line 398
+    .line 400
     sget v3, Lfr/testudo/spacecorsair/mod/ModFx;->booms:I
 
     add-int/lit8 v3, v3, -0x1
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModFx;->booms:I
 
-    .line 399
+    .line 401
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->bx:[F
 
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModFx;->bx:[F
@@ -2700,7 +2709,7 @@
 
     aput v4, v3, v0
 
-    .line 400
+    .line 402
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->bdur:[F
 
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModFx;->bdur:[F
@@ -2741,23 +2750,23 @@
 
     aput v4, v3, v0
 
-    .line 401
+    .line 403
     add-int/lit8 v0, v0, -0x1
 
-    .line 395
+    .line 397
     :cond_82
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_8
 
-    .line 404
+    .line 406
     :cond_85
     :goto_85
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
     if-ge v1, v0, :cond_f0
 
-    .line 405
+    .line 407
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->plife:[F
 
     aget v3, v0, v1
@@ -2768,7 +2777,7 @@
 
     aput v3, v0, v1
 
-    .line 406
+    .line 408
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->plife:[F
 
     aget v0, v0, v1
@@ -2777,28 +2786,28 @@
 
     if-gtz v0, :cond_a9
 
-    .line 407
+    .line 409
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
     add-int/lit8 v0, v0, -0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
-    .line 408
+    .line 410
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->live:I
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModFx;->copy(II)V
 
-    .line 409
+    .line 411
     add-int/lit8 v1, v1, -0x1
 
-    .line 404
+    .line 406
     :goto_a6
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_85
 
-    .line 412
+    .line 414
     :cond_a9
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->pdrag:[F
 
@@ -2808,7 +2817,7 @@
 
     if-lez v0, :cond_cb
 
-    .line 413
+    .line 415
     const/high16 v0, 0x3f800000    # 1.0f
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->pdrag:[F
@@ -2823,7 +2832,7 @@
 
     move-result v0
 
-    .line 414
+    .line 416
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->pvx:[F
 
     aget v4, v3, v1
@@ -2832,7 +2841,7 @@
 
     aput v4, v3, v1
 
-    .line 415
+    .line 417
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFx;->pvy:[F
 
     aget v4, v3, v1
@@ -2841,7 +2850,7 @@
 
     aput v0, v3, v1
 
-    .line 417
+    .line 419
     :cond_cb
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->px:[F
 
@@ -2857,7 +2866,7 @@
 
     aput v3, v0, v1
 
-    .line 418
+    .line 420
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->py:[F
 
     aget v3, v0, v1
@@ -2872,7 +2881,7 @@
 
     aput v3, v0, v1
 
-    .line 419
+    .line 421
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->prot:[F
 
     aget v3, v0, v1
@@ -2889,7 +2898,7 @@
 
     goto :goto_a6
 
-    .line 421
+    .line 423
     :cond_f0
     return-void
 .end method

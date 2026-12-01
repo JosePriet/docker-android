@@ -40,8 +40,9 @@ public final class ModVfx {
     private ModVfx() {}
 
     public static final int LOW = 0, MEDIUM = 1, HIGH = 2;
-    /** Owner decision pending (2026-11-27): show the slow-frame prompt in multiplayer without pausing. */
-    public static boolean MP_PROMPT = false;
+    /** Owner's lean (2026-11-27), switched on 2026-11-30 pending a final yes: in multiplayer the slow-frame prompt shows
+     *  without pausing (a pause cannot freeze the other player). false = no prompt in a linked game. */
+    public static boolean MP_PROMPT = true;
     static final float SLOW_FPS = 30.0f;   // the game loop aims at 60 (16 ms frames)
     static final long SLOW_MS = 10000;     // owner: over 10 s of sustained slow frames
     static final float FAINT = 0.55f;      // stage 4 = a fainter stage 5 (owner rule)
@@ -119,6 +120,23 @@ public final class ModVfx {
             public void onCheckedChanged(CompoundButton b, boolean v) { setAsk(v); }
         });
         box.addView(c);
+        // v59 items 5 and 8 (proposal: cut-ins skippable with a setting; hit-stop / slow-mo single player only)
+        CheckBox cut = new CheckBox(a);
+        cut.setText(ModLang.tr("Skill cut-in banners"));
+        cut.setTextColor(Color.WHITE);
+        cut.setChecked(ModSkill.cutIns());
+        cut.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean v) { ModSkill.setCutIns(v); }
+        });
+        box.addView(cut);
+        CheckBox tm = new CheckBox(a);
+        tm.setText(ModLang.tr("Hit-stop and slow motion on big hits (single player)"));
+        tm.setTextColor(Color.WHITE);
+        tm.setChecked(timeFx());
+        tm.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(CompoundButton b, boolean v) { setTimeFx(v); }
+        });
+        box.addView(tm);
         return box;
     }
 
@@ -148,7 +166,7 @@ public final class ModVfx {
         if (best == null) { ModDev.ev("vfx", "boom preview: none"); return; }
         fr.testudo.spacecorsair.display.Drawable d = best.getDrawableObject();
         budgetDeath = Math.max(budgetDeath, 1);
-        death(best, d == null ? 300 : ModLive.sizeOf(d));
+        death(best, d == null ? 300 : ModLive.sizeOf(d), ModWreck.sizeClass(best));
         ModDev.ev("vfx", "boom preview " + (flagship ? "flagship" : "ship") + " fancy=" + fancy(best));
     }
     private static long testAt;
@@ -162,6 +180,8 @@ public final class ModVfx {
         budgetMuzzle = 24;
         budgetImpact = 24;
         budgetDeath = 3;   // a mass kill would otherwise evict the shared 360-particle pool
+        budgetTrail = 14;   // item 7: engine ribbons on other ships (the player's always draws)
+        budgetMissile = 16;   // each ribbon is up to 11 sprites of the 1,000-sprite frame budget
         try {
             watch();
         } catch (Throwable t) {
@@ -342,6 +362,16 @@ public final class ModVfx {
     /** Gemini art (fx_<key>_shot / fx_<key>_impact, additive on black): faction shooters use their faction's, the player and
      *  stock shooters the one matching their weapon family. */
     private static final String[] FAMILY_KEY = {"spartan", "helion", "ironclad", "kretari", "varn", "warden_arc"};
+    /** Gemini shot pass 2 (2026-11-30), greyscale, tinted per shot. Index = weapon family (rail, autocannon, artillery,
+     *  blaster, disintegrator, arc), last = stock guns. Tails: laser needle, rail beam with ring pulses, plasma wisp. */
+    static final String[] TAIL = {"fx_tail_rail_strip", "fx_tail_laser_strip", "fx_tail_plasma_strip", "fx_tail_plasma_strip",
+        "fx_tail_plasma_strip", "fx_tail_laser_strip", "fx_tail_laser_strip"};
+    /** Muzzle flashes: star for light guns and lasers, cone for cannons and scatter, ring for plasma and rail release;
+     *  fx_muzzle_heavy for Battleship/Titan/Capital shooters only. */
+    static final String[] MUZZLE = {"fx_muzzle_ring", "fx_muzzle_cone", "fx_muzzle_cone", "fx_muzzle_star",
+        "fx_muzzle_ring", "fx_muzzle_star", "fx_muzzle_star"};
+    /** Reaver flagship volleys at High read as a solid orange wall (2026-11-27 videos): their halos at this strength. */
+    static final float REAVER_HALO = 0.6f;
     private static final java.util.HashMap<String, Boolean> hasArt = new java.util.HashMap<String, Boolean>();
 
     /** The art name once it is on the GPU, else null (a background decode is requested). */
@@ -393,19 +423,25 @@ public final class ModVfx {
             float r = col(e.r), g = col(e.g), b = col(e.b);
             float x = e.position.x, y = e.position.y;
             boolean high = quality == HIGH;
-            ModFx.spr("fx_glow", x, y, s * 2.4f, s * 2.4f, 0, r, g, b, high ? 0.30f : 0.20f, true);
+            int fam = ModWeapons.familyOf(e);
+            String key = k > 0 ? keyOf(e.sender, fam) : null;
+            float dense = "reaver".equals(key) ? REAVER_HALO : 1.0f;   // Reaver flagship volleys read as a solid orange wall at High
+            ModFx.spr("fx_glow", x, y, s * 2.4f, s * 2.4f, 0, r, g, b, (high ? 0.30f : 0.20f) * dense, true);
             float vx = e.speed.x, vy = e.speed.y;
             float v = (float) Math.sqrt(vx * vx + vy * vy);
             if (high && v > 0.01f) {
+                // Gemini tail strip per family (bright end at the shot); the plain streak until the art is on the GPU
                 float len = s * 2.6f;
-                ModFx.strip("fx_streak", x, y, x - vx / v * len, y - vy / v * len, s * 0.6f, r, g, b, 0.40f, true);
+                String tail = TAIL[fam >= 0 && fam < TAIL.length ? fam : TAIL.length - 1];
+                if (ModArt.ready(tail) != null) ModFx.strip(tail, x, y, x - vx / v * len * 1.3f, y - vy / v * len * 1.3f, s * 0.9f, r, g, b, 0.55f * dense, true);
+                else ModFx.strip("fx_streak", x, y, x - vx / v * len, y - vy / v * len, s * 0.6f, r, g, b, 0.40f, true);
             }
             if (k <= 0 || budgetFancy <= 0) return;
             budgetFancy--;
-            ModFx.spr("fx_glow", x, y, s * 4.4f, s * 4.4f, 0, r, g, b, 0.32f * k, true);
+            ModFx.spr("fx_glow", x, y, s * 4.4f, s * 4.4f, 0, r, g, b, 0.32f * k * dense, true);
             ModFx.spr("fx_core", x, y, s * 1.1f, s * 1.1f, 0, 1, 1, 1, 0.65f * k, true);
-            String sa = art(keyOf(e.sender, ModWeapons.familyOf(e)), "_shot");
-            if (sa != null) ModFx.spr(sa, x, y, s * 2.2f, s * 2.2f, e.spin, 1, 1, 1, 0.9f * k, true);
+            String sa = art(key, "_shot");
+            if (sa != null) ModFx.spr(sa, x, y, s * 2.2f, s * 2.2f, e.spin, 1, 1, 1, 0.9f * k * (dense < 1 ? 0.8f : 1.0f), true);
             if (high && budgetRibbon > 0) {
                 budgetRibbon--;
                 ModFx.part("fx_glow", x, y, 0, 0, 260, s * 1.3f, s * 0.3f, r, g, b, 0.5f * k, true, false);
@@ -432,6 +468,21 @@ public final class ModVfx {
                 budgetMuzzle--;
                 float r = col(e.r), g = col(e.g), b = col(e.b);
                 ModFx.part("fx_glow", x, y, 0, 0, 110, 40, 90, r, g, b, 0.7f, true, true);
+                fireMark(e.sender);   // item 7: the shooter's hull lights pulse
+                // Gemini muzzle art (shot pass 2), pointed along the shot; heavy burst for big shooters
+                int fam = ModWeapons.familyOf(e);
+                String mz = k > 0 ? "fx_muzzle_heavy" : MUZZLE[fam >= 0 && fam < MUZZLE.length ? fam : MUZZLE.length - 1];
+                if (ModArt.ready(mz) != null) {
+                    float vx = e.speed.x, vy = e.speed.y;
+                    float v = (float) Math.sqrt(vx * vx + vy * vy);
+                    float dx = v > 0.01f ? vx / v : 0, dy = v > 0.01f ? vy / v : 1;
+                    float ms = k > 0 ? 150 + 90 * k : 90;
+                    float rot = (float) Math.toDegrees(Math.atan2(dy, dx)) + 90.0f;   // texture top (tip) = local -y
+                    boolean cone = "fx_muzzle_cone".equals(mz);
+                    float off = cone ? ms * 0.35f : 0;
+                    ModFx.part(mz, x + dx * off, y + dy * off, vx * 0.15f, vy * 0.15f, k > 0 ? 170 : 120, ms * 0.6f, ms, r * 0.5f + 0.5f, g * 0.5f + 0.5f, b * 0.5f + 0.5f, 0.95f, true, true);
+                    ModFx.lastSpin(cone ? rot : (float) (Math.random() * 360), 0);
+                }
                 if (k > 0) {
                     ModFx.part("fx_core", x, y, 0, 0, 150, 50, 140, 1, 1, 1, 0.8f * k, true, true);
                     ModFx.part("fx_ring", x, y, 0, 0, 220, 30, 200, r, g, b, 0.55f * k, true, true);
@@ -490,6 +541,19 @@ public final class ModVfx {
 
     /** ModWreck.onDestroyed: every ship death (aliens keep their spore dissolve; drones none). size = hull sprite size. */
     static void death(Element e, float size) {
+        death(e, size, ModWreck.sizeClass(e));
+    }
+
+    // Death effect by hull class (owner rule 2026-11-03: smaller classes get less; audit 2026-11-30 gap (a)).
+    // cls: 0 frigate/fighter, 1 destroyer, 2 cruiser/battlecruiser, 3 battleship and bigger (ModWreck.sizeClass).
+    static final float[] FLASH_A = {0.45f, 0.6f, 0.7f, 0.5f};    // big deaths halved from 0.9 (whited out the screen)
+    static final float[] FLASH_S = {1.3f, 1.6f, 1.9f, 1.6f};     // flash end size x hull size (was 2.2 for every class)
+    static final float[] RING_A = {0.30f, 0.40f, 0.50f, 0.50f};
+    static final int[] SPARKS_HIGH = {3, 5, 7, 8}, SPARKS_MED = {1, 2, 3, 4};
+    static final String BOOM_SMALL = "fx_boom_small_sheet", BOOM_MEDIUM = "fx_boom_medium_sheet", DEBRIS = "fx_debris_sheet";
+
+    /** ModWreck.onDestroyed: every ship death (aliens keep their spore dissolve; drones none). size = hull sprite size. */
+    static void death(Element e, float size, int cls) {
         if (quality() == LOW || e == null || size <= 0 || budgetDeath <= 0) return;
         try {
             float x = e.position.x, y = e.position.y;
@@ -497,20 +561,43 @@ public final class ModVfx {
             budgetDeath--;
             boolean high = quality == HIGH;
             size = Math.min(size, 2400);
-            ModFx.part("fx_glow", x, y, 0, 0, 220, size * 0.8f, size * 2.2f, 1.0f, 0.85f, 0.6f, 0.9f, true, true);
-            ModFx.part("fx_ring", x, y, 0, 0, 460, size * 0.3f, size * 2.2f, 1.0f, 0.8f, 0.5f, 0.55f, true, true);
-            int n = high ? 8 : 4;
+            cls = Math.max(0, Math.min(3, cls));
+            ModFx.part("fx_glow", x, y, 0, 0, 160 + 30 * cls, size * 0.6f, size * FLASH_S[cls], 1.0f, 0.85f, 0.6f, FLASH_A[cls], true, true);
+            String ring = cls >= 2 && ModArt.ready("fx_ring_shock") != null ? "fx_ring_shock" : "fx_ring";
+            ModFx.part(ring, x, y, 0, 0, 300 + 60 * cls, size * 0.3f, size * (1.2f + 0.35f * cls), 1.0f, 0.8f, 0.5f, RING_A[cls], true, true);
+            int n = high ? SPARKS_HIGH[cls] : SPARKS_MED[cls];
             for (int i = 0; i < n; i++) {
                 float a = (float) (Math.random() * Math.PI * 2);
                 float sp = ModFx.rnd(400, 900) * Math.max(1, size / 200);
-                ModFx.part("fx_spark", x, y, (float) Math.cos(a) * sp, (float) Math.sin(a) * sp, 420, 22, 6, 1.0f, 0.8f, 0.45f, 1.0f, true, true);
+                ModFx.part("fx_spark", x, y, (float) Math.cos(a) * sp, (float) Math.sin(a) * sp, 300 + 40 * cls, 14 + 3 * cls, 6, 1.0f, 0.8f, 0.45f, 1.0f, true, true);
                 ModFx.lastStretch(0.04f);
                 ModFx.lastDrag(2.5f);
             }
-            if (high) ModFx.boom(x, y, size * 1.5f, 750, 1.0f, 0.8f, 0.6f);
+            // fireball: Gemini small sheet for frigates/destroyers, medium for cruisers and up (High; Medium from cruisers up)
+            if (high || cls >= 2) {
+                String sheet = cls >= 2 ? BOOM_MEDIUM : BOOM_SMALL;
+                if (ModArt.lazyTex(sheet) != null && ModArt.ready(sheet) != null) {
+                    float[] sz = {1.4f, 1.6f, 1.8f, 1.7f};
+                    long[] ms = {600, 750, 950, 1100};
+                    ModLive.fx(sheet, 8, 64, x, y, size * sz[cls], ms[cls], 1.0f, 0.95f, 0.9f, true);
+                    if (cls == 3 && high) ModFx.boom(x, y, size * 1.3f, 850, 1.0f, 0.8f, 0.6f);
+                } else if (high) {
+                    ModFx.boom(x, y, size * (1.0f + 0.15f * cls), 550 + 70 * cls, 1.0f, 0.8f, 0.6f);   // until the sheet is on the GPU
+                }
+                if (high && cls >= 1 && ModArt.lazyTex(DEBRIS) != null && ModArt.ready(DEBRIS) != null) {
+                    ModLive.fx(DEBRIS, 8, 64, x, y, size * (1.1f + 0.2f * cls), 700 + 100 * cls, 1.0f, 0.62f, 0.3f, true);
+                }
+            }
+            if (cls >= 3) hitStop(e, size);   // item 8: big kills near the player
             float k = fancyQ(e);
             if (k <= 0) return;
-            ModFx.part("fx_shock", x, y, 0, 0, 700, size * 0.5f, size * (2.5f + 1.5f * k), 1.0f, 0.85f, 0.65f, 0.6f * k, true, true);
+            boolean hero = ModCapitals.cap(e) != null || ModTitan.isTitanClass(e) || (e instanceof PlayerShip && fancy(e) > 0 && size > 500);
+            // Gemini rings (2026-11-30): thick blast ring + speed-line ring for titans/capitals, crisp shock ring otherwise
+            String shock = hero ? "fx_ring_blast" : "fx_ring_shock";
+            if (ModArt.ready(shock) == null) shock = "fx_shock";
+            ModFx.part(shock, x, y, 0, 0, 700, size * 0.5f, size * (2.5f + 1.5f * k), 1.0f, 0.85f, 0.65f, 0.6f * k, true, true);
+            if (hero && ModArt.ready("fx_ring_streak") != null)
+                ModFx.part("fx_ring_streak", x, y, 0, 0, 520, size * 0.4f, size * (2.0f + 1.2f * k), 1.0f, 0.9f, 0.75f, 0.45f * k, true, true);
             int sec = high ? Math.round(3 + 3 * k) : 2;
             for (int i = 0; i < sec; i++) {
                 float a = (float) (Math.random() * Math.PI * 2), d = ModFx.rnd(0.1f, 0.45f) * size;
@@ -523,10 +610,9 @@ public final class ModVfx {
                 ModFx.part("fx_fire", x, y, (float) Math.cos(a) * sp, (float) Math.sin(a) * sp, 900, size * 0.08f, size * 0.02f, 1.0f, 0.6f, 0.25f, 0.9f, true, true);
                 ModFx.lastDrag(1.5f);
             }
-            boolean hero = ModCapitals.cap(e) != null || ModTitan.isTitanClass(e) || (e instanceof PlayerShip && fancy(e) > 0 && size > 500);
             if (hero) {
                 if (ModArt.lazyTex("fx_boom_hero_sheet") != null && ModArt.ready("fx_boom_hero_sheet") != null)
-                    ModLive.fx("fx_boom_hero_sheet", 8, 64, x, y, size * 2.6f, 1600, 1.0f, 0.9f, 0.8f, true);
+                    ModLive.fx("fx_boom_hero_sheet", 8, 64, x, y, size * 2.3f, 1600, 0.8f, 0.7f, 0.6f, true);   // dimmed: whiteout
                 else ModFx.boom(x, y, size * 2.2f, 1300, 1.0f, 0.8f, 0.55f);
             }
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
@@ -558,5 +644,205 @@ public final class ModVfx {
     /** Sector change / fresh start: drop pending blasts. */
     static void clear() {
         for (int i = 0; i < DN; i++) dOn[i] = false;
+        synchronized (trails) { trails.clear(); }
+        stopUntil = 0;
+        slowUntil = 0;
+    }
+
+    // ================================================================== item 7: ribbon trails, firing pulse, damage decals
+    private static final java.util.WeakHashMap<Element, float[]> trails = new java.util.WeakHashMap<Element, float[]>();
+    static final int TN = 10;              // points per ribbon
+    static final long TRAIL_STEP = 45;     // ms between samples
+    private static int budgetTrail, budgetMissile;
+
+    /** Engine ribbon behind a ship (stern point = ship-local (0, +0.45 w)): High every ship near the screen, Medium the
+     *  player only. r/g/b = engine colour. */
+    static void shipTrail(Element e, float w, float r, float g, float b, float thrust) {
+        int q = quality();
+        if (q == LOW || e == null || w <= 0 || ObjectRegistry.INSTANCE.game.mapMode) return;
+        boolean player = e == ObjectRegistry.INSTANCE.playerShip;
+        if (q == MEDIUM && !player) return;
+        if (!player && budgetTrail-- <= 0) return;
+        try {
+            ModFx.local(e.position, e.spin, 0, w * 0.45f, tv);
+            ribbon(e, tv.x, tv.y, w * (player ? 0.16f : 0.12f), r, g, b, 0.18f + 0.3f * Math.max(0, Math.min(1, thrust)), "fx_beam", w * 3);
+        } catch (Throwable t) {
+            // no trail
+        }
+    }
+
+    /** ModLive.drawPlain for every missile (High): exhaust plume art at the tail and a smoke-to-fire ribbon behind it. */
+    static void missile(fr.testudo.spacecorsair.business.projectiles.Missile m) {
+        if (quality() != HIGH || m == null || m.removed || budgetMissile-- <= 0 || ObjectRegistry.INSTANCE.game.mapMode) return;
+        try {
+            float x = m.position.x, y = m.position.y;
+            if (!near(x, y, 300)) return;
+            float vx = m.speed.x, vy = m.speed.y;
+            float v = (float) Math.sqrt(vx * vx + vy * vy);
+            if (v > 0.01f && ModArt.ready("fx_tail_missile_strip") != null) {
+                float len = 150;
+                ModFx.strip("fx_tail_missile_strip", x, y, x - vx / v * len, y - vy / v * len, 46, 1.0f, 0.75f, 0.45f, 0.85f, true);
+            }
+            ribbon(m, x, y, 22, 1.0f, 0.6f, 0.3f, 0.45f, "fx_beam", 900);
+        } catch (Throwable t) {
+            // stock missile only
+        }
+    }
+
+    private static final fr.testudo.spacecorsair.engine.Vector2 tv = new fr.testudo.spacecorsair.engine.Vector2();
+
+    /** Ring buffer of the last TN points of e: [head, count, lastSample(ms, low bits), x0, y0, x1, y1, ...]. */
+    private static void ribbon(Element e, float x, float y, float width, float r, float g, float b, float a, String tex, float jump) {
+        float[] h;
+        synchronized (trails) {
+            h = trails.get(e);
+            if (h == null) { h = new float[3 + TN * 2]; trails.put(e, h); }
+        }
+        long now = ModLive.nowMs != 0 ? ModLive.nowMs : System.currentTimeMillis();
+        float stamp = (float) (now % 1000000L);
+        int head = (int) h[0], n = (int) h[1];
+        if (n > 0) {
+            float lx = h[3 + head * 2], ly = h[4 + head * 2];
+            float dx = x - lx, dy = y - ly;
+            if (dx * dx + dy * dy > jump * jump || stamp < h[2] || stamp - h[2] > 1000) n = 0;   // pooled/teleported/stale: restart
+        }
+        if (n == 0 || stamp - h[2] >= TRAIL_STEP) {
+            head = n == 0 ? 0 : (head + 1) % TN;
+            h[3 + head * 2] = x; h[4 + head * 2] = y;
+            n = Math.min(TN, n + 1);
+            h[0] = head; h[1] = n; h[2] = stamp;
+        }
+        // newest segment from the live point, then older ones fading and thinning
+        float px = x, py = y;
+        for (int i = 0; i < n; i++) {
+            int k = (head - i + TN) % TN;
+            float qx = h[3 + k * 2], qy = h[4 + k * 2];
+            float f = 1.0f - i / (float) TN;
+            float ddx = qx - px, ddy = qy - py;
+            if (ddx * ddx + ddy * ddy > 4) ModFx.strip(tex, px, py, qx, qy, width * (0.35f + 0.65f * f), r, g, b, a * f * f, true);
+            px = qx; py = qy;
+        }
+    }
+
+    /** An expanding ring particle with Gemini ring art (fx_ring_*) once it is on the GPU, else the stock fx_ring. */
+    static void particleRing(String tex, float x, float y, float s0, float s1, float life, float[] c, float a) {
+        String t = ModArt.ready(tex) != null ? tex : "fx_ring";
+        ModFx.part(t, x, y, 0, 0, life, s0, s1, c[0], c[1], c[2], a, true, true);
+        ModFx.lastSpin((float) (Math.random() * 360), 0);
+    }
+
+    /** Called by ModVfx.spawned for every new shot near the screen: the shooter's hull lights flare (ModLive.layers). */
+    private static void fireMark(Element sender) {
+        if (sender != null) ModLive.fired(sender);
+    }
+
+    /** ModLive.damage: battle damage decals on ordinary hulls (flagships and the player have their own in ModCapitals /
+     *  ModCaps). Fixed spots per hull (seeded), more as the hull drops: 1 under 60%, 2 under 40%, 3 under 20%. */
+    static void hullDecals(Element e, float w, float hp, long t) {
+        int q = quality();
+        if (q == LOW || hp >= 0.6f || w <= 0) return;
+        try {
+            int n = hp < 0.2f ? 3 : hp < 0.4f ? 2 : 1;
+            int seed = System.identityHashCode(e);
+            for (int k = 0; k < n; k++) {
+                int s = seed * 31 + k * 7919;
+                float lx = (((s >>> 3) & 255) / 255.0f - 0.5f) * w * 0.42f;
+                float ly = (((s >>> 11) & 255) / 255.0f - 0.5f) * w * 0.5f;
+                ModFx.local(e.position, e.spin, lx, ly, tv);
+                float ds = Math.max(26, w * (0.14f + 0.03f * k));
+                ModFx.spr("fx_scorch", tv.x, tv.y, ds, ds, e.spin + k * 67 + (s & 63), 1, 1, 1, 0.8f, false);
+                if (hp < 0.3f && q == HIGH) {
+                    float glow = 0.55f + 0.45f * (float) Math.sin(t / 130.0d + k + seed);
+                    ModFx.spr("fx_crack", tv.x, tv.y, ds * 1.2f, ds * 1.2f, e.spin + k * 41, 1, 1, 1, 0.5f + 0.4f * glow, false);
+                    ModFx.spr("fx_glow", tv.x, tv.y, ds * 0.8f, ds * 0.8f, 0, 1.0f, 0.45f, 0.1f, 0.22f * glow, true);
+                }
+            }
+        } catch (Throwable th) {
+            // no decals
+        }
+    }
+
+    // ================================================================== item 8: hit-stop and slow motion (single player)
+    // ModIntro.dt (GameThread.run, every frame) scales the game's time step. Never in a linked game (the other player's
+    // simulation cannot freeze with ours), never while the option is off.
+    static final long HITSTOP_MS = 60;       // proposal: 40-80 ms freeze on big hits
+    static final float HITSTOP_SCALE = 0.08f;
+    static final long HITSTOP_GAP = 1500;    // at most one freeze per 1.5 s
+    static final float SLOW_SCALE = 0.35f;   // slow motion on a skill finish / titan or capital kill
+    static final long SLOW_GAP = 6000;
+    private static volatile long stopUntil, slowUntil, slowLen, lastStop, lastSlow;
+    private static volatile boolean timeFx = true;
+    private static boolean timeLoaded;
+
+    static boolean timeFx() {
+        if (!timeLoaded) {
+            SharedPreferences p = ModQol.prefs();
+            if (p != null) { timeLoaded = true; timeFx = ModQol.saved(p, "visualTime", true); }
+        }
+        return timeFx;
+    }
+
+    static void setTimeFx(boolean v) {
+        timeFx = v;
+        timeLoaded = true;
+        SharedPreferences p = ModQol.prefs();
+        if (p != null) p.edit().putBoolean("visualTime", v).apply();
+        if (!v) { stopUntil = 0; slowUntil = 0; }
+    }
+
+    private static boolean timeAllowed() {
+        return timeFx() && !ModLan.connected && !ObjectRegistry.INSTANCE.game.mapMode;
+    }
+
+    /** A big kill near the player: a short freeze. */
+    static void hitStop(Element e, float size) {
+        try {
+            PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
+            if (ps == null || e == null || ps.position.distance(e.position) > 2500 || !timeAllowed()) return;
+            hitStop();
+            if (ModCapitals.cap(e) != null || ModTitan.isTitanClass(e)) slowMo(700);
+        } catch (Throwable t) {
+            // no freeze
+        }
+    }
+
+    static void hitStop() {
+        if (!timeAllowed()) return;
+        long now = SystemClock.uptimeMillis();
+        if (now - lastStop < HITSTOP_GAP) return;
+        lastStop = now;
+        stopUntil = now + HITSTOP_MS;
+    }
+
+    static void slowMo(long ms) {
+        if (!timeAllowed()) return;
+        long now = SystemClock.uptimeMillis();
+        if (now - lastSlow < SLOW_GAP) return;
+        lastSlow = now;
+        slowLen = ms;
+        slowUntil = now + ms;
+    }
+
+    /** ModIntro.dt: the frame's game time after hit-stop / slow motion. */
+    static long warp(long elapsed) {
+        long su = stopUntil, sl = slowUntil;
+        if (su == 0 && sl == 0) return elapsed;
+        try {
+            long now = SystemClock.uptimeMillis();
+            if (ModLan.connected || !timeFx) { stopUntil = 0; slowUntil = 0; return elapsed; }
+            if (now < su) return Math.max(1, Math.round(elapsed * HITSTOP_SCALE));
+            stopUntil = 0;
+            if (now < sl) {
+                // full slow for the first 60%, then eases back to normal speed
+                float left = (sl - now) / (float) Math.max(1, slowLen);
+                float k = left > 0.4f ? SLOW_SCALE : 1 - (1 - SLOW_SCALE) * (left / 0.4f);
+                return Math.max(1, Math.round(elapsed * k));
+            }
+            slowUntil = 0;
+        } catch (Throwable t) {
+            stopUntil = 0;
+            slowUntil = 0;
+        }
+        return elapsed;
     }
 }

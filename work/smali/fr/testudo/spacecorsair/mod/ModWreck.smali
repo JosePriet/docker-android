@@ -4171,7 +4171,7 @@
 
     move-object/from16 v0, p0
 
-    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;F)V
+    invoke-static {v0, v2, v10}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;FI)V
 
     .line 422
     :cond_5d
@@ -4372,18 +4372,18 @@
 
     .line 440
     :cond_fe
+    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
+
+    move-result v10
+
+    .line 441
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLive;->sizeOf(Lfr/testudo/spacecorsair/display/Drawable;)F
 
     move-result v2
 
     move-object/from16 v0, p0
 
-    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;F)V
-
-    .line 441
-    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
-
-    move-result v10
+    invoke-static {v0, v2, v10}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;FI)V
 
     .line 442
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModScars;->killFamily(Lfr/testudo/spacecorsair/business/Element;)I

@@ -418,7 +418,7 @@ public final class ModWreck extends Element {
                 int cls = playerClass(ps);
                 String art = d == null ? null : ModArt.artOf(d.myTexture);
                 if (ModLive.alienArt(art)) { spores(e, d); return; }
-                if (d != null) ModVfx.death(e, ModLive.sizeOf(d));   // visual upgrade: explosion pass (wrapped)
+                if (d != null) ModVfx.death(e, ModLive.sizeOf(d), cls);   // visual upgrade: explosion pass by class (wrapped)
                 int fam = ModScars.killFamily(e);   // damage states
                 ModWreck[] pm = cls >= 1 && d != null ? breakUpVariant(e, d, art, fam, true, 3800) : null;
                 if (pm == null && cls >= 2 && d != null) pm = breakUp(e, d, cls, true, 3800, fam);
@@ -437,8 +437,8 @@ public final class ModWreck extends Element {
                 if (!(sizeClass(e) >= 2)) return;
                 return;          // living hulls dissolve: no metal pieces
             }
-            ModVfx.death(e, ModLive.sizeOf(d));   // visual upgrade: explosion pass (wrapped)
             int cls = sizeClass(e);
+            ModVfx.death(e, ModLive.sizeOf(d), cls);   // visual upgrade: explosion pass by class (wrapped)
             int fam = ModScars.killFamily(e);   // damage states: what killed it shapes the wreck
             if (cls == 0) {   // owner 2026-10-22: frigates leave no wreck; damage states: a few plates fly out (20 s)
                 if (ModVfx.quality() != ModVfx.LOW) frigateDebris(e, d);

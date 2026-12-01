@@ -1,0 +1,12 @@
+{
+ "Skill cut-in banners": "Banners de habilidad",
+ "Hit-stop and slow motion on big hits (single player)": "Pausa de impacto y cámara lenta en golpes grandes (un jugador)",
+ "Overload Burst": "Estallido de sobrecarga",
+ "Lock-On Barrage": "Andanada de fijación",
+ "Bulwark Field": "Campo baluarte",
+ "NO TARGETS": "SIN OBJETIVOS",
+ "Skill": "Habilidad",
+ "<b>Overload Burst</b> (skill button): a {0} s charge, then a ring blast {1} wide around the ship: it destroys enemy shots and missiles inside it, deals {2} s of your laser damage to every enemy in it (titans, flagships, capitals and bosses take at most {3}% of their hull), silences their guns for {4} s and throws light ships back. Cooldown: {5} s.": "<b>Estallido de sobrecarga</b> (botón de habilidad): una carga de {0} s y luego una onda en anillo de {1} de ancho alrededor de la nave: destruye los disparos y misiles enemigos dentro, inflige {2} s de tu daño láser a cada enemigo alcanzado (titanes, buques insignia, capitales y jefes pierden como máximo el {3}% de su casco), silencia sus armas durante {4} s y empuja hacia atrás a las naves ligeras. Recarga: {5} s.",
+ "<b>Lock-On Barrage</b> (skill button): paints up to {0} enemies within {1} over {2} s, then fires {3} homing missiles at each. Each missile deals {4}x your missile damage (titans, flagships, capitals and bosses take at most {5}% of their hull per missile). Cooldown: {6} s.": "<b>Andanada de fijación</b> (botón de habilidad): marca hasta {0} enemigos a menos de {1} durante {2} s y luego dispara {3} misiles guiados a cada uno. Cada misil inflige {4}x tu daño de misil (titanes, buques insignia, capitales y jefes pierden como máximo el {5}% de su casco por misil). Recarga: {6} s.",
+ "<b>Bulwark Field</b> (skill button): after a {0} s deploy, places a shield dome {1} wide for {2} s. While your ship stays inside it, enemy hits deal {3}% less damage. Cooldown: {4} s.": "<b>Campo baluarte</b> (botón de habilidad): tras un despliegue de {0} s, coloca una cúpula de escudo de {1} de ancho durante {2} s. Mientras tu nave siga dentro, los impactos enemigos hacen un {3}% menos de daño. Recarga: {4} s."
+}

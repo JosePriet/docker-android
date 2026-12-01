@@ -144,16 +144,19 @@
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->attachUi(Landroid/app/Activity;)V
 
     .line 56
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModComms;->attachUi(Landroid/app/Activity;)V
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModSkill;->attachUi(Landroid/app/Activity;)V
 
     .line 57
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModFitting;->attach(Landroid/app/Activity;)V
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModComms;->attachUi(Landroid/app/Activity;)V
 
     .line 58
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModFitting;->attach(Landroid/app/Activity;)V
+
+    .line 59
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLang;->watch(Landroid/app/Activity;)V
 
-    .line 60
-    :try_start_c
+    .line 61
+    :try_start_f
     invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 
     move-result-object v0
@@ -162,61 +165,61 @@
 
     move-result-object v0
 
-    .line 61
+    .line 62
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModScroll;->decors:Ljava/util/Map;
 
     invoke-interface {v1, v0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_20
+    if-eqz v1, :cond_23
 
-    .line 62
+    .line 63
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModScroll;->scan(Landroid/view/View;)V
 
-    .line 83
-    :goto_1f
+    .line 84
+    :goto_22
     return-void
 
-    .line 65
-    :cond_20
+    .line 66
+    :cond_23
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModScroll;->decors:Ljava/util/Map;
 
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-interface {v1, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 66
+    .line 67
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
     move-result-object v1
 
-    .line 67
+    .line 68
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModScroll$2;
 
     invoke-direct {v2, v0}, Lfr/testudo/spacecorsair/mod/ModScroll$2;-><init>(Landroid/view/View;)V
 
     invoke-virtual {v1, v2}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    .line 73
+    .line 74
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModScroll$3;
 
     invoke-direct {v2}, Lfr/testudo/spacecorsair/mod/ModScroll$3;-><init>()V
 
     invoke-virtual {v1, v2}, Landroid/view/ViewTreeObserver;->addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
 
-    .line 79
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModScroll;->scan(Landroid/view/View;)V
-    :try_end_3e
-    .catch Ljava/lang/Throwable; {:try_start_c .. :try_end_3e} :catch_3f
-
-    goto :goto_1f
-
     .line 80
-    :catch_3f
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModScroll;->scan(Landroid/view/View;)V
+    :try_end_41
+    .catch Ljava/lang/Throwable; {:try_start_f .. :try_end_41} :catch_42
+
+    goto :goto_22
+
+    .line 81
+    :catch_42
     move-exception v0
 
-    goto :goto_1f
+    goto :goto_22
 .end method
 
 .method private static place()V
@@ -225,7 +228,7 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 144
+    .line 145
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModScroll;->thumbs:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
@@ -234,11 +237,11 @@
 
     if-eqz v0, :cond_a
 
-    .line 173
+    .line 174
     :cond_9
     return-void
 
-    .line 146
+    .line 147
     :cond_a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModScroll;->thumbs:Ljava/util/Map;
 
@@ -264,21 +267,21 @@
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 147
+    .line 148
     invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Landroid/widget/TextView;
 
-    .line 148
+    .line 149
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Landroid/graphics/drawable/Drawable;
 
-    .line 149
+    .line 150
     if-eqz v1, :cond_14
 
     if-eqz v0, :cond_14
@@ -289,28 +292,28 @@
 
     if-eqz v2, :cond_14
 
-    .line 150
+    .line 151
     invoke-virtual {v1}, Landroid/widget/TextView;->getLayout()Landroid/text/Layout;
 
     move-result-object v2
 
-    .line 151
+    .line 152
     invoke-virtual {v1}, Landroid/widget/TextView;->getHeight()I
 
     move-result v6
 
-    .line 152
+    .line 153
     if-nez v2, :cond_b5
 
     move v5, v4
 
-    .line 154
+    .line 155
     :goto_41
     add-int/lit8 v2, v6, 0x2
 
     if-le v5, v2, :cond_c6
 
-    .line 155
+    .line 156
     invoke-virtual {v1}, Landroid/widget/TextView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -321,19 +324,19 @@
 
     iget v8, v2, Landroid/util/DisplayMetrics;->density:F
 
-    .line 156
+    .line 157
     const/high16 v2, 0x40c00000    # 6.0f
 
     mul-float/2addr v2, v8
 
     float-to-int v9, v2
 
-    .line 157
+    .line 158
     mul-int/lit8 v2, v9, 0x2
 
     sub-int v3, v6, v2
 
-    .line 158
+    .line 159
     const/high16 v2, 0x41c00000    # 24.0f
 
     mul-float/2addr v2, v8
@@ -348,12 +351,12 @@
 
     move-result v2
 
-    .line 159
+    .line 160
     if-le v2, v3, :cond_65
 
     move v2, v3
 
-    .line 160
+    .line 161
     :cond_65
     const/4 v10, 0x0
 
@@ -379,7 +382,7 @@
 
     move-result v5
 
-    .line 162
+    .line 163
     invoke-virtual {v1}, Landroid/widget/TextView;->getScrollY()I
 
     move-result v6
@@ -396,10 +399,10 @@
 
     add-int v5, v6, v3
 
-    .line 163
+    .line 164
     add-int/2addr v2, v5
 
-    .line 164
+    .line 165
     invoke-virtual {v1}, Landroid/widget/TextView;->getScrollX()I
 
     move-result v3
@@ -418,7 +421,7 @@
 
     sub-int/2addr v3, v6
 
-    .line 165
+    .line 166
     const/high16 v6, 0x40800000    # 4.0f
 
     mul-float/2addr v6, v8
@@ -427,13 +430,13 @@
 
     sub-int v6, v3, v6
 
-    .line 167
+    .line 168
     :goto_99
     invoke-virtual {v0}, Landroid/graphics/drawable/Drawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v8
 
-    .line 168
+    .line 169
     iget v9, v8, Landroid/graphics/Rect;->left:I
 
     if-ne v9, v6, :cond_ad
@@ -450,16 +453,16 @@
 
     if-eq v8, v2, :cond_14
 
-    .line 169
+    .line 170
     :cond_ad
     invoke-virtual {v0, v6, v5, v3, v2}, Landroid/graphics/drawable/Drawable;->setBounds(IIII)V
 
-    .line 170
+    .line 171
     invoke-virtual {v1}, Landroid/widget/TextView;->invalidate()V
 
     goto/16 :goto_14
 
-    .line 152
+    .line 153
     :cond_b5
     invoke-virtual {v2}, Landroid/text/Layout;->getHeight()I
 
@@ -499,7 +502,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 114
+    .line 115
     instance-of v0, p0, Landroid/widget/ScrollView;
 
     if-nez v0, :cond_9
@@ -508,7 +511,7 @@
 
     if-eqz v0, :cond_2f
 
-    .line 116
+    .line 117
     :cond_9
     invoke-virtual {p0}, Landroid/view/View;->isVerticalScrollBarEnabled()Z
 
@@ -524,19 +527,19 @@
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setScrollbarFadingEnabled(Z)V
 
-    .line 120
+    .line 121
     :cond_18
     :goto_18
     instance-of v0, p0, Landroid/view/ViewGroup;
 
     if-eqz v0, :cond_45
 
-    .line 121
+    .line 122
     check-cast p0, Landroid/view/ViewGroup;
 
     move v0, v1
 
-    .line 122
+    .line 123
     :goto_1f
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -554,7 +557,7 @@
 
     goto :goto_1f
 
-    .line 117
+    .line 118
     :cond_2f
     instance-of v0, p0, Landroid/widget/TextView;
 
@@ -574,14 +577,14 @@
 
     move-object v0, p0
 
-    .line 118
+    .line 119
     check-cast v0, Landroid/widget/TextView;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModScroll;->track(Landroid/widget/TextView;)V
 
     goto :goto_18
 
-    .line 124
+    .line 125
     :cond_45
     return-void
 .end method
@@ -590,7 +593,7 @@
     .registers 6
 
     .prologue
-    .line 110
+    .line 111
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModScroll;->screenKey(Landroid/view/View;)J
 
     move-result-wide v0
@@ -620,19 +623,19 @@
 
     const/4 v3, 0x0
 
-    .line 90
+    .line 91
     const-wide/16 v0, 0x11
 
-    .line 91
+    .line 92
     instance-of v2, p0, Landroid/view/ViewGroup;
 
     if-nez v2, :cond_b
 
-    .line 106
+    .line 107
     :goto_a
     return-wide v0
 
-    .line 92
+    .line 93
     :cond_b
     check-cast p0, Landroid/view/ViewGroup;
 
@@ -640,7 +643,7 @@
 
     move-wide v4, v0
 
-    .line 93
+    .line 94
     :goto_f
     invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -648,12 +651,12 @@
 
     if-ge v2, v0, :cond_6b
 
-    .line 94
+    .line 95
     invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v0
 
-    .line 95
+    .line 96
     mul-long/2addr v4, v12
 
     invoke-static {v0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
@@ -677,15 +680,15 @@
 
     add-long/2addr v4, v8
 
-    .line 96
+    .line 97
     instance-of v1, v0, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_67
 
-    .line 97
+    .line 98
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 98
+    .line 99
     mul-long/2addr v4, v12
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
@@ -698,7 +701,7 @@
 
     move v4, v3
 
-    .line 99
+    .line 100
     :goto_37
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
 
@@ -706,12 +709,12 @@
 
     if-ge v4, v1, :cond_66
 
-    .line 100
+    .line 101
     invoke-virtual {v0, v4}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 101
+    .line 102
     mul-long/2addr v8, v12
 
     invoke-static {v1}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
@@ -735,7 +738,7 @@
 
     add-long/2addr v8, v10
 
-    .line 102
+    .line 103
     instance-of v5, v1, Landroid/view/ViewGroup;
 
     if-eqz v5, :cond_5e
@@ -752,7 +755,7 @@
 
     add-long/2addr v8, v10
 
-    .line 99
+    .line 100
     :cond_5e
     add-int/lit8 v1, v4, 0x1
 
@@ -763,19 +766,19 @@
     :cond_62
     move v1, v3
 
-    .line 95
+    .line 96
     goto :goto_27
 
     :cond_64
     move v5, v3
 
-    .line 101
+    .line 102
     goto :goto_4f
 
     :cond_66
     move-wide v4, v8
 
-    .line 93
+    .line 94
     :cond_67
     add-int/lit8 v0, v2, 0x1
 
@@ -786,7 +789,7 @@
     :cond_6b
     move-wide v0, v4
 
-    .line 106
+    .line 107
     goto :goto_a
 .end method
 
@@ -794,7 +797,7 @@
     .registers 8
 
     .prologue
-    .line 129
+    .line 130
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModScroll;->thumbs:Ljava/util/Map;
 
@@ -804,11 +807,11 @@
 
     if-eqz v0, :cond_9
 
-    .line 141
+    .line 142
     :goto_8
     return-void
 
-    .line 130
+    .line 131
     :cond_9
     invoke-virtual {p0}, Landroid/widget/TextView;->getResources()Landroid/content/res/Resources;
 
@@ -820,7 +823,7 @@
 
     iget v0, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 131
+    .line 132
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v2, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -833,14 +836,14 @@
 
     invoke-direct {v1, v2, v3}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 132
+    .line 133
     const/high16 v2, 0x40400000    # 3.0f
 
     mul-float/2addr v0, v2
 
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 133
+    .line 134
     const/4 v0, 0x0
 
     const/4 v2, 0x0
@@ -851,7 +854,7 @@
 
     invoke-virtual {v1, v0, v2, v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setBounds(IIII)V
 
-    .line 134
+    .line 135
     const-class v0, Landroid/view/View;
 
     const-string v2, "getOverlay"
@@ -872,7 +875,7 @@
 
     move-result-object v0
 
-    .line 135
+    .line 136
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -893,7 +896,7 @@
 
     move-result-object v2
 
-    .line 136
+    .line 137
     const/4 v3, 0x1
 
     new-array v3, v3, [Ljava/lang/Object;
@@ -904,7 +907,7 @@
 
     invoke-virtual {v2, v0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 137
+    .line 138
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModScroll;->thumbs:Ljava/util/Map;
 
     invoke-interface {v0, p0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
@@ -913,11 +916,11 @@
 
     goto :goto_8
 
-    .line 138
+    .line 139
     :catch_60
     move-exception v0
 
-    .line 139
+    .line 140
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModScroll;->thumbs:Ljava/util/Map;
 
     const/4 v1, 0x0
@@ -926,7 +929,7 @@
 
     goto :goto_8
 
-    .line 131
+    .line 132
     :array_68
     .array-data 4
         -0x8f3410

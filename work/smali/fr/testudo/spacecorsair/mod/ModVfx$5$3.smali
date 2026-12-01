@@ -1,4 +1,4 @@
-.class Lfr/testudo/spacecorsair/mod/ModVfx$3$3;
+.class Lfr/testudo/spacecorsair/mod/ModVfx$5$3;
 .super Ljava/lang/Object;
 .source "ModVfx.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModVfx$3;->run()V
+    value = Lfr/testudo/spacecorsair/mod/ModVfx$5;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,13 +18,13 @@
 
 
 # instance fields
-.field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModVfx$3;
+.field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModVfx$5;
 
 .field final synthetic val$to:I
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModVfx$3;I)V
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModVfx$5;I)V
     .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -33,10 +33,10 @@
     .end annotation
 
     .prologue
-    .line 255
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$3;->this$0:Lfr/testudo/spacecorsair/mod/ModVfx$3;
+    .line 275
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$3;->this$0:Lfr/testudo/spacecorsair/mod/ModVfx$5;
 
-    iput p2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$3;->val$to:I
+    iput p2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$3;->val$to:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,8 +49,8 @@
     .registers 4
 
     .prologue
-    .line 256
-    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$3$3;->val$to:I
+    .line 276
+    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$3;->val$to:I
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModVfx;->setQuality(I)V
 
