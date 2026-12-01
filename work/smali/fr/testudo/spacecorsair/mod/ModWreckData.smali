@@ -63,7 +63,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_139c
+    fill-array-data v6, :array_1544
 
     .line 42
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -72,7 +72,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_13a8
+    fill-array-data v7, :array_1550
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -92,7 +92,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_13b4
+    fill-array-data v6, :array_155c
 
     .line 43
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -101,7 +101,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_13c0
+    fill-array-data v7, :array_1568
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -125,7 +125,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_13cc
+    fill-array-data v6, :array_1574
 
     .line 45
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -134,7 +134,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_13d8
+    fill-array-data v7, :array_1580
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -154,7 +154,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_13e4
+    fill-array-data v6, :array_158c
 
     .line 46
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -163,7 +163,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_13f0
+    fill-array-data v7, :array_1598
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -187,7 +187,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_13fc
+    fill-array-data v6, :array_15a4
 
     .line 48
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -196,7 +196,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1408
+    fill-array-data v7, :array_15b0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -216,7 +216,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1414
+    fill-array-data v6, :array_15bc
 
     .line 49
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -225,7 +225,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1420
+    fill-array-data v7, :array_15c8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -245,7 +245,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_142c
+    fill-array-data v6, :array_15d4
 
     .line 50
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -254,7 +254,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1438
+    fill-array-data v7, :array_15e0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -292,7 +292,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1444
+    fill-array-data v6, :array_15ec
 
     .line 53
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -301,7 +301,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1450
+    fill-array-data v7, :array_15f8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -325,7 +325,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_145c
+    fill-array-data v6, :array_1604
 
     .line 55
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -334,7 +334,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1468
+    fill-array-data v7, :array_1610
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -354,7 +354,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1474
+    fill-array-data v6, :array_161c
 
     .line 56
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -363,7 +363,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1480
+    fill-array-data v7, :array_1628
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -401,7 +401,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_148c
+    fill-array-data v6, :array_1634
 
     .line 59
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -410,7 +410,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1498
+    fill-array-data v7, :array_1640
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -434,7 +434,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_14a4
+    fill-array-data v6, :array_164c
 
     .line 61
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -443,7 +443,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_14b0
+    fill-array-data v7, :array_1658
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -463,7 +463,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_14bc
+    fill-array-data v6, :array_1664
 
     .line 62
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -472,7 +472,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_14c8
+    fill-array-data v7, :array_1670
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -510,7 +510,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_14d4
+    fill-array-data v6, :array_167c
 
     .line 65
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -519,7 +519,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_14e0
+    fill-array-data v7, :array_1688
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -543,7 +543,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_14ec
+    fill-array-data v6, :array_1694
 
     .line 67
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -552,7 +552,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_14f8
+    fill-array-data v7, :array_16a0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -572,7 +572,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1504
+    fill-array-data v6, :array_16ac
 
     .line 68
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -581,7 +581,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1510
+    fill-array-data v7, :array_16b8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -619,7 +619,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_151c
+    fill-array-data v6, :array_16c4
 
     .line 71
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -628,7 +628,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1528
+    fill-array-data v7, :array_16d0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -652,7 +652,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1534
+    fill-array-data v6, :array_16dc
 
     .line 73
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -661,7 +661,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1540
+    fill-array-data v7, :array_16e8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -681,7 +681,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_154c
+    fill-array-data v6, :array_16f4
 
     .line 74
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -690,7 +690,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1558
+    fill-array-data v7, :array_1700
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -714,7 +714,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1564
+    fill-array-data v6, :array_170c
 
     .line 76
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -723,7 +723,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1570
+    fill-array-data v7, :array_1718
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -743,7 +743,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_157c
+    fill-array-data v6, :array_1724
 
     .line 77
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -752,7 +752,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1588
+    fill-array-data v7, :array_1730
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -772,7 +772,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1594
+    fill-array-data v6, :array_173c
 
     .line 78
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -781,7 +781,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_15a0
+    fill-array-data v7, :array_1748
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -819,7 +819,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_15ac
+    fill-array-data v6, :array_1754
 
     .line 81
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -828,7 +828,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_15b8
+    fill-array-data v7, :array_1760
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -852,7 +852,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_15c4
+    fill-array-data v6, :array_176c
 
     .line 83
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -861,7 +861,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_15d0
+    fill-array-data v7, :array_1778
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -881,7 +881,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_15dc
+    fill-array-data v6, :array_1784
 
     .line 84
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -890,7 +890,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_15e8
+    fill-array-data v7, :array_1790
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -914,7 +914,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_15f4
+    fill-array-data v6, :array_179c
 
     .line 86
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -923,7 +923,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1600
+    fill-array-data v7, :array_17a8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -943,7 +943,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_160c
+    fill-array-data v6, :array_17b4
 
     .line 87
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -952,7 +952,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1618
+    fill-array-data v7, :array_17c0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -972,7 +972,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1624
+    fill-array-data v6, :array_17cc
 
     .line 88
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -981,7 +981,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1630
+    fill-array-data v7, :array_17d8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1019,7 +1019,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_163c
+    fill-array-data v6, :array_17e4
 
     .line 91
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1028,7 +1028,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1648
+    fill-array-data v7, :array_17f0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1052,7 +1052,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1654
+    fill-array-data v6, :array_17fc
 
     .line 93
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1061,7 +1061,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1660
+    fill-array-data v7, :array_1808
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1081,7 +1081,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_166c
+    fill-array-data v6, :array_1814
 
     .line 94
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1090,7 +1090,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1678
+    fill-array-data v7, :array_1820
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1128,7 +1128,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1684
+    fill-array-data v6, :array_182c
 
     .line 97
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1137,7 +1137,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1690
+    fill-array-data v7, :array_1838
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1161,7 +1161,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_169c
+    fill-array-data v6, :array_1844
 
     .line 99
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1170,7 +1170,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_16a8
+    fill-array-data v7, :array_1850
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1190,7 +1190,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_16b4
+    fill-array-data v6, :array_185c
 
     .line 100
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1199,7 +1199,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_16c0
+    fill-array-data v7, :array_1868
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1223,7 +1223,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_16cc
+    fill-array-data v6, :array_1874
 
     .line 102
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1232,7 +1232,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_16d8
+    fill-array-data v7, :array_1880
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1252,7 +1252,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_16e4
+    fill-array-data v6, :array_188c
 
     .line 103
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1261,7 +1261,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_16f0
+    fill-array-data v7, :array_1898
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1281,7 +1281,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_16fc
+    fill-array-data v6, :array_18a4
 
     .line 104
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1290,7 +1290,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1708
+    fill-array-data v7, :array_18b0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1328,7 +1328,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1714
+    fill-array-data v6, :array_18bc
 
     .line 107
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1337,7 +1337,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1720
+    fill-array-data v7, :array_18c8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1361,7 +1361,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_172c
+    fill-array-data v6, :array_18d4
 
     .line 109
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1370,7 +1370,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1738
+    fill-array-data v7, :array_18e0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1390,7 +1390,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1744
+    fill-array-data v6, :array_18ec
 
     .line 110
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1399,7 +1399,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1750
+    fill-array-data v7, :array_18f8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1423,7 +1423,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_175c
+    fill-array-data v6, :array_1904
 
     .line 112
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1432,7 +1432,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1768
+    fill-array-data v7, :array_1910
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1452,7 +1452,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1774
+    fill-array-data v6, :array_191c
 
     .line 113
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1461,7 +1461,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1780
+    fill-array-data v7, :array_1928
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1481,7 +1481,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_178c
+    fill-array-data v6, :array_1934
 
     .line 114
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1490,7 +1490,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1798
+    fill-array-data v7, :array_1940
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1528,7 +1528,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_17a4
+    fill-array-data v6, :array_194c
 
     .line 117
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1537,7 +1537,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_17b0
+    fill-array-data v7, :array_1958
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1561,7 +1561,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_17bc
+    fill-array-data v6, :array_1964
 
     .line 119
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1570,7 +1570,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_17c8
+    fill-array-data v7, :array_1970
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1590,7 +1590,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_17d4
+    fill-array-data v6, :array_197c
 
     .line 120
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1599,7 +1599,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_17e0
+    fill-array-data v7, :array_1988
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1637,7 +1637,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_17ec
+    fill-array-data v6, :array_1994
 
     .line 123
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1646,7 +1646,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_17f8
+    fill-array-data v7, :array_19a0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1670,7 +1670,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1804
+    fill-array-data v6, :array_19ac
 
     .line 125
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1679,7 +1679,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1810
+    fill-array-data v7, :array_19b8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1699,7 +1699,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_181c
+    fill-array-data v6, :array_19c4
 
     .line 126
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1708,7 +1708,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1828
+    fill-array-data v7, :array_19d0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1732,7 +1732,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1834
+    fill-array-data v6, :array_19dc
 
     .line 128
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1741,7 +1741,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1840
+    fill-array-data v7, :array_19e8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1761,7 +1761,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_184c
+    fill-array-data v6, :array_19f4
 
     .line 129
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1770,7 +1770,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1858
+    fill-array-data v7, :array_1a00
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1790,7 +1790,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1864
+    fill-array-data v6, :array_1a0c
 
     .line 130
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1799,7 +1799,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1870
+    fill-array-data v7, :array_1a18
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1837,7 +1837,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_187c
+    fill-array-data v6, :array_1a24
 
     .line 133
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1846,7 +1846,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1888
+    fill-array-data v7, :array_1a30
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1870,7 +1870,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1894
+    fill-array-data v6, :array_1a3c
 
     .line 135
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1879,7 +1879,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_18a0
+    fill-array-data v7, :array_1a48
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1899,7 +1899,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_18ac
+    fill-array-data v6, :array_1a54
 
     .line 136
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1908,7 +1908,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_18b8
+    fill-array-data v7, :array_1a60
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1932,7 +1932,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_18c4
+    fill-array-data v6, :array_1a6c
 
     .line 138
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1941,7 +1941,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_18d0
+    fill-array-data v7, :array_1a78
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1961,7 +1961,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_18dc
+    fill-array-data v6, :array_1a84
 
     .line 139
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1970,7 +1970,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_18e8
+    fill-array-data v7, :array_1a90
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -1990,7 +1990,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_18f4
+    fill-array-data v6, :array_1a9c
 
     .line 140
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -1999,7 +1999,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1900
+    fill-array-data v7, :array_1aa8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2037,7 +2037,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_190c
+    fill-array-data v6, :array_1ab4
 
     .line 143
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2046,7 +2046,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1918
+    fill-array-data v7, :array_1ac0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2070,7 +2070,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1924
+    fill-array-data v6, :array_1acc
 
     .line 145
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2079,7 +2079,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1930
+    fill-array-data v7, :array_1ad8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2099,7 +2099,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_193c
+    fill-array-data v6, :array_1ae4
 
     .line 146
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2108,7 +2108,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1948
+    fill-array-data v7, :array_1af0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2132,7 +2132,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1954
+    fill-array-data v6, :array_1afc
 
     .line 148
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2141,7 +2141,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1960
+    fill-array-data v7, :array_1b08
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2161,7 +2161,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_196c
+    fill-array-data v6, :array_1b14
 
     .line 149
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2170,7 +2170,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1978
+    fill-array-data v7, :array_1b20
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2190,7 +2190,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1984
+    fill-array-data v6, :array_1b2c
 
     .line 150
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2199,7 +2199,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1990
+    fill-array-data v7, :array_1b38
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2237,7 +2237,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_199c
+    fill-array-data v6, :array_1b44
 
     .line 153
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2246,7 +2246,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_19a8
+    fill-array-data v7, :array_1b50
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2266,7 +2266,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_19b4
+    fill-array-data v6, :array_1b5c
 
     .line 154
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2275,7 +2275,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_19c0
+    fill-array-data v7, :array_1b68
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2295,7 +2295,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_19cc
+    fill-array-data v6, :array_1b74
 
     .line 155
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2304,7 +2304,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_19d8
+    fill-array-data v7, :array_1b80
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2328,7 +2328,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_19e4
+    fill-array-data v6, :array_1b8c
 
     .line 157
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2337,7 +2337,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_19f0
+    fill-array-data v7, :array_1b98
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2357,7 +2357,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_19fc
+    fill-array-data v6, :array_1ba4
 
     .line 158
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2366,7 +2366,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a08
+    fill-array-data v7, :array_1bb0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2386,7 +2386,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1a14
+    fill-array-data v6, :array_1bbc
 
     .line 159
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2395,7 +2395,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a20
+    fill-array-data v7, :array_1bc8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2419,7 +2419,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1a2c
+    fill-array-data v6, :array_1bd4
 
     .line 161
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2428,7 +2428,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a38
+    fill-array-data v7, :array_1be0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2448,7 +2448,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1a44
+    fill-array-data v6, :array_1bec
 
     .line 162
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2457,7 +2457,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a50
+    fill-array-data v7, :array_1bf8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2477,7 +2477,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1a5c
+    fill-array-data v6, :array_1c04
 
     .line 163
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2486,7 +2486,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a68
+    fill-array-data v7, :array_1c10
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2506,7 +2506,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1a74
+    fill-array-data v6, :array_1c1c
 
     .line 164
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2515,7 +2515,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a80
+    fill-array-data v7, :array_1c28
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2553,7 +2553,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1a8c
+    fill-array-data v6, :array_1c34
 
     .line 167
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2562,7 +2562,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1a98
+    fill-array-data v7, :array_1c40
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2586,7 +2586,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1aa4
+    fill-array-data v6, :array_1c4c
 
     .line 169
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2595,7 +2595,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ab0
+    fill-array-data v7, :array_1c58
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2615,7 +2615,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1abc
+    fill-array-data v6, :array_1c64
 
     .line 170
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2624,7 +2624,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ac8
+    fill-array-data v7, :array_1c70
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2662,7 +2662,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1ad4
+    fill-array-data v6, :array_1c7c
 
     .line 173
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2671,7 +2671,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ae0
+    fill-array-data v7, :array_1c88
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2695,7 +2695,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1aec
+    fill-array-data v6, :array_1c94
 
     .line 175
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2704,7 +2704,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1af8
+    fill-array-data v7, :array_1ca0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2724,7 +2724,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b04
+    fill-array-data v6, :array_1cac
 
     .line 176
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2733,7 +2733,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1b10
+    fill-array-data v7, :array_1cb8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2757,7 +2757,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b1c
+    fill-array-data v6, :array_1cc4
 
     .line 178
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2766,7 +2766,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1b28
+    fill-array-data v7, :array_1cd0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2786,7 +2786,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b34
+    fill-array-data v6, :array_1cdc
 
     .line 179
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2795,7 +2795,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1b40
+    fill-array-data v7, :array_1ce8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2815,7 +2815,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b4c
+    fill-array-data v6, :array_1cf4
 
     .line 180
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2824,7 +2824,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1b58
+    fill-array-data v7, :array_1d00
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2862,7 +2862,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b64
+    fill-array-data v6, :array_1d0c
 
     .line 183
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2871,7 +2871,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1b70
+    fill-array-data v7, :array_1d18
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2895,7 +2895,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b7c
+    fill-array-data v6, :array_1d24
 
     .line 185
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2904,7 +2904,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1b88
+    fill-array-data v7, :array_1d30
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2924,7 +2924,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1b94
+    fill-array-data v6, :array_1d3c
 
     .line 186
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2933,7 +2933,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ba0
+    fill-array-data v7, :array_1d48
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -2971,7 +2971,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1bac
+    fill-array-data v6, :array_1d54
 
     .line 189
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -2980,7 +2980,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1bb8
+    fill-array-data v7, :array_1d60
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3004,7 +3004,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1bc4
+    fill-array-data v6, :array_1d6c
 
     .line 191
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -3013,7 +3013,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1bd0
+    fill-array-data v7, :array_1d78
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3033,7 +3033,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1bdc
+    fill-array-data v6, :array_1d84
 
     .line 192
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -3042,7 +3042,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1be8
+    fill-array-data v7, :array_1d90
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3066,7 +3066,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1bf4
+    fill-array-data v6, :array_1d9c
 
     .line 194
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -3075,7 +3075,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c00
+    fill-array-data v7, :array_1da8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3095,7 +3095,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c0c
+    fill-array-data v6, :array_1db4
 
     .line 195
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -3104,7 +3104,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c18
+    fill-array-data v7, :array_1dc0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3124,7 +3124,7 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c24
+    fill-array-data v6, :array_1dcc
 
     .line 196
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
@@ -3133,7 +3133,7 @@
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c30
+    fill-array-data v7, :array_1dd8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3159,6 +3159,206 @@
     .line 197
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
+    const-string v1, "secret_helion"
+
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;
+
+    new-array v3, v13, [[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v4, v11, [Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1de4
+
+    .line 199
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1df0
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "03c007e00ff017e823e467f6eff46ff62ff41ff81ff003e003c0018001800000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v10
+
+    aput-object v4, v3, v10
+
+    new-array v4, v12, [Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1dfc
+
+    .line 201
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1e08
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "01f803fa07fe1bf830f877fcf7fe77fe37fe0ffe0ffe05f6007400e000600000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v10
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1e14
+
+    .line 202
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1e20
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "0000600078003f001fc017f00ff803ec01fe01fe009e00fe00fe00fc00f00180"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v11
+
+    aput-object v4, v3, v11
+
+    new-array v4, v13, [Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1e2c
+
+    .line 204
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1e38
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "00000000001c019c07ee07ee0fce1ffc1ff03fe07fc00e003c001c0018000000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v10
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1e44
+
+    .line 205
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1e50
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "000000800240078027083d387e7e377c133807bc01f800780078003800080000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v11
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1e5c
+
+    .line 206
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1e68
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "08001ff81ff85ffa7ff263fe63fc3ff81ff81fe007e003e003c0030002000000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v12
+
+    aput-object v4, v3, v12
+
+    invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
+
+    .line 197
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 207
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
+
     const-string v1, "secret_spartan"
 
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;
@@ -3171,16 +3371,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c3c
+    fill-array-data v6, :array_1e74
 
-    .line 199
+    .line 209
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c48
+    fill-array-data v7, :array_1e80
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3204,16 +3404,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c54
+    fill-array-data v6, :array_1e8c
 
-    .line 201
+    .line 211
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c60
+    fill-array-data v7, :array_1e98
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3233,16 +3433,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c6c
+    fill-array-data v6, :array_1ea4
 
-    .line 202
+    .line 212
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c78
+    fill-array-data v7, :array_1eb0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3266,16 +3466,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c84
+    fill-array-data v6, :array_1ebc
 
-    .line 204
+    .line 214
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1c90
+    fill-array-data v7, :array_1ec8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3295,16 +3495,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1c9c
+    fill-array-data v6, :array_1ed4
 
-    .line 205
+    .line 215
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ca8
+    fill-array-data v7, :array_1ee0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3324,16 +3524,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1cb4
+    fill-array-data v6, :array_1eec
 
-    .line 206
+    .line 216
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1cc0
+    fill-array-data v7, :array_1ef8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3353,10 +3553,210 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 197
+    .line 207
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 207
+    .line 217
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
+
+    const-string v1, "secret_varn"
+
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;
+
+    new-array v3, v13, [[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v4, v11, [Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1f04
+
+    .line 219
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1f10
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "00003ffc7fff73fe63fe6ffe7ffe7fee7fce3fe40ff00ff007e003c001800000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v10
+
+    aput-object v4, v3, v10
+
+    new-array v4, v12, [Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1f1c
+
+    .line 221
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1f28
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "0000004f20fef3ff7ffe7ffe1ff809f001f00bf007e007e003c001c001800000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v10
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1f34
+
+    .line 222
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1f40
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "00003ffc3ffc7ffe7ffefffffff37fe27fe07fe1fff17ff24e20040004000000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v11
+
+    aput-object v4, v3, v11
+
+    new-array v4, v13, [Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1f4c
+
+    .line 224
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1f58
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "00007c3e18180ff807f007e007e007f007e007e007e003e007900c0003c00000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v10
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1f64
+
+    .line 225
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1f70
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "00000f807fc03ff07ff87ff87ffc7ff87ff07ff87ff81ffc07fc00f800380010"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v11
+
+    new-instance v5, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;
+
+    new-array v6, v9, [F
+
+    fill-array-data v6, :array_1f7c
+
+    .line 226
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v6
+
+    new-array v7, v9, [F
+
+    fill-array-data v7, :array_1f88
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
+
+    move-result-object v7
+
+    const-string v8, "004000f000fe07fc1ffc3ffe3ffe3ffe1ffe1ffe7ffe3ff83ff00f000e000000"
+
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
+
+    move-result-object v8
+
+    invoke-direct {v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;-><init>([F[F[J)V
+
+    aput-object v5, v4, v12
+
+    aput-object v4, v3, v12
+
+    invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
+
+    .line 217
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 227
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "secret_warden"
@@ -3371,16 +3771,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1ccc
+    fill-array-data v6, :array_1f94
 
-    .line 209
+    .line 229
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1cd8
+    fill-array-data v7, :array_1fa0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3404,16 +3804,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1ce4
+    fill-array-data v6, :array_1fac
 
-    .line 211
+    .line 231
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1cf0
+    fill-array-data v7, :array_1fb8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3433,16 +3833,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1cfc
+    fill-array-data v6, :array_1fc4
 
-    .line 212
+    .line 232
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d08
+    fill-array-data v7, :array_1fd0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3466,16 +3866,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1d14
+    fill-array-data v6, :array_1fdc
 
-    .line 214
+    .line 234
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d20
+    fill-array-data v7, :array_1fe8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3495,16 +3895,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1d2c
+    fill-array-data v6, :array_1ff4
 
-    .line 215
+    .line 235
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d38
+    fill-array-data v7, :array_2000
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3524,16 +3924,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1d44
+    fill-array-data v6, :array_200c
 
-    .line 216
+    .line 236
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d50
+    fill-array-data v7, :array_2018
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3553,10 +3953,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 207
+    .line 227
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 217
+    .line 237
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "seraph"
@@ -3571,16 +3971,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1d5c
+    fill-array-data v6, :array_2024
 
-    .line 219
+    .line 239
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d68
+    fill-array-data v7, :array_2030
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3604,16 +4004,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1d74
+    fill-array-data v6, :array_203c
 
-    .line 221
+    .line 241
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d80
+    fill-array-data v7, :array_2048
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3633,16 +4033,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1d8c
+    fill-array-data v6, :array_2054
 
-    .line 222
+    .line 242
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1d98
+    fill-array-data v7, :array_2060
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3662,10 +4062,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 217
+    .line 237
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 223
+    .line 243
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "sovereign"
@@ -3680,16 +4080,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1da4
+    fill-array-data v6, :array_206c
 
-    .line 225
+    .line 245
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1db0
+    fill-array-data v7, :array_2078
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3713,16 +4113,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1dbc
+    fill-array-data v6, :array_2084
 
-    .line 227
+    .line 247
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1dc8
+    fill-array-data v7, :array_2090
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3742,16 +4142,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1dd4
+    fill-array-data v6, :array_209c
 
-    .line 228
+    .line 248
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1de0
+    fill-array-data v7, :array_20a8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3775,16 +4175,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1dec
+    fill-array-data v6, :array_20b4
 
-    .line 230
+    .line 250
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1df8
+    fill-array-data v7, :array_20c0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3804,16 +4204,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e04
+    fill-array-data v6, :array_20cc
 
-    .line 231
+    .line 251
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1e10
+    fill-array-data v7, :array_20d8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3833,16 +4233,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e1c
+    fill-array-data v6, :array_20e4
 
-    .line 232
+    .line 252
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1e28
+    fill-array-data v7, :array_20f0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3862,10 +4262,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 223
+    .line 243
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 233
+    .line 253
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "sunlance"
@@ -3880,16 +4280,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e34
+    fill-array-data v6, :array_20fc
 
-    .line 235
+    .line 255
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1e40
+    fill-array-data v7, :array_2108
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3913,16 +4313,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e4c
+    fill-array-data v6, :array_2114
 
-    .line 237
+    .line 257
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1e58
+    fill-array-data v7, :array_2120
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3942,16 +4342,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e64
+    fill-array-data v6, :array_212c
 
-    .line 238
+    .line 258
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1e70
+    fill-array-data v7, :array_2138
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -3975,16 +4375,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e7c
+    fill-array-data v6, :array_2144
 
-    .line 240
+    .line 260
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1e88
+    fill-array-data v7, :array_2150
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4004,16 +4404,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1e94
+    fill-array-data v6, :array_215c
 
-    .line 241
+    .line 261
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ea0
+    fill-array-data v7, :array_2168
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4033,16 +4433,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1eac
+    fill-array-data v6, :array_2174
 
-    .line 242
+    .line 262
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1eb8
+    fill-array-data v7, :array_2180
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4062,10 +4462,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 233
+    .line 253
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 243
+    .line 263
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "tidewarden"
@@ -4080,16 +4480,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1ec4
+    fill-array-data v6, :array_218c
 
-    .line 245
+    .line 265
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ed0
+    fill-array-data v7, :array_2198
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4113,16 +4513,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1edc
+    fill-array-data v6, :array_21a4
 
-    .line 247
+    .line 267
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ee8
+    fill-array-data v7, :array_21b0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4142,16 +4542,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1ef4
+    fill-array-data v6, :array_21bc
 
-    .line 248
+    .line 268
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f00
+    fill-array-data v7, :array_21c8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4171,10 +4571,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 243
+    .line 263
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 249
+    .line 269
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "tortoise"
@@ -4189,16 +4589,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f0c
+    fill-array-data v6, :array_21d4
 
-    .line 251
+    .line 271
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f18
+    fill-array-data v7, :array_21e0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4222,16 +4622,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f24
+    fill-array-data v6, :array_21ec
 
-    .line 253
+    .line 273
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f30
+    fill-array-data v7, :array_21f8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4251,16 +4651,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f3c
+    fill-array-data v6, :array_2204
 
-    .line 254
+    .line 274
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f48
+    fill-array-data v7, :array_2210
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4284,16 +4684,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f54
+    fill-array-data v6, :array_221c
 
-    .line 256
+    .line 276
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f60
+    fill-array-data v7, :array_2228
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4313,16 +4713,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f6c
+    fill-array-data v6, :array_2234
 
-    .line 257
+    .line 277
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f78
+    fill-array-data v7, :array_2240
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4342,16 +4742,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f84
+    fill-array-data v6, :array_224c
 
-    .line 258
+    .line 278
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1f90
+    fill-array-data v7, :array_2258
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4371,10 +4771,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 249
+    .line 269
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 259
+    .line 279
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "verdant"
@@ -4389,16 +4789,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1f9c
+    fill-array-data v6, :array_2264
 
-    .line 261
+    .line 281
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1fa8
+    fill-array-data v7, :array_2270
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4422,16 +4822,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1fb4
+    fill-array-data v6, :array_227c
 
-    .line 263
+    .line 283
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1fc0
+    fill-array-data v7, :array_2288
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4451,16 +4851,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1fcc
+    fill-array-data v6, :array_2294
 
-    .line 264
+    .line 284
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1fd8
+    fill-array-data v7, :array_22a0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4484,16 +4884,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1fe4
+    fill-array-data v6, :array_22ac
 
-    .line 266
+    .line 286
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_1ff0
+    fill-array-data v7, :array_22b8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4513,16 +4913,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_1ffc
+    fill-array-data v6, :array_22c4
 
-    .line 267
+    .line 287
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2008
+    fill-array-data v7, :array_22d0
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4542,16 +4942,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_2014
+    fill-array-data v6, :array_22dc
 
-    .line 268
+    .line 288
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2020
+    fill-array-data v7, :array_22e8
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4571,10 +4971,10 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 259
+    .line 279
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 269
+    .line 289
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModWreckData;->HULLS:Ljava/util/HashMap;
 
     const-string v1, "warlord"
@@ -4589,16 +4989,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_202c
+    fill-array-data v6, :array_22f4
 
-    .line 271
+    .line 291
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2038
+    fill-array-data v7, :array_2300
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4622,16 +5022,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_2044
+    fill-array-data v6, :array_230c
 
-    .line 273
+    .line 293
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2050
+    fill-array-data v7, :array_2318
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4651,16 +5051,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_205c
+    fill-array-data v6, :array_2324
 
-    .line 274
+    .line 294
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2068
+    fill-array-data v7, :array_2330
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4684,16 +5084,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_2074
+    fill-array-data v6, :array_233c
 
-    .line 276
+    .line 296
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2080
+    fill-array-data v7, :array_2348
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4713,16 +5113,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_208c
+    fill-array-data v6, :array_2354
 
-    .line 277
+    .line 297
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_2098
+    fill-array-data v7, :array_2360
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4742,16 +5142,16 @@
 
     new-array v6, v9, [F
 
-    fill-array-data v6, :array_20a4
+    fill-array-data v6, :array_236c
 
-    .line 278
+    .line 298
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
     move-result-object v6
 
     new-array v7, v9, [F
 
-    fill-array-data v7, :array_20b0
+    fill-array-data v7, :array_2378
 
     invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModWreckData;->f([F)[F
 
@@ -4771,16 +5171,16 @@
 
     invoke-direct {v2, v3, v10}, Lfr/testudo/spacecorsair/mod/ModWreckData$Hull;-><init>([[Lfr/testudo/spacecorsair/mod/ModWreckData$Piece;Z)V
 
-    .line 269
+    .line 289
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 279
+    .line 299
     return-void
 
     .line 40
     nop
 
-    :array_139c
+    :array_1544
     .array-data 4
         0x3eadff82    # 0.33984f
         0x3dd4024b    # 0.10352f
@@ -4789,7 +5189,7 @@
     .end array-data
 
     .line 42
-    :array_13a8
+    :array_1550
     .array-data 4
         0x0
         0x0
@@ -4797,7 +5197,7 @@
         0x3f207fcc
     .end array-data
 
-    :array_13b4
+    :array_155c
     .array-data 4
         0x3ebf7f8d
         0x3f26002a    # 0.64844f
@@ -4806,7 +5206,7 @@
     .end array-data
 
     .line 43
-    :array_13c0
+    :array_1568
     .array-data 4
         0x3ea3ffac    # 0.32031f
         0x0
@@ -4814,7 +5214,7 @@
         0x3e878034
     .end array-data
 
-    :array_13cc
+    :array_1574
     .array-data 4
         0x3ea87fcc    # 0.3291f
         0x3dd4024b    # 0.10352f
@@ -4823,7 +5223,7 @@
     .end array-data
 
     .line 45
-    :array_13d8
+    :array_1580
     .array-data 4
         0x0
         0x0
@@ -4831,7 +5231,7 @@
         0x3f4e7ff6
     .end array-data
 
-    :array_13e4
+    :array_158c
     .array-data 4
         0x3eac0054    # 0.33594f
         0x3f07bfc6
@@ -4840,7 +5240,7 @@
     .end array-data
 
     .line 46
-    :array_13f0
+    :array_1598
     .array-data 4
         0x3eab7fe1
         0x0
@@ -4848,7 +5248,7 @@
         0x3f44ffeb    # 0.76953f
     .end array-data
 
-    :array_13fc
+    :array_15a4
     .array-data 4
         0x3ec00000    # 0.375f
         0x3db1fddf    # 0.08691f
@@ -4857,7 +5257,7 @@
     .end array-data
 
     .line 48
-    :array_1408
+    :array_15b0
     .array-data 4
         0x3ea97f63    # 0.33105f
         0x0
@@ -4865,7 +5265,7 @@
         0x3ef6ffc1    # 0.48242f
     .end array-data
 
-    :array_1414
+    :array_15bc
     .array-data 4
         0x3eaaff6d    # 0.33398f
         0x3eb9003f    # 0.36133f
@@ -4874,7 +5274,7 @@
     .end array-data
 
     .line 49
-    :array_1420
+    :array_15c8
     .array-data 4
         0x0
         0x0
@@ -4882,7 +5282,7 @@
         0x3f3cffeb    # 0.73828f
     .end array-data
 
-    :array_142c
+    :array_15d4
     .array-data 4
         0x3eb9003f    # 0.36133f
         0x3f43c01a
@@ -4891,7 +5291,7 @@
     .end array-data
 
     .line 50
-    :array_1438
+    :array_15e0
     .array-data 4
         0x3f14801f
         0x0
@@ -4900,7 +5300,7 @@
     .end array-data
 
     .line 51
-    :array_1444
+    :array_15ec
     .array-data 4
         0x3e1e00d2    # 0.1543f
         0x3d1800a8    # 0.03711f
@@ -4909,7 +5309,7 @@
     .end array-data
 
     .line 53
-    :array_1450
+    :array_15f8
     .array-data 4
         0x0
         0x0
@@ -4917,7 +5317,7 @@
         0x3f6a8049
     .end array-data
 
-    :array_145c
+    :array_1604
     .array-data 4
         0x3ecaff6d    # 0.39648f
         0x3cdff823    # 0.02734f
@@ -4926,7 +5326,7 @@
     .end array-data
 
     .line 55
-    :array_1468
+    :array_1610
     .array-data 4
         0x3f3cffeb    # 0.73828f
         0x0
@@ -4934,7 +5334,7 @@
         0x3e92007e    # 0.28516f
     .end array-data
 
-    :array_1474
+    :array_161c
     .array-data 4
         0x3e07ff58    # 0.13281f
         0x3ea9003f    # 0.33008f
@@ -4943,7 +5343,7 @@
     .end array-data
 
     .line 56
-    :array_1480
+    :array_1628
     .array-data 4
         0x0
         0x0
@@ -4952,7 +5352,7 @@
     .end array-data
 
     .line 57
-    :array_148c
+    :array_1634
     .array-data 4
         0x3e5cffeb    # 0.21582f
         0x3e19ffd6    # 0.15039f
@@ -4961,7 +5361,7 @@
     .end array-data
 
     .line 59
-    :array_1498
+    :array_1640
     .array-data 4
         0x0
         0x0
@@ -4969,7 +5369,7 @@
         0x3f328049
     .end array-data
 
-    :array_14a4
+    :array_164c
     .array-data 4
         0x3e66002a    # 0.22461f
         0x3df00150    # 0.11719f
@@ -4978,7 +5378,7 @@
     .end array-data
 
     .line 61
-    :array_14b0
+    :array_1658
     .array-data 4
         0x0
         0x0
@@ -4986,7 +5386,7 @@
         0x3ef6002a    # 0.48047f
     .end array-data
 
-    :array_14bc
+    :array_1664
     .array-data 4
         0x3e56ffc1    # 0.20996f
         0x3f130015    # 0.57422f
@@ -4995,7 +5395,7 @@
     .end array-data
 
     .line 62
-    :array_14c8
+    :array_1670
     .array-data 4
         0x0
         0x3ef6ffc1    # 0.48242f
@@ -5004,7 +5404,7 @@
     .end array-data
 
     .line 63
-    :array_14d4
+    :array_167c
     .array-data 4
         0x3ea2007e    # 0.31641f
         0x3e12007e    # 0.14258f
@@ -5013,7 +5413,7 @@
     .end array-data
 
     .line 65
-    :array_14e0
+    :array_1688
     .array-data 4
         0x0
         0x0
@@ -5021,7 +5421,7 @@
         0x3f378034    # 0.7168f
     .end array-data
 
-    :array_14ec
+    :array_1694
     .array-data 4
         0x3eb97f63    # 0.3623f
         0x3e150093    # 0.14551f
@@ -5030,7 +5430,7 @@
     .end array-data
 
     .line 67
-    :array_14f8
+    :array_16a0
     .array-data 4
         0x3ec30015    # 0.38086f
         0x0
@@ -5038,7 +5438,7 @@
         0x3e827fa2
     .end array-data
 
-    :array_1504
+    :array_16ac
     .array-data 4
         0x3e9f0069    # 0.31055f
         0x3ec0ff97    # 0.37695f
@@ -5047,7 +5447,7 @@
     .end array-data
 
     .line 68
-    :array_1510
+    :array_16b8
     .array-data 4
         0x0
         0x0
@@ -5056,7 +5456,7 @@
     .end array-data
 
     .line 69
-    :array_151c
+    :array_16c4
     .array-data 4
         0x3ea3ffac    # 0.32031f
         0x3d40053e    # 0.04688f
@@ -5065,7 +5465,7 @@
     .end array-data
 
     .line 71
-    :array_1528
+    :array_16d0
     .array-data 4
         0x0
         0x0
@@ -5073,7 +5473,7 @@
         0x3f68403a
     .end array-data
 
-    :array_1534
+    :array_16dc
     .array-data 4
         0x3ea4801f
         0x3d0c0054    # 0.03418f
@@ -5082,7 +5482,7 @@
     .end array-data
 
     .line 73
-    :array_1540
+    :array_16e8
     .array-data 4
         0x0
         0x0
@@ -5090,7 +5490,7 @@
         0x3f17bfc6
     .end array-data
 
-    :array_154c
+    :array_16f4
     .array-data 4
         0x3e9e7ff6
         0x3f124010
@@ -5099,7 +5499,7 @@
     .end array-data
 
     .line 74
-    :array_1558
+    :array_1700
     .array-data 4
         0x3eb3ffac    # 0.35156f
         0x0
@@ -5107,7 +5507,7 @@
         0x3ecaff6d    # 0.39648f
     .end array-data
 
-    :array_1564
+    :array_170c
     .array-data 4
         0x3ea6002a    # 0.32422f
         0x3d2bfdb5    # 0.04199f
@@ -5116,7 +5516,7 @@
     .end array-data
 
     .line 76
-    :array_1570
+    :array_1718
     .array-data 4
         0x0
         0x0
@@ -5124,7 +5524,7 @@
         0x3ec97f63    # 0.39355f
     .end array-data
 
-    :array_157c
+    :array_1724
     .array-data 4
         0x3ea27fa2
         0x3ee00000    # 0.4375f
@@ -5133,7 +5533,7 @@
     .end array-data
 
     .line 77
-    :array_1588
+    :array_1730
     .array-data 4
         0x3eb3ffac    # 0.35156f
         0x0
@@ -5141,7 +5541,7 @@
         0x3e987fcc
     .end array-data
 
-    :array_1594
+    :array_173c
     .array-data 4
         0x3ea30015    # 0.31836f
         0x3f40c005
@@ -5150,7 +5550,7 @@
     .end array-data
 
     .line 78
-    :array_15a0
+    :array_1748
     .array-data 4
         0x3eb3ffac    # 0.35156f
         0x3e997f63    # 0.2998f
@@ -5159,7 +5559,7 @@
     .end array-data
 
     .line 79
-    :array_15ac
+    :array_1754
     .array-data 4
         0x3e8cffeb    # 0.27539f
         0x3d43fe5d    # 0.04785f
@@ -5168,7 +5568,7 @@
     .end array-data
 
     .line 81
-    :array_15b8
+    :array_1760
     .array-data 4
         0x0
         0x0
@@ -5176,7 +5576,7 @@
         0x3f66c02f
     .end array-data
 
-    :array_15c4
+    :array_176c
     .array-data 4
         0x3eba8049
         0x3c40053e    # 0.01172f
@@ -5185,7 +5585,7 @@
     .end array-data
 
     .line 83
-    :array_15d0
+    :array_1778
     .array-data 4
         0x3ee00000    # 0.4375f
         0x0
@@ -5193,7 +5593,7 @@
         0x3e99ffd6    # 0.30078f
     .end array-data
 
-    :array_15dc
+    :array_1784
     .array-data 4
         0x3e900000    # 0.28125f
         0x3e99ffd6    # 0.30078f
@@ -5202,7 +5602,7 @@
     .end array-data
 
     .line 84
-    :array_15e8
+    :array_1790
     .array-data 4
         0x0
         0x0
@@ -5210,7 +5610,7 @@
         0x3f254025
     .end array-data
 
-    :array_15f4
+    :array_179c
     .array-data 4
         0x3e72007e    # 0.23633f
         0x3d1ffd61    # 0.03906f
@@ -5219,7 +5619,7 @@
     .end array-data
 
     .line 86
-    :array_1600
+    :array_17a8
     .array-data 4
         0x0
         0x0
@@ -5227,7 +5627,7 @@
         0x3f280000    # 0.65625f
     .end array-data
 
-    :array_160c
+    :array_17b4
     .array-data 4
         0x3f0c0054    # 0.54688f
         0x3e9f7f8d
@@ -5236,7 +5636,7 @@
     .end array-data
 
     .line 87
-    :array_1618
+    :array_17c0
     .array-data 4
         0x3eb08073
         0x0
@@ -5244,7 +5644,7 @@
         0x3ec9003f    # 0.39258f
     .end array-data
 
-    :array_1624
+    :array_17cc
     .array-data 4
         0x3e96ffc1    # 0.29492f
         0x3f20403a
@@ -5253,7 +5653,7 @@
     .end array-data
 
     .line 88
-    :array_1630
+    :array_17d8
     .array-data 4
         0x3f137fe1
         0x0
@@ -5262,7 +5662,7 @@
     .end array-data
 
     .line 89
-    :array_163c
+    :array_17e4
     .array-data 4
         0x3e73ffac    # 0.23828f
         0x3d1ffd61    # 0.03906f
@@ -5271,7 +5671,7 @@
     .end array-data
 
     .line 91
-    :array_1648
+    :array_17f0
     .array-data 4
         0x0
         0x0
@@ -5279,7 +5679,7 @@
         0x3f6b0015    # 0.91797f
     .end array-data
 
-    :array_1654
+    :array_17fc
     .array-data 4
         0x3e73ffac    # 0.23828f
         0x3d1ffd61    # 0.03906f
@@ -5288,7 +5688,7 @@
     .end array-data
 
     .line 93
-    :array_1660
+    :array_1808
     .array-data 4
         0x0
         0x0
@@ -5296,7 +5696,7 @@
         0x3f69003f    # 0.91016f
     .end array-data
 
-    :array_166c
+    :array_1814
     .array-data 4
         0x3e200000    # 0.15625f
         0x3f26ffc1    # 0.65234f
@@ -5305,7 +5705,7 @@
     .end array-data
 
     .line 94
-    :array_1678
+    :array_1820
     .array-data 4
         0x3f067ff6
         0x0
@@ -5314,7 +5714,7 @@
     .end array-data
 
     .line 95
-    :array_1684
+    :array_182c
     .array-data 4
         0x3e200000    # 0.15625f
         0x3d37fe09    # 0.04492f
@@ -5323,7 +5723,7 @@
     .end array-data
 
     .line 97
-    :array_1690
+    :array_1838
     .array-data 4
         0x0
         0x0
@@ -5331,7 +5731,7 @@
         0x3f678034    # 0.9043f
     .end array-data
 
-    :array_169c
+    :array_1844
     .array-data 4
         0x3e270111    # 0.16309f
         0x3d3c01a3    # 0.0459f
@@ -5340,7 +5740,7 @@
     .end array-data
 
     .line 99
-    :array_16a8
+    :array_1850
     .array-data 4
         0x0
         0x0
@@ -5348,7 +5748,7 @@
         0x3f42bfdb
     .end array-data
 
-    :array_16b4
+    :array_185c
     .array-data 4
         0x3e838088    # 0.25684f
         0x3f4e002a    # 0.80469f
@@ -5357,7 +5757,7 @@
     .end array-data
 
     .line 100
-    :array_16c0
+    :array_1868
     .array-data 4
         0x0
         0x3f43404f    # 0.7627f
@@ -5365,7 +5765,7 @@
         0x3f6c0054    # 0.92188f
     .end array-data
 
-    :array_16cc
+    :array_1874
     .array-data 4
         0x3eacffeb    # 0.33789f
         0x3d300150    # 0.04297f
@@ -5374,7 +5774,7 @@
     .end array-data
 
     .line 102
-    :array_16d8
+    :array_1880
     .array-data 4
         0x0
         0x0
@@ -5382,7 +5782,7 @@
         0x3f6a8049
     .end array-data
 
-    :array_16e4
+    :array_188c
     .array-data 4
         0x3f273ffb
         0x3e76ffc1    # 0.24121f
@@ -5391,7 +5791,7 @@
     .end array-data
 
     .line 103
-    :array_16f0
+    :array_1898
     .array-data 4
         0x3f14801f
         0x0
@@ -5399,7 +5799,7 @@
         0x3f2abfdb
     .end array-data
 
-    :array_16fc
+    :array_18a4
     .array-data 4
         0x3dadff82    # 0.08496f
         0x3e70ff97    # 0.23535f
@@ -5408,7 +5808,7 @@
     .end array-data
 
     .line 104
-    :array_1708
+    :array_18b0
     .array-data 4
         0x3ea27fa2
         0x0
@@ -5417,7 +5817,7 @@
     .end array-data
 
     .line 105
-    :array_1714
+    :array_18bc
     .array-data 4
         0x3e6aff6d    # 0.22949f
         0x3d43fe5d    # 0.04785f
@@ -5426,7 +5826,7 @@
     .end array-data
 
     .line 107
-    :array_1720
+    :array_18c8
     .array-data 4
         0x0
         0x0
@@ -5434,7 +5834,7 @@
         0x3f67bfc6
     .end array-data
 
-    :array_172c
+    :array_18d4
     .array-data 4
         0x3e7eff19    # 0.24902f
         0x3d280496    # 0.04102f
@@ -5443,7 +5843,7 @@
     .end array-data
 
     .line 109
-    :array_1738
+    :array_18e0
     .array-data 4
         0x0
         0x3ef30015    # 0.47461f
@@ -5451,7 +5851,7 @@
         0x3f6f3ffb
     .end array-data
 
-    :array_1744
+    :array_18ec
     .array-data 4
         0x3e6f0069    # 0.2334f
         0x3ef6809d    # 0.48145f
@@ -5460,7 +5860,7 @@
     .end array-data
 
     .line 110
-    :array_1750
+    :array_18f8
     .array-data 4
         0x0
         0x0
@@ -5468,7 +5868,7 @@
         0x3ef2007e    # 0.47266f
     .end array-data
 
-    :array_175c
+    :array_1904
     .array-data 4
         0x3f0cffeb    # 0.55078f
         0x3e96809d    # 0.29395f
@@ -5477,7 +5877,7 @@
     .end array-data
 
     .line 112
-    :array_1768
+    :array_1910
     .array-data 4
         0x3ed4801f
         0x3ea7ff58    # 0.32812f
@@ -5485,7 +5885,7 @@
         0x3f26002a    # 0.64844f
     .end array-data
 
-    :array_1774
+    :array_191c
     .array-data 4
         0x3e52007e    # 0.20508f
         0x3d40053e    # 0.04688f
@@ -5494,7 +5894,7 @@
     .end array-data
 
     .line 113
-    :array_1780
+    :array_1928
     .array-data 4
         0x0
         0x0
@@ -5502,7 +5902,7 @@
         0x3f56ffc1    # 0.83984f
     .end array-data
 
-    :array_178c
+    :array_1934
     .array-data 4
         0x3eb50093    # 0.35352f
         0x3f200000    # 0.625f
@@ -5511,7 +5911,7 @@
     .end array-data
 
     .line 114
-    :array_1798
+    :array_1940
     .array-data 4
         0x3ed4801f
         0x0
@@ -5520,7 +5920,7 @@
     .end array-data
 
     .line 115
-    :array_17a4
+    :array_194c
     .array-data 4
         0x3e89003f    # 0.26758f
         0x3d280496    # 0.04102f
@@ -5529,7 +5929,7 @@
     .end array-data
 
     .line 117
-    :array_17b0
+    :array_1958
     .array-data 4
         0x0
         0x0
@@ -5537,7 +5937,7 @@
         0x3f69ffd6    # 0.91406f
     .end array-data
 
-    :array_17bc
+    :array_1964
     .array-data 4
         0x3e86ffc1    # 0.26367f
         0x3cf0068e    # 0.0293f
@@ -5546,7 +5946,7 @@
     .end array-data
 
     .line 119
-    :array_17c8
+    :array_1970
     .array-data 4
         0x0
         0x0
@@ -5554,7 +5954,7 @@
         0x3f2a8049
     .end array-data
 
-    :array_17d4
+    :array_197c
     .array-data 4
         0x3ea6002a    # 0.32422f
         0x3f34801f
@@ -5563,7 +5963,7 @@
     .end array-data
 
     .line 120
-    :array_17e0
+    :array_1988
     .array-data 4
         0x3ef2007e    # 0.47266f
         0x0
@@ -5572,7 +5972,7 @@
     .end array-data
 
     .line 121
-    :array_17ec
+    :array_1994
     .array-data 4
         0x3e4a0126    # 0.19727f
         0x3d43fe5d    # 0.04785f
@@ -5581,7 +5981,7 @@
     .end array-data
 
     .line 123
-    :array_17f8
+    :array_19a0
     .array-data 4
         0x0
         0x0
@@ -5589,7 +5989,7 @@
         0x3f678034    # 0.9043f
     .end array-data
 
-    :array_1804
+    :array_19ac
     .array-data 4
         0x3e4aff6d    # 0.19824f
         0x3d43fe5d    # 0.04785f
@@ -5598,7 +5998,7 @@
     .end array-data
 
     .line 125
-    :array_1810
+    :array_19b8
     .array-data 4
         0x0
         0x0
@@ -5606,7 +6006,7 @@
         0x3f66c02f
     .end array-data
 
-    :array_181c
+    :array_19c4
     .array-data 4
         0x3f2d7fb7
         0x3ec6ffc1    # 0.38867f
@@ -5615,7 +6015,7 @@
     .end array-data
 
     .line 126
-    :array_1828
+    :array_19d0
     .array-data 4
         0x3edd805e
         0x0
@@ -5623,7 +6023,7 @@
         0x3ef2007e    # 0.47266f
     .end array-data
 
-    :array_1834
+    :array_19dc
     .array-data 4
         0x3eb87fcc
         0x3d3404ea    # 0.04395f
@@ -5632,7 +6032,7 @@
     .end array-data
 
     .line 128
-    :array_1840
+    :array_19e8
     .array-data 4
         0x0
         0x0
@@ -5640,7 +6040,7 @@
         0x3f69003f    # 0.91016f
     .end array-data
 
-    :array_184c
+    :array_19f4
     .array-data 4
         0x3e49003f    # 0.19629f
         0x3ec6002a    # 0.38672f
@@ -5649,7 +6049,7 @@
     .end array-data
 
     .line 129
-    :array_1858
+    :array_1a00
     .array-data 4
         0x3e908073
         0x0
@@ -5657,7 +6057,7 @@
         0x3ef57fb7
     .end array-data
 
-    :array_1864
+    :array_1a0c
     .array-data 4
         0x3f224010
         0x3ec6809d    # 0.3877f
@@ -5666,7 +6066,7 @@
     .end array-data
 
     .line 130
-    :array_1870
+    :array_1a18
     .array-data 4
         0x3ee87fcc    # 0.4541f
         0x0
@@ -5675,7 +6075,7 @@
     .end array-data
 
     .line 131
-    :array_187c
+    :array_1a24
     .array-data 4
         0x3eac0054    # 0.33594f
         0x3de1ff2e    # 0.11035f
@@ -5684,7 +6084,7 @@
     .end array-data
 
     .line 133
-    :array_1888
+    :array_1a30
     .array-data 4
         0x0
         0x0
@@ -5692,7 +6092,7 @@
         0x3f47bfc6
     .end array-data
 
-    :array_1894
+    :array_1a3c
     .array-data 4
         0x3ec08073
         0x3de0029f    # 0.10938f
@@ -5701,7 +6101,7 @@
     .end array-data
 
     .line 135
-    :array_18a0
+    :array_1a48
     .array-data 4
         0x0
         0x0
@@ -5709,7 +6109,7 @@
         0x3f4c801f
     .end array-data
 
-    :array_18ac
+    :array_1a54
     .array-data 4
         0x3eaf0069    # 0.3418f
         0x3f03ffac    # 0.51562f
@@ -5718,7 +6118,7 @@
     .end array-data
 
     .line 136
-    :array_18b8
+    :array_1a60
     .array-data 4
         0x3e7cffeb    # 0.24707f
         0x0
@@ -5726,7 +6126,7 @@
         0x3f41003f    # 0.75391f
     .end array-data
 
-    :array_18c4
+    :array_1a6c
     .array-data 4
         0x3ec1800a
         0x3d86002a    # 0.06543f
@@ -5735,7 +6135,7 @@
     .end array-data
 
     .line 138
-    :array_18d0
+    :array_1a78
     .array-data 4
         0x3e897f63    # 0.26855f
         0x0
@@ -5743,7 +6143,7 @@
         0x3f01ffd6    # 0.50781f
     .end array-data
 
-    :array_18dc
+    :array_1a84
     .array-data 4
         0x3ebc0054    # 0.36719f
         0x3e9b7fe1
@@ -5752,7 +6152,7 @@
     .end array-data
 
     .line 139
-    :array_18e8
+    :array_1a90
     .array-data 4
         0x0
         0x0
@@ -5760,7 +6160,7 @@
         0x3f56002a    # 0.83594f
     .end array-data
 
-    :array_18f4
+    :array_1a9c
     .array-data 4
         0x3eac0054    # 0.33594f
         0x3f363fbc    # 0.71191f
@@ -5769,7 +6169,7 @@
     .end array-data
 
     .line 140
-    :array_1900
+    :array_1aa8
     .array-data 4
         0x3f03ffac    # 0.51562f
         0x0
@@ -5778,7 +6178,7 @@
     .end array-data
 
     .line 141
-    :array_190c
+    :array_1ab4
     .array-data 4
         0x3e878034
         0x3d8e0221    # 0.06934f
@@ -5787,7 +6187,7 @@
     .end array-data
 
     .line 143
-    :array_1918
+    :array_1ac0
     .array-data 4
         0x0
         0x0
@@ -5795,7 +6195,7 @@
         0x3f5cbfb1    # 0.8623f
     .end array-data
 
-    :array_1924
+    :array_1acc
     .array-data 4
         0x3eaa8049
         0x3d8ffeb0    # 0.07031f
@@ -5804,7 +6204,7 @@
     .end array-data
 
     .line 145
-    :array_1930
+    :array_1ad8
     .array-data 4
         0x0
         0x0
@@ -5812,7 +6212,7 @@
         0x3f5c3fe6
     .end array-data
 
-    :array_193c
+    :array_1ae4
     .array-data 4
         0x3e19ffd6    # 0.15039f
         0x3edf0069    # 0.43555f
@@ -5821,7 +6221,7 @@
     .end array-data
 
     .line 146
-    :array_1948
+    :array_1af0
     .array-data 4
         0x3ecaff6d    # 0.39648f
         0x0
@@ -5829,7 +6229,7 @@
         0x3ec6809d    # 0.3877f
     .end array-data
 
-    :array_1954
+    :array_1afc
     .array-data 4
         0x3ea87fcc    # 0.3291f
         0x3d37fe09    # 0.04492f
@@ -5838,7 +6238,7 @@
     .end array-data
 
     .line 148
-    :array_1960
+    :array_1b08
     .array-data 4
         0x3f03404f    # 0.5127f
         0x0
@@ -5846,7 +6246,7 @@
         0x3eb00000    # 0.34375f
     .end array-data
 
-    :array_196c
+    :array_1b14
     .array-data 4
         0x3e79ffd6    # 0.24414f
         0x3ecaff6d    # 0.39648f
@@ -5855,7 +6255,7 @@
     .end array-data
 
     .line 149
-    :array_1978
+    :array_1b20
     .array-data 4
         0x0
         0x0
@@ -5863,7 +6263,7 @@
         0x3ecd805e
     .end array-data
 
-    :array_1984
+    :array_1b2c
     .array-data 4
         0x3eac7f78    # 0.33691f
         0x3f380000    # 0.71875f
@@ -5872,7 +6272,7 @@
     .end array-data
 
     .line 150
-    :array_1990
+    :array_1b38
     .array-data 4
         0x3f03404f    # 0.5127f
         0x3eb0ff97    # 0.3457f
@@ -5881,7 +6281,7 @@
     .end array-data
 
     .line 151
-    :array_199c
+    :array_1b44
     .array-data 4
         0x3e89ffd6    # 0.26953f
         0x3cf7f8cb    # 0.03027f
@@ -5890,7 +6290,7 @@
     .end array-data
 
     .line 153
-    :array_19a8
+    :array_1b50
     .array-data 4
         0x0
         0x0
@@ -5898,7 +6298,7 @@
         0x3eddff82    # 0.43359f
     .end array-data
 
-    :array_19b4
+    :array_1b5c
     .array-data 4
         0x3e72007e    # 0.23633f
         0x3eb57fb7
@@ -5907,7 +6307,7 @@
     .end array-data
 
     .line 154
-    :array_19c0
+    :array_1b68
     .array-data 4
         0x3ed0ff97    # 0.4082f
         0x0
@@ -5915,7 +6315,7 @@
         0x3eb87fcc
     .end array-data
 
-    :array_19cc
+    :array_1b74
     .array-data 4
         0x3e70ff97    # 0.23535f
         0x3f23ffac    # 0.64062f
@@ -5924,7 +6324,7 @@
     .end array-data
 
     .line 155
-    :array_19d8
+    :array_1b80
     .array-data 4
         0x3ed0ff97    # 0.4082f
         0x3eb97f63    # 0.3623f
@@ -5932,7 +6332,7 @@
         0x3f330015    # 0.69922f
     .end array-data
 
-    :array_19e4
+    :array_1b8c
     .array-data 4
         0x3ecb7fe1
         0x3cf0068e    # 0.0293f
@@ -5941,7 +6341,7 @@
     .end array-data
 
     .line 157
-    :array_19f0
+    :array_1b98
     .array-data 4
         0x3f1effc1    # 0.62109f
         0x0
@@ -5949,7 +6349,7 @@
         0x3e5eff19    # 0.21777f
     .end array-data
 
-    :array_19fc
+    :array_1ba4
     .array-data 4
         0x3e70ff97    # 0.23535f
         0x3e8a8049
@@ -5958,7 +6358,7 @@
     .end array-data
 
     .line 158
-    :array_1a08
+    :array_1bb0
     .array-data 4
         0x0
         0x0
@@ -5966,7 +6366,7 @@
         0x3f300000    # 0.6875f
     .end array-data
 
-    :array_1a14
+    :array_1bbc
     .array-data 4
         0x3f193fd1
         0x3f21800a
@@ -5975,7 +6375,7 @@
     .end array-data
 
     .line 159
-    :array_1a20
+    :array_1bc8
     .array-data 4
         0x3ee50093    # 0.44727f
         0x0
@@ -5983,7 +6383,7 @@
         0x3e99003f    # 0.29883f
     .end array-data
 
-    :array_1a2c
+    :array_1bd4
     .array-data 4
         0x3eaa8049
         0x3cf7f8cb    # 0.03027f
@@ -5992,7 +6392,7 @@
     .end array-data
 
     .line 161
-    :array_1a38
+    :array_1be0
     .array-data 4
         0x3f028049
         0x0
@@ -6000,7 +6400,7 @@
         0x3eb0ff97    # 0.3457f
     .end array-data
 
-    :array_1a44
+    :array_1bec
     .array-data 4
         0x3ecc7f78    # 0.39941f
         0x3eb6ffc1    # 0.35742f
@@ -6009,7 +6409,7 @@
     .end array-data
 
     .line 162
-    :array_1a50
+    :array_1bf8
     .array-data 4
         0x0
         0x0
@@ -6017,7 +6417,7 @@
         0x3ec9ffd6    # 0.39453f
     .end array-data
 
-    :array_1a5c
+    :array_1c04
     .array-data 4
         0x3e64ff43    # 0.22363f
         0x3ec9ffd6    # 0.39453f
@@ -6026,7 +6426,7 @@
     .end array-data
 
     .line 163
-    :array_1a68
+    :array_1c10
     .array-data 4
         0x3eb30015    # 0.34961f
         0x0
@@ -6034,7 +6434,7 @@
         0x3ebd805e
     .end array-data
 
-    :array_1a74
+    :array_1c1c
     .array-data 4
         0x3e830015    # 0.25586f
         0x3f413fd1
@@ -6043,7 +6443,7 @@
     .end array-data
 
     .line 164
-    :array_1a80
+    :array_1c28
     .array-data 4
         0x3f028049
         0x3eb2007e    # 0.34766f
@@ -6052,7 +6452,7 @@
     .end array-data
 
     .line 165
-    :array_1a8c
+    :array_1c34
     .array-data 4
         0x3e8c0054    # 0.27344f
         0x3da7ff58    # 0.08203f
@@ -6061,7 +6461,7 @@
     .end array-data
 
     .line 167
-    :array_1a98
+    :array_1c40
     .array-data 4
         0x0
         0x0
@@ -6069,7 +6469,7 @@
         0x3f573ffb
     .end array-data
 
-    :array_1aa4
+    :array_1c4c
     .array-data 4
         0x3ea7ff58    # 0.32812f
         0x3dd800a8    # 0.10547f
@@ -6078,7 +6478,7 @@
     .end array-data
 
     .line 169
-    :array_1ab0
+    :array_1c58
     .array-data 4
         0x0
         0x0
@@ -6086,7 +6486,7 @@
         0x3f2d4025
     .end array-data
 
-    :array_1abc
+    :array_1c64
     .array-data 4
         0x3eaa8049
         0x3f48403a
@@ -6095,7 +6495,7 @@
     .end array-data
 
     .line 170
-    :array_1ac8
+    :array_1c70
     .array-data 4
         0x3eb00000    # 0.34375f
         0x0
@@ -6104,7 +6504,7 @@
     .end array-data
 
     .line 171
-    :array_1ad4
+    :array_1c7c
     .array-data 4
         0x3e83ffac    # 0.25781f
         0x3d3c01a3    # 0.0459f
@@ -6113,7 +6513,7 @@
     .end array-data
 
     .line 173
-    :array_1ae0
+    :array_1c88
     .array-data 4
         0x0
         0x0
@@ -6121,7 +6521,7 @@
         0x3f687fcc    # 0.9082f
     .end array-data
 
-    :array_1aec
+    :array_1c94
     .array-data 4
         0x3f1b0015    # 0.60547f
         0x3d2400fc    # 0.04004f
@@ -6130,7 +6530,7 @@
     .end array-data
 
     .line 175
-    :array_1af8
+    :array_1ca0
     .array-data 4
         0x3ee97f63    # 0.45605f
         0x0
@@ -6138,7 +6538,7 @@
         0x3ebcffeb    # 0.36914f
     .end array-data
 
-    :array_1b04
+    :array_1cac
     .array-data 4
         0x3e7e00d2    # 0.24805f
         0x3d3c01a3    # 0.0459f
@@ -6147,7 +6547,7 @@
     .end array-data
 
     .line 176
-    :array_1b10
+    :array_1cb8
     .array-data 4
         0x0
         0x0
@@ -6155,7 +6555,7 @@
         0x3f68c005
     .end array-data
 
-    :array_1b1c
+    :array_1cc4
     .array-data 4
         0x3e7bff04    # 0.24609f
         0x3c7feb07    # 0.01562f
@@ -6164,7 +6564,7 @@
     .end array-data
 
     .line 178
-    :array_1b28
+    :array_1cd0
     .array-data 4
         0x0
         0x0
@@ -6172,7 +6572,7 @@
         0x3f1c0054    # 0.60938f
     .end array-data
 
-    :array_1b34
+    :array_1cdc
     .array-data 4
         0x3f043fe6    # 0.5166f
         0x3f254025
@@ -6181,7 +6581,7 @@
     .end array-data
 
     .line 179
-    :array_1b40
+    :array_1ce8
     .array-data 4
         0x3f01ffd6    # 0.50781f
         0x0
@@ -6189,7 +6589,7 @@
         0x3ea3ffac    # 0.32031f
     .end array-data
 
-    :array_1b4c
+    :array_1cf4
     .array-data 4
         0x3e3e00d2    # 0.18555f
         0x3f31c044    # 0.69434f
@@ -6198,7 +6598,7 @@
     .end array-data
 
     .line 180
-    :array_1b58
+    :array_1d00
     .array-data 4
         0x3f4bc01a    # 0.7959f
         0x0
@@ -6207,7 +6607,7 @@
     .end array-data
 
     .line 181
-    :array_1b64
+    :array_1d0c
     .array-data 4
         0x3d8c0054    # 0.06836f
         0x3d1ffd61    # 0.03906f
@@ -6216,7 +6616,7 @@
     .end array-data
 
     .line 183
-    :array_1b70
+    :array_1d18
     .array-data 4
         0x0
         0x0
@@ -6224,7 +6624,7 @@
         0x3f6b7fe1
     .end array-data
 
-    :array_1b7c
+    :array_1d24
     .array-data 4
         0x3d8ffeb0    # 0.07031f
         0x3d280496    # 0.04102f
@@ -6233,7 +6633,7 @@
     .end array-data
 
     .line 185
-    :array_1b88
+    :array_1d30
     .array-data 4
         0x0
         0x0
@@ -6241,7 +6641,7 @@
         0x3f69ffd6    # 0.91406f
     .end array-data
 
-    :array_1b94
+    :array_1d3c
     .array-data 4
         0x3f26ffc1    # 0.65234f
         0x3eecffeb    # 0.46289f
@@ -6250,7 +6650,7 @@
     .end array-data
 
     .line 186
-    :array_1ba0
+    :array_1d48
     .array-data 4
         0x3f167ff6
         0x0
@@ -6259,7 +6659,7 @@
     .end array-data
 
     .line 187
-    :array_1bac
+    :array_1d54
     .array-data 4
         0x3e6c0054    # 0.23047f
         0x3d43fe5d    # 0.04785f
@@ -6268,7 +6668,7 @@
     .end array-data
 
     .line 189
-    :array_1bb8
+    :array_1d60
     .array-data 4
         0x0
         0x0
@@ -6276,7 +6676,7 @@
         0x3f678034    # 0.9043f
     .end array-data
 
-    :array_1bc4
+    :array_1d6c
     .array-data 4
         0x3e6d013b    # 0.23145f
         0x3d2bfdb5    # 0.04199f
@@ -6285,7 +6685,7 @@
     .end array-data
 
     .line 191
-    :array_1bd0
+    :array_1d78
     .array-data 4
         0x0
         0x0
@@ -6293,7 +6693,7 @@
         0x3f20403a
     .end array-data
 
-    :array_1bdc
+    :array_1d84
     .array-data 4
         0x3e7cffeb    # 0.24707f
         0x3f2a8049
@@ -6302,7 +6702,7 @@
     .end array-data
 
     .line 192
-    :array_1be8
+    :array_1d90
     .array-data 4
         0x0
         0x3f20c005
@@ -6310,7 +6710,7 @@
         0x3f707fcc
     .end array-data
 
-    :array_1bf4
+    :array_1d9c
     .array-data 4
         0x3e39ffd6    # 0.18164f
         0x3e76ffc1    # 0.24121f
@@ -6319,7 +6719,7 @@
     .end array-data
 
     .line 194
-    :array_1c00
+    :array_1da8
     .array-data 4
         0x3ea30015    # 0.31836f
         0x0
@@ -6327,7 +6727,7 @@
         0x3f26002a    # 0.64844f
     .end array-data
 
-    :array_1c0c
+    :array_1db4
     .array-data 4
         0x3f1e3fbc    # 0.61816f
         0x3e7bff04    # 0.24609f
@@ -6336,7 +6736,7 @@
     .end array-data
 
     .line 195
-    :array_1c18
+    :array_1dc0
     .array-data 4
         0x3efcffeb    # 0.49414f
         0x0
@@ -6344,7 +6744,7 @@
         0x3f21ffd6    # 0.63281f
     .end array-data
 
-    :array_1c24
+    :array_1dcc
     .array-data 4
         0x3ea2007e    # 0.31641f
         0x3d4801f7    # 0.04883f
@@ -6353,7 +6753,7 @@
     .end array-data
 
     .line 196
-    :array_1c30
+    :array_1dd8
     .array-data 4
         0x0
         0x0
@@ -6362,7 +6762,110 @@
     .end array-data
 
     .line 197
-    :array_1c3c
+    :array_1de4
+    .array-data 4
+        0x3e4ffeb0    # 0.20312f
+        0x3d280496    # 0.04102f
+        0x3f4bc01a    # 0.7959f
+        0x3f76002a    # 0.96094f
+    .end array-data
+
+    .line 199
+    :array_1df0
+    .array-data 4
+        0x0
+        0x0
+        0x3f17bfc6
+        0x3f6b7fe1
+    .end array-data
+
+    :array_1dfc
+    .array-data 4
+        0x3ea50093    # 0.32227f
+        0x3d2400fc    # 0.04004f
+        0x3f493fd1
+        0x3f743fe6    # 0.9541f
+    .end array-data
+
+    .line 201
+    :array_1e08
+    .array-data 4
+        0x0
+        0x0
+        0x3eed805e
+        0x3f69ffd6    # 0.91406f
+    .end array-data
+
+    :array_1e14
+    .array-data 4
+        0x3e150093    # 0.14551f
+        0x3ec87fcc    # 0.3916f
+        0x3ea38088    # 0.31934f
+        0x3f51c044    # 0.81934f
+    .end array-data
+
+    .line 202
+    :array_1e20
+    .array-data 4
+        0x3eee7ff6
+        0x0
+        0x3f23c01a
+        0x3edaff6d    # 0.42773f
+    .end array-data
+
+    :array_1e2c
+    .array-data 4
+        0x3e230015    # 0.15918f
+        0x3d04039b    # 0.03223f
+        0x3f0fbfc6
+        0x3f50403a
+    .end array-data
+
+    .line 204
+    :array_1e38
+    .array-data 4
+        0x0
+        0x0
+        0x3ecdff82    # 0.40234f
+        0x3ec7ff58    # 0.39062f
+    .end array-data
+
+    :array_1e44
+    .array-data 4
+        0x3f154025
+        0x3e2d013b    # 0.16895f
+        0x3f58403a
+        0x3f524010
+    .end array-data
+
+    .line 205
+    :array_1e50
+    .array-data 4
+        0x3ecf0069    # 0.4043f
+        0x0
+        0x3f2a8049
+        0x3ea6ffc1    # 0.32617f
+    .end array-data
+
+    :array_1e5c
+    .array-data 4
+        0x3e93ffac    # 0.28906f
+        0x3f1a8049
+        0x3f2abfdb
+        0x3f773ffb
+    .end array-data
+
+    .line 206
+    :array_1e68
+    .array-data 4
+        0x3ecf0069    # 0.4043f
+        0x3ea78034
+        0x3f48403a
+        0x3f021ff3    # 0.5083f
+    .end array-data
+
+    .line 207
+    :array_1e74
     .array-data 4
         0x3e92007e    # 0.28516f
         0x3d3c01a3    # 0.0459f
@@ -6370,8 +6873,8 @@
         0x3f71ffd6    # 0.94531f
     .end array-data
 
-    .line 199
-    :array_1c48
+    .line 209
+    :array_1e80
     .array-data 4
         0x0
         0x0
@@ -6379,7 +6882,7 @@
         0x3f663fbc    # 0.89941f
     .end array-data
 
-    :array_1c54
+    :array_1e8c
     .array-data 4
         0x3e91800a
         0x3d3c01a3    # 0.0459f
@@ -6387,8 +6890,8 @@
         0x3f1c0054    # 0.60938f
     .end array-data
 
-    .line 201
-    :array_1c60
+    .line 211
+    :array_1e98
     .array-data 4
         0x0
         0x0
@@ -6396,7 +6899,7 @@
         0x3f10403a
     .end array-data
 
-    :array_1c6c
+    :array_1ea4
     .array-data 4
         0x3e94801f
         0x3f137fe1
@@ -6404,8 +6907,8 @@
         0x3f737fe1
     .end array-data
 
-    .line 202
-    :array_1c78
+    .line 212
+    :array_1eb0
     .array-data 4
         0x3edcffeb    # 0.43164f
         0x0
@@ -6413,7 +6916,7 @@
         0x3ec00000    # 0.375f
     .end array-data
 
-    :array_1c84
+    :array_1ebc
     .array-data 4
         0x3ec9ffd6    # 0.39453f
         0x3d37fe09    # 0.04492f
@@ -6421,8 +6924,8 @@
         0x3ea00000    # 0.3125f
     .end array-data
 
-    .line 204
-    :array_1c90
+    .line 214
+    :array_1ec8
     .array-data 4
         0x3f03ffac    # 0.51562f
         0x0
@@ -6430,7 +6933,7 @@
         0x3e89003f    # 0.26758f
     .end array-data
 
-    :array_1c9c
+    :array_1ed4
     .array-data 4
         0x3f19ffd6    # 0.60156f
         0x3e89003f    # 0.26758f
@@ -6438,8 +6941,8 @@
         0x3f654025
     .end array-data
 
-    .line 205
-    :array_1ca8
+    .line 215
+    :array_1ee0
     .array-data 4
         0x3eb97f63    # 0.3623f
         0x0
@@ -6447,7 +6950,7 @@
         0x3f20c005
     .end array-data
 
-    :array_1cb4
+    :array_1eec
     .array-data 4
         0x3e82007e    # 0.25391f
         0x3e96ffc1    # 0.29492f
@@ -6455,8 +6958,8 @@
         0x3f73404f    # 0.9502f
     .end array-data
 
-    .line 206
-    :array_1cc0
+    .line 216
+    :array_1ef8
     .array-data 4
         0x0
         0x0
@@ -6464,8 +6967,111 @@
         0x3f27bfc6
     .end array-data
 
-    .line 207
-    :array_1ccc
+    .line 217
+    :array_1f04
+    .array-data 4
+        0x3e6c0054    # 0.23047f
+        0x3d40053e    # 0.04688f
+        0x3f457fb7
+        0x3f74ffeb    # 0.95703f
+    .end array-data
+
+    .line 219
+    :array_1f10
+    .array-data 4
+        0x0
+        0x0
+        0x3f0a8049
+        0x3f69003f    # 0.91016f
+    .end array-data
+
+    :array_1f1c
+    .array-data 4
+        0x3e6f0069    # 0.2334f
+        0x3cf0068e    # 0.0293f
+        0x3f44ffeb    # 0.76953f
+        0x3f1abfdb
+    .end array-data
+
+    .line 221
+    :array_1f28
+    .array-data 4
+        0x0
+        0x0
+        0x3f093fd1
+        0x3f13404f    # 0.5752f
+    .end array-data
+
+    :array_1f34
+    .array-data 4
+        0x3e670111    # 0.22559f
+        0x3f130015    # 0.57422f
+        0x3f467ff6
+        0x3f778034    # 0.9668f
+    .end array-data
+
+    .line 222
+    :array_1f40
+    .array-data 4
+        0x0
+        0x3f13c01a
+        0x3f0cbfb1    # 0.5498f
+        0x3f78403a
+    .end array-data
+
+    :array_1f4c
+    .array-data 4
+        0x3ead805e
+        0x3d280496    # 0.04102f
+        0x3f28c005
+        0x3f76002a    # 0.96094f
+    .end array-data
+
+    .line 224
+    :array_1f58
+    .array-data 4
+        0x0
+        0x0
+        0x3ea3ffac    # 0.32031f
+        0x3f6b7fe1
+    .end array-data
+
+    :array_1f64
+    .array-data 4
+        0x3f1d7fb7
+        0x3e7bff04    # 0.24609f
+        0x3f5cbfb1    # 0.8623f
+        0x3f667ff6
+    .end array-data
+
+    .line 225
+    :array_1f70
+    .array-data 4
+        0x3f0f3ffb
+        0x0
+        0x3f4e7ff6
+        0x3f278034    # 0.6543f
+    .end array-data
+
+    :array_1f7c
+    .array-data 4
+        0x3e0c0054    # 0.13672f
+        0x3e7eff19    # 0.24902f
+        0x3ebe7ff6
+        0x3f68403a
+    .end array-data
+
+    .line 226
+    :array_1f88
+    .array-data 4
+        0x3ea50093    # 0.32227f
+        0x0
+        0x3f0ec02f
+        0x3f287fcc    # 0.6582f
+    .end array-data
+
+    .line 227
+    :array_1f94
     .array-data 4
         0x3ea3ffac    # 0.32031f
         0x3d2400fc    # 0.04004f
@@ -6473,8 +7079,8 @@
         0x3f743fe6    # 0.9541f
     .end array-data
 
-    .line 209
-    :array_1cd8
+    .line 229
+    :array_1fa0
     .array-data 4
         0x0
         0x0
@@ -6482,7 +7088,7 @@
         0x3f69ffd6    # 0.91406f
     .end array-data
 
-    :array_1ce4
+    :array_1fac
     .array-data 4
         0x3eae7ff6
         0x3d37fe09    # 0.04492f
@@ -6490,8 +7096,8 @@
         0x3f09800a
     .end array-data
 
-    .line 211
-    :array_1cf0
+    .line 231
+    :array_1fb8
     .array-data 4
         0x0
         0x0
@@ -6499,7 +7105,7 @@
         0x3f7c0054    # 0.98438f
     .end array-data
 
-    :array_1cfc
+    :array_1fc4
     .array-data 4
         0x3ea4801f
         0x3f09ffd6    # 0.53906f
@@ -6507,8 +7113,8 @@
         0x3f737fe1
     .end array-data
 
-    .line 212
-    :array_1d08
+    .line 232
+    :array_1fd0
     .array-data 4
         0x3ea6002a    # 0.32422f
         0x0
@@ -6516,7 +7122,7 @@
         0x3f530015    # 0.82422f
     .end array-data
 
-    :array_1d14
+    :array_1fdc
     .array-data 4
         0x3ec0ff97    # 0.37695f
         0x3d1ffd61    # 0.03906f
@@ -6524,8 +7130,8 @@
         0x3ea38088    # 0.31934f
     .end array-data
 
-    .line 214
-    :array_1d20
+    .line 234
+    :array_1fe8
     .array-data 4
         0x3eb6809d    # 0.35645f
         0x0
@@ -6533,7 +7139,7 @@
         0x3e8f7f8d
     .end array-data
 
-    :array_1d2c
+    :array_1ff4
     .array-data 4
         0x3ea50093    # 0.32227f
         0x3e8c0054    # 0.27344f
@@ -6541,8 +7147,8 @@
         0x3f473ffb
     .end array-data
 
-    .line 215
-    :array_1d38
+    .line 235
+    :array_2000
     .array-data 4
         0x0
         0x0
@@ -6550,7 +7156,7 @@
         0x3f013fd1
     .end array-data
 
-    :array_1d44
+    :array_200c
     .array-data 4
         0x3ea78034
         0x3f39800a
@@ -6558,8 +7164,8 @@
         0x3f74ffeb    # 0.95703f
     .end array-data
 
-    .line 216
-    :array_1d50
+    .line 236
+    :array_2018
     .array-data 4
         0x3f14ffeb    # 0.58203f
         0x0
@@ -6567,8 +7173,8 @@
         0x3e6dff82    # 0.23242f
     .end array-data
 
-    .line 217
-    :array_1d5c
+    .line 237
+    :array_2024
     .array-data 4
         0x3d9bff04    # 0.07617f
         0x3df7fe09    # 0.12109f
@@ -6576,8 +7182,8 @@
         0x3f607fcc
     .end array-data
 
-    .line 219
-    :array_1d68
+    .line 239
+    :array_2030
     .array-data 4
         0x0
         0x0
@@ -6585,7 +7191,7 @@
         0x3f41800a
     .end array-data
 
-    :array_1d74
+    :array_203c
     .array-data 4
         0x3eb9003f    # 0.36133f
         0x3e0ffeb0    # 0.14062f
@@ -6593,8 +7199,8 @@
         0x3f5b0015    # 0.85547f
     .end array-data
 
-    .line 221
-    :array_1d80
+    .line 241
+    :array_2048
     .array-data 4
         0x0
         0x0
@@ -6602,7 +7208,7 @@
         0x3f36ffc1    # 0.71484f
     .end array-data
 
-    :array_1d8c
+    :array_2054
     .array-data 4
         0x3cdff823    # 0.02734f
         0x3ed4801f
@@ -6610,8 +7216,8 @@
         0x3f51800a
     .end array-data
 
-    .line 222
-    :array_1d98
+    .line 242
+    :array_2060
     .array-data 4
         0x3f0e7ff6
         0x0
@@ -6619,8 +7225,8 @@
         0x3ece7ff6
     .end array-data
 
-    .line 223
-    :array_1da4
+    .line 243
+    :array_206c
     .array-data 4
         0x3e7800a8    # 0.24219f
         0x3d4801f7    # 0.04883f
@@ -6628,8 +7234,8 @@
         0x3f737fe1
     .end array-data
 
-    .line 225
-    :array_1db0
+    .line 245
+    :array_2078
     .array-data 4
         0x0
         0x0
@@ -6637,7 +7243,7 @@
         0x3f66ffc1    # 0.90234f
     .end array-data
 
-    :array_1dbc
+    :array_2084
     .array-data 4
         0x3e9f7f8d
         0x3d13fd0d    # 0.03613f
@@ -6645,8 +7251,8 @@
         0x3ed800a8    # 0.42188f
     .end array-data
 
-    .line 227
-    :array_1dc8
+    .line 247
+    :array_2090
     .array-data 4
         0x3f03c01a
         0x0
@@ -6654,7 +7260,7 @@
         0x3ec57fb7
     .end array-data
 
-    :array_1dd4
+    :array_209c
     .array-data 4
         0x3e78feef    # 0.24316f
         0x3ecc0054    # 0.39844f
@@ -6662,8 +7268,8 @@
         0x3f757fb7
     .end array-data
 
-    .line 228
-    :array_1de0
+    .line 248
+    :array_20a8
     .array-data 4
         0x0
         0x0
@@ -6671,7 +7277,7 @@
         0x3f0f8034
     .end array-data
 
-    :array_1dec
+    :array_20b4
     .array-data 4
         0x3ed1800a
         0x3c5013a9    # 0.0127f
@@ -6679,8 +7285,8 @@
         0x3f40c005
     .end array-data
 
-    .line 230
-    :array_1df8
+    .line 250
+    :array_20c0
     .array-data 4
         0x0
         0x0
@@ -6688,7 +7294,7 @@
         0x3f3d7fb7
     .end array-data
 
-    :array_1e04
+    :array_20cc
     .array-data 4
         0x3e600000    # 0.21875f
         0x3eaf0069    # 0.3418f
@@ -6696,8 +7302,8 @@
         0x3f573ffb
     .end array-data
 
-    .line 231
-    :array_1e10
+    .line 251
+    :array_20d8
     .array-data 4
         0x3ebe7ff6
         0x0
@@ -6705,7 +7311,7 @@
         0x3eff7f8d
     .end array-data
 
-    :array_1e1c
+    :array_20e4
     .array-data 4
         0x3ea30015    # 0.31836f
         0x3f27bfc6
@@ -6713,8 +7319,8 @@
         0x3f78403a
     .end array-data
 
-    .line 232
-    :array_1e28
+    .line 252
+    :array_20f0
     .array-data 4
         0x3f0e7ff6
         0x0
@@ -6722,8 +7328,8 @@
         0x3ea0ff97    # 0.31445f
     .end array-data
 
-    .line 233
-    :array_1e34
+    .line 253
+    :array_20fc
     .array-data 4
         0x3e9d805e
         0x3d43fe5d    # 0.04785f
@@ -6731,8 +7337,8 @@
         0x3f73ffac    # 0.95312f
     .end array-data
 
-    .line 235
-    :array_1e40
+    .line 255
+    :array_2108
     .array-data 4
         0x0
         0x0
@@ -6740,7 +7346,7 @@
         0x3f67bfc6
     .end array-data
 
-    :array_1e4c
+    :array_2114
     .array-data 4
         0x3e9d805e
         0x3d43fe5d    # 0.04785f
@@ -6748,8 +7354,8 @@
         0x3f3cbfb1    # 0.7373f
     .end array-data
 
-    .line 237
-    :array_1e58
+    .line 257
+    :array_2120
     .array-data 4
         0x0
         0x0
@@ -6757,7 +7363,7 @@
         0x3f307fcc
     .end array-data
 
-    :array_1e64
+    :array_212c
     .array-data 4
         0x3ea4801f
         0x3f430015    # 0.76172f
@@ -6765,8 +7371,8 @@
         0x3f73c01a
     .end array-data
 
-    .line 238
-    :array_1e70
+    .line 258
+    :array_2138
     .array-data 4
         0x3ec6002a    # 0.38672f
         0x0
@@ -6774,7 +7380,7 @@
         0x3e430015    # 0.19043f
     .end array-data
 
-    :array_1e7c
+    :array_2144
     .array-data 4
         0x3ecb7fe1
         0x3cc7f77b    # 0.02441f
@@ -6782,8 +7388,8 @@
         0x3ea2007e    # 0.31641f
     .end array-data
 
-    .line 240
-    :array_1e88
+    .line 260
+    :array_2150
     .array-data 4
         0x3f13c01a
         0x0
@@ -6791,7 +7397,7 @@
         0x3e957fb7
     .end array-data
 
-    :array_1e94
+    :array_215c
     .array-data 4
         0x3e46002a    # 0.19336f
         0x3e887fcc    # 0.2666f
@@ -6799,8 +7405,8 @@
         0x3f34bfb1
     .end array-data
 
-    .line 241
-    :array_1ea0
+    .line 261
+    :array_2168
     .array-data 4
         0x3ed2007e    # 0.41016f
         0x0
@@ -6808,7 +7414,7 @@
         0x3ee0ff97    # 0.43945f
     .end array-data
 
-    :array_1eac
+    :array_2174
     .array-data 4
         0x3e9c0054    # 0.30469f
         0x3e897f63    # 0.26855f
@@ -6816,8 +7422,8 @@
         0x3f74ffeb    # 0.95703f
     .end array-data
 
-    .line 242
-    :array_1eb8
+    .line 262
+    :array_2180
     .array-data 4
         0x0
         0x0
@@ -6825,8 +7431,8 @@
         0x3f30403a
     .end array-data
 
-    .line 243
-    :array_1ec4
+    .line 263
+    :array_218c
     .array-data 4
         0x3e93ffac    # 0.28906f
         0x3e0f0069    # 0.13965f
@@ -6834,8 +7440,8 @@
         0x3f5c3fe6
     .end array-data
 
-    .line 245
-    :array_1ed0
+    .line 265
+    :array_2198
     .array-data 4
         0x0
         0x0
@@ -6843,7 +7449,7 @@
         0x3f387fcc    # 0.7207f
     .end array-data
 
-    :array_1edc
+    :array_21a4
     .array-data 4
         0x3f1d4025
         0x3e5cffeb    # 0.21582f
@@ -6851,8 +7457,8 @@
         0x3f4fbfc6
     .end array-data
 
-    .line 247
-    :array_1ee8
+    .line 267
+    :array_21b0
     .array-data 4
         0x3eaf7f8d
         0x0
@@ -6860,7 +7466,7 @@
         0x3f187fcc    # 0.5957f
     .end array-data
 
-    :array_1ef4
+    :array_21bc
     .array-data 4
         0x3e950093    # 0.29102f
         0x3e0f0069    # 0.13965f
@@ -6868,8 +7474,8 @@
         0x3f5d4025
     .end array-data
 
-    .line 248
-    :array_1f00
+    .line 268
+    :array_21c8
     .array-data 4
         0x0
         0x0
@@ -6877,8 +7483,8 @@
         0x3f39800a
     .end array-data
 
-    .line 249
-    :array_1f0c
+    .line 269
+    :array_21d4
     .array-data 4
         0x3e400000    # 0.1875f
         0x3dd5feda    # 0.10449f
@@ -6886,8 +7492,8 @@
         0x3f654025
     .end array-data
 
-    .line 251
-    :array_1f18
+    .line 271
+    :array_21e0
     .array-data 4
         0x0
         0x0
@@ -6895,7 +7501,7 @@
         0x3f4a8049
     .end array-data
 
-    :array_1f24
+    :array_21ec
     .array-data 4
         0x3e39ffd6    # 0.18164f
         0x3dcc0054    # 0.09961f
@@ -6903,8 +7509,8 @@
         0x3f493fd1
     .end array-data
 
-    .line 253
-    :array_1f30
+    .line 273
+    :array_21f8
     .array-data 4
         0x0
         0x0
@@ -6912,7 +7518,7 @@
         0x3f2fbfc6
     .end array-data
 
-    :array_1f3c
+    :array_2204
     .array-data 4
         0x3e8d805e
         0x3f573ffb
@@ -6920,8 +7526,8 @@
         0x3f76002a    # 0.96094f
     .end array-data
 
-    .line 254
-    :array_1f48
+    .line 274
+    :array_2210
     .array-data 4
         0x0
         0x3f30403a
@@ -6929,7 +7535,7 @@
         0x3f4effc1    # 0.80859f
     .end array-data
 
-    :array_1f54
+    :array_221c
     .array-data 4
         0x3e987fcc
         0x3dcffeb0    # 0.10156f
@@ -6937,8 +7543,8 @@
         0x3ee08073
     .end array-data
 
-    .line 256
-    :array_1f60
+    .line 276
+    :array_2228
     .array-data 4
         0x3f030015    # 0.51172f
         0x3ecf0069    # 0.4043f
@@ -6946,7 +7552,7 @@
         0x3f3dbff0
     .end array-data
 
-    :array_1f6c
+    :array_2234
     .array-data 4
         0x3e350093    # 0.17676f
         0x3ecc0054    # 0.39844f
@@ -6954,8 +7560,8 @@
         0x3f66ffc1    # 0.90234f
     .end array-data
 
-    .line 257
-    :array_1f78
+    .line 277
+    :array_2240
     .array-data 4
         0x0
         0x0
@@ -6963,7 +7569,7 @@
         0x3f01003f    # 0.50391f
     .end array-data
 
-    :array_1f84
+    :array_224c
     .array-data 4
         0x3f1d7fb7
         0x3efd805e
@@ -6971,8 +7577,8 @@
         0x3f65bff0
     .end array-data
 
-    .line 258
-    :array_1f90
+    .line 278
+    :array_2258
     .array-data 4
         0x3f030015    # 0.51172f
         0x0
@@ -6980,8 +7586,8 @@
         0x3ecdff82    # 0.40234f
     .end array-data
 
-    .line 259
-    :array_1f9c
+    .line 279
+    :array_2264
     .array-data 4
         0x3dd2007e    # 0.10254f
         0x3d8ffeb0    # 0.07031f
@@ -6989,8 +7595,8 @@
         0x3f6cbfb1    # 0.9248f
     .end array-data
 
-    .line 261
-    :array_1fa8
+    .line 281
+    :array_2270
     .array-data 4
         0x0
         0x0
@@ -6998,7 +7604,7 @@
         0x3f5abfdb
     .end array-data
 
-    :array_1fb4
+    :array_227c
     .array-data 4
         0x3dcffeb0    # 0.10156f
         0x3d8ffeb0    # 0.07031f
@@ -7006,8 +7612,8 @@
         0x3f4bc01a    # 0.7959f
     .end array-data
 
-    .line 263
-    :array_1fc0
+    .line 283
+    :array_2288
     .array-data 4
         0x0
         0x0
@@ -7015,7 +7621,7 @@
         0x3f39c044    # 0.72559f
     .end array-data
 
-    :array_1fcc
+    :array_2294
     .array-data 4
         0x3e978034    # 0.2959f
         0x3f33c01a
@@ -7023,8 +7629,8 @@
         0x3f72bfdb
     .end array-data
 
-    .line 264
-    :array_1fd8
+    .line 284
+    :array_22a0
     .array-data 4
         0x0
         0x3f3a4010
@@ -7032,7 +7638,7 @@
         0x3f793fd1
     .end array-data
 
-    :array_1fe4
+    :array_22ac
     .array-data 4
         0x3d9800a8    # 0.07422f
         0x3e7b00bd    # 0.24512f
@@ -7040,8 +7646,8 @@
         0x3f49c044    # 0.78809f
     .end array-data
 
-    .line 266
-    :array_1ff0
+    .line 286
+    :array_22b8
     .array-data 4
         0x3ea87fcc    # 0.3291f
         0x0
@@ -7049,7 +7655,7 @@
         0x3f0b0015    # 0.54297f
     .end array-data
 
-    :array_1ffc
+    :array_22c4
     .array-data 4
         0x3f28c005
         0x3e80ff97    # 0.25195f
@@ -7057,8 +7663,8 @@
         0x3f49c044    # 0.78809f
     .end array-data
 
-    .line 267
-    :array_2008
+    .line 287
+    :array_22d0
     .array-data 4
         0x3f167ff6
         0x0
@@ -7066,7 +7672,7 @@
         0x3f093fd1
     .end array-data
 
-    :array_2014
+    :array_22dc
     .array-data 4
         0x3ea50093    # 0.32227f
         0x3da5fd8b    # 0.08105f
@@ -7074,8 +7680,8 @@
         0x3f6d4025
     .end array-data
 
-    .line 268
-    :array_2020
+    .line 288
+    :array_22e8
     .array-data 4
         0x0
         0x0
@@ -7083,8 +7689,8 @@
         0x3f587fcc    # 0.8457f
     .end array-data
 
-    .line 269
-    :array_202c
+    .line 289
+    :array_22f4
     .array-data 4
         0x3e6dff82    # 0.23242f
         0x3d3c01a3    # 0.0459f
@@ -7092,8 +7698,8 @@
         0x3f73ffac    # 0.95312f
     .end array-data
 
-    .line 271
-    :array_2038
+    .line 291
+    :array_2300
     .array-data 4
         0x0
         0x0
@@ -7101,7 +7707,7 @@
         0x3f68403a
     .end array-data
 
-    :array_2044
+    :array_230c
     .array-data 4
         0x3e6dff82    # 0.23242f
         0x3d2bfdb5    # 0.04199f
@@ -7109,8 +7715,8 @@
         0x3f2b0015    # 0.66797f
     .end array-data
 
-    .line 273
-    :array_2050
+    .line 293
+    :array_2318
     .array-data 4
         0x0
         0x0
@@ -7118,7 +7724,7 @@
         0x3f20403a
     .end array-data
 
-    :array_205c
+    :array_2324
     .array-data 4
         0x3e897f63    # 0.26855f
         0x3f23c01a
@@ -7126,8 +7732,8 @@
         0x3f74bfb1
     .end array-data
 
-    .line 274
-    :array_2068
+    .line 294
+    :array_2330
     .array-data 4
         0x3f08403a
         0x0
@@ -7135,7 +7741,7 @@
         0x3ea2007e    # 0.31641f
     .end array-data
 
-    :array_2074
+    :array_233c
     .array-data 4
         0x3eb800a8    # 0.35938f
         0x3d2400fc    # 0.04004f
@@ -7143,8 +7749,8 @@
         0x3e93ffac    # 0.28906f
     .end array-data
 
-    .line 276
-    :array_2080
+    .line 296
+    :array_2348
     .array-data 4
         0x3f11c044    # 0.56934f
         0x0
@@ -7152,7 +7758,7 @@
         0x3e7eff19    # 0.24902f
     .end array-data
 
-    :array_208c
+    :array_2354
     .array-data 4
         0x3f1d4025
         0x3e9e7ff6
@@ -7160,8 +7766,8 @@
         0x3f5effc1    # 0.87109f
     .end array-data
 
-    .line 277
-    :array_2098
+    .line 297
+    :array_2360
     .array-data 4
         0x3ed1800a
         0x0
@@ -7169,7 +7775,7 @@
         0x3f0fbfc6
     .end array-data
 
-    :array_20a4
+    :array_236c
     .array-data 4
         0x3e6a0126    # 0.22852f
         0x3e89ffd6    # 0.26953f
@@ -7177,8 +7783,8 @@
         0x3f74bfb1
     .end array-data
 
-    .line 278
-    :array_20b0
+    .line 298
+    :array_2378
     .array-data 4
         0x0
         0x0
