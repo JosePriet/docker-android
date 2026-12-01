@@ -78,7 +78,7 @@
 
     move-result-object v7
 
-    const-string v8, "0000001c03fe7ffe7ffe7ffe7ffe7ffe7ff63ffc1ff00fe00ff007e007e00000"
+    const-string v8, "0000003c03fe7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff00ff007e007e00000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -107,7 +107,7 @@
 
     move-result-object v7
 
-    const-string v8, "000007f81ffc1ffc1ffc1ffe1ffe3ffe3ffe3ffe7ff07fc07e007c0070000000"
+    const-string v8, "00800ff81ffc1ffc1ffe1ffe3ffe3ffe3ffe7ffc7fe07fc07e007c0070000000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -140,7 +140,7 @@
 
     move-result-object v7
 
-    const-string v8, "00007c007f727fe87fe83ff83ffc1ff00fe00fe00ff00fe007e007e000400000"
+    const-string v8, "00007c007f727ffc7ff83ff83ffc1ff80fe00fe00ff00fe007e007e002400000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -169,7 +169,7 @@
 
     move-result-object v7
 
-    const-string v8, "04200ff01ff81ff81ff81ffc3ffc3ffc7ffe7ffe7ffe7ffe63fe21bc00080000"
+    const-string v8, "04200ff01ff81ff81ff83ffc3ffc3ffc7ffe7ffe7ffe7ffe73fe21fe00080000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -202,7 +202,7 @@
 
     move-result-object v7
 
-    const-string v8, "000027b67ffc3ff80ff02fe03ff83ff81ff81ff01ff00ff00db00d2004000000"
+    const-string v8, "000077b67ffe3ffc0ff83fe83ff83ff81ff81ff01ff00ff00ff00d2004000000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -231,7 +231,7 @@
 
     move-result-object v7
 
-    const-string v8, "00000ff81ff87ff07fe27ff6c7fe47fe5ffe7ffc7dfe7ffe6ffc7ffc3ffc0000"
+    const-string v8, "00000ff81ff87ff27ff27ff647fe47fe7ffe7ffe7ffe7ffe7ffe7ffc3ffc0000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -260,7 +260,7 @@
 
     move-result-object v7
 
-    const-string v8, "00000fe01ff03ff83ff83ffc3ffc3ffc1ffc4ffc4ffc7ffe3ffe3ffe7c060000"
+    const-string v8, "00000ff01ff83ff83ff83ffc3ffc3ffc3ffc4ffc4ffc7ffe7ffe7ffe7c060000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -283,10 +283,10 @@
     .line 40
     :array_100
     .array-data 4
-        0x3eae7ff6
-        0x3ddbff04    # 0.10742f
-        0x3f27bfc6
-        0x3f3a8049
+        0x3eadff82    # 0.33984f
+        0x3dd4024b    # 0.10352f
+        0x3f287fcc    # 0.6582f
+        0x3f3b0015    # 0.73047f
     .end array-data
 
     .line 42
@@ -294,31 +294,31 @@
     .array-data 4
         0x0
         0x0
-        0x3ea0ff97    # 0.31445f
-        0x3f1effc1    # 0.62109f
+        0x3ea30015    # 0.31836f
+        0x3f207fcc
     .end array-data
 
     :array_118
     .array-data 4
-        0x3ec00000    # 0.375f
-        0x3f25bff0
-        0x3f24bfb1
+        0x3ebf7f8d
+        0x3f26002a    # 0.64844f
+        0x3f24ffeb    # 0.64453f
         0x3f69c044    # 0.91309f
     .end array-data
 
     .line 43
     :array_124
     .array-data 4
-        0x3ea2007e    # 0.31641f
+        0x3ea3ffac    # 0.32031f
         0x0
-        0x3f15bff0
-        0x3e87ff58    # 0.26562f
+        0x3f173ffb
+        0x3e878034
     .end array-data
 
     :array_130
     .array-data 4
-        0x3ea7ff58    # 0.32812f
-        0x3dd5feda    # 0.10449f
+        0x3ea87fcc    # 0.3291f
+        0x3dd4024b    # 0.10352f
         0x3f29800a
         0x3f01c044    # 0.50684f
     .end array-data
@@ -328,50 +328,50 @@
     .array-data 4
         0x0
         0x0
-        0x3eaaff6d    # 0.33398f
-        0x3f4e002a    # 0.80469f
+        0x3eaa8049
+        0x3f4e7ff6
     .end array-data
 
     :array_148
     .array-data 4
         0x3eac0054    # 0.33594f
-        0x3f078034    # 0.5293f
+        0x3f07bfc6
         0x3f2a4010
-        0x3f69ffd6    # 0.91406f
+        0x3f6a4010
     .end array-data
 
     .line 46
     :array_154
     .array-data 4
-        0x3eac0054    # 0.33594f
+        0x3eab7fe1
         0x0
-        0x3f2a4010
+        0x3f29ffd6    # 0.66406f
         0x3f44ffeb    # 0.76953f
     .end array-data
 
     :array_160
     .array-data 4
-        0x3ec08073
-        0x3db00150    # 0.08594f
-        0x3f1ec02f
+        0x3ec00000    # 0.375f
+        0x3db1fddf    # 0.08691f
+        0x3f1f3ffb
         0x3ea7ff58    # 0.32812f
     .end array-data
 
     .line 48
     :array_16c
     .array-data 4
-        0x3ea87fcc    # 0.3291f
+        0x3ea97f63    # 0.33105f
         0x0
-        0x3f12bfdb
-        0x3ef800a8    # 0.48438f
+        0x3f13ffac    # 0.57812f
+        0x3ef6ffc1    # 0.48242f
     .end array-data
 
     :array_178
     .array-data 4
         0x3eaaff6d    # 0.33398f
-        0x3eb9ffd6    # 0.36328f
-        0x3f293fd1
-        0x3f3abfdb
+        0x3eb9003f    # 0.36133f
+        0x3f29c044    # 0.66309f
+        0x3f3b0015    # 0.73047f
     .end array-data
 
     .line 49
@@ -379,25 +379,25 @@
     .array-data 4
         0x0
         0x0
-        0x3ea78034
-        0x3f3b7fe1
+        0x3ea87fcc    # 0.3291f
+        0x3f3cffeb    # 0.73828f
     .end array-data
 
     :array_190
     .array-data 4
-        0x3eb87fcc
-        0x3f43ffac    # 0.76562f
+        0x3eb9003f    # 0.36133f
+        0x3f43c01a
         0x3f207fcc
-        0x3f6cffeb    # 0.92578f
+        0x3f6d7fb7
     .end array-data
 
     .line 50
     :array_19c
     .array-data 4
-        0x3f13404f    # 0.5752f
+        0x3f14801f
         0x0
-        0x3f578034    # 0.8418f
-        0x3ea3ffac    # 0.32031f
+        0x3f587fcc    # 0.8457f
+        0x3ea6ffc1    # 0.32617f
     .end array-data
 .end method
 
