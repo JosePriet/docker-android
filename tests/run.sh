@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = VFX ] || [ "$STAGE" = VFX2 ] || [ "$STAGE" = VFX3 ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = VFX ] || [ "$STAGE" = VFX2 ] || [ "$STAGE" = VFX3 ] || [ "$STAGE" = SHOTSP ] || [ "$STAGE" = SHOTSE ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -585,6 +585,56 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     put corsair_capital reaver; sleep 6; rec vfx3_flagship_death 12; sleep 1; put corsair_vfx_boom flagship_3; sleep 10; pull vfx3_flagship_death
     grep -E "ModTest|ModDev|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/vfx3_events.txt
     a shell "rm -f $T/corsair_capital $T/corsair_ccef_god $T/corsair_vfx_q $T/corsair_spawn $T/corsair_skill $T/corsair_skill_ready"
+    finish; exit 0
+  fi
+  # ---- v60 weapon shot looks (owner picks 2026-11-30, ModShots): one short screen recording per weapon.
+  # SHOTSP: the player's guns on the starting hull (Small), then on the Leviathan at stage 5 (Large: charge glow,
+  # heavy muzzle, screen light, shake). SHOTSE: each faction flagship firing at the player (Large enemy looks:
+  # flak, spines, disintegrator, artillery, solar lance, railgun, arc), pirates with their stock lasers and
+  # missiles, the Phoenix Lance. Videos out/shots_*.mp4; evidence logcat "ModTest shots live=..".
+  if [ "$STAGE" = SHOTSP ] || [ "$STAGE" = SHOTSE ]; then
+    LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    rec() { timeout 200 adb shell screenrecord --time-limit $2 --bit-rate 8000000 /sdcard/$1.mp4 >/dev/null 2>&1 & }
+    pull() { sleep 3; timeout 60 adb pull /sdcard/$1.mp4 $OUT/$1.mp4 >/dev/null 2>&1; log "pulled $1: $(stat -c %s $OUT/$1.mp4 2>/dev/null)"; a shell rm -f /sdcard/$1.mp4; }
+    fire() { a shell input motionevent DOWN 1930 860; sleep 0.2; a shell input motionevent MOVE 1930 760; sleep 0.2; a shell input motionevent MOVE 1932 680; sleep $1; a shell input motionevent UP 1932 680; }
+    kill_all() { put corsair_kill 1; sleep 3; a shell "rm -f $T/corsair_kill"; sleep 1; }
+    ev_shots() { log "EVIDENCE $1: $(grep -E "ModTest.*shots" $LG | tail -1 | sed 's/^.*): //')"; }
+    sleep 15; need start; a shell input keyevent KEYCODE_BACK; sleep 3; noexit
+    put corsair_ccef_god 1; put corsair_vfx_q 2; sleep 3; shot shots_start
+    # one clip: equip $1, two targets ahead, record while the guns fire
+    clip() { # $1 weapon type, $2 tag, $3 fire seconds
+      put corsair_weapon $1; sleep 2
+      put corsair_spawn defensor,elite,$2; sleep 1.2; put corsair_spawn albatros,elite,x$2; sleep 2
+      rec shots_$2 12; sleep 0.5; fire ${3:-8}; sleep 2.5; shot $2; sleep 1; pull shots_$2
+      ev_shots $2; kill_all
+    }
+    WEAPONS="modRailgun:rail modAutocannon:autocannon modFlak:flak modBioSpine:spines modArtillery:artillery modBlaster:blaster modLance:solar_lance modDisintegrator:disintegrator modArcProjector:arc"
+    if [ "$STAGE" = SHOTSP ]; then
+      for W in $WEAPONS; do clip ${W%%:*} small_${W#*:} 8; done
+      put corsair_weapon none; sleep 1
+      if fly hullLeviathan Leviathan leviathan; then
+        put corsair_refit 10; sleep 4; shot leviathan_s5
+        log "EVIDENCE refit: $(grep -E "ModTest.*v38refit" $LG | tail -1 | sed 's/^.*): //')"
+        for W in $WEAPONS; do clip ${W%%:*} large_${W#*:} 8; done
+      fi
+    else
+      # enemy flagships at 29% hull turn on the player; the player holds fire so only their shots are on screen
+      for F in reaver:flak kretari:spines varn:disintegrator ironclad:artillery helion:solar_lance spartan:rail warden:arc; do
+        f=${F%%:*}; c=${F#*:}
+        a shell "rm -f $T/corsair_capfight"; put corsair_capital $f; sleep 6; put corsair_capfight 1; sleep 3
+        rec shots_enemy_${c}_$f 14; sleep 15; shot enemy_$f; pull shots_enemy_${c}_$f; ev_shots enemy_$f
+      done
+      a shell "rm -f $T/corsair_capfight"; put corsair_capital none; sleep 3
+      # pirates with the AI on: stock lasers (EnergyLaser) and missiles
+      put corsair_spawn defensor,elite,ai1; sleep 1.2; put corsair_spawn albatros,ai2; sleep 1.2; put corsair_spawn frelon,elite,ai3; sleep 3
+      rec shots_enemy_stock_lasers_missiles 16; sleep 17; shot pirates; pull shots_enemy_stock_lasers_missiles; ev_shots pirates
+      kill_all
+      # Phoenix Lance (unlock + Mk III in the hold, then equipped)
+      put corsair_lance 1; sleep 3; clip modPhoenixLanceMk3 phoenix 9
+    fi
+    grep -E "ModTest|ModDev|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/shots_events.txt
+    a shell "rm -f $T/corsair_capital $T/corsair_capfight $T/corsair_ccef_god $T/corsair_vfx_q $T/corsair_spawn $T/corsair_weapon $T/corsair_refit $T/corsair_lance"
     finish; exit 0
   fi
   # ---- v43a-16 (owner 2026-11-15): Hornet forms II-V, floating wings, wing shields, Stinger, crystal drive
