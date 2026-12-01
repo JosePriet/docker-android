@@ -150,6 +150,21 @@ public class V60U {
         try { ModUpdate.applyPatch(oldA, new FileInputStream(bad3), out); refused = false; } catch (Exception e) { refused = !out.exists(); }
         is("truncated patch is refused, no output", refused);
 
+        // APK size rule (2026-12-01): stage art comes from the stages pack; the police-art cache name follows the source
+        java.util.Set<String> base = new java.util.HashSet<String>(Arrays.asList("hornet", "hornet_glow_l"));
+        java.util.Set<String> withPack = new java.util.HashSet<String>(base);
+        withPack.addAll(Arrays.asList("hornet_stage5", "hornet_stage5_glow_l"));
+        is("police art from the base hull without the stages pack", "pol_hornet_g43_s1.png".equals(ModArt.genFile("pol_hornet", base)));
+        is("police art from the stage-5 hull with the stages pack", "pol_hornet_g43_s5.png".equals(ModArt.genFile("pol_hornet", withPack)));
+        is("police glow follows the same source", "pol_hornet_glow_l_g43_s5.png".equals(ModArt.genFile("pol_hornet_glow_l", withPack)));
+        is("unknown listing gives the base-hull name", "pol_hornet_g43_s1.png".equals(ModArt.genFile("pol_hornet", null)));
+        String[] apkArt = new File("../modart").list();
+        int stageInApk = 0;
+        if (apkArt != null) for (String n : apkArt) if (n.matches(".*_stage[0-9].*")) stageInApk++;
+        is("no refit-stage art in the APK folder (" + stageInApk + ")", apkArt != null && stageInApk == 0);
+        String[] packArt = new File("../packart_stages/modart").list();
+        is("stages pack folder holds the stage art", packArt != null && packArt.length > 100);
+
         System.out.println(bad == 0 ? "V60U VALUES-OK" : "V60U FAILED " + bad);
     }
 

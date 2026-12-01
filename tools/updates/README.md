@@ -20,9 +20,23 @@ Two kinds of update:
 4. Also add the same files to the repo (work/modart, i18n) so the next APK carries them.
 
 ## Asset pack (build 0: every game build)
-Owner rule 2026-11-30: the APK stays under 90 MB; art that would push it over is downloaded instead.
-- Keep that art in `work/packart/modart/` (not in the APK; e.g. scripts/wreck_pack.py writes the hand-drawn wrecks there).
-- `python3 -I tools/updates/pack_build.py work/packart updates/channel-stable/wrecks-1.zip --id wrecks-1 --build 0`
+Owner rule 2026-11-30 / 12-01: the APK stays at or under 90 MB, and visual art the game does not need in the APK is
+downloaded instead. build.sh fails above 90,000,000 bytes and warns above 85,000,000.
+Two asset packs, one folder each (neither ships in the APK; step 4 above does not apply to them):
+- `work/packart/modart/`: hand-drawn wrecks (scripts/wreck_pack.py) and the v59 effect art (shots, impacts, rings,
+  boom/debris sheets, nebula layers). Pack id `art-N` (about 6 MB now, about 40 MB with all wrecks).
+- `work/packart_stages/modart/`: every refit-stage image (`*_stage<N>*`, 133 files, 22 MB). Pack id `stages-N`.
+  build.sh refuses a `*_stage<N>*` file in work/modart, so new stage art from GPT goes here.
+- What stays in the APK: base (form I) hulls and their glow masks, flagships, stations, turrets, icons, UI and the
+  stock-replacement effects, so the game is complete offline before anything is downloaded.
+- `python3 -I tools/updates/pack_build.py work/packart updates/channel-stable/art-1.zip --id art-1 --build 0`
+- `python3 -I tools/updates/pack_build.py work/packart_stages updates/channel-stable/stages-1.zip --id stages-1 --build 0`
+- Publish both packs in the channel update that goes out with the first release built from this rule; a release
+  without them shows every ship at form I and the stock-quality effects until the packs are on the channel.
+- Fallbacks without the packs: stage art -> the base hull (ModV35.stageArt/playerArt/skin, Hornet/Monolith/Mantis/
+  Verdant/Leviathan stage-5 parts and effects skip); police art generated from the base hull instead of stage 5
+  (ModArt.genFile keeps the two cache copies apart); effect art -> stock effects; wrecks -> the generic break-up.
+- Multiplayer: the join check hashes the pack chain, so both players need the same packs.
 - Spec entry as above with `"build": 0`. Phones on any build put it in their chain and keep it across game updates
   (no re-download). It may only ADD modart/ files the APK does not ship, and never removes anything (pack_build.py and
   ModContent.validate refuse otherwise). A newer set = a new id (wrecks-2) and the old id in `revoked`.
