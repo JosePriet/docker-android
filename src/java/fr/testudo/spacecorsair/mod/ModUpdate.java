@@ -127,7 +127,7 @@ public final class ModUpdate {
     /** The chain this build should run (manifest order, minus revoked). */
     static List<Pack> chainFor(Manifest m, int build) {
         List<Pack> out = new ArrayList<Pack>();
-        for (Pack p : m.packs) if (p.build == build && p.api == ModContent.API && !m.revoked.contains(p.id)) out.add(p);
+        for (Pack p : m.packs) if ((p.build == build || p.build == ModContent.ANY_BUILD) && p.api == ModContent.API && !m.revoked.contains(p.id)) out.add(p);
         return out;
     }
 

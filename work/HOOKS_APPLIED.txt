@@ -34,3 +34,4 @@ hooks58_ccef 2026-11-22: Achievement.escapeCertainDeath (secret CCEF achievement
 hooks61_shots 2026-12-01: EnergyLaser.getDrawableObject -> ModShots.laser first, onImpactWithElement -> ModShots.laserHit (v60 weapon shot looks)
 hooks62_laserhit 2026-12-01: EnergyLaser.onImpactWithElement skips the stock red particles when ModShots.laserHit drew the hit
 hooks60_music 2026-11-27: MusicManager.initMusic MediaPlayer.create x7 -> ModSound.music (content packs: music/<raw name>.ogg replaces a track)
+hooks60_scars 2026-11-30: Element.applyDamage -> ModScars.damage after Mod.creditKiller (damage states: hit marks by weapon family, killing family for wrecks)
