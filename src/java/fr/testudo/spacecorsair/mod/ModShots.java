@@ -38,7 +38,7 @@ public final class ModShots {
     static final int RAIL = 0, AUTO = 1, FLAK = 2, SPINES = 3, ARTY = 4, BLASTER = 5, LANCE = 6, DISINT = 7, ARC = 8, LASER = 9, BIT = 10;
     static final String[] NAME = {"rail", "auto", "flak", "spines", "arty", "blaster", "lance", "disint", "arc", "laser", "bit"};
     static final float[] SCALE = {1.0f, 1.5f, 2.4f};
-    static final long LINE_FADE = 150, LANCE_HANG = 200, LINGER_M = 300, LINGER_L = 600, CHARGE_MS = 380;
+    static final long LINE_FADE = 150, LINGER_M = 300, LINGER_L = 600, CHARGE_MS = 380;
 
     // ================================================================== tracked shots
     static final class Shot {
@@ -209,6 +209,7 @@ public final class ModShots {
                 int cat = catOf(p);
                 if (cat < 0) continue;
                 Shot s = track(p, cat, true);
+                if (s != null && !map && cat == LANCE && quality() == ModVfx.LOW && near(s.ox, s.oy, 200)) lancePath(s);   // the flight look itself
                 if (s == null || map || quality() == ModVfx.LOW || cat == BIT) continue;
                 if (!near(s.ox, s.oy, 200)) continue;
                 if (budgetMuzzle-- <= 0) continue;
@@ -406,6 +407,26 @@ public final class ModShots {
     }
 
     // ================================================================== muzzle
+    /** Solar Lance, owner pick C: the whole path flashes as it fires (range = speed per 10 ms x lifetime), every quality. */
+    private static void lancePath(Shot s) {
+        Projectile p = s.p;
+        dir(p);
+        float v = (float) Math.sqrt(p.speed.x * p.speed.x + p.speed.y * p.speed.y);
+        float len = Math.min(4000, v * p.lifeTimeInMilli / 10.0f);
+        if (len > 20) ghost(G_LINE, s.ox, s.oy, s.ox + ux * len, s.oy + uy * len, 3 * s.s, s.r, s.g, s.b, 0.55f, 170, null);
+    }
+
+    /** Artillery, owner pick A "the ship kicks back": a small push against the firing direction, less for bigger hulls.
+     *  Stations and titans hold still. */
+    private static void kick(Shot s) {
+        Element e = s.sender;
+        if (e == null || e.speed == null || e instanceof Station || ModTitan.isTitanClass(e)) return;
+        if (e instanceof PlayerShip && e != ObjectRegistry.INSTANCE.playerShip) return;   // a linked player's stand-in: its own game kicks it
+        float kv = s.tier == 2 ? 0.35f : s.tier == 1 ? 0.5f : 0.7f;
+        e.speed.x -= ux * kv;
+        e.speed.y -= uy * kv;
+    }
+
     private static void muzzle(Shot s) {
         Projectile p = s.p;
         dir(p);
@@ -439,7 +460,8 @@ public final class ModShots {
                     ModFx.part("fx_smoke", x, y, (float) Math.cos(a) * sp, (float) Math.sin(a) * sp, 900, 14 * k, 60 * k, 0.55f, 0.53f, 0.5f, 0.5f, false, true);
                     ModFx.lastDrag(0.7f);
                 }
-                if (s.sender == ObjectRegistry.INSTANCE.playerShip) ModQol.addShake(0.12f * k);   // the ship kicks back
+                kick(s);
+                if (big > 0 && s.sender == ObjectRegistry.INSTANCE.playerShip) ModQol.addShake(0.12f * k);   // Large only (size pick B)
                 break;
             case BLASTER:
                 for (int sg = -1; sg <= 1; sg += 2)
@@ -448,10 +470,7 @@ public final class ModShots {
             case LANCE: {
                 ModFx.part("fx_spark", x, y, 0, 0, 170, 70 * k, 120 * k, hot(r, 0.3f), hot(g, 0.3f), hot(b, 0.3f), 1, true, true);
                 ModFx.part("fx_core", x, y, 0, 0, 120, 24 * k, 10 * k, 1, 1, 1, 0.9f, true, true);
-                // owner pick C: the whole path flashes as it fires (range = speed per 10 ms x lifetime)
-                float v = (float) Math.sqrt(p.speed.x * p.speed.x + p.speed.y * p.speed.y);
-                float len = Math.min(4000, v * p.lifeTimeInMilli / 10.0f);
-                if (len > 20) ghost(G_LINE, x, y, x + ux * len, y + uy * len, 3 * k, r, g, b, 0.55f, 170, null);
+                lancePath(s);
                 break;
             }
             case DISINT:
@@ -628,8 +647,6 @@ public final class ModShots {
                     ModFx.part("fx_glow", s.ox + (x - s.ox) * t, s.oy + (y - s.oy) * t, ModFx.rnd(-30, 30), ModFx.rnd(-30, 30), life * ModFx.rnd(0.8f, 1.3f), 8 * s.s, 18 * s.s, s.r, s.g, s.b, 0.4f, true, false);
                 }
             }
-        } else if (s.cat == LANCE) {
-            ghost(G_LINE, s.ox, s.oy, x, y, 3.2f * s.s, s.r, s.g, s.b, 0.9f, LANCE_HANG, null);
         } else if (s.cat == LASER) {
             float fade = Math.max(0, 1 - (System.currentTimeMillis() - s.t0) / 500.0f);
             ghost(G_LINE, s.ox, s.oy, x, y, 3 * s.s, s.r, s.g, s.b, 0.25f + 0.6f * fade, LINE_FADE, null);
