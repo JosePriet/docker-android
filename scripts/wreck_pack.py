@@ -3,9 +3,12 @@
 # Each GPT image is one whole variant: the broken ship on the hull's canvas, pieces separated by transparent gaps.
 # Per variant: one downscale to the hull canvas (Lanczos, premultiplied), pieces = alpha islands (specks under 0.5% of
 # the hull area are dropped), ordered bow (top) to stern. Each piece is cropped to its box (other pieces cleared) and the
-# boxes are shelf-packed into one power-of-two atlas, written lossless as work/modart/wreck_<art>_v<k>.webp.
-# The debris sheet (4 x 2 chunks) is only fitted to the canvas: work/modart/wreck_<art>_debris.webp.
+# boxes are shelf-packed into one power-of-two atlas, written lossless as work/packart/modart/wreck_<art>_v<k>.webp.
+# The debris sheet (4 x 2 chunks) is only fitted to the canvas: work/packart/modart/wreck_<art>_debris.webp.
 # Metadata goes to work/wreckdata.json; ModWreckData.java is regenerated from it (all hulls) every run.
+# work/packart is NOT in the APK (owner 2026-11-30: the APK stays under 90 MB). It ships as a build-independent asset
+# pack through the in-game updater: python3 -I tools/updates/pack_build.py work/packart out/wrecks-<n>.zip --id wrecks-<n> --build 0
+# Without the pack the game keeps the generic break-up (ModWreck.breakUpVariant returns null when the atlas is missing).
 import json, os, sys
 import numpy as np
 from PIL import Image
@@ -13,7 +16,8 @@ from scipy import ndimage
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ART, CANVAS, SRC = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-MODART = os.path.join(ROOT, "work", "modart")
+MODART = os.path.join(ROOT, "work", "packart", "modart")   # asset pack folder, not shipped in the APK
+os.makedirs(MODART, exist_ok=True)
 DB = os.path.join(ROOT, "work", "wreckdata.json")
 JAVA = os.path.join(ROOT, "src", "java", "fr", "testudo", "spacecorsair", "mod", "ModWreckData.java")
 PAD, MASK = 2, 16

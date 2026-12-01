@@ -34,6 +34,12 @@ public final class ModContent {
 
     /** Pack data schema; a pack for another API number is never installed. */
     static final int API = 1;
+    /**
+     * pack.txt build=0: an asset pack for every game build (owner 2026-11-30: art that would push the APK over 90 MB,
+     * e.g. the hand-drawn wrecks, is downloaded instead). It survives game updates, may only ADD modart/ files the APK
+     * does not ship, and never removes anything.
+     */
+    static final int ANY_BUILD = 0;
     static final String[] FOLDERS = {"modart/", "modsfx/", "lang/"};
     static final String[] EXTS = {".webp", ".png", ".ogg", ".json", ".txt"};
     static final long MAX_UNPACKED = 300L << 20;
@@ -142,7 +148,7 @@ public final class ModContent {
             String[] info = packInfo(z);
             if (buildNow >= 0) {   // packs made for another game build never load (e.g. right after a game update)
                 boolean ok = false;
-                for (String l : info) if (l.equals("build=" + buildNow)) ok = true;
+                for (String l : info) if (l.equals("build=" + buildNow) || l.equals("build=" + ANY_BUILD)) ok = true;
                 if (!ok) throw new IOException("pack " + e[0] + " is for another game build");
             }
             for (String l : info) {
@@ -288,7 +294,16 @@ public final class ModContent {
             Map<String, String> m = new HashMap<String, String>();
             for (String l : packInfo(z)) { int i = l.indexOf('='); if (i > 0 && !l.startsWith("remove=")) m.put(l.substring(0, i), l.substring(i + 1).trim()); }
             if (!id.equals(m.get("id"))) return "pack id differs";
-            if (parseInt(m.get("build"), -1) != build) return "pack is for another game build";
+            int pb = parseInt(m.get("build"), -1);
+            if (pb != build && pb != ANY_BUILD) return "pack is for another game build";
+            if (pb == ANY_BUILD) {   // asset pack: art only, nothing removed
+                for (String l : packInfo(z)) if (l.startsWith("remove=")) return "asset pack removes " + l.substring(7);
+                en = z.entries();
+                while (en.hasMoreElements()) {
+                    ZipEntry e = en.nextElement();
+                    if (!e.isDirectory() && !e.getName().equals("pack.txt") && !e.getName().startsWith("modart/")) return "asset pack holds " + e.getName();
+                }
+            }
             if (parseInt(m.get("api"), -1) != api) return "pack is for another content version";
             // the declared sizes must hold while reading (a zip bomb lies in the central directory)
             en = z.entries();

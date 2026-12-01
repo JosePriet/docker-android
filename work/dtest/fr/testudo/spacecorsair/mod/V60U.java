@@ -67,6 +67,15 @@ public class V60U {
         is("wrong id refused", ModContent.validate(good, "content-52-9", 52, 1) != null);
         is("wrong build refused", ModContent.validate(good, "content-52-1", 53, 1) != null);
         is("wrong api refused", ModContent.validate(good, "content-52-1", 52, 2) != null);
+        // ---- asset packs (build=0, owner 2026-11-30: art over the 90 MB APK limit is downloaded)
+        ModUpdate.Manifest am = ModUpdate.parse("sc-manifest=1\nseq=1\npack=0|1|wrecks-1|https://x/w.zip|aa|3|Wrecks|Restos\npack=53|1|content-53-1|https://x/3.zip|cc|4||\n");
+        is("asset pack joins every build's chain", ModUpdate.chainFor(am, 52).size() == 1 && ModUpdate.chainFor(am, 53).size() == 2 && ModUpdate.chainFor(am, 53).get(0).id.equals("wrecks-1"));
+        File ap = zip(new File(tmp, "a.zip"), new String[][] {{"pack.txt", "id=wrecks-1\nbuild=0\napi=1\n"}, {"modart/wreck_x_v1.webp", "W"}});
+        is("asset pack accepted on any build", ModContent.validate(ap, "wrecks-1", 52, 1) == null && ModContent.validate(ap, "wrecks-1", 60, 1) == null);
+        File apl = zip(new File(tmp, "al.zip"), new String[][] {{"pack.txt", "id=wrecks-1\nbuild=0\napi=1\n"}, {"lang/es.json", "{}"}});
+        is("asset pack with text refused", ModContent.validate(apl, "wrecks-1", 52, 1) != null);
+        File apr = zip(new File(tmp, "ar.zip"), new String[][] {{"pack.txt", "id=wrecks-1\nbuild=0\napi=1\nremove=modart/hornet\n"}, {"modart/wreck_x_v1.webp", "W"}});
+        is("asset pack that removes art refused", ModContent.validate(apr, "wrecks-1", 52, 1) != null);
         String[][] info = {{"pack.txt", "id=p\nbuild=52\napi=1\n"}};
         String[] evil = {"../x.webp", "/abs/modart/a.webp", "modart/../../a.webp", "classes.dex", "modart/x.dex", "lib/a.so", "modart/a.jar", "res/raw/a.ogg", "modart\\a.webp"};
         for (String e : evil) {

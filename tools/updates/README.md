@@ -19,6 +19,17 @@ Two kinds of update:
 3. Add the pack to the spec (below), bump `seq`, sign, commit `updates/channel-stable/` to `releases`.
 4. Also add the same files to the repo (work/modart, i18n) so the next APK carries them.
 
+## Asset pack (build 0: every game build)
+Owner rule 2026-11-30: the APK stays under 90 MB; art that would push it over is downloaded instead.
+- Keep that art in `work/packart/modart/` (not in the APK; e.g. scripts/wreck_pack.py writes the hand-drawn wrecks there).
+- `python3 -I tools/updates/pack_build.py work/packart updates/channel-stable/wrecks-1.zip --id wrecks-1 --build 0`
+- Spec entry as above with `"build": 0`. Phones on any build put it in their chain and keep it across game updates
+  (no re-download). It may only ADD modart/ files the APK does not ship, and never removes anything (pack_build.py and
+  ModContent.validate refuse otherwise). A newer set = a new id (wrecks-2) and the old id in `revoked`.
+- The game must work without it (the code falls back to built-in art).
+- Caveat: right after a game update, an old-build pack still in the active chain turns the whole chain off until the
+  player opens Updates (the chain is rewritten without a download).
+
 ## Game update
 1. Build and release the APK as usual (scripts/release.sh, release/VERSION).
 2. For each of the last three released APKs: `python3 -I tools/updates/scp_make.py OLD.apk NEW.apk updates/channel-stable/patch-<old>-<new>.scp`

@@ -618,7 +618,7 @@ public final class ModWreck extends Element {
         ModWreckData.Piece[] ps = hull.variants[vi];
         if (ps.length == 0) return null;
         String tex = variantTex(art, vi);
-        if (ModArt.lazyTex(tex) == null) return null;   // data without the shipped atlas (content pack removed it)
+        if (ModArt.lazyTex(tex) == null) return null;   // wreck asset pack (build=0, downloaded in Updates) not installed: generic break-up
         ModArt.ready(tex);   // decode now if the prefetch missed: the pieces show once it is on the GPU (under the explosion)
         float s = Math.max(W, H);
         int cls = e instanceof PlayerShip ? playerClass((PlayerShip) e) : sizeClass(e);
