@@ -7,6 +7,7 @@ Android game mod (Space Corsair 1.5.1). Java mod code is compiled, dexed and mer
 - `src/java/fr/testudo/spacecorsair/mod/*.java`: mod code (Java 8, against `work/game_v168.jar`).
 - `src/patch/hooks*.py`: smali patches, already applied to `work/smali` (logged in `work/HOOKS_APPLIED.txt`). A new patch = a new script, run once, logged.
 - `work/modart/`: shipped art, lossless WebP only (`scripts/losslessify.py`). Never downscale or lossily compress art.
+- APK at or under 90 MB (owner 2026-12-01; build.sh fails above it). Visual art the game does not need in the APK is a downloaded asset pack: refit stages in `work/packart_stages/modart/`, wrecks and extra effects in `work/packart/modart/` (tools/updates/README.md "Asset pack"). Code must fall back when a pack image is missing.
 - `i18n/`: Spanish (`i18n/lang/build_es_json.py` rebuilds `es_full.json`). New player-facing text needs EN and ES.
 - `incoming/`: ChatGPT art and data not yet integrated. `emulator-tests/`: CI test flow (branch `emulator-tests`).
 - Signing key `work/key.p12` (not in git; owner keeps no copy; copy at `/mnt/project-files/space-corsair/keys/key.p12`; password `android`).

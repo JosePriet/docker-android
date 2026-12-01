@@ -154,6 +154,7 @@ public final class ModTitan {
 
     /** Hook: EnergyBullet.getDrawableObject. Heavy bolts for titan shots; null keeps the stock sprite. */
     public static Drawable bullet(EnergyBullet e) {
+        ModVfx.shot(e);   // visual upgrade: halo, tail, fancy layers under the shot (Visual quality option)
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             Drawable lance = ModLance.bullet(e);   // v43a-17 Phoenix Lance bolts (player and enemy holders)
@@ -384,6 +385,7 @@ public final class ModTitan {
                     if (levSeq) { ModAnchor.doomsdayClick(ps); ModLevDoom.start(ps); ModDev.ev("v38doom", "charge spin " + (int) lockSpin); }
                     else ModSound.play("doom_charge", 1.0f, 1.0f, 500);
                     Mod.floatText(ps, k == THRONE ? ModLang.tr("FURNACE NOVA CHARGING") : ModLang.tr("DOOMSDAY CHARGING"), COL[k][0], COL[k][1], COL[k][2]);
+                    ModSkill.cutIn(ps, k == THRONE ? ModLang.tr("FURNACE NOVA") : ModLang.tr("DOOMSDAY LANCE"), COL[k]);   // v59 item 5
                 }
                 break;
             case CHARGE:
@@ -404,6 +406,8 @@ public final class ModTitan {
                     ModSound.play(levSeq ? "lev_doom_fire" : k == THRONE ? "doom_nova" : "doom_lance", 1.0f, 1.0f, 500);
                     if (levSeq) ModDev.ev("v38doom", "fire t=" + ModLevDoom.sec());
                     ModQol.addShake(0.7f);
+                    ModSkill.flash(COL[k], 0.4f);   // v59 item 4: cast flash
+                    ModVfx.hitStop();               // v59 item 8 (single player only)
                 }
                 break;
             case FIRE:

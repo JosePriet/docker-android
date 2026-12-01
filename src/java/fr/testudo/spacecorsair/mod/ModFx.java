@@ -254,8 +254,10 @@ public final class ModFx {
     }
 
     private static Sprite take(String tex, float a) {
+        if (a <= 0.01f || budget <= 0) return null;
         Texture t = tex(tex);
-        if (t == null || a <= 0.01f || budget <= 0) return null;
+        if (t == null) t = ModArt.ready(tex);   // v59 visual: on-demand art (Gemini fx_*) once it is on the GPU, else skipped
+        if (t == null) return null;
         budget--;
         Sprite s = RING[ringPos];
         ringPos = (ringPos + 1) % RING.length;

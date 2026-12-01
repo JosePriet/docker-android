@@ -67,6 +67,15 @@ public class V60U {
         is("wrong id refused", ModContent.validate(good, "content-52-9", 52, 1) != null);
         is("wrong build refused", ModContent.validate(good, "content-52-1", 53, 1) != null);
         is("wrong api refused", ModContent.validate(good, "content-52-1", 52, 2) != null);
+        // ---- asset packs (build=0, owner 2026-11-30: art over the 90 MB APK limit is downloaded)
+        ModUpdate.Manifest am = ModUpdate.parse("sc-manifest=1\nseq=1\npack=0|1|wrecks-1|https://x/w.zip|aa|3|Wrecks|Restos\npack=53|1|content-53-1|https://x/3.zip|cc|4||\n");
+        is("asset pack joins every build's chain", ModUpdate.chainFor(am, 52).size() == 1 && ModUpdate.chainFor(am, 53).size() == 2 && ModUpdate.chainFor(am, 53).get(0).id.equals("wrecks-1"));
+        File ap = zip(new File(tmp, "a.zip"), new String[][] {{"pack.txt", "id=wrecks-1\nbuild=0\napi=1\n"}, {"modart/wreck_x_v1.webp", "W"}});
+        is("asset pack accepted on any build", ModContent.validate(ap, "wrecks-1", 52, 1) == null && ModContent.validate(ap, "wrecks-1", 60, 1) == null);
+        File apl = zip(new File(tmp, "al.zip"), new String[][] {{"pack.txt", "id=wrecks-1\nbuild=0\napi=1\n"}, {"lang/es.json", "{}"}});
+        is("asset pack with text refused", ModContent.validate(apl, "wrecks-1", 52, 1) != null);
+        File apr = zip(new File(tmp, "ar.zip"), new String[][] {{"pack.txt", "id=wrecks-1\nbuild=0\napi=1\nremove=modart/hornet\n"}, {"modart/wreck_x_v1.webp", "W"}});
+        is("asset pack that removes art refused", ModContent.validate(apr, "wrecks-1", 52, 1) != null);
         String[][] info = {{"pack.txt", "id=p\nbuild=52\napi=1\n"}};
         String[] evil = {"../x.webp", "/abs/modart/a.webp", "modart/../../a.webp", "classes.dex", "modart/x.dex", "lib/a.so", "modart/a.jar", "res/raw/a.ogg", "modart\\a.webp"};
         for (String e : evil) {
@@ -163,22 +172,25 @@ public class V60U {
         long now = System.currentTimeMillis();
         zip(new File(d3, "packs/content-52-1.zip"), new String[][] {{"pack.txt", "id=content-52-1\nbuild=52\napi=1\n"}});
         zip(new File(d3, "packs/content-53-1.zip"), new String[][] {{"pack.txt", "id=content-53-1\nbuild=53\napi=1\n"}});
+        zip(new File(d3, "packs/stages-1.zip"), new String[][] {{"pack.txt", "id=stages-1\nbuild=0\napi=1\n"}});   // asset pack (APK size rule)
         File oldPart = new File(d3, "packs/content-53-2.zip.part"); new FileOutputStream(oldPart).close(); oldPart.setLastModified(now - 8L * 86400000);
         File newPart = new File(d3, "packs/content-53-3.zip.part"); new FileOutputStream(newPart).close();
         File napk = new File(d3, "apk/new.apk"); new FileOutputStream(napk).close();
         ModContent.writeText(new File(d3, "apk/build.txt"), "54\n");
         List<String[]> old52 = new ArrayList<String[]>(); old52.add(new String[] {"content-52-1", "6666666666666666"});
-        List<String[]> new53 = new ArrayList<String[]>(); new53.add(new String[] {"content-53-1", "7777777777777777"});
+        List<String[]> new53 = new ArrayList<String[]>(); new53.add(new String[] {"content-53-1", "7777777777777777"}); new53.add(new String[] {"stages-1", "8888888888888888"});
         ModContent.writeChain(new File(d3, "active.txt"), new53);
         ModContent.writeChain(new File(d3, "previous.txt"), old52);
         ModContent.prune(d3, 53, now);
         is("prune: other-build pack deleted, own kept", !new File(d3, "packs/content-52-1.zip").exists() && new File(d3, "packs/content-53-1.zip").exists());
-        is("prune: chain using it cleared, active kept", ModContent.readChain(new File(d3, "previous.txt")).isEmpty() && ModContent.readChain(new File(d3, "active.txt")).size() == 1);
+        is("prune: chain using it cleared, active kept", ModContent.readChain(new File(d3, "previous.txt")).isEmpty() && ModContent.readChain(new File(d3, "active.txt")).size() == 2);
         is("prune: old .part deleted, fresh kept", !oldPart.exists() && newPart.exists());
         is("prune: pending game update kept (build 54 not installed)", napk.exists());
         ModContent.prune(d3, 54, now);
         is("prune: game update file deleted once build 54 runs", !napk.exists() && !new File(d3, "apk/build.txt").exists());
-        is("prune: after the update, build-53 packs and their chain go", !new File(d3, "packs/content-53-1.zip").exists() && ModContent.readChain(new File(d3, "active.txt")).isEmpty());
+        is("prune: after the update, build-53 packs and their chain go", !new File(d3, "packs/content-53-1.zip").exists() && ModContent.readChain(new File(d3, "active.txt")).size() == 1);
+        is("prune: asset pack (build 0) kept on every build, still active after the update", new File(d3, "packs/stages-1.zip").exists()
+            && "stages-1".equals(ModContent.readChain(new File(d3, "active.txt")).get(0)[0]));
         File napk2 = new File(d3, "apk/new.apk"); new FileOutputStream(napk2).close(); napk2.setLastModified(now - 8L * 86400000);
         ModContent.prune(d3, -1, now);
         is("prune: unknown build, week-old update file deleted", !napk2.exists());
@@ -208,6 +220,21 @@ public class V60U {
         File bad3 = new File(tmp, "trunc.scp"); FileOutputStream bo3 = new FileOutputStream(bad3); bo3.write(tr); bo3.close();
         try { ModUpdate.applyPatch(oldA, new FileInputStream(bad3), out); refused = false; } catch (Exception e) { refused = !out.exists(); }
         is("truncated patch is refused, no output", refused);
+
+        // APK size rule (2026-12-01): stage art comes from the stages pack; the police-art cache name follows the source
+        java.util.Set<String> base = new java.util.HashSet<String>(Arrays.asList("hornet", "hornet_glow_l"));
+        java.util.Set<String> withPack = new java.util.HashSet<String>(base);
+        withPack.addAll(Arrays.asList("hornet_stage5", "hornet_stage5_glow_l"));
+        is("police art from the base hull without the stages pack", "pol_hornet_g43_s1.png".equals(ModArt.genFile("pol_hornet", base)));
+        is("police art from the stage-5 hull with the stages pack", "pol_hornet_g43_s5.png".equals(ModArt.genFile("pol_hornet", withPack)));
+        is("police glow follows the same source", "pol_hornet_glow_l_g43_s5.png".equals(ModArt.genFile("pol_hornet_glow_l", withPack)));
+        is("unknown listing gives the base-hull name", "pol_hornet_g43_s1.png".equals(ModArt.genFile("pol_hornet", null)));
+        String[] apkArt = new File("../modart").list();
+        int stageInApk = 0;
+        if (apkArt != null) for (String n : apkArt) if (n.matches(".*_stage[0-9].*")) stageInApk++;
+        is("no refit-stage art in the APK folder (" + stageInApk + ")", apkArt != null && stageInApk == 0);
+        String[] packArt = new File("../packart_stages/modart").list();
+        is("stages pack folder holds the stage art", packArt != null && packArt.length > 100);
 
         System.out.println(bad == 0 ? "V60U VALUES-OK" : "V60U FAILED " + bad);
     }

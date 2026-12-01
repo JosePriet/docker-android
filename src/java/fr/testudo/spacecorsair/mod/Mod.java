@@ -390,6 +390,7 @@ public class Mod {
             ModFx.update(j);
             ModCaps.tick(ps, j);
             ModTitan.tick(ps, j);
+            ModSkill.tick(ps, j);   // v59 items 4-6: Battleship/Capital/Titan active skills
             ModAnchor.tick(ps, j);   // v39: Leviathan anchor stance
             ModHornet.tick(ps, j);   // v43a-16: Hornet s5 wing shields + Stinger
         } catch (Exception e) {

@@ -590,6 +590,7 @@ public final class ModSector {
                 String art = w.art != null ? w.art : ModArt.artOf(w.tex);
                 if (art == null) continue;
                 if (b.length() > 0) b.append(';');
+                if (w.u0 != 0 || w.u1 != 1) art = art + "#" + w.u0 + ":" + w.u1;   // damage states: hand-drawn variant piece (atlas box)
                 b.append(art).append(',').append(w.v0).append(',').append(w.v1).append(',').append(w.w).append(',').append(w.h).append(',')
                     .append(w.position.x).append(',').append(w.position.y).append(',').append(w.spin).append(',').append(w.preDrawn ? 1 : 0)
                     .append(',').append(w.cutTop ? 1 : 0).append(',').append(w.cutBottom ? 1 : 0).append(",0");   // last: shot
@@ -698,6 +699,13 @@ public final class ModSector {
                 w.srcBoss = loot.length > 2 && "1".equals(loot[2]);
                 w.srcClass = 3;
                 w.u0 = 0; w.u1 = 1;
+                int hash = w.art.indexOf('#');   // damage states: "<art>#<u0>:<u1>" for a hand-drawn variant piece
+                if (hash > 0) {
+                    String[] uu = w.art.substring(hash + 1).split(":");
+                    w.art = w.art.substring(0, hash);
+                    w.u0 = Float.parseFloat(uu[0]);
+                    w.u1 = Float.parseFloat(uu[1]);
+                }
                 w.v0 = Float.parseFloat(v[1]);
                 w.v1 = Float.parseFloat(v[2]);
                 w.w = Float.parseFloat(v[3]);

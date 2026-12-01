@@ -18,24 +18,32 @@
     .registers 1
 
     .prologue
-    .line 45
+    .line 47
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->draw(Ljavax/microedition/khronos/opengles/GL10;)V
 
+    .line 48
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModSkill;->drawHud(Ljavax/microedition/khronos/opengles/GL10;)V
+
+    .line 49
     return-void
 .end method
 
 .method public static dt(J)J
-    .registers 2
+    .registers 4
 
     .prologue
-    .line 35
+    .line 36
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->preFrame()V
 
-    .line 36
+    .line 37
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->preFrame()V
 
-    .line 37
-    return-wide p0
+    .line 38
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModVfx;->warp(J)J
+
+    move-result-wide v0
+
+    return-wide v0
 .end method
 
 .method public static firstStart()V
@@ -63,7 +71,7 @@
     .registers 8
 
     .prologue
-    .line 42
+    .line 43
     const/4 v0, 0x0
 
     return v0
@@ -147,7 +155,7 @@
     .registers 2
 
     .prologue
-    .line 40
+    .line 41
     const/4 v0, 0x0
 
     return v0
