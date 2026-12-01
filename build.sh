@@ -40,7 +40,7 @@ shopt -s nullglob
 dups=$(for f in work/modart/*.png work/modart/*.webp; do b=$(basename "$f"); echo "${b%.*}"; done | sort | uniq -d)
 test -z "$dups" || { echo "modart names present as both .png and .webp: $dups"; exit 1; }
 # APK size rule (owner 2026-11-30/12-01): refit-stage art ships as the downloaded stages asset pack, never in the APK
-stg=$(for f in work/modart/*_stage[0-9]*; do basename "$f"; done)
+stg=$(find work/modart -maxdepth 1 -name '*_stage[0-9]*' -printf '%f\n')
 test -z "$stg" || { echo "refit-stage art belongs in work/packart_stages/modart (asset pack), not work/modart: $stg"; exit 1; }
 ADDS=$(for f in work/modart/*.png work/modart/*.webp; do echo -n "+assets/modart/$(basename $f)=$f "; done; for f in work/modsfx/*.ogg; do echo -n "+assets/modsfx/$(basename $f)=$f "; done)
 # v36: louder copies of the quiet stock music tracks replace res/raw/<name>.ogg (stored entries, same names)
