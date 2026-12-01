@@ -597,41 +597,46 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
     rec() { timeout 200 adb shell screenrecord --time-limit $2 --bit-rate 8000000 /sdcard/$1.mp4 >/dev/null 2>&1 & }
     pull() { sleep 3; timeout 60 adb pull /sdcard/$1.mp4 $OUT/$1.mp4 >/dev/null 2>&1; log "pulled $1: $(stat -c %s $OUT/$1.mp4 2>/dev/null)"; a shell rm -f /sdcard/$1.mp4; }
-    fire() { a shell input motionevent DOWN 1930 860; sleep 0.2; a shell input motionevent MOVE 1930 760; sleep 0.2; a shell input motionevent MOVE 1932 680; sleep $1; a shell input motionevent UP 1932 680; }
+    # aim stick held up-right of its centre: the skill button (big hulls) sits on the stick's lower half
+    fire() { a shell input motionevent DOWN 1990 790; sleep 0.2; a shell input motionevent MOVE 1990 720; sleep 0.2; a shell input motionevent MOVE 1992 640; sleep $1; a shell input motionevent UP 1992 640; }
     kill_all() { put corsair_kill 1; sleep 3; a shell "rm -f $T/corsair_kill"; sleep 1; }
     ev_shots() { log "EVIDENCE $1: $(grep -E "ModTest.*shots" $LG | tail -1 | sed 's/^.*): //')"; }
     sleep 15; need start; a shell input keyevent KEYCODE_BACK; sleep 3; noexit
     put corsair_ccef_god 1; put corsair_vfx_q 2; sleep 3; shot shots_start
-    # one clip: equip $1, two targets ahead, record while the guns fire
+    # invincible targets (",inv"): every shot lands, nothing dies, no wrecks, loot or level-up text in the videos
+    targets() { put corsair_spawn albatros,elite,inv,$1; sleep 1.2; put corsair_spawn frelon,elite,inv,$1; sleep 2; }
+    # one clip: equip $1, record while the guns fire at the targets
     clip() { # $1 weapon type, $2 tag, $3 fire seconds
-      put corsair_weapon $1; sleep 2
-      put corsair_spawn defensor,elite,$2; sleep 1.2; put corsair_spawn albatros,elite,x$2; sleep 2
-      rec shots_$2 12; sleep 0.5; fire ${3:-8}; sleep 2.5; shot $2; sleep 1; pull shots_$2
-      ev_shots $2; kill_all
+      put corsair_weapon $1; sleep 2.5
+      rec shots_$2 12; sleep 0.5; fire ${3:-8}; sleep 1.5; shot $2; sleep 2; pull shots_$2
+      ev_shots $2
     }
     WEAPONS="modRailgun:rail modAutocannon:autocannon modFlak:flak modBioSpine:spines modArtillery:artillery modBlaster:blaster modLance:solar_lance modDisintegrator:disintegrator modArcProjector:arc"
     if [ "$STAGE" = SHOTSP ]; then
+      targets small
       for W in $WEAPONS; do clip ${W%%:*} small_${W#*:} 8; done
-      put corsair_weapon none; sleep 1
+      kill_all; put corsair_weapon none; sleep 1
       if fly hullLeviathan Leviathan leviathan; then
         put corsair_refit 10; sleep 4; shot leviathan_s5
         log "EVIDENCE refit: $(grep -E "ModTest.*v38refit" $LG | tail -1 | sed 's/^.*): //')"
+        targets large
         for W in $WEAPONS; do clip ${W%%:*} large_${W#*:} 8; done
       fi
     else
       # enemy flagships at 29% hull turn on the player; the player holds fire so only their shots are on screen
       for F in reaver:flak kretari:spines varn:disintegrator ironclad:artillery helion:solar_lance spartan:rail warden:arc; do
-        f=${F%%:*}; c=${F#*:}
-        a shell "rm -f $T/corsair_capfight"; put corsair_capital $f; sleep 6; put corsair_capfight 1; sleep 3
-        rec shots_enemy_${c}_$f 14; sleep 15; shot enemy_$f; pull shots_enemy_${c}_$f; ev_shots enemy_$f
+        fk=${F%%:*}; ck=${F#*:}
+        a shell "rm -f $T/corsair_capfight"; put corsair_capital $fk; sleep 6; put corsair_capfight 1; sleep 3
+        rec shots_enemy_${ck}_$fk 14; sleep 15; shot enemy_$fk; pull shots_enemy_${ck}_$fk; ev_shots enemy_$fk
       done
       a shell "rm -f $T/corsair_capfight"; put corsair_capital none; sleep 3
-      # pirates with the AI on: stock lasers (EnergyLaser) and missiles
-      put corsair_spawn defensor,elite,ai1; sleep 1.2; put corsair_spawn albatros,ai2; sleep 1.2; put corsair_spawn frelon,elite,ai3; sleep 3
-      rec shots_enemy_stock_lasers_missiles 16; sleep 17; shot pirates; pull shots_enemy_stock_lasers_missiles; ev_shots pirates
-      kill_all
       # Phoenix Lance (unlock + Mk III in the hold, then equipped)
-      put corsair_lance 1; sleep 3; clip modPhoenixLanceMk3 phoenix 9
+      put corsair_lance 1; sleep 3; targets phx; clip modPhoenixLanceMk3 phoenix 9; kill_all
+      # Pirate Bay: live pirates with their stock lasers (EnergyLaser) and missiles, plus AI-on spawns
+      put corsair_goto PIRATE_BAY; for i in $(seq 1 60); do sleep 4; need goto_pb; grep -q "goto arrived PIRATE_BAY" $LG && break; done
+      a shell "rm -f $T/corsair_goto"; sleep 4
+      put corsair_spawn defensor,elite,ai1; sleep 1.2; put corsair_spawn albatros,ai2; sleep 1.2; put corsair_spawn frelon,elite,ai3; sleep 3
+      rec shots_enemy_stock_lasers_missiles 20; sleep 21; shot pirates; pull shots_enemy_stock_lasers_missiles; ev_shots pirates
     fi
     grep -E "ModTest|ModDev|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/shots_events.txt
     a shell "rm -f $T/corsair_capital $T/corsair_capfight $T/corsair_ccef_god $T/corsair_vfx_q $T/corsair_spawn $T/corsair_weapon $T/corsair_refit $T/corsair_lance"
