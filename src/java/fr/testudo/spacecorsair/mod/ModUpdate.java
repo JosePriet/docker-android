@@ -360,9 +360,10 @@ public final class ModUpdate {
                 File part = new File(dest.getPath() + ".part");
                 boolean resumable = part.isFile() && part.length() > 0 && part.length() < size;
                 ModDev.ev("update", "download try " + attempt + " stopped at " + part.length() + ": " + e);
-                if (attempt >= 6 || e.getMessage() != null && e.getMessage().startsWith("download damaged")) {
-                    throw new IOException(tr("The download stopped. Tap the button again to continue where it stopped."));
+                if (e.getMessage() != null && e.getMessage().startsWith("download damaged")) {   // the bad file is deleted: a new tap starts over
+                    throw new IOException(tr("The download was damaged and was deleted. Tap the button again to download it again."));
                 }
+                if (attempt >= 6) throw new IOException(tr("The download stopped. Tap the button again to continue where it stopped."));
                 if (!resumable) Thread.sleep(2000L * attempt);
             }
         }

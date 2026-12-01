@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 589
+    .line 590
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$11$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$11;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 1
 
     .prologue
-    .line 589
+    .line 590
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$900()V
 

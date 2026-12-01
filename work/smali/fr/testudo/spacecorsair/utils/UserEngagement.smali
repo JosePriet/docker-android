@@ -504,7 +504,7 @@
     .line 51
     const/4 v4, 0x0
 
-    invoke-static {p0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/utils/InGameDialog;->show(Landroid/content/Context;Ljava/lang/String;ILjava/lang/String;Ljava/lang/Runnable;)Landroid/app/Dialog;
+    # hooks61_noverbox: stock changelog box removed
 
     .line 53
     new-instance v1, Ljava/lang/StringBuilder;
