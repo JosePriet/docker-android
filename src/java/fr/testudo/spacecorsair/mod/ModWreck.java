@@ -606,7 +606,15 @@ public final class ModWreck extends Element {
      * (ModScars.variantFor; Low quality: always the second one, or the only one), every piece placed where it sat on the
      * hull canvas. Battleship+ sheets also throw their own debris chunks. Null when the hull has no variant art.
      */
+    /** Refit stages share their base hull's wrecks: "monolith_stage4" -> "monolith". */
+    static String wreckArt(String art) {
+        if (art == null) return null;
+        int i = art.indexOf("_stage");
+        return i > 0 ? art.substring(0, i) : art;
+    }
+
     static ModWreck[] breakUpVariant(Element e, Drawable d, String art, int fam, boolean visualOnly, long lifeMs) {
+        art = wreckArt(art);
         ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
         if (hull == null || hull.variants.length == 0) return null;
         float W, H;
@@ -663,6 +671,7 @@ public final class ModWreck extends Element {
 
     /** Damage states: while a hull with variant art is badly hurt, decode the variant its damage points to ahead of the kill. */
     static void prefetchVariant(Element e, String art, int quality) {
+        art = wreckArt(art);
         ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
         if (hull == null || hull.variants.length == 0) return;
         int fam = ModScars.killFamily(e);
