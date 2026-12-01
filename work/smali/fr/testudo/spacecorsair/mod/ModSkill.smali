@@ -662,7 +662,7 @@
     iput v2, v3, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     .line 753
-    const/high16 v2, 0x43960000    # 300.0f
+    const/high16 v2, 0x43160000    # 150.0f
 
     mul-float/2addr v0, v2
 
