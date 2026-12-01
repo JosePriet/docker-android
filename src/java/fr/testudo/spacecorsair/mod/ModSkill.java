@@ -104,16 +104,33 @@ public final class ModSkill {
         return c == ModShips.BATTLESHIP ? BURST : c == ModShips.CAPITAL ? BARRAGE : c == ModShips.TITAN ? BULWARK : NONE;
     }
 
-    /** Mod.tick, every frame after ModTitan.tick. */
+    /** Per skill: uptime when it is ready again; a hull swap cannot reset a running cooldown. */
+    private static final long[] readyAt = new long[3];
+
+    /** Mod.tick, every frame after ModTitan.tick. Own try: a skill fault never skips the anchor/Hornet ticks after it. */
     static void tick(PlayerShip ps, long j) {
+        try {
+            tick0(ps, j);
+        } catch (Throwable t) {
+            ModDev.ev("skill", "tick error " + t);
+            if (state == TELE) { state = COOL; timer = COOL_MS[Math.max(0, owner)]; coolTotal = timer; }
+        }
+    }
+
+    private static void tick0(PlayerShip ps, long j) {
         int k = skillOf(ps);
         boolean map = ObjectRegistry.INSTANCE.game.mapMode;
         if (k != owner) {
+            long now = SystemClock.uptimeMillis();
+            if (owner >= 0) {
+                int left = state == COOL ? timer : state == READY ? 0 : COOL_MS[owner] / 3;
+                readyAt[owner] = now + left;
+            }
             clear();
             owner = k;
             state = COOL;
-            timer = FIRST_MS;
-            coolTotal = timer;
+            timer = k >= 0 ? (int) Math.max(FIRST_MS, readyAt[k] - now) : FIRST_MS;
+            coolTotal = Math.max(timer, FIRST_MS);
         }
         boolean guest = ModLan.connected && ModLan.guestActive();
         uiSkill = k;
@@ -138,13 +155,19 @@ public final class ModSkill {
                 if (request) {
                     request = false;
                     if (ps.isDocked) break;
+                    if (k == BARRAGE) {
+                        paint(ps);
+                        if (painted.isEmpty()) {   // nothing in range: keep the charge
+                            Mod.floatText(ps, ModLang.tr("NO TARGETS"), 1.0f, 0.6f, 0.5f);
+                            break;
+                        }
+                    }
                     state = TELE;
                     timer = TELE_MS[k];
-                    painted.clear();
+                    if (k != BARRAGE) painted.clear();
                     ModSound.play("doom_charge", 0.7f, 1.3f, 400);
                     Mod.floatText(ps, ModLang.tr(NAME[k]).toUpperCase(), COL[k][0], COL[k][1], COL[k][2]);
                     ModDev.ev("skill", "telegraph " + NAME[k]);
-                    if (k == BARRAGE) paint(ps);
                 }
                 break;
             case TELE:
@@ -190,25 +213,33 @@ public final class ModSkill {
     }
 
     private static void cast(PlayerShip ps, int k) {
-        float sz = size(ps);
-        ModQol.addShake(SHAKE_CAST[k]);
-        cutIn(ps, ModLang.tr(NAME[k]), COL[k]);
-        flash(COL[k], k == BURST ? 0.45f : 0.3f);
+        // state first: if an effect throws, the skill still goes on cooldown instead of re-casting every frame
+        if (k == BURST) { state = COOL; timer = COOL_MS[k]; coolTotal = timer; }
+        else { state = ACTIVE; activeMs = k == BARRAGE ? 1800 : BULWARK_MS; }
         ModDev.ev("skill", "cast " + NAME[k]);
-        if (k == BURST) {
-            burst(ps, sz);
-            state = COOL; timer = COOL_MS[k]; coolTotal = timer;
-            ModSound.play("doom_nova", 0.9f, 1.25f, 500);
-        } else if (k == BARRAGE) {
-            launch(ps, sz);
-            state = ACTIVE; activeMs = 1800;
-            ModSound.play("doom_charge", 0.6f, 1.8f, 300);
-        } else {
-            domeX = ps.position.x; domeY = ps.position.y;
-            domeR = Math.max(BULWARK_RADIUS, sz * 1.6f);
-            state = ACTIVE; activeMs = BULWARK_MS;
-            ModSound.play("repair", 0.9f, 0.6f, 600);
-            ModVfx.particleRing("fx_ring_double", domeX, domeY, domeR * 0.3f, domeR * 2.2f, 600, COL[k], 0.8f);
+        float sz = size(ps);
+        try {
+            ModQol.addShake(SHAKE_CAST[k]);
+            cutIn(ps, ModLang.tr(NAME[k]), COL[k]);
+            flash(COL[k], k == BURST ? 0.45f : 0.3f);
+        } catch (Throwable t) {
+            // no cut-in
+        }
+        try {
+            if (k == BURST) {
+                burst(ps, sz);
+                ModSound.play("doom_nova", 0.9f, 1.25f, 500);
+            } else if (k == BARRAGE) {
+                launch(ps, sz);
+                ModSound.play("doom_charge", 0.6f, 1.8f, 300);
+            } else {
+                domeX = ps.position.x; domeY = ps.position.y;
+                domeR = Math.max(BULWARK_RADIUS, sz * 1.6f);
+                ModSound.play("repair", 0.9f, 0.6f, 600);
+                ModVfx.particleRing("fx_ring_double", domeX, domeY, domeR * 0.3f, domeR * 2.2f, 600, COL[k], 0.8f);
+            }
+        } catch (Throwable t) {
+            ModDev.ev("skill", "cast error " + t);
         }
     }
 
@@ -263,6 +294,7 @@ public final class ModSkill {
         if (shot == null) shot = new LaserBeam();
         shot.sender = ps;
         shot.level = ps.level;
+        shot.position.setSameAs(e.position);   // hit sparks and decals land on the target
         shot.destroyedOnImpact = false;
         shot.ignoreImactDecalOnTarget = true;
         shot.mass = 0.0f;
@@ -296,6 +328,7 @@ public final class ModSkill {
                 if (!(e instanceof Projectile) || e.removed || e instanceof LaserBeam) continue;
                 Projectile p = (Projectile) e;
                 if (p.sender == null || p.sender.isPlayer || Mod.isDrone(p.sender) || p.lifeTimeInMilli <= 0) continue;
+                if (ModV35.standing(p.sender) != -1) continue;   // allied and neutral shots fly on
                 if (p.position.distance(ps.position) > R) continue;
                 p.lifeTimeInMilli = 0;
                 p.damage = 0;
@@ -376,8 +409,11 @@ public final class ModSkill {
         ModDev.ev("skill", "barrage missiles " + slot);
     }
 
+    private static int exhaustTick;
+
     private static void tickMissiles(PlayerShip ps, long j) {
         float dt = j / 1000.0f;
+        exhaustTick++;
         for (int i = 0; i < MN; i++) {
             if (!mon[i]) continue;
             if (mdelay[i] > 0) { mdelay[i] -= j; continue; }
@@ -416,8 +452,8 @@ public final class ModSkill {
             mx[i] += mvx[i] * dt;
             my[i] += mvy[i] * dt;
             if (mage[i] > 4000) mon[i] = false;
-            // exhaust trail
-            ModFx.part("fx_glow", mx[i], my[i], 0, 0, 380, 26, 60, 1.0f, 0.55f, 0.25f, 0.5f, true, false);
+            // exhaust trail, every third frame (24 missiles x 60 fps would drain the particle pool)
+            if ((exhaustTick + i) % 3 == 0) ModFx.part("fx_glow", mx[i], my[i], 0, 0, 380, 26, 60, 1.0f, 0.55f, 0.25f, 0.5f, true, false);
         }
     }
 
@@ -442,6 +478,14 @@ public final class ModSkill {
 
     // ------------------------------------------------------------------ drawing (game thread, ModCaps.drawOver)
     static void drawOver(PlayerShip ps) {
+        try {
+            drawOver0(ps);
+        } catch (Throwable t) {
+            // no skill visuals this frame
+        }
+    }
+
+    private static void drawOver0(PlayerShip ps) {
         int k = owner;
         if (k == NONE || ps == null) return;
         long t = System.currentTimeMillis();
@@ -599,7 +643,7 @@ public final class ModSkill {
         long fa0 = flashAt, ca0 = cutAt;
         if (fa0 == 0 && ca0 == 0) return;
         try {
-            if (ObjectRegistry.INSTANCE.game.mapMode) return;
+            if (ObjectRegistry.INSTANCE.game.mapMode || ObjectRegistry.INSTANCE.config.hideHud) return;
             long now = SystemClock.uptimeMillis();
             float W = GameRenderer.screenMidWidthX * 2, Hh = GameRenderer.screenMidWidthY * 2;
             Texture solid = ModArt.texture("fx_core");

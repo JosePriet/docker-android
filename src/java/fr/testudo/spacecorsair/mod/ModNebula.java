@@ -54,7 +54,13 @@ public final class ModNebula {
         float lx = cam.x * f, ly = cam.y * f;
         int x0 = (int) Math.floor((lx - hw - S / 2) / T), x1 = (int) Math.floor((lx + hw + S / 2) / T);
         int y0 = (int) Math.floor((ly - hh - S / 2) / T), y1 = (int) Math.floor((ly + hh + S / 2) / T);
-        if ((x1 - x0 + 1) * (y1 - y0 + 1) > 16) return;   // zoomed far out: skip rather than flood the fill rate
+        // zoomed far out: keep the 4x4 cells round the camera and fade the layer, instead of dropping it all at once
+        int cells = (x1 - x0 + 1) * (y1 - y0 + 1);
+        float fade = cells > 16 ? 16f / cells : 1f;
+        if (fade < 0.15f) return;
+        int cx = (int) Math.floor(lx / T), cy = (int) Math.floor(ly / T);
+        x0 = Math.max(x0, cx - 1); x1 = Math.min(x1, cx + 2);
+        y0 = Math.max(y0, cy - 1); y1 = Math.min(y1, cy + 2);
         for (int ix = x0; ix <= x1; ix++) {
             for (int iy = y0; iy <= y1; iy++) {
                 int h = hash(ix, iy, L);
@@ -65,7 +71,7 @@ public final class ModNebula {
                 if (Math.abs(wx - cam.x) > hw + S / 2 || Math.abs(wy - cam.y) > hh + S / 2) continue;
                 float[] c = PALETTE[((h >>> 19) & 1) == 0 ? base() : (base() + 1) % PALETTE.length];
                 float rot = ((h >>> 20) & 511) * (360f / 512f);
-                float a = ALPHA[L] * (0.7f + 0.3f * (((h >>> 24) & 15) / 15.0f));
+                float a = fade * ALPHA[L] * (0.7f + 0.3f * (((h >>> 24) & 15) / 15.0f));
                 float s = S * (0.85f + 0.3f * (((h >>> 28) & 7) / 7.0f));
                 ModFx.spr(TEX[((h >>> 16) & 0xFFFF) % 3], wx, wy, s, s, rot, c[0], c[1], c[2], a, true);
             }
