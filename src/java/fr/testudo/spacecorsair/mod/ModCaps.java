@@ -191,6 +191,7 @@ public final class ModCaps {
             level = lvl;
             ModFx.clear();
             ModVfx.clear();   // visual upgrade: pending secondary blasts
+            ModSkill.clear();   // v59 item 6: no dome or volley carries into the next sector
             ModCapitals.onLevel();
             ModArt.freeReq = true;   // audit A7
             Mod.dronesOnSector(ps);   // audit B7: living drones jump with the player
@@ -378,6 +379,7 @@ public final class ModCaps {
         ModHornet.under(ps);   // v43a-16: Hornet s5 floating wings / wing shields
         ModLevDoom.drawUnder(ps);   // v38: Leviathan doomsday, space dims during the charge
         ModLevFx.under(ps);   // v43a-3: Leviathan heavy wake
+        if (!ModMonolith.active()) ModVfx.shipTrail(ps, sz, p.er, p.eg, p.eb, thrust);   // v59 item 7: engine ribbon
         // engine plumes (v38: none on Monolith s4/s5, whose art has no thrusters by owner decision)
         if (p.flames && !ModMonolith.active()) {
             float[] e = ModFxData.ENGINES[p.data];
@@ -485,6 +487,7 @@ public final class ModCaps {
             }
             // the lance first, so a busy particle frame can never use up the sprite budget before it
             ModTitan.drawOver(ps, p);
+            ModSkill.drawOver(ps);   // v59 items 4-6: skill telegraphs, dome, volley
             ModFaction.draw(ps);
             ModFx.drawParticles(true);
             long nowMs = System.currentTimeMillis();

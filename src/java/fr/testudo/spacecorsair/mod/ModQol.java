@@ -590,7 +590,7 @@ public class ModQol {
     private static int readCount;
 
     /** Settings that are not progress: kept when a fresh save clears the mod's progress (audit A10). */
-    private static final String[] KEEP = {"fixedStick", "barNumbers", "damageNumbers", "bigButtons", "shake", "visualQuality", "visualAsk", ModPrologue.DONE};
+    private static final String[] KEEP = {"fixedStick", "barNumbers", "damageNumbers", "bigButtons", "shake", "visualQuality", "visualAsk", "visualTime", "visualCutIn", ModPrologue.DONE};
 
     /** Audit A10 (owner 2026-11-17): a fresh save (Main.onFirstStart) clears all mod progress: standings, refits,
      *  Lance unlock, inbox and every other mod record; the settings above stay. */

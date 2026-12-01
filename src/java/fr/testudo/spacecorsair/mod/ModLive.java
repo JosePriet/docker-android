@@ -52,6 +52,7 @@ public final class ModLive {
         ModV34.incomeTick(nowMs);   // v37: real income for the death-fee cap
         try {
             ModVfx.tick(nowMs);   // visual upgrade: delayed secondary blasts
+            ModNebula.draw();     // v59 item 9: parallax nebula, under every ship
             drawFx();
         } catch (Throwable t) {
             // effects never break the frame
@@ -82,7 +83,9 @@ public final class ModLive {
 
     private static void drawPlain(Element e) {
         if (e instanceof Projectile || e.isParticule) {
+            if (!frameDone && !ObjectRegistry.INSTANCE.game.mapMode) frame();   // v59 item 9: the nebula goes under shots too
             if (e instanceof Projectile) ModAnchor.projectile((Projectile) e);   // v39: Leviathan anchor wall stops enemy shots
+            if (e instanceof fr.testudo.spacecorsair.business.projectiles.Missile) ModVfx.missile((fr.testudo.spacecorsair.business.projectiles.Missile) e);   // v59 item 7
             e.registerYourselfToDrawQueue();
             return;
         }
@@ -93,6 +96,7 @@ public final class ModLive {
         if (on) {
             try {
                 frame();
+                trail(e);   // v59 item 7: engine ribbon under the hull
                 under(e);
                 ModPolice.under(e);   // v42: police Monolith aura
                 ModWings.underEnemy(e);   // v43a-2: Mantis/Verdant s5 enemy rear wings
@@ -135,6 +139,17 @@ public final class ModLive {
     static void upright(String tex, float x, float y, float w, float h, float r, float g, float b, float a, boolean add) {
         Texture t = ModArt.ready(tex);
         if (t != null) ModFx.sprTex(t, x, y, w, h, 0, r, g, b, a, add, 0, 1, 1, 0);
+    }
+
+    /** v59 item 7: engine ribbon for enemy and civilian ships (red-shifted for hostiles). */
+    private static void trail(Element e) {
+        if (e instanceof LootElement || e instanceof ModWreck || Mod.isDrone(e)) return;
+        if (!(e instanceof Ennemis || e instanceof CivilShip)) return;
+        Drawable d = e.getDrawableObject();
+        if (d == null) return;
+        boolean pousee = e instanceof Ennemis ? ((Ennemis) e).isPousee : ((CivilShip) e).isPousee;
+        if (hostileEnemy(e)) ModVfx.shipTrail(e, sizeOf(d), 1.0f, 0.45f, 0.3f, pousee ? 1.0f : 0.15f);
+        else ModVfx.shipTrail(e, sizeOf(d), 0.55f, 0.8f, 1.0f, pousee ? 1.0f : 0.15f);
     }
 
     // ------------------------------------------------------------------ under the hull
@@ -298,7 +313,7 @@ public final class ModLive {
 
     // ------------------------------------------------------------------ living ships
     private static final java.util.Map<Element, float[]> state = java.util.Collections.synchronizedMap(new WeakHashMap<Element, float[]>());   // audit B1: draw + game threads
-    // per element: 0 last life, 1 heal-until (ms, low bits), 2 hit-until, 3 last spin, 4 phase
+    // per element: 0 last life, 1 heal-until (ms, low bits), 2 hit-until, 3 last spin, 4 phase, 5 fired-until (v59 item 7)
     private static final java.util.HashMap<String, Boolean> ALIEN = new java.util.HashMap<String, Boolean>();
     static {
         for (String a : new String[]{"harbinger", "secret_kretari", "cap_kretari", "orig_alien_blatte", "orig_alien_rat0",
@@ -312,7 +327,7 @@ public final class ModLive {
     private static float[] st(Element e) {
         float[] s = state.get(e);
         if (s == null) {
-            s = new float[]{e.life, 0, 0, e.spin, (float) (Math.random() * 6.28)};
+            s = new float[]{e.life, 0, 0, e.spin, (float) (Math.random() * 6.28), 0};
             state.put(e, s);
         }
         return s;
@@ -322,6 +337,12 @@ public final class ModLive {
     static void onHit(Element e) {
         float[] s = state.get(e);
         if (s != null) s[2] = (float) ((System.currentTimeMillis() + 260) % 1000000L);
+    }
+
+    /** v59 visual item 7 (ModVfx.spawned): the element just fired; its hull lights and engines flare for 180 ms. */
+    static void fired(Element e) {
+        float[] s = state.get(e);
+        if (s != null) s[5] = (float) ((System.currentTimeMillis() + 180) % 1000000L);
     }
 
     private static boolean before(float until) {
@@ -391,12 +412,15 @@ public final class ModLive {
         float la = alien ? 0.45f + 0.35f * (float) Math.sin(t / 900.0d + ph) : 0.6f + 0.25f * (float) Math.sin(t / 650.0d + ph);
         if (hp < 0.35f && Math.random() < 0.18) la *= 0.15f;
         if (before(s[2])) la = Math.min(1.0f, la + 0.35f);           // flinch flash
+        boolean fire = ModVfx.quality() != ModVfx.LOW && before(s[5]);
+        if (fire) la = Math.min(1.0f, la + 0.3f);                    // v59 item 7: lights flare on each shot
         float lr = 1, lg = 1, lb = 1;
         if (enemy) { lr = 1.0f; lg = 0.8f; lb = 0.75f; }
         if (!enemy && e.isPlayer) la *= ModLevDoom.lightMul();   // v38: Leviathan doomsday power-down / reboot
         ModFx.sprR(nm[0], x, y, w, w, sp, lr, lg, lb, la, true);
         // engines follow thrust; enemies burn red-shifted
         float ea = 0.18f + 0.82f * Math.max(0, Math.min(1, thrust));
+        if (fire) ea = Math.min(1.0f, ea + 0.25f);
         if (!enemy && e.isPlayer) ea *= ModLevDoom.engineMul();
         if (enemy) ModFx.sprR(nm[1], x, y, w, w, sp, 1.0f, 0.42f, 0.3f, ea, true);
         else ModFx.sprR(nm[1], x, y, w, w, sp, 1, 1, 1, ea, true);
@@ -417,6 +441,8 @@ public final class ModLive {
         float[] s = st(e);
         float hp = e.maxLife > 0 ? Math.max(0, Math.min(1, e.life / e.maxLife)) : 1;
         boolean alien = alienArt(art);
+        // v59 item 7: battle damage decals on ordinary hulls (the player and flagships draw their own)
+        if (!alien && !e.isPlayer && !(e instanceof GuardianCivilShip && ModCapitals.cap(e) != null)) ModVfx.hullDecals(e, w, hp, nowMs);
         // damage: smoke below 50%, fire below 25% (anchored on the hull, drifting)
         if (hp < 0.5f && Math.random() < (hp < 0.25f ? 0.30 : 0.14)) {
             float ox = (float) (Math.random() - 0.5) * w * 0.5f, oy = (float) (Math.random() - 0.5) * w * 0.5f;
@@ -565,6 +591,7 @@ public final class ModLive {
         try {
             out = ModAnchor.beam(target, out, p);   // v39: enemy beams through the Leviathan anchor wall
             if (out <= 0 && dmg > 0) return 0;
+            out = ModSkill.damageIn(target, out, p);   // v59 Bulwark Field: less damage inside the dome
             out = ModV34.damage(target, out, p);
             out = ModEnemyGuns.damageIn(target, out, p);   // v43a-15: Helion shield breaker
             out = ModV35.damage(target, out, p);   // v35 kill-time targets by advantage

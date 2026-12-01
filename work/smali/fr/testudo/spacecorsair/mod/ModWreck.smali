@@ -2532,7 +2532,7 @@
 
     move-result v2
 
-    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;F)V
+    invoke-static {p0, v2, v4}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;FI)V
 
     .line 401
     :cond_51
@@ -2670,16 +2670,16 @@
 
     .line 416
     :cond_c0
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
+
+    move-result v4
+
+    .line 417
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLive;->sizeOf(Lfr/testudo/spacecorsair/display/Drawable;)F
 
     move-result v2
 
-    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;F)V
-
-    .line 417
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
-
-    move-result v4
+    invoke-static {p0, v2, v4}, Lfr/testudo/spacecorsair/mod/ModVfx;->death(Lfr/testudo/spacecorsair/business/Element;FI)V
 
     .line 418
     if-ge v4, v9, :cond_d4

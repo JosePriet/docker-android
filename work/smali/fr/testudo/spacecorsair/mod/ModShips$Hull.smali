@@ -160,7 +160,7 @@
 
 # virtual methods
 .method skillText()Ljava/lang/String;
-    .registers 3
+    .registers 4
 
     .prologue
     .line 51
@@ -172,16 +172,28 @@
 
     move-result v0
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_17
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->leviathanSkill(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
 
     move-result-object v0
 
+    .line 52
     :goto_e
+    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModSkill;->skillOfClass(I)I
+
+    move-result v1
+
+    .line 53
+    if-gez v1, :cond_1e
+
+    :goto_16
     return-object v0
 
-    :cond_f
+    .line 51
+    :cond_17
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->re(Ljava/lang/String;)Ljava/lang/String;
@@ -189,4 +201,34 @@
     move-result-object v0
 
     goto :goto_e
+
+    .line 53
+    :cond_1e
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, "<br>"
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModSkill;->text(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_16
 .end method
