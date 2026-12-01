@@ -48,6 +48,18 @@ final class ModWreckData {
                 new Piece(f(0.37500f, 0.08691f, 0.62207f, 0.32812f), f(0.33105f, 0.00000f, 0.57812f, 0.48242f), m("000077b67ffe3ffc0ff83fe83ff83ff81ff81ff01ff00ff00ff00d2004000000")),
                 new Piece(f(0.33398f, 0.36133f, 0.66309f, 0.73047f), f(0.00000f, 0.00000f, 0.32910f, 0.73828f), m("00000ff81ff87ff27ff27ff647fe47fe7ffe7ffe7ffe7ffe7ffe7ffc3ffc0000")),
                 new Piece(f(0.36133f, 0.76465f, 0.62695f, 0.92773f), f(0.58008f, 0.00000f, 0.84570f, 0.32617f), m("00000ff01ff83ff83ff83ffc3ffc3ffc3ffc4ffc4ffc7ffe7ffe7ffe7c060000"))}}, false));
+        HULLS.put("bastion", new Hull(new Piece[][] {
+            new Piece[] {
+                new Piece(f(0.21582f, 0.15039f, 0.78418f, 0.84766f), f(0.00000f, 0.00000f, 0.56836f, 0.69727f), m("00003e7c7ffe5ffe0ff21ff27ff07ffe3ffe3ffc3ffc03f803f007e002c00000"))},
+            new Piece[] {
+                new Piece(f(0.22461f, 0.11719f, 0.78027f, 0.59766f), f(0.00000f, 0.00000f, 0.55566f, 0.48047f), m("0000018019e07bf77ff27fe23ff03ff03ffc1ff80ff00ff007e003c000c00000")),
+                new Piece(f(0.20996f, 0.57422f, 0.79004f, 0.89453f), f(0.00000f, 0.48242f, 0.58008f, 0.80273f), m("00001818381c3e7c7e7efe7efffe73fe63fe61fe707e723e243c040c00080000"))}}, false));
+        HULLS.put("hornet", new Hull(new Piece[][] {
+            new Piece[] {
+                new Piece(f(0.26758f, 0.04102f, 0.73047f, 0.95508f), f(0.00000f, 0.00000f, 0.46289f, 0.91406f), m("024007e01ff80ff81fe43ff67ffe7ffe3ffe33fc11f803e007c003c001800000"))},
+            new Piece[] {
+                new Piece(f(0.26367f, 0.02930f, 0.73242f, 0.69531f), f(0.00000f, 0.00000f, 0.46875f, 0.66602f), m("0000000471c27fe27ffe7ffe3ffc3ffc11f809f007e003c003c0038001800000")),
+                new Piece(f(0.32422f, 0.70508f, 0.65625f, 0.96680f), f(0.47266f, 0.00000f, 0.80469f, 0.26172f), m("00000ee00ff01ff03ff83ffc7ffc7ffc7ffc7ffe3ffe7cfe783e583018200000"))}}, false));
         HULLS.put("monolith", new Hull(new Piece[][] {
             new Piece[] {
                 new Piece(f(0.26953f, 0.03027f, 0.67578f, 0.46387f), f(0.00000f, 0.00000f, 0.40625f, 0.43359f), m("00000006007e03fc1fe87ff87ff03ff01fe00fc00fc00fc00780078003000000")),
@@ -62,5 +74,11 @@ final class ModWreckData {
                 new Piece(f(0.39941f, 0.35742f, 0.74707f, 0.75195f), f(0.00000f, 0.00000f, 0.34766f, 0.39453f), m("000078fc7ffe7ffe0ffe0ffe5ffe7ffe7ffc3ffe0ffe7ffe3ffe1ff81f000000")),
                 new Piece(f(0.22363f, 0.39453f, 0.38184f, 0.76465f), f(0.34961f, 0.00000f, 0.50781f, 0.37012f), m("00000fde1e7e3e3e3ffe1ffc1ffc3ffc7ffc7ff83ff03ff83ff03fe00bc00000")),
                 new Piece(f(0.25586f, 0.75488f, 0.73145f, 0.96777f), f(0.00000f, 0.39648f, 0.47559f, 0.60938f), m("000005401ff01ffc3ffc7ffc7ffe7ffeffceffcfffde7ffe7ffe3fb81d100000"))}}, true));
+        HULLS.put("seraph", new Hull(new Piece[][] {
+            new Piece[] {
+                new Piece(f(0.07617f, 0.12109f, 0.91895f, 0.87695f), f(0.00000f, 0.00000f, 0.84277f, 0.75586f), m("01800180438221c419fc1fe00fe807f807e003c0038001800180018000000000"))},
+            new Piece[] {
+                new Piece(f(0.36133f, 0.14062f, 0.91602f, 0.85547f), f(0.00000f, 0.00000f, 0.55469f, 0.71484f), m("0024003c203c1c7e0ffe07fe03fe01fe00de005e003c003c0018001800000000")),
+                new Piece(f(0.02734f, 0.41504f, 0.35156f, 0.81836f), f(0.55664f, 0.00000f, 0.88086f, 0.40332f), m("00000006001c007801f007f00fe03fc03f803f003e007c003c00380020000000"))}}, false));
     }
 }
