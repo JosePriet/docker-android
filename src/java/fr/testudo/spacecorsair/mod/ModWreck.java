@@ -46,6 +46,9 @@ public final class ModWreck extends Element {
     int pieceIdx = -1;          // v35: piece index inside a kept flagship wreck record (ModSector.pieceShot)
     boolean husk;               // v35: a small hull's husk (pushed out first)
     long fadeMs;                // v35: fades after this long (0 = stays for the visit)
+    ModWreckData.Piece piece;   // damage states: hand-drawn variant piece (canvas box, solid mask), null for cut sprites
+    float[] marks;              // damage states: hit marks carried over from the living hull, rows {lx, ly, size, rot, cell}
+    float coolMs = 20000;       // damage states: how long the torn edges glow (blaster/disintegrator kills: molten, longer)
     private float lastVx, lastVy;
     private float baseVx, baseVy;   // v37: the slow break-apart drift (stock friction only); speed minus this = motion from hits
     float blastVx, blastVy;         // v37: blast pushes since the last frame (ModWreck.blastPush)
@@ -300,7 +303,14 @@ public final class ModWreck extends Element {
             }
         }
         // torn hot edges along the cuts (cool down over ~20 s)
-        float heat = derelict ? 0.25f : Math.max(0.25f, 1.0f - (now - born) / 20000.0f);
+        // damage states: hit marks the hull took while alive stay on its pieces
+        if (marks != null) {
+            for (int i = 0; i + 4 < marks.length; i += 5) {
+                b.set(marks[i], marks[i + 1]).applyRotatation(Math.toRadians(spin)).add(position);
+                ModScars.drawMark(b.x, b.y, marks[i + 2], spin + marks[i + 3], (int) marks[i + 4], alpha);
+            }
+        }
+        float heat = derelict ? 0.25f : Math.max(0.25f, 1.0f - (now - born) / coolMs);
         Texture et = preDrawn ? null : ModArt.ready("wreck_edge");
         if (et != null) {
             if (cutTop) edge(et, v0, -h / 2, spin, heat, alpha, d.myTexture);
@@ -309,10 +319,21 @@ public final class ModWreck extends Element {
         // venting and sparks from the breach while hot, smoke when shot up
         if (now > nextVent && !derelict) {
             nextVent = now + 500 + (long) (Math.random() * 1600 / Math.max(0.3f, heat));
-            float ly = cutTop ? -h / 2 : h / 2;
-            b.set((float) (Math.random() - 0.5) * w * 0.6f, ly).applyRotatation(Math.toRadians(spin)).add(position);
+            float ly = cutTop ? -h / 2 : h / 2, lx = (float) (Math.random() - 0.5) * w * 0.6f;
+            if (piece != null) {   // damage states: hand-drawn piece: vent from solid hull near its break, not the box edge
+                boolean found = false;
+                for (int k = 0; k < 6 && !found; k++) {
+                    float fu = 0.1f + 0.8f * (float) Math.random();
+                    float fv = (cutTop || !cutBottom ? 0.02f : 0.73f) + 0.25f * (float) Math.random();
+                    if (piece.solid(fu, fv)) { lx = (fu - 0.5f) * w; ly = (fv - 0.5f) * h; found = true; }
+                }
+                if (!found) lx = Float.NaN;
+            }
+            if (!Float.isNaN(lx)) {
+            b.set(lx, ly).applyRotatation(Math.toRadians(spin)).add(position);
             ModLive.fx("fx_vent_sheet", 4, 16, b.x, b.y, w * 0.3f, 900, 0.8f, 0.85f, 0.9f, true);
             if (Math.random() < heat) ModLive.fx("fx_sparks_sheet", 4, 16, b.x, b.y, w * 0.22f, 420, 1.0f, 0.8f, 0.45f, true);
+            }
         }
         if (hp < 0.5f && Math.random() < 0.06) {
             b.set((float) (Math.random() - 0.5) * w * 0.5f, (float) (Math.random() - 0.5) * h * 0.5f).applyRotatation(Math.toRadians(spin)).add(position);
@@ -377,7 +398,7 @@ public final class ModWreck extends Element {
         return 3;
     }
 
-    private static int playerClass(PlayerShip ps) {
+    static int playerClass(PlayerShip ps) {
         ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
         int c = h != null ? h.cls : ModShips.originalClass(ps.shipSpec);
         if (c == ModShips.TITAN || c == ModShips.CAPITAL) return 3;
@@ -397,7 +418,11 @@ public final class ModWreck extends Element {
                 int cls = playerClass(ps);
                 String art = d == null ? null : ModArt.artOf(d.myTexture);
                 if (ModLive.alienArt(art)) { spores(e, d); return; }
-                if (cls >= 2 && d != null) breakUp(e, d, cls, true, 3800);
+                if (d != null) ModVfx.death(e, ModLive.sizeOf(d), cls);   // visual upgrade: explosion pass by class (wrapped)
+                int fam = ModScars.killFamily(e);   // damage states
+                ModWreck[] pm = cls >= 1 && d != null ? breakUpVariant(e, d, art, fam, true, 3800) : null;
+                if (pm == null && cls >= 2 && d != null) pm = breakUp(e, d, cls, true, 3800, fam);
+                if (pm != null) carryMarks(e, pm, d);
                 else if (d != null) ModLive.fx("vfx_explosion_sheet", 8, 64, e.position.x, e.position.y, ModLive.sizeOf(d) * 1.6f, 900, 1, 0.8f, 0.5f, true);
                 return;
             }
@@ -413,15 +438,24 @@ public final class ModWreck extends Element {
                 return;          // living hulls dissolve: no metal pieces
             }
             int cls = sizeClass(e);
-            if (cls < 2) {
-                if (cls == 1) husk(e, d);   // owner 2026-10-22: frigates leave nothing (the kill's own loot chance only); destroyers a husk
+            ModVfx.death(e, ModLive.sizeOf(d), cls);   // visual upgrade: explosion pass by class (wrapped)
+            int fam = ModScars.killFamily(e);   // damage states: what killed it shapes the wreck
+            if (cls == 0) {   // owner 2026-10-22: frigates leave no wreck; damage states: a few plates fly out (20 s)
+                if (ModVfx.quality() != ModVfx.LOW) frigateDebris(e, d);
                 return;
             }
             boolean elite = e instanceof Ennemis && ((Ennemis) e).elite;
             boolean boss = ModBoss.kindOf(e) >= 0;
             ModCapitals.Cap cap = ModCapitals.cap(e);
-            ModWreck[] made = breakUpArt(e, d, cap != null && cap.f != null ? (cap.police ? "pol_wreck_cap_" : "wreck_cap_") + cap.f.key : art == null ? null : "wreck_" + art);
-            if (made == null) made = breakUp(e, d, cls, false, 0);
+            ModWreck[] made = cap == null ? breakUpVariant(e, d, art, fam, false, 0) : null;   // damage states: hand-drawn variants
+            if (made == null && cls == 1) {
+                ModWreck hk = husk(e, d);   // destroyers without variant art: the v35 husk
+                if (hk != null) carryMarks(e, new ModWreck[] {hk}, d);
+                return;
+            }
+            if (made == null) made = breakUpArt(e, d, cap != null && cap.f != null ? (cap.police ? "pol_wreck_cap_" : "wreck_cap_") + cap.f.key : art == null ? null : "wreck_" + art);
+            if (made == null) made = breakUp(e, d, cls, false, 0, fam);
+            carryMarks(e, made, d);
             if (made != null) {
                 for (ModWreck w : made) {
                     if (w == null) continue;
@@ -480,8 +514,12 @@ public final class ModWreck extends Element {
 
     /** Position, slow break-apart drift and mass of a piece cut from the hull e (band v0..v1 of a sprite H high). */
     private static void place(ModWreck w, Element e, float H, float size) {
-        float ly = ((w.v0 + w.v1) / 2 - 0.5f) * H;
-        a.set(0, ly).applyRotatation(Math.toRadians(e.spin));
+        placeAt(w, e, 0, ((w.v0 + w.v1) / 2 - 0.5f) * H, size);
+    }
+
+    /** Damage states: like place, for a piece centred at hull-local (lx, ly) (hand-drawn variant pieces). */
+    private static void placeAt(ModWreck w, Element e, float lx, float ly, float size) {
+        a.set(lx, ly).applyRotatation(Math.toRadians(e.spin));
         w.position.setSameAs(e.position).add(a);
         w.spin = e.spin;
         // apart along the long axis, plus a little of the hull's own drift and a slow tumble; heavier hulls drift slower
@@ -517,21 +555,24 @@ public final class ModWreck extends Element {
     }
 
     /** Cut the hull's sprite across its long axis into 2 (3 for capitals) pieces flying apart. */
-    static ModWreck[] breakUp(Element e, Drawable d, int cls, boolean visualOnly, long lifeMs) {
+    static ModWreck[] breakUp(Element e, Drawable d, int cls, boolean visualOnly, long lifeMs, int fam) {
         Texture t = d.myTexture;
         // audit B15 (owner): a hull whose lazy texture is not uploaded yet still breaks up (the sprite uploads it on draw)
         if (t == null || (t.name <= 0 && !(t instanceof ModArt.Lazy))) return null;
         float W, H;
         if (d instanceof ModFx.Sprite) { W = ((ModFx.Sprite) d).w; H = ((ModFx.Sprite) d).h; }
         else { W = d.dimensions.x; H = d.dimensions.y; }
-        int n = cls >= 3 ? 3 : 2;
-        float[] cuts = n == 2 ? new float[]{0, 0.44f + (float) Math.random() * 0.12f, 1}
-            : new float[]{0, 0.3f + (float) Math.random() * 0.08f, 0.6f + (float) Math.random() * 0.08f, 1};
+        // damage states (owner Q6): missile/artillery kills blow the hull into one more piece and more debris
+        boolean blown = ModVfx.quality() != ModVfx.LOW && (fam == ModScars.MISSILE || fam == ModScars.ARTY);
+        int n = (cls >= 3 ? 3 : 2) + (blown ? 1 : 0);
+        float[] cuts = new float[n + 1];
+        cuts[n] = 1;
+        for (int k = 1; k < n; k++) cuts[k] = (k - 0.12f) / n + (float) Math.random() * 0.24f / n;
         ModWreck[] out = new ModWreck[n];
         boolean[] grp = new boolean[1];
         float s = Math.max(W, H);
         ModLive.fx("fx_explosion_big_sheet", 8, 64, e.position.x, e.position.y, s * 1.35f, 1300, 1.0f, 0.8f, 0.5f, true);
-        debris(e.position, e.speed, s, 8);
+        debris(e.position, e.speed, s, debrisN(blown ? 14 : 8));
         for (int i = 0; i < n; i++) {
             ModWreck w = new ModWreck();
             w.group = grp;
@@ -547,20 +588,173 @@ public final class ModWreck extends Element {
             place(w, e, H, s);
             w.visualOnly = visualOnly;
             w.lifeMs = lifeMs;
+            if (fam == ModScars.BLAST || fam == ModScars.DISINT) w.coolMs = 40000;   // molten breaks stay hot twice as long
             out[i] = w;
             add(w);
         }
         return out;
     }
 
-    /** v35 (I4): a destroyer-size hull leaves one burnt husk (the whole sprite), gone after 2 minutes; shooting it rolls wreck loot (owner). */
-    static void husk(Element e, Drawable d) {
-        Texture t = d.myTexture;
-        if (t == null || (t.name <= 0 && !(t instanceof ModArt.Lazy))) return;   // re-trace B15: same lazy-texture rule as breakUp
+    // ------------------------------------------------------------------ damage states: hand-drawn wreck variants (W2)
+    /** Name of variant vi's atlas for a hull art. */
+    static String variantTex(String art, int vi) {
+        return "wreck_" + art + "_v" + (vi + 1);
+    }
+
+    /**
+     * The hull's hand-drawn wreck (ModWreckData, scripts/wreck_pack.py): the variant picked from the killing family
+     * (ModScars.variantFor; Low quality: always the second one, or the only one), every piece placed where it sat on the
+     * hull canvas. Battleship+ sheets also throw their own debris chunks. Null when the hull has no variant art.
+     */
+    static ModWreck[] breakUpVariant(Element e, Drawable d, String art, int fam, boolean visualOnly, long lifeMs) {
+        ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
+        if (hull == null || hull.variants.length == 0) return null;
+        float W, H;
+        if (d instanceof ModFx.Sprite) { W = ((ModFx.Sprite) d).w; H = ((ModFx.Sprite) d).h; }
+        else if (d.dimensions != null) { W = d.dimensions.x; H = d.dimensions.y; }
+        else return null;
+        int count = hull.variants.length;
+        int vi = ModVfx.quality() == ModVfx.LOW ? Math.min(1, count - 1) : ModScars.variantFor(fam, count);
+        ModWreckData.Piece[] ps = hull.variants[vi];
+        if (ps.length == 0) return null;
+        String tex = variantTex(art, vi);
+        if (ModArt.lazyTex(tex) == null) return null;   // wreck asset pack (build=0, downloaded in Updates) not installed: generic break-up
+        ModArt.ready(tex);   // decode now if the prefetch missed: the pieces show once it is on the GPU (under the explosion)
+        float s = Math.max(W, H);
+        int cls = e instanceof PlayerShip ? playerClass((PlayerShip) e) : sizeClass(e);
+        boolean blown = ps.length >= 3 && vi == count - 1;
+        ModLive.fx("fx_explosion_big_sheet", 8, 64, e.position.x, e.position.y, s * 1.35f, 1300, 1.0f, 0.8f, 0.5f, true);
+        debris(e.position, e.speed, s, debrisN(blown ? 14 : ps.length == 1 ? 5 : 8));
+        boolean[] grp = new boolean[1];
+        ModWreck[] out = new ModWreck[ps.length];
+        for (int i = 0; i < ps.length; i++) {
+            ModWreckData.Piece p = ps[i];
+            ModWreck w = new ModWreck();
+            w.group = grp;
+            w.art = tex;
+            w.piece = p;
+            w.preDrawn = true;
+            w.tint = 1.0f;
+            w.u0 = p.atlas[0]; w.v0 = p.atlas[1]; w.u1 = p.atlas[2]; w.v1 = p.atlas[3];
+            w.cutTop = i > 0;
+            w.cutBottom = i < ps.length - 1;
+            w.w = W * (p.canvas[2] - p.canvas[0]);
+            w.h = H * (p.canvas[3] - p.canvas[1]);
+            w.husk = cls <= 1;
+            placeAt(w, e, ((p.canvas[0] + p.canvas[2]) / 2 - 0.5f) * W, ((p.canvas[1] + p.canvas[3]) / 2 - 0.5f) * H, s);
+            if (ps.length == 1) w.speed.set(e.speed.x * 0.3f, e.speed.y * 0.3f);   // a husk only keeps a little of the hull's drift
+            w.visualOnly = visualOnly;
+            w.lifeMs = lifeMs;
+            if (fam == ModScars.BLAST || fam == ModScars.DISINT) w.coolMs = 40000;
+            out[i] = w;
+            add(w);
+        }
+        if (hull.debris && !visualOnly && ModVfx.quality() != ModVfx.LOW) {
+            String dt = "wreck_" + art + "_debris";
+            for (int k = 0, nk = debrisN(8); k < nk; k++) {   // the sheet's 8 chunks (4 x 2), flung out slowly, gone after a minute
+                double ang = Math.random() * Math.PI * 2;
+                float sp = 15 + (float) Math.random() * 35;
+                ModScars.debris(dt, 4, 2, k, e.position.x + (float) Math.cos(ang) * s * 0.2f, e.position.y + (float) Math.sin(ang) * s * 0.2f,
+                    W * 0.25f, 60000, e.speed.x * 30 + (float) Math.cos(ang) * sp, e.speed.y * 30 + (float) Math.sin(ang) * sp);
+            }
+        }
+        return out;
+    }
+
+    /** Damage states: while a hull with variant art is badly hurt, decode the variant its damage points to ahead of the kill. */
+    static void prefetchVariant(Element e, String art, int quality) {
+        ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
+        if (hull == null || hull.variants.length == 0) return;
+        int fam = ModScars.killFamily(e);
+        int last = hull.variants.length - 1;
+        int vi = quality == ModVfx.LOW ? Math.min(1, last)   // Low always breaks into the same variant (breakUpVariant)
+            : fam == ModScars.RAIL || fam == ModScars.LASER || fam == ModScars.LANCE ? 0
+            : fam == ModScars.MISSILE || fam == ModScars.ARTY ? last : Math.min(1, last);
+        ModArt.ready(variantTex(art, vi));
+    }
+
+    /** Damage states: Medium quality throws half the debris (proposal section 5); High and Low (the look before) all of it. */
+    static int debrisN(int n) {
+        return ModVfx.quality() == ModVfx.MEDIUM ? (n + 1) / 2 : n;
+    }
+
+    /** Frigates: no wreck, 3-6 plates from the generic debris sheet drift off and fade over 20 s (owner Q2). */
+    static void frigateDebris(Element e, Drawable d) {
+        float s = ModLive.sizeOf(d);
+        if (s <= 0) return;
+        int n = debrisN(3 + (int) (Math.random() * 4));
+        for (int k = 0; k < n; k++) {
+            double ang = Math.random() * Math.PI * 2;
+            float sp = 10 + (float) Math.random() * 30;
+            ModScars.debris("debris_sheet", 4, 4, (int) (Math.random() * 16), e.position.x, e.position.y, s * (0.15f + (float) Math.random() * 0.12f),
+                20000, e.speed.x * 30 + (float) Math.cos(ang) * sp, e.speed.y * 30 + (float) Math.sin(ang) * sp);
+        }
+    }
+
+    /**
+     * Damage states: the hit marks of the dead hull go to the piece they sat on (piece-local), except marks that would
+     * hang over a break: hand-drawn pieces check their solid mask around the mark, cut pieces stay clear of the cut.
+     */
+    static void carryMarks(Element e, ModWreck[] made, Drawable d) {
+        if (made == null || d == null) return;
+        float[] mk = ModScars.marks(e);
+        if (mk == null) return;
         float W, H;
         if (d instanceof ModFx.Sprite) { W = ((ModFx.Sprite) d).w; H = ((ModFx.Sprite) d).h; }
         else if (d.dimensions != null) { W = d.dimensions.x; H = d.dimensions.y; }
         else return;
+        float side = Math.max(W, H);
+        float[][] per = new float[made.length][];
+        int[] cnt = new int[made.length];
+        for (int m = 0; m + 4 < mk.length; m += 5) {
+            float u = mk[m], v = mk[m + 1], sz = mk[m + 2];
+            float r = sz * 0.3f;   // the decal's visible radius (fraction of the canvas)
+            for (int i = 0; i < made.length; i++) {
+                ModWreck w = made[i];
+                if (w == null) continue;
+                float cx, cy;
+                if (w.piece != null) {
+                    float[] c = w.piece.canvas;
+                    float bw = c[2] - c[0], bh = c[3] - c[1];
+                    if (bw <= 0 || bh <= 0) continue;
+                    float fu = (u - c[0]) / bw, fv = (v - c[1]) / bh, ru = r / bw, rv = r / bh;
+                    if (!(w.piece.solid(fu, fv) && w.piece.solid(fu - ru, fv) && w.piece.solid(fu + ru, fv)
+                        && w.piece.solid(fu, fv - rv) && w.piece.solid(fu, fv + rv))) continue;
+                    cx = ((c[0] + c[2]) / 2 - 0.5f) * W;
+                    cy = ((c[1] + c[3]) / 2 - 0.5f) * H;
+                } else {
+                    if (v < w.v0 || v > w.v1) continue;
+                    if (w.cutTop && v - r < w.v0 || w.cutBottom && v + r > w.v1) continue;   // over the straight cut
+                    cx = 0;
+                    cy = ((w.v0 + w.v1) / 2 - 0.5f) * H;
+                }
+                if (per[i] == null) per[i] = new float[mk.length];
+                int o = cnt[i] * 5;
+                per[i][o] = (u - 0.5f) * W - cx;
+                per[i][o + 1] = (v - 0.5f) * H - cy;
+                per[i][o + 2] = sz * side;
+                per[i][o + 3] = mk[m + 3];
+                per[i][o + 4] = mk[m + 4];
+                cnt[i]++;
+                break;
+            }
+        }
+        for (int i = 0; i < made.length; i++) {
+            if (made[i] == null || cnt[i] == 0) continue;
+            float[] k = new float[cnt[i] * 5];
+            System.arraycopy(per[i], 0, k, 0, k.length);
+            made[i].marks = k;
+        }
+    }
+
+    /** v35 (I4): a destroyer-size hull leaves one burnt husk (the whole sprite), gone after 2 minutes; shooting it rolls wreck loot (owner). */
+    static ModWreck husk(Element e, Drawable d) {
+        Texture t = d.myTexture;
+        if (t == null || (t.name <= 0 && !(t instanceof ModArt.Lazy))) return null;   // re-trace B15: same lazy-texture rule as breakUp
+        float W, H;
+        if (d instanceof ModFx.Sprite) { W = ((ModFx.Sprite) d).w; H = ((ModFx.Sprite) d).h; }
+        else if (d.dimensions != null) { W = d.dimensions.x; H = d.dimensions.y; }
+        else return null;
         ModWreck w = new ModWreck();
         w.group = new boolean[] {false};
         w.husk = true;
@@ -578,6 +772,7 @@ public final class ModWreck extends Element {
         w.life = w.maxLife;
         w.srcLevel = e.level;
         add(w);
+        return w;
     }
 
     static void add(ModWreck w) {
@@ -603,5 +798,6 @@ public final class ModWreck extends Element {
     /** Sector change (ModCaps.tick): the previous level's pieces are gone with it. */
     static void onLevel() {
         live.clear();
+        ModScars.onLevel();   // damage states: marks and loose debris belong to the old sector
     }
 }

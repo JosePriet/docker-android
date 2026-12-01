@@ -906,7 +906,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2e
+    if-eqz v0, :cond_32
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -916,8 +916,13 @@
 
     iget v3, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->build:I
 
-    if-ne v3, p1, :cond_b
+    if-eq v3, p1, :cond_1f
 
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->build:I
+
+    if-nez v3, :cond_b
+
+    :cond_1f
     iget v3, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->api:I
 
     const/4 v4, 0x1
@@ -939,7 +944,7 @@
     goto :goto_b
 
     .line 131
-    :cond_2e
+    :cond_32
     return-object v1
 .end method
 

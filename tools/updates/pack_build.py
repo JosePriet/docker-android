@@ -41,6 +41,10 @@ for root, _, fs in os.walk(a.src):
         if rel.startswith('data/'): check_data(rel, p)
         if rel.startswith('music/') and not rel.endswith('.ogg'): sys.exit('music must be .ogg named like res/raw: ' + rel)
         files.append((rel, p))
+if a.build == 0:   # asset pack for every build (ModContent.ANY_BUILD): new art only, nothing removed
+    if a.remove: sys.exit('an asset pack (--build 0) cannot remove anything')
+    for rel, _ in files:
+        if not rel.startswith('modart/'): sys.exit('an asset pack (--build 0) holds modart/ only: ' + rel)
 for r in a.remove:
     if not r.startswith(ALLOWED) or '..' in r: sys.exit('bad remove: ' + r)
 info = 'id=%s\nbuild=%d\napi=%d\n' % (a.id, a.build, a.api) + ''.join('remove=%s\n' % r for r in a.remove)

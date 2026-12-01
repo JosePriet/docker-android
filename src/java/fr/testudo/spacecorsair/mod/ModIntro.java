@@ -30,11 +30,12 @@ public final class ModIntro {
 
     public static boolean isActive() { return false; }
 
-    /** GameThread.run: the top of the frame (prologue level swap); time step unchanged. */
+    /** GameThread.run: the top of the frame (prologue level swap); v59 item 8: hit-stop / slow motion scale the time step
+     *  (single player only, ModVfx.warp). */
     public static long dt(long elapsed) {
         ModPrologue.preFrame();
         ModLan.preFrame();   // audit E8: guest back to its own missions
-        return elapsed;
+        return ModVfx.warp(elapsed);
     }
 
     public static boolean touch(MotionEvent e) { return false; }
@@ -42,5 +43,8 @@ public final class ModIntro {
     public static boolean holdDialog(GameThread gt, int image, int charName, int text, int delay, boolean force, String post) { return false; }
 
     /** GameRenderer.drawHud, last: the prologue HUD. */
-    public static void draw(GL10 gl) { ModPrologue.draw(gl); }
+    public static void draw(GL10 gl) {
+        ModPrologue.draw(gl);
+        ModSkill.drawHud(gl);   // v59 items 4-5: skill cast flash and cut-in banner (wrapped)
+    }
 }

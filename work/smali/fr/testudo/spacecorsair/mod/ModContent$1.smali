@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 108
+    .line 114
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 3
 
     .prologue
-    .line 110
+    .line 116
     const-wide/32 v0, 0xafc8
 
     :try_start_3
@@ -69,11 +69,11 @@
     :try_end_16
     .catch Ljava/lang/Throwable; {:try_start_13 .. :try_end_16} :catch_1a
 
-    .line 111
+    .line 117
     :goto_16
     return-void
 
-    .line 110
+    .line 116
     :catchall_17
     move-exception v0
 

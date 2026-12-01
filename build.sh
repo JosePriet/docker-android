@@ -31,12 +31,17 @@ java -cp "tools/d2j/*" com.googlecode.dex2jar.tools.Dex2jarCmd -f -o work/game_v
 (cd work/dtest && rm -f fr/testudo/spacecorsair/mod/V49.class && javac -nowarn -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr/testudo/spacecorsair/mod/V49.java 2>&1 | grep -v JAVA_TOOL || true; java -Xverify:all -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr.testudo.spacecorsair.mod.V49 2>&1 | grep -v JAVA_TOOL | grep -v "^ok ")
 # v45 in-game updates: manifest signature, pack safety + layering, .scp delta; must end with V60U VALUES-OK
 (cd work/dtest && rm -f fr/testudo/spacecorsair/mod/V60U.class && javac -nowarn -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr/testudo/spacecorsair/mod/V60U.java 2>&1 | grep -v JAVA_TOOL || true; java -Xverify:all -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr.testudo.spacecorsair.mod.V60U 2>&1 | grep -v JAVA_TOOL | grep -v "^ok ")
+# Damage states (owner 2026-11-28/30): grid, mark snapping, repair, wreck variants, variant data; must end with VSCAR VALUES-OK (check.sh)
+(cd work/dtest && rm -f fr/testudo/spacecorsair/mod/VScar.class && javac -nowarn -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr/testudo/spacecorsair/mod/VScar.java 2>&1 | grep -v JAVA_TOOL || true; java -Xverify:all -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr.testudo.spacecorsair.mod.VScar 2>&1 | grep -v JAVA_TOOL | grep -v "^ok ")
 # CCEF hunt rules (owner 2026-11-22); must end with VCCEF VALUES-OK (checked by scripts/check.sh). Also the PR #6 AI decision checks (B2 AI OK).
 (cd work/dtest && rm -f fr/testudo/spacecorsair/mod/VCCEF.class fr/testudo/spacecorsair/mod/B2ArenaAI.class && javac -nowarn -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr/testudo/spacecorsair/mod/VCCEF.java fr/testudo/spacecorsair/mod/B2ArenaAI.java 2>&1 | grep -v JAVA_TOOL || true; java -Xverify:all -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr.testudo.spacecorsair.mod.VCCEF 2>&1 | grep -v JAVA_TOOL | grep -v "^ok "; java -Xverify:all -cp .:../game_v${V}.jar:../../tools/android-4.1.1.4.jar:../stubcls fr.testudo.spacecorsair.mod.B2ArenaAI 2>&1 | grep -v JAVA_TOOL)
 # v30: modart is lossless WebP (ModArt.open tries <name>.webp, then <name>.png); each name must ship once
 shopt -s nullglob
 dups=$(for f in work/modart/*.png work/modart/*.webp; do b=$(basename "$f"); echo "${b%.*}"; done | sort | uniq -d)
 test -z "$dups" || { echo "modart names present as both .png and .webp: $dups"; exit 1; }
+# APK size rule (owner 2026-11-30/12-01): refit-stage art ships as the downloaded stages asset pack, never in the APK
+stg=$(find work/modart -maxdepth 1 -name '*_stage[0-9]*' -printf '%f\n')
+test -z "$stg" || { echo "refit-stage art belongs in work/packart_stages/modart (asset pack), not work/modart: $stg"; exit 1; }
 ADDS=$(for f in work/modart/*.png work/modart/*.webp; do echo -n "+assets/modart/$(basename $f)=$f "; done; for f in work/modsfx/*.ogg; do echo -n "+assets/modsfx/$(basename $f)=$f "; done)
 # v36: louder copies of the quiet stock music tracks replace res/raw/<name>.ogg (stored entries, same names)
 MUSIC=$(for f in work/modmusic/*.ogg; do echo -n "res/raw/$(basename $f)=$f "; done)
@@ -61,4 +66,9 @@ java -cp tools/uber-apk-signer-1.3.0.jar:work Sign work/unsigned${V}.apk out/spa
 unzip -p out/space-corsair-mod-signed-v${V}.apk classes.dex | cmp - work/classes_v${V}.dex
 unzip -p out/space-corsair-mod-signed-v${V}.apk resources.arsc | cmp - work/resources_v${V}.arsc
 cp out/space-corsair-mod-signed-v${V}.apk ./
+# APK size rule (owner 2026-12-01): the APK stays at or under 90 MB (decimal); art that does not fit ships as an asset pack
+SZ=$(stat -c %s out/space-corsair-mod-signed-v${V}.apk)
+echo "APK size: $SZ bytes"
+test "$SZ" -le 90000000 || { echo "APK over 90 MB ($SZ bytes): move art to an asset pack (tools/updates/README.md)"; exit 1; }
+test "$SZ" -le 85000000 || echo "WARNING: APK over 85 MB ($SZ bytes); less than 5 MB left under the 90 MB limit"
 echo BUILD-OK
