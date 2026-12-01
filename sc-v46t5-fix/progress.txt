@@ -1,0 +1,32 @@
+[5s] install
+[6s] launch fr.testudo.spacecorsair
+[25s] shot launch ok
+[33s] cancel exit prompt
+[38s] shot after_back ok
+[52s] shot steering ok
+[52s] direct: BuyInapp gift
+[71s] tap 'id/txtGift' at 620 926
+[82s] tap 'id/btnGift' at 1253 939
+[87s] shot gift_box_redeemed ok
+[94s] direct: Settings
+[99s] shot settings_v36 ok
+[101s] seekbars on settings: 3
+[150s] shot n55 ok
+[153s] EVIDENCE build 55 restart: 
+[157s] EVIDENCE install 56: Performing Streamed Install Success  versionCode=1056 minSdk=9 targetSdk=24  versionName=mod v46-test6 (base 1.5.1) 
+[167s] shot n56_1 ok
+[180s] shot n56_2 ok
+[192s] shot n56_3 ok
+[204s] shot n56_4 ok
+[215s] shot n56_5 ok
+[227s] shot n56_6 ok
+[230s] EVIDENCE first start of 56 (expect no 'astrodroid'/'1.5.1' changelog): 0 hit(s); 
+[230s] EVIDENCE version prefs: 
+[270s] shot s56 ok
+[272s] EVIDENCE damaged pack prompt: text="Update available" text="• Damaged test pack&#10;&#10;Size: ~0.0 MB" text="LATER" text="DOWNLOAD UPDATE" 
+[275s] tap '^(Download update|DOWNLOAD UPDATE)( |$)' at 1479 694
+[297s] shot s56_dl ok
+[300s] EVIDENCE damaged text (expect 'damaged and was deleted'): text="Game updates" text="Game version: mod v46-test6 (base 1.5.1)&#10;Content: built-in&#10;Last check: 12/1/26 2:52 AM&#10;&#10;The download was damaged and was deleted. Tap the button again to download it again.&#10;&#10;• content-56-1: Damaged test pack" text="DOWNLOAD CONTENT (0.0 MB)" text="CHECK NOW" text="CLOSE" 
+[300s] EVIDENCE log: update manifest seq 60 apk v46-test6/56 packs 1 update download try 1 stopped at 0: java.io.IOException: download damaged (checksum) update job failed java.io.IOException: The download was damaged and was deleted. Tap the button again to download it again. 
+[302s] done; errors: 185 lines
+113 frames

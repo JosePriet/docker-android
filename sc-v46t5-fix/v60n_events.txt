@@ -1,0 +1,6 @@
+12-01 02:48:15.596 I/ModTest ( 2526): update manifest seq 1 apk v45/52 packs 0
+12-01 02:50:00.595 I/ModTest ( 3446): update manifest seq 1 apk v45/52 packs 0
+12-01 02:50:46.346 I/ModTest ( 3881): update manifest seq 1 apk v45/52 packs 0
+12-01 02:52:02.654 I/ModTest ( 4422): update manifest seq 60 apk v46-test6/56 packs 1
+12-01 02:52:43.072 I/ModTest ( 4422): update download try 1 stopped at 0: java.io.IOException: download damaged (checksum)
+12-01 02:52:43.073 I/ModTest ( 4422): update job failed java.io.IOException: The download was damaged and was deleted. Tap the button again to download it again.

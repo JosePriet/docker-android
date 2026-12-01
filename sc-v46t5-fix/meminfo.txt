@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 336090 Realtime: 336090
+
+** MEMINFO in pid 4422 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    20701    20628        0        0    23124    30104    24025     1807
+  Dalvik Heap     4729     4604        0        0     8680    10596     5298     5298
+ Dalvik Other      982      912        0        0     1780                           
+        Stack      544      544        0        0      560                           
+       Ashmem     6374     5964        0        0     7724                           
+    Other dev      104        0      104        0      316                           
+     .so mmap     4146      240      144        0    43324                           
+    .jar mmap     1483        0       64        0    22068                           
+    .apk mmap      926        0       12        0    24976                           
+    .ttf mmap       70        0        0        0      404                           
+    .dex mmap     2756       12     2732        0     2884                           
+    .oat mmap     1079        0        4        0    16088                           
+    .art mmap     1604      980        4        0    19984                           
+   Other mmap      109       36       12        0     1312                           
+      Unknown      381      364        0        0      820                           
+        TOTAL    45988    34284     3076        0    45988    40700    29323     7105
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     5588                          28664
+         Native Heap:    20628                          23124
+                Code:     3212                         109924
