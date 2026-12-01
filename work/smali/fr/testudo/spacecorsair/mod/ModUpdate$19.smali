@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 677
+    .line 678
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 2
 
     .prologue
-    .line 677
+    .line 678
     invoke-static {}, Landroid/os/Process;->myPid()I
 
     move-result v0

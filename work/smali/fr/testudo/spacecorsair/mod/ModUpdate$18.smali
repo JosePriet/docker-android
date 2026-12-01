@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 641
+    .line 642
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;->val$c:Landroid/content/Context;
 
     iput-boolean p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;->val$safe:Z
@@ -51,7 +51,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 643
+    .line 644
     :try_start_1
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;->val$c:Landroid/content/Context;
 
@@ -78,15 +78,15 @@
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_17} :catch_1d
 
-    .line 644
+    .line 645
     :goto_17
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$900()V
 
-    .line 645
+    .line 646
     return-void
 
-    .line 643
+    .line 644
     :cond_1b
     const/4 v0, 0x0
 
