@@ -284,7 +284,7 @@ public final class ModCcef {
     private static void rollSweep(LevelId id) {
         clearSweep(false);
         try {
-            if (id == null || !sweepZone(id.levelMax, ModPolice.safe(id), ModSector.lawless(id))) return;
+            if (id == null || ModLan.role == ModLan.GUEST || !sweepZone(id.levelMax, ModPolice.safe(id), ModSector.lawless(id))) return;
             if (Math.random() >= SWEEP_CHANCE) return;
             armSweep(SWEEP_DELAY_MS);
             log("sweep armed in " + id);
@@ -516,6 +516,7 @@ public final class ModCcef {
             test(ps);
             if (phase == NONE && !ps.isDocked && guestChase()) boost(ps);   // co-op guest: +10% turn while the host's chase runs
             if (phase == NONE && lvl != null && !ps.isDocked && !ObjectRegistry.INSTANCE.game.mapMode && ModLan.role != ModLan.GUEST) sweepTick(ps, lvl, j);   // zone sweeps (host / solo)
+            if (phase != NONE && sweepPhase != 0) clearSweep(sweepPhase == 2);   // a hunt starting here ends any sweep (two-agent check)
             if (phase == NONE || lvl == null) return;
             if (ps.isDocked || ObjectRegistry.INSTANCE.game.mapMode) return;
             if (phase == PENDING) {
