@@ -23,13 +23,21 @@ public class BatchRules {
     private static void progression(BatchChecks c) {
         long[] xp = ModV34.xpCap();
         c.near("level cap", xp.length - 1, 40);
-        long[] stock = {1200,1300,1600,2800,4500,5000,8000,12000,15000,16000,18000,20000,
-                        22000,25000,29000,34000,37000};
-        double next = 37000;
-        for (int level = 0; level <= 40; level++) {
-            if (level > 16) next *= 1.05;
-            c.near("XP " + level, xp[level], level <= 16 ? stock[level] : Math.round(next));
+        // v57 leveling table (owner OK 2026-11-18; audits/v57-leveling-changes.md): stock L0-L3, L16 9,400, L17 10,500,
+        // never cheaper than the level before, 824,200 XP from L0 to L40. The v34-v56 table survives as xpCapOld.
+        long[] stock = {1200,1300,1600,2800};
+        for (int level = 0; level < stock.length; level++) c.near("XP " + level, xp[level], stock[level]);
+        c.near("XP 16", xp[16], 9400);
+        c.near("XP 17", xp[17], 10500);
+        long total = 0;
+        for (int level = 0; level < 40; level++) {
+            total += xp[level];
+            if (level > 0) c.check("XP never drops at " + level, xp[level] >= xp[level - 1]);
         }
+        c.near("XP total to 40", total, 824200);
+        long[] old = ModV34.xpCapOld();
+        double next = 37000;
+        for (int level = 17; level <= 40; level++) { next *= 1.05; c.near("old XP " + level, old[level], Math.round(next)); }
         // Float rounding at the documented half-credit boundary (see report).
         c.near("level five half-credit rounding", ModV35.cost(5,375),37);
         int[] stages = {0,1,1,2,2,3,3,4,4,5,5};

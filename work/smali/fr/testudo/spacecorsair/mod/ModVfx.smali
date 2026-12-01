@@ -2281,7 +2281,7 @@
 
     if-nez v0, :cond_7
 
-    .line 815
+    .line 816
     :cond_6
     :goto_6
     return-void
@@ -2312,6 +2312,13 @@
     add-long/2addr v0, v2
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModVfx;->stopUntil:J
+
+    .line 815
+    const-string v0, "vfx"
+
+    const-string v1, "hitstop"
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_6
 .end method
@@ -5430,25 +5437,25 @@
     .registers 8
 
     .prologue
-    .line 818
+    .line 819
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->timeAllowed()Z
 
     move-result v0
 
     if-nez v0, :cond_7
 
-    .line 824
+    .line 826
     :cond_6
     :goto_6
     return-void
 
-    .line 819
+    .line 820
     :cond_7
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 820
+    .line 821
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModVfx;->lastSlow:J
 
     sub-long v2, v0, v2
@@ -5459,16 +5466,39 @@
 
     if-ltz v2, :cond_6
 
-    .line 821
+    .line 822
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModVfx;->lastSlow:J
 
-    .line 822
+    .line 823
     sput-wide p0, Lfr/testudo/spacecorsair/mod/ModVfx;->slowLen:J
 
-    .line 823
+    .line 824
     add-long/2addr v0, p0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModVfx;->slowUntil:J
+
+    .line 825
+    const-string v0, "vfx"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "slowmo "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p0, p1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_6
 .end method
@@ -6416,11 +6446,17 @@
 
     move-result v0
 
-    if-eqz v0, :cond_14
+    if-eqz v0, :cond_1a
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->quality()I
+
+    move-result v0
+
+    if-eqz v0, :cond_1a
 
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModLan;->connected:Z
 
-    if-nez v0, :cond_14
+    if-nez v0, :cond_1a
 
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -6428,17 +6464,17 @@
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/game/Game;->mapMode:Z
 
-    if-nez v0, :cond_14
+    if-nez v0, :cond_1a
 
     const/4 v0, 0x1
 
-    :goto_13
+    :goto_19
     return v0
 
-    :cond_14
+    :cond_1a
     const/4 v0, 0x0
 
-    goto :goto_13
+    goto :goto_19
 .end method
 
 .method static timeFx()Z
@@ -6485,12 +6521,12 @@
 
     const-wide/16 v8, 0x0
 
-    .line 828
+    .line 830
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModVfx;->stopUntil:J
 
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModVfx;->slowUntil:J
 
-    .line 829
+    .line 831
     cmp-long v4, v0, v8
 
     if-nez v4, :cond_12
@@ -6499,18 +6535,18 @@
 
     if-nez v4, :cond_12
 
-    .line 846
+    .line 848
     :goto_11
     return-wide p0
 
-    .line 831
+    .line 833
     :cond_12
     :try_start_12
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v4
 
-    .line 832
+    .line 834
     sget-boolean v6, Lfr/testudo/spacecorsair/mod/ModLan;->connected:Z
 
     if-nez v6, :cond_1e
@@ -6532,19 +6568,19 @@
 
     goto :goto_11
 
-    .line 842
+    .line 844
     :catch_27
     move-exception v0
 
-    .line 843
+    .line 845
     sput-wide v8, Lfr/testudo/spacecorsair/mod/ModVfx;->stopUntil:J
 
-    .line 844
+    .line 846
     sput-wide v8, Lfr/testudo/spacecorsair/mod/ModVfx;->slowUntil:J
 
     goto :goto_11
 
-    .line 833
+    .line 835
     :cond_2d
     cmp-long v0, v4, v0
 
@@ -6571,18 +6607,18 @@
 
     goto :goto_11
 
-    .line 834
+    .line 836
     :cond_41
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModVfx;->stopUntil:J
 
-    .line 835
+    .line 837
     cmp-long v0, v4, v2
 
     if-gez v0, :cond_74
 
-    .line 837
+    .line 839
     sub-long v0, v2, v4
 
     long-to-float v0, v0
@@ -6599,14 +6635,14 @@
 
     div-float/2addr v0, v1
 
-    .line 838
+    .line 840
     cmpl-float v1, v0, v7
 
     if-lez v1, :cond_6a
 
     const v0, 0x3eb33333    # 0.35f
 
-    .line 839
+    .line 841
     :goto_5d
     const/4 v1, 0x1
 
@@ -6626,7 +6662,7 @@
 
     goto :goto_11
 
-    .line 838
+    .line 840
     :cond_6a
     const/high16 v1, 0x3f800000    # 1.0f
 
@@ -6640,7 +6676,7 @@
 
     goto :goto_5d
 
-    .line 841
+    .line 843
     :cond_74
     const-wide/16 v0, 0x0
 

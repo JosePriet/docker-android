@@ -39,6 +39,9 @@ java -cp "tools/d2j/*" com.googlecode.dex2jar.tools.Dex2jarCmd -f -o work/game_v
 shopt -s nullglob
 dups=$(for f in work/modart/*.png work/modart/*.webp; do b=$(basename "$f"); echo "${b%.*}"; done | sort | uniq -d)
 test -z "$dups" || { echo "modart names present as both .png and .webp: $dups"; exit 1; }
+# APK size rule (owner 2026-11-30/12-01): refit-stage art ships as the downloaded stages asset pack, never in the APK
+stg=$(find work/modart -maxdepth 1 -name '*_stage[0-9]*' -printf '%f\n')
+test -z "$stg" || { echo "refit-stage art belongs in work/packart_stages/modart (asset pack), not work/modart: $stg"; exit 1; }
 ADDS=$(for f in work/modart/*.png work/modart/*.webp; do echo -n "+assets/modart/$(basename $f)=$f "; done; for f in work/modsfx/*.ogg; do echo -n "+assets/modsfx/$(basename $f)=$f "; done)
 # v36: louder copies of the quiet stock music tracks replace res/raw/<name>.ogg (stored entries, same names)
 MUSIC=$(for f in work/modmusic/*.ogg; do echo -n "res/raw/$(basename $f)=$f "; done)
@@ -63,4 +66,9 @@ java -cp tools/uber-apk-signer-1.3.0.jar:work Sign work/unsigned${V}.apk out/spa
 unzip -p out/space-corsair-mod-signed-v${V}.apk classes.dex | cmp - work/classes_v${V}.dex
 unzip -p out/space-corsair-mod-signed-v${V}.apk resources.arsc | cmp - work/resources_v${V}.arsc
 cp out/space-corsair-mod-signed-v${V}.apk ./
+# APK size rule (owner 2026-12-01): the APK stays at or under 90 MB (decimal); art that does not fit ships as an asset pack
+SZ=$(stat -c %s out/space-corsair-mod-signed-v${V}.apk)
+echo "APK size: $SZ bytes"
+test "$SZ" -le 90000000 || { echo "APK over 90 MB ($SZ bytes): move art to an asset pack (tools/updates/README.md)"; exit 1; }
+test "$SZ" -le 85000000 || echo "WARNING: APK over 85 MB ($SZ bytes); less than 5 MB left under the 90 MB limit"
 echo BUILD-OK

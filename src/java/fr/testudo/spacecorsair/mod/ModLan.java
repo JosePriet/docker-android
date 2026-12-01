@@ -1371,6 +1371,7 @@ public final class ModLan {
                 int len = in.readInt();
                 if (len > 0 && len <= in.available() && f.marksN <= 2000 && len >= f.marksN * 14) { f.marks = new byte[len]; in.readFully(f.marks); } else f.marksN = 0;
             }
+            if (in.available() >= 1) ModCcef.hostChase(in.readBoolean());   // audit 2026-11-30: the host's CCEF chase (guest boosts)
             synchronized (inLock) { inFrame = f; }
             gotFrames++;
             lastRecs = f.n;
@@ -1381,6 +1382,7 @@ public final class ModLan {
             f.lean = true;
             f.at = System.currentTimeMillis();
             int fl = in.readUnsignedByte();
+            ModCcef.hostChase((fl & 4) != 0);   // audit 2026-11-30: the host's CCEF chase (guest boosts)
             f.hx = fin(in.readFloat()); f.hy = fin(in.readFloat());
             if ((fl & 1) != 0) {
                 leanLevel = clean(in.readUTF(), 64);
@@ -2739,6 +2741,7 @@ public final class ModLan {
                 byte[] mk = marksOut;
                 int mn = mk == null ? 0 : ((mk[0] & 255) << 8) | (mk[1] & 255);
                 o.writeShort(mn); o.writeInt(mn == 0 ? 0 : mk.length - 2); if (mn > 0) o.write(mk, 2, mk.length - 2);
+                o.writeBoolean(ModCcef.chaseForGuest());   // audit 2026-11-30: the guest gets the CCEF chase boosts too
                 o.flush();
                 sendLatest(MSG_FRAME, bo);
                 sentFrames++;
@@ -2862,7 +2865,7 @@ public final class ModLan {
         boolean sendMarks = there && mn > 0 && now - marksAt >= ModLanSync.marksEveryMs();
         ByteArrayOutputStream bo = new ByteArrayOutputStream(8192);
         DataOutputStream o = new DataOutputStream(bo);
-        o.writeByte((sendSlow ? 1 : 0) | (sendMarks ? 2 : 0));
+        o.writeByte((sendSlow ? 1 : 0) | (sendMarks ? 2 : 0) | (ModCcef.chaseForGuest() ? 4 : 0));   // 4: CCEF chase (audit 2026-11-30)
         o.writeFloat(ps.position.x); o.writeFloat(ps.position.y);
         if (sendSlow) { o.write(slow); slowAt = now; slowLast = slow; }
         ByteArrayOutputStream rb = new ByteArrayOutputStream(8192);

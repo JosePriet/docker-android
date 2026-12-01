@@ -17,18 +17,56 @@ Two kinds of update:
    The build number must be the installed APK's (versionCode - 1000). Packs for a build chain in manifest order;
    a later pack wins. A new APK build starts a new chain (its APK already holds everything).
 3. Add the pack to the spec (below), bump `seq`, sign, commit `updates/channel-stable/` to `releases`.
-4. Also add the same files to the repo (work/modart, i18n) so the next APK carries them.
+4. Also add the same files to the repo (work/modart, i18n, the constants and generated data) so the next APK carries them.
+
+### More pack contents (build 53+, content updates phase 2)
+- `music/<raw name>.ogg`: replaces a music track; the name is the stock `res/raw` entry (e.g. `music/loop_space1.ogg`; the 7 tracks MusicManager.initMusic loads).
+- `lang/en.json`: English text fixes, `{"old English": "new English"}` (applies where the mod text goes through ModLang.tr).
+- `data/tune.txt`: balance numbers, `key=value` lines (`#` comments). Keys are `ModTune.KEYS`; each has a min/max at its
+  read site (values outside are clamped, unknown keys refused by pack_build.py and ignored by the game). Examples:
+  `capital.dmg_mult=3.0` (flagship/titan shot x), `police.dmg_bonus=1.25`, `police.hull_bonus=1.25`,
+  `police_titan.stat_mult=1.2`, `police_titan.over_pass=0.3`, `aegis.drones_min=2`, `aegis.drones_max=5`, `aegis.respawn_s=10`,
+  `hold.police_lo=0.4` / `hold.police_hi=0.65` / `hold.flag_lo=0.5` / `hold.flag_hi=0.8` (fractions of gun range),
+  `events.first_s=90`, `events.gap_min_s=240`, `events.gap_max_s=360`, `events.distress_pay=6000`, `events.bounty_pay=12000`,
+  `chain.window_s=6`, `chain.step=0.1`, `chain.cap=1.5`, `ccef.speed=1.35`, `ccef.dmg_taken=0.5`, `ccef.player_dmg=1.15`,
+  `ccef.warp_in_s=20`, `ccef.survive_s=120`, `ccef.warp_mult=1.5`, `ccef.reward_credits=10000000`.
+- `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
+  One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
+  ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.
+  Text is changeable only where the built-in value has a space (titles, briefings, lore): single words are lookup keys.
+  Numbers only in plain number arrays (e.g. ModV30Data.SITE_COUNTS), never inside mission/contract rows. Arrays never grow.
+  The game logs and skips a refused entry; pack_build.py only checks the key shape.
+
+### Storage on the phone
+At each start the game deletes: the rebuilt game update (`apk/`, about 90 MB) once that build runs or after 7 days;
+packs made for another game build (after a game update) and the chains that used them; unfinished downloads older than
+7 days. Packs neither the active nor the previous chain uses are deleted when a new chain is set. Built-in sound
+effects are read straight from the APK (no copy in the cache).
 
 ## Asset pack (build 0: every game build)
-Owner rule 2026-11-30: the APK stays under 90 MB; art that would push it over is downloaded instead.
-- Keep that art in `work/packart/modart/` (not in the APK; e.g. scripts/wreck_pack.py writes the hand-drawn wrecks there).
-- `python3 -I tools/updates/pack_build.py work/packart updates/channel-stable/wrecks-1.zip --id wrecks-1 --build 0`
+Owner rule 2026-11-30 / 12-01: the APK stays at or under 90 MB, and visual art the game does not need in the APK is
+downloaded instead. build.sh fails above 90,000,000 bytes and warns above 85,000,000.
+Two asset packs, one folder each (neither ships in the APK; step 4 above does not apply to them):
+- `work/packart/modart/`: hand-drawn wrecks (scripts/wreck_pack.py) and the v59 effect art (shots, impacts, rings,
+  boom/debris sheets, nebula layers). Pack id `art-N` (about 6 MB now, about 40 MB with all wrecks).
+- `work/packart_stages/modart/`: every refit-stage image (`*_stage<N>*`, 133 files, 22 MB). Pack id `stages-N`.
+  build.sh refuses a `*_stage<N>*` file in work/modart, so new stage art from GPT goes here.
+- What stays in the APK: base (form I) hulls and their glow masks, flagships, stations, turrets, icons, UI and the
+  stock-replacement effects, so the game is complete offline before anything is downloaded.
+- `python3 -I tools/updates/pack_build.py work/packart updates/channel-stable/art-1.zip --id art-1 --build 0`
+- `python3 -I tools/updates/pack_build.py work/packart_stages updates/channel-stable/stages-1.zip --id stages-1 --build 0`
+- Publish both packs in the channel update that goes out with the first release built from this rule; a release
+  without them shows every ship at form I and the stock-quality effects until the packs are on the channel.
+- Fallbacks without the packs: stage art -> the base hull (ModV35.stageArt/playerArt/skin, Hornet/Monolith/Mantis/
+  Verdant/Leviathan stage-5 parts and effects skip); police art generated from the base hull instead of stage 5
+  (ModArt.genFile keeps the two cache copies apart); effect art -> stock effects; wrecks -> the generic break-up.
+- Multiplayer: the join check hashes the pack chain, so both players need the same packs.
 - Spec entry as above with `"build": 0`. Phones on any build put it in their chain and keep it across game updates
   (no re-download). It may only ADD modart/ files the APK does not ship, and never removes anything (pack_build.py and
   ModContent.validate refuse otherwise). A newer set = a new id (wrecks-2) and the old id in `revoked`.
 - The game must work without it (the code falls back to built-in art).
-- Caveat: right after a game update, an old-build pack still in the active chain turns the whole chain off until the
-  player opens Updates (the chain is rewritten without a download).
+- After a game update, ModContent.prune deletes the old-build content packs and clears the chains that used them, but
+  keeps asset packs (build 0) and their place in the chain, so downloaded art stays on without a visit to Updates.
 
 ## Game update
 1. Build and release the APK as usual (scripts/release.sh, release/VERSION).

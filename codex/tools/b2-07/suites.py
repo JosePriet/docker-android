@@ -44,6 +44,8 @@ for source in sorted(src.rglob("*.java")):
     main = (package[1] + "." if package else "") + source.stem
     cwd = tmp / main
     cwd.mkdir()
+    if main.endswith(".V60U"):
+        cwd = src   # V60U runs tools/updates/scp_make.py by its work/dtest-relative path, as in build.sh (temp files go to java.io.tmpdir)
     options = ["--add-opens=java.base/java.lang=ALL-UNNAMED"] if main.endswith(".BatchLoot") else []
     runtime = classpath
     if main in {"V21", "V22", "V23", "W18"}:

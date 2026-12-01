@@ -101,14 +101,24 @@ public final class ModCcef {
         return out;
     }
 
+    // phase 2: content packs can tune these (data/tune.txt); the constants are the built-in values
+    static float speed() { return ModTune.f("ccef.speed", SPEED, 0.5f, 3f); }
+    static float dmgTaken() { return ModTune.f("ccef.dmg_taken", DMG_TAKEN, 0.05f, 1f); }
+    static long warpInMs() { return (long) (ModTune.f("ccef.warp_in_s", WARP_IN_MS / 1000f, 5f, 120f) * 1000); }
+
     /** Achievement earned: the clock (from the countdown start) reached 120 s. */
     public static boolean survived(long clockMs) {
-        return clockMs >= SURVIVE_MS;
+        return clockMs >= (long) (ModTune.f("ccef.survive_s", SURVIVE_MS / 1000f, 30f, 900f) * 1000);
     }
 
     /** Off-screen hit and run only once the player has a chance of winning. */
     public static boolean evasive(int kills) {
         return kills >= EVADE_KILLS;
+    }
+
+    /** Before the evasion starts: the kite band's far edge, kept within 80% of the visible radius (ModV35 on-screen spacing). */
+    public static float screenFar(float far, float view) {
+        return Math.min(far, view * 0.8f);
     }
 
     /** Owner 2026-11-22 02:54: the hunt follows the player through up to 5 sectors (warp-out or gate), then loses the trail. */
@@ -132,14 +142,14 @@ public final class ModCcef {
 
     /** Warp-out time under the lockdown. */
     public static int warpTime(int ms, boolean lockdown) {
-        return lockdown ? Math.round(ms * WARP_MULT) : ms;
+        return lockdown ? Math.round(ms * ModTune.f("ccef.warp_mult", WARP_MULT, 1f, 5f)) : ms;
     }
 
     /** Player hit on a CCEF hull, and the player's own +15% while the chase runs. */
     public static float playerHit(float dmg, boolean chase, boolean targetCcef) {
         if (!chase) return dmg;
-        float d = dmg * PLAYER_DMG;
-        return targetCcef ? d * DMG_TAKEN : d;
+        float d = dmg * ModTune.f("ccef.player_dmg", PLAYER_DMG, 0.5f, 3f);
+        return targetCcef ? d * dmgTaken() : d;
     }
 
     /** Co-op: true when this squad slot goes after the secondary player (one in three). */
@@ -174,6 +184,32 @@ public final class ModCcef {
         return phase == WARP || phase == HUNT;
     }
 
+    // ------------------------------------------------------------------ co-op guest (audit 2026-11-30: the guest got no chase boosts)
+    /** Guest phone: the host's chase flag from its latest frame, and when it arrived. */
+    private static volatile boolean hostChase;
+    private static volatile long hostChaseAt;
+
+    /** ModLan guest frame reader: the host says whether its CCEF chase runs. */
+    static void hostChase(boolean on) {
+        hostChase = on;
+        hostChaseAt = System.currentTimeMillis();
+    }
+
+    /** The host's flag counts while frames keep coming (a lost link drops the boost within 2 s). */
+    public static boolean guestFresh(boolean on, long at, long now) {
+        return on && now - at <= 2000;
+    }
+
+    /** Guest phone in a linked co-op game while the host runs a CCEF chase: the guest gets the same hidden player boosts. */
+    static boolean guestChase() {
+        return ON && ModLan.role == ModLan.GUEST && ModLan.connected && guestFresh(hostChase, hostChaseAt, System.currentTimeMillis());
+    }
+
+    /** Host: the flag sent to the guest with each frame (never in a duel). */
+    static boolean chaseForGuest() {
+        return ON && chase() && !ModLan.pvp;
+    }
+
     /** The squad has landed in this sector: lockdown (warp +50%) and the radar signature. */
     static boolean lockdown() {
         return landed && (phase == WARP || phase == HUNT);
@@ -191,10 +227,210 @@ public final class ModCcef {
     private static volatile Object[] members = new Object[0];
 
     private static void snapshot() {
-        Object[] m = new Object[squad.size() + (titan != null ? 1 : 0)];
+        Object[] m = new Object[squad.size() + sweepers.size() + (titan != null ? 1 : 0)];
         for (int i = 0; i < squad.size(); i++) m[i] = squad.get(i);
+        for (int i = 0; i < sweepers.size(); i++) m[squad.size() + i] = sweepers.get(i);
         if (titan != null) m[m.length - 1] = titan;
         members = m;
+    }
+
+    // ================================================================== zone sweeps (owner pick 2026-11-30 22:54 UTC)
+    // Spec "hunts ... high-level zones where regular police struggle": in sectors topping at L20+ on the v57 0-40 world
+    // (ModV34.boot rescales every sector band: e.g. Eternity/Orion 28, Delta Node 31, Omicron Prime 34, Highway 37), 1 visit in 10 a CCEF squad warps in and clears the hostile NPC ships. It never
+    // hits the player's side. The first player hit on one of its ships turns it into the full hunt (Council notice,
+    // lockdown, titan after the 20 s warp-in, the usual clock and rewards). Pirate havens and police-free sectors: none.
+    public static final int SWEEP_MIN_TOP = 20;           // owner pick: L20+ (runtime sector top, after ModV34.boot)
+    public static final float SWEEP_CHANCE = 0.1f;        // owner pick: 1 visit in 10
+    static final long SWEEP_DELAY_MS = 15000;             // [Claude pick] after entering: the sector's own ships spawn first
+    static final long SWEEP_RETRY_MS = 5000;              // [Claude pick] no criminal yet: look again, up to 12 times (1 min)
+    static final int SWEEP_TRIES = 12;
+    static final long SWEEP_IDLE_MS = 10000;              // [Claude pick] nothing left to hunt for 10 s: the squad warps out
+    static final long SWEEP_MAX_MS = 180000;              // [Claude pick] a sweep never stays longer than 3 min
+
+    /** A sector where CCEF may sweep: top level 20+, police work there (not safe, not a pirate haven). */
+    public static boolean sweepZone(int sectorTop, boolean safe, boolean lawless) {
+        return sectorTop >= SWEEP_MIN_TOP && !safe && !lawless;
+    }
+
+    private static final ArrayList<Ennemis> sweepers = new ArrayList<Ennemis>();
+    private static int sweepPhase, sweepTries;   // 0 none, 1 armed (timer), 2 on the field
+    private static long sweepLeft, sweepIdle, sweepClock;
+
+    private static boolean isSweeper(Object e) {
+        return e != null && sweepPhase == 2 && sweepers.contains(e);
+    }
+
+    /** A sweep target: a hostile NPC ship (not police, CCEF, drones, turrets, faction flagships or bosses). */
+    private static boolean criminal(Element e) {
+        if (!(e instanceof Ennemis) || e.removed || e.life <= 0 || isCcef(e) || Mod.isDrone(e) || ModAegisDrones.isDrone(e) || ModPolice.isPolice(e)) return false;
+        if (e instanceof fr.testudo.spacecorsair.business.ennemis.FixedTourelle || ModCapitals.cap(e) != null) return false;
+        if (e.isMissionObjective || ModSector.factionShip(e)) return false;   // mission targets stay the player's; faction wings are not criminals
+        return !ModBoss.isBoss(e) && ModBoss.kindOf(e) < 0;
+    }
+
+    /** Nearest sweep target to {@code p} anywhere in the sector. */
+    private static Ennemis nearestCriminal(Vector2 p) {
+        try {
+            List<Element> els = ObjectRegistry.INSTANCE.game.currentLevel.elements;
+            Ennemis best = null;
+            float bd = Float.MAX_VALUE;
+            for (int i = 0; i < els.size(); i++) {
+                Element e = els.get(i);
+                if (!criminal(e)) continue;
+                float d = e.position.distance(p);
+                if (d < bd) { bd = d; best = (Ennemis) e; }
+            }
+            return best;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** Sector entry with no hunt running: maybe arm a sweep. */
+    private static void rollSweep(LevelId id) {
+        clearSweep(false);
+        try {
+            if (id == null || ModLan.role == ModLan.GUEST || !sweepZone(id.levelMax, ModPolice.safe(id), ModSector.lawless(id))) return;
+            if (Math.random() >= SWEEP_CHANCE) return;
+            armSweep(SWEEP_DELAY_MS);
+            log("sweep armed in " + id);
+        } catch (Throwable t) {
+            // no sweep
+        }
+    }
+
+    private static void armSweep(long ms) {
+        sweepPhase = 1;
+        sweepLeft = ms;
+        sweepTries = 0;
+    }
+
+    /** Per frame while no hunt runs. */
+    private static void sweepTick(PlayerShip ps, Level lvl, long j) {
+        if (sweepPhase == 0) return;
+        if (sweepPhase == 1) {
+            if (ModPrologue.active) return;
+            sweepLeft -= j;
+            if (sweepLeft > 0) return;
+            Ennemis first = nearestCriminal(ps.position);
+            if (first == null) {
+                if (++sweepTries >= SWEEP_TRIES) { sweepPhase = 0; log("sweep: no criminals here"); }
+                else sweepLeft = SWEEP_RETRY_MS;
+                return;
+            }
+            landSweep(ps, lvl, first);
+            return;
+        }
+        sweepClock += j;
+        boolean busy = false;
+        for (int i = sweepers.size() - 1; i >= 0; i--) {
+            Ennemis e = sweepers.get(i);
+            if (e.removed || e.life <= 0) { sweepers.remove(i); snapshot(); continue; }
+            immune(e);
+            Element t = e.attackTarget;
+            if (t == null || t.removed || t.life <= 0 || t.isPlayer || Mod.isDrone(t) || !criminal(t)) {
+                Ennemis n = nearestCriminal(e.position);
+                if (n != null) { e.initAttackTarget(n); busy = true; }
+            } else busy = true;
+        }
+        sweepIdle = busy ? 0 : sweepIdle + j;
+        if (sweepers.isEmpty()) { clearSweep(false); log("sweep: squad lost"); return; }
+        if (sweepIdle >= SWEEP_IDLE_MS || sweepClock >= SWEEP_MAX_MS) {
+            log("sweep done after " + sweepClock + " ms");
+            try { ModQol.post(ModLang.tr("CCEF: sweep complete. This zone has been cleared of criminals.")); } catch (Throwable t) { /* text only */ }
+            clearSweep(true);
+        }
+    }
+
+    private static void landSweep(PlayerShip ps, Level lvl, Ennemis first) {
+        LevelId id = lvl.id;
+        fi = ModPolice.factionIndex(id);
+        lv = ModPolice.level(id.levelMax);
+        float sc = scale(clears());
+        Vector2 c = new Vector2(0, -1800).applyRotatation(Math.random() * Math.PI * 2).add(first.position);
+        for (int cls : squad(clears(), null)) {
+            Ennemis e = ModPolice.build(fi, cls, lv, true);
+            if (e == null) continue;   // art not loaded: that ship stays home
+            dress(e, cls, sc);
+            e.position.setSameAs(c).add((float) (Math.random() * 900 - 450), (float) (Math.random() * 900 - 450));
+            e.updateSapCoords();
+            e.addToCurrentLevel();
+            Ennemis n = nearestCriminal(e.position);
+            e.initAttackTarget(n != null ? n : first);
+            sweepers.add(e);
+        }
+        if (sweepers.isEmpty()) { sweepPhase = 0; log("sweep: no hull could be built"); return; }
+        sweepPhase = 2;
+        sweepClock = 0;
+        sweepIdle = 0;
+        snapshot();
+        ModLive.fx("fx_shock", 1, 1, c.x, c.y, 2400, 1200, R, G, B, true);
+        ModSound.play("warp_in", 1.0f, 0.7f, 1500);
+        ModQol.post(ModLang.tr("CCEF, Central Criminal Elimination Force: sweep in progress. Criminal ships in this zone will be eliminated. Do not interfere."));
+        log("sweep landed " + sweepers.size() + " in " + id);
+    }
+
+    /** Ends a sweep; {@code warpOut}: the ships leave the field (else they are already gone with the old sector). */
+    private static void clearSweep(boolean warpOut) {
+        if (warpOut) {
+            try {
+                Level lvl = ObjectRegistry.INSTANCE.game.currentLevel;
+                for (Ennemis e : sweepers) {
+                    if (e.removed) continue;
+                    ModLive.fx("fx_shock", 1, 1, e.position.x, e.position.y, 900, 600, R, G, B, true);
+                    e.removed = true;
+                    if (lvl != null) lvl.toDelete.add(e);
+                }
+            } catch (Throwable t) {
+                // the sector change takes them
+            }
+        }
+        boolean had = !sweepers.isEmpty();
+        sweepers.clear();
+        sweepPhase = 0;
+        if (had) snapshot();
+    }
+
+    /** The player (or a drone / the co-op guest) hit a sweep ship: the sweep becomes the full hunt, here and now. */
+    private static void provoke() {
+        try {
+            PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
+            if (ps == null || phase != NONE) return;
+            log("sweep provoked: hunt");
+            guestPrime = ModPolice.guestHeatLeads();
+            phase = WARP;
+            clock = 0;
+            kills = 0;
+            hops = 0;
+            achGiven = false;
+            toLand.clear();
+            toLandLife.clear();
+            landTries = 0;
+            titanToLand = true;   // the titan warps in after the usual 20 s
+            titanLife = 1f;
+            warpLeft = WARP_IN_MS;
+            for (Ennemis e : sweepers) {
+                if (e.removed || e.life <= 0) continue;
+                squad.add(e);
+                st.put(e, new float[] {0, 0, 0, Math.random() < 0.5 ? -1 : 1});
+                e.initChasePlayer();
+            }
+            sweepers.clear();
+            sweepPhase = 0;
+            landed = !squad.isEmpty();
+            snapshot();
+            ModPolice.ccefStandDown(ps);
+            clearPolice();
+            at.setSameAs(arrival(ps));
+            ModQol.post(ModLang.tr("Incoming transmission from the Human Intergalactic Council: for the crimes you have committed, you are sentenced to termination. The sentence will be carried out without delay."));
+            ModQol.post(ModLang.tr("CCEF, Central Criminal Elimination Force: we have landed. This sector is under local lockdown until the criminal is eliminated. Warping out will take longer."));
+            ModTitanAI.callout("CCEF", ModLang.tr("Local lockdown. Criminal marked for elimination"), R, G, B, 4000);
+            ObjectRegistry.INSTANCE.soundManager.playDanger();
+            lockPortals(ObjectRegistry.INSTANCE.game.currentLevel, true);
+            save();
+        } catch (Throwable t) {
+            // the sweep goes on
+        }
     }
 
     public static boolean isCcef(Object e) {
@@ -284,6 +520,9 @@ public final class ModCcef {
             Level lvl = ObjectRegistry.INSTANCE.game.currentLevel;
             if (lvl != lastLevel) { lastLevel = lvl; onLevel(lvl == null ? null : lvl.id); }
             test(ps);
+            if (phase == NONE && !ps.isDocked && guestChase()) boost(ps);   // co-op guest: +10% turn while the host's chase runs
+            if (phase == NONE && lvl != null && !ps.isDocked && !ObjectRegistry.INSTANCE.game.mapMode && ModLan.role != ModLan.GUEST) sweepTick(ps, lvl, j);   // zone sweeps (host / solo)
+            if (phase != NONE && sweepPhase != 0) clearSweep(sweepPhase == 2);   // a hunt starting here ends any sweep (two-agent check)
             if (phase == NONE || lvl == null) return;
             if (ps.isDocked || ObjectRegistry.INSTANCE.game.mapMode) return;
             if (phase == PENDING) {
@@ -334,9 +573,10 @@ public final class ModCcef {
         squad.clear();
         st.clear();
         titan = null;
+        clearSweep(false);   // a sweep stays in its own sector
         snapshot();
         landed = false;
-        if (phase == NONE) { restore(); return; }
+        if (phase == NONE) { restore(); if (phase == NONE) rollSweep(id); return; }
         if (wasOn && !follows(hops)) { end("trail lost", true); return; }
         if (wasOn) { hops++; phase = PENDING; save(); log("hunt follows into " + id + " (" + hops + "/" + FOLLOW_SECTORS + ")"); }
     }
@@ -344,7 +584,7 @@ public final class ModCcef {
     private static void start(PlayerShip ps) {
         phase = WARP;
         landTries = 0;
-        warpLeft = WARP_IN_MS;
+        warpLeft = warpInMs();
         ModPolice.ccefStandDown(ps);
         clearPolice();
         at.setSameAs(arrival(ps));
@@ -352,7 +592,7 @@ public final class ModCcef {
             ModQol.post(ModLang.tr("Incoming transmission from the Human Intergalactic Council: for the crimes you have committed, you are sentenced to termination. The sentence will be carried out without delay."));
         }
         ObjectRegistry.INSTANCE.soundManager.playDanger();
-        log("countdown " + WARP_IN_MS + " ms, clock " + clock);
+        log("countdown " + warpLeft + " ms, clock " + clock);
     }
 
     private static Vector2 arrival(PlayerShip ps) {
@@ -420,7 +660,7 @@ public final class ModCcef {
         e.maxLife *= sc;
         e.life = e.maxLife;
         e.bulletDamage *= sc;
-        e.pouseeForce *= SPEED;
+        e.pouseeForce *= speed();
         e.maxTurnFactor *= TURN;
         ModV34.Sh s = ModV34.bigShield.get(e);
         if (s != null) { s.cap *= sc; s.cur = s.cap; s.rate *= sc; }
@@ -437,7 +677,7 @@ public final class ModCcef {
         log("squad destroyed");
         if (!achGiven) { achGiven = true; achieve(); }
         try {
-            ModQol.addCredits(REWARD_CREDITS, ps);
+            ModQol.addCredits(ModTune.i("ccef.reward_credits", REWARD_CREDITS, 0, 100000000), ps);
             SharedPreferences p = ModQol.prefs();
             if (p != null) {
                 SharedPreferences.Editor ed = p.edit().putInt("v35_core_neutral", ModV35.cores("neutral") + REWARD_NEUTRAL_CORES);
@@ -491,7 +731,7 @@ public final class ModCcef {
 
     /** ModLance and other mod DoTs: no burn on a CCEF hull. */
     public static boolean immuneTo(Element e) {
-        return chase() && isCcef(e);
+        return (chase() || sweepPhase == 2) && isCcef(e);
     }
 
     private static void boost(PlayerShip ps) {
@@ -504,8 +744,10 @@ public final class ModCcef {
     /** ModLive.hit, after the police armour: +15% player damage during the chase, CCEF hulls take half. */
     public static float damageIn(Element target, float dmg, Projectile p) {
         try {
-            if (!chase() || p == null || p.sender == null || target == null || dmg <= 0) return dmg;
+            if (p == null || p.sender == null || target == null || dmg <= 0) return dmg;
             boolean byPlayer = p.sender.isPlayer || Mod.isDrone(p.sender);
+            if (byPlayer && isSweeper(target)) provoke();   // zone sweep: shooting a CCEF ship starts the hunt
+            if (!chase()) return dmg;
             if (!byPlayer || target.isPlayer || Mod.isDrone(target)) return dmg;
             return playerHit(dmg, true, isCcef(target));
         } catch (Throwable t) {
@@ -530,12 +772,12 @@ public final class ModCcef {
 
     /** ModTitan doomsday %: CCEF hulls take half of the capped share. */
     public static float doomScale(Element e) {
-        return chase() && isCcef(e) ? DMG_TAKEN : 1.0f;
+        return (chase() || sweepPhase == 2) && isCcef(e) ? dmgTaken() : 1.0f;
     }
 
     /** ModShield.rate: the player's shield recharges at the stock rate during the chase. Negative = not in a chase. */
     public static float shieldRate(float f) {
-        return chase() ? f * ModV34.levelShield() : -1f;
+        return chase() || guestChase() ? f * ModV34.levelShield() : -1f;   // co-op guest too (audit 2026-11-30)
     }
 
     /** ModTestMode.jumpTime: hyperdrive charge under the lockdown. */
@@ -603,6 +845,10 @@ public final class ModCcef {
 
     /** Mod.sideCheck: CCEF shots hit hostile NPC ships (stock: enemy shots never hit enemies). 0 = no opinion, 2 = hit. */
     public static int side(Element sender, Element target) {
+        if (sweepPhase == 2 && isSweeper(sender) && target != null) {   // zone sweep: criminals only, never the player's side
+            if (target.isPlayer || Mod.isDrone(target)) return 1;
+            return criminal(target) ? 2 : 0;
+        }
         if (!chase() || sender == null || target == null || !(target instanceof Ennemis) || !isCcef(sender)) return 0;
         return isCcef(target) || Mod.isDrone(target) || ModAegisDrones.isDrone(target) ? 0 : 2;   // rail drones: the CCEF titan's own wing
     }
@@ -677,8 +923,8 @@ public final class ModCcef {
 
     /**
      * Smali-hooked path (ModV35.ai, end of Ennemis.doPhysic): CCEF steering. True = handled (the stock police / on-screen
-     * layers are skipped). PR #6 range-band kiting tuned harder (band 55-80% of gun range, always on), sidesteps incoming
-     * player shots, and once the player has destroyed 2 CCEF ships, hit and run from just outside the visible screen
+     * layers are skipped). PR #6 range-band kiting tuned harder (band 55-80% of gun range, kept on the player's screen until
+     * the evasion starts), sidesteps incoming player shots, and once the player has destroyed 2 CCEF ships, hit and run from just outside the visible screen
      * (sniping from there when its guns reach).
      */
     public static boolean ai(Ennemis e, long j) {
@@ -697,13 +943,18 @@ public final class ModCcef {
                 s[1] -= j;
                 if (s[1] <= 0) { s[0] = s[0] == 0 ? 1 : 0; s[1] = s[0] == 1 ? 2500 : 3000 + (float) (Math.random() * 2000); }
                 if (out > 0 && s[0] == 0) { near = out; far = out * 1.2f; }   // out of sight, then a fast run in to fire
+            } else if (onPlayer) {
+                // owner 01:02: before 2 kills CCEF "fights normally": the kite band stays on the player's screen (the
+                // 2026-11-18 on-screen spacing of every other enemy), so no CCEF hull sits out of view yet
+                far = screenFar(far, ModView.radius());
+                near = Math.min(near, far * 0.7f);
             }
             ModTitanAI.rangePoint(goal, e.position, tg.position, near, far);
             // orbit: slide the band point sideways so it never sits still in the player's line of fire
             float ox = goal.x - tg.position.x, oy = goal.y - tg.position.y;
             float od = Math.max(1f, (float) Math.sqrt(ox * ox + oy * oy));
             goal.add(-oy / od * 260f * s[3], ox / od * 260f * s[3]);
-            steer(e, goal, j, 6f * SPEED);   // PR #6 cap (600 u/s) x the CCEF speed
+            steer(e, goal, j, 6f * speed());   // PR #6 cap (600 u/s) x the CCEF speed
             dodge(e, s, j);
             return true;
         } catch (Throwable t) {
@@ -736,7 +987,7 @@ public final class ModCcef {
             if (cx * cx + cy * cy > r * r * 2.25f) continue;
             float vl = (float) Math.sqrt(vv);
             float side = (cx * -vy + cy * vx) >= 0 ? 1 : -1;
-            float push = Math.min(1f, ms / 120f) * 3.5f * SPEED;
+            float push = Math.min(1f, ms / 120f) * 3.5f * speed();
             e.speed.add(-vy / vl * push * side, vx / vl * push * side);
             if (Math.random() < 0.02) s[3] = -s[3];
             return;
@@ -826,7 +1077,7 @@ public final class ModCcef {
             txt.setSameAs(ps.position).add(-half, sz * 0.6f + 40);
             float pu = 0.6f + 0.4f * (float) Math.sin(System.currentTimeMillis() / 120.0);
             ObjectRegistry.INSTANCE.renderQueue.addTextToTextWaitingQueue(txt, false, t, R, G, B, pu, fr.testudo.spacecorsair.textengine.TextSize.LARGE);
-            float k = 1f - warpLeft / (float) WARP_IN_MS;
+            float k = Math.max(0f, 1f - warpLeft / (float) warpInMs());
             ModFx.sprR("marker_hostile", at.x, at.y, 600 + 1600 * k, 600 + 1600 * k, System.currentTimeMillis() / 5.0f % 360, R, G, B, 0.35f + 0.5f * k, true);
             if (Math.random() < 0.08) ModFx.spr("fx_shock", at.x + ModFx.rnd(-500, 500), at.y + ModFx.rnd(-500, 500), 500, 500, 0, R, G, B, 0.6f, true);
         } catch (Throwable t) {
@@ -898,7 +1149,7 @@ public final class ModCcef {
         }
     }
 
-    private static boolean testOn;
+    private static boolean testOn, testSweep;
     private static long testAt;
 
     /** Emulator only: /data/local/tmp/corsair_ccef starts a hunt in the current sector (checked once a second). */
@@ -921,6 +1172,9 @@ public final class ModCcef {
             }
         }
         testOn = f;
+        boolean sw = ModDev.testFlag("corsair_ccef_sweep");   // emulator only: a zone sweep in the current sector after 3 s
+        if (sw && !testSweep && phase == NONE && sweepPhase == 0) { armSweep(3000); log("test sweep"); }
+        testSweep = sw;
         // corsair_ccef_god: player cannot die during the test run; corsair_ccef_kill: player destroys every landed CCEF ship
         try {
             if (ModDev.testFlag("corsair_ccef_god")) { ps.invincible = true; if (ps.life < 1) ps.life = 1; }

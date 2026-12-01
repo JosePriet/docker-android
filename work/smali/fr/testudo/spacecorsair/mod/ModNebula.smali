@@ -132,8 +132,8 @@
     .line 19
     :array_64
     .array-data 4
-        0x3e4ccccd    # 0.2f
-        0x3df5c28f    # 0.12f
+        0x3e851eb8    # 0.26f
+        0x3e3851ec    # 0.18f
     .end array-data
 
     .line 22
@@ -187,7 +187,7 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 86
     sget v0, Lfr/testudo/spacecorsair/mod/ModNebula;->levelHash:I
 
     const v1, 0x7fffffff
@@ -325,7 +325,7 @@
     .registers 5
 
     .prologue
-    .line 80
+    .line 90
     sget v0, Lfr/testudo/spacecorsair/mod/ModNebula;->levelHash:I
 
     const v1, 0x466f45d
@@ -346,436 +346,555 @@
 
     xor-int/2addr v0, v1
 
-    .line 81
+    .line 91
     ushr-int/lit8 v1, v0, 0xd
 
     xor-int/2addr v0, v1
 
-    .line 82
+    .line 92
     const v1, 0x5bd1e995
 
     mul-int/2addr v0, v1
 
-    .line 83
+    .line 93
     ushr-int/lit8 v1, v0, 0xf
 
     xor-int/2addr v0, v1
 
-    .line 84
+    .line 94
     return v0
 .end method
 
 .method private static layer(ILfr/testudo/spacecorsair/engine/Vector2;FF)V
-    .registers 26
+    .registers 29
 
     .prologue
     .line 52
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModNebula;->PARALLAX:[F
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModNebula;->PARALLAX:[F
 
-    aget v2, v2, p0
+    aget v4, v4, p0
 
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModNebula;->TILE:[F
+    sget-object v5, Lfr/testudo/spacecorsair/mod/ModNebula;->TILE:[F
 
-    aget v16, v3, p0
+    aget v21, v5, p0
 
-    const/high16 v3, 0x3fa00000    # 1.25f
+    const/high16 v5, 0x3fa00000    # 1.25f
 
-    mul-float v17, v16, v3
+    mul-float v22, v21, v5
 
     .line 54
     move-object/from16 v0, p1
 
-    iget v3, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+    iget v5, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
-    mul-float v18, v3, v2
+    mul-float v23, v5, v4
 
     move-object/from16 v0, p1
 
-    iget v3, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+    iget v5, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
 
-    mul-float v19, v3, v2
+    mul-float v24, v5, v4
 
     .line 55
-    sub-float v2, v18, p2
+    sub-float v4, v23, p2
 
-    const/high16 v3, 0x40000000    # 2.0f
+    const/high16 v5, 0x40000000    # 2.0f
 
-    div-float v3, v17, v3
+    div-float v5, v22, v5
 
-    sub-float/2addr v2, v3
+    sub-float/2addr v4, v5
 
-    div-float v2, v2, v16
+    div-float v4, v4, v21
 
-    float-to-double v2, v2
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->floor(D)D
-
-    move-result-wide v2
-
-    double-to-int v2, v2
-
-    add-float v3, v18, p2
-
-    const/high16 v4, 0x40000000    # 2.0f
-
-    div-float v4, v17, v4
-
-    add-float/2addr v3, v4
-
-    div-float v3, v3, v16
-
-    float-to-double v4, v3
+    float-to-double v4, v4
 
     invoke-static {v4, v5}, Ljava/lang/Math;->floor(D)D
 
     move-result-wide v4
 
-    double-to-int v0, v4
+    double-to-int v7, v4
 
-    move/from16 v20, v0
+    add-float v4, v23, p2
+
+    const/high16 v5, 0x40000000    # 2.0f
+
+    div-float v5, v22, v5
+
+    add-float/2addr v4, v5
+
+    div-float v4, v4, v21
+
+    float-to-double v4, v4
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->floor(D)D
+
+    move-result-wide v4
+
+    double-to-int v6, v4
 
     .line 56
-    sub-float v3, v19, p3
+    sub-float v4, v24, p3
 
-    const/high16 v4, 0x40000000    # 2.0f
+    const/high16 v5, 0x40000000    # 2.0f
 
-    div-float v4, v17, v4
+    div-float v5, v22, v5
 
-    sub-float/2addr v3, v4
+    sub-float/2addr v4, v5
 
-    div-float v3, v3, v16
+    div-float v4, v4, v21
 
-    float-to-double v4, v3
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->floor(D)D
-
-    move-result-wide v4
-
-    double-to-int v14, v4
-
-    add-float v3, v19, p3
-
-    const/high16 v4, 0x40000000    # 2.0f
-
-    div-float v4, v17, v4
-
-    add-float/2addr v3, v4
-
-    div-float v3, v3, v16
-
-    float-to-double v4, v3
+    float-to-double v4, v4
 
     invoke-static {v4, v5}, Ljava/lang/Math;->floor(D)D
 
     move-result-wide v4
 
-    double-to-int v0, v4
+    double-to-int v5, v4
 
-    move/from16 v21, v0
+    add-float v4, v24, p3
 
-    .line 57
-    sub-int v3, v20, v2
+    const/high16 v8, 0x40000000    # 2.0f
 
-    add-int/lit8 v3, v3, 0x1
+    div-float v8, v22, v8
 
-    sub-int v4, v21, v14
+    add-float/2addr v4, v8
 
-    add-int/lit8 v4, v4, 0x1
+    div-float v4, v4, v21
 
-    mul-int/2addr v3, v4
+    float-to-double v8, v4
 
-    const/16 v4, 0x10
+    invoke-static {v8, v9}, Ljava/lang/Math;->floor(D)D
 
-    if-le v3, v4, :cond_66
+    move-result-wide v8
 
-    .line 73
-    :cond_65
-    return-void
-
-    :cond_66
-    move v15, v2
+    double-to-int v4, v8
 
     .line 58
-    :goto_67
-    move/from16 v0, v20
+    sub-int v8, v6, v7
 
-    if-gt v15, v0, :cond_65
+    add-int/lit8 v8, v8, 0x1
 
-    move v13, v14
+    sub-int v9, v4, v5
+
+    add-int/lit8 v9, v9, 0x1
+
+    mul-int/2addr v9, v8
 
     .line 59
-    :goto_6c
-    move/from16 v0, v21
+    const/16 v8, 0x10
 
-    if-gt v13, v0, :cond_145
+    if-le v9, v8, :cond_6f
+
+    const/high16 v8, 0x41800000    # 16.0f
+
+    int-to-float v10, v9
+
+    div-float/2addr v8, v10
+
+    move/from16 v20, v8
 
     .line 60
-    move/from16 v0, p0
+    :goto_67
+    const v8, 0x3e19999a    # 0.15f
 
-    invoke-static {v15, v13, v0}, Lfr/testudo/spacecorsair/mod/ModNebula;->hash(III)I
+    cmpg-float v8, v20, v8
+
+    if-gez v8, :cond_74
+
+    .line 83
+    :cond_6e
+    return-void
+
+    .line 59
+    :cond_6f
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    move/from16 v20, v8
+
+    goto :goto_67
+
+    .line 61
+    :cond_74
+    const/16 v8, 0x10
+
+    if-le v9, v8, :cond_1a4
+
+    .line 62
+    div-float v8, v23, v21
+
+    invoke-static {v8}, Ljava/lang/Math;->round(F)I
+
+    move-result v8
+
+    add-int/lit8 v8, v8, -0x2
+
+    div-float v9, v24, v21
+
+    invoke-static {v9}, Ljava/lang/Math;->round(F)I
+
+    move-result v9
+
+    add-int/lit8 v9, v9, -0x2
+
+    .line 63
+    invoke-static {v7, v8}, Ljava/lang/Math;->max(II)I
+
+    move-result v7
+
+    add-int/lit8 v8, v8, 0x3
+
+    invoke-static {v6, v8}, Ljava/lang/Math;->min(II)I
 
     move-result v6
 
-    .line 61
-    and-int/lit8 v2, v6, 0x7
-
-    const/4 v3, 0x2
-
-    if-ge v2, v3, :cond_7f
-
-    .line 59
-    :cond_7b
-    :goto_7b
-    add-int/lit8 v2, v13, 0x1
-
-    move v13, v2
-
-    goto :goto_6c
-
-    .line 62
-    :cond_7f
-    ushr-int/lit8 v2, v6, 0x3
-
-    and-int/lit16 v2, v2, 0xff
-
-    int-to-float v2, v2
-
-    const/high16 v3, 0x437f0000    # 255.0f
-
-    div-float/2addr v2, v3
-
-    const/high16 v3, 0x3f000000    # 0.5f
-
-    sub-float/2addr v2, v3
-
-    ushr-int/lit8 v3, v6, 0xb
-
-    and-int/lit16 v3, v3, 0xff
-
-    int-to-float v3, v3
-
-    const/high16 v4, 0x437f0000    # 255.0f
-
-    div-float/2addr v3, v4
-
-    const/high16 v4, 0x3f000000    # 0.5f
-
-    sub-float/2addr v3, v4
-
-    .line 63
-    int-to-float v4, v15
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    add-float/2addr v4, v5
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    mul-float/2addr v2, v5
-
-    add-float/2addr v2, v4
-
-    mul-float v2, v2, v16
-
-    int-to-float v4, v13
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    add-float/2addr v4, v5
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    mul-float/2addr v3, v5
-
-    add-float/2addr v3, v4
-
-    mul-float v4, v3, v16
-
     .line 64
-    move-object/from16 v0, p1
+    invoke-static {v5, v9}, Ljava/lang/Math;->max(II)I
 
-    iget v3, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+    move-result v5
 
-    sub-float v2, v2, v18
+    add-int/lit8 v8, v9, 0x3
 
-    add-float/2addr v3, v2
+    invoke-static {v4, v8}, Ljava/lang/Math;->min(II)I
 
-    move-object/from16 v0, p1
+    move-result v4
 
-    iget v2, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+    move v15, v4
 
-    sub-float v4, v4, v19
+    move/from16 v16, v5
 
-    add-float/2addr v4, v2
+    move/from16 v17, v6
 
-    .line 65
-    move-object/from16 v0, p1
-
-    iget v2, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sub-float v2, v3, v2
-
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
-
-    move-result v2
-
-    const/high16 v5, 0x40000000    # 2.0f
-
-    div-float v5, v17, v5
-
-    add-float v5, v5, p2
-
-    cmpl-float v2, v2, v5
-
-    if-gtz v2, :cond_7b
-
-    move-object/from16 v0, p1
-
-    iget v2, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    sub-float v2, v4, v2
-
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
-
-    move-result v2
-
-    const/high16 v5, 0x40000000    # 2.0f
-
-    div-float v5, v17, v5
-
-    add-float v5, v5, p3
-
-    cmpl-float v2, v2, v5
-
-    if-gtz v2, :cond_7b
+    :goto_a1
+    move/from16 v19, v7
 
     .line 66
-    sget-object v5, Lfr/testudo/spacecorsair/mod/ModNebula;->PALETTE:[[F
+    :goto_a3
+    move/from16 v0, v19
 
-    ushr-int/lit8 v2, v6, 0x13
+    move/from16 v1, v17
 
-    and-int/lit8 v2, v2, 0x1
+    if-gt v0, v1, :cond_6e
 
-    if-nez v2, :cond_13a
-
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->base()I
-
-    move-result v2
-
-    :goto_eb
-    aget-object v10, v5, v2
+    move/from16 v18, v16
 
     .line 67
-    ushr-int/lit8 v2, v6, 0x14
+    :goto_ab
+    move/from16 v0, v18
 
-    and-int/lit16 v2, v2, 0x1ff
-
-    int-to-float v2, v2
-
-    const/high16 v5, 0x3f340000    # 0.703125f
-
-    mul-float v7, v2, v5
+    if-gt v0, v15, :cond_19e
 
     .line 68
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModNebula;->ALPHA:[F
+    move/from16 v0, v19
 
-    aget v2, v2, p0
+    move/from16 v1, v18
 
-    const v5, 0x3f333333    # 0.7f
+    move/from16 v2, p0
 
-    const v8, 0x3e99999a    # 0.3f
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModNebula;->hash(III)I
 
-    ushr-int/lit8 v9, v6, 0x18
-
-    and-int/lit8 v9, v9, 0xf
-
-    int-to-float v9, v9
-
-    const/high16 v11, 0x41700000    # 15.0f
-
-    div-float/2addr v9, v11
-
-    mul-float/2addr v8, v9
-
-    add-float/2addr v5, v8
-
-    mul-float v11, v2, v5
+    move-result v8
 
     .line 69
-    const v2, 0x3f59999a    # 0.85f
+    and-int/lit8 v4, v8, 0x7
 
-    const v5, 0x3e99999a    # 0.3f
+    const/4 v5, 0x2
 
-    ushr-int/lit8 v8, v6, 0x1c
+    if-ge v4, v5, :cond_c3
 
-    and-int/lit8 v8, v8, 0x7
+    .line 67
+    :cond_be
+    :goto_be
+    add-int/lit8 v4, v18, 0x1
 
-    int-to-float v8, v8
+    move/from16 v18, v4
 
-    const/high16 v9, 0x40e00000    # 7.0f
-
-    div-float/2addr v8, v9
-
-    mul-float/2addr v5, v8
-
-    add-float/2addr v2, v5
-
-    mul-float v5, v17, v2
+    goto :goto_ab
 
     .line 70
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModNebula;->TEX:[Ljava/lang/String;
+    :cond_c3
+    ushr-int/lit8 v4, v8, 0x3
 
-    ushr-int/lit8 v6, v6, 0x10
+    and-int/lit16 v4, v4, 0xff
 
-    const v8, 0xffff
+    int-to-float v4, v4
 
-    and-int/2addr v6, v8
+    const/high16 v5, 0x437f0000    # 255.0f
 
-    rem-int/lit8 v6, v6, 0x3
+    div-float/2addr v4, v5
 
-    aget-object v2, v2, v6
+    const/high16 v5, 0x3f000000    # 0.5f
 
-    const/4 v6, 0x0
+    sub-float/2addr v4, v5
 
-    aget v8, v10, v6
+    ushr-int/lit8 v5, v8, 0xb
 
-    const/4 v6, 0x1
+    and-int/lit16 v5, v5, 0xff
 
-    aget v9, v10, v6
+    int-to-float v5, v5
 
-    const/4 v6, 0x2
+    const/high16 v6, 0x437f0000    # 255.0f
 
-    aget v10, v10, v6
+    div-float/2addr v5, v6
 
-    const/4 v12, 0x1
+    const/high16 v6, 0x3f000000    # 0.5f
 
-    move v6, v5
+    sub-float/2addr v5, v6
 
-    invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
+    .line 71
+    move/from16 v0, v19
 
-    goto/16 :goto_7b
+    int-to-float v6, v0
 
-    .line 66
-    :cond_13a
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->base()I
+    const/high16 v7, 0x3f000000    # 0.5f
 
-    move-result v2
+    add-float/2addr v6, v7
 
-    add-int/lit8 v2, v2, 0x1
+    const/high16 v7, 0x3f000000    # 0.5f
 
+    mul-float/2addr v4, v7
+
+    add-float/2addr v4, v6
+
+    mul-float v4, v4, v21
+
+    move/from16 v0, v18
+
+    int-to-float v6, v0
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    add-float/2addr v6, v7
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    mul-float/2addr v5, v7
+
+    add-float/2addr v5, v6
+
+    mul-float v6, v5, v21
+
+    .line 72
+    move-object/from16 v0, p1
+
+    iget v5, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sub-float v4, v4, v23
+
+    add-float/2addr v5, v4
+
+    move-object/from16 v0, p1
+
+    iget v4, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sub-float v6, v6, v24
+
+    add-float/2addr v6, v4
+
+    .line 73
+    move-object/from16 v0, p1
+
+    iget v4, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sub-float v4, v5, v4
+
+    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
+
+    move-result v4
+
+    const/high16 v7, 0x40000000    # 2.0f
+
+    div-float v7, v22, v7
+
+    add-float v7, v7, p2
+
+    cmpl-float v4, v4, v7
+
+    if-gtz v4, :cond_be
+
+    move-object/from16 v0, p1
+
+    iget v4, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sub-float v4, v6, v4
+
+    invoke-static {v4}, Ljava/lang/Math;->abs(F)F
+
+    move-result v4
+
+    const/high16 v7, 0x40000000    # 2.0f
+
+    div-float v7, v22, v7
+
+    add-float v7, v7, p3
+
+    cmpl-float v4, v4, v7
+
+    if-gtz v4, :cond_be
+
+    .line 74
     sget-object v7, Lfr/testudo/spacecorsair/mod/ModNebula;->PALETTE:[[F
 
-    array-length v7, v7
+    ushr-int/lit8 v4, v8, 0x13
 
-    rem-int/2addr v2, v7
+    and-int/lit8 v4, v4, 0x1
 
-    goto :goto_eb
+    if-nez v4, :cond_182
 
-    .line 58
-    :cond_145
-    add-int/lit8 v2, v15, 0x1
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->base()I
 
-    move v15, v2
+    move-result v4
 
-    goto/16 :goto_67
+    :goto_133
+    aget-object v12, v7, v4
+
+    .line 75
+    ushr-int/lit8 v4, v8, 0x14
+
+    and-int/lit16 v4, v4, 0x1ff
+
+    int-to-float v4, v4
+
+    const/high16 v7, 0x3f340000    # 0.703125f
+
+    mul-float v9, v4, v7
+
+    .line 76
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModNebula;->ALPHA:[F
+
+    aget v4, v4, p0
+
+    mul-float v4, v4, v20
+
+    const v7, 0x3f333333    # 0.7f
+
+    const v10, 0x3e99999a    # 0.3f
+
+    ushr-int/lit8 v11, v8, 0x18
+
+    and-int/lit8 v11, v11, 0xf
+
+    int-to-float v11, v11
+
+    const/high16 v13, 0x41700000    # 15.0f
+
+    div-float/2addr v11, v13
+
+    mul-float/2addr v10, v11
+
+    add-float/2addr v7, v10
+
+    mul-float v13, v4, v7
+
+    .line 77
+    const v4, 0x3f59999a    # 0.85f
+
+    const v7, 0x3e99999a    # 0.3f
+
+    ushr-int/lit8 v10, v8, 0x1c
+
+    and-int/lit8 v10, v10, 0x7
+
+    int-to-float v10, v10
+
+    const/high16 v11, 0x40e00000    # 7.0f
+
+    div-float/2addr v10, v11
+
+    mul-float/2addr v7, v10
+
+    add-float/2addr v4, v7
+
+    mul-float v7, v22, v4
+
+    .line 79
+    sget-object v10, Lfr/testudo/spacecorsair/mod/ModNebula;->TEX:[Ljava/lang/String;
+
+    if-nez p0, :cond_18d
+
+    ushr-int/lit8 v4, v8, 0x10
+
+    and-int/lit8 v4, v4, 0x1
+
+    :goto_170
+    aget-object v4, v10, v4
+
+    .line 80
+    const/4 v8, 0x0
+
+    aget v10, v12, v8
+
+    const/4 v8, 0x1
+
+    aget v11, v12, v8
+
+    const/4 v8, 0x2
+
+    aget v12, v12, v8
+
+    const/4 v14, 0x1
+
+    move v8, v7
+
+    invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
+
+    goto/16 :goto_be
+
+    .line 74
+    :cond_182
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->base()I
+
+    move-result v4
+
+    add-int/lit8 v4, v4, 0x1
+
+    sget-object v9, Lfr/testudo/spacecorsair/mod/ModNebula;->PALETTE:[[F
+
+    array-length v9, v9
+
+    rem-int/2addr v4, v9
+
+    goto :goto_133
+
+    .line 79
+    :cond_18d
+    ushr-int/lit8 v4, v8, 0x10
+
+    and-int/lit8 v11, v4, 0x1
+
+    ushr-int/lit8 v4, v8, 0x11
+
+    and-int/lit8 v4, v4, 0x3
+
+    if-nez v4, :cond_19c
+
+    const/4 v4, 0x1
+
+    :goto_198
+    mul-int/2addr v4, v11
+
+    rsub-int/lit8 v4, v4, 0x2
+
+    goto :goto_170
+
+    :cond_19c
+    const/4 v4, 0x0
+
+    goto :goto_198
+
+    .line 66
+    :cond_19e
+    add-int/lit8 v7, v19, 0x1
+
+    move/from16 v19, v7
+
+    goto/16 :goto_a3
+
+    :cond_1a4
+    move v15, v4
+
+    move/from16 v16, v5
+
+    move/from16 v17, v6
+
+    goto/16 :goto_a1
 .end method

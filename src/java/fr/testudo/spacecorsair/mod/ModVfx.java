@@ -791,7 +791,7 @@ public final class ModVfx {
     }
 
     private static boolean timeAllowed() {
-        return timeFx() && !ModLan.connected && !ObjectRegistry.INSTANCE.game.mapMode;
+        return timeFx() && quality() != LOW && !ModLan.connected && !ObjectRegistry.INSTANCE.game.mapMode;
     }
 
     /** A big kill near the player: a short freeze. */
@@ -812,6 +812,7 @@ public final class ModVfx {
         if (now - lastStop < HITSTOP_GAP) return;
         lastStop = now;
         stopUntil = now + HITSTOP_MS;
+        ModDev.ev("vfx", "hitstop");
     }
 
     static void slowMo(long ms) {
@@ -821,6 +822,7 @@ public final class ModVfx {
         lastSlow = now;
         slowLen = ms;
         slowUntil = now + ms;
+        ModDev.ev("vfx", "slowmo " + ms);
     }
 
     /** ModIntro.dt: the frame's game time after hit-stop / slow motion. */

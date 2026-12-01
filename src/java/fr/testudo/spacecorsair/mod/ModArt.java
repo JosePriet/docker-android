@@ -500,13 +500,33 @@ public class ModArt {
     /** Generated art is cached as PNG per build (GEN_TAG), so only the first use of a hull pays the generation. */
     static final String GEN_TAG = "g43";
 
+    private static boolean genSwept;
+
+    /**
+     * APK size rule (2026-12-01): stage-5 art comes from the downloaded stages pack, so the same pol_* name is made from
+     * the stage-5 hull with the pack and from the base hull without it. The cache name says which ("_s5" / "_s1"), so
+     * installing or dropping the pack never shows a stale copy; older caches (no suffix) are deleted once.
+     */
+    static String genFile(String name, java.util.Set<String> shipped) {
+        String src = shipped == null ? null : ModPoliceGen.sourceOf(name, shipped);
+        return name + "_" + GEN_TAG + (src != null && src.contains("_stage") ? "_s5" : "_s1") + ".png";
+    }
+
     private static Bitmap generated(String name) {
         java.io.File f = null;
         try {
             Context c = appCtx;
             java.io.File dir = new java.io.File(c.getCacheDir(), "artgen");
-            f = new java.io.File(dir, name + "_" + GEN_TAG + ".png");
-            if (f.isFile()) {
+            if (!genSwept) {
+                genSwept = true;
+                try {
+                    java.io.File[] old = dir.listFiles();
+                    if (old != null) for (java.io.File o : old) if (o.getName().endsWith("_" + GEN_TAG + ".png")) o.delete();
+                } catch (Throwable t) { /* kept: never read again */ }
+            }
+            Set<String> shipped = assetNames;
+            if (shipped != null) f = new java.io.File(dir, genFile(name, shipped));   // listing unknown: made, not cached
+            if (f != null && f.isFile()) {
                 BitmapFactory.Options o = new BitmapFactory.Options();
                 o.inPreferredConfig = Bitmap.Config.ARGB_8888;
                 o.inScaled = false;
@@ -519,7 +539,7 @@ public class ModArt {
             Bitmap b = Bitmap.createBitmap(im.px, im.w, im.h, Bitmap.Config.ARGB_8888);
             long t1 = System.currentTimeMillis();
             java.io.FileOutputStream out = null;
-            try {
+            if (f != null) try {
                 dir.mkdirs();
                 java.io.File tmp = new java.io.File(dir, name + ".tmp");
                 out = new java.io.FileOutputStream(tmp);
