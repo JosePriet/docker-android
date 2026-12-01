@@ -408,6 +408,7 @@ public final class ModLance {
         ModFx.strip("fx_beam", x1, y1, x2, y2, w * 2.4f, 1.0f, 0.25f, 0.05f, 0.45f * a, true);          // heat halo
         ModFx.strip("fx_lance", x1, y1, x2, y2, w * wob, 1.0f, 0.42f, 0.08f, 0.85f * a, true);           // molten body
         ModFx.strip("fx_lance", x1, y1, x2, y2, w * 0.35f * wob, 1.0f, 0.95f, 0.7f, 0.95f * a, true);    // white-yellow core
+        ModShots.lanceFlames(x1, y1, x2, y2, w);   // v60 owner pick C: flames licking off the stream
         if (Math.random() < 0.7) {   // dark crust flecks and embers drifting toward the target
             float t = (float) Math.random();
             float dx = x2 - x1, dy = y2 - y1, l = (float) Math.sqrt(dx * dx + dy * dy);

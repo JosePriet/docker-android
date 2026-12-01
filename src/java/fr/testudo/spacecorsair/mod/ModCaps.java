@@ -191,6 +191,7 @@ public final class ModCaps {
             level = lvl;
             ModFx.clear();
             ModVfx.clear();   // visual upgrade: pending secondary blasts
+            ModShots.clear();   // v60: tracked shots, fading lines, emitters
             ModSkill.clear();   // v59 item 6: no dome or volley carries into the next sector
             ModCapitals.onLevel();
             ModArt.freeReq = true;   // audit A7

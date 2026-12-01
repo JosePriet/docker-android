@@ -461,6 +461,10 @@ public final class ModVfx {
                 Object o = toAdd.get(i);
                 if (!(o instanceof EnergyBullet)) continue;
                 EnergyBullet e = (EnergyBullet) o;
+                if (ModShots.owns(e)) {   // v60: ModShots draws this shot's muzzle; the hull lights still flare
+                    if (near(e.position.x, e.position.y, 200)) fireMark(e.sender);
+                    continue;
+                }
                 float k = fancyQ(e.sender);
                 if (!high && k <= 0) continue;   // Medium: big shooters only
                 float x = e.position.x, y = e.position.y;
@@ -673,6 +677,7 @@ public final class ModVfx {
 
     /** ModLive.drawPlain for every missile (High): exhaust plume art at the tail and a smoke-to-fire ribbon behind it. */
     static void missile(fr.testudo.spacecorsair.business.projectiles.Missile m) {
+        if (ModShots.missile(m)) return;   // v60 owner pick: exhaust flame + glowing ion trail, no smoke ribbon
         if (quality() != HIGH || m == null || m.removed || budgetMissile-- <= 0 || ObjectRegistry.INSTANCE.game.mapMode) return;
         try {
             float x = m.position.x, y = m.position.y;

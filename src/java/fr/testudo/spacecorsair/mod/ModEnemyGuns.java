@@ -331,7 +331,7 @@ public final class ModEnemyGuns {
             ObjectRegistry.INSTANCE.game.currentLevel.toAdd.add(n);
         }
         int sz = ModCapitals.cap(s) != null ? 2 : shooter(s)[1];
-        ModFx.part("fx_spark", x, y, 0, 0, 180, 20, sz == 2 ? 120 : sz == 1 ? 80 : 50, 1.0f, 0.55f, 0.25f, 1.0f, true, true);
+        ModShots.flakBurst(x, y, b.speed.x, b.speed.y, sz);   // v60: bright flash + cone of shrapnel streaks
     }
 
     // ------------------------------------------------------------------ hits
@@ -349,6 +349,7 @@ public final class ModEnemyGuns {
                 log("acid", "kretari acid dps=" + acidDps);
             } else if (f == WARDEN && fam == ModWeapons.ARC) {
                 ionUntil = now + ION_MS;
+                ModShots.ionSputter(ps);   // v60: the shield ring sputters while regen is stopped
                 log("ion", "warden ion regen paused");
                 Ennemis[] ds = Mod.playerDrones();
                 Ennemis best = null;
@@ -422,6 +423,11 @@ public final class ModEnemyGuns {
     }
 
     /** From ModTitan.bullet: a faction ship's shot. Null = not one (stock sprite or other paths). */
+    /** v60 ModShots: a Reaver shrapnel bit (drawn as a hot streak). */
+    static boolean isBit(Object b) {
+        return b != null && shrapnel.containsKey(b);
+    }
+
     static Drawable bullet(EnergyBullet e) {
         int[] w = shooter(e.sender);
         if (w[0] < 0) return null;

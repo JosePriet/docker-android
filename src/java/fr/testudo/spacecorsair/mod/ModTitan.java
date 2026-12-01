@@ -154,6 +154,8 @@ public final class ModTitan {
 
     /** Hook: EnergyBullet.getDrawableObject. Heavy bolts for titan shots; null keeps the stock sprite. */
     public static Drawable bullet(EnergyBullet e) {
+        Drawable look = ModShots.bullet(e);   // v60: the shot drawn as its weapon's effect (owner picks), no sprite
+        if (look != null) return look;
         ModVfx.shot(e);   // visual upgrade: halo, tail, fancy layers under the shot (Visual quality option)
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
@@ -253,6 +255,7 @@ public final class ModTitan {
 
     /** Hook: Missile.onDestroyed. Blast range for applyRadiusDamage (titan siege missiles hit a wider area). */
     public static float blastRange(Missile m) {
+        ModShots.missileBoom(m);   // v60: fireball, smoke, debris (Missile.onDestroyed)
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             if (m.sender == null || m.sender != ps || m.isAntiMissile) return BLAST;
