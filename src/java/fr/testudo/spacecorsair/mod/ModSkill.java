@@ -750,7 +750,7 @@ public final class ModSkill {
             // bottom row, 150 dp right of centre: clear of the hull (screen centre), the DOOMSDAY button and the fire stick
             // (emulator run sc-vfx6: at 108 dp above centre it sat on the player's hull)
             lp.bottomMargin = (int) (24 * d);
-            lp.leftMargin = (int) (300 * d);   // CENTER_HORIZONTAL offsets by half the margin
+            lp.leftMargin = (int) (150 * d);   // CENTER_HORIZONTAL shifts by the full margin (300 dp put it on the fire stick, run sc-shots-player)
             act.addContentView(bt, lp);
             btn = new java.lang.ref.WeakReference<SkillButton>(bt);
             uiAct = new java.lang.ref.WeakReference<Activity>(act);
