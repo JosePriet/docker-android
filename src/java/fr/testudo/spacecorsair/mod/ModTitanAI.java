@@ -200,6 +200,14 @@ public final class ModTitanAI {
         if (ModDev.testFlag("corsair_nodialog")) android.util.Log.i("ModTitanAI", ModCapitals.FACTIONS[f].key + " " + what);
     }
 
+    /** v62: a plain banner (no ship prefix) in the callout slot, e.g. ELITE PURSUIT. */
+    static void banner(String text, float r, float g, float b, int ms) {
+        callText = text.toUpperCase();
+        callMs = ms;
+        callUntil = System.currentTimeMillis() + ms;
+        cr = r; cg = g; cb = b;
+    }
+
     /** From ModCaps.drawOver: the latest skill callout above the player's ship, fading out. */
     static void drawCallout(PlayerShip ps, float sz) {
         String t = callText;

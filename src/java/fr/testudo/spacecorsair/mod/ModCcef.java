@@ -355,10 +355,12 @@ public final class ModCcef {
             e.position.setSameAs(c).add((float) (Math.random() * 900 - 450), (float) (Math.random() * 900 - 450));
             e.updateSapCoords();
             e.addToCurrentLevel();
+            ModElite.ccefLanded(e);   // v62: Sentry warp-in shockwave
             Ennemis n = nearestCriminal(e.position);
             e.initAttackTarget(n != null ? n : first);
             sweepers.add(e);
         }
+        ModElite.ccefLandingDone();
         if (sweepers.isEmpty()) { sweepPhase = 0; log("sweep: no hull could be built"); return; }
         sweepPhase = 2;
         sweepClock = 0;
@@ -614,6 +616,7 @@ public final class ModCcef {
             e.position.setSameAs(at).add((float) (Math.random() * 900 - 450), (float) (Math.random() * 900 - 450));
             e.updateSapCoords();
             e.addToCurrentLevel();
+            ModElite.ccefLanded(e);   // v62: Sentry warp-in shockwave
             e.initChasePlayer();
             st.put(e, new float[] {0, 0, 0, Math.random() < 0.5 ? -1 : 1});
             squad.add(e);
@@ -621,6 +624,7 @@ public final class ModCcef {
             if (k < toLandLife.size()) toLandLife.remove(k);
             made++;
         }
+        ModElite.ccefLandingDone();   // v62: TERMINATION SQUAD when a Sentry landed
         if (titanToLand) {
             Element t = ModPoliceTitan.spawnCcef(ModCapitals.FACTIONS[Math.max(0, fi)].key, lv, new Vector2(at.x, at.y), sc);
             if (t instanceof GuardianCivilShip) {
@@ -956,6 +960,7 @@ public final class ModCcef {
             goal.add(-oy / od * 260f * s[3], ox / od * 260f * s[3]);
             steer(e, goal, j, 6f * speed());   // PR #6 cap (600 u/s) x the CCEF speed
             dodge(e, s, j);
+            ModElite.dash(e, j);   // v62: CCEF Sentry dash to cut off an escape
             return true;
         } catch (Throwable t) {
             return false;

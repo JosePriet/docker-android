@@ -90,6 +90,7 @@ public class ModFleet {
         Drawable d; Vector2 phys;
         public Drawable getDrawableObject() { return d != null ? d : super.getDrawableObject(); }
         public Vector2 getPhysicDimension() { return phys; }
+        public void shoot() { if (!ModElite.holdFire(this)) super.shoot(); }   // v62: elite Sentry lock line before it opens fire
     }
 
     public static class Raider extends FrelonShip {

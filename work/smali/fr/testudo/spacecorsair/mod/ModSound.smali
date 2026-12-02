@@ -77,7 +77,7 @@
 
     .prologue
     .line 31
-    const/16 v0, 0x22
+    const/16 v0, 0x23
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -285,33 +285,39 @@
 
     aput-object v2, v0, v1
 
+    const/16 v1, 0x22
+
+    const-string v2, "elite_siren"
+
+    aput-object v2, v0, v1
+
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->NAMES:[Ljava/lang/String;
 
-    .line 39
+    .line 40
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->ids:Ljava/util/Map;
 
-    .line 41
+    .line 42
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->last:Ljava/util/Map;
 
-    .line 47
+    .line 48
     const v0, 0x3f333333    # 0.7f
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
-    .line 157
+    .line 158
     const/high16 v0, -0x40800000    # -1.0f
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModSound;->loopGain:F
 
-    .line 243
+    .line 244
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
@@ -375,7 +381,7 @@
 
     const/4 v0, 0x0
 
-    .line 228
+    .line 229
     cmpg-float v2, p0, v0
 
     if-gez v2, :cond_9
@@ -405,7 +411,7 @@
     .end annotation
 
     .prologue
-    .line 102
+    .line 103
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v0
@@ -414,7 +420,7 @@
 
     move-result-object v1
 
-    .line 104
+    .line 105
     :try_start_8
     invoke-virtual {v1}, Ljava/io/InputStream;->available()I
 
@@ -422,7 +428,7 @@
 
     int-to-long v2, v0
 
-    .line 105
+    .line 106
     invoke-virtual {p2}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -445,14 +451,14 @@
 
     if-lez v0, :cond_25
 
-    .line 115
+    .line 116
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 117
+    .line 118
     :goto_24
     return-void
 
-    .line 106
+    .line 107
     :cond_25
     :try_start_25
     new-instance v2, Ljava/io/FileOutputStream;
@@ -461,13 +467,13 @@
     :try_end_2a
     .catchall {:try_start_25 .. :try_end_2a} :catchall_3e
 
-    .line 108
+    .line 109
     const/16 v0, 0x4000
 
     :try_start_2c
     new-array v0, v0, [B
 
-    .line 110
+    .line 111
     :goto_2e
     invoke-virtual {v1, v0}, Ljava/io/InputStream;->read([B)I
 
@@ -483,35 +489,35 @@
 
     goto :goto_2e
 
-    .line 112
+    .line 113
     :catchall_39
     move-exception v0
 
     :try_start_3a
     invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
 
-    .line 113
+    .line 114
     throw v0
     :try_end_3e
     .catchall {:try_start_3a .. :try_end_3e} :catchall_3e
 
-    .line 115
+    .line 116
     :catchall_3e
     move-exception v0
 
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 116
+    .line 117
     throw v0
 
-    .line 112
+    .line 113
     :cond_43
     :try_start_43
     invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
     :try_end_46
     .catchall {:try_start_43 .. :try_end_46} :catchall_3e
 
-    .line 115
+    .line 116
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
     goto :goto_24
@@ -526,7 +532,7 @@
     .end annotation
 
     .prologue
-    .line 93
+    .line 94
     :try_start_0
     new-instance v1, Ljava/io/FileOutputStream;
 
@@ -534,13 +540,13 @@
     :try_end_5
     .catchall {:try_start_0 .. :try_end_5} :catchall_19
 
-    .line 95
+    .line 96
     const/16 v0, 0x4000
 
     :try_start_7
     new-array v0, v0, [B
 
-    .line 96
+    .line 97
     :goto_9
     invoke-virtual {p0, v0}, Ljava/io/InputStream;->read([B)I
 
@@ -556,7 +562,7 @@
 
     goto :goto_9
 
-    .line 97
+    .line 98
     :catchall_14
     move-exception v0
 
@@ -567,7 +573,7 @@
     :try_end_19
     .catchall {:try_start_15 .. :try_end_19} :catchall_19
 
-    .line 98
+    .line 99
     :catchall_19
     move-exception v0
 
@@ -575,17 +581,17 @@
 
     throw v0
 
-    .line 97
+    .line 98
     :cond_1e
     :try_start_1e
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
     :try_end_21
     .catchall {:try_start_1e .. :try_end_21} :catchall_19
 
-    .line 98
+    .line 99
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    .line 99
+    .line 100
     return-void
 .end method
 
@@ -597,7 +603,7 @@
 
     const/4 v3, 0x0
 
-    .line 52
+    .line 53
     const-class v7, Lfr/testudo/spacecorsair/mod/ModSound;
 
     monitor-enter v7
@@ -615,21 +621,21 @@
 
     if-nez p0, :cond_11
 
-    .line 88
+    .line 89
     :cond_f
     :goto_f
     monitor-exit v7
 
     return-void
 
-    .line 55
+    .line 56
     :cond_11
     :try_start_11
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 56
+    .line 57
     if-eqz v0, :cond_18
 
     move-object p0, v0
@@ -637,12 +643,12 @@
     :cond_18
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
 
-    .line 57
+    .line 58
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModSound;->loadSfx(Landroid/content/Context;)V
 
-    .line 58
+    .line 59
     new-instance v0, Landroid/media/SoundPool;
 
     const/16 v2, 0x8
@@ -656,7 +662,7 @@
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_28} :catch_15d
     .catchall {:try_start_11 .. :try_end_28} :catchall_146
 
-    .line 59
+    .line 60
     :try_start_28
     new-instance v8, Ljava/io/File;
 
@@ -670,10 +676,10 @@
 
     invoke-direct {v8, v2, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 60
+    .line 61
     invoke-virtual {v8}, Ljava/io/File;->mkdirs()Z
 
-    .line 61
+    .line 62
     sget-object v9, Lfr/testudo/spacecorsair/mod/ModSound;->NAMES:[Ljava/lang/String;
 
     array-length v10, v9
@@ -685,7 +691,7 @@
 
     aget-object v11, v9, v6
 
-    .line 62
+    .line 63
     new-instance v4, Ljava/io/File;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -708,7 +714,7 @@
 
     invoke-direct {v4, v8, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 63
+    .line 64
     new-instance v5, Ljava/io/File;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -731,7 +737,7 @@
 
     invoke-direct {v5, v8, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 64
+    .line 65
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
 
     new-instance v12, Ljava/lang/StringBuilder;
@@ -765,10 +771,10 @@
 
     move-result-object v2
 
-    .line 66
+    .line 67
     if-eqz v2, :cond_95
 
-    .line 67
+    .line 68
     :try_start_91
     invoke-static {v2, v5}, Lfr/testudo/spacecorsair/mod/ModSound;->copyStream(Ljava/io/InputStream;Ljava/io/File;)V
     :try_end_94
@@ -777,19 +783,19 @@
 
     move-object v4, v5
 
-    .line 70
+    .line 71
     :cond_95
     :goto_95
     if-nez v2, :cond_160
 
-    .line 71
+    .line 72
     :try_start_97
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
     :try_end_9a
     .catch Ljava/lang/Throwable; {:try_start_97 .. :try_end_9a} :catch_131
     .catchall {:try_start_97 .. :try_end_9a} :catchall_146
 
-    .line 73
+    .line 74
     :try_start_9a
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
 
@@ -843,14 +849,14 @@
     .catch Ljava/lang/Throwable; {:try_start_c2 .. :try_end_c5} :catch_10f
     .catchall {:try_start_c2 .. :try_end_c5} :catchall_146
 
-    .line 74
+    .line 75
     :goto_c5
     if-lez v2, :cond_112
 
     :try_start_c7
     invoke-virtual {v4}, Ljava/io/File;->delete()Z
 
-    .line 76
+    .line 77
     :goto_ca
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModSound;->ids:Ljava/util/Map;
 
@@ -863,7 +869,7 @@
 
     invoke-interface {v5, v11, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 77
+    .line 78
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->last:Ljava/util/Map;
 
     const/4 v4, 0x1
@@ -872,14 +878,14 @@
 
     invoke-interface {v2, v11, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 61
+    .line 62
     add-int/lit8 v2, v6, 0x1
 
     move v6, v2
 
     goto/16 :goto_3c
 
-    .line 68
+    .line 69
     :catch_e2
     move-exception v2
 
@@ -924,7 +930,7 @@
 
     goto :goto_95
 
-    .line 73
+    .line 74
     :catchall_10a
     move-exception v2
 
@@ -943,7 +949,7 @@
 
     goto :goto_c5
 
-    .line 74
+    .line 75
     :cond_112
     :try_start_112
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
@@ -979,25 +985,25 @@
 
     goto :goto_ca
 
-    .line 81
+    .line 82
     :catch_131
     move-exception v1
 
-    .line 83
+    .line 84
     :goto_132
     :try_start_132
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSound;->ids:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->clear()V
 
-    .line 84
+    .line 85
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSound;->last:Ljava/util/Map;
 
     invoke-interface {v1}, Ljava/util/Map;->clear()V
     :try_end_13c
     .catchall {:try_start_132 .. :try_end_13c} :catchall_146
 
-    .line 85
+    .line 86
     if-eqz v0, :cond_141
 
     :try_start_13e
@@ -1006,7 +1012,7 @@
     .catch Ljava/lang/Throwable; {:try_start_13e .. :try_end_141} :catch_15b
     .catchall {:try_start_13e .. :try_end_141} :catchall_146
 
-    .line 86
+    .line 87
     :cond_141
     :goto_141
     const/4 v0, 0x0
@@ -1018,7 +1024,7 @@
 
     goto/16 :goto_f
 
-    .line 52
+    .line 53
     :catchall_146
     move-exception v0
 
@@ -1026,7 +1032,7 @@
 
     throw v0
 
-    .line 76
+    .line 77
     :cond_149
     :try_start_149
     invoke-virtual {v4}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
@@ -1041,13 +1047,13 @@
 
     goto/16 :goto_ce
 
-    .line 79
+    .line 80
     :cond_154
     const/4 v1, 0x1
 
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModSound;->initDone:Z
 
-    .line 80
+    .line 81
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->pool:Landroid/media/SoundPool;
     :try_end_159
     .catch Ljava/lang/Throwable; {:try_start_149 .. :try_end_159} :catch_131
@@ -1055,13 +1061,13 @@
 
     goto/16 :goto_f
 
-    .line 85
+    .line 86
     :catch_15b
     move-exception v0
 
     goto :goto_141
 
-    .line 81
+    .line 82
     :catch_15d
     move-exception v0
 
@@ -1079,19 +1085,19 @@
     .registers 4
 
     .prologue
-    .line 189
+    .line 190
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModSound;->sfxLoaded:Z
 
     if-nez v0, :cond_6
 
     if-nez p0, :cond_7
 
-    .line 203
+    .line 204
     :cond_6
     :goto_6
     return-void
 
-    .line 191
+    .line 192
     :cond_7
     :try_start_7
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -1106,7 +1112,7 @@
 
     move-result-object v0
 
-    .line 192
+    .line 193
     const-string v1, "sfx"
 
     const v2, 0x3f333333    # 0.7f
@@ -1121,7 +1127,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
-    .line 195
+    .line 196
     const-string v1, "bal42"
 
     const/4 v2, 0x0
@@ -1132,7 +1138,7 @@
 
     if-nez v1, :cond_68
 
-    .line 196
+    .line 197
     sget v1, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
     const v2, 0x3f7d70a4    # 0.99f
@@ -1145,7 +1151,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
-    .line 197
+    .line 198
     :cond_38
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -1169,7 +1175,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 198
+    .line 199
     const-string v0, "audio"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1194,11 +1200,11 @@
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 200
+    .line 201
     :cond_68
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModSound;->migrateMusic(Landroid/content/Context;)V
 
-    .line 201
+    .line 202
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModSound;->sfxLoaded:Z
@@ -1207,7 +1213,7 @@
 
     goto :goto_6
 
-    .line 202
+    .line 203
     :catch_6f
     move-exception v0
 
@@ -1218,19 +1224,19 @@
     .registers 5
 
     .prologue
-    .line 212
+    .line 213
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModSound;->musDone:Z
 
     if-nez v0, :cond_6
 
     if-nez p0, :cond_7
 
-    .line 226
+    .line 227
     :cond_6
     :goto_6
     return-void
 
-    .line 214
+    .line 215
     :cond_7
     :try_start_7
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -1245,7 +1251,7 @@
 
     move-result-object v1
 
-    .line 215
+    .line 216
     const-string v0, "mus42"
 
     const/4 v2, 0x0
@@ -1262,13 +1268,13 @@
 
     goto :goto_6
 
-    .line 225
+    .line 226
     :catch_1f
     move-exception v0
 
     goto :goto_6
 
-    .line 216
+    .line 217
     :cond_21
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -1276,11 +1282,11 @@
 
     const/4 v0, 0x0
 
-    .line 217
+    .line 218
     :goto_26
     if-eqz v0, :cond_6
 
-    .line 218
+    .line 219
     iget v2, v0, Lfr/testudo/spacecorsair/game/Config;->musicVolums:F
 
     const v3, 0x3ecccccd    # 0.4f
@@ -1297,14 +1303,14 @@
 
     if-gez v2, :cond_44
 
-    .line 219
+    .line 220
     const/high16 v2, 0x3f800000    # 1.0f
 
     iput v2, v0, Lfr/testudo/spacecorsair/game/Config;->musicVolums:F
     :try_end_3d
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_3d} :catch_1f
 
-    .line 220
+    .line 221
     :try_start_3d
     sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -1314,7 +1320,7 @@
     :try_end_44
     .catch Ljava/lang/Throwable; {:try_start_3d .. :try_end_44} :catch_75
 
-    .line 222
+    .line 223
     :cond_44
     :goto_44
     :try_start_44
@@ -1332,12 +1338,12 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 223
+    .line 224
     const/4 v1, 0x1
 
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModSound;->musDone:Z
 
-    .line 224
+    .line 225
     const-string v1, "audio"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1364,7 +1370,7 @@
 
     goto :goto_6
 
-    .line 216
+    .line 217
     :cond_70
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -1374,7 +1380,7 @@
 
     goto :goto_26
 
-    .line 220
+    .line 221
     :catch_75
     move-exception v2
 
@@ -1385,18 +1391,18 @@
     .registers 9
 
     .prologue
-    .line 247
+    .line 248
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 248
+    .line 249
     if-nez v0, :cond_7
 
     move-object v0, p0
 
-    .line 249
+    .line 250
     :cond_7
     new-instance v1, Ljava/io/File;
 
@@ -1408,7 +1414,7 @@
 
     invoke-direct {v1, v2, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 250
+    .line 251
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -1417,7 +1423,7 @@
 
     move-result-object v2
 
-    .line 251
+    .line 252
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1446,7 +1452,7 @@
 
     move-result-object v0
 
-    .line 252
+    .line 253
     new-instance v3, Ljava/io/File;
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -1469,7 +1475,7 @@
 
     invoke-direct {v3, v1, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 253
+    .line 254
     if-nez v0, :cond_59
 
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
@@ -1478,15 +1484,15 @@
 
     move-result-object v0
 
-    .line 273
+    .line 274
     :goto_58
     return-object v0
 
-    .line 254
+    .line 255
     :cond_59
     invoke-virtual {v1}, Ljava/io/File;->mkdirs()Z
 
-    .line 256
+    .line 257
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModSound;->musicCopied:Ljava/util/Set;
 
     invoke-interface {v4, v2}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1495,7 +1501,7 @@
 
     if-nez v4, :cond_108
 
-    .line 257
+    .line 258
     new-instance v4, Ljava/io/File;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -1518,10 +1524,10 @@
 
     invoke-direct {v4, v1, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 258
+    .line 259
     invoke-static {v0, v4}, Lfr/testudo/spacecorsair/mod/ModSound;->copyStream(Ljava/io/InputStream;Ljava/io/File;)V
 
-    .line 259
+    .line 260
     invoke-virtual {v4, v3}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     move-result v0
@@ -1562,11 +1568,11 @@
     :try_end_a7
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_a7} :catch_a7
 
-    .line 272
+    .line 273
     :catch_a7
     move-exception v0
 
-    .line 273
+    .line 274
     :goto_a8
     invoke-static {p0, p1}, Landroid/media/MediaPlayer;->create(Landroid/content/Context;I)Landroid/media/MediaPlayer;
 
@@ -1574,14 +1580,14 @@
 
     goto :goto_58
 
-    .line 260
+    .line 261
     :cond_ad
     :try_start_ad
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->musicCopied:Ljava/util/Set;
 
     invoke-interface {v0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 262
+    .line 263
     :goto_b2
     new-instance v0, Landroid/media/MediaPlayer;
 
@@ -1589,7 +1595,7 @@
     :try_end_b7
     .catch Ljava/lang/Throwable; {:try_start_ad .. :try_end_b7} :catch_a7
 
-    .line 264
+    .line 265
     :try_start_b7
     invoke-virtual {v3}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -1597,10 +1603,10 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setDataSource(Ljava/lang/String;)V
 
-    .line 265
+    .line 266
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepare()V
 
-    .line 266
+    .line 267
     const-string v1, "content"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1633,15 +1639,15 @@
 
     goto/16 :goto_58
 
-    .line 268
+    .line 269
     :catch_e1
     move-exception v1
 
-    .line 269
+    .line 270
     :try_start_e2
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->release()V
 
-    .line 270
+    .line 271
     const-string v0, "content"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1676,7 +1682,7 @@
 
     goto :goto_a8
 
-    .line 261
+    .line 262
     :cond_108
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_10b
@@ -1689,29 +1695,29 @@
     .registers 2
 
     .prologue
-    .line 279
+    .line 280
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModSound;->migrateMusic(Landroid/content/Context;)V
 
-    .line 280
+    .line 281
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->config:Lfr/testudo/spacecorsair/game/Config;
 
     iget v0, v0, Lfr/testudo/spacecorsair/game/Config;->musicVolums:F
 
-    .line 281
+    .line 282
     invoke-virtual {p0, v0, v0}, Landroid/media/MediaPlayer;->setVolume(FF)V
     :try_end_e
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_e} :catch_f
 
-    .line 283
+    .line 284
     :goto_e
     return-void
 
-    .line 282
+    .line 283
     :catch_f
     move-exception v0
 
@@ -1726,7 +1732,7 @@
 
     const/4 v9, 0x0
 
-    .line 139
+    .line 140
     :try_start_2
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->pool:Landroid/media/SoundPool;
 
@@ -1734,11 +1740,11 @@
 
     move v2, v9
 
-    .line 152
+    .line 153
     :goto_7
     return v2
 
-    .line 140
+    .line 141
     :cond_8
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->ids:Ljava/util/Map;
 
@@ -1752,20 +1758,20 @@
 
     move-object v3, v0
 
-    .line 141
+    .line 142
     if-nez v3, :cond_16
 
     move v2, v9
 
     goto :goto_7
 
-    .line 142
+    .line 143
     :cond_16
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
 
-    .line 143
+    .line 144
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->last:Ljava/util/Map;
 
     invoke-interface {v2, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1774,10 +1780,10 @@
 
     check-cast v2, [J
 
-    .line 144
+    .line 145
     if-eqz v2, :cond_3b
 
-    .line 145
+    .line 146
     const/4 v6, 0x0
 
     aget-wide v6, v2, v6
@@ -1802,13 +1808,13 @@
 
     goto :goto_7
 
-    .line 146
+    .line 147
     :cond_38
     const/4 v6, 0x0
 
     aput-wide v4, v2, v6
 
-    .line 148
+    .line 149
     :cond_3b
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModSound;->volume()F
 
@@ -1820,7 +1826,7 @@
 
     mul-float v4, v2, p1
 
-    .line 149
+    .line 150
     cmpg-float v2, v4, v8
 
     if-gtz v2, :cond_75
@@ -1872,7 +1878,7 @@
 
     goto :goto_7
 
-    .line 150
+    .line 151
     :cond_75
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSound;->pool:Landroid/media/SoundPool;
 
@@ -1896,13 +1902,13 @@
 
     goto :goto_7
 
-    .line 151
+    .line 152
     :catch_84
     move-exception v2
 
     move v2, v9
 
-    .line 152
+    .line 153
     goto :goto_7
 .end method
 
@@ -1910,18 +1916,18 @@
     .registers 9
 
     .prologue
-    .line 162
+    .line 163
     :try_start_0
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSound;->pool:Landroid/media/SoundPool;
 
     if-nez v1, :cond_5
 
-    .line 182
+    .line 183
     :cond_4
     :goto_4
     return-void
 
-    .line 163
+    .line 164
     :cond_5
     const v1, 0x3c23d70a    # 0.01f
 
@@ -1929,7 +1935,7 @@
 
     if-gtz v1, :cond_21
 
-    .line 164
+    .line 165
     sget v1, Lfr/testudo/spacecorsair/mod/ModSound;->loopStream:I
 
     if-eqz v1, :cond_17
@@ -1940,26 +1946,26 @@
 
     invoke-virtual {v1, v2}, Landroid/media/SoundPool;->stop(I)V
 
-    .line 165
+    .line 166
     :cond_17
     const/4 v1, 0x0
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModSound;->loopStream:I
 
-    .line 166
+    .line 167
     const/high16 v1, -0x40800000    # -1.0f
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModSound;->loopGain:F
 
     goto :goto_4
 
-    .line 179
+    .line 180
     :catch_1f
     move-exception v1
 
     goto :goto_4
 
-    .line 169
+    .line 170
     :cond_21
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModSound;->volume()F
 
@@ -1971,12 +1977,12 @@
 
     mul-float v3, v1, p0
 
-    .line 170
+    .line 171
     sget v1, Lfr/testudo/spacecorsair/mod/ModSound;->loopStream:I
 
     if-nez v1, :cond_55
 
-    .line 171
+    .line 172
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSound;->ids:Ljava/util/Map;
 
     const-string v2, "engine_rumble"
@@ -1991,7 +1997,7 @@
 
     move-object v2, v0
 
-    .line 172
+    .line 173
     if-eqz v2, :cond_4
 
     const/4 v1, 0x0
@@ -2000,7 +2006,7 @@
 
     if-lez v1, :cond_4
 
-    .line 173
+    .line 174
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSound;->pool:Landroid/media/SoundPool;
 
     invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
@@ -2021,12 +2027,12 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModSound;->loopStream:I
 
-    .line 174
+    .line 175
     sput p0, Lfr/testudo/spacecorsair/mod/ModSound;->loopGain:F
 
     goto :goto_4
 
-    .line 175
+    .line 176
     :cond_55
     sget v1, Lfr/testudo/spacecorsair/mod/ModSound;->loopGain:F
 
@@ -2042,14 +2048,14 @@
 
     if-lez v1, :cond_4
 
-    .line 176
+    .line 177
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSound;->pool:Landroid/media/SoundPool;
 
     sget v2, Lfr/testudo/spacecorsair/mod/ModSound;->loopStream:I
 
     invoke-virtual {v1, v2, v3, v3}, Landroid/media/SoundPool;->setVolume(IFF)V
 
-    .line 177
+    .line 178
     sput p0, Lfr/testudo/spacecorsair/mod/ModSound;->loopGain:F
     :try_end_6d
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_6d} :catch_1f
@@ -2063,11 +2069,11 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 291
+    .line 292
     :try_start_1
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModSound;->loadSfx(Landroid/content/Context;)V
 
-    .line 292
+    .line 293
     if-eqz p1, :cond_12
 
     if-eqz p2, :cond_12
@@ -2082,12 +2088,12 @@
 
     if-nez v0, :cond_13
 
-    .line 333
+    .line 334
     :cond_12
     :goto_12
     return-void
 
-    .line 293
+    .line 294
     :cond_13
     invoke-virtual {p1}, Landroid/widget/CheckBox;->getParent()Landroid/view/ViewParent;
 
@@ -2095,7 +2101,7 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 294
+    .line 295
     const-string v1, "v36_sfx"
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -2104,22 +2110,22 @@
 
     if-nez v1, :cond_12
 
-    .line 295
+    .line 296
     new-instance v3, Landroid/widget/LinearLayout;
 
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 296
+    .line 297
     const-string v1, "v36_sfx"
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 297
+    .line 298
     const/4 v1, 0x0
 
     invoke-virtual {v3, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 298
+    .line 299
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2132,7 +2138,7 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 299
+    .line 300
     check-cast p2, Landroid/view/ViewGroup;
 
     const/4 v1, 0x0
@@ -2141,19 +2147,19 @@
 
     move-result-object v1
 
-    .line 300
+    .line 301
     instance-of v4, v1, Landroid/widget/TextView;
 
     if-eqz v4, :cond_88
 
-    .line 301
+    .line 302
     check-cast v1, Landroid/widget/TextView;
 
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 302
+    .line 303
     const-string v5, "MUSIC"
 
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -2162,7 +2168,7 @@
 
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 303
+    .line 304
     const-string v5, "EFFECTS"
 
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -2171,7 +2177,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 304
+    .line 305
     const/4 v5, 0x0
 
     invoke-virtual {v1}, Landroid/widget/TextView;->getTextSize()F
@@ -2180,21 +2186,21 @@
 
     invoke-virtual {v4, v5, v6}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 305
+    .line 306
     invoke-virtual {v1}, Landroid/widget/TextView;->getTextColors()Landroid/content/res/ColorStateList;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(Landroid/content/res/ColorStateList;)V
 
-    .line 306
+    .line 307
     invoke-virtual {v1}, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
 
     move-result-object v5
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 307
+    .line 308
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {v1}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2207,16 +2213,16 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 308
+    .line 309
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 310
+    .line 311
     :cond_88
     new-instance v4, Landroid/widget/SeekBar;
 
     invoke-direct {v4, p0}, Landroid/widget/SeekBar;-><init>(Landroid/content/Context;)V
 
-    .line 311
+    .line 312
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p3}, Landroid/widget/SeekBar;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -2229,12 +2235,12 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/SeekBar;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 312
+    .line 313
     const/16 v1, 0xa
 
     invoke-virtual {v4, v1}, Landroid/widget/SeekBar;->setMax(I)V
 
-    .line 313
+    .line 314
     sget v1, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
     const/high16 v5, 0x41200000    # 10.0f
@@ -2247,17 +2253,17 @@
 
     invoke-virtual {v4, v1}, Landroid/widget/SeekBar;->setProgress(I)V
 
-    .line 314
+    .line 315
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModSound$1;
 
     invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModSound$1;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v4, v1}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
 
-    .line 323
+    .line 324
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 324
+    .line 325
     invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v1
@@ -2266,7 +2272,7 @@
 
     invoke-virtual {v0, v3, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
 
-    .line 326
+    .line 327
     invoke-virtual {p1}, Landroid/widget/CheckBox;->isChecked()Z
 
     move-result v0
@@ -2278,7 +2284,7 @@
     :goto_c7
     invoke-virtual {v3, v0}, Landroid/view/View;->setVisibility(I)V
 
-    .line 327
+    .line 328
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModSound$2;
 
     invoke-direct {v0, v3}, Lfr/testudo/spacecorsair/mod/ModSound$2;-><init>(Landroid/view/View;)V
@@ -2289,13 +2295,13 @@
 
     goto/16 :goto_12
 
-    .line 330
+    .line 331
     :catch_d4
     move-exception v0
 
     goto/16 :goto_12
 
-    .line 326
+    .line 327
     :cond_d7
     const/16 v0, 0x8
 
@@ -2306,7 +2312,7 @@
     .registers 3
 
     .prologue
-    .line 232
+    .line 233
     sget v0, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
     const/4 v1, 0x0
@@ -2347,7 +2353,7 @@
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 233
+    .line 234
     :cond_28
     sget v0, Lfr/testudo/spacecorsair/mod/ModSound;->sfx:F
 
@@ -2358,12 +2364,12 @@
     .registers 1
 
     .prologue
-    .line 185
+    .line 186
     const/4 v0, 0x0
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModSound;->rumble(F)V
 
-    .line 186
+    .line 187
     return-void
 .end method
 
@@ -2373,7 +2379,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 121
+    .line 122
     :try_start_1
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -2385,17 +2391,17 @@
 
     move v0, v1
 
-    .line 132
+    .line 133
     :goto_a
     return v0
 
-    .line 123
+    .line 124
     :cond_b
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 124
+    .line 125
     sget-wide v4, Lfr/testudo/spacecorsair/mod/ModSound;->volAt:J
 
     const-wide/16 v6, 0x0
@@ -2424,11 +2430,11 @@
 
     goto :goto_a
 
-    .line 125
+    .line 126
     :cond_2a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->audio:Landroid/media/AudioManager;
 
-    .line 126
+    .line 127
     if-nez v0, :cond_3a
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->ctx:Landroid/content/Context;
@@ -2443,7 +2449,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModSound;->audio:Landroid/media/AudioManager;
 
-    .line 127
+    .line 128
     :cond_3a
     const/4 v4, 0x3
 
@@ -2463,22 +2469,22 @@
 
     div-float v0, v4, v0
 
-    .line 128
+    .line 129
     sput v0, Lfr/testudo/spacecorsair/mod/ModSound;->volCache:F
 
-    .line 129
+    .line 130
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModSound;->volAt:J
     :try_end_4c
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_4c} :catch_4d
 
     goto :goto_a
 
-    .line 131
+    .line 132
     :catch_4d
     move-exception v0
 
     move v0, v1
 
-    .line 132
+    .line 133
     goto :goto_a
 .end method

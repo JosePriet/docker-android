@@ -25,6 +25,8 @@ public final class ModTune {
         "events.first_s", "events.gap_min_s", "events.gap_max_s", "events.distress_pay", "events.bounty_pay",
         "chain.window_s", "chain.step", "chain.cap",
         "ccef.speed", "ccef.dmg_taken", "ccef.player_dmg", "ccef.warp_in_s", "ccef.survive_s", "ccef.warp_mult", "ccef.reward_credits",
+        "police.size_frigate", "police.size_destroyer", "ccef.size_small", "police.tether_slow", "police.tether_s", "police.tether_cd_s",
+        "ccef.dash_mult", "ccef.dash_s", "ccef.dash_cd_s",
     };
 
     private static volatile Map<String, Float> vals;
