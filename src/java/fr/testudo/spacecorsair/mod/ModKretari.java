@@ -186,8 +186,13 @@ public final class ModKretari {
             if (g.lifeBar != null) g.lifeBar.setValue(g.lifeInPourc);
         }
         long now = System.currentTimeMillis();
-        if (now >= logNext && ModDev.testFlag("corsair_kregen")) {   // emulator: one line a second
+        String tv = now >= logNext ? ModDev.testValue("corsair_kregen") : null;
+        if (tv != null) {   // emulator: one line a second; "god" = player cannot die, "near" = hold the ship 1000 u above the player
             logNext = now + 1000;
+            PlayerShip ps = fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE.playerShip;
+            if (ps != null && tv.contains("god")) { ps.invincible = true; if (ps.life < 1) ps.life = 1; }
+            ModCapitals.Cap c = ModCapitals.cap(g);
+            if (ps != null && c != null && tv.contains("near")) { c.anchor.setSameAs(ps.position).add(0, 1000); g.position.setSameAs(c.anchor); }
             android.util.Log.i("CorsairMod", "kregen life=" + Math.round(g.life) + "/" + Math.round(g.maxLife)
                 + " stacks=" + stacks(s, s.clock) + " mult=" + m + " healed=" + Math.round(s.healAcc)
                 + " fireHits=" + s.fireHits + " otherHits=" + s.otherHits);
