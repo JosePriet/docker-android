@@ -48,7 +48,7 @@
 
     .prologue
     .line 21
-    const/16 v0, 0x1b
+    const/16 v0, 0x1f
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -214,16 +214,40 @@
 
     aput-object v2, v0, v1
 
+    const/16 v1, 0x1b
+
+    const-string v2, "kretari.regen_pct"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x1c
+
+    const-string v2, "kretari.max_stacks"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x1d
+
+    const-string v2, "kretari.stack_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x1e
+
+    const-string v2, "kretari.stack_cut"
+
+    aput-object v2, v0, v1
+
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->KEYS:[Ljava/lang/String;
 
-    .line 31
+    .line 32
     invoke-static {}, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
 
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->NONE:Ljava/util/Map;
 
-    .line 32
+    .line 33
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
@@ -247,17 +271,17 @@
     .registers 5
 
     .prologue
-    .line 35
+    .line 36
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->vals:Ljava/util/Map;
 
-    .line 36
+    .line 37
     if-nez v0, :cond_8
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTune;->load()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 37
+    .line 38
     :cond_8
     invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -265,21 +289,21 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 38
+    .line 39
     if-nez v0, :cond_11
 
-    .line 44
+    .line 45
     :cond_10
     :goto_10
     return p1
 
-    .line 39
+    .line 40
     :cond_11
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result p1
 
-    .line 40
+    .line 41
     cmpg-float v0, p1, p2
 
     if-ltz v0, :cond_1d
@@ -288,11 +312,11 @@
 
     if-lez v0, :cond_10
 
-    .line 41
+    .line 42
     :cond_1d
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModTune;->warn(Ljava/lang/String;F)V
 
-    .line 42
+    .line 43
     cmpg-float v0, p1, p2
 
     if-gez v0, :cond_26
@@ -312,7 +336,7 @@
     .registers 7
 
     .prologue
-    .line 48
+    .line 49
     int-to-float v0, p1
 
     int-to-float v1, p2
@@ -344,7 +368,7 @@
     .end annotation
 
     .prologue
-    .line 58
+    .line 59
     const-class v3, Lfr/testudo/spacecorsair/mod/ModTune;
 
     monitor-enter v3
@@ -358,13 +382,13 @@
     :try_end_9
     .catchall {:try_start_3 .. :try_end_9} :catchall_70
 
-    .line 70
+    .line 71
     :goto_9
     monitor-exit v3
 
     return-object v0
 
-    .line 59
+    .line 60
     :cond_b
     :try_start_b
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->isReady()Z
@@ -375,7 +399,7 @@
 
     if-nez v0, :cond_23
 
-    .line 60
+    .line 61
     :try_start_11
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -388,7 +412,7 @@
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_1a} :catch_a2
     .catchall {:try_start_11 .. :try_end_1a} :catchall_70
 
-    .line 61
+    .line 62
     :goto_1a
     :try_start_1a
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->isReady()Z
@@ -401,13 +425,13 @@
 
     goto :goto_9
 
-    .line 63
+    .line 64
     :cond_23
     new-instance v1, Ljava/util/HashMap;
 
     invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
 
-    .line 64
+    .line 65
     const/4 v0, 0x0
 
     const-string v2, "data/tune.txt"
@@ -435,7 +459,7 @@
     :try_end_3f
     .catchall {:try_start_1a .. :try_end_3f} :catchall_70
 
-    .line 65
+    .line 66
     :try_start_3f
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->readLines(Ljava/io/InputStream;)[Ljava/lang/String;
 
@@ -446,7 +470,7 @@
     .catch Ljava/lang/Throwable; {:try_start_3f .. :try_end_46} :catch_4c
     .catchall {:try_start_3f .. :try_end_46} :catchall_6b
 
-    .line 66
+    .line 67
     :try_start_46
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_49
@@ -460,7 +484,7 @@
 
     goto :goto_33
 
-    .line 65
+    .line 66
     :catch_4c
     move-exception v2
 
@@ -489,7 +513,7 @@
     :try_end_65
     .catchall {:try_start_4d .. :try_end_65} :catchall_6b
 
-    .line 66
+    .line 67
     :try_start_65
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_68
@@ -518,7 +542,7 @@
     :try_end_70
     .catchall {:try_start_6f .. :try_end_70} :catchall_70
 
-    .line 58
+    .line 59
     :catchall_70
     move-exception v0
 
@@ -526,7 +550,7 @@
 
     throw v0
 
-    .line 68
+    .line 69
     :cond_73
     :try_start_73
     invoke-interface {v1}, Ljava/util/Map;->isEmpty()Z
@@ -567,7 +591,7 @@
 
     invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 69
+    .line 70
     :cond_9b
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModTune;->vals:Ljava/util/Map;
     :try_end_9d
@@ -575,16 +599,16 @@
 
     move-object v0, v1
 
-    .line 70
+    .line 71
     goto/16 :goto_9
 
-    .line 66
+    .line 67
     :catch_a0
     move-exception v0
 
     goto :goto_6f
 
-    .line 60
+    .line 61
     :catch_a2
     move-exception v0
 
@@ -608,7 +632,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 75
+    .line 76
     array-length v2, p0
 
     move v0, v1
@@ -618,7 +642,7 @@
 
     aget-object v3, p0, v0
 
-    .line 76
+    .line 77
     const-string v4, "#"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -627,14 +651,14 @@
 
     if-eqz v4, :cond_12
 
-    .line 75
+    .line 76
     :cond_f
     :goto_f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3
 
-    .line 77
+    .line 78
     :cond_12
     const/16 v4, 0x3d
 
@@ -642,10 +666,10 @@
 
     move-result v4
 
-    .line 78
+    .line 79
     if-lez v4, :cond_f
 
-    .line 79
+    .line 80
     invoke-virtual {v3, v1, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v5
@@ -654,7 +678,7 @@
 
     move-result-object v5
 
-    .line 81
+    .line 82
     add-int/lit8 v4, v4, 0x1
 
     :try_start_24
@@ -670,7 +694,7 @@
 
     move-result v3
 
-    .line 82
+    .line 83
     invoke-static {v3}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v4
@@ -707,13 +731,13 @@
 
     goto :goto_f
 
-    .line 83
+    .line 84
     :catch_52
     move-exception v3
 
     goto :goto_f
 
-    .line 85
+    .line 86
     :cond_54
     return-void
 .end method
@@ -732,7 +756,7 @@
     .end annotation
 
     .prologue
-    .line 88
+    .line 89
     const-class v1, Lfr/testudo/spacecorsair/mod/ModTune;
 
     monitor-enter v1
@@ -784,7 +808,7 @@
     .registers 5
 
     .prologue
-    .line 52
+    .line 53
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTune;->warned:Ljava/util/Set;
 
     monitor-enter v1
@@ -800,17 +824,17 @@
 
     monitor-exit v1
 
-    .line 54
+    .line 55
     :goto_c
     return-void
 
-    .line 52
+    .line 53
     :cond_d
     monitor-exit v1
     :try_end_e
     .catchall {:try_start_3 .. :try_end_e} :catchall_37
 
-    .line 53
+    .line 54
     const-string v0, "content"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -851,7 +875,7 @@
 
     goto :goto_c
 
-    .line 52
+    .line 53
     :catchall_37
     move-exception v0
 

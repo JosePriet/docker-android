@@ -441,6 +441,7 @@ public final class ModCapitals {
                     }
                 }
             }
+            ModKretari.draw(g, sz, t);   // owner 2026-12-02: Brood-Mother healing veins and scorch patches
             ModTitanAI.draw(g, c);
             // name, level and hull bar above the ship
             if (g.specificName != null) {
