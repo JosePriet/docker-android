@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -221,6 +221,32 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     log "EVIDENCE follow: $(cc | grep -E "follows|trail|end:|landed" | tail -10 | tr '\n' ' ')"
     cc > $OUT/ccef_log.txt; grep -E "police ccef|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/ccef_events.txt
     a shell "rm -f $T/corsair_ccef $T/corsair_ccef_god $T/corsair_goto $T/corsair_policelog"
+    finish; exit 0
+  fi
+  # ---- v62 elite police / CCEF (owner 2026-12-02): SPARTAN_HQ, every Sentry forced to stage 5 (corsair_elite_s5);
+  # police waves (bigger hulls, ELITE PURSUIT banner + siren, strobe, lock line, tether), then a CCEF hunt (Sentry
+  # shockwave, TERMINATION SQUAD, after-images, dash: corsair_elite_flee jumps the player away every 4 s).
+  if [ "$STAGE" = ELIT ]; then
+    T=/data/local/tmp; LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    flag() { a shell "touch $T/$1; chmod 644 $T/corsair_*"; }
+    unflag() { a shell "rm -f $T/$1"; }
+    el() { grep -E "police (elite|ccef)" $LG | sed 's/^.*): //'; }
+    flag corsair_elite_s5; flag corsair_policelog; flag corsair_ccef_god
+    put corsair_goto SPARTAN_HQ; for i in $(seq 1 60); do sleep 4; need goto_hq; grep -q "goto arrived SPARTAN_HQ" $LG && break; done
+    log "goto SPARTAN_HQ arrived=$(grep -c "goto arrived SPARTAN_HQ" $LG)"; unflag corsair_goto; sleep 3; shot before
+    put corsair_heat 50
+    for w in 1 2; do unflag corsair_policewave; sleep 1; flag corsair_policewave; sleep 2; shot w${w}_banner; sleep 3; shot w${w}_a; sleep 5; shot w${w}_b; need w$w; done
+    for k in 1 2 3 4 5 6 7 8; do sleep 3; shot fight_$k; need fight_$k; done
+    log "EVIDENCE police: $(el | grep -E "elite|wave" | sort | uniq -c | sort -rn | head -12 | tr '\n' ' ')"
+    unflag corsair_heat; unflag corsair_policewave
+    put corsair_ccef 1; for i in $(seq 1 20); do sleep 2; need land; el | grep -q "landed" && break; shot countdown_$i; done
+    shot landed_0; sleep 1; shot landed_1; sleep 2; shot landed_2
+    log "EVIDENCE ccef landing: $(el | grep -E "landed|shockwave|termination|sentry built" | tr '\n' ' ')"
+    flag corsair_elite_flee; for k in 1 2 3 4 5 6 7 8 9 10; do sleep 2; shot flee_$k; need flee_$k; done; unflag corsair_elite_flee
+    log "EVIDENCE dash: $(el | grep -E "dash|flee" | tail -10 | tr '\n' ' ')"
+    el > $OUT/elite_log.txt; grep -E "police|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/elite_events.txt
+    a shell "rm -f $T/corsair_ccef $T/corsair_ccef_god $T/corsair_elite_s5 $T/corsair_policelog $T/corsair_heat"
     finish; exit 0
   fi
   # ---- Kre'tari Brood-Mother regeneration (owner 2026-12-02): spawn it, drop it to 29% + aggro (capfight), watch regen,
