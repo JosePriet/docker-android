@@ -259,7 +259,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
     kr() { grep "kregen" $LG | sed 's/^.*): //'; }
     sleep 20; need flight; shot start
-    put corsair_weapon modArtilleryL15; put corsair_kregen 1; sleep 4
+    put corsair_weapon modArtilleryL15; put corsair_kregen god,near; sleep 4
     put corsair_capital kretari; sleep 6; shot spawned
     log "EVIDENCE full hull: $(kr | tail -3 | tr '\n' ' ')"
     put corsair_capfight 1; sleep 8; shot hurt_1; sleep 4; shot hurt_2
