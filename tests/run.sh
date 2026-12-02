@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -221,6 +221,31 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     log "EVIDENCE follow: $(cc | grep -E "follows|trail|end:|landed" | tail -10 | tr '\n' ' ')"
     cc > $OUT/ccef_log.txt; grep -E "police ccef|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/ccef_events.txt
     a shell "rm -f $T/corsair_ccef $T/corsair_ccef_god $T/corsair_goto $T/corsair_policelog"
+    finish; exit 0
+  fi
+  # ---- Kre'tari Brood-Mother regeneration (owner 2026-12-02): spawn it, drop it to 29% + aggro (capfight), watch regen,
+  # then hold artillery fire in four directions; the 1 s "kregen" log lines show hull, stacks, regen mult, fire hits.
+  if [ "$STAGE" = KREG ]; then
+    T=/data/local/tmp; LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    kr() { grep "kregen" $LG | sed 's/^.*): //'; }
+    sleep 20; need flight; shot start
+    put corsair_weapon modArtilleryL15; put corsair_kregen 1; sleep 4
+    put corsair_capital kretari; sleep 6; shot spawned
+    log "EVIDENCE full hull: $(kr | tail -3 | tr '\n' ' ')"
+    put corsair_capfight 1; sleep 8; shot hurt_1; sleep 4; shot hurt_2
+    log "EVIDENCE regen (no fire): $(kr | tail -6 | tr '\n' ' ')"
+    for D in "1932 680" "2110 860" "1932 1040" "1750 860"; do
+      a shell input motionevent DOWN 1930 860; sleep 0.2; a shell input motionevent MOVE $D
+      for k in 1 2 3 4; do sleep 2; shot fire_${D// /_}_$k; done
+      a shell input motionevent UP $D; sleep 0.5
+      log "EVIDENCE fire $D: $(kr | tail -4 | tr '\n' ' ')"
+    done
+    sleep 5; shot after_fire
+    log "EVIDENCE after fire: $(kr | tail -5 | tr '\n' ' ')"
+    log "EVIDENCE max stacks seen: $(kr | grep -o 'stacks=[0-9]' | sort | uniq -c | tr '\n' ' ')"
+    kr > $OUT/kregen_log.txt; grep -E "kregen|ModTitanAI|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/kreg_events.txt
+    a shell "rm -f $T/corsair_capital $T/corsair_capfight $T/corsair_kregen $T/corsair_weapon"
     finish; exit 0
   fi
   if [ "$STAGE" = V51T ]; then
