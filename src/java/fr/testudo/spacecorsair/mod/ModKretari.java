@@ -13,7 +13,8 @@ import java.util.WeakHashMap;
  * Kre'tari Brood-Mother regeneration (owner picks 2026-12-02, spec space-corsair/proposals/ability-picks/specs/kretari-regen.md).
  * Only the faction's real flagship (ModCapitals key "kretari", not a police titan, not CCEF). The hull regrows
  * REGEN_PCT of its current maxLife per second (a mission fight's 40% hull regrows 0.8% of that), always, in and out of
- * combat (spec default while the owner's answer is open). Fire weapon hits add a scorch stack (max 4); each stack lasts
+ * combat (owner 2026-12-02, follow-ups round 2 q1 A). Fire weapon hits that reach the hull (owner 2026-12-02: not
+ * hits the shield takes whole), from any shooter (owner 2026-12-02), add a scorch stack (max 4); each stack lasts
  * STACK_MS from its own hit (a hit at 4 stacks renews the oldest); regen x (1 - 0.25 x stacks), 4 stacks = none.
  * Fire: Phoenix Lance (bolts and burn ticks), Crimson Throne Furnace Nova, artillery, every missile, Reaver Shrapnel
  * Flak, blaster. Not fire: Solar Lance (a blaster reskin), Brood Spines, railgun, autocannon, disintegrator, arc,
@@ -99,22 +100,38 @@ public final class ModKretari {
         return family == ModWeapons.ARTY || family == ModWeapons.BLAST;
     }
 
-    /** Only the player's and the co-op partner's shots count (NPC fire never hits the Brood-Mother in its own sector). */
+    /** A faction's own gun (ModScars.FACTION_FAMILY, ModFactionData.KEYS order) is fire: Reaver flak, Ironclad artillery.
+     *  Helion's gun is the Solar Lance (blaster tag, not fire). */
+    static boolean factionFire(int fi) {
+        if (fi < 0 || fi >= ModScars.FACTION_FAMILY.length) return false;
+        int f = ModScars.FACTION_FAMILY[fi];
+        return f == ModScars.FLAK || f == ModScars.ARTY;
+    }
+
+    /** Owner 2026-12-02: any fire source counts (player, co-op partner, NPCs, police, stations, other flagships).
+     *  Faction guns go by the faction (their bullets carry a parent tag: Reaver flak = autocannon, Helion lance = blaster). */
     static boolean fire(Projectile p) {
         if (p == null) return false;
+        if (p instanceof Missile || ModLance.isLance(p)) return true;
         Element s = p.sender;
-        boolean mine = s instanceof PlayerShip || ModLan.isAlly(s);
-        if (!mine) return false;
-        int reskin = s instanceof PlayerShip ? ModWeapons.reskinOf(((PlayerShip) s).laserSpec) : -1;
-        return fireKind(p instanceof Missile, ModLance.isLance(p), reskin, ModWeapons.familyOf(p));
+        if (s instanceof PlayerShip) return fireKind(false, false, ModWeapons.reskinOf(((PlayerShip) s).laserSpec), ModWeapons.familyOf(p));
+        if (s != null && !ModLan.isAlly(s)) {
+            int fi = -1;
+            ModCapitals.Cap c = ModCapitals.cap(s);
+            if (c != null && c.f != null) fi = java.util.Arrays.asList(ModFactionData.KEYS).indexOf(c.f.key);
+            else fi = ModEnemyGuns.shooter(s)[0];
+            if (fi >= 0) return factionFire(fi) && ModWeapons.familyOf(p) >= 0;
+        }
+        return fireKind(false, false, -1, ModWeapons.familyOf(p));   // co-op partner, stock ships: by the bullet's tag
     }
 
     // ------------------------------------------------------------------ hooks
-    /** ModLive.hit: every projectile hit (shield or hull). */
-    static void onHit(Element target, Projectile p) {
+    /** ModLive.hit: every projectile hit; hull = damage left after the shield. Owner 2026-12-02: only hits that reach
+     *  the hull scorch it (a hit the shield takes whole adds no stack). Burn and nova ticks always reach the hull. */
+    static void onHit(Element target, Projectile p, float hull) {
         try {
             if (p == null || !isBroodMother(target)) return;
-            boolean f = fire(p);
+            boolean f = fire(p) && hull > 0;
             St s = st(target);
             if (f) s.fireHits++;
             else s.otherHits++;

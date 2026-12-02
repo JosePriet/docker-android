@@ -2593,7 +2593,7 @@
     .line 607
     move-object/from16 v0, p2
 
-    invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModKretari;->onHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
+    invoke-static {p0, v0, v14}, Lfr/testudo/spacecorsair/mod/ModKretari;->onHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;F)V
 
     .line 608
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLive;->onHit(Lfr/testudo/spacecorsair/business/Element;)V

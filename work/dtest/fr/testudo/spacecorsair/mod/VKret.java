@@ -63,6 +63,12 @@ public class VKret {
         is("stock laser (no family) = not fire", !ModKretari.fireKind(false, false, -1, -1));
         is("reskin spec but stock bullet = not fire", !ModKretari.fireKind(false, false, 0, -1));
 
+        // ---- faction guns (any fire source, owner 2026-12-02); KEYS order spartan reaver kretari varn ironclad helion warden
+        is("Reaver flak and Ironclad artillery = fire", ModKretari.factionFire(1) && ModKretari.factionFire(4));
+        is("Spartan rail, Kre'tari spines, Varn disintegrator, Helion lance, Warden = not fire", !ModKretari.factionFire(0)
+            && !ModKretari.factionFire(2) && !ModKretari.factionFire(3) && !ModKretari.factionFire(5) && !ModKretari.factionFire(6));
+        is("unknown faction = not fire", !ModKretari.factionFire(-1) && !ModKretari.factionFire(9));
+
         // ---- tune keys
         java.util.HashMap<String, Float> t = new java.util.HashMap<String, Float>();
         t.put("kretari.regen_pct", 0.01f); t.put("kretari.max_stacks", 5f); t.put("kretari.stack_s", 2f); t.put("kretari.stack_cut", 9f);
