@@ -226,7 +226,8 @@ public final class ModKretari {
                     s.nextBloom = s.clock + 700;
                     int k = (int) (Math.random() * (dm.length / 2));
                     ModFx.local(g.position, g.spin, dm[2 * k] * sz, dm[2 * k + 1] * sz, a);
-                    ModFx.part("fx_glow", a.x, a.y, 0, 0, 900, sz * 0.03f, sz * 0.11f, 0.45f, 1.0f, 0.55f, 0.7f * m, true, true);
+                    String bloom = ModArt.lazyTex("fx_kretari_heal_bloom") != null ? "fx_kretari_heal_bloom" : "fx_glow";   // Gemini sprite (effects pack)
+                    ModFx.part(bloom, a.x, a.y, 0, 0, 900, sz * 0.03f, sz * 0.11f, 0.45f, 1.0f, 0.55f, 0.7f * m, true, true);
                 }
             }
             if (n == 0) return;

@@ -205,7 +205,7 @@
 
     if-nez v2, :cond_7
 
-    .line 251
+    .line 252
     :cond_6
     :goto_6
     return-void
@@ -286,9 +286,9 @@
     move-result-object v18
 
     .line 214
-    if-eqz v2, :cond_18e
+    if-eqz v2, :cond_196
 
-    if-eqz v18, :cond_18e
+    if-eqz v18, :cond_196
 
     .line 215
     const-string v2, "kt_vein"
@@ -536,7 +536,7 @@
 
     goto :goto_e2
 
-    .line 248
+    .line 249
     :catch_124
     move-exception v2
 
@@ -554,7 +554,7 @@
 
     cmp-long v2, v2, v4
 
-    if-ltz v2, :cond_18e
+    if-ltz v2, :cond_196
 
     .line 226
     move-object/from16 v0, v17
@@ -614,8 +614,18 @@
     invoke-static {v3, v4, v5, v2, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
     .line 229
-    const-string v2, "fx_glow"
+    const-string v2, "fx_kretari_heal_bloom"
 
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModArt;->lazyTex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_1bb
+
+    const-string v2, "fx_kretari_heal_bloom"
+
+    .line 230
+    :goto_16f
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModKretari;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -654,21 +664,21 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 232
-    :cond_18e
+    .line 233
+    :cond_196
     if-eqz v16, :cond_6
 
-    .line 233
+    .line 234
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModKretari;->stackMs()J
 
     move-result-wide v18
 
-    .line 234
+    .line 235
     const/4 v2, 0x0
 
     move/from16 v16, v2
 
-    :goto_197
+    :goto_19f
     move-object/from16 v0, v17
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModKretari$St;->until:[J
@@ -679,7 +689,7 @@
 
     if-ge v0, v2, :cond_6
 
-    .line 235
+    .line 236
     move-object/from16 v0, v17
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModKretari$St;->until:[J
@@ -692,19 +702,25 @@
 
     cmp-long v2, v2, v4
 
-    if-gtz v2, :cond_1b3
+    if-gtz v2, :cond_1be
 
-    .line 234
-    :cond_1ae
-    :goto_1ae
+    .line 235
+    :cond_1b6
+    :goto_1b6
     add-int/lit8 v2, v16, 0x1
 
     move/from16 v16, v2
 
-    goto :goto_197
+    goto :goto_19f
 
-    .line 236
-    :cond_1b3
+    .line 229
+    :cond_1bb
+    const-string v2, "fx_glow"
+
+    goto :goto_16f
+
+    .line 237
+    :cond_1be
     const/high16 v2, 0x3f800000    # 1.0f
 
     move-object/from16 v0, v17
@@ -729,7 +745,7 @@
 
     sub-float/2addr v2, v3
 
-    .line 237
+    .line 238
     const/4 v3, 0x0
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -744,12 +760,12 @@
 
     move-result v13
 
-    .line 238
+    .line 239
     const v3, 0x3f59999a    # 0.85f
 
     cmpl-float v3, v2, v3
 
-    if-lez v3, :cond_2ad
+    if-lez v3, :cond_2b8
 
     const/high16 v3, 0x3f800000    # 1.0f
 
@@ -761,8 +777,8 @@
 
     move v6, v2
 
-    .line 239
-    :goto_1e3
+    .line 240
+    :goto_1ee
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -791,12 +807,12 @@
 
     invoke-static {v2, v3, v4, v5, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 240
+    .line 241
     const v2, 0x3dcccccd    # 0.1f
 
     mul-float v5, p1, v2
 
-    .line 241
+    .line 242
     const-string v2, "fx_scorch"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModKretari;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -843,14 +859,14 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 242
+    .line 243
     const/4 v2, 0x0
 
     cmpl-float v2, v13, v2
 
-    if-lez v2, :cond_1ae
+    if-lez v2, :cond_1b6
 
-    .line 243
+    .line 244
     const-string v2, "fx_scorch"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModKretari;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -885,7 +901,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 244
+    .line 245
     const-string v2, "fx_glow"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModKretari;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -922,7 +938,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 245
+    .line 246
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -931,7 +947,7 @@
 
     cmpg-double v2, v2, v4
 
-    if-gez v2, :cond_1ae
+    if-gez v2, :cond_1b6
 
     const-string v2, "fx_fire"
 
@@ -968,18 +984,18 @@
     const/4 v15, 0x1
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
-    :try_end_2ab
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_2ab} :catch_124
+    :try_end_2b6
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_2b6} :catch_124
 
-    goto/16 :goto_1ae
+    goto/16 :goto_1b6
 
-    .line 238
-    :cond_2ad
+    .line 239
+    :cond_2b8
     const/high16 v2, 0x3f800000    # 1.0f
 
     move v6, v2
 
-    goto/16 :goto_1e3
+    goto/16 :goto_1ee
 .end method
 
 .method static factionFire(I)Z
