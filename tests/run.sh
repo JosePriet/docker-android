@@ -554,13 +554,12 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
       put corsair_capital reaver; sleep 6; put corsair_reaver god,near,aggro; sleep 4; shot flagship_near
       log "EVIDENCE flagship attacks: $(rv | tail -4 | tr '\n' ' ')"
       a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE 222 650; sleep 0.8; a shell input motionevent UP 222 650; sleep 0.3
+      dump nova0; tap_text "NOVA" novabtn0 && { sleep 2; shot nova_charge; sleep 2; shot nova_1; sleep 2; shot nova_2; log "EVIDENCE nova on flagship: $(rv | tail -6 | tr '\n' ' ')"; }
       a shell input motionevent DOWN 1962 940
-      for k in 1 2 3 4 5 6 7 8; do sleep 2; shot fire_$k; done
+      for k in 1 2 3 4 5 6 7 8 9 10; do sleep 2; shot fire_$k; done
       a shell input motionevent UP 1962 940; sleep 0.3
       log "EVIDENCE ramp under fire: $(rv | tail -18 | tr '\n' ' ')"
       for k in 1 2 3 4 5 6; do a shell input tap 1962 940; sleep 0.5; done
-      dump nova; tap_text "NOVA" novabtn && { sleep 2; shot nova_charge; sleep 2; shot nova_1; sleep 2; shot nova_2; }
-      sleep 3; log "EVIDENCE nova: $(rv | tail -6 | tr '\n' ' ')"
       put corsair_reaver god; put corsair_capital none; sleep 8; shot after_combat
       log "EVIDENCE combat over (ramp reset): $(rv | tail -6 | tr '\n' ' ')"
       rv > $OUT/reaver_log.txt; grep -E "CorsairMod|v38refit|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/reaver_events.txt
