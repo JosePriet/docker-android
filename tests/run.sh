@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -541,6 +541,33 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     back 3; return 1
   }
   T=/data/local/tmp
+  # ---- Reaver blood drain (owner 2026-12-02/03): Crimson Throne at refit 10 (s5, full effects), the Reaver flagship held
+  # 1100 u above and attacking the player (aggro, no hull cut), fire held 16 s (ramp 10 s + 3.5 s settle), Furnace Nova,
+  # then the flagship removed (combat ends, ramp resets). 1 s "reaver" log lines: ramp, bonus, drain, dealt, healed, plates.
+  if [ "$STAGE" = REAV ]; then
+    LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    rv() { grep "CorsairMod.*reaver" $LG | sed 's/^.*): //'; }
+    if fly hullThrone "Crimson Throne" crimson_throne; then
+      put corsair_reaver god; put corsair_refit 10; sleep 5; shot throne_s5
+      log "EVIDENCE idle: $(rv | tail -2 | tr '\n' ' ')"
+      put corsair_capital reaver; sleep 6; put corsair_reaver god,near,aggro; sleep 4; shot flagship_near
+      log "EVIDENCE flagship attacks: $(rv | tail -4 | tr '\n' ' ')"
+      a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE 222 650; sleep 0.8; a shell input motionevent UP 222 650; sleep 0.3
+      a shell input motionevent DOWN 1962 940
+      for k in 1 2 3 4 5 6 7 8; do sleep 2; shot fire_$k; done
+      a shell input motionevent UP 1962 940; sleep 0.3
+      log "EVIDENCE ramp under fire: $(rv | tail -18 | tr '\n' ' ')"
+      for k in 1 2 3 4 5 6; do a shell input tap 1962 940; sleep 0.5; done
+      dump nova; tap_text "NOVA" novabtn && { sleep 2; shot nova_charge; sleep 2; shot nova_1; sleep 2; shot nova_2; }
+      sleep 3; log "EVIDENCE nova: $(rv | tail -6 | tr '\n' ' ')"
+      put corsair_reaver god; put corsair_capital none; sleep 8; shot after_combat
+      log "EVIDENCE combat over (ramp reset): $(rv | tail -6 | tr '\n' ' ')"
+      rv > $OUT/reaver_log.txt; grep -E "CorsairMod|v38refit|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/reaver_events.txt
+      a shell "rm -f $T/corsair_reaver $T/corsair_capital $T/corsair_refit"
+    fi
+    finish; exit 0
+  fi
   # ---- v43a-16 (owner 2026-11-15): Hornet forms II-V, floating wings, wing shields, Stinger, crystal drive
   if [ "$STAGE" = V49H ]; then
     LG=$OUT/logcat_live.txt
