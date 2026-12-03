@@ -25,6 +25,7 @@ public final class ModTune {
         "events.first_s", "events.gap_min_s", "events.gap_max_s", "events.distress_pay", "events.bounty_pay",
         "chain.window_s", "chain.step", "chain.cap",
         "ccef.speed", "ccef.dmg_taken", "ccef.player_dmg", "ccef.warp_in_s", "ccef.survive_s", "ccef.warp_mult", "ccef.reward_credits",
+        "kretari.regen_pct", "kretari.max_stacks", "kretari.stack_s", "kretari.stack_cut",
     };
 
     private static volatile Map<String, Float> vals;
