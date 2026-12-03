@@ -439,7 +439,7 @@ public final class ModResolute {
             }
             logLine(ps);
         } catch (Throwable t) {
-            // skip a frame
+            if (errLogs++ < 5) log("tick error " + t);   // skip a frame
         }
     }
 
@@ -499,6 +499,7 @@ public final class ModResolute {
             dmg = en.bulletDamage * s.mult;
             reload = Math.max(150, en.milleSecBetweenShots);
         }
+        if (tv() != null && s.left > fireMs() - 50) log((s.police ? "police" : "player") + " fire setup speed=" + speed + " range=" + Math.round(range) + " dmg=" + Math.round(dmg) + " reload=" + reload);
         if (speed <= 0 || dmg <= 0) return;
         Element tgt = null;
         boolean searched = false;
@@ -506,7 +507,7 @@ public final class ModResolute {
             s.reload[i] -= j;
             if (s.reload[i] > 0) continue;
             if (!searched) { tgt = target(self, s, range); searched = true; }
-            if (tgt == null) { s.reload[i] = 120; continue; }
+            if (tgt == null) { s.reload[i] = 120; if (tv() != null && noTgtLogs++ < 5) log((s.police ? "police" : "player") + " no target in range " + Math.round(range)); continue; }
             emitter(self, s, i, a);
             float dist = a.distance(tgt.position);
             float t = dist / (speed * 100f);
@@ -737,7 +738,7 @@ public final class ModResolute {
         android.util.Log.i("CorsairMod", sb.toString());
     }
 
-    private static int logs;
+    private static int logs, errLogs, noTgtLogs;
 
     private static void log(String s) {
         if (logs++ < 300) android.util.Log.i("CorsairMod", "resolute " + s);
