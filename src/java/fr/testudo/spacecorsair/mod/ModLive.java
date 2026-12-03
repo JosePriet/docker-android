@@ -604,6 +604,7 @@ public final class ModLive {
             out = ModV34.shieldAbsorb(target, out, p);   // v37: big enemies' default shield
             out = ModPolice.hit(target, out, p);   // v42: police heat from player hits, police-only weapons on the player
             out = ModHornet.damageIn(target, out, p);   // v43a-16: Hornet s5 wing shields
+            ModKretari.onHit(target, p, out);   // owner 2026-12-02: fire hits on the hull (after the shield) scorch the Brood-Mother
             onHit(target);
             if (target.isPlayer && p != null) {
                 PlayerShip ps = (PlayerShip) target;

@@ -326,6 +326,7 @@ public final class ModLance {
                 else if (now >= burnNext && now - lastHit > 150) {   // only once the beam has left it
                     burnNext = now + 250;
                     burnTarget.applyDamage(burnDps * 0.25f, ps, null);
+                    ModKretari.scorch(burnTarget, null);   // owner 2026-12-02: burn ticks count as fire hits
                     ModFx.part("fx_fire", burnTarget.position.x + ModFx.rnd(-30, 30), burnTarget.position.y + ModFx.rnd(-30, 30), 0, 0, 400, 30, 80, 1.0f, 0.45f, 0.1f, 0.8f, true, true);
                 }
             }

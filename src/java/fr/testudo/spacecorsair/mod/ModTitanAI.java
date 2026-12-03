@@ -268,6 +268,7 @@ public final class ModTitanAI {
             try {
                 ModCapitals.guns(g, e.getValue(), ps, j);
                 ModBal.holdRange(g, e.getValue(), ps, j);   // 2026-11-18 balance report: Reaver/Kre'tari/Varn flagships and police titans hold gun range
+                ModKretari.tick(g, j);   // owner 2026-12-02: Brood-Mother regeneration
                 run(g, e.getValue(), t(g), ps, j);
             } catch (Throwable x) {
                 // a skill never breaks the frame
