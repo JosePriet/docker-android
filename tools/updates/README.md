@@ -31,7 +31,11 @@ Two kinds of update:
   `chain.window_s=6`, `chain.step=0.1`, `chain.cap=1.5`, `ccef.speed=1.35`, `ccef.dmg_taken=0.5`, `ccef.player_dmg=1.15`,
   `ccef.warp_in_s=20`, `ccef.survive_s=120`, `ccef.warp_mult=1.5`, `ccef.reward_credits=10000000`,
   `kretari.regen_pct=0.008` (Brood-Mother regen per s, fraction of max hull; 0..0.05), `kretari.max_stacks=4` (1..8),
-  `kretari.stack_s=3` (0.5..10), `kretari.stack_cut=0.25` (regen cut per scorch stack; 0..1).
+  `kretari.stack_s=3` (0.5..10), `kretari.stack_cut=0.25` (regen cut per scorch stack; 0..1),
+  Reaver blood drain: `reaver.combat_s=3.5` (0.5..20), `reaver.ramp_s=10` (0.5..120), `reaver.drain_lo=0.02` / `reaver.drain_hi=0.04`
+  (hull per s; 0..0.2), `reaver.bonus_lo=0.05` / `reaver.bonus_hi=0.25` (0..2), `reaver.floor=0.35` (0..1), `reaver.heal_cap=0.05`
+  (heal per s, fraction of max hull; 0..1), `reaver.enemy_mult=0.33` (enemy lifesteal, heal cap, bonus; 0..1),
+  `reaver.steal_s1=0.15` .. `reaver.steal_s5=0.35` (0..1).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.

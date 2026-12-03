@@ -120,6 +120,18 @@ public final class ModScars {
         }
     }
 
+    /** Reaver plate stripping (ModReaver, owner 2026-12-02): one blown-plate mark (missile family decal) at a world point. */
+    static void plateMark(Element e, float x, float y) {
+        try {
+            int q = ModVfx.quality();
+            int cls = cls(e);
+            if (q == ModVfx.LOW || cls < 1) return;
+            stamp(e, make(e), MISSILE, x, y, cls, q);
+        } catch (Throwable t) {
+            // cosmetic
+        }
+    }
+
     /** Size class: the player's hull class, otherwise ModWreck's size class from the physic size. */
     static int cls(Element e) {
         if (e instanceof PlayerShip) {

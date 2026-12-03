@@ -75,7 +75,7 @@
     .registers 1
 
     .prologue
-    .line 1210
+    .line 1211
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -87,7 +87,7 @@
     .registers 4
 
     .prologue
-    .line 1229
+    .line 1230
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_FRAME_INDEX:Z
 
     if-eqz v0, :cond_10
@@ -102,11 +102,11 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$InFrame;->recordIndex:Lfr/testudo/spacecorsair/mod/ModLanSync$RecordIndex;
 
-    .line 1231
+    .line 1232
     :goto_f
     return-void
 
-    .line 1230
+    .line 1231
     :cond_10
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$InFrame;->recs:[Lfr/testudo/spacecorsair/mod/ModLan$Rec;
 

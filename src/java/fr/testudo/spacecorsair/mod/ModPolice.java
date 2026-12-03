@@ -406,6 +406,7 @@ public class ModPolice {
             ModShots.spawned(toAdd);   // v60: shot tracking + muzzle per weapon look (wrapped)
             ModVfx.spawned(toAdd);   // visual upgrade: muzzle flashes (wrapped; skips ModShots' shots)
             ModLan.added(toAdd);   // v49: the LAN guest mirrors its shots to the host
+            ModReaver.fired(toAdd);   // owner 2026-12-02: a Reaver that fires is in combat (wrapped)
         }
     }
 
