@@ -500,7 +500,8 @@ public final class ModLance {
         }
         if (now < eBurnUntil && now >= eBurnNext && !ps.removed) {
             eBurnNext = now + 250;
-            ps.applyDamage(eBurnDps * 0.25f, eBurnFrom != null ? eBurnFrom : ps, null);
+            ModResolute.lanceHit = true;   // v64: enemy Phoenix Lance burn hits through the Resolute window
+            try { ps.applyDamage(eBurnDps * 0.25f, eBurnFrom != null ? eBurnFrom : ps, null); } finally { ModResolute.lanceHit = false; }
             ModFx.part("fx_fire", ps.position.x + ModFx.rnd(-30, 30), ps.position.y + ModFx.rnd(-30, 30), 0, 0, 400, 30, 70, 1.0f, 0.45f, 0.1f, 0.7f, true, true);
         }
     }

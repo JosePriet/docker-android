@@ -35,6 +35,9 @@ Two kinds of update:
   v62 elite police / CCEF: `police.size_frigate=1.15` (0.5-2), `police.size_destroyer=1.1` (0.5-2), `ccef.size_small=1.35` (0.5-2.5),
   `police.tether_slow=0.7` (0.1-1), `police.tether_s=2.5` (0.5-10), `police.tether_cd_s=15` (3-120), `ccef.dash_mult=2` (1-4),
   `ccef.dash_s=0.6` (0.1-3), `ccef.dash_cd_s=10` (2-120).
+  v64 Resolute emitters: `resolute.dr=0.15` (0-0.9), `resolute.trig_hull=0.05` (0.001-1), `resolute.trig_shield=0.2` (0.001-1),
+  `resolute.window_s=3` (0.5-10), `resolute.soak_s=8` (1-30), `resolute.fire_s=5` (1-30), `resolute.cd_s=20` (1-300),
+  `resolute.police_cd_s=40` (1-300), `resolute.big_cut=0.5` (0-1), `resolute.police_dr=0.7` (0-1), `resolute.police_cap=0.4` (0-5).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.

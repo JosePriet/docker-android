@@ -597,13 +597,17 @@ public final class ModLive {
             out = ModV34.damage(target, out, p);
             out = ModEnemyGuns.damageIn(target, out, p);   // v43a-15: Helion shield breaker
             out = ModV35.damage(target, out, p);   // v35 kill-time targets by advantage
+            out = ModResolute.hitIn(target, out, p);   // v64 Resolute: fire-back vs big targets, police Resolute window, engaged target
             out = ModTitanAI.damageIn(target, out, p);
             out = ModPolice.armor(target, out);   // v43a-11 (owner 11-14): police take 25% less, police titans 30% less
             out = ModCcef.damageIn(target, out, p);   // CCEF hunt: CCEF hulls take 50%, the player deals +15%
             out = ModPoliceTitan.overAbsorb(target, out);   // owner 2026-11-12: police titan overshield, before its shield
+            float preShield = out;
             out = ModV34.shieldAbsorb(target, out, p);   // v37: big enemies' default shield
+            ModResolute.shieldTaken(target, preShield - out);   // v64: police Resolute trigger counts its shield
             out = ModPolice.hit(target, out, p);   // v42: police heat from player hits, police-only weapons on the player
             out = ModHornet.damageIn(target, out, p);   // v43a-16: Hornet s5 wing shields
+            out = ModResolute.capPlayer(target, out, p);   // v64: police Resolute fire-back at most 40% of the player's hull
             ModKretari.onHit(target, p, out);   // owner 2026-12-02: fire hits on the hull (after the shield) scorch the Brood-Mother
             onHit(target);
             if (target.isPlayer && p != null) {

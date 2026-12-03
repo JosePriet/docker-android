@@ -2602,6 +2602,10 @@
     .registers 8
 
     .prologue
+    invoke-static {p0, p1, p2, p3}, Lfr/testudo/spacecorsair/mod/ModResolute;->playerDamage(Lfr/testudo/spacecorsair/business/player/PlayerShip;FLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+
+    move-result p1
+
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModPrologue;->damage(Lfr/testudo/spacecorsair/business/player/PlayerShip;F)F
 
     move-result p1
