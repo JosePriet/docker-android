@@ -256,7 +256,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
     rs() { grep -E "CorsairMod.*resolute" $LG | sed 's/^.*): //'; }
     sleep 20; need flight; shot start
-    put corsair_resolute force,log,god; sleep 4; shot emitters_idle_1; sleep 1; shot emitters_idle_2
+    put corsair_resolute force,log,god,big; sleep 4; shot emitters_idle_1; sleep 1; shot emitters_idle_2
     put corsair_spawn defensor,ai; sleep 4; shot spawned
     log "EVIDENCE idle: $(rs | tail -3 | tr '\n' ' ')"
     for k in 1 2 3 4 5 6 7 8; do put corsair_volley "$((10 + k)),x,6"; sleep 1.5; shot soak_$k; done
@@ -266,11 +266,12 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     sleep 4; shot cooldown
     put corsair_volley "5,x,6"; sleep 3
     log "EVIDENCE cooldown 15% only: $(rs | tail -4 | tr '\n' ' ')"
-    put corsair_resolute force,log,god,pol; put corsair_spawn albatros,ai; sleep 4; shot police_spawned
+    put corsair_resolute force,log,god,big,pol; put corsair_spawn albatros,ai; sleep 4; shot police_spawned; put corsair_resolute force,log,god,big,pol,polhit
     a shell input motionevent DOWN 1962 940
     for k in $(seq 1 14); do sleep 2; shot police_$k; done
     a shell input motionevent UP 1962 940
     sleep 6; shot police_end
+    log "EVIDENCE polhit: $(rs | grep -E 'polhit|police' | head -14 | tr '\n' ' ')"
     log "EVIDENCE police: $(rs | grep -E 'police|pol phase' | tail -12 | tr '\n' ' ')"
     rs > $OUT/resolute_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/reso_events.txt
     a shell "rm -f $T/corsair_resolute $T/corsair_spawn $T/corsair_volley"
