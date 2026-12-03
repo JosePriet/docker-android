@@ -1,0 +1,263 @@
+resolute test switch force,log,god,big
+resolute p stage=-1 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=98
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=98
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+resolute player soak start hull=9571/31904
+resolute p stage=5 phase=1 left=7084 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=76
+resolute p stage=5 phase=1 left=6126 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=77
+resolute p stage=5 phase=1 left=5186 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=83
+resolute p stage=5 phase=1 left=4212 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=89
+resolute p stage=5 phase=1 left=3130 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=91
+resolute p stage=5 phase=1 left=2113 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=93
+resolute p stage=5 phase=1 left=1144 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=98
+resolute p stage=5 phase=1 left=260 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute player fire-back soaked=134 share=0.004212638 mult=1.0
+resolute player fire setup speed=8.0 range=2400 dmg=10 reload=300
+resolute p stage=5 phase=2 left=4276 soaked=134 mult=1.0 shots=14 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=2 left=3330 soaked=134 mult=1.0 shots=18 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=2 left=2317 soaked=134 mult=1.0 shots=19 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=2 left=1314 soaked=134 mult=1.0 shots=18 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=2 left=364 soaked=134 mult=1.0 shots=20 hitters=1 hull=9571/31904 shield=100
+resolute player cooldown shots=95 dealtToPlayer=0
+resolute p stage=5 phase=3 left=19389 soaked=134 mult=1.0 shots=6 hitters=1 hull=9571/31904 shield=27
+resolute p stage=5 phase=3 left=18353 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=27
+resolute p stage=5 phase=3 left=17344 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=34
+resolute p stage=5 phase=3 left=16390 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=44
+resolute p stage=5 phase=3 left=15439 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+resolute p stage=5 phase=3 left=14423 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+resolute p stage=5 phase=3 left=13426 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=10
+resolute p stage=5 phase=3 left=12482 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=21
+resolute p stage=5 phase=3 left=11408 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+resolute p stage=5 phase=3 left=10396 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+resolute p stage=5 phase=3 left=9437 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=9
+resolute p stage=5 phase=3 left=8361 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=21
+resolute p stage=5 phase=3 left=7403 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=34
+resolute p stage=5 phase=3 left=6460 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+resolute p stage=5 phase=3 left=5468 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=2
+resolute p stage=5 phase=3 left=4431 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=9
+resolute p stage=5 phase=3 left=3423 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=15
+resolute p stage=5 phase=3 left=2486 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+resolute p stage=5 phase=3 left=1465 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=2
+resolute p stage=5 phase=3 left=455 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=8
+resolute player ready
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=14
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=21
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=27
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=37
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=56
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=71
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=84
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=96
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+resolute test police resolute DefensorShip
+resolute test police resolute Albatros
+resolute test switch force,log,god,big,pol
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=84 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=85 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=88 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=91 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=94 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=96 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+resolute test polhit asked=749 took=749 phase=0
+resolute test polhit asked=190 took=190 phase=0
+resolute test switch force,log,god,big,pol,polhit
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=17976/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3479/4749
+resolute police soak start life=17976/18725
+resolute test polhit asked=749 took=749 phase=1
+resolute police soak start life=3479/4749
+resolute test polhit asked=190 took=190 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=0 mult=1.0 dealt=0 shots=0 life=17227/18725 | pol phase=1 soaked=0 mult=1.0 dealt=0 shots=0 life=3289/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=785 mult=1.0 dealt=0 shots=0 life=17002/18725 | pol phase=1 soaked=190 mult=1.0 dealt=0 shots=0 life=3232/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=1570 mult=1.0 dealt=0 shots=0 life=16777/18725 | pol phase=1 soaked=380 mult=1.0 dealt=0 shots=0 life=3175/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=2355 mult=1.0 dealt=0 shots=0 life=16553/18725 | pol phase=1 soaked=570 mult=1.0 dealt=0 shots=0 life=3118/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=3152 mult=1.0 dealt=0 shots=0 life=16328/18725 | pol phase=1 soaked=760 mult=1.0 dealt=0 shots=0 life=3061/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=3937 mult=1.0 dealt=0 shots=0 life=16103/18725 | pol phase=1 soaked=950 mult=1.0 dealt=0 shots=0 life=3004/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=4722 mult=1.0 dealt=0 shots=0 life=15878/18725 | pol phase=1 soaked=1140 mult=1.0 dealt=0 shots=0 life=2947/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=5519 mult=1.0 dealt=0 shots=0 life=15654/18725 | pol phase=1 soaked=1330 mult=1.0 dealt=0 shots=0 life=2890/4749
+resolute test polhit asked=749 took=225 phase=1
+resolute test polhit asked=190 took=57 phase=1
+resolute police fire-back soaked=6292 share=0.33602166 mult=2.0
+resolute police fire setup speed=26.0 range=2800 dmg=1758 reload=1333
+resolute police fire-back soaked=1520 share=0.31999996 mult=2.0
+resolute police fire setup speed=26.0 range=2800 dmg=691 reload=1307
+resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=2 soaked=6292 mult=2.0 dealt=0 shots=2 life=15429/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=0 shots=2 life=2833/4749
+resolute player soak start hull=9571/31904
+resolute test polhit asked=749 took=225 phase=2
+resolute test polhit asked=190 took=57 phase=2
+resolute p stage=5 phase=1 left=7019 soaked=13870 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12661 shots=4 life=15204/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=3319 shots=4 life=2776/4749
+resolute police no target in range 2800
+resolute police no target in range 2800
+resolute police no target in range 2800
+resolute police no target in range 2800
+resolute test polhit asked=749 took=225 phase=2
+resolute test polhit asked=190 took=57 phase=2
+resolute police no target in range 2800
+resolute p stage=5 phase=1 left=5997 soaked=16460 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12762 shots=5 life=14980/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=5808 shots=6 life=2719/4749
+resolute test polhit asked=749 took=225 phase=2
+resolute test polhit asked=190 took=57 phase=2
+resolute p stage=5 phase=1 left=4995 soaked=17289 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12762 shots=0 life=14755/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=6638 shots=6 life=2662/4749
+resolute test polhit asked=749 took=225 phase=2
+resolute test polhit asked=190 took=57 phase=2
+resolute p stage=5 phase=1 left=3981 soaked=20608 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12762 shots=0 life=14530/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=9957 shots=5 life=2605/4749
+resolute police cooldown shots=11 dealtToPlayer=12762
+resolute police cooldown shots=24 dealtToPlayer=12762
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute p stage=5 phase=1 left=3014 soaked=23413 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=13781/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=1 life=2415/4749
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute p stage=5 phase=1 left=2001 soaked=23413 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=13032/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=2225/4749
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute p stage=5 phase=1 left=1001 soaked=23413 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=6 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=12283/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=2035/4749
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute player fire-back soaked=23413 share=0.7338583 mult=3.0
+resolute player fire setup speed=8.0 range=2400 dmg=30 reload=300
+resolute p stage=5 phase=2 left=5000 soaked=23413 mult=3.0 shots=1 hitters=2 hull=9571/31904 shield=13 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=11534/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=1845/4749
+resolute player fire setup speed=8.0 range=2400 dmg=30 reload=300
+resolute player fire setup speed=8.0 range=2400 dmg=30 reload=300
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute p stage=5 phase=2 left=3969 soaked=23413 mult=3.0 shots=19 hitters=2 hull=9571/31904 shield=19 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=10785/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=1655/4749
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute p stage=5 phase=2 left=3065 soaked=23413 mult=3.0 shots=14 hitters=2 hull=9571/31904 shield=25 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=10036/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=1177/4749
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=190 phase=3
+resolute p stage=5 phase=2 left=2059 soaked=23413 mult=3.0 shots=22 hitters=2 hull=9571/31904 shield=31 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=9287/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=628/4749
+resolute test polhit asked=749 took=749 phase=3
+resolute test polhit asked=190 took=160 phase=3
+resolute p stage=5 phase=2 left=1058 soaked=23413 mult=3.0 shots=20 hitters=2 hull=9571/31904 shield=36 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=8538/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=2 left=78 soaked=23413 mult=3.0 shots=18 hitters=2 hull=9571/31904 shield=41 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=7789/18725
+resolute player cooldown shots=94 dealtToPlayer=0
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=19141 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=46 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=7040/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=18179 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=51 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=6291/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=17165 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=55 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=5543/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=16188 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=59 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=4794/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=15192 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=63 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=4045/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=14105 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=67 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=3296/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=13093 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=71 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=2547/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=12088 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=75 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=1798/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=11149 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=78 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=1049/18725
+resolute test polhit asked=749 took=749 phase=3
+resolute p stage=5 phase=3 left=10201 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=81 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=300/18725
+resolute test polhit asked=749 took=300 phase=3
+resolute p stage=5 phase=3 left=9201 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=84
+resolute p stage=5 phase=3 left=8151 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=87
+resolute p stage=5 phase=3 left=7068 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=90
+resolute p stage=5 phase=3 left=6094 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=93
+resolute p stage=5 phase=3 left=5258 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=95
+resolute p stage=5 phase=3 left=4255 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=98
+resolute p stage=5 phase=3 left=3324 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=3 left=2639 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=3 left=1642 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=3 left=658 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute player ready
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100

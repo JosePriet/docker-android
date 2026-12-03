@@ -1,0 +1,58 @@
+[5s] install
+[6s] launch fr.testudo.spacecorsair
+[24s] shot launch ok
+[31s] cancel exit prompt
+[37s] shot after_back ok
+[52s] shot steering ok
+[52s] direct: BuyInapp gift
+[71s] tap 'id/txtGift' at 620 926
+[81s] tap 'id/btnGift' at 1253 939
+[86s] shot gift_box_redeemed ok
+[93s] direct: Settings
+[97s] shot settings_v36 ok
+[100s] seekbars on settings: 3
+[130s] shot start ok
+[137s] shot emitters_idle_1 ok
+[140s] shot emitters_idle_2 ok
+[147s] shot spawned ok
+[147s] EVIDENCE idle: resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100 resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100 resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100 
+[152s] shot soak_1 ok
+[156s] shot soak_2 ok
+[161s] shot soak_3 ok
+[165s] shot soak_4 ok
+[169s] shot soak_5 ok
+[174s] shot soak_6 ok
+[178s] shot soak_7 ok
+[182s] shot soak_8 ok
+[182s] EVIDENCE soak: resolute p stage=5 phase=1 left=5186 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=83 resolute p stage=5 phase=1 left=4212 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=89 resolute p stage=5 phase=1 left=3130 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=91 resolute p stage=5 phase=1 left=2113 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=93 resolute p stage=5 phase=1 left=1144 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=98 resolute p stage=5 phase=1 left=260 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 
+[186s] shot fire_1 ok
+[190s] shot fire_2 ok
+[193s] shot fire_3 ok
+[197s] shot fire_4 ok
+[201s] shot fire_5 ok
+[205s] shot fire_6 ok
+[209s] shot fire_7 ok
+[213s] shot fire_8 ok
+[213s] EVIDENCE fire-back: resolute player fire-back soaked=134 share=0.004212638 mult=1.0 resolute p stage=5 phase=2 left=4276 soaked=134 mult=1.0 shots=14 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=2 left=3330 soaked=134 mult=1.0 shots=18 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=2 left=2317 soaked=134 mult=1.0 shots=19 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=2 left=1314 soaked=134 mult=1.0 shots=18 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=2 left=364 soaked=134 mult=1.0 shots=20 hitters=1 hull=9571/31904 shield=100 resolute player cooldown shots=95 dealtToPlayer=0 
+[220s] shot cooldown ok
+[223s] EVIDENCE cooldown 15% only: resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 
+[230s] shot police_spawned ok
+[237s] shot police_1 ok
+[242s] shot police_2 ok
+[247s] shot police_3 ok
+[251s] shot police_4 ok
+[256s] shot police_5 ok
+[260s] shot police_6 ok
+[265s] shot police_7 ok
+[270s] shot police_8 ok
+[276s] shot police_9 ok
+[281s] shot police_10 ok
+[286s] shot police_11 ok
+[290s] shot police_12 ok
+[296s] shot police_13 ok
+[300s] shot police_14 ok
+[311s] shot police_end ok
+[311s] EVIDENCE polhit: resolute test police resolute DefensorShip resolute test police resolute Albatros resolute test polhit asked=749 took=749 phase=0 resolute test polhit asked=190 took=190 phase=0 resolute test switch force,log,god,big,pol,polhit resolute police soak start life=17976/18725 resolute test polhit asked=749 took=749 phase=1 resolute police soak start life=3479/4749 resolute test polhit asked=190 took=190 phase=1 resolute test polhit asked=749 took=225 phase=1 resolute test polhit asked=190 took=57 phase=1 resolute test polhit asked=749 took=225 phase=1 resolute test polhit asked=190 took=57 phase=1 resolute test polhit asked=749 took=225 phase=1 
+[311s] EVIDENCE police: resolute p stage=5 phase=2 left=1058 soaked=23413 mult=3.0 shots=20 hitters=2 hull=9571/31904 shield=36 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=8538/18725 resolute p stage=5 phase=2 left=78 soaked=23413 mult=3.0 shots=18 hitters=2 hull=9571/31904 shield=41 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=7789/18725 resolute p stage=5 phase=3 left=19141 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=46 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=7040/18725 resolute p stage=5 phase=3 left=18179 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=51 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=6291/18725 resolute p stage=5 phase=3 left=17165 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=55 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=5543/18725 resolute p stage=5 phase=3 left=16188 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=59 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=4794/18725 resolute p stage=5 phase=3 left=15192 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=63 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=4045/18725 resolute p stage=5 phase=3 left=14105 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=67 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=3296/18725 resolute p stage=5 phase=3 left=13093 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=71 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=2547/18725 resolute p stage=5 phase=3 left=12088 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=75 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=1798/18725 resolute p stage=5 phase=3 left=11149 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=78 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=1049/18725 resolute p stage=5 phase=3 left=10201 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=81 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=300/18725 
+[314s] done; errors: 125 lines
+95 frames

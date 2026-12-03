@@ -1,0 +1,388 @@
+12-03 07:39:15.664 D/AndroidRuntime( 2505): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:15.670 I/AndroidRuntime( 2505): Using default boot image
+12-03 07:39:15.670 I/AndroidRuntime( 2505): Leaving lock profiling enabled
+12-03 07:39:15.810 D/AndroidRuntime( 2505): Calling main entry com.android.commands.monkey.Monkey
+12-03 07:39:16.144 I/AndroidRuntime( 2505): VM exiting with result code 0.
+12-03 07:39:34.377 D/AndroidRuntime( 2853): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:34.388 I/AndroidRuntime( 2853): Using default boot image
+12-03 07:39:34.388 I/AndroidRuntime( 2853): Leaving lock profiling enabled
+12-03 07:39:34.867 D/AndroidRuntime( 2853): Calling main entry com.android.commands.input.Input
+12-03 07:39:35.030 D/AndroidRuntime( 2853): Shutting down VM
+12-03 07:39:38.711 D/AndroidRuntime( 2879): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:38.720 I/AndroidRuntime( 2879): Using default boot image
+12-03 07:39:38.720 I/AndroidRuntime( 2879): Leaving lock profiling enabled
+12-03 07:39:38.981 D/AndroidRuntime( 2879): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 07:39:40.253 D/AndroidRuntime( 2879): Shutting down VM
+12-03 07:39:41.040 D/AndroidRuntime( 2901): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:41.049 I/AndroidRuntime( 2901): Using default boot image
+12-03 07:39:41.049 I/AndroidRuntime( 2901): Leaving lock profiling enabled
+12-03 07:39:41.256 D/AndroidRuntime( 2901): Calling main entry com.android.commands.input.Input
+12-03 07:39:41.268 D/AndroidRuntime( 2901): Shutting down VM
+12-03 07:39:46.578 D/AndroidRuntime( 2931): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:46.612 I/AndroidRuntime( 2931): Using default boot image
+12-03 07:39:46.612 I/AndroidRuntime( 2931): Leaving lock profiling enabled
+12-03 07:39:47.083 D/AndroidRuntime( 2931): Calling main entry com.android.commands.input.Input
+12-03 07:39:49.137 D/AndroidRuntime( 2931): Shutting down VM
+12-03 07:39:50.148 D/AndroidRuntime( 2955): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:50.159 I/AndroidRuntime( 2955): Using default boot image
+12-03 07:39:50.159 I/AndroidRuntime( 2955): Leaving lock profiling enabled
+12-03 07:39:50.545 D/AndroidRuntime( 2955): Calling main entry com.android.commands.input.Input
+12-03 07:39:52.620 D/AndroidRuntime( 2955): Shutting down VM
+12-03 07:39:53.551 D/AndroidRuntime( 2981): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:39:53.558 I/AndroidRuntime( 2981): Using default boot image
+12-03 07:39:53.558 I/AndroidRuntime( 2981): Leaving lock profiling enabled
+12-03 07:39:53.942 D/AndroidRuntime( 2981): Calling main entry com.android.commands.input.Input
+12-03 07:39:55.998 D/AndroidRuntime( 2981): Shutting down VM
+12-03 07:40:06.773 D/AndroidRuntime( 3051): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:06.781 I/AndroidRuntime( 3051): Using default boot image
+12-03 07:40:06.781 I/AndroidRuntime( 3051): Leaving lock profiling enabled
+12-03 07:40:07.046 D/AndroidRuntime( 3051): Calling main entry com.android.commands.input.Input
+12-03 07:40:07.409 D/AndroidRuntime( 3051): Shutting down VM
+12-03 07:40:09.035 D/AndroidRuntime( 3070): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:09.042 I/AndroidRuntime( 3070): Using default boot image
+12-03 07:40:09.042 I/AndroidRuntime( 3070): Leaving lock profiling enabled
+12-03 07:40:09.283 D/AndroidRuntime( 3070): Calling main entry com.android.commands.input.Input
+12-03 07:40:09.628 D/AndroidRuntime( 3070): Shutting down VM
+12-03 07:40:11.258 D/AndroidRuntime( 3089): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:11.269 I/AndroidRuntime( 3089): Using default boot image
+12-03 07:40:11.269 I/AndroidRuntime( 3089): Leaving lock profiling enabled
+12-03 07:40:11.647 D/AndroidRuntime( 3089): Calling main entry com.android.commands.input.Input
+12-03 07:40:11.961 D/AndroidRuntime( 3089): Shutting down VM
+12-03 07:40:13.561 D/AndroidRuntime( 3112): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:13.567 I/AndroidRuntime( 3112): Using default boot image
+12-03 07:40:13.567 I/AndroidRuntime( 3112): Leaving lock profiling enabled
+12-03 07:40:13.810 D/AndroidRuntime( 3112): Calling main entry com.android.commands.input.Input
+12-03 07:40:14.128 D/AndroidRuntime( 3112): Shutting down VM
+12-03 07:40:15.761 D/AndroidRuntime( 3131): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:15.767 I/AndroidRuntime( 3131): Using default boot image
+12-03 07:40:15.767 I/AndroidRuntime( 3131): Leaving lock profiling enabled
+12-03 07:40:16.000 D/AndroidRuntime( 3131): Calling main entry com.android.commands.input.Input
+12-03 07:40:16.314 D/AndroidRuntime( 3131): Shutting down VM
+12-03 07:40:18.009 D/AndroidRuntime( 3154): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:18.017 I/AndroidRuntime( 3154): Using default boot image
+12-03 07:40:18.017 I/AndroidRuntime( 3154): Leaving lock profiling enabled
+12-03 07:40:18.288 D/AndroidRuntime( 3154): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 07:40:19.491 D/AndroidRuntime( 3154): Shutting down VM
+12-03 07:40:20.156 D/AndroidRuntime( 3177): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:20.161 I/AndroidRuntime( 3177): Using default boot image
+12-03 07:40:20.161 I/AndroidRuntime( 3177): Leaving lock profiling enabled
+12-03 07:40:20.352 D/AndroidRuntime( 3177): Calling main entry com.android.commands.input.Input
+12-03 07:40:20.382 D/AndroidRuntime( 3177): Shutting down VM
+12-03 07:40:23.169 D/AndroidRuntime( 3200): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:23.176 I/AndroidRuntime( 3200): Using default boot image
+12-03 07:40:23.176 I/AndroidRuntime( 3200): Leaving lock profiling enabled
+12-03 07:40:23.411 D/AndroidRuntime( 3200): Calling main entry com.android.commands.input.Input
+12-03 07:40:25.046 D/AndroidRuntime( 3200): Shutting down VM
+12-03 07:40:26.799 D/AndroidRuntime( 3223): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:26.805 I/AndroidRuntime( 3223): Using default boot image
+12-03 07:40:26.806 I/AndroidRuntime( 3223): Leaving lock profiling enabled
+12-03 07:40:27.047 D/AndroidRuntime( 3223): Calling main entry com.android.commands.input.Input
+12-03 07:40:27.101 D/AndroidRuntime( 3223): Shutting down VM
+12-03 07:40:28.798 D/AndroidRuntime( 3242): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:28.804 I/AndroidRuntime( 3242): Using default boot image
+12-03 07:40:28.804 I/AndroidRuntime( 3242): Leaving lock profiling enabled
+12-03 07:40:29.035 D/AndroidRuntime( 3242): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 07:40:30.240 D/AndroidRuntime( 3242): Shutting down VM
+12-03 07:40:30.830 D/AndroidRuntime( 3268): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:30.836 I/AndroidRuntime( 3268): Using default boot image
+12-03 07:40:30.836 I/AndroidRuntime( 3268): Leaving lock profiling enabled
+12-03 07:40:31.210 D/AndroidRuntime( 3268): Calling main entry com.android.commands.input.Input
+12-03 07:40:31.238 D/AndroidRuntime( 3268): Shutting down VM
+12-03 07:40:35.639 D/AndroidRuntime( 3298): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:35.650 I/AndroidRuntime( 3298): Using default boot image
+12-03 07:40:35.650 I/AndroidRuntime( 3298): Leaving lock profiling enabled
+12-03 07:40:35.903 D/AndroidRuntime( 3298): Calling main entry com.android.commands.input.Input
+12-03 07:40:36.016 D/AndroidRuntime( 3298): Shutting down VM
+12-03 07:40:39.768 D/AndroidRuntime( 3325): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:39.788 I/AndroidRuntime( 3325): Using default boot image
+12-03 07:40:39.788 I/AndroidRuntime( 3325): Leaving lock profiling enabled
+12-03 07:40:40.432 D/AndroidRuntime( 3325): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 07:40:41.535 D/AndroidRuntime( 3325): Shutting down VM
+12-03 07:40:47.049 D/AndroidRuntime( 3364): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:47.057 I/AndroidRuntime( 3364): Using default boot image
+12-03 07:40:47.057 I/AndroidRuntime( 3364): Leaving lock profiling enabled
+12-03 07:40:47.308 D/AndroidRuntime( 3364): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 07:40:48.538 D/AndroidRuntime( 3364): Shutting down VM
+12-03 07:40:49.215 D/AndroidRuntime( 3386): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:49.221 I/AndroidRuntime( 3386): Using default boot image
+12-03 07:40:49.221 I/AndroidRuntime( 3386): Leaving lock profiling enabled
+12-03 07:40:49.412 D/AndroidRuntime( 3386): Calling main entry com.android.commands.input.Input
+12-03 07:40:49.451 D/AndroidRuntime( 3386): Shutting down VM
+12-03 07:40:53.025 D/AndroidRuntime( 3410): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:40:53.033 I/AndroidRuntime( 3410): Using default boot image
+12-03 07:40:53.033 I/AndroidRuntime( 3410): Leaving lock profiling enabled
+12-03 07:40:53.356 D/AndroidRuntime( 3410): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 07:40:54.431 D/AndroidRuntime( 3410): Shutting down VM
+12-03 07:41:19.304 I/CorsairMod( 3465): resolute test switch force,log,god,big
+12-03 07:41:19.305 I/CorsairMod( 3465): resolute p stage=-1 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:20.318 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:21.420 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:22.429 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:23.434 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:24.451 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:25.453 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:26.455 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:27.458 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:28.462 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:29.464 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=98
+12-03 07:41:31.062 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=98
+12-03 07:41:32.066 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:33.076 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:34.079 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:35.094 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:36.101 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:37.104 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:38.119 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:39.305 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=0 mult=1.0 shots=0 hitters=0 hull=9571/31904 shield=100
+12-03 07:41:39.452 I/CorsairMod( 3465): resolute player soak start hull=9571/31904
+12-03 07:41:40.317 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=7084 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=76
+12-03 07:41:41.319 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=6126 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=77
+12-03 07:41:42.343 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=5186 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=83
+12-03 07:41:43.487 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=4212 soaked=58 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=89
+12-03 07:41:44.491 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=3130 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=91
+12-03 07:41:45.502 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=2113 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=93
+12-03 07:41:46.507 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=1144 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=98
+12-03 07:41:47.554 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=260 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:41:47.854 I/CorsairMod( 3465): resolute player fire-back soaked=134 share=0.004212638 mult=1.0
+12-03 07:41:47.861 I/CorsairMod( 3465): resolute player fire setup speed=8.0 range=2400 dmg=10 reload=300
+12-03 07:41:48.571 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=4276 soaked=134 mult=1.0 shots=14 hitters=1 hull=9571/31904 shield=100
+12-03 07:41:49.573 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=3330 soaked=134 mult=1.0 shots=18 hitters=1 hull=9571/31904 shield=100
+12-03 07:41:50.586 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=2317 soaked=134 mult=1.0 shots=19 hitters=1 hull=9571/31904 shield=100
+12-03 07:41:51.589 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=1314 soaked=134 mult=1.0 shots=18 hitters=1 hull=9571/31904 shield=100
+12-03 07:41:52.599 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=364 soaked=134 mult=1.0 shots=20 hitters=1 hull=9571/31904 shield=100
+12-03 07:41:52.981 I/CorsairMod( 3465): resolute player cooldown shots=95 dealtToPlayer=0
+12-03 07:41:53.608 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=19389 soaked=134 mult=1.0 shots=6 hitters=1 hull=9571/31904 shield=27
+12-03 07:41:54.627 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=18353 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=27
+12-03 07:41:55.636 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=17344 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=34
+12-03 07:41:56.648 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=16390 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=44
+12-03 07:41:57.739 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=15439 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+12-03 07:41:58.742 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=14423 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+12-03 07:41:59.755 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=13426 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=10
+12-03 07:42:00.758 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=12482 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=21
+12-03 07:42:01.903 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=11408 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+12-03 07:42:02.911 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=10396 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+12-03 07:42:03.921 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=9437 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=9
+12-03 07:42:05.008 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=8361 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=21
+12-03 07:42:06.010 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=7403 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=34
+12-03 07:42:07.014 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=6460 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+12-03 07:42:08.025 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=5468 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=2
+12-03 07:42:09.061 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=4431 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=9
+12-03 07:42:10.071 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=3423 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=15
+12-03 07:42:11.074 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=2486 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=0
+12-03 07:42:12.099 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=1465 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=2
+12-03 07:42:13.105 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=455 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=8
+12-03 07:42:13.572 I/CorsairMod( 3465): resolute player ready
+12-03 07:42:14.155 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=14
+12-03 07:42:15.164 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=21
+12-03 07:42:16.165 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=27
+12-03 07:42:17.179 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=37
+12-03 07:42:18.181 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=56
+12-03 07:42:19.188 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=71
+12-03 07:42:20.262 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=84
+12-03 07:42:21.263 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=96
+12-03 07:42:22.274 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:23.289 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:24.298 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:25.308 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:26.402 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:27.448 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:28.469 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:29.579 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:30.596 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:31.599 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:32.601 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:33.609 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:34.623 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:35.632 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:36.638 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:37.653 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:38.660 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:39.667 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:40.678 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:41.714 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:42.715 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:43.717 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:44.727 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:45.741 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:46.763 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:47.774 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:48.781 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:49.783 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:50.800 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:51.816 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100
+12-03 07:42:52.930 I/CorsairMod( 3465): resolute test police resolute DefensorShip
+12-03 07:42:52.930 I/CorsairMod( 3465): resolute test police resolute Albatros
+12-03 07:42:52.930 I/CorsairMod( 3465): resolute test switch force,log,god,big,pol
+12-03 07:42:52.931 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=84 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:53.938 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=85 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:54.946 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=88 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:55.977 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=91 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:56.981 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=94 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:58.001 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=96 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:59.003 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=18725/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3669/4749
+12-03 07:42:59.980 D/AndroidRuntime( 4026): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:42:59.988 I/AndroidRuntime( 4026): Using default boot image
+12-03 07:42:59.988 I/AndroidRuntime( 4026): Leaving lock profiling enabled
+12-03 07:43:00.175 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=0
+12-03 07:43:00.175 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=0
+12-03 07:43:00.175 I/CorsairMod( 3465): resolute test switch force,log,god,big,pol,polhit
+12-03 07:43:00.179 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=17976/18725 | pol phase=0 soaked=0 mult=1.0 dealt=0 shots=0 life=3479/4749
+12-03 07:43:00.499 D/AndroidRuntime( 4026): Calling main entry com.android.commands.input.Input
+12-03 07:43:00.583 D/AndroidRuntime( 4026): Shutting down VM
+12-03 07:43:01.146 I/CorsairMod( 3465): resolute police soak start life=17976/18725
+12-03 07:43:01.146 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=1
+12-03 07:43:01.146 I/CorsairMod( 3465): resolute police soak start life=3479/4749
+12-03 07:43:01.146 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=1
+12-03 07:43:01.196 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=0 mult=1.0 dealt=0 shots=0 life=17227/18725 | pol phase=1 soaked=0 mult=1.0 dealt=0 shots=0 life=3289/4749
+12-03 07:43:02.251 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:02.252 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:02.253 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=785 mult=1.0 dealt=0 shots=0 life=17002/18725 | pol phase=1 soaked=190 mult=1.0 dealt=0 shots=0 life=3232/4749
+12-03 07:43:03.258 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:03.258 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:03.258 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=1570 mult=1.0 dealt=0 shots=0 life=16777/18725 | pol phase=1 soaked=380 mult=1.0 dealt=0 shots=0 life=3175/4749
+12-03 07:43:04.259 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:04.262 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:04.263 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=2355 mult=1.0 dealt=0 shots=0 life=16553/18725 | pol phase=1 soaked=570 mult=1.0 dealt=0 shots=0 life=3118/4749
+12-03 07:43:05.261 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:05.261 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:05.272 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=3152 mult=1.0 dealt=0 shots=0 life=16328/18725 | pol phase=1 soaked=760 mult=1.0 dealt=0 shots=0 life=3061/4749
+12-03 07:43:06.282 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:06.287 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:06.288 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=3937 mult=1.0 dealt=0 shots=0 life=16103/18725 | pol phase=1 soaked=950 mult=1.0 dealt=0 shots=0 life=3004/4749
+12-03 07:43:07.315 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:07.316 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:07.316 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=4722 mult=1.0 dealt=0 shots=0 life=15878/18725 | pol phase=1 soaked=1140 mult=1.0 dealt=0 shots=0 life=2947/4749
+12-03 07:43:08.328 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:08.328 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:08.328 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=1 soaked=5519 mult=1.0 dealt=0 shots=0 life=15654/18725 | pol phase=1 soaked=1330 mult=1.0 dealt=0 shots=0 life=2890/4749
+12-03 07:43:09.351 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=1
+12-03 07:43:09.351 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=1
+12-03 07:43:09.355 I/CorsairMod( 3465): resolute police fire-back soaked=6292 share=0.33602166 mult=2.0
+12-03 07:43:09.355 I/CorsairMod( 3465): resolute police fire setup speed=26.0 range=2800 dmg=1758 reload=1333
+12-03 07:43:09.431 I/CorsairMod( 3465): resolute police fire-back soaked=1520 share=0.31999996 mult=2.0
+12-03 07:43:09.431 I/CorsairMod( 3465): resolute police fire setup speed=26.0 range=2800 dmg=691 reload=1307
+12-03 07:43:09.432 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=134 mult=1.0 shots=0 hitters=1 hull=9571/31904 shield=100 | pol phase=2 soaked=6292 mult=2.0 dealt=0 shots=2 life=15429/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=0 shots=2 life=2833/4749
+12-03 07:43:09.462 I/CorsairMod( 3465): resolute player soak start hull=9571/31904
+12-03 07:43:10.354 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=2
+12-03 07:43:10.354 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=2
+12-03 07:43:10.439 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=7019 soaked=13870 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12661 shots=4 life=15204/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=3319 shots=4 life=2776/4749
+12-03 07:43:10.908 I/CorsairMod( 3465): resolute police no target in range 2800
+12-03 07:43:11.047 I/CorsairMod( 3465): resolute police no target in range 2800
+12-03 07:43:11.166 I/CorsairMod( 3465): resolute police no target in range 2800
+12-03 07:43:11.290 I/CorsairMod( 3465): resolute police no target in range 2800
+12-03 07:43:11.360 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=2
+12-03 07:43:11.360 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=2
+12-03 07:43:11.421 I/CorsairMod( 3465): resolute police no target in range 2800
+12-03 07:43:11.461 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=5997 soaked=16460 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12762 shots=5 life=14980/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=5808 shots=6 life=2719/4749
+12-03 07:43:12.394 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=2
+12-03 07:43:12.394 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=2
+12-03 07:43:12.462 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=4995 soaked=17289 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12762 shots=0 life=14755/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=6638 shots=6 life=2662/4749
+12-03 07:43:13.418 I/CorsairMod( 3465): resolute test polhit asked=749 took=225 phase=2
+12-03 07:43:13.418 I/CorsairMod( 3465): resolute test polhit asked=190 took=57 phase=2
+12-03 07:43:13.478 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=3981 soaked=20608 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=2 soaked=6292 mult=2.0 dealt=12762 shots=0 life=14530/18725 | pol phase=2 soaked=1520 mult=2.0 dealt=9957 shots=5 life=2605/4749
+12-03 07:43:14.404 I/CorsairMod( 3465): resolute police cooldown shots=11 dealtToPlayer=12762
+12-03 07:43:14.404 I/CorsairMod( 3465): resolute police cooldown shots=24 dealtToPlayer=12762
+12-03 07:43:14.439 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:14.439 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:14.500 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=3014 soaked=23413 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=13781/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=1 life=2415/4749
+12-03 07:43:15.451 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:15.451 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:15.502 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=2001 soaked=23413 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=0 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=13032/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=2225/4749
+12-03 07:43:16.462 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:16.462 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:16.502 I/CorsairMod( 3465): resolute p stage=5 phase=1 left=1001 soaked=23413 mult=1.0 shots=0 hitters=2 hull=9571/31904 shield=6 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=12283/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=2035/4749
+12-03 07:43:17.500 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:17.500 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:17.520 I/CorsairMod( 3465): resolute player fire-back soaked=23413 share=0.7338583 mult=3.0
+12-03 07:43:17.520 I/CorsairMod( 3465): resolute player fire setup speed=8.0 range=2400 dmg=30 reload=300
+12-03 07:43:17.528 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=5000 soaked=23413 mult=3.0 shots=1 hitters=2 hull=9571/31904 shield=13 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=11534/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=1845/4749
+12-03 07:43:17.534 I/CorsairMod( 3465): resolute player fire setup speed=8.0 range=2400 dmg=30 reload=300
+12-03 07:43:17.551 I/CorsairMod( 3465): resolute player fire setup speed=8.0 range=2400 dmg=30 reload=300
+12-03 07:43:18.504 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:18.504 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:18.548 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=3969 soaked=23413 mult=3.0 shots=19 hitters=2 hull=9571/31904 shield=19 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=10785/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=1655/4749
+12-03 07:43:19.517 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:19.517 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:19.548 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=3065 soaked=23413 mult=3.0 shots=14 hitters=2 hull=9571/31904 shield=25 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=10036/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=1177/4749
+12-03 07:43:20.518 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:20.519 I/CorsairMod( 3465): resolute test polhit asked=190 took=190 phase=3
+12-03 07:43:20.554 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=2059 soaked=23413 mult=3.0 shots=22 hitters=2 hull=9571/31904 shield=31 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=9287/18725 | pol phase=3 soaked=1520 mult=2.0 dealt=12762 shots=0 life=628/4749
+12-03 07:43:21.610 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:21.640 I/CorsairMod( 3465): resolute test polhit asked=190 took=160 phase=3
+12-03 07:43:21.640 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=1058 soaked=23413 mult=3.0 shots=20 hitters=2 hull=9571/31904 shield=36 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=8538/18725
+12-03 07:43:22.627 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:22.644 I/CorsairMod( 3465): resolute p stage=5 phase=2 left=78 soaked=23413 mult=3.0 shots=18 hitters=2 hull=9571/31904 shield=41 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=7789/18725
+12-03 07:43:22.731 I/CorsairMod( 3465): resolute player cooldown shots=94 dealtToPlayer=0
+12-03 07:43:23.631 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:23.648 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=19141 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=46 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=7040/18725
+12-03 07:43:24.635 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:24.652 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=18179 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=51 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=6291/18725
+12-03 07:43:25.666 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:25.667 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=17165 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=55 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=5543/18725
+12-03 07:43:26.703 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:26.703 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=16188 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=59 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=4794/18725
+12-03 07:43:27.813 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:27.822 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=15192 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=63 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=4045/18725
+12-03 07:43:28.819 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:28.820 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=14105 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=67 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=3296/18725
+12-03 07:43:29.829 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:29.829 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=13093 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=71 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=2547/18725
+12-03 07:43:30.834 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:30.834 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=12088 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=75 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=1798/18725
+12-03 07:43:31.847 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:31.847 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=11149 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=78 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=1049/18725
+12-03 07:43:32.850 I/CorsairMod( 3465): resolute test polhit asked=749 took=749 phase=3
+12-03 07:43:32.851 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=10201 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=81 | pol phase=3 soaked=6292 mult=2.0 dealt=12762 shots=0 life=300/18725
+12-03 07:43:33.893 I/CorsairMod( 3465): resolute test polhit asked=749 took=300 phase=3
+12-03 07:43:33.894 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=9201 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=84
+12-03 07:43:34.966 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=8151 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=87
+12-03 07:43:35.982 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=7068 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=90
+12-03 07:43:36.993 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=6094 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=93
+12-03 07:43:38.008 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=5258 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=95
+12-03 07:43:39.010 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=4255 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=98
+12-03 07:43:40.024 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=3324 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:41.031 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=2639 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:42.030 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=1642 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:43.036 I/CorsairMod( 3465): resolute p stage=5 phase=3 left=658 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:43.685 I/CorsairMod( 3465): resolute player ready
+12-03 07:43:44.038 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:45.056 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:46.069 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:47.078 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:48.259 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:49.262 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:50.267 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:51.276 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:52.282 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:53.309 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:54.318 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:55.350 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:56.376 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:57.377 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:58.408 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:43:59.433 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:00.435 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:01.445 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:02.521 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:03.515 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:04.530 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:05.544 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:06.555 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:07.563 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:08.579 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:09.592 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:10.044 D/AndroidRuntime( 4217): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 07:44:10.052 I/AndroidRuntime( 4217): Using default boot image
+12-03 07:44:10.052 I/AndroidRuntime( 4217): Leaving lock profiling enabled
+12-03 07:44:10.604 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:10.914 D/AndroidRuntime( 4217): Calling main entry com.android.commands.input.Input
+12-03 07:44:10.962 D/AndroidRuntime( 4217): Shutting down VM
+12-03 07:44:11.617 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:12.635 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:13.680 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:14.686 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:15.697 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:16.712 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:17.780 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:18.786 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
+12-03 07:44:19.826 I/CorsairMod( 3465): resolute p stage=5 phase=0 left=0 soaked=23413 mult=3.0 shots=0 hitters=2 hull=9571/31904 shield=100
