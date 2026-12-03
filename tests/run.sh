@@ -232,13 +232,13 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     flag() { a shell "touch $T/$1; chmod 644 $T/corsair_*"; }
     unflag() { a shell "rm -f $T/$1"; }
     el() { grep -E "CorsairMod.*police (elite|ccef|tether|forced|wave)" $LG | sed 's/^.*): //'; }
-    # run 3 (sc-elite3): CCEF dash only. HERMES (Spartan, no HQ station guns: in sc-elite2 the HQ defences killed the
+    # run 4 (sc-elite4, banner own slot + gentler flee): CCEF dash only. HERMES (Spartan, no HQ station guns: in sc-elite2 the HQ defences killed the
     # CCEF Sentry before the flee test). The flee switch is on before the landing, so the dash test starts at once.
     flag corsair_elite_s5; flag corsair_policelog; flag corsair_ccef_god
     put corsair_goto HERMES; for i in $(seq 1 60); do sleep 4; need goto_hermes; grep -q "goto arrived HERMES" $LG && break; done
     log "goto HERMES arrived=$(grep -c "goto arrived HERMES" $LG)"; unflag corsair_goto; sleep 3; shot before
     put corsair_ccef 1; flag corsair_elite_flee; for i in $(seq 1 20); do sleep 3; need land; el | grep -q "ccef landed" && break; done
-    shot landed_0
+    shot landed_0; sleep 1; shot landed_1
     for k in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 2; shot flee_$k; need flee_$k; done; unflag corsair_elite_flee
     log "EVIDENCE landing: $(el | grep -E "landed|shockwave|termination|sentry built" | tr '\n' ' ')"
     log "EVIDENCE dash: $(el | grep -E "dash|flee|ship down|follows" | tail -20 | tr '\n' ' ')"
