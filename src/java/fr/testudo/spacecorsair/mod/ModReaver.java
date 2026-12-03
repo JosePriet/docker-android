@@ -302,6 +302,20 @@ public final class ModReaver {
         }
     }
 
+    /** ModWreck.onDestroyed (every element, every cause): combat ends, the ramp and aura start over. */
+    static void died(Element e) {
+        try {
+            St s = state.get(e);
+            if (s == null) return;
+            s.last = Long.MIN_VALUE / 4;
+            s.combat = 0;
+            s.maxedAt = -1;
+            s.vis = 0;
+        } catch (Throwable t) {
+            // cosmetic
+        }
+    }
+
     /** ModLan guest: the host's game hit this ship (damage arrives without a projectile hit here). */
     static void wasHit(PlayerShip ps) {
         try {
@@ -324,6 +338,7 @@ public final class ModReaver {
     }
 
     private static final Element[] keys = new Element[0];
+    private static boolean testGod;
     private static long logNext;
 
     /** Per frame from Mod.tick (game thread). */
@@ -332,6 +347,7 @@ public final class ModReaver {
         if (j > 250) j = 250;   // a stalled frame does not drain a whole second at once
         clock += j;
         try {
+            if (testGod && ps != null && ps.life > 0 && ps.life < 0.2f * ps.maxLife) ps.life = 0.2f * ps.maxLife;   // emulator switch only
             lan(ps);
             Element[] es;
             synchronized (state) { es = state.keySet().toArray(keys); }
@@ -406,10 +422,10 @@ public final class ModReaver {
         if (now < logNext) return;
         String tv = ModDev.testValue("corsair_reaver");
         logNext = now + 1000;
+        testGod = tv != null && tv.contains("god");
         if (tv == null || ps == null) return;
         // emulator: "god" = the player's hull never drops below 20% (logged), "near" = the Reaver flagship held 1100 u above,
         // "aggro" = the flagships here attack the player without the capfight hull cut
-        if (tv.contains("god") && ps.life < 0.2f * ps.maxLife && ps.life > 0) { ps.life = 0.2f * ps.maxLife; android.util.Log.i("CorsairMod", "reaver test god top-up"); }
         for (fr.testudo.spacecorsair.business.world.civil.GuardianCivilShip g : ModCapitals.caps.keySet()) {
             ModCapitals.Cap c = ModCapitals.cap(g);
             if (g.removed || c == null || c.f == null || !"reaver".equals(c.f.key)) continue;
