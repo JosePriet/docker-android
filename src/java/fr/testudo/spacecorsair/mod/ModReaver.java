@@ -52,6 +52,11 @@ public final class ModReaver {
         return ModTune.f("reaver.steal_s" + s, STEAL[s - 1], 0f, 1f);
     }
 
+    /** Hull info line (owner 2026-12-03), EN + ES (i18n/gpt/v63_reaver_es.json). */
+    static String skillText() {
+        return ModLang.tr("<b>Blood drain</b> (Reaver passive): in combat the hull bleeds 2% a second, rising to 4% over 10 s (never below 35%), and damage rises from +5% to +25% with it. Lifesteal heals 15 / 20 / 25 / 30 / 35% of the damage you deal (by refit stage), at most 5% of the hull a second. 3.5 s out of combat resets it.");
+    }
+
     // ------------------------------------------------------------------ pure rules (JVM test VREAV)
     /** Ramp 0..1 after ms of nonstop combat. */
     static float ramp(long combat, long rampMs) {

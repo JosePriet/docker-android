@@ -31,10 +31,10 @@
     .registers 3
 
     .prologue
-    .line 104
+    .line 109
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 106
+    .line 111
     const-wide/high16 v0, -0x2000000000000000L    # -2.6815615859885194E154
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModReaver$Strip;->at:J

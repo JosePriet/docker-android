@@ -49,6 +49,7 @@ public class ModShips {
         /** Skill text in the current language; the Leviathan's is built from the code's numbers (audit B11). */
         String skillText() {
             String s = "hullLeviathan".equals(id) ? ModTitan.leviathanSkill(this) : ModLang.re(skill);
+            if ("reaver".equals(factionKey(this))) s = s + "<br>" + ModReaver.skillText();   // owner 2026-12-03: the passive in the hull info
             int k = ModSkill.skillOfClass(cls);   // v59 item 6: the class's active skill
             return k < 0 ? s : s + "<br>" + ModSkill.text(k);
         }
