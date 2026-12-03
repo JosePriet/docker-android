@@ -248,6 +248,34 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
   fi
   # ---- Kre'tari Brood-Mother regeneration (owner 2026-12-02): spawn it, drop it to 29% + aggro (capfight), watch regen,
   # then hold artillery fire in four directions; the 1 s "kregen" log lines show hull, stacks, regen mult, fire hits.
+  # ---- v64 Resolute shield emitters (owner 2026-12-02/03): corsair_resolute force = the rules on the flown hull at s5;
+  # enemy volleys trigger the soak (immune, soaked counted), then the 5 s fire-back; then "pol" turns a spawned enemy into a
+  # police Resolute s5 that the player shoots (70% less in its window, fire-back on the player capped at 40% hull).
+  if [ "$STAGE" = RESO ]; then
+    T=/data/local/tmp; LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    rs() { grep -E "CorsairMod.*resolute" $LG | sed 's/^.*): //'; }
+    sleep 20; need flight; shot start
+    put corsair_resolute force,log,god; sleep 4; shot emitters_idle_1; sleep 1; shot emitters_idle_2
+    put corsair_spawn defensor,ai; sleep 4; shot spawned
+    log "EVIDENCE idle: $(rs | tail -3 | tr '\n' ' ')"
+    for k in 1 2 3 4 5 6 7 8; do put corsair_volley "$((10 + k)),x,6"; sleep 1.5; shot soak_$k; done
+    log "EVIDENCE soak: $(rs | grep -E 'soak start|phase=1' | tail -6 | tr '\n' ' ')"
+    for k in 1 2 3 4 5 6 7 8; do sleep 1; shot fire_$k; done
+    log "EVIDENCE fire-back: $(rs | grep -E 'fire-back|cooldown|phase=2' | tail -8 | tr '\n' ' ')"
+    sleep 4; shot cooldown
+    put corsair_volley "5,x,6"; sleep 3
+    log "EVIDENCE cooldown 15% only: $(rs | tail -4 | tr '\n' ' ')"
+    put corsair_resolute force,log,god,pol; put corsair_spawn albatros,ai; sleep 4; shot police_spawned
+    a shell input motionevent DOWN 1962 940
+    for k in $(seq 1 14); do sleep 2; shot police_$k; done
+    a shell input motionevent UP 1962 940
+    sleep 6; shot police_end
+    log "EVIDENCE police: $(rs | grep -E 'police|pol phase' | tail -12 | tr '\n' ' ')"
+    rs > $OUT/resolute_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/reso_events.txt
+    a shell "rm -f $T/corsair_resolute $T/corsair_spawn $T/corsair_volley"
+    finish; exit 0
+  fi
   if [ "$STAGE" = KREG ]; then
     T=/data/local/tmp; LG=$OUT/logcat_live.txt
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
