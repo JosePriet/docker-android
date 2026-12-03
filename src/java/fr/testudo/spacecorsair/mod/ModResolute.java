@@ -485,7 +485,7 @@ public final class ModResolute {
             PlayerShip ps = (PlayerShip) self;
             if (ps.isDocked || ps.playerCannons == null || ps.playerCannons.length == 0) return;
             c = ps.playerCannons[0];
-            speed = c.shootSpeed;
+            speed = Math.abs(c.shootSpeed);   // stock canons store it negative (bullet speed (0, shootSpeed) = forward)
             range = speed * 100f * c.shootLifeTime;   // Projectile.init: life = shootLifeTime s; flight = speed x 0.1 per ms
             dmg = c.shootDamage * s.mult;
             reload = Math.max(80, c.timeBewteenShootInMilli);
