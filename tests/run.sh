@@ -258,11 +258,15 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     log "EVIDENCE full hull: $(kr | tail -3 | tr '\n' ' ')"
     put corsair_capfight 1; sleep 8; shot hurt_1; sleep 4; shot hurt_2
     log "EVIDENCE regen (no fire): $(kr | tail -6 | tr '\n' ' ')"
-    for D in "1932 680" "2110 860" "1932 1040" "1750 860"; do
-      a shell input motionevent DOWN 1930 860; sleep 0.2; a shell input motionevent MOVE $D
+    # sc-kregen2: the flight screen has no right stick; fire = the green ring button at (1962, 940). Face the ship
+    # (held 1000 u above by "near") with the left stick, then hold fire.
+    for D in "222 650" "222 650" "430 860" "10 860"; do
+      a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE $D; sleep 0.8; a shell input motionevent UP $D; sleep 0.3
+      a shell input motionevent DOWN 1962 940
       for k in 1 2 3 4; do sleep 2; shot fire_${D// /_}_$k; done
-      a shell input motionevent UP $D; sleep 0.5
-      log "EVIDENCE fire $D: $(kr | tail -4 | tr '\n' ' ')"
+      a shell input motionevent UP 1962 940; sleep 0.5
+      for k in 1 2 3 4 5 6; do a shell input tap 1962 940; sleep 0.4; done
+      log "EVIDENCE fire after steer $D: $(kr | tail -4 | tr '\n' ' ')"
     done
     sleep 5; shot after_fire
     log "EVIDENCE after fire: $(kr | tail -5 | tr '\n' ' ')"
