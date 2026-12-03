@@ -163,7 +163,7 @@ public final class ModResolute {
             if (ps == cachedPs && now - cachedAt < 200) return cachedStage;
             cachedPs = ps; cachedAt = now; cachedStage = -1;
             if (ps == null || ps.removed || ps.shipSpec == null) return -1;
-            String tv = ModDev.testValue("corsair_resolute");
+            String tv = tv();
             int st = ModV35.stage(ModV35.level(ModV35.currentShip()));
             if (tv != null && tv.contains("force")) { cachedStage = tv.contains("s4") ? 4 : 5; return cachedStage; }
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
@@ -419,7 +419,7 @@ public final class ModResolute {
             else {
                 P.clock += j;
                 Drawable hd = ps.getDrawableObject();
-                if (hd != null && hd.dimensions != null) P.D = hd.dimensions.x;
+                if (hd != null && hd.dimensions != null) P.D = testD(hd.dimensions.x);
                 if (st >= 5) phase(ps, P, j);
                 else if (P.phase != READY) P.reset();
             }
@@ -486,7 +486,7 @@ public final class ModResolute {
             if (ps.isDocked || ps.playerCannons == null || ps.playerCannons.length == 0) return;
             c = ps.playerCannons[0];
             speed = c.shootSpeed;
-            range = speed * 0.1f * c.shootLifeTime;
+            range = speed * 100f * c.shootLifeTime;   // Projectile.init: life = shootLifeTime s; flight = speed x 0.1 per ms
             dmg = c.shootDamage * s.mult;
             reload = Math.max(80, c.timeBewteenShootInMilli);
         } else {
@@ -633,7 +633,7 @@ public final class ModResolute {
             if (st < 0 || ps.removed || ObjectRegistry.INSTANCE.game.mapMode) return;
             Drawable hd = ps.getDrawableObject();
             if (hd == null || hd.dimensions == null) return;
-            P.D = hd.dimensions.x;
+            P.D = testD(hd.dimensions.x);
             Vector2 sc = GameRenderer.screenCenter;
             ModFx.relative = true;
             try {
@@ -662,11 +662,26 @@ public final class ModResolute {
     // ================================================================== emulator switch corsair_resolute
     // Values (comma list): "force" = rules on the flown hull at s5 ("s4" = stage 4); "log" = one line a second;
     // "god" = the hull never drops under 30%; "pol" = the next enemies within 2500 become police Resolute s5 (once each).
-    private static long logNext;
+    private static long logNext, polHitNext;
+    private static String tvCache;
+    private static long tvAt;
+
+    /** corsair_resolute, read at most once a second (never present on a phone). */
+    private static String tv() {
+        long now = System.currentTimeMillis();
+        if (now - tvAt > 1000) { tvAt = now; tvCache = ModDev.testValue("corsair_resolute"); }
+        return tvCache;
+    }
+
+    /** Test switch "big": the emitters drawn at the Resolute's size on whatever hull the emulator flies. */
+    private static float testD(float d) {
+        String tv = tv();
+        return tv != null && tv.contains("big") ? Math.max(d, 460f) : d;
+    }
     private static String testSeen;
 
     private static void test(PlayerShip ps) {
-        String tv = ModDev.testValue("corsair_resolute");
+        String tv = tv();
         if (tv == null || ps == null) return;
         if (tv.contains("god") && ps.life < ps.maxLife * 0.3f) ps.life = ps.maxLife * 0.3f;
         if (tv.contains("pol")) {
@@ -681,13 +696,27 @@ public final class ModResolute {
                 log("test police resolute " + e.getClass().getSimpleName());
             }
         }
+        long now = System.currentTimeMillis();
+        if (tv.contains("polhit") && now >= polHitNext) {   // the player lands a hull hit on each police Resolute once a second
+            polHitNext = now + 1000;
+            Object[] ks;
+            synchronized (POL) { ks = POL.keySet().toArray(); }
+            for (Object o : ks) {
+                Element e = (Element) o;
+                if (alive(e) && e.position.distance(ps.position) < 3000) {
+                    float before = e.life;
+                    e.applyDamage(e.maxLife * 0.04f, ps, null);
+                    log("test polhit asked=" + Math.round(e.maxLife * 0.04f) + " took=" + Math.round(before - e.life) + " phase=" + POL.get(e).phase);
+                }
+            }
+        }
         if (!tv.equals(testSeen)) { testSeen = tv; log("test switch " + tv); }
     }
 
     private static void logLine(PlayerShip ps) {
         long now = System.currentTimeMillis();
         if (now < logNext) return;
-        String tv = ModDev.testValue("corsair_resolute");
+        String tv = tv();
         if (tv == null || !tv.contains("log")) return;
         logNext = now + 1000;
         StringBuilder sb = new StringBuilder("resolute p stage=").append(playerStage(ps)).append(" phase=").append(P.phase)
