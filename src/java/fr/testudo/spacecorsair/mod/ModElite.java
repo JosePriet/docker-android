@@ -339,7 +339,7 @@ final class ModElite {
 
     /**
      * Emulator only: /data/local/tmp/corsair_elite_flee makes the player bolt away from the nearest CCEF Sentry every 4 s
-     * (jump 1,800 out of its gun range, moving away), so the dash can be seen. corsair_elite_s5 (read at build) makes every
+     * (jump to 600 beyond its gun range, moving away), so the dash can be seen. corsair_elite_s5 (read at build) makes every
      * Sentry count as stage 5.
      */
     private static void test(PlayerShip ps) {
@@ -360,11 +360,11 @@ final class ModElite {
         if (best == null) return;
         float dx = ps.position.x - best.position.x, dy = ps.position.y - best.position.y;
         float d = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
-        float out = ((Ennemis) best).distanceShoot + 1800f - d;
+        float out = ((Ennemis) best).distanceShoot + 600f - d;   // just out of its gun range (sc-elite3: +1800 every 4 s outran it for good)
         if (out > 0) ps.position.add(dx / d * out, dy / d * out);
         try { ps.updateSapCoords(); } catch (Throwable t) { /* next frame */ }
         ps.speed.set(dx / d * 6f, dy / d * 6f);
-        ModPolice.log("elite test flee d=" + Math.round(d));
+        ModPolice.log("elite test flee d=" + Math.round(d) + " range=" + Math.round(((Ennemis) best).distanceShoot) + " dashIn=" + Math.max(0, sentries.get(best).dashReady - clock));
     }
 
     // ================================================================== visuals

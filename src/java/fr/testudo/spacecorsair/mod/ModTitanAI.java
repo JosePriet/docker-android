@@ -202,14 +202,33 @@ public final class ModTitanAI {
 
     /** v62: a plain banner (no ship prefix) in the callout slot, e.g. ELITE PURSUIT. */
     static void banner(String text, float r, float g, float b, int ms) {
-        callText = text.toUpperCase();
-        callMs = ms;
-        callUntil = System.currentTimeMillis() + ms;
-        cr = r; cg = g; cb = b;
+        banText = text.toUpperCase();   // own slot: a flagship skill callout landing at the same moment does not replace it (emulator sc-elite3)
+        banMs = ms;
+        banUntil = System.currentTimeMillis() + ms;
+        br = r; bg = g; bb = b;
+    }
+
+    private static String banText;
+    private static long banUntil;
+    private static int banMs;
+    private static float br, bg, bb;
+    private static final Vector2 banAt = new Vector2();
+
+    /** The banner one line above the callout, fading out. */
+    private static void drawBanner(PlayerShip ps, float sz) {
+        String t = banText;
+        if (t == null) return;
+        long left = banUntil - System.currentTimeMillis();
+        if (left <= 0) { banText = null; return; }
+        float al = Math.min(1.0f, left / 500.0f) * Math.min(1.0f, (banMs - left) / 120.0f + 0.2f);
+        float half = fr.testudo.spacecorsair.engine.GameRenderer.glTextLarge.getLength(t) / 2.0f;
+        banAt.setSameAs(ps.position).add(-half, -sz * 0.12f - 70f);
+        ObjectRegistry.INSTANCE.renderQueue.addTextToTextWaitingQueue(banAt, false, t, br, bg, bb, al, fr.testudo.spacecorsair.textengine.TextSize.LARGE);
     }
 
     /** From ModCaps.drawOver: the latest skill callout above the player's ship, fading out. */
     static void drawCallout(PlayerShip ps, float sz) {
+        drawBanner(ps, sz);   // v62
         String t = callText;
         if (t == null) return;
         long left = callUntil - System.currentTimeMillis();

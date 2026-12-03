@@ -2563,15 +2563,15 @@
 
     .line 356
     :goto_40
-    if-eqz v1, :cond_da
+    if-eqz v1, :cond_109
 
     iget-boolean v1, v1, Lfr/testudo/spacecorsair/mod/ModElite$S;->ccef:Z
 
-    if-eqz v1, :cond_da
+    if-eqz v1, :cond_109
 
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-nez v1, :cond_da
+    if-nez v1, :cond_109
 
     iget v1, v0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
@@ -2627,7 +2627,7 @@
     .line 358
     cmpg-float v8, v1, v3
 
-    if-gez v8, :cond_da
+    if-gez v8, :cond_109
 
     move-object v2, v0
 
@@ -2686,35 +2686,35 @@
 
     iget v0, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->distanceShoot:F
 
-    const/high16 v2, 0x44e10000    # 1800.0f
+    const/high16 v5, 0x44160000    # 600.0f
 
-    add-float/2addr v0, v2
+    add-float/2addr v0, v5
 
     sub-float/2addr v0, v4
 
     .line 364
-    cmpl-float v2, v0, v9
+    cmpl-float v5, v0, v9
 
-    if-lez v2, :cond_af
+    if-lez v5, :cond_af
 
-    iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+    iget-object v5, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    div-float v5, v1, v4
+    div-float v6, v1, v4
 
-    mul-float/2addr v5, v0
+    mul-float/2addr v6, v0
 
-    div-float v6, v3, v4
+    div-float v7, v3, v4
 
-    mul-float/2addr v0, v6
+    mul-float/2addr v0, v7
 
-    invoke-virtual {v2, v5, v0}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+    invoke-virtual {v5, v6, v0}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
     .line 365
     :cond_af
     :try_start_af
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/player/PlayerShip;->updateSapCoords()V
     :try_end_b2
-    .catch Ljava/lang/Throwable; {:try_start_af .. :try_end_b2} :catch_d8
+    .catch Ljava/lang/Throwable; {:try_start_af .. :try_end_b2} :catch_107
 
     .line 366
     :goto_b2
@@ -2724,11 +2724,11 @@
 
     mul-float/2addr v1, v10
 
-    div-float v2, v3, v4
+    div-float/2addr v3, v4
 
-    mul-float/2addr v2, v10
+    mul-float/2addr v3, v10
 
-    invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+    invoke-virtual {v0, v1, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
     .line 367
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2749,6 +2749,56 @@
 
     move-result-object v0
 
+    const-string v1, " range="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    move-object v0, v2
+
+    check-cast v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
+
+    iget v0, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->distanceShoot:F
+
+    invoke-static {v0}, Ljava/lang/Math;->round(F)I
+
+    move-result v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " dashIn="
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-wide/16 v4, 0x0
+
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModElite;->sentries:Ljava/util/Map;
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModElite$S;
+
+    iget-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModElite$S;->dashReady:J
+
+    sget-wide v6, Lfr/testudo/spacecorsair/mod/ModElite;->clock:J
+
+    sub-long/2addr v2, v6
+
+    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v2
+
+    invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
@@ -2758,12 +2808,12 @@
     goto/16 :goto_15
 
     .line 365
-    :catch_d8
+    :catch_107
     move-exception v0
 
     goto :goto_b2
 
-    :cond_da
+    :cond_109
     move v1, v3
 
     goto/16 :goto_51
