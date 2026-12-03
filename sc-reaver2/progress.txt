@@ -1,0 +1,39 @@
+[4s] install
+[5s] launch fr.testudo.spacecorsair
+[25s] shot launch ok
+[35s] cancel exit prompt
+[42s] shot after_back ok
+[57s] shot steering ok
+[57s] direct: BuyInapp gift
+[77s] tap 'id/txtGift' at 620 926
+[89s] tap 'id/btnGift' at 1253 939
+[94s] shot gift_box_redeemed ok
+[100s] direct: Settings
+[107s] shot settings_v36 ok
+[109s] seekbars on settings: 3
+[126s] Crimson Throne page found=1
+[132s] tap '^(Use|USE)' at 1971 1008
+[158s] shot throne_s5 ok
+[159s] EVIDENCE idle: reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0 reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0 
+[175s] shot flagship_near ok
+[175s] EVIDENCE flagship attacks: reaver flagship life=2265622/2370000 combat=true ramp=20% drained=16724 healed=22 plates=0 reaver me=true stage=5 big=true combat=true ramp=17% bonus=8.4% life=2953/3750 drained=26 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=2218270/2370000 combat=true ramp=28% drained=47411 healed=58 plates=0 reaver me=true stage=5 big=true combat=true ramp=25% bonus=10.0% life=2386/3750 drained=73 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1 
+[187s] tap 'NOVA' at 1074 864
+[199s] shot nova_charge ok
+[208s] shot nova_1 ok
+[218s] shot nova_2 ok
+[218s] EVIDENCE nova on flagship: reaver flagship life=829500/2370000 combat=true ramp=100% drained=49 healed=61 plates=0 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=829500/2370000 combat=true ramp=100% drained=79 healed=79 plates=0 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=829500/2370000 combat=true ramp=100% drained=60 healed=60 plates=0 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 
+[228s] shot fire_1 ok
+[237s] shot fire_2 ok
+[245s] shot fire_3 ok
+[254s] shot fire_4 ok
+[263s] shot fire_5 ok
+[270s] shot fire_6 ok
+[279s] shot fire_7 ok
+[286s] shot fire_8 ok
+[293s] shot fire_9 ok
+[301s] shot fire_10 ok
+[304s] EVIDENCE ramp under fire: reaver flagship life=810232/2370000 combat=true ramp=100% drained=0 healed=77 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810288/2370000 combat=true ramp=100% drained=0 healed=56 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810339/2370000 combat=true ramp=100% drained=0 healed=51 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810411/2370000 combat=true ramp=100% drained=0 healed=71 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810498/2370000 combat=true ramp=100% drained=0 healed=87 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810580/2370000 combat=true ramp=100% drained=0 healed=82 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810650/2370000 combat=true ramp=100% drained=0 healed=70 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810693/2370000 combat=true ramp=100% drained=0 healed=43 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 reaver flagship life=810780/2370000 combat=true ramp=100% drained=0 healed=87 plates=1 reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0 
+[328s] shot after_combat ok
+[328s] EVIDENCE combat over (ramp reset): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=842/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0 reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=857/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0 reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=871/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0 reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=886/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0 reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=902/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0 reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=917/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0 
+[331s] done; errors: 216 lines
+72 frames

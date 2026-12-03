@@ -1,0 +1,541 @@
+12-03 06:47:33.633 D/AndroidRuntime( 2487): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:47:33.637 I/AndroidRuntime( 2487): Using default boot image
+12-03 06:47:33.637 I/AndroidRuntime( 2487): Leaving lock profiling enabled
+12-03 06:47:33.741 D/AndroidRuntime( 2487): Calling main entry com.android.commands.monkey.Monkey
+12-03 06:47:33.837 I/AndroidRuntime( 2487): VM exiting with result code 0.
+12-03 06:47:53.969 D/AndroidRuntime( 2691): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:47:54.135 I/AndroidRuntime( 2691): Using default boot image
+12-03 06:47:54.135 I/AndroidRuntime( 2691): Leaving lock profiling enabled
+12-03 06:47:54.726 D/AndroidRuntime( 2691): Calling main entry com.android.commands.input.Input
+12-03 06:47:56.311 D/AndroidRuntime( 2691): Shutting down VM
+12-03 06:48:00.339 D/AndroidRuntime( 2737): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:00.345 I/AndroidRuntime( 2737): Using default boot image
+12-03 06:48:00.345 I/AndroidRuntime( 2737): Leaving lock profiling enabled
+12-03 06:48:00.847 D/AndroidRuntime( 2737): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:48:02.333 D/AndroidRuntime( 2737): Shutting down VM
+12-03 06:48:03.340 D/AndroidRuntime( 2766): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:03.346 I/AndroidRuntime( 2766): Using default boot image
+12-03 06:48:03.346 I/AndroidRuntime( 2766): Leaving lock profiling enabled
+12-03 06:48:03.776 D/AndroidRuntime( 2766): Calling main entry com.android.commands.input.Input
+12-03 06:48:03.817 D/AndroidRuntime( 2766): Shutting down VM
+12-03 06:48:10.505 D/AndroidRuntime( 2805): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:10.511 I/AndroidRuntime( 2805): Using default boot image
+12-03 06:48:10.511 I/AndroidRuntime( 2805): Leaving lock profiling enabled
+12-03 06:48:11.376 D/AndroidRuntime( 2805): Calling main entry com.android.commands.input.Input
+12-03 06:48:13.451 D/AndroidRuntime( 2805): Shutting down VM
+12-03 06:48:14.457 D/AndroidRuntime( 2828): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:14.484 I/AndroidRuntime( 2828): Using default boot image
+12-03 06:48:14.484 I/AndroidRuntime( 2828): Leaving lock profiling enabled
+12-03 06:48:14.648 D/AndroidRuntime( 2828): Calling main entry com.android.commands.input.Input
+12-03 06:48:16.710 D/AndroidRuntime( 2828): Shutting down VM
+12-03 06:48:17.984 D/AndroidRuntime( 2854): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:17.993 I/AndroidRuntime( 2854): Using default boot image
+12-03 06:48:17.993 I/AndroidRuntime( 2854): Leaving lock profiling enabled
+12-03 06:48:18.348 D/AndroidRuntime( 2854): Calling main entry com.android.commands.input.Input
+12-03 06:48:20.391 D/AndroidRuntime( 2854): Shutting down VM
+12-03 06:48:30.738 D/AndroidRuntime( 2928): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:30.745 I/AndroidRuntime( 2928): Using default boot image
+12-03 06:48:30.745 I/AndroidRuntime( 2928): Leaving lock profiling enabled
+12-03 06:48:31.118 D/AndroidRuntime( 2928): Calling main entry com.android.commands.input.Input
+12-03 06:48:31.569 D/AndroidRuntime( 2928): Shutting down VM
+12-03 06:48:33.418 D/AndroidRuntime( 2957): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:33.438 I/AndroidRuntime( 2957): Using default boot image
+12-03 06:48:33.438 I/AndroidRuntime( 2957): Leaving lock profiling enabled
+12-03 06:48:33.978 D/AndroidRuntime( 2957): Calling main entry com.android.commands.input.Input
+12-03 06:48:34.283 D/AndroidRuntime( 2957): Shutting down VM
+12-03 06:48:36.125 D/AndroidRuntime( 3011): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:36.133 I/AndroidRuntime( 3011): Using default boot image
+12-03 06:48:36.133 I/AndroidRuntime( 3011): Leaving lock profiling enabled
+12-03 06:48:36.427 D/AndroidRuntime( 3011): Calling main entry com.android.commands.input.Input
+12-03 06:48:36.735 D/AndroidRuntime( 3011): Shutting down VM
+12-03 06:48:38.487 D/AndroidRuntime( 3036): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:38.502 I/AndroidRuntime( 3036): Using default boot image
+12-03 06:48:38.502 I/AndroidRuntime( 3036): Leaving lock profiling enabled
+12-03 06:48:38.961 D/AndroidRuntime( 3036): Calling main entry com.android.commands.input.Input
+12-03 06:48:39.268 D/AndroidRuntime( 3036): Shutting down VM
+12-03 06:48:40.946 D/AndroidRuntime( 3062): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:40.953 I/AndroidRuntime( 3062): Using default boot image
+12-03 06:48:40.953 I/AndroidRuntime( 3062): Leaving lock profiling enabled
+12-03 06:48:41.211 D/AndroidRuntime( 3062): Calling main entry com.android.commands.input.Input
+12-03 06:48:41.524 D/AndroidRuntime( 3062): Shutting down VM
+12-03 06:48:43.192 D/AndroidRuntime( 3088): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:43.200 I/AndroidRuntime( 3088): Using default boot image
+12-03 06:48:43.200 I/AndroidRuntime( 3088): Leaving lock profiling enabled
+12-03 06:48:43.507 D/AndroidRuntime( 3088): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:48:44.907 D/AndroidRuntime( 3088): Shutting down VM
+12-03 06:48:45.659 D/AndroidRuntime( 3126): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:45.664 I/AndroidRuntime( 3126): Using default boot image
+12-03 06:48:45.664 I/AndroidRuntime( 3126): Leaving lock profiling enabled
+12-03 06:48:45.863 D/AndroidRuntime( 3126): Calling main entry com.android.commands.input.Input
+12-03 06:48:45.955 D/AndroidRuntime( 3126): Shutting down VM
+12-03 06:48:48.673 D/AndroidRuntime( 3152): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:48.679 I/AndroidRuntime( 3152): Using default boot image
+12-03 06:48:48.679 I/AndroidRuntime( 3152): Leaving lock profiling enabled
+12-03 06:48:48.962 D/AndroidRuntime( 3152): Calling main entry com.android.commands.input.Input
+12-03 06:48:50.303 D/AndroidRuntime( 3152): Shutting down VM
+12-03 06:48:52.299 D/AndroidRuntime( 3184): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:52.308 I/AndroidRuntime( 3184): Using default boot image
+12-03 06:48:52.308 I/AndroidRuntime( 3184): Leaving lock profiling enabled
+12-03 06:48:52.575 D/AndroidRuntime( 3184): Calling main entry com.android.commands.input.Input
+12-03 06:48:52.627 D/AndroidRuntime( 3184): Shutting down VM
+12-03 06:48:54.409 D/AndroidRuntime( 3206): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:54.417 I/AndroidRuntime( 3206): Using default boot image
+12-03 06:48:54.417 I/AndroidRuntime( 3206): Leaving lock profiling enabled
+12-03 06:48:54.704 D/AndroidRuntime( 3206): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:48:56.091 D/AndroidRuntime( 3206): Shutting down VM
+12-03 06:48:56.865 D/AndroidRuntime( 3229): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:48:56.871 I/AndroidRuntime( 3229): Using default boot image
+12-03 06:48:56.871 I/AndroidRuntime( 3229): Leaving lock profiling enabled
+12-03 06:48:57.050 D/AndroidRuntime( 3229): Calling main entry com.android.commands.input.Input
+12-03 06:48:57.074 D/AndroidRuntime( 3229): Shutting down VM
+12-03 06:49:01.996 D/AndroidRuntime( 3259): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:02.009 I/AndroidRuntime( 3259): Using default boot image
+12-03 06:49:02.009 I/AndroidRuntime( 3259): Leaving lock profiling enabled
+12-03 06:49:02.223 D/AndroidRuntime( 3259): Calling main entry com.android.commands.input.Input
+12-03 06:49:02.334 D/AndroidRuntime( 3259): Shutting down VM
+12-03 06:49:06.209 D/AndroidRuntime( 3284): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:06.217 I/AndroidRuntime( 3284): Using default boot image
+12-03 06:49:06.217 I/AndroidRuntime( 3284): Leaving lock profiling enabled
+12-03 06:49:06.530 D/AndroidRuntime( 3284): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:07.711 D/AndroidRuntime( 3284): Shutting down VM
+12-03 06:49:15.617 D/AndroidRuntime( 3332): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:15.624 I/AndroidRuntime( 3332): Using default boot image
+12-03 06:49:15.624 I/AndroidRuntime( 3332): Leaving lock profiling enabled
+12-03 06:49:15.845 D/AndroidRuntime( 3332): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:17.013 D/AndroidRuntime( 3332): Shutting down VM
+12-03 06:49:17.662 D/AndroidRuntime( 3355): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:17.666 I/AndroidRuntime( 3355): Using default boot image
+12-03 06:49:17.666 I/AndroidRuntime( 3355): Leaving lock profiling enabled
+12-03 06:49:17.827 D/AndroidRuntime( 3355): Calling main entry com.android.commands.input.Input
+12-03 06:49:17.895 D/AndroidRuntime( 3355): Shutting down VM
+12-03 06:49:21.706 D/AndroidRuntime( 3379): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:21.726 I/AndroidRuntime( 3379): Using default boot image
+12-03 06:49:21.726 I/AndroidRuntime( 3379): Leaving lock profiling enabled
+12-03 06:49:22.008 D/AndroidRuntime( 3379): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:23.209 D/AndroidRuntime( 3379): Shutting down VM
+12-03 06:49:32.554 D/AndroidRuntime( 3429): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:32.560 I/AndroidRuntime( 3429): Using default boot image
+12-03 06:49:32.560 I/AndroidRuntime( 3429): Leaving lock profiling enabled
+12-03 06:49:32.776 D/AndroidRuntime( 3429): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:33.886 D/AndroidRuntime( 3429): Shutting down VM
+12-03 06:49:34.541 D/AndroidRuntime( 3452): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:34.547 I/AndroidRuntime( 3452): Using default boot image
+12-03 06:49:34.547 I/AndroidRuntime( 3452): Leaving lock profiling enabled
+12-03 06:49:34.728 D/AndroidRuntime( 3452): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:35.889 D/AndroidRuntime( 3452): Shutting down VM
+12-03 06:49:36.546 D/AndroidRuntime( 3474): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:36.550 I/AndroidRuntime( 3474): Using default boot image
+12-03 06:49:36.550 I/AndroidRuntime( 3474): Leaving lock profiling enabled
+12-03 06:49:36.701 D/AndroidRuntime( 3474): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:37.817 D/AndroidRuntime( 3474): Shutting down VM
+12-03 06:49:38.455 D/AndroidRuntime( 3497): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:38.459 I/AndroidRuntime( 3497): Using default boot image
+12-03 06:49:38.459 I/AndroidRuntime( 3497): Leaving lock profiling enabled
+12-03 06:49:38.608 D/AndroidRuntime( 3497): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:39.692 D/AndroidRuntime( 3497): Shutting down VM
+12-03 06:49:40.322 D/AndroidRuntime( 3520): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:40.327 I/AndroidRuntime( 3520): Using default boot image
+12-03 06:49:40.327 I/AndroidRuntime( 3520): Leaving lock profiling enabled
+12-03 06:49:40.473 D/AndroidRuntime( 3520): Calling main entry com.android.commands.input.Input
+12-03 06:49:40.484 D/AndroidRuntime( 3520): Shutting down VM
+12-03 06:49:49.886 D/AndroidRuntime( 3546): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:49:49.896 I/AndroidRuntime( 3546): Using default boot image
+12-03 06:49:49.896 I/AndroidRuntime( 3546): Leaving lock profiling enabled
+12-03 06:49:51.400 D/AndroidRuntime( 3546): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:49:54.456 D/AndroidRuntime( 3546): Shutting down VM
+12-03 06:49:56.011 I/ModTest ( 2509): v38refit hullThrone level 10 stage 5 turrets 6
+12-03 06:49:56.320 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:49:57.336 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:49:58.324 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:49:59.340 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:00.381 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:01.395 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:02.533 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:03.533 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:04.536 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:05.533 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:06.549 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:07.559 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:07.559 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:08.691 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:08.691 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:09.692 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:09.692 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:10.699 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:10.699 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:11.714 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:11.714 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:12.737 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:12.737 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:13.742 I/CorsairMod( 2509): reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+12-03 06:50:13.742 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+12-03 06:50:14.794 I/CorsairMod( 2509): reaver flagship life=2360871/2370000 combat=true ramp=2% drained=9129 healed=0 plates=0
+12-03 06:50:14.794 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:16.137 I/CorsairMod( 2509): reaver flagship life=2348401/2370000 combat=true ramp=4% drained=12472 healed=2 plates=0
+12-03 06:50:16.137 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=1% bonus=5.3% life=3741/3750 drained=10 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:17.524 I/CorsairMod( 2509): reaver flagship life=2342605/2370000 combat=true ramp=6% drained=5799 healed=2 plates=0
+12-03 06:50:17.524 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=3% bonus=5.5% life=3734/3750 drained=9 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:18.549 I/CorsairMod( 2509): reaver flagship life=2335887/2370000 combat=true ramp=7% drained=6725 healed=7 plates=0
+12-03 06:50:18.549 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=4% bonus=5.8% life=3712/3750 drained=10 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:19.599 I/CorsairMod( 2509): reaver flagship life=2319096/2370000 combat=true ramp=10% drained=16808 healed=17 plates=0
+12-03 06:50:19.599 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=7% bonus=6.4% life=3545/3750 drained=26 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:20.931 I/CorsairMod( 2509): reaver flagship life=2282323/2370000 combat=true ramp=17% drained=36813 healed=39 plates=0
+12-03 06:50:20.931 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=14% bonus=7.8% life=3163/3750 drained=57 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:21.931 I/CorsairMod( 2509): reaver flagship life=2265622/2370000 combat=true ramp=20% drained=16724 healed=22 plates=0
+12-03 06:50:21.931 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=17% bonus=8.4% life=2953/3750 drained=26 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:23.277 I/CorsairMod( 2509): reaver flagship life=2218270/2370000 combat=true ramp=28% drained=47411 healed=58 plates=0
+12-03 06:50:23.278 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=25% bonus=10.0% life=2386/3750 drained=73 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1
+12-03 06:50:23.792 D/AndroidRuntime( 3628): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:50:23.804 I/AndroidRuntime( 3628): Using default boot image
+12-03 06:50:23.804 I/AndroidRuntime( 3628): Leaving lock profiling enabled
+12-03 06:50:24.221 D/AndroidRuntime( 3628): Calling main entry com.android.commands.input.Input
+12-03 06:50:24.261 D/AndroidRuntime( 3628): Shutting down VM
+12-03 06:50:24.322 I/CorsairMod( 2509): reaver flagship life=2191757/2370000 combat=true ramp=32% drained=26541 healed=27 plates=0
+12-03 06:50:24.348 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=29% bonus=10.8% life=2119/3750 drained=41 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:25.111 D/AndroidRuntime( 3650): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:50:25.112 I/AndroidRuntime( 3650): Using default boot image
+12-03 06:50:25.112 I/AndroidRuntime( 3650): Leaving lock profiling enabled
+12-03 06:50:25.301 D/AndroidRuntime( 3650): Calling main entry com.android.commands.input.Input
+12-03 06:50:25.333 I/CorsairMod( 2509): reaver flagship life=2126528/2370000 combat=true ramp=42% drained=65296 healed=66 plates=0
+12-03 06:50:25.333 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=39% bonus=12.9% life=1460/3750 drained=101 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1
+12-03 06:50:25.351 D/AndroidRuntime( 3650): Shutting down VM
+12-03 06:50:26.373 I/CorsairMod( 2509): reaver flagship life=2060493/2370000 combat=true ramp=52% drained=66127 healed=91 plates=0
+12-03 06:50:26.375 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=49% bonus=14.7% life=751/3750 drained=6 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1
+12-03 06:50:27.364 D/AndroidRuntime( 3669): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:50:27.371 I/AndroidRuntime( 3669): Using default boot image
+12-03 06:50:27.371 I/AndroidRuntime( 3669): Leaving lock profiling enabled
+12-03 06:50:27.528 I/CorsairMod( 2509): reaver flagship life=2030716/2370000 combat=true ramp=56% drained=29790 healed=12 plates=0
+12-03 06:50:27.528 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=53% bonus=15.6% life=754/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:27.820 D/AndroidRuntime( 3669): Calling main entry com.android.commands.input.Input
+12-03 06:50:28.318 D/AndroidRuntime( 3669): Shutting down VM
+12-03 06:50:28.552 I/CorsairMod( 2509): reaver flagship life=1952626/2370000 combat=true ramp=66% drained=78176 healed=85 plates=0
+12-03 06:50:28.552 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=63% bonus=17.6% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:29.352 D/AndroidRuntime( 3687): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:50:29.354 I/AndroidRuntime( 3687): Using default boot image
+12-03 06:50:29.354 I/AndroidRuntime( 3687): Leaving lock profiling enabled
+12-03 06:50:29.565 D/AndroidRuntime( 3687): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:50:29.608 I/CorsairMod( 2509): reaver flagship life=1878545/2370000 combat=true ramp=75% drained=74131 healed=51 plates=0
+12-03 06:50:29.608 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=72% bonus=19.4% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:30.637 I/CorsairMod( 2509): reaver flagship life=1791141/2370000 combat=true ramp=85% drained=87460 healed=57 plates=0
+12-03 06:50:30.637 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=82% bonus=21.5% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:30.886 D/AndroidRuntime( 3687): Shutting down VM
+12-03 06:50:31.680 I/CorsairMod( 2509): reaver flagship life=1738278/2370000 combat=true ramp=91% drained=52874 healed=11 plates=0
+12-03 06:50:31.680 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=88% bonus=22.7% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:32.460 D/AndroidRuntime( 3712): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:50:32.473 I/AndroidRuntime( 3712): Using default boot image
+12-03 06:50:32.473 I/AndroidRuntime( 3712): Leaving lock profiling enabled
+12-03 06:50:32.675 I/CorsairMod( 2509): reaver flagship life=1648700/2370000 combat=true ramp=100% drained=89539 healed=72 plates=0
+12-03 06:50:32.675 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=98% bonus=24.6% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:33.068 D/AndroidRuntime( 3712): Calling main entry com.android.commands.uiautomator.Launcher
+12-03 06:50:33.680 I/CorsairMod( 2509): reaver flagship life=1557159/2370000 combat=true ramp=100% drained=91577 healed=36 plates=0
+12-03 06:50:33.680 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:34.299 D/AndroidRuntime( 3712): Shutting down VM
+12-03 06:50:34.685 I/CorsairMod( 2509): reaver flagship life=1463567/2370000 combat=true ramp=100% drained=93662 healed=71 plates=0
+12-03 06:50:34.686 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:35.189 D/AndroidRuntime( 3734): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:50:35.191 I/AndroidRuntime( 3734): Using default boot image
+12-03 06:50:35.191 I/AndroidRuntime( 3734): Leaving lock profiling enabled
+12-03 06:50:35.389 D/AndroidRuntime( 3734): Calling main entry com.android.commands.input.Input
+12-03 06:50:35.430 D/AndroidRuntime( 3734): Shutting down VM
+12-03 06:50:35.684 I/CorsairMod( 2509): reaver flagship life=1368444/2370000 combat=true ramp=100% drained=95179 healed=56 plates=0
+12-03 06:50:35.684 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:36.695 I/CorsairMod( 2509): reaver flagship life=1275785/2370000 combat=true ramp=100% drained=92714 healed=56 plates=0
+12-03 06:50:36.695 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:37.707 I/CorsairMod( 2509): reaver flagship life=1187018/2370000 combat=true ramp=100% drained=88828 healed=61 plates=0
+12-03 06:50:37.707 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:38.698 I/CorsairMod( 2509): reaver flagship life=1105745/2370000 combat=true ramp=100% drained=81338 healed=66 plates=0
+12-03 06:50:38.699 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:39.727 I/CorsairMod( 2509): reaver flagship life=1008928/2370000 combat=true ramp=100% drained=96886 healed=69 plates=0
+12-03 06:50:39.727 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:40.731 I/CorsairMod( 2509): reaver flagship life=912865/2370000 combat=true ramp=100% drained=96127 healed=64 plates=0
+12-03 06:50:40.731 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:41.781 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=83434 healed=69 plates=0
+12-03 06:50:41.781 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:42.891 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=0
+12-03 06:50:42.891 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:43.901 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+12-03 06:50:43.901 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:45.021 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+12-03 06:50:45.021 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:46.044 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=0
+12-03 06:50:46.044 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:47.076 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=0
+12-03 06:50:47.076 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:48.068 I/CorsairMod( 2509): reaver flagship life=829461/2370000 combat=true ramp=100% drained=67 healed=99 plates=0
+12-03 06:50:48.068 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:49.069 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=4 healed=43 plates=0
+12-03 06:50:49.069 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:50.073 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=47 healed=46 plates=0
+12-03 06:50:50.073 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:51.128 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=33 healed=33 plates=0
+12-03 06:50:51.128 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:52.147 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=80 healed=80 plates=0
+12-03 06:50:52.147 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:53.210 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=44 healed=43 plates=0
+12-03 06:50:53.211 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:54.161 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+12-03 06:50:54.162 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:55.172 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=0
+12-03 06:50:55.172 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:56.218 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=67 healed=66 plates=0
+12-03 06:50:56.218 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:57.228 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=0
+12-03 06:50:57.228 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:58.372 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=64 healed=64 plates=0
+12-03 06:50:58.372 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:50:59.404 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=79 healed=79 plates=0
+12-03 06:50:59.404 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:00.684 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=69 healed=69 plates=0
+12-03 06:51:00.686 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:01.681 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=94 healed=94 plates=0
+12-03 06:51:01.681 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:02.692 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=59 healed=59 plates=0
+12-03 06:51:02.692 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:03.693 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=49 healed=61 plates=0
+12-03 06:51:03.693 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:04.715 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=79 healed=79 plates=0
+12-03 06:51:04.715 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:05.705 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=60 healed=60 plates=0
+12-03 06:51:05.706 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:06.714 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=52 healed=52 plates=0
+12-03 06:51:06.714 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:06.747 D/AndroidRuntime( 3797): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:51:06.772 I/AndroidRuntime( 3797): Using default boot image
+12-03 06:51:06.772 I/AndroidRuntime( 3797): Leaving lock profiling enabled
+12-03 06:51:07.170 D/AndroidRuntime( 3797): Calling main entry com.android.commands.input.Input
+12-03 06:51:07.212 D/AndroidRuntime( 3797): Shutting down VM
+12-03 06:51:07.243 I/AndroidRuntime( 3797): NOTE: attach of thread 'Binder:3797_2' failed
+12-03 06:51:07.733 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=33 healed=33 plates=0
+12-03 06:51:07.733 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:08.754 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+12-03 06:51:08.754 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:09.760 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=0
+12-03 06:51:09.760 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:10.791 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=77 healed=77 plates=0
+12-03 06:51:10.791 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:12.056 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+12-03 06:51:12.056 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:13.047 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=69 healed=69 plates=1
+12-03 06:51:13.047 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=2122 healed=188 hits=7 npcReavers=1 npcInCombat=1 plates=1
+12-03 06:51:14.047 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=49 healed=49 plates=1
+12-03 06:51:14.047 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:15.084 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=60 healed=59 plates=1
+12-03 06:51:15.084 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:16.138 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=1
+12-03 06:51:16.138 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:17.145 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=67 healed=66 plates=1
+12-03 06:51:17.145 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:18.149 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=64 healed=64 plates=1
+12-03 06:51:18.149 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:19.172 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=66 healed=66 plates=1
+12-03 06:51:19.172 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:20.249 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=41 healed=41 plates=1
+12-03 06:51:20.249 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:21.265 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=1
+12-03 06:51:21.265 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:22.312 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=1
+12-03 06:51:22.312 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=753/3750 drained=0 dealt=8 healed=3 hits=1 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:23.429 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=24 healed=24 plates=1
+12-03 06:51:23.429 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=784/3750 drained=0 dealt=2426 healed=188 hits=8 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:24.433 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=33 healed=33 plates=1
+12-03 06:51:24.433 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=5458 healed=230 hits=18 npcReavers=1 npcInCombat=1 plates=1
+12-03 06:51:25.705 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=31 healed=31 plates=1
+12-03 06:51:25.705 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=1213 healed=161 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:26.707 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=64 healed=63 plates=1
+12-03 06:51:26.707 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:27.708 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=1
+12-03 06:51:27.708 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:28.748 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=36 healed=36 plates=1
+12-03 06:51:28.748 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:29.756 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=69 healed=69 plates=1
+12-03 06:51:29.756 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:30.756 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=46 healed=46 plates=1
+12-03 06:51:30.756 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:31.767 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=67 healed=66 plates=1
+12-03 06:51:31.767 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:32.785 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=92 healed=92 plates=1
+12-03 06:51:32.785 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:33.793 I/CorsairMod( 2509): reaver flagship life=829388/2370000 combat=true ramp=100% drained=82 healed=94 plates=1
+12-03 06:51:33.793 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:34.868 I/CorsairMod( 2509): reaver flagship life=829424/2370000 combat=true ramp=100% drained=0 healed=36 plates=1
+12-03 06:51:34.891 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=840/3750 drained=0 dealt=1213 healed=154 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:35.833 I/CorsairMod( 2509): reaver flagship life=829470/2370000 combat=true ramp=100% drained=0 healed=46 plates=1
+12-03 06:51:35.833 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:36.909 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=37 healed=67 plates=1
+12-03 06:51:36.909 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:37.910 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=44 healed=43 plates=1
+12-03 06:51:37.910 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:38.909 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=1
+12-03 06:51:38.909 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:39.927 I/CorsairMod( 2509): reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=1
+12-03 06:51:39.927 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=894/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:41.034 I/CorsairMod( 2509): reaver flagship life=826423/2370000 combat=true ramp=100% drained=80 healed=91 plates=1
+12-03 06:51:41.034 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=816/3750 drained=0 dealt=3639 healed=162 hits=12 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:41.989 I/CorsairMod( 2509): reaver flagship life=824279/2370000 combat=true ramp=100% drained=0 healed=56 plates=1
+12-03 06:51:41.989 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=2426 healed=170 hits=8 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:43.105 I/CorsairMod( 2509): reaver flagship life=824305/2370000 combat=true ramp=100% drained=0 healed=26 plates=1
+12-03 06:51:43.105 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:44.111 I/CorsairMod( 2509): reaver flagship life=824372/2370000 combat=true ramp=100% drained=0 healed=66 plates=1
+12-03 06:51:44.111 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:45.125 I/CorsairMod( 2509): reaver flagship life=824022/2370000 combat=true ramp=100% drained=0 healed=79 plates=1
+12-03 06:51:45.125 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:46.138 I/CorsairMod( 2509): reaver flagship life=824064/2370000 combat=true ramp=100% drained=0 healed=41 plates=1
+12-03 06:51:46.138 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:47.156 I/CorsairMod( 2509): reaver flagship life=824102/2370000 combat=true ramp=100% drained=0 healed=38 plates=1
+12-03 06:51:47.156 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:48.179 I/CorsairMod( 2509): reaver flagship life=824179/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+12-03 06:51:48.179 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:49.182 I/CorsairMod( 2509): reaver flagship life=824240/2370000 combat=true ramp=100% drained=0 healed=61 plates=1
+12-03 06:51:49.182 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:50.191 I/CorsairMod( 2509): reaver flagship life=824302/2370000 combat=true ramp=100% drained=0 healed=61 plates=1
+12-03 06:51:50.191 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:51.201 I/CorsairMod( 2509): reaver flagship life=824380/2370000 combat=true ramp=100% drained=0 healed=78 plates=1
+12-03 06:51:51.201 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:52.220 I/CorsairMod( 2509): reaver flagship life=824437/2370000 combat=true ramp=100% drained=0 healed=56 plates=1
+12-03 06:51:52.221 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:53.287 I/CorsairMod( 2509): reaver flagship life=824506/2370000 combat=true ramp=100% drained=0 healed=69 plates=1
+12-03 06:51:53.288 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:54.290 I/CorsairMod( 2509): reaver flagship life=824588/2370000 combat=true ramp=100% drained=0 healed=82 plates=1
+12-03 06:51:54.290 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:55.296 I/CorsairMod( 2509): reaver flagship life=824654/2370000 combat=true ramp=100% drained=0 healed=66 plates=1
+12-03 06:51:55.297 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:56.305 I/CorsairMod( 2509): reaver flagship life=824726/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+12-03 06:51:56.305 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:57.329 I/CorsairMod( 2509): reaver flagship life=824552/2370000 combat=true ramp=100% drained=0 healed=48 plates=1
+12-03 06:51:57.329 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=916/3750 drained=0 dealt=3639 healed=188 hits=12 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:51:58.343 I/CorsairMod( 2509): reaver flagship life=820545/2370000 combat=true ramp=100% drained=0 healed=48 plates=1
+12-03 06:51:58.343 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=4245 healed=147 hits=14 npcReavers=1 npcInCombat=1 plates=1
+12-03 06:51:59.363 I/CorsairMod( 2509): reaver flagship life=814828/2370000 combat=true ramp=100% drained=0 healed=34 plates=1
+12-03 06:51:59.364 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=795/3750 drained=0 dealt=6064 healed=238 hits=20 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:00.365 I/CorsairMod( 2509): reaver flagship life=813876/2370000 combat=true ramp=100% drained=0 healed=39 plates=1
+12-03 06:52:00.365 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=1213 healed=164 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:01.395 I/CorsairMod( 2509): reaver flagship life=813901/2370000 combat=true ramp=100% drained=0 healed=26 plates=1
+12-03 06:52:01.396 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:02.410 I/CorsairMod( 2509): reaver flagship life=813976/2370000 combat=true ramp=100% drained=0 healed=74 plates=1
+12-03 06:52:02.411 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:03.483 I/CorsairMod( 2509): reaver flagship life=813999/2370000 combat=true ramp=100% drained=0 healed=23 plates=1
+12-03 06:52:03.483 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:04.499 I/CorsairMod( 2509): reaver flagship life=814071/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+12-03 06:52:04.500 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:05.517 I/CorsairMod( 2509): reaver flagship life=814137/2370000 combat=true ramp=100% drained=0 healed=66 plates=1
+12-03 06:52:05.517 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:06.520 I/CorsairMod( 2509): reaver flagship life=814234/2370000 combat=true ramp=100% drained=0 healed=96 plates=1
+12-03 06:52:06.520 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:07.541 I/CorsairMod( 2509): reaver flagship life=814307/2370000 combat=true ramp=100% drained=0 healed=73 plates=1
+12-03 06:52:07.542 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:08.533 I/CorsairMod( 2509): reaver flagship life=814366/2370000 combat=true ramp=100% drained=0 healed=59 plates=1
+12-03 06:52:08.533 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=883/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:09.653 I/CorsairMod( 2509): reaver flagship life=814407/2370000 combat=true ramp=100% drained=0 healed=41 plates=1
+12-03 06:52:09.654 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:10.752 I/CorsairMod( 2509): reaver flagship life=814487/2370000 combat=true ramp=100% drained=0 healed=79 plates=1
+12-03 06:52:10.753 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:11.742 I/CorsairMod( 2509): reaver flagship life=814561/2370000 combat=true ramp=100% drained=0 healed=74 plates=1
+12-03 06:52:11.742 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:12.803 I/CorsairMod( 2509): reaver flagship life=814638/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+12-03 06:52:12.805 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:13.820 I/CorsairMod( 2509): reaver flagship life=814715/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+12-03 06:52:13.820 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:14.827 I/CorsairMod( 2509): reaver flagship life=814787/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+12-03 06:52:14.828 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:15.828 I/CorsairMod( 2509): reaver flagship life=814860/2370000 combat=true ramp=100% drained=0 healed=72 plates=1
+12-03 06:52:15.828 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=606 healed=200 hits=2 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:17.000 I/CorsairMod( 2509): reaver flagship life=812050/2370000 combat=true ramp=100% drained=0 healed=52 plates=1
+12-03 06:52:17.000 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=784/3750 drained=0 dealt=5458 healed=230 hits=18 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:18.003 I/CorsairMod( 2509): reaver flagship life=809924/2370000 combat=true ramp=100% drained=0 healed=50 plates=1
+12-03 06:52:18.003 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=2426 healed=165 hits=8 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:19.011 I/CorsairMod( 2509): reaver flagship life=809963/2370000 combat=true ramp=100% drained=0 healed=38 plates=1
+12-03 06:52:19.011 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:20.062 I/CorsairMod( 2509): reaver flagship life=810034/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+12-03 06:52:20.062 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:21.119 I/CorsairMod( 2509): reaver flagship life=810078/2370000 combat=true ramp=100% drained=0 healed=43 plates=1
+12-03 06:52:21.119 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:22.184 I/CorsairMod( 2509): reaver flagship life=810155/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+12-03 06:52:22.184 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:23.172 I/CorsairMod( 2509): reaver flagship life=810232/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+12-03 06:52:23.172 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:24.204 I/CorsairMod( 2509): reaver flagship life=810288/2370000 combat=true ramp=100% drained=0 healed=56 plates=1
+12-03 06:52:24.204 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:25.249 I/CorsairMod( 2509): reaver flagship life=810339/2370000 combat=true ramp=100% drained=0 healed=51 plates=1
+12-03 06:52:25.249 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:26.249 I/CorsairMod( 2509): reaver flagship life=810411/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+12-03 06:52:26.249 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:27.316 I/CorsairMod( 2509): reaver flagship life=810498/2370000 combat=true ramp=100% drained=0 healed=87 plates=1
+12-03 06:52:27.316 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:28.301 I/CorsairMod( 2509): reaver flagship life=810580/2370000 combat=true ramp=100% drained=0 healed=82 plates=1
+12-03 06:52:28.301 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:29.324 I/CorsairMod( 2509): reaver flagship life=810650/2370000 combat=true ramp=100% drained=0 healed=70 plates=1
+12-03 06:52:29.324 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:29.756 D/AndroidRuntime( 4219): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:29.778 I/AndroidRuntime( 4219): Using default boot image
+12-03 06:52:29.778 I/AndroidRuntime( 4219): Leaving lock profiling enabled
+12-03 06:52:30.500 I/CorsairMod( 2509): reaver flagship life=810693/2370000 combat=true ramp=100% drained=0 healed=43 plates=1
+12-03 06:52:30.501 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:30.793 D/AndroidRuntime( 4219): Calling main entry com.android.commands.input.Input
+12-03 06:52:30.837 D/AndroidRuntime( 4219): Shutting down VM
+12-03 06:52:31.491 I/CorsairMod( 2509): reaver flagship life=810780/2370000 combat=true ramp=100% drained=0 healed=87 plates=1
+12-03 06:52:31.491 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:32.508 I/CorsairMod( 2509): reaver flagship life=810855/2370000 combat=true ramp=100% drained=0 healed=75 plates=1
+12-03 06:52:32.508 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:32.606 D/AndroidRuntime( 4243): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:32.614 I/AndroidRuntime( 4243): Using default boot image
+12-03 06:52:32.614 I/AndroidRuntime( 4243): Leaving lock profiling enabled
+12-03 06:52:32.879 D/AndroidRuntime( 4243): Calling main entry com.android.commands.input.Input
+12-03 06:52:32.935 D/AndroidRuntime( 4243): Shutting down VM
+12-03 06:52:33.515 I/CorsairMod( 2509): reaver flagship life=810905/2370000 combat=true ramp=100% drained=0 healed=50 plates=1
+12-03 06:52:33.515 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:34.107 D/AndroidRuntime( 4262): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:34.112 I/AndroidRuntime( 4262): Using default boot image
+12-03 06:52:34.112 I/AndroidRuntime( 4262): Leaving lock profiling enabled
+12-03 06:52:34.305 D/AndroidRuntime( 4262): Calling main entry com.android.commands.input.Input
+12-03 06:52:34.418 D/AndroidRuntime( 4262): Shutting down VM
+12-03 06:52:34.528 I/CorsairMod( 2509): reaver flagship life=810968/2370000 combat=true ramp=100% drained=0 healed=62 plates=1
+12-03 06:52:34.528 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=830/3750 drained=0 dealt=2426 healed=188 hits=8 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:35.685 I/CorsairMod( 2509): reaver flagship life=810993/2370000 combat=true ramp=100% drained=0 healed=26 plates=1
+12-03 06:52:35.690 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:36.223 D/AndroidRuntime( 4284): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:36.233 I/AndroidRuntime( 4284): Using default boot image
+12-03 06:52:36.233 I/AndroidRuntime( 4284): Leaving lock profiling enabled
+12-03 06:52:36.598 I/CorsairMod( 2509): reaver flagship life=811080/2370000 combat=true ramp=100% drained=0 healed=86 plates=1
+12-03 06:52:36.598 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:36.878 D/AndroidRuntime( 4284): Calling main entry com.android.commands.input.Input
+12-03 06:52:36.948 D/AndroidRuntime( 4284): Shutting down VM
+12-03 06:52:37.610 I/CorsairMod( 2509): reaver flagship life=811164/2370000 combat=true ramp=100% drained=0 healed=84 plates=1
+12-03 06:52:37.610 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:38.367 D/AndroidRuntime( 4306): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:38.407 I/AndroidRuntime( 4306): Using default boot image
+12-03 06:52:38.407 I/AndroidRuntime( 4306): Leaving lock profiling enabled
+12-03 06:52:38.637 I/CorsairMod( 2509): reaver flagship life=811251/2370000 combat=true ramp=100% drained=0 healed=87 plates=1
+12-03 06:52:38.637 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:38.779 D/AndroidRuntime( 4306): Calling main entry com.android.commands.input.Input
+12-03 06:52:38.833 D/AndroidRuntime( 4306): Shutting down VM
+12-03 06:52:39.670 I/CorsairMod( 2509): reaver flagship life=811317/2370000 combat=true ramp=100% drained=0 healed=65 plates=1
+12-03 06:52:39.670 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:39.925 D/AndroidRuntime( 4324): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:39.926 I/AndroidRuntime( 4324): Using default boot image
+12-03 06:52:39.926 I/AndroidRuntime( 4324): Leaving lock profiling enabled
+12-03 06:52:40.096 D/AndroidRuntime( 4324): Calling main entry com.android.commands.input.Input
+12-03 06:52:40.143 D/AndroidRuntime( 4324): Shutting down VM
+12-03 06:52:40.671 I/CorsairMod( 2509): reaver flagship life=811386/2370000 combat=true ramp=100% drained=0 healed=69 plates=1
+12-03 06:52:40.671 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:41.373 D/AndroidRuntime( 4340): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-03 06:52:41.375 I/AndroidRuntime( 4340): Using default boot image
+12-03 06:52:41.375 I/AndroidRuntime( 4340): Leaving lock profiling enabled
+12-03 06:52:41.587 D/AndroidRuntime( 4340): Calling main entry com.android.commands.input.Input
+12-03 06:52:41.639 D/AndroidRuntime( 4340): Shutting down VM
+12-03 06:52:41.680 I/CorsairMod( 2509): reaver flagship life=811448/2370000 combat=true ramp=100% drained=0 healed=61 plates=1
+12-03 06:52:41.680 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:42.816 I/CorsairMod( 2509): reaver flagship life=811499/2370000 combat=true ramp=100% drained=0 healed=51 plates=1
+12-03 06:52:42.817 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:43.773 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:44.783 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:45.790 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=766/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:46.808 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=781/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+12-03 06:52:47.813 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=796/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:48.823 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=811/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:49.829 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=827/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:50.851 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=842/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:51.861 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=857/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:52.875 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=871/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:53.901 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=886/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:54.905 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=902/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+12-03 06:52:55.909 I/CorsairMod( 2509): reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=917/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0

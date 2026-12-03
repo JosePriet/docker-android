@@ -1,0 +1,324 @@
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2370000/2370000 combat=false ramp=0% drained=0 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=0 npcInCombat=0 plates=0
+reaver flagship life=2360871/2370000 combat=true ramp=2% drained=9129 healed=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=3750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2348401/2370000 combat=true ramp=4% drained=12472 healed=2 plates=0
+reaver me=true stage=5 big=true combat=true ramp=1% bonus=5.3% life=3741/3750 drained=10 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2342605/2370000 combat=true ramp=6% drained=5799 healed=2 plates=0
+reaver me=true stage=5 big=true combat=true ramp=3% bonus=5.5% life=3734/3750 drained=9 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2335887/2370000 combat=true ramp=7% drained=6725 healed=7 plates=0
+reaver me=true stage=5 big=true combat=true ramp=4% bonus=5.8% life=3712/3750 drained=10 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2319096/2370000 combat=true ramp=10% drained=16808 healed=17 plates=0
+reaver me=true stage=5 big=true combat=true ramp=7% bonus=6.4% life=3545/3750 drained=26 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2282323/2370000 combat=true ramp=17% drained=36813 healed=39 plates=0
+reaver me=true stage=5 big=true combat=true ramp=14% bonus=7.8% life=3163/3750 drained=57 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2265622/2370000 combat=true ramp=20% drained=16724 healed=22 plates=0
+reaver me=true stage=5 big=true combat=true ramp=17% bonus=8.4% life=2953/3750 drained=26 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2218270/2370000 combat=true ramp=28% drained=47411 healed=58 plates=0
+reaver me=true stage=5 big=true combat=true ramp=25% bonus=10.0% life=2386/3750 drained=73 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1
+reaver flagship life=2191757/2370000 combat=true ramp=32% drained=26541 healed=27 plates=0
+reaver me=true stage=5 big=true combat=true ramp=29% bonus=10.8% life=2119/3750 drained=41 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=2126528/2370000 combat=true ramp=42% drained=65296 healed=66 plates=0
+reaver me=true stage=5 big=true combat=true ramp=39% bonus=12.9% life=1460/3750 drained=101 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1
+reaver flagship life=2060493/2370000 combat=true ramp=52% drained=66127 healed=91 plates=0
+reaver me=true stage=5 big=true combat=true ramp=49% bonus=14.7% life=751/3750 drained=6 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=1
+reaver flagship life=2030716/2370000 combat=true ramp=56% drained=29790 healed=12 plates=0
+reaver me=true stage=5 big=true combat=true ramp=53% bonus=15.6% life=754/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1952626/2370000 combat=true ramp=66% drained=78176 healed=85 plates=0
+reaver me=true stage=5 big=true combat=true ramp=63% bonus=17.6% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1878545/2370000 combat=true ramp=75% drained=74131 healed=51 plates=0
+reaver me=true stage=5 big=true combat=true ramp=72% bonus=19.4% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1791141/2370000 combat=true ramp=85% drained=87460 healed=57 plates=0
+reaver me=true stage=5 big=true combat=true ramp=82% bonus=21.5% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1738278/2370000 combat=true ramp=91% drained=52874 healed=11 plates=0
+reaver me=true stage=5 big=true combat=true ramp=88% bonus=22.7% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1648700/2370000 combat=true ramp=100% drained=89539 healed=72 plates=0
+reaver me=true stage=5 big=true combat=true ramp=98% bonus=24.6% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1557159/2370000 combat=true ramp=100% drained=91577 healed=36 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1463567/2370000 combat=true ramp=100% drained=93662 healed=71 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1368444/2370000 combat=true ramp=100% drained=95179 healed=56 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1275785/2370000 combat=true ramp=100% drained=92714 healed=56 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1187018/2370000 combat=true ramp=100% drained=88828 healed=61 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1105745/2370000 combat=true ramp=100% drained=81338 healed=66 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=1008928/2370000 combat=true ramp=100% drained=96886 healed=69 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=912865/2370000 combat=true ramp=100% drained=96127 healed=64 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=83434 healed=69 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829461/2370000 combat=true ramp=100% drained=67 healed=99 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=4 healed=43 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=47 healed=46 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=33 healed=33 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=80 healed=80 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=44 healed=43 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=67 healed=66 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=64 healed=64 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=79 healed=79 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=69 healed=69 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=94 healed=94 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=59 healed=59 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=49 healed=61 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=79 healed=79 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=60 healed=60 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=52 healed=52 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=33 healed=33 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=77 healed=77 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=54 healed=54 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=69 healed=69 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=2122 healed=188 hits=7 npcReavers=1 npcInCombat=1 plates=1
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=49 healed=49 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=60 healed=59 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=67 healed=66 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=64 healed=64 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=66 healed=66 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=41 healed=41 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=82 healed=82 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=753/3750 drained=0 dealt=8 healed=3 hits=1 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=24 healed=24 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=784/3750 drained=0 dealt=2426 healed=188 hits=8 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=33 healed=33 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=5458 healed=230 hits=18 npcReavers=1 npcInCombat=1 plates=1
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=31 healed=31 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=1213 healed=161 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=64 healed=63 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=36 healed=36 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=69 healed=69 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=46 healed=46 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=67 healed=66 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=92 healed=92 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829388/2370000 combat=true ramp=100% drained=82 healed=94 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829424/2370000 combat=true ramp=100% drained=0 healed=36 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=840/3750 drained=0 dealt=1213 healed=154 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829470/2370000 combat=true ramp=100% drained=0 healed=46 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=37 healed=67 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=44 healed=43 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=72 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=829500/2370000 combat=true ramp=100% drained=62 healed=61 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=894/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=826423/2370000 combat=true ramp=100% drained=80 healed=91 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=816/3750 drained=0 dealt=3639 healed=162 hits=12 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824279/2370000 combat=true ramp=100% drained=0 healed=56 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=2426 healed=170 hits=8 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824305/2370000 combat=true ramp=100% drained=0 healed=26 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824372/2370000 combat=true ramp=100% drained=0 healed=66 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824022/2370000 combat=true ramp=100% drained=0 healed=79 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824064/2370000 combat=true ramp=100% drained=0 healed=41 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824102/2370000 combat=true ramp=100% drained=0 healed=38 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824179/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824240/2370000 combat=true ramp=100% drained=0 healed=61 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824302/2370000 combat=true ramp=100% drained=0 healed=61 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824380/2370000 combat=true ramp=100% drained=0 healed=78 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824437/2370000 combat=true ramp=100% drained=0 healed=56 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824506/2370000 combat=true ramp=100% drained=0 healed=69 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824588/2370000 combat=true ramp=100% drained=0 healed=82 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824654/2370000 combat=true ramp=100% drained=0 healed=66 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824726/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=824552/2370000 combat=true ramp=100% drained=0 healed=48 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=916/3750 drained=0 dealt=3639 healed=188 hits=12 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=820545/2370000 combat=true ramp=100% drained=0 healed=48 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=4245 healed=147 hits=14 npcReavers=1 npcInCombat=1 plates=1
+reaver flagship life=814828/2370000 combat=true ramp=100% drained=0 healed=34 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=795/3750 drained=0 dealt=6064 healed=238 hits=20 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=813876/2370000 combat=true ramp=100% drained=0 healed=39 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=1213 healed=164 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=813901/2370000 combat=true ramp=100% drained=0 healed=26 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=813976/2370000 combat=true ramp=100% drained=0 healed=74 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=813999/2370000 combat=true ramp=100% drained=0 healed=23 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814071/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814137/2370000 combat=true ramp=100% drained=0 healed=66 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814234/2370000 combat=true ramp=100% drained=0 healed=96 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814307/2370000 combat=true ramp=100% drained=0 healed=73 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814366/2370000 combat=true ramp=100% drained=0 healed=59 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=883/3750 drained=0 dealt=1213 healed=188 hits=4 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814407/2370000 combat=true ramp=100% drained=0 healed=41 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=752/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814487/2370000 combat=true ramp=100% drained=0 healed=79 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814561/2370000 combat=true ramp=100% drained=0 healed=74 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814638/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814715/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814787/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=814860/2370000 combat=true ramp=100% drained=0 healed=72 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=606 healed=200 hits=2 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=812050/2370000 combat=true ramp=100% drained=0 healed=52 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=784/3750 drained=0 dealt=5458 healed=230 hits=18 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=809924/2370000 combat=true ramp=100% drained=0 healed=50 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=2426 healed=165 hits=8 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=809963/2370000 combat=true ramp=100% drained=0 healed=38 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810034/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810078/2370000 combat=true ramp=100% drained=0 healed=43 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810155/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810232/2370000 combat=true ramp=100% drained=0 healed=77 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810288/2370000 combat=true ramp=100% drained=0 healed=56 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810339/2370000 combat=true ramp=100% drained=0 healed=51 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810411/2370000 combat=true ramp=100% drained=0 healed=71 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810498/2370000 combat=true ramp=100% drained=0 healed=87 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810580/2370000 combat=true ramp=100% drained=0 healed=82 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810650/2370000 combat=true ramp=100% drained=0 healed=70 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810693/2370000 combat=true ramp=100% drained=0 healed=43 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810780/2370000 combat=true ramp=100% drained=0 healed=87 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810855/2370000 combat=true ramp=100% drained=0 healed=75 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810905/2370000 combat=true ramp=100% drained=0 healed=50 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810968/2370000 combat=true ramp=100% drained=0 healed=62 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=830/3750 drained=0 dealt=2426 healed=188 hits=8 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=810993/2370000 combat=true ramp=100% drained=0 healed=26 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811080/2370000 combat=true ramp=100% drained=0 healed=86 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811164/2370000 combat=true ramp=100% drained=0 healed=84 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811251/2370000 combat=true ramp=100% drained=0 healed=87 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811317/2370000 combat=true ramp=100% drained=0 healed=65 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811386/2370000 combat=true ramp=100% drained=0 healed=69 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811448/2370000 combat=true ramp=100% drained=0 healed=61 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver flagship life=811499/2370000 combat=true ramp=100% drained=0 healed=51 plates=1
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=750/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=751/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=766/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=781/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=1 plates=0
+reaver me=true stage=5 big=true combat=true ramp=100% bonus=25.0% life=796/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=811/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=827/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=842/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=857/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=871/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=886/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=902/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
+reaver me=true stage=5 big=true combat=false ramp=0% bonus=0.0% life=917/3750 drained=0 dealt=0 healed=0 hits=0 npcReavers=1 npcInCombat=0 plates=0
