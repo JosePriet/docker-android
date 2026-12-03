@@ -740,6 +740,8 @@ public class ModV35 {
         try {
             if (e instanceof ModFleet.Fighter || e instanceof ModFleet.Raider || e instanceof ModFleet.Gunship || e instanceof ModFleet.Cruiser
                 || e instanceof ModFleet.Skirmisher || e instanceof ModFleet.BeamShip || e instanceof ModFleet.Mothership) {
+                int kc = ModElite.keptClass(e);   // v62: resized police hulls keep their class
+                if (kc >= 0) return kc;
                 int oc = ModFleet.classOfName(e.specificName);   // v43a-3: Reaver Warlord BC / Dreadnought BS
                 if (oc >= 0) return oc;
                 float sz = e.getPhysicDimension().x / 0.7f;

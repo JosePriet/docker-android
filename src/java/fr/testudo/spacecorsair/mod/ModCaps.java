@@ -179,6 +179,7 @@ public final class ModCaps {
         ModSector.tick(ps, j);
         ModPolice.tick(ps, j);   // v42 police escalation
         ModCcef.tick(ps, j);   // CCEF hunt (owner 2026-11-22)
+        ModElite.tick(ps, j);   // v62 elite police / CCEF Sentry abilities
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures
         ModLance.tick(ps, j);   // v43a-17 Phoenix Lance heat, burn, sweep

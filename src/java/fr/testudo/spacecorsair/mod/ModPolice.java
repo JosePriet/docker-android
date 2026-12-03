@@ -662,6 +662,7 @@ public class ModPolice {
         if (top == CAPITAL && "spartan".equals(ModCapitals.FACTIONS[fi].key)) cls = SPARTAN_CAPITAL_WAVE;   // owner 23:10: 2 Monoliths before the titan
         int n = room(active.size(), cls.length);
         int made = 0;
+        ArrayList<Ennemis> madeNow = new ArrayList<Ennemis>();
         for (int k = 0; k < n; k++) {
             Ennemis e = build(fi, cls[k], lv);
             if (e == null) continue;
@@ -671,6 +672,7 @@ public class ModPolice {
             e.initChasePlayer();
             active.add(e);
             boosted.add(e);
+            madeNow.add(e);
             made++;
         }
         if (made > 0) lastTop = top;   // v42 fix: an empty wave (cap full / art loading) does not climb a class
@@ -678,6 +680,7 @@ public class ModPolice {
         if (made > 0) {
             Mod.floatText(ps, ModLang.tr("POLICE WAVE: ") + className(top), 0.35f, 0.6f, 1.0f);
             ModSound.play("warp_in", 0.7f, 1.0f, 1500);
+            ModElite.policeWave(ps, madeNow);   // v62: ELITE PURSUIT banner + siren
         }
     }
 
@@ -739,6 +742,8 @@ public class ModPolice {
     static Ennemis build(int fi, int cls, int lv, boolean ccef) {
         ModPoliceData.Hull h = ModPoliceData.randomHull(fi, cls);
         if (h == null) return null;
+        float sm = ModElite.sizeMult(cls, ccef);   // v62 (owner 2026-12-02): bigger police frigates / destroyers, CCEF bigger still
+        if (sm != 1f) h = new ModPoliceData.Hull(h.art, cls, Math.round(h.size * sm));
         Drawable d = ModPoliceData.drawable(h);
         if (d != null && ccef) d = ModCcef.livery(h.art, h.size, d);
         if (d == null) return null;
@@ -748,10 +753,10 @@ public class ModPolice {
         EnnemisSpec[] t;
         ModV34.want(lv);
         switch (h.ai) {
-            case ModFleet.BASIC: { t = EnnemisSpecByLevel.BasciEnnemisSpec; ModFleet.Fighter f = new ModFleet.Fighter(); f.d = d; f.phys = phys; f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
-            case ModFleet.DEFENSOR: { t = EnnemisSpecByLevel.defensorSpec; ModFleet.Gunship f = new ModFleet.Gunship(); f.d = d; f.phys = phys; f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
-            case ModFleet.FRELON: { t = EnnemisSpecByLevel.FrelonSpec; ModFleet.Raider f = new ModFleet.Raider(); f.d = d; f.phys = phys; f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
-            default: { t = EnnemisSpecByLevel.albatrosSpec; ModFleet.Cruiser f = new ModFleet.Cruiser(); f.d = d; f.phys = phys; f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
+            case ModFleet.BASIC: { t = EnnemisSpecByLevel.BasciEnnemisSpec; ModFleet.Fighter f = new ModFleet.Fighter(); f.d = d; f.phys = phys; if (sm != 1f) ModElite.keepClass(f, cls); f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
+            case ModFleet.DEFENSOR: { t = EnnemisSpecByLevel.defensorSpec; ModFleet.Gunship f = new ModFleet.Gunship(); f.d = d; f.phys = phys; if (sm != 1f) ModElite.keepClass(f, cls); f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
+            case ModFleet.FRELON: { t = EnnemisSpecByLevel.FrelonSpec; ModFleet.Raider f = new ModFleet.Raider(); f.d = d; f.phys = phys; if (sm != 1f) ModElite.keepClass(f, cls); f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
+            default: { t = EnnemisSpecByLevel.albatrosSpec; ModFleet.Cruiser f = new ModFleet.Cruiser(); f.d = d; f.phys = phys; if (sm != 1f) ModElite.keepClass(f, cls); f.initLevelConfig(row(t, lv), idx(t, lv)); e = f; break; }
         }
         float base = ModV34.baseHull(idx(t, lv));
         if (base > 0) e.maxLife = hull(base, cls, e.getLevel());
@@ -784,6 +789,7 @@ public class ModPolice {
         if (e.lifeBar != null) e.lifeBar.setValue(100.0f);
         police.put(e, new long[] {cls, cls == FRIGATE ? MISSILE_MS / 2 : MISSILE_MS_BIG, 0});
         factionOf.put(e, fi);   // v43a-9
+        ModElite.built(e, h.art, ccef);   // v62: Spartan Sentry abilities (police s5 / CCEF)
         if (ccef) return e;   // CCEF: cyan lights (ModCcef.lights), no faction aura or Monolith effect
         if (!ModPoliceTitan.council(ModCapitals.FACTIONS[fi].key)) lightBar.put(e, (float) h.size);
         ModPoliceAura.put(e, h.art, fi, h.size);   // v43: animated faction aura
@@ -795,6 +801,7 @@ public class ModPolice {
     /** v43: a dead / removed police hull (pooled, reused later) drops its lights and aura. */
     private static void unvisual(Element e) {
         factionOf.remove(e);   // v43a-9
+        ModElite.forget(e);   // v62
         lightBar.remove(e);
         monoAura.remove(e);
         policeMono.remove(e);
@@ -802,6 +809,7 @@ public class ModPolice {
     }
 
     private static void visualsClear() {
+        ModElite.clear();   // v62
         lightBar.clear();
         monoAura.clear();
         policeMono.clear();
@@ -817,6 +825,7 @@ public class ModPolice {
 
     /** Hook (ModLive.draw, before the hull): the police Monolith's s5 aura in police white/blue. */
     static void under(Element e) {
+        ModElite.under(e);   // v62: CCEF Sentry after-images
         ModPoliceAura.under(e);   // v43: animated faction auras (police ships and titans)
         Float sz = monoAura.get(e);
         if (sz != null && !e.removed) ModMonolith.policeAura(e, sz);
@@ -828,6 +837,7 @@ public class ModPolice {
         if (cz > 0) { try { if (!e.removed) ModCcef.lights(e, cz); } catch (Throwable t) { /* no lights this frame */ } return; }
         Float sz = lightBar.get(e);
         if (sz == null || e.removed) return;
+        if (ModElite.over(e, sz)) return;   // v62: elite Sentry strobe, lock line, tether cable
         long t = System.currentTimeMillis() % LIGHT_CYCLE_MS;
         boolean redHalf = t < LIGHT_CYCLE_MS / 2;
         boolean on = (t % (LIGHT_CYCLE_MS / 4)) < LIGHT_CYCLE_MS / 6;   // two blinks per colour
