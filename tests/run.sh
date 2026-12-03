@@ -232,24 +232,18 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     flag() { a shell "touch $T/$1; chmod 644 $T/corsair_*"; }
     unflag() { a shell "rm -f $T/$1"; }
     el() { grep -E "CorsairMod.*police (elite|ccef|tether|forced|wave)" $LG | sed 's/^.*): //'; }
+    # run 3 (sc-elite3): CCEF dash only. HERMES (Spartan, no HQ station guns: in sc-elite2 the HQ defences killed the
+    # CCEF Sentry before the flee test). The flee switch is on before the landing, so the dash test starts at once.
     flag corsair_elite_s5; flag corsair_policelog; flag corsair_ccef_god
-    put corsair_goto SPARTAN_HQ; for i in $(seq 1 60); do sleep 4; need goto_hq; grep -q "goto arrived SPARTAN_HQ" $LG && break; done
-    log "goto SPARTAN_HQ arrived=$(grep -c "goto arrived SPARTAN_HQ" $LG)"; unflag corsair_goto; sleep 3; shot before
-    # run 2: CCEF hunt first (run sc-elite1: the player was docked after the police fight, the hunt never started)
-    put corsair_ccef 1; for i in $(seq 1 20); do sleep 3; need land; el | grep -q "ccef landed" && break; [ $i = 6 ] && shot countdown; done
-    shot landed_0; sleep 1; shot landed_1; sleep 2; shot landed_2
-    log "EVIDENCE ccef landing: $(el | grep -E "landed|shockwave|termination|sentry built" | tr '\n' ' ')"
-    flag corsair_elite_flee; for k in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 2; shot flee_$k; need flee_$k; done; unflag corsair_elite_flee
-    log "EVIDENCE dash: $(el | grep -E "dash|flee" | tail -12 | tr '\n' ' ')"
-    put corsair_ccef_kill 1; for i in $(seq 1 15); do sleep 2; el | grep -q "squad destroyed" && break; done; shot ccef_killed
-    a shell "rm -f $T/corsair_ccef_kill $T/corsair_ccef"; sleep 4
-    # police waves: bigger hulls, ELITE PURSUIT banner + siren, strobe, lock line, tether
-    put corsair_heat 50
-    for w in 1 2; do unflag corsair_policewave; sleep 1; flag corsair_policewave; sleep 2; shot w${w}_banner; sleep 3; shot w${w}_a; sleep 5; shot w${w}_b; need w$w; done
-    for k in 1 2 3 4 5 6; do sleep 3; shot fight_$k; need fight_$k; done
-    log "EVIDENCE police: $(el | grep -E "elite|tether|wave" | sort | uniq -c | sort -rn | head -12 | tr '\n' ' ')"
+    put corsair_goto HERMES; for i in $(seq 1 60); do sleep 4; need goto_hermes; grep -q "goto arrived HERMES" $LG && break; done
+    log "goto HERMES arrived=$(grep -c "goto arrived HERMES" $LG)"; unflag corsair_goto; sleep 3; shot before
+    put corsair_ccef 1; flag corsair_elite_flee; for i in $(seq 1 20); do sleep 3; need land; el | grep -q "ccef landed" && break; done
+    shot landed_0
+    for k in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 2; shot flee_$k; need flee_$k; done; unflag corsair_elite_flee
+    log "EVIDENCE landing: $(el | grep -E "landed|shockwave|termination|sentry built" | tr '\n' ' ')"
+    log "EVIDENCE dash: $(el | grep -E "dash|flee|ship down|follows" | tail -20 | tr '\n' ' ')"
     el > $OUT/elite_log.txt; grep -E "CorsairMod|FATAL|VerifyError" $LG > $OUT/elite_events.txt
-    a shell "rm -f $T/corsair_ccef $T/corsair_ccef_god $T/corsair_elite_s5 $T/corsair_policelog $T/corsair_heat $T/corsair_policewave $T/corsair_elite_flee"
+    a shell "rm -f $T/corsair_ccef $T/corsair_ccef_god $T/corsair_elite_s5 $T/corsair_policelog $T/corsair_elite_flee"
     finish; exit 0
   fi
   # ---- Kre'tari Brood-Mother regeneration (owner 2026-12-02): spawn it, drop it to 29% + aggro (capfight), watch regen,
