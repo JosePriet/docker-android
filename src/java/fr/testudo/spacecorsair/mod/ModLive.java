@@ -98,6 +98,7 @@ public final class ModLive {
             try {
                 frame();
                 trail(e);   // v59 item 7: engine ribbon under the hull
+                ModReaver.under(e);   // owner 2026-12-02: enemy Reaver blood aura
                 under(e);
                 ModPolice.under(e);   // v42: police Monolith aura
                 ModWings.underEnemy(e);   // v43a-2: Mantis/Verdant s5 enemy rear wings
@@ -112,6 +113,7 @@ public final class ModLive {
         if (on) {
             try {
                 over(e);
+                ModReaver.over(e);   // owner 2026-12-02: enemy Reaver veins, plates off hulls a Reaver hit
                 ModPolice.lights(e);   // v42: police light bar
                 ModStationGuns.draw(e);   // v44: station turrets on the POI art
             } catch (Throwable t) {
@@ -593,6 +595,7 @@ public final class ModLive {
         try {
             out = ModAnchor.beam(target, out, p);   // v39: enemy beams through the Leviathan anchor wall
             if (out <= 0 && dmg > 0) return 0;
+            out = ModReaver.outgoing(p, out);   // owner 2026-12-02: Reaver blood drain damage ramp (+5% to +25%)
             out = ModSkill.damageIn(target, out, p);   // v59 Bulwark Field: less damage inside the dome
             out = ModV34.damage(target, out, p);
             out = ModEnemyGuns.damageIn(target, out, p);   // v43a-15: Helion shield breaker
@@ -601,6 +604,7 @@ public final class ModLive {
             out = ModTitanAI.damageIn(target, out, p);
             out = ModPolice.armor(target, out);   // v43a-11 (owner 11-14): police take 25% less, police titans 30% less
             out = ModCcef.damageIn(target, out, p);   // CCEF hunt: CCEF hulls take 50%, the player deals +15%
+            float pre = out;   // Reaver lifesteal counts shield and hull damage
             out = ModPoliceTitan.overAbsorb(target, out);   // owner 2026-11-12: police titan overshield, before its shield
             float preShield = out;
             out = ModV34.shieldAbsorb(target, out, p);   // v37: big enemies' default shield
@@ -609,6 +613,7 @@ public final class ModLive {
             out = ModHornet.damageIn(target, out, p);   // v43a-16: Hornet s5 wing shields
             out = ModResolute.capPlayer(target, out, p);   // v64: police Resolute fire-back at most 40% of the player's hull
             ModKretari.onHit(target, p, out);   // owner 2026-12-02: fire hits on the hull (after the shield) scorch the Brood-Mother
+            ModReaver.onHit(target, p, pre, out);   // owner 2026-12-02: Reaver lifesteal, combat state, plate stripping
             onHit(target);
             if (target.isPlayer && p != null) {
                 PlayerShip ps = (PlayerShip) target;

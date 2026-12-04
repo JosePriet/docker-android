@@ -667,6 +667,7 @@ public final class ModTitan {
             float slice = e.maxLife * step * ModCcef.doomScale(e);   // CCEF: half of the capped share
             if (e.life - slice > 1) {                    // straight off the hull: no resistances, no shield
                 e.life -= slice;
+                ModReaver.slice(doomShot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
                 e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
                 if (e.lifeBar != null) e.lifeBar.setValue(e.lifeInPourc);
                 doomShot.damage = 0.001f;               // still a hit by the player (aggro, hostility, kill credit)

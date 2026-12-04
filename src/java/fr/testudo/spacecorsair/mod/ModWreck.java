@@ -409,6 +409,7 @@ public final class ModWreck extends Element {
     /** Smali hook at the start of Element.onDestroyed (every element, every cause). */
     public static void onDestroyed(Element e, boolean z) {
         if (e == null || e.removed || e instanceof ModWreck || e instanceof fr.testudo.spacecorsair.business.projectiles.Projectile) return;
+        ModReaver.died(e);   // Reaver blood drain: a destroyed ship's fight is over (the respawned player starts calm)
         try {
             if (ObjectRegistry.INSTANCE.game.mapMode) return;
             if (e.isPlayer && e instanceof PlayerShip) {

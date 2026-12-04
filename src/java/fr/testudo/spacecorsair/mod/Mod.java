@@ -393,6 +393,7 @@ public class Mod {
             ModSkill.tick(ps, j);   // v59 items 4-6: Battleship/Capital/Titan active skills
             ModAnchor.tick(ps, j);   // v39: Leviathan anchor stance
             ModHornet.tick(ps, j);   // v43a-16: Hornet s5 wing shields + Stinger
+            ModReaver.tick(ps, j);   // owner 2026-12-02: Reaver blood drain (player, enemy Reavers, co-op guest)
         } catch (Exception e) {
             // v17 visuals never break the frame
         }
