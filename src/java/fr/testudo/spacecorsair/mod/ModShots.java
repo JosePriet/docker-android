@@ -24,13 +24,15 @@ import java.util.WeakHashMap;
  *   mist, sizzling acid on the hull; artillery: small dense shell with a smoke trail, big blast; blaster: fuzzy plasma
  *   ball with crackles; Solar Lance: the path flashes, then a bright point runs down it; disintegrator: one continuous
  *   beam that thickens, goes white-hot and shifts to violet with the ramp; arc: lightning from the muzzle to the shot;
- *   stock lasers: a beam that grows from the muzzle and fades; missiles: exhaust flame + ion trail; Phoenix Lance:
- *   flames licking off the stream.
+ *   stock lasers: a beam that grows from the muzzle and fades; missiles: small shaded body (NPCs, missileBody) +
+ *   exhaust flame + ion trail; Phoenix Lance: flames licking off the stream. The player's Shrapnel Flak bursts near an
+ *   enemy too (ModEnemyGuns, same total damage).
  * Size tiers (owner option B): Small basic; Medium adds lingering trails and bigger impacts; Large (ModVfx.fancy:
  * battleship/titan/capital at stage 4-5, NPC titans, capital flagships; stage 4 fainter) adds a charge-up glow on slow
  * guns, a heavier muzzle, light across the screen and artillery screen shake.
- * Visual quality: Low = shot bodies only; Medium = no lingering trails, charge or screen light; High = everything.
- * Visual only: damage, speed, range and hit timing are untouched. Everything is wrapped: an error skips the effect.
+ * Visual quality: Low = shot bodies only; Medium = Medium-size trails and impacts at reduced strength, no charge or
+ * screen light; High = everything.
+ * Visual only (except the artillery kick and the player flak burst): damage, speed, range and hit timing are untouched. Everything is wrapped: an error skips the effect.
  */
 public final class ModShots {
     private ModShots() {}
@@ -524,8 +526,8 @@ public final class ModShots {
     private static void hit(Shot s, Element target, float x, float y) {
         dir(s.p);
         float k = s.s, r = s.r, g = s.g, b = s.b;
-        boolean bigImp = s.tier >= 1 && quality() == ModVfx.HIGH;
-        float bi = bigImp ? 1.4f : 1.0f;
+        boolean bigImp = s.tier >= 1 && quality() != ModVfx.LOW;   // v60b: Medium quality too (smaller boost)
+        float bi = bigImp ? (quality() == ModVfx.HIGH ? 1.4f : 1.2f) : 1.0f;
         boolean large = s.tier == 2;
         switch (s.cat) {
             case RAIL: {
@@ -639,10 +641,11 @@ public final class ModShots {
     private static void endLine(Shot s, float x, float y) {
         if (s.cat == RAIL) {
             ghost(G_LINE, s.ox, s.oy, x, y, 5 * s.s, s.r, s.g, s.b, 0.95f, LINE_FADE, null);
-            if (s.tier >= 1 && quality() == ModVfx.HIGH) {
+            if (s.tier >= 1 && quality() != ModVfx.LOW) {   // v60b: Medium quality too, fainter and fewer motes
+                boolean hq = quality() == ModVfx.HIGH;
                 long life = s.tier == 2 ? LINGER_L : LINGER_M;
-                ghost(G_SOFT, s.ox, s.oy, x, y, 14 * s.s, s.r, s.g, s.b, 0.35f, life, null);
-                for (int i = 0; i < 5; i++) {
+                ghost(G_SOFT, s.ox, s.oy, x, y, 14 * s.s, s.r, s.g, s.b, hq ? 0.35f : 0.22f, life, null);
+                for (int i = 0; i < (hq ? 5 : 2); i++) {
                     float t = (float) Math.random();
                     ModFx.part("fx_glow", s.ox + (x - s.ox) * t, s.oy + (y - s.oy) * t, ModFx.rnd(-30, 30), ModFx.rnd(-30, 30), life * ModFx.rnd(0.8f, 1.3f), 8 * s.s, 18 * s.s, s.r, s.g, s.b, 0.4f, true, false);
                 }
@@ -944,8 +947,11 @@ public final class ModShots {
             float vx = m.speed.x, vy = m.speed.y;
             float v = (float) Math.sqrt(vx * vx + vy * vy);
             float dx = v > 0.0001f ? vx / v : 0, dy = v > 0.0001f ? vy / v : -1;
-            float k = SCALE[tierOf(m.sender, kTmp)] * 0.8f;
-            float bx0 = x - dx * 16 * k, by0 = y - dy * 16 * k;
+            int mt = tierOf(m.sender, kTmp);
+            float k = SCALE[mt] * 0.8f;
+            // exhaust at the tail: the NPC body (missileBody) is MISSILE_PX long, nose to nozzle ~84% of it
+            float back = m.sender != null && !m.sender.isPlayer && quality() != ModVfx.LOW ? MISSILE_PX[mt] * 0.42f : 16 * k;
+            float bx0 = x - dx * back, by0 = y - dy * back;
             float f = ModFx.rnd(0.85f, 1.15f);
             ModFx.spr("fx_glow", bx0, by0, 28 * k * f, 28 * k * f, 0, 1.0f, 0.65f, 0.35f, 0.85f, true);
             ModFx.spr("fx_core", bx0, by0, 10 * k * f, 10 * k * f, 0, 1, 1, 1, 1, true);
@@ -957,6 +963,31 @@ public final class ModShots {
         return true;
     }
 
+    // v60b (owner 2026-12-01, missile pick A "a small missile body"): NPC missiles use the shaded missile bodies the
+    // player's hulls already carry (src/genhw.py, in the APK): the shooter faction's, else a pirate one. Small, Medium
+    // and Large sizes; Low quality keeps the stock sprite.
+    static final String[] MISSILE_ART = {"hw_missile_secret_spartan", "hw_missile_secret_reaver", "hw_missile_secret_kretari",
+        "hw_missile_secret_varn", "hw_missile_secret_ironclad", "hw_missile_secret_helion", "hw_missile_secret_warden",
+        "hw_missile_albatros"};
+    static final float[] MISSILE_PX = {38, 48, 60};
+    private static final ModFx.Sprite[][] missileBodies = new ModFx.Sprite[MISSILE_ART.length][3];
+
+    /** Hook: ModArt.missile (Missile.getDrawableObject) for missiles that are not the player's. Null keeps the stock sprite. */
+    static Drawable missileBody(Missile m) {
+        try {
+            if (m == null || m.sender == null || m.sender.isPlayer || quality() == ModVfx.LOW) return null;
+            int f = factionOf(m.sender);
+            int a = f >= 0 && f < MISSILE_ART.length - 1 ? f : MISSILE_ART.length - 1;
+            int t = tierOf(m.sender, kTmp);
+            ModFx.Sprite s = missileBodies[a][t];
+            if (s == null) s = missileBodies[a][t] = ModFx.fixed(MISSILE_ART[a], MISSILE_PX[t], MISSILE_PX[t], false);
+            if (s.myTexture == null) ModFx.rebind(s, MISSILE_ART[a]);
+            return s.myTexture == null ? null : s;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     /** ModTitan.blastRange (Missile.onDestroyed): fireball, smoke and debris; Large shooters add a flash and shockwave ring. */
     static void missileBoom(Missile m) {
         try {
@@ -964,7 +995,7 @@ public final class ModShots {
             float x = m.position.x, y = m.position.y;
             if (!near(x, y, 200) || budgetImpact-- <= 0) return;
             int tier = tierOf(m.sender, kTmp);
-            float k = SCALE[tier] * 0.8f, bi = tier >= 1 && quality() == ModVfx.HIGH ? 1.3f : 1;
+            float k = SCALE[tier] * 0.8f, bi = tier >= 1 ? (quality() == ModVfx.HIGH ? 1.3f : 1.15f) : 1;
             ModFx.part("fx_core", x, y, 0, 0, 130, 40 * k, 20 * k, 1.0f, 0.9f, 0.75f, 1, true, true);
             ModFx.part("fx_glow", x, y, 0, 0, 330, 60 * k, 110 * k * bi, 1.0f, 0.55f, 0.2f, 0.8f, true, true);
             for (int i = 0; i < 3; i++) {
