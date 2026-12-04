@@ -336,14 +336,14 @@ public final class ModVfx {
             if (ps.shipSpec == null) return 0;
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
             int c = h != null ? h.cls : ModShips.originalClass(ps.shipSpec);
-            if (c != ModShips.BATTLESHIP && c != ModShips.TITAN && c != ModShips.CAPITAL) return 0;
+            if (c != ModShips.BATTLESHIP && c != ModShips.TITAN && c != ModShips.CAPITAL && !ModResolute.bigFx(e)) return 0;   // v64 owner card: s5 Resolute counts as big
             if (e != ObjectRegistry.INSTANCE.playerShip) return 0;   // a linked player's stand-in: its stage is not known here
             return byStage(ModV35.stage(ModV35.level(ModV35.currentShip())));
         }
         if (Mod.isDrone(e)) return 0;
         if (ModCapitals.cap(e) != null || ModTitan.isTitanClass(e)) return 1;
         if (!(e instanceof fr.testudo.spacecorsair.business.ennemis.Ennemis)) return 0;
-        if (ModWreck.sizeClass(e) < 3) return 0;   // battleship-size and bigger only
+        if (ModWreck.sizeClass(e) < 3 && !ModResolute.bigFx(e)) return 0;   // battleship-size and bigger only (v64: police s5 Resolute too)
         return byStage(ModV35.enemyStage(e));
     }
 

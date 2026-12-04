@@ -790,6 +790,7 @@ public class ModPolice {
         police.put(e, new long[] {cls, cls == FRIGATE ? MISSILE_MS / 2 : MISSILE_MS_BIG, 0});
         factionOf.put(e, fi);   // v43a-9
         ModElite.built(e, h.art, ccef);   // v62: Spartan Sentry abilities (police s5 / CCEF)
+        ModResolute.built(e, h.art, ccef);   // v64: police Resolute emitters / skill
         if (ccef) return e;   // CCEF: cyan lights (ModCcef.lights), no faction aura or Monolith effect
         if (!ModPoliceTitan.council(ModCapitals.FACTIONS[fi].key)) lightBar.put(e, (float) h.size);
         ModPoliceAura.put(e, h.art, fi, h.size);   // v43: animated faction aura
@@ -802,6 +803,7 @@ public class ModPolice {
     private static void unvisual(Element e) {
         factionOf.remove(e);   // v43a-9
         ModElite.forget(e);   // v62
+        ModResolute.forget(e);   // v64
         lightBar.remove(e);
         monoAura.remove(e);
         policeMono.remove(e);
@@ -810,6 +812,7 @@ public class ModPolice {
 
     private static void visualsClear() {
         ModElite.clear();   // v62
+        ModResolute.clear();   // v64
         lightBar.clear();
         monoAura.clear();
         policeMono.clear();
@@ -833,6 +836,7 @@ public class ModPolice {
 
     /** Hook (ModLive.draw, after the hull): the red/blue light bar of a police ship, flashing in a double-blink pattern. */
     static void lights(Element e) {
+        ModResolute.overEnemy(e);   // v64: police Resolute emitters (CCEF hulls are never registered)
         float cz = ModCcef.lightSize(e);
         if (cz > 0) { try { if (!e.removed) ModCcef.lights(e, cz); } catch (Throwable t) { /* no lights this frame */ } return; }
         Float sz = lightBar.get(e);

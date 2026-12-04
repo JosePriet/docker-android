@@ -180,6 +180,7 @@ public final class ModCaps {
         ModPolice.tick(ps, j);   // v42 police escalation
         ModCcef.tick(ps, j);   // CCEF hunt (owner 2026-11-22)
         ModElite.tick(ps, j);   // v62 elite police / CCEF Sentry abilities
+        ModResolute.tick(ps, j);   // v64 Resolute shield emitters (player + police)
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures
         ModLance.tick(ps, j);   // v43a-17 Phoenix Lance heat, burn, sweep
@@ -451,6 +452,7 @@ public final class ModCaps {
             ModLevDoom.drawOver(ps);
             ModAnchor.drawOver(ps);   // v39: Leviathan anchor-stance shield wall
             ModHornet.over(ps);   // v43a-16: Hornet s5 crystal + Stinger
+            ModResolute.over(ps);   // v64: Resolute shield emitters
             ModLevFx.over(ps);   // v43a-3: Leviathan war-drum spine
             // v38: Leviathan doomsday overlays (spine gauge, ring cage, trims, core, overheat)
 

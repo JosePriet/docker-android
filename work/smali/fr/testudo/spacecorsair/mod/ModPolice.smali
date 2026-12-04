@@ -384,28 +384,28 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->strayDmg:Ljava/util/WeakHashMap;
 
-    .line 820
+    .line 823
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->lightBar:Ljava/util/WeakHashMap;
 
-    .line 821
+    .line 824
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->lb:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 822
+    .line 825
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->monoAura:Ljava/util/WeakHashMap;
 
-    .line 824
+    .line 827
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -725,7 +725,7 @@
 
     const/4 v1, 0x0
 
-    .line 798
+    .line 799
     :cond_10
     :goto_10
     return-object v1
@@ -739,7 +739,7 @@
     .line 746
     cmpl-float v0, v5, v7
 
-    if-eqz v0, :cond_233
+    if-eqz v0, :cond_238
 
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;
 
@@ -766,9 +766,9 @@
     move-result-object v0
 
     .line 748
-    if-eqz v0, :cond_230
+    if-eqz v0, :cond_235
 
-    if-eqz p3, :cond_230
+    if-eqz p3, :cond_235
 
     iget-object v1, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->art:Ljava/lang/String;
 
@@ -819,7 +819,7 @@
     .line 755
     iget v0, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->ai:I
 
-    packed-switch v0, :pswitch_data_236
+    packed-switch v0, :pswitch_data_23c
 
     .line 759
     sget-object v0, Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpecByLevel;->albatrosSpec:[Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpec;
@@ -1104,7 +1104,7 @@
     .line 777
     instance-of v0, v1, Lfr/testudo/spacecorsair/business/ennemis/FrelonShip;
 
-    if-eqz v0, :cond_1f2
+    if-eqz v0, :cond_1f7
 
     move-object v0, v1
 
@@ -1132,7 +1132,7 @@
     :try_start_164
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->setElite()Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
     :try_end_167
-    .catch Ljava/lang/Throwable; {:try_start_164 .. :try_end_167} :catch_22d
+    .catch Ljava/lang/Throwable; {:try_start_164 .. :try_end_167} :catch_232
 
     .line 786
     :goto_167
@@ -1143,7 +1143,7 @@
     move-result-object v0
 
     .line 787
-    if-nez v0, :cond_20c
+    if-nez v0, :cond_211
 
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModPolice;->name(II)Ljava/lang/String;
 
@@ -1180,7 +1180,7 @@
 
     const/4 v3, 0x1
 
-    if-nez p1, :cond_229
+    if-nez p1, :cond_22e
 
     const-wide/16 v4, 0x9c4
 
@@ -1210,9 +1210,14 @@
     invoke-static {v1, v0, p3}, Lfr/testudo/spacecorsair/mod/ModElite;->built(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;Ljava/lang/String;Z)V
 
     .line 793
-    if-nez p3, :cond_10
+    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->art:Ljava/lang/String;
+
+    invoke-static {v1, v0, p3}, Lfr/testudo/spacecorsair/mod/ModResolute;->built(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;Ljava/lang/String;Z)V
 
     .line 794
+    if-nez p3, :cond_10
+
+    .line 795
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     aget-object v0, v0, p0
@@ -1223,7 +1228,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_1c1
+    if-nez v0, :cond_1c6
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->lightBar:Ljava/util/WeakHashMap;
 
@@ -1237,8 +1242,8 @@
 
     invoke-virtual {v0, v1, v3}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 795
-    :cond_1c1
+    .line 796
+    :cond_1c6
     iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->art:Ljava/lang/String;
 
     iget v3, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->size:I
@@ -1247,7 +1252,7 @@
 
     invoke-static {v1, v0, p0, v3}, Lfr/testudo/spacecorsair/mod/ModPoliceAura;->put(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;IF)V
 
-    .line 796
+    .line 797
     const-string v0, "monolith"
 
     iget-object v3, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->art:Ljava/lang/String;
@@ -1256,7 +1261,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_1da
+    if-eqz v0, :cond_1df
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->policeMono:Ljava/util/WeakHashMap;
 
@@ -1264,8 +1269,8 @@
 
     invoke-virtual {v0, v1, v3}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 797
-    :cond_1da
+    .line 798
+    :cond_1df
     const-string v0, "monolith"
 
     iget-object v3, v2, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->art:Ljava/lang/String;
@@ -1291,7 +1296,7 @@
     goto/16 :goto_10
 
     .line 781
-    :cond_1f2
+    :cond_1f7
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModV34;->bigShield:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, v1}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1322,7 +1327,7 @@
     goto/16 :goto_164
 
     .line 787
-    :cond_20c
+    :cond_211
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1352,29 +1357,31 @@
     goto/16 :goto_173
 
     .line 790
-    :cond_229
+    :cond_22e
     const-wide/16 v4, 0x1f40
 
     goto/16 :goto_18f
 
     .line 785
-    :catch_22d
+    :catch_232
     move-exception v0
 
     goto/16 :goto_167
 
-    :cond_230
+    :cond_235
     move-object v4, v0
 
     goto/16 :goto_3b
 
-    :cond_233
+    :cond_238
     move-object v2, v1
 
     goto/16 :goto_29
 
     .line 755
-    :pswitch_data_236
+    nop
+
+    :pswitch_data_23c
     .packed-switch 0x0
         :pswitch_e6
         :pswitch_124
@@ -2847,34 +2854,37 @@
     .registers 15
 
     .prologue
-    .line 836
+    .line 839
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModResolute;->overEnemy(Lfr/testudo/spacecorsair/business/Element;)V
+
+    .line 840
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->lightSize(Lfr/testudo/spacecorsair/business/Element;)F
 
     move-result v0
 
-    .line 837
+    .line 841
     const/4 v1, 0x0
 
     cmpl-float v1, v0, v1
 
-    if-lez v1, :cond_11
+    if-lez v1, :cond_14
 
-    :try_start_9
+    :try_start_c
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-nez v1, :cond_10
+    if-nez v1, :cond_13
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->lights(Lfr/testudo/spacecorsair/business/Element;F)V
-    :try_end_10
-    .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_10} :catch_c2
+    :try_end_13
+    .catch Ljava/lang/Throwable; {:try_start_c .. :try_end_13} :catch_c5
 
-    .line 849
-    :cond_10
-    :goto_10
+    .line 853
+    :cond_13
+    :goto_13
     return-void
 
-    .line 838
-    :cond_11
+    .line 842
+    :cond_14
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->lightBar:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2883,14 +2893,14 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 839
-    if-eqz v0, :cond_10
+    .line 843
+    if-eqz v0, :cond_13
 
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-nez v1, :cond_10
+    if-nez v1, :cond_13
 
-    .line 840
+    .line 844
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result v1
@@ -2899,9 +2909,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_10
+    if-nez v1, :cond_13
 
-    .line 841
+    .line 845
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
@@ -2910,19 +2920,19 @@
 
     rem-long/2addr v2, v4
 
-    .line 842
+    .line 846
     const-wide/16 v4, 0x258
 
     cmp-long v1, v2, v4
 
-    if-gez v1, :cond_b4
+    if-gez v1, :cond_b7
 
     const/4 v1, 0x1
 
     move v11, v1
 
-    .line 843
-    :goto_38
+    .line 847
+    :goto_3b
     const-wide/16 v4, 0x12c
 
     rem-long/2addr v2, v4
@@ -2931,14 +2941,14 @@
 
     cmp-long v1, v2, v4
 
-    if-gez v1, :cond_b7
+    if-gez v1, :cond_ba
 
     const/4 v1, 0x1
 
     move v12, v1
 
-    .line 844
-    :goto_43
+    .line 848
+    :goto_46
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result v13
@@ -2953,7 +2963,7 @@
 
     move-result v3
 
-    .line 845
+    .line 849
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v1, p0, Lfr/testudo/spacecorsair/business/Element;->spin:F
@@ -2974,7 +2984,7 @@
 
     invoke-static {v0, v1, v2, v4, v5}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 846
+    .line 850
     const-string v0, "fx_core"
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPolice;->lb:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2993,20 +3003,20 @@
 
     const v8, 0x3da3d70a    # 0.08f
 
-    if-eqz v11, :cond_ba
+    if-eqz v11, :cond_bd
 
-    if-eqz v12, :cond_ba
+    if-eqz v12, :cond_bd
 
     const/high16 v9, 0x3f800000    # 1.0f
 
-    :goto_7d
+    :goto_80
     const/4 v10, 0x1
 
     move v4, v3
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 847
+    .line 851
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v1, p0, Lfr/testudo/spacecorsair/business/Element;->spin:F
@@ -3025,7 +3035,7 @@
 
     invoke-static {v0, v1, v2, v4, v5}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 848
+    .line 852
     const-string v0, "fx_core"
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPolice;->lb:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -3044,67 +3054,67 @@
 
     const/high16 v8, 0x3f800000    # 1.0f
 
-    if-nez v11, :cond_be
+    if-nez v11, :cond_c1
 
-    if-eqz v12, :cond_be
+    if-eqz v12, :cond_c1
 
     const/high16 v9, 0x3f800000    # 1.0f
 
-    :goto_ad
+    :goto_b0
     const/4 v10, 0x1
 
     move v4, v3
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    goto/16 :goto_10
+    goto/16 :goto_13
 
-    .line 842
-    :cond_b4
+    .line 846
+    :cond_b7
     const/4 v1, 0x0
 
     move v11, v1
 
-    goto :goto_38
+    goto :goto_3b
 
-    .line 843
-    :cond_b7
+    .line 847
+    :cond_ba
     const/4 v1, 0x0
 
     move v12, v1
 
-    goto :goto_43
+    goto :goto_46
 
-    .line 846
-    :cond_ba
+    .line 850
+    :cond_bd
     const v9, 0x3df5c28f    # 0.12f
 
-    goto :goto_7d
+    goto :goto_80
 
-    .line 848
-    :cond_be
+    .line 852
+    :cond_c1
     const v9, 0x3df5c28f    # 0.12f
 
-    goto :goto_ad
+    goto :goto_b0
 
-    .line 837
-    :catch_c2
+    .line 841
+    :catch_c5
     move-exception v0
 
-    goto/16 :goto_10
+    goto/16 :goto_13
 .end method
 
 .method static log(Ljava/lang/String;)V
     .registers 7
 
     .prologue
-    .line 890
+    .line 894
     :try_start_0
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 891
+    .line 895
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModPolice;->logOn:Ljava/lang/Boolean;
 
     if-eqz v2, :cond_12
@@ -3148,7 +3158,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->logOn:Ljava/lang/Boolean;
 
-    .line 892
+    .line 896
     :cond_2b
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->logOn:Ljava/lang/Boolean;
 
@@ -3182,18 +3192,18 @@
     :try_end_4b
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_4b} :catch_4e
 
-    .line 896
+    .line 900
     :cond_4b
     :goto_4b
     return-void
 
-    .line 891
+    .line 895
     :cond_4c
     const/4 v0, 0x0
 
     goto :goto_25
 
-    .line 893
+    .line 897
     :catch_4e
     move-exception v0
 
@@ -4909,34 +4919,34 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 854
+    .line 858
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDev;->testValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 855
+    .line 859
     if-eqz v1, :cond_9
 
     move-object v0, v1
 
-    .line 861
+    .line 865
     :cond_8
     :goto_8
     return-object v0
 
-    .line 857
+    .line 861
     :cond_9
     :try_start_9
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v1
 
-    .line 858
+    .line 862
     if-nez v1, :cond_17
 
     move-object v1, v0
 
-    .line 859
+    .line 863
     :goto_10
     if-eqz v1, :cond_8
 
@@ -4946,7 +4956,7 @@
 
     goto :goto_8
 
-    .line 858
+    .line 862
     :cond_17
     invoke-interface {v1}, Landroid/content/SharedPreferences;->getAll()Ljava/util/Map;
 
@@ -4960,7 +4970,7 @@
 
     goto :goto_10
 
-    .line 860
+    .line 864
     :catch_20
     move-exception v1
 
@@ -4973,20 +4983,20 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 868
+    .line 872
     const-string v0, "corsair_policewave"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
 
     move-result v2
 
-    .line 871
+    .line 875
     :try_start_7
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v3
 
-    .line 872
+    .line 876
     if-eqz v3, :cond_4d
 
     const-string v0, "corsair_policewave"
@@ -5013,7 +5023,7 @@
     :try_end_23
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_23} :catch_4a
 
-    .line 876
+    .line 880
     :goto_23
     if-eqz v2, :cond_29
 
@@ -5031,7 +5041,7 @@
 
     if-eqz p0, :cond_47
 
-    .line 877
+    .line 881
     sget v0, Lfr/testudo/spacecorsair/mod/ModPolice;->heat:I
 
     if-gtz v0, :cond_3b
@@ -5042,34 +5052,34 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPolice;->heat:I
 
-    .line 878
+    .line 882
     :cond_3b
     const-string v0, "forced wave"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPolice;->log(Ljava/lang/String;)V
 
-    .line 879
+    .line 883
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPolice;->wave(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 880
+    .line 884
     const-wide/16 v0, 0x6d60
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPolice;->waveTimer:J
 
-    .line 882
+    .line 886
     :cond_47
     sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModPolice;->waveFlag:Z
 
-    .line 883
+    .line 887
     return-void
 
-    .line 873
+    .line 877
     :catch_4a
     move-exception v0
 
     move v0, v1
 
-    .line 874
+    .line 878
     goto :goto_23
 
     :cond_4d
@@ -5546,13 +5556,13 @@
     .registers 3
 
     .prologue
-    .line 828
+    .line 831
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModElite;->under(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 829
+    .line 832
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceAura;->under(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 830
+    .line 833
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->monoAura:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -5561,7 +5571,7 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 831
+    .line 834
     if-eqz v0, :cond_1b
 
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
@@ -5574,7 +5584,7 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModMonolith;->policeAura(Lfr/testudo/spacecorsair/business/Element;F)V
 
-    .line 832
+    .line 835
     :cond_1b
     return-void
 .end method
@@ -5618,33 +5628,36 @@
     .registers 2
 
     .prologue
-    .line 803
+    .line 804
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->factionOf:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 804
+    .line 805
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModElite;->forget(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 805
+    .line 806
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModResolute;->forget(Lfr/testudo/spacecorsair/business/Element;)V
+
+    .line 807
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->lightBar:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 806
+    .line 808
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->monoAura:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 807
+    .line 809
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->policeMono:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 808
+    .line 810
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceAura;->remove(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 809
+    .line 811
     return-void
 .end method
 
@@ -5652,28 +5665,31 @@
     .registers 1
 
     .prologue
-    .line 812
+    .line 814
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModElite;->clear()V
 
-    .line 813
+    .line 815
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModResolute;->clear()V
+
+    .line 816
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->lightBar:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0}, Ljava/util/WeakHashMap;->clear()V
 
-    .line 814
+    .line 817
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->monoAura:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0}, Ljava/util/WeakHashMap;->clear()V
 
-    .line 815
+    .line 818
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPolice;->policeMono:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0}, Ljava/util/WeakHashMap;->clear()V
 
-    .line 816
+    .line 819
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceAura;->clearAll()V
 
-    .line 817
+    .line 820
     return-void
 .end method
 

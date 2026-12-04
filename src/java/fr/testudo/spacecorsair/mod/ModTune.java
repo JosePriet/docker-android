@@ -28,6 +28,8 @@ public final class ModTune {
         "kretari.regen_pct", "kretari.max_stacks", "kretari.stack_s", "kretari.stack_cut",
         "police.size_frigate", "police.size_destroyer", "ccef.size_small", "police.tether_slow", "police.tether_s", "police.tether_cd_s",
         "ccef.dash_mult", "ccef.dash_s", "ccef.dash_cd_s",
+        "resolute.dr", "resolute.trig_hull", "resolute.trig_shield", "resolute.window_s", "resolute.soak_s", "resolute.fire_s",
+        "resolute.cd_s", "resolute.police_cd_s", "resolute.big_cut", "resolute.police_dr", "resolute.police_cap",
         "reaver.combat_s", "reaver.ramp_s", "reaver.drain_lo", "reaver.drain_hi", "reaver.bonus_lo", "reaver.bonus_hi", "reaver.floor",
         "reaver.heal_cap", "reaver.enemy_mult", "reaver.steal_s1", "reaver.steal_s2", "reaver.steal_s3", "reaver.steal_s4", "reaver.steal_s5",
     };
