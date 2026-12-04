@@ -200,8 +200,35 @@ public final class ModTitanAI {
         if (ModDev.testFlag("corsair_nodialog")) android.util.Log.i("ModTitanAI", ModCapitals.FACTIONS[f].key + " " + what);
     }
 
+    /** v62: a plain banner (no ship prefix) in the callout slot, e.g. ELITE PURSUIT. */
+    static void banner(String text, float r, float g, float b, int ms) {
+        banText = text.toUpperCase();   // own slot: a flagship skill callout landing at the same moment does not replace it (emulator sc-elite3)
+        banMs = ms;
+        banUntil = System.currentTimeMillis() + ms;
+        br = r; bg = g; bb = b;
+    }
+
+    private static String banText;
+    private static long banUntil;
+    private static int banMs;
+    private static float br, bg, bb;
+    private static final Vector2 banAt = new Vector2();
+
+    /** The banner one line above the callout, fading out. */
+    private static void drawBanner(PlayerShip ps, float sz) {
+        String t = banText;
+        if (t == null) return;
+        long left = banUntil - System.currentTimeMillis();
+        if (left <= 0) { banText = null; return; }
+        float al = Math.min(1.0f, left / 500.0f) * Math.min(1.0f, (banMs - left) / 120.0f + 0.2f);
+        float half = fr.testudo.spacecorsair.engine.GameRenderer.glTextLarge.getLength(t) / 2.0f;
+        banAt.setSameAs(ps.position).add(-half, -sz * 0.12f - 70f);
+        ObjectRegistry.INSTANCE.renderQueue.addTextToTextWaitingQueue(banAt, false, t, br, bg, bb, al, fr.testudo.spacecorsair.textengine.TextSize.LARGE);
+    }
+
     /** From ModCaps.drawOver: the latest skill callout above the player's ship, fading out. */
     static void drawCallout(PlayerShip ps, float sz) {
+        drawBanner(ps, sz);   // v62
         String t = callText;
         if (t == null) return;
         long left = callUntil - System.currentTimeMillis();
@@ -241,6 +268,7 @@ public final class ModTitanAI {
             try {
                 ModCapitals.guns(g, e.getValue(), ps, j);
                 ModBal.holdRange(g, e.getValue(), ps, j);   // 2026-11-18 balance report: Reaver/Kre'tari/Varn flagships and police titans hold gun range
+                ModKretari.tick(g, j);   // owner 2026-12-02: Brood-Mother regeneration
                 run(g, e.getValue(), t(g), ps, j);
             } catch (Throwable x) {
                 // a skill never breaks the frame
@@ -394,7 +422,10 @@ public final class ModTitanAI {
                 float k01 = 1.0f - s.act / 3000.0f;
                 float ang = s.ang0 + (s.ang1 - s.ang0) * k01;
                 float toP = (float) Math.toDegrees(Math.atan2(ps.position.y - g.position.y, ps.position.x - g.position.x));
-                if (Math.abs(ModLive.normDelta(toP - ang)) < 4.0f && dist < 3200) ModV34.skillHit(ps, g, ps.maxLife * 0.25f * j / 1000.0f, true);
+                if (Math.abs(ModLive.normDelta(toP - ang)) < 4.0f && dist < 3200) {
+                    ModResolute.lanceHit = true;   // v64: a doomsday lance, hits through the Resolute window
+                    try { ModV34.skillHit(ps, g, ps.maxLife * 0.25f * j / 1000.0f, true); } finally { ModResolute.lanceHit = false; }
+                }
             }
             if (s.b <= 0 && dist < 3500) {           // boost dash
                 s.b = 8000; s.act2 = 900;

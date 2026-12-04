@@ -179,6 +179,8 @@ public final class ModCaps {
         ModSector.tick(ps, j);
         ModPolice.tick(ps, j);   // v42 police escalation
         ModCcef.tick(ps, j);   // CCEF hunt (owner 2026-11-22)
+        ModElite.tick(ps, j);   // v62 elite police / CCEF Sentry abilities
+        ModResolute.tick(ps, j);   // v64 Resolute shield emitters (player + police)
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures
         ModLance.tick(ps, j);   // v43a-17 Phoenix Lance heat, burn, sweep
@@ -378,6 +380,7 @@ public final class ModCaps {
         ModMonolith.under(ps);   // v38: Monolith s4/s5 aura, wings, plasma (under the hull)
         ModWings.under(ps);   // v43a-2: Mantis/Verdant s5 rear wings (under the hull)
         ModHornet.under(ps);   // v43a-16: Hornet s5 floating wings / wing shields
+        ModReaver.drawUnder(ps);   // owner 2026-12-02: Reaver blood aura
         ModLevDoom.drawUnder(ps);   // v38: Leviathan doomsday, space dims during the charge
         ModLevFx.under(ps);   // v43a-3: Leviathan heavy wake
         if (!ModMonolith.active()) ModVfx.shipTrail(ps, sz, p.er, p.eg, p.eb, thrust);   // v59 item 7: engine ribbon
@@ -441,6 +444,7 @@ public final class ModCaps {
 
             fr.testudo.spacecorsair.display.Drawable hd = ps.getDrawableObject();
             ModScars.draw(ps, hd, false);   // damage states: hit marks (the stage decals above are the player's own)
+            ModReaver.drawOver(ps, hd);   // owner 2026-12-02: Reaver veins; plates off the player's hull when Reavers hit it
             ModMonolith.over(ps);   // v38: Monolith s4/s5 heat, flame tongues, hit reactions
             if (hd != null) ModLive.living(ps, hd, false, thrust, true);
             ModShield.draw(ps);
@@ -448,6 +452,7 @@ public final class ModCaps {
             ModLevDoom.drawOver(ps);
             ModAnchor.drawOver(ps);   // v39: Leviathan anchor-stance shield wall
             ModHornet.over(ps);   // v43a-16: Hornet s5 crystal + Stinger
+            ModResolute.over(ps);   // v64: Resolute shield emitters
             ModLevFx.over(ps);   // v43a-3: Leviathan war-drum spine
             // v38: Leviathan doomsday overlays (spine gauge, ring cage, trims, core, overheat)
 

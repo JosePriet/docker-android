@@ -34,5 +34,8 @@ for k, v in json.load(open(S + '/i18n/gpt/v57_leveling_es.json', encoding='utf-8
 for k, v in json.load(open(S + '/i18n/gpt/v58_ccef_es.json', encoding='utf-8')).items(): d[k] = v   # CCEF hunt (Claude ES 2026-11-22; owner: notices get Spanish)
 for k, v in json.load(open(S + '/i18n/gpt/v59_visual_es.json', encoding='utf-8')).items(): d[k] = v   # visual quality option + slow-frame prompt (Claude ES 2026-11-27; owner: simple strings need no GPT pass)
 for k, v in json.load(open(S + '/i18n/gpt/v59b_skills_es.json', encoding='utf-8')).items(): d[k] = v   # v59 items 4-9: skills, cut-in and time switches (Claude ES 2026-11-30)
+for k, v in json.load(open(S + '/i18n/gpt/v62_elite_es.json', encoding='utf-8')).items(): d[k] = v   # v62 elite police / CCEF banners (Claude ES 2026-12-02)
+for k, v in json.load(open(S + '/i18n/gpt/v64_resolute_es.json', encoding='utf-8')).items(): d[k] = v   # v64 Resolute emitters (Claude ES 2026-12-03)
+for k, v in json.load(open(S + '/i18n/gpt/v63_reaver_es.json', encoding='utf-8')).items(): d[k] = v   # Reaver blood drain hull line (Claude ES 2026-12-03)
 json.dump(d, open(S + '/i18n/lang/es_full.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 print('entries', len(d))

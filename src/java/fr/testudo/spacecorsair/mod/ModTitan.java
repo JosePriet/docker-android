@@ -531,6 +531,7 @@ public final class ModTitan {
                 if (e.removed) continue;
                 if (e.position.distance(ps.position) <= novaRadius + radiusOf(e)) {
                     doomHit(e, DMG[k] + ps.level * DMG_LVL[k], TICK_MS[k]);
+                    ModKretari.scorch(e, null);   // owner 2026-12-02: Furnace Nova ticks are fire hits
                     ModFx.part("fx_fire", e.position.x, e.position.y, 0, 0, 400, 40, 120, 1.0f, 0.5f, 0.15f, 0.9f, true, true);
                     if (e.removed || e.life <= 0) ModFx.boom(e.position.x, e.position.y, Math.max(160, radiusOf(e) * 4), 850, 1.0f, 0.8f, 0.6f);
                 }
@@ -602,7 +603,7 @@ public final class ModTitan {
             for (int i = 0; i < guestTargets.size(); i++) {
                 Element e = guestTargets.get(i);
                 if (e.removed || ModLan.isAlly(e)) continue;
-                if (e.position.distance(from.position) <= r + radiusOf(e)) { doomHit(e, base, TICK_MS[k], guestShot, guestDealt, seq); n++; }
+                if (e.position.distance(from.position) <= r + radiusOf(e)) { doomHit(e, base, TICK_MS[k], guestShot, guestDealt, seq); ModKretari.scorch(e, null); n++; }
             }
         } else {
             float hw = Math.max(0, Math.min(GUEST_HALF_MAX, half));
@@ -666,6 +667,7 @@ public final class ModTitan {
             float slice = e.maxLife * step * ModCcef.doomScale(e);   // CCEF: half of the capped share
             if (e.life - slice > 1) {                    // straight off the hull: no resistances, no shield
                 e.life -= slice;
+                ModReaver.slice(doomShot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
                 e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
                 if (e.lifeBar != null) e.lifeBar.setValue(e.lifeInPourc);
                 doomShot.damage = 0.001f;               // still a hit by the player (aggro, hostility, kill credit)

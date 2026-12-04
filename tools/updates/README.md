@@ -29,7 +29,19 @@ Two kinds of update:
   `hold.police_lo=0.4` / `hold.police_hi=0.65` / `hold.flag_lo=0.5` / `hold.flag_hi=0.8` (fractions of gun range),
   `events.first_s=90`, `events.gap_min_s=240`, `events.gap_max_s=360`, `events.distress_pay=6000`, `events.bounty_pay=12000`,
   `chain.window_s=6`, `chain.step=0.1`, `chain.cap=1.5`, `ccef.speed=1.35`, `ccef.dmg_taken=0.5`, `ccef.player_dmg=1.15`,
-  `ccef.warp_in_s=20`, `ccef.survive_s=120`, `ccef.warp_mult=1.5`, `ccef.reward_credits=10000000`.
+  `ccef.warp_in_s=20`, `ccef.survive_s=120`, `ccef.warp_mult=1.5`, `ccef.reward_credits=10000000`,
+  `kretari.regen_pct=0.008` (Brood-Mother regen per s, fraction of max hull; 0..0.05), `kretari.max_stacks=4` (1..8),
+  `kretari.stack_s=3` (0.5..10), `kretari.stack_cut=0.25` (regen cut per scorch stack; 0..1).
+  v62 elite police / CCEF: `police.size_frigate=1.15` (0.5-2), `police.size_destroyer=1.1` (0.5-2), `ccef.size_small=1.35` (0.5-2.5),
+  `police.tether_slow=0.7` (0.1-1), `police.tether_s=2.5` (0.5-10), `police.tether_cd_s=15` (3-120), `ccef.dash_mult=2` (1-4),
+  `ccef.dash_s=0.6` (0.1-3), `ccef.dash_cd_s=10` (2-120).
+  v64 Resolute emitters: `resolute.dr=0.15` (0-0.9), `resolute.trig_hull=0.05` (0.001-1), `resolute.trig_shield=0.2` (0.001-1),
+  `resolute.window_s=3` (0.5-10), `resolute.soak_s=8` (1-30), `resolute.fire_s=5` (1-30), `resolute.cd_s=20` (1-300),
+  `resolute.police_cd_s=40` (1-300), `resolute.big_cut=0.5` (0-1), `resolute.police_dr=0.7` (0-1), `resolute.police_cap=0.4` (0-5),
+  Reaver blood drain: `reaver.combat_s=3.5` (0.5..20), `reaver.ramp_s=10` (0.5..120), `reaver.drain_lo=0.02` / `reaver.drain_hi=0.04`
+  (hull per s; 0..0.2), `reaver.bonus_lo=0.05` / `reaver.bonus_hi=0.25` (0..2), `reaver.floor=0.35` (0..1), `reaver.heal_cap=0.05`
+  (heal per s, fraction of max hull; 0..1), `reaver.enemy_mult=0.33` (enemy lifesteal, heal cap, bonus; 0..1),
+  `reaver.steal_s1=0.15` .. `reaver.steal_s5=0.35` (0..1).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.

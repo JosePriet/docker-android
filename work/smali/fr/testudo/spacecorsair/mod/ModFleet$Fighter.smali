@@ -64,3 +64,20 @@
 
     return-object v0
 .end method
+
+.method public shoot()V
+    .registers 2
+
+    .prologue
+    .line 93
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModElite;->holdFire(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9
+
+    invoke-super {p0}, Lfr/testudo/spacecorsair/business/ennemis/BasicEnnemyShip;->shoot()V
+
+    :cond_9
+    return-void
+.end method
