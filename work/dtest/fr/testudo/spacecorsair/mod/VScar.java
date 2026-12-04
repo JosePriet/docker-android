@@ -107,6 +107,29 @@ public class VScar {
             is("solid masks: part of each box, nothing outside", masks);
         }
 
+        // every packed hull: boxes inside canvas and atlas, no atlas overlap, masks hit their pieces, no stretching
+        boolean allOk = true; String why = "";
+        for (java.util.Map.Entry<String, ModWreckData.Hull> en : ModWreckData.HULLS.entrySet()) {
+            for (ModWreckData.Piece[] v : en.getValue().variants) {
+                for (int i = 0; i < v.length; i++) {
+                    float[] cv = v[i].canvas, at = v[i].atlas;
+                    boolean ok = cv[0] >= 0 && cv[1] >= 0 && cv[2] <= 1 && cv[3] <= 1 && cv[0] < cv[2] && cv[1] < cv[3]
+                        && at[0] >= 0 && at[1] >= 0 && at[2] <= 1 && at[3] <= 1 && Math.abs((cv[2] - cv[0]) - (at[2] - at[0])) < 0.002f
+                        && v[i].solid(0.5f, 0.5f) | v[i].solid(0.3f, 0.5f) | v[i].solid(0.7f, 0.5f) | v[i].solid(0.5f, 0.3f) | v[i].solid(0.5f, 0.7f);
+                    for (int j = i + 1; j < v.length; j++) {
+                        float[] b = v[j].atlas;
+                        if (at[0] < b[2] && b[0] < at[2] && at[1] < b[3] && b[1] < at[3]) ok = false;
+                    }
+                    if (!ok) { allOk = false; why = en.getKey(); }
+                }
+            }
+        }
+        is("all " + ModWreckData.HULLS.size() + " hulls: boxes, no atlas overlap, masks " + why, allOk);
+        is("refit stages use the base hull's wrecks", "monolith".equals(ModWreck.wreckArt("monolith_stage4")) && "albatros".equals(ModWreck.wreckArt("albatros")) && ModWreck.wreckArt(null) == null);
+        is("police flagships use their source's wrecks", "cap_varn".equals(ModWreck.wreckArt("pol_cap_varn")) && "cap_varn".equals(ModWreck.wreckArt("pol_cap_varn[2]")));
+        ModWreckData.Hull mo = ModWreckData.HULLS.get("monolith");
+        is("monolith: pieces 3, 3, 4 + debris", mo != null && mo.variants.length == 3 && mo.variants[0].length == 3 && mo.variants[1].length == 3 && mo.variants[2].length == 4 && mo.debris);
+
         System.out.println(bad == 0 ? "VSCAR VALUES-OK" : "VSCAR FAILED " + bad);
     }
 }

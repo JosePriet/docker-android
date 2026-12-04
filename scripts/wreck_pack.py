@@ -73,19 +73,22 @@ def variant(k, img):
         c = img[y0:y1, x0:x1].copy()
         c[~own] = 0
         crops.append((c, (y0, y1, x0, x1)))
-    # shelf packing, tallest first, atlas width = canvas
+    # skyline packing (bottom-left), tallest first, atlas width = canvas, 2 px between boxes. Shelf packing wasted the
+    # space beside a tall piece (graywall v3 needed 1024 x 2048; skyline fits it in 1024 x 1024).
     order = sorted(range(len(crops)), key=lambda i: -crops[i][0].shape[0])
     W = CANVAS
-    x = y = shelf = 0
+    sky = np.zeros(W, np.int64)
     at = [None] * len(crops)
     for i in order:
         h, w = crops[i][0].shape[:2]
-        if x + w > W:
-            x, y, shelf = 0, y + shelf + 2, 0
+        best = None
+        for x in range(0, W - w + 1):
+            y = int(sky[x:x + w].max())
+            if best is None or y < best[0]: best = (y, x)
+        y, x = best
         at[i] = (y, x)
-        x += w + 2
-        shelf = max(shelf, h)
-    H = pot(y + shelf)
+        sky[x:min(W, x + w + 2)] = y + h + 2
+    H = pot(int(max(at[i][0] + crops[i][0].shape[0] for i in range(len(crops)))))
     atlas = np.zeros((H, W, 4), np.uint8)
     out = []
     for i, (c, (y0, y1, x0, x1)) in enumerate(crops):
