@@ -422,7 +422,10 @@ public final class ModTitanAI {
                 float k01 = 1.0f - s.act / 3000.0f;
                 float ang = s.ang0 + (s.ang1 - s.ang0) * k01;
                 float toP = (float) Math.toDegrees(Math.atan2(ps.position.y - g.position.y, ps.position.x - g.position.x));
-                if (Math.abs(ModLive.normDelta(toP - ang)) < 4.0f && dist < 3200) ModV34.skillHit(ps, g, ps.maxLife * 0.25f * j / 1000.0f, true);
+                if (Math.abs(ModLive.normDelta(toP - ang)) < 4.0f && dist < 3200) {
+                    ModResolute.lanceHit = true;   // v64: a doomsday lance, hits through the Resolute window
+                    try { ModV34.skillHit(ps, g, ps.maxLife * 0.25f * j / 1000.0f, true); } finally { ModResolute.lanceHit = false; }
+                }
             }
             if (s.b <= 0 && dist < 3500) {           // boost dash
                 s.b = 8000; s.act2 = 900;

@@ -36,3 +36,4 @@ hooks62_laserhit 2026-12-01: EnergyLaser.onImpactWithElement skips the stock red
 hooks60_music 2026-11-27: MusicManager.initMusic MediaPlayer.create x7 -> ModSound.music (content packs: music/<raw name>.ogg replaces a track)
 hooks60_scars 2026-11-30: Element.applyDamage -> ModScars.damage after Mod.creditKiller (damage states: hit marks by weapon family, killing family for wrecks)
 hooks61_noverbox 2026-12-01: UserEngagement.proposeVersionUpdate no longer opens the stock 1.5.1 changelog box after an update (version prefs still written)
+hooks64_resolute 2026-12-03: PlayerShip.applyDamage -> ModResolute.playerDamage first; Element.applyDamage -> ModResolute.enemyDamage before ModScars.damage (v64 Resolute shield emitters)

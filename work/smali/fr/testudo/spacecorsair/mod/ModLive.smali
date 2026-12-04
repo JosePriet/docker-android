@@ -2512,7 +2512,7 @@
 
     move/from16 p1, v3
 
-    .line 627
+    .line 631
     :goto_f
     return p1
 
@@ -2548,77 +2548,96 @@
     .line 600
     move-object/from16 v0, p2
 
-    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->damageIn(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModResolute;->hitIn(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
 
     move-result v2
 
     .line 601
-    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModPolice;->armor(Lfr/testudo/spacecorsair/business/Element;F)F
+    move-object/from16 v0, p2
+
+    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->damageIn(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
 
     move-result v2
 
     .line 602
+    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModPolice;->armor(Lfr/testudo/spacecorsair/business/Element;F)F
+
+    move-result v2
+
+    .line 603
     move-object/from16 v0, p2
 
     invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModCcef;->damageIn(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
 
     move-result v2
 
-    .line 603
-    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overAbsorb(Lfr/testudo/spacecorsair/business/Element;F)F
-
-    move-result v2
-
     .line 604
-    move-object/from16 v0, p2
-
-    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModV34;->shieldAbsorb(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
-
-    move-result v2
-
-    .line 605
-    move-object/from16 v0, p2
-
-    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModPolice;->hit(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overAbsorb(Lfr/testudo/spacecorsair/business/Element;F)F
 
     move-result v2
 
     .line 606
     move-object/from16 v0, p2
 
+    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModV34;->shieldAbsorb(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+
+    move-result v4
+
+    .line 607
+    sub-float/2addr v2, v4
+
+    invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModResolute;->shieldTaken(Lfr/testudo/spacecorsair/business/Element;F)V
+
+    .line 608
+    move-object/from16 v0, p2
+
+    invoke-static {p0, v4, v0}, Lfr/testudo/spacecorsair/mod/ModPolice;->hit(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+
+    move-result v2
+
+    .line 609
+    move-object/from16 v0, p2
+
     invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModHornet;->damageIn(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+
+    move-result v2
+
+    .line 610
+    move-object/from16 v0, p2
+
+    invoke-static {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModResolute;->capPlayer(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
 
     move-result v14
 
-    .line 607
+    .line 611
     move-object/from16 v0, p2
 
     invoke-static {p0, v0, v14}, Lfr/testudo/spacecorsair/mod/ModKretari;->onHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;F)V
 
-    .line 608
+    .line 612
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLive;->onHit(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 609
+    .line 613
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v2, :cond_99
+    if-eqz v2, :cond_a9
 
-    if-eqz p2, :cond_99
+    if-eqz p2, :cond_a9
 
-    .line 610
+    .line 614
     move-object v0, p0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
     move-object v2, v0
 
-    .line 611
+    .line 615
     invoke-static {v2, v14}, Lfr/testudo/spacecorsair/mod/ModLevFx;->hit(Lfr/testudo/spacecorsair/business/player/PlayerShip;F)V
 
-    .line 612
+    .line 616
     iget-object v4, v2, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
-    if-eqz v4, :cond_92
+    if-eqz v4, :cond_a2
 
     iget-object v4, v2, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
@@ -2626,9 +2645,9 @@
 
     cmpl-float v3, v4, v3
 
-    if-lez v3, :cond_92
+    if-lez v3, :cond_a2
 
-    .line 613
+    .line 617
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-object/from16 v0, p2
@@ -2657,44 +2676,44 @@
 
     move-result v3
 
-    .line 614
+    .line 618
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModShield;->impact(F)V
 
-    .line 615
+    .line 619
     move-object/from16 v0, p2
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/projectiles/Projectile;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-static {v2, v3, v14}, Lfr/testudo/spacecorsair/mod/ModMonolith;->hit(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
-    :try_end_92
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_92} :catch_ec
+    :try_end_a2
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_a2} :catch_fc
 
-    :cond_92
-    :goto_92
+    :cond_a2
+    :goto_a2
     move/from16 p1, v14
 
-    .line 626
-    :goto_94
+    .line 630
+    :goto_a4
     invoke-static/range {p0 .. p2}, Lfr/testudo/spacecorsair/mod/ModQol;->onHit(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
     goto/16 :goto_f
 
-    .line 617
-    :cond_99
-    if-eqz p2, :cond_92
+    .line 621
+    :cond_a9
+    if-eqz p2, :cond_a2
 
     cmpl-float v2, p1, v3
 
-    if-lez v2, :cond_92
+    if-lez v2, :cond_a2
 
-    .line 618
-    :try_start_9f
+    .line 622
+    :try_start_af
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/Element;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v7
 
-    .line 619
-    if-eqz v7, :cond_92
+    .line 623
+    if-eqz v7, :cond_a2
 
     iget-object v2, v7, Lfr/testudo/spacecorsair/display/Drawable;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
@@ -2706,7 +2725,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_92
+    if-eqz v2, :cond_a2
 
     invoke-static {}, Ljava/lang/Math;->random()D
 
@@ -2716,9 +2735,9 @@
 
     cmpg-double v2, v2, v4
 
-    if-gez v2, :cond_92
+    if-gez v2, :cond_a2
 
-    .line 620
+    .line 624
     const-string v2, "fx_ichor_sheet"
 
     const/4 v3, 0x4
@@ -2762,16 +2781,16 @@
     const/4 v13, 0x1
 
     invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
-    :try_end_eb
-    .catch Ljava/lang/Throwable; {:try_start_9f .. :try_end_eb} :catch_ec
+    :try_end_fb
+    .catch Ljava/lang/Throwable; {:try_start_af .. :try_end_fb} :catch_fc
 
-    goto :goto_92
+    goto :goto_a2
 
-    .line 623
-    :catch_ec
+    .line 627
+    :catch_fc
     move-exception v2
 
-    goto :goto_94
+    goto :goto_a4
 .end method
 
 .method private static hostileEnemy(Lfr/testudo/spacecorsair/business/Element;)Z

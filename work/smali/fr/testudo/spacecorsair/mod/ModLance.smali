@@ -1616,8 +1616,8 @@
     .prologue
     const/4 v11, 0x0
 
-    .line 510
     .line 511
+    .line 512
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBolts:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -1637,7 +1637,7 @@
 
     if-ge v10, v0, :cond_76
 
-    .line 512
+    .line 513
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBolts:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v12}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1646,7 +1646,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;
 
-    .line 513
+    .line 514
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModLance;->eSenders:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v12}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -1657,7 +1657,7 @@
 
     check-cast v2, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 514
+    .line 515
     if-eqz v2, :cond_79
 
     iget-boolean v1, v2, Lfr/testudo/spacecorsair/business/Element;->removed:Z
@@ -1670,7 +1670,7 @@
 
     move v0, v10
 
-    .line 511
+    .line 512
     :goto_2c
     add-int/lit8 v1, v12, -0x1
 
@@ -1680,11 +1680,11 @@
 
     goto :goto_b
 
-    .line 515
+    .line 516
     :cond_31
     const/4 v3, 0x1
 
-    .line 516
+    .line 517
     add-int/lit8 v1, v12, 0x1
 
     :goto_34
@@ -1706,7 +1706,7 @@
 
     move v1, v11
 
-    .line 517
+    .line 518
     :goto_45
     if-nez v1, :cond_4c
 
@@ -1714,13 +1714,13 @@
 
     goto :goto_2c
 
-    .line 516
+    .line 517
     :cond_49
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_34
 
-    .line 518
+    .line 519
     :cond_4c
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
 
@@ -1732,7 +1732,7 @@
 
     const/high16 v5, 0x42080000    # 34.0f
 
-    .line 519
+    .line 520
     :goto_55
     iget-object v1, v2, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -1760,18 +1760,18 @@
 
     invoke-static/range {v1 .. v9}, Lfr/testudo/spacecorsair/mod/ModLance;->beam(FFFFFFFJ)V
 
-    .line 520
+    .line 521
     add-int/lit8 v0, v10, 0x1
 
     goto :goto_2c
 
-    .line 518
+    .line 519
     :cond_73
     const/high16 v5, 0x41c00000    # 24.0f
 
     goto :goto_55
 
-    .line 522
+    .line 523
     :cond_76
     return-void
 
@@ -2221,17 +2221,17 @@
 
     cmp-long v0, p1, v0
 
-    if-gez v0, :cond_96
+    if-gez v0, :cond_9c
 
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBurnNext:J
 
     cmp-long v0, p1, v0
 
-    if-ltz v0, :cond_96
+    if-ltz v0, :cond_9c
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
 
-    if-nez v0, :cond_96
+    if-nez v0, :cond_9c
 
     .line 502
     const-wide/16 v0, 0xfa
@@ -2241,6 +2241,12 @@
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBurnNext:J
 
     .line 503
+    const/4 v0, 0x1
+
+    sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
+
+    .line 504
+    :try_start_56
     sget v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBurnDps:F
 
     const/high16 v1, 0x3e800000    # 0.25f
@@ -2249,16 +2255,22 @@
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBurnFrom:Lfr/testudo/spacecorsair/business/Element;
 
-    if-eqz v0, :cond_97
+    if-eqz v0, :cond_9d
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBurnFrom:Lfr/testudo/spacecorsair/business/Element;
 
-    :goto_5e
+    :goto_61
     const/4 v2, 0x0
 
     invoke-virtual {p0, v1, v0, v2}, Lfr/testudo/spacecorsair/business/player/PlayerShip;->applyDamage(FLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
+    :try_end_65
+    .catchall {:try_start_56 .. :try_end_65} :catchall_9f
 
-    .line 504
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
+
+    .line 505
     const-string v0, "fx_fire"
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2313,15 +2325,24 @@
 
     invoke-static/range {v0 .. v13}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 506
-    :cond_96
+    .line 507
+    :cond_9c
     return-void
 
-    :cond_97
+    :cond_9d
     move-object v0, p0
 
-    .line 503
-    goto :goto_5e
+    .line 504
+    goto :goto_61
+
+    :catchall_9f
+    move-exception v0
+
+    const/4 v1, 0x0
+
+    sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
+
+    throw v0
 .end method
 
 .method static equipBlock(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
@@ -3208,38 +3229,38 @@
     .prologue
     const-wide/16 v2, 0x0
 
-    .line 525
+    .line 526
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->live:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 526
+    .line 527
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->eBolts:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 527
+    .line 528
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->eSenders:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 528
+    .line 529
     const/4 v0, 0x0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModLance;->burnTarget:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 529
+    .line 530
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModLance;->eBurnUntil:J
 
-    .line 530
+    .line 531
     const/4 v0, 0x0
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModLance;->heat:F
 
-    .line 531
+    .line 532
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModLance;->coolUntil:J
 
-    .line 532
+    .line 533
     return-void
 .end method
 

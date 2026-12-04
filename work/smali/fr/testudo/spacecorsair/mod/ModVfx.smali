@@ -1987,7 +1987,7 @@
     .line 334
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    if-eqz v0, :cond_43
+    if-eqz v0, :cond_49
 
     move-object v0, p0
 
@@ -2014,7 +2014,7 @@
     move-result-object v2
 
     .line 338
-    if-eqz v2, :cond_23
+    if-eqz v2, :cond_29
 
     iget v0, v2, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
 
@@ -2022,22 +2022,28 @@
     :goto_18
     const/4 v2, 0x4
 
-    if-eq v0, v2, :cond_2a
+    if-eq v0, v2, :cond_30
 
     const/4 v2, 0x6
 
-    if-eq v0, v2, :cond_2a
+    if-eq v0, v2, :cond_30
 
     const/4 v2, 0x5
 
-    if-eq v0, v2, :cond_2a
+    if-eq v0, v2, :cond_30
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModResolute;->bigFx(Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_30
 
     move v0, v1
 
     goto :goto_d
 
     .line 338
-    :cond_23
+    :cond_29
     iget-object v0, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModShips;->originalClass(Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;)I
@@ -2047,19 +2053,19 @@
     goto :goto_18
 
     .line 340
-    :cond_2a
+    :cond_30
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    if-eq p0, v0, :cond_32
+    if-eq p0, v0, :cond_38
 
     move v0, v1
 
     goto :goto_d
 
     .line 341
-    :cond_32
+    :cond_38
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
@@ -2079,62 +2085,68 @@
     goto :goto_d
 
     .line 343
-    :cond_43
+    :cond_49
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->isDrone(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_4b
+    if-eqz v0, :cond_51
 
     move v0, v1
 
     goto :goto_d
 
     .line 344
-    :cond_4b
+    :cond_51
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v0
 
-    if-nez v0, :cond_57
+    if-nez v0, :cond_5d
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->isTitanClass(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_5a
+    if-eqz v0, :cond_60
 
-    :cond_57
+    :cond_5d
     const/high16 v0, 0x3f800000    # 1.0f
 
     goto :goto_d
 
     .line 345
-    :cond_5a
+    :cond_60
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
-    if-nez v0, :cond_60
+    if-nez v0, :cond_66
 
     move v0, v1
 
     goto :goto_d
 
     .line 346
-    :cond_60
+    :cond_66
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
 
     move-result v0
 
     const/4 v2, 0x3
 
-    if-ge v0, v2, :cond_69
+    if-ge v0, v2, :cond_75
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModResolute;->bigFx(Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_75
 
     move v0, v1
 
     goto :goto_d
 
     .line 347
-    :cond_69
+    :cond_75
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV35;->enemyStage(Lfr/testudo/spacecorsair/business/Element;)I
 
     move-result v0
