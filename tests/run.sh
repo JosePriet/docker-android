@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ] || [ "$STAGE" = DIM ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -573,6 +573,46 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
   # ---- Reaver blood drain (owner 2026-12-02/03): Crimson Throne at refit 10 (s5, full effects), the Reaver flagship held
   # 1100 u above and attacking the player (aggro, no hull cut), fire held 16 s (ramp 10 s + 3.5 s settle), Furnace Nova,
   # then the flagship removed (combat ends, ramp resets). 1 s "reaver" log lines: ramp, bonus, drain, dealt, healed, plates.
+  # ---- v67 Kre'tari dimension shift (owner 2026-12-02): Cradle of Echoes (Kre'tari hull), energy forced full ("full");
+  # out of combat it must not shift; two spawned albatros "marked" as Kre'tari ships attack ("near") -> combat -> the player
+  # shifts (15 s, +35% speed via snare, shield regen x1.75, 35% less taken, lost hull cuts time); fire held so the NPCs
+  # take hits and shift too; then the Brood-Mother at 40% hull (capfight) shifts for good with half regen.
+  if [ "$STAGE" = DIM ]; then
+    LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    dm() { grep "CorsairMod.*dimension" $LG | sed 's/^.*): //'; }
+    if fly hullSecretKretari "Cradle of Echoes" secret_kretari; then
+      put corsair_dimension log,god; sleep 6; shot calm
+      log "EVIDENCE calm (filling): $(dm | tail -3 | tr '\n' ' ')"
+      put corsair_dimension log,god,full; sleep 5; shot full_no_combat
+      log "EVIDENCE full, no combat (must not shift): $(dm | tail -3 | tr '\n' ' ')"
+      put corsair_spawn albatros,ai; sleep 2; put corsair_spawn defensor,ai; sleep 2
+      put corsair_dimension log,god,full,mark,near; sleep 4; shot enemies_near
+      for k in 1 2 3 4 5 6; do sleep 2; shot shift_$k; done
+      log "EVIDENCE shifted under fire: $(dm | tail -8 | tr '\n' ' ')"
+      # move: after-images (left stick up), then hold fire at the marked ships
+      a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE 222 650
+      for k in 1 2 3; do sleep 0.7; shot move_$k; done
+      a shell input motionevent UP 222 650; sleep 0.3
+      a shell input motionevent DOWN 1962 940
+      for k in 1 2 3 4 5 6 7 8; do sleep 2; shot fire_$k; done
+      a shell input motionevent UP 1962 940; sleep 0.3
+      log "EVIDENCE fire (npc shifts, drops): $(dm | tail -16 | tr '\n' ' ')"
+      put corsair_dimension log,god; sleep 18; shot after_timer
+      log "EVIDENCE timer runs out (no full): $(dm | tail -18 | tr '\n' ' ')"
+      put corsair_weapon modArtilleryL15; put corsair_capital kretari; sleep 6; put corsair_dimension log,god,brood; sleep 3; shot brood_full
+      log "EVIDENCE brood full hull: $(dm | grep brood | tail -2 | tr '\n' ' ')"
+      put corsair_capfight 1; sleep 8; shot brood_enrage_1; sleep 4; shot brood_enrage_2
+      a shell input motionevent DOWN 1962 940
+      for k in 1 2 3 4; do sleep 2; shot brood_fire_$k; done
+      a shell input motionevent UP 1962 940; sleep 0.3
+      log "EVIDENCE brood enrage: $(dm | grep brood | tail -8 | tr '\n' ' ')"
+      log "EVIDENCE kregen (half regen): $(grep 'kregen' $LG | tail -4 | sed 's/^.*): //' | tr '\n' ' ')"
+      dm > $OUT/dimension_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError|GLES|glError" $LG > $OUT/dim_events.txt
+      a shell "rm -f $T/corsair_dimension $T/corsair_capital $T/corsair_capfight $T/corsair_spawn $T/corsair_weapon"
+    fi
+    finish; exit 0
+  fi
   if [ "$STAGE" = REAV ]; then
     LG=$OUT/logcat_live.txt
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
