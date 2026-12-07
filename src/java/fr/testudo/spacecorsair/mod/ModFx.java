@@ -44,6 +44,8 @@ public final class ModFx {
         boolean repeatT;
         /** v30: draw the texture's shape in the flat tint colour (rim lights): RGB = vertex colour, alpha = texture alpha. */
         boolean flat;
+        /** v67 Kre'tari dimension shift: 0 normal, INVERT or MULTIPLY over what is already drawn, inside the texture's shape. */
+        int blend;
         /** v33: per-corner alpha, v0 side then v1 side (x the queued alpha); null = uniform. Wreck burn gradients. */
         float[] edgeA;
         private FloatBuffer uv, col;
@@ -99,6 +101,25 @@ public final class ModFx {
             gl.glRotatef(spin, 0, 0, 1);
             gl.glScalef(w, h, 1);
             boolean fl = flat;
+            int bl = blend;
+            if (bl != 0) fl = false;
+            if (bl != 0) {
+                // v67: RGB = glColor x texture alpha, alpha = glColor alpha x texture alpha (a coverage mask), then
+                // INVERT: dst -> lerp(dst, 1 - dst, k x mask); MULTIPLY: dst -> dst x lerp(1, colour, mask)
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, GL10.GL_TEXTURE_ENV_MODE, 0x8570);        // GL_COMBINE
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8571, GL10.GL_MODULATE);                // COMBINE_RGB
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8580, 0x8577);                          // SRC0_RGB = PRIMARY_COLOR
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8590, 0x0300);                          // OPERAND0_RGB = SRC_COLOR
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8581, 0x1702);                          // SRC1_RGB = TEXTURE
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8591, 0x0302);                          // OPERAND1_RGB = SRC_ALPHA
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8572, GL10.GL_MODULATE);                // COMBINE_ALPHA
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8588, 0x1702);                          // SRC0_ALPHA = TEXTURE
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8598, 0x0302);                          // OPERAND0_ALPHA
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8589, 0x8577);                          // SRC1_ALPHA = PRIMARY_COLOR
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, 0x8599, 0x0302);                          // OPERAND1_ALPHA
+                if (bl == INVERT) gl.glBlendFunc(0x0307, GL10.GL_ONE_MINUS_SRC_ALPHA);   // GL_ONE_MINUS_DST_COLOR
+                else gl.glBlendFunc(0x0306, GL10.GL_ONE_MINUS_SRC_ALPHA);                // GL_DST_COLOR
+            }
             if (fl) {
                 // GLES 1.1 texture combiner: colour from glColor, alpha = texture alpha x glColor alpha
                 gl.glTexEnvf(GL10.GL_TEXTURE_ENV, GL10.GL_TEXTURE_ENV_MODE, 0x8570);        // GL_COMBINE
@@ -124,6 +145,10 @@ public final class ModFx {
             gl.glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4);
             if (ea != null) gl.glDisableClientState(GL10.GL_COLOR_ARRAY);
             if (fl) gl.glTexEnvf(GL10.GL_TEXTURE_ENV, GL10.GL_TEXTURE_ENV_MODE, GL10.GL_MODULATE);
+            if (bl != 0) {
+                gl.glTexEnvf(GL10.GL_TEXTURE_ENV, GL10.GL_TEXTURE_ENV_MODE, GL10.GL_MODULATE);
+                gl.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);   // the scene's normal blend
+            }
             if (rep) gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, GL10.GL_CLAMP_TO_EDGE);
             gl.glColor4f(1, 1, 1, 1);
             gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
@@ -176,6 +201,7 @@ public final class ModFx {
         if (s == null) return;
         s.fullUV();
         s.flat = false;
+        s.blend = 0;
         queue(s, x, y, w, h, rot, r, g, b, a, add);
     }
 
@@ -185,6 +211,7 @@ public final class ModFx {
         Sprite s = take(tex, a);
         if (s == null) return;
         s.flat = false;
+        s.blend = 0;
         s.u0 = u0; s.v0 = v0; s.u1 = u1; s.v1 = v1;
         s.repeatT = repeatT;
         queue(s, x, y, w, h, rot, r, g, b, a, add);
@@ -204,6 +231,8 @@ public final class ModFx {
                               float u0, float v0, float u1, float v1) {
         boolean fl = flatNext;
         flatNext = false;
+        int bl = blendNext;
+        blendNext = 0;
         if (t == null || a <= 0.01f || budget <= 0) return;
         budget--;
         Sprite s = RING[ringPos];
@@ -212,6 +241,7 @@ public final class ModFx {
         s.u0 = u0; s.v0 = v0; s.u1 = u1; s.v1 = v1;
         s.repeatT = false;
         s.flat = fl;
+        s.blend = bl;
         queue(s, x, y, w, h, rot, r, g, b, a, add);
     }
 
@@ -225,6 +255,7 @@ public final class ModFx {
         s.u0 = 0; s.v0 = 1; s.u1 = 1; s.v1 = 0;   // upright, like ModLive.upright (scene drawn y-up)
         s.repeatT = false;
         s.flat = false;
+        s.blend = 0;
         s.edgeA = null;
         s.w = w;
         s.h = h;
@@ -235,6 +266,9 @@ public final class ModFx {
 
     /** v30: the next sprTex draws a flat-colour silhouette (rim lights). */
     static boolean flatNext;
+    /** v67: the next sprTex draws INVERT or MULTIPLY inside the texture's shape (Kre'tari dimension shift). */
+    static int blendNext;
+    static final int INVERT = 1, MULTIPLY = 2;
 
     /** v30: on-demand art (ModArt.ready): skipped until the texture is on the GPU. */
     public static void sprR(String tex, float x, float y, float w, float h, float rot, float r, float g, float b, float a, boolean add) {

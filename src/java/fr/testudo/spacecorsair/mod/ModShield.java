@@ -84,6 +84,11 @@ public final class ModShield {
      * included). Never throws: the stock rate is returned on any problem.
      */
     public static float rate(Shield s, float f) {
+        float r = rate0(s, f);
+        return s == null ? r : r * ModDimension.shieldMult(s.holder);   // v67 Kre'tari dimension shift: regen +75% (wrapped)
+    }
+
+    private static float rate0(Shield s, float f) {
         try {
             if (s == null || s.capacity <= 0) return f;
             float frac = s.currentValue / s.capacity;

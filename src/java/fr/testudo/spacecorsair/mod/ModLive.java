@@ -99,6 +99,7 @@ public final class ModLive {
                 frame();
                 trail(e);   // v59 item 7: engine ribbon under the hull
                 ModReaver.under(e);   // owner 2026-12-02: enemy Reaver blood aura
+                ModDimension.under(e);   // v67: Kre'tari rift ring and after-images
                 under(e);
                 ModPolice.under(e);   // v42: police Monolith aura
                 ModWings.underEnemy(e);   // v43a-2: Mantis/Verdant s5 enemy rear wings
@@ -114,6 +115,7 @@ public final class ModLive {
             try {
                 over(e);
                 ModReaver.over(e);   // owner 2026-12-02: enemy Reaver veins, plates off hulls a Reaver hit
+                ModDimension.over(e);   // v67: shifted Kre'tari hull
                 ModPolice.lights(e);   // v42: police light bar
                 ModStationGuns.draw(e);   // v44: station turrets on the POI art
             } catch (Throwable t) {
@@ -596,6 +598,7 @@ public final class ModLive {
             out = ModAnchor.beam(target, out, p);   // v39: enemy beams through the Leviathan anchor wall
             if (out <= 0 && dmg > 0) return 0;
             out = ModReaver.outgoing(p, out);   // owner 2026-12-02: Reaver blood drain damage ramp (+5% to +25%)
+            out = ModDimension.hitIn(target, out, p);   // v67 Kre'tari dimension shift: +30% dealt, NPCs -35% taken, +1% energy per hit
             out = ModSkill.damageIn(target, out, p);   // v59 Bulwark Field: less damage inside the dome
             out = ModV34.damage(target, out, p);
             out = ModEnemyGuns.damageIn(target, out, p);   // v43a-15: Helion shield breaker

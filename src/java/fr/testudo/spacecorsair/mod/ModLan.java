@@ -104,7 +104,8 @@ public final class ModLan {
     static final int MAX_MSG = 256 * 1024;
     private static final int OK = 0, DECLINED = 1, VERSION = 2, KICKED = 3, BADCODE = 4, FILES = 5;   // FILES (owner 2026-11-18, spec item 6): same version, different game files   // owner 2026-11-18: BADCODE = a private local room, code missing or wrong
     private static final int MSG_DEF = 1, MSG_FRAME = 2, MSG_STATE = 3, MSG_SHOT = 4, MSG_BYE = 5, MSG_Z = 6, MSG_CHAT = 7, MSG_KILL = 8, MSG_PING = 9, MSG_LFRAME = 10, MSG_LSTATE = 11, MSG_STYLE = 12, MSG_DECL = 13,
-        MSG_DRONE = 14, MSG_DOOM = 15, MSG_REAVER = 16;   // owner 2026-12-03: Reaver blood drain for the co-op guest (ModReaver)   // GPT check BH04 prototype (switch ModLan.extra, off): guest drone launch, guest doomsday ticks   // v45: 6 = a deflated FRAME / STATE (type byte first)
+        MSG_DRONE = 14, MSG_DOOM = 15, MSG_REAVER = 16,
+        MSG_DIM = 19;   // v67 Kre'tari dimension shift (ModDimension); 17/18/20 are taken by the v65/v66/v68 ability branches   // owner 2026-12-03: Reaver blood drain for the co-op guest (ModReaver)   // GPT check BH04 prototype (switch ModLan.extra, off): guest drone launch, guest doomsday ticks   // v45: 6 = a deflated FRAME / STATE (type byte first)
     private static final int R_SPRITE = 0, R_FX = 1, R_TEXT = 2, R_POINT = 3, R_BAR = 4;
     private static final int MAX_REMOTE = 2200;   // render queue holds 2500 per frame
 
@@ -973,6 +974,7 @@ public final class ModLan {
         synchronized (inLock) { inFrame = null; inState = null; pendingDecl = null; inShots.clear(); inDrones.clear(); inDooms.clear(); }
         dmgSent = 0; dmgSeen = 0; xpSent = 0; xpSeen = 0; xpBase = -1; dmgBase = -1;
         ModReaver.lanReset();
+        ModDimension.lanReset();   // v67
         capAt = 0; moveAt = 0; moveHold = false; roundDmg = 0; jumps = 0; jumpWin = 0; moveSeen = 0; moveGrace = 0; graceAt = 0; obsSpeed = 0;
         synchronized (inLock) { inKills.clear(); }
     }
@@ -1122,7 +1124,7 @@ public final class ModLan {
                         InState gs = inState;
                         if (gs != null) { float gx = p.x - gs.x, gy = p.y - gs.y; if (gx * gx + gy * gy > FAR_FX * FAR_FX) { fxDropped++; continue; } }
                     }
-                    int fl = fx ? (zoom ? 1 : 0) | (s.additive ? 2 : 0) | (s.flat ? 4 : 0) | (s.repeatT ? 8 : 0) | (s.edgeA != null ? 16 : 0) : (zoom ? 1 : 0);
+                    int fl = fx ? (zoom ? 1 : 0) | (s.additive ? 2 : 0) | (s.flat ? 4 : 0) | (s.repeatT ? 8 : 0) | (s.edgeA != null ? 16 : 0) | ((s.blend & 3) << 5) : (zoom ? 1 : 0);   // v67: blend in bits 5-6
                     if (ModLanSync.sprite(o, fx, id, p.x - ox, p.y - oy, fSpin.getFloat(re), b255(a), b255(r), b255(g), b255(b), fl,
                         fx ? s.w : d.dimensions.x, fx ? s.h : d.dimensions.y, fx ? s.u0 : 0, fx ? s.v0 : 0, fx ? s.u1 : 1, fx ? s.v1 : 1,
                         fx && s.edgeA != null, fx && s.edgeA != null ? s.edgeA[0] : 0, fx && s.edgeA != null ? s.edgeA[1] : 0)) n++;
@@ -1134,7 +1136,7 @@ public final class ModLan {
                 o.writeByte(b255(a)); o.writeByte(b255(r)); o.writeByte(b255(g)); o.writeByte(b255(b));
                 if (fx) {
                     ModFx.Sprite s = (ModFx.Sprite) d;
-                    int fl = (zoom ? 1 : 0) | (s.additive ? 2 : 0) | (s.flat ? 4 : 0) | (s.repeatT ? 8 : 0) | (s.edgeA != null ? 16 : 0);
+                    int fl = (zoom ? 1 : 0) | (s.additive ? 2 : 0) | (s.flat ? 4 : 0) | (s.repeatT ? 8 : 0) | (s.edgeA != null ? 16 : 0) | ((s.blend & 3) << 5);   // v67: blend
                     o.writeByte(fl);
                     o.writeFloat(s.w); o.writeFloat(s.h);
                     o.writeFloat(s.u0); o.writeFloat(s.v0); o.writeFloat(s.u1); o.writeFloat(s.v1);
@@ -1481,6 +1483,13 @@ public final class ModLan {
             float v = fin(in.readFloat());
             if (role == HOST) ModReaver.lanIn(true, rv, v);
             else if (role == GUEST) ModReaver.lanIn(false, rv, v);
+        } else if (type == MSG_DIM) {   // v67: guest -> host {1, shifted, 0}; host -> guest {2, false, hits its shots landed}
+            if (b.length > 16) throw new IOException("dimension state too large");
+            int kind = in.readUnsignedByte();
+            boolean on = in.readBoolean();
+            int v = in.readInt();
+            if (role == HOST && kind == 1) ModDimension.lanIn(true, on, 0);
+            else if (role == GUEST && kind == 2 && v >= 0) ModDimension.lanIn(false, false, v);
         } else if (type == MSG_DOOM && role == HOST && extra) {
             if (b.length > 64) throw new IOException("doomsday tick too large");
             synchronized (inLock) { if (inDooms.size() < 50) inDooms.add(b); }
@@ -1599,6 +1608,7 @@ public final class ModLan {
                     s.u0 = r.u0; s.v0 = r.v0; s.u1 = r.u1; s.v1 = r.v1;
                     s.additive = (r.flags & 2) != 0;
                     s.flat = (r.flags & 4) != 0;
+                    s.blend = (r.flags >> 5) & 3;   // v67 dimension shift: invert / multiply
                     s.repeatT = (r.flags & 8) != 0;
                     if ((r.flags & 16) != 0) {
                         if (s.edgeA == null) s.edgeA = new float[2];
@@ -2459,6 +2469,19 @@ public final class ModLan {
         }
     }
 
+    /** v67 ModDimension: guest -> host its shift (kind 1); host -> guest the running total of hits its shots landed (kind 2). */
+    static void sendDim(int kind, boolean on, int v) {
+        if (!connected) return;
+        try {
+            ByteArrayOutputStream bo = new ByteArrayOutputStream(8);
+            DataOutputStream o = new DataOutputStream(bo);
+            o.writeByte(kind); o.writeBoolean(on); o.writeInt(v);
+            sendReliable(MSG_DIM, bo);
+        } catch (Throwable t) {
+            // sent again with the next change
+        }
+    }
+
     private static boolean isOwnDrone(Object sender) {
         Ennemis[] dr = Mod.playerDrones();
         return sender != null && (sender == dr[0] || sender == dr[1]);
@@ -2547,7 +2570,7 @@ public final class ModLan {
             dmgSeen += d;
             if (d > dmgRoom) { d = Math.max(0, dmgRoom); flags++; }
             dmgRoom -= d;
-            if (d > 0) { hurt(ps, d); ModReaver.wasHit(ps); }
+            if (d > 0) { hurt(ps, d); ModReaver.wasHit(ps); ModDimension.wasHit(ps); }
         }
         // shared XP
         if (xpBase < 0) xpBase = f.xp;

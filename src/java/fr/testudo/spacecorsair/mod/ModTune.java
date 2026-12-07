@@ -30,6 +30,8 @@ public final class ModTune {
         "ccef.dash_mult", "ccef.dash_s", "ccef.dash_cd_s",
         "resolute.dr", "resolute.trig_hull", "resolute.trig_shield", "resolute.window_s", "resolute.soak_s", "resolute.fire_s",
         "resolute.cd_s", "resolute.police_cd_s", "resolute.big_cut", "resolute.police_dr", "resolute.police_cap",
+        "dimension.fill_s", "dimension.hit_add", "dimension.dur_s", "dimension.cut_pct", "dimension.cut_s", "dimension.combat_s",
+        "dimension.speed", "dimension.shield_regen", "dimension.dmg", "dimension.taken", "dimension.brood_at", "dimension.brood_regen",
         "reaver.combat_s", "reaver.ramp_s", "reaver.drain_lo", "reaver.drain_hi", "reaver.bonus_lo", "reaver.bonus_hi", "reaver.floor",
         "reaver.heal_cap", "reaver.enemy_mult", "reaver.steal_s1", "reaver.steal_s2", "reaver.steal_s3", "reaver.steal_s4", "reaver.steal_s5",
     };

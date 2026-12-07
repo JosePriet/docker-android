@@ -257,6 +257,7 @@ public final class ModResolute {
      * damage the player's Resolute takes. Every damage path reaches it (gunfire, skills, burns, mines, collisions).
      */
     public static float playerDamage(PlayerShip ps, float amount, Element sender, Projectile p) {
+        amount = ModDimension.playerTaken(ps, amount);   // v67 Kre'tari dimension shift: 35% less while shifted (wrapped)
         try {
             if (amount <= 0 || ps == null) return amount;
             int st = playerStage(ps);
@@ -292,6 +293,7 @@ public final class ModResolute {
      * hull damage. The player is handled in playerDamage (its own applyDamage runs first and ends here after the shield).
      */
     public static float enemyDamage(Element e, float f, Element sender, Projectile p) {
+        f = ModDimension.hull(e, f, p);   // v67 Kre'tari dimension shift: NPC 35% less, hull lost shortens the shift (wrapped)
         try {
             if (e == null || e.isPlayer || f <= 0 || POL.isEmpty()) return f;
             St s = POL.get(e);
