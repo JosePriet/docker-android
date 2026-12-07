@@ -392,7 +392,7 @@
 
     move-result v0
 
-    if-ge v1, v0, :cond_fb
+    if-ge v1, v0, :cond_101
 
     .line 71
     invoke-interface {v6, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -450,6 +450,12 @@
 
     if-gez v7, :cond_cc
 
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModHelion;->hidden(Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_cc
+
     .line 75
     add-int/lit8 v3, v3, 0x1
 
@@ -458,7 +464,7 @@
 
     move-result v7
 
-    if-nez v7, :cond_f3
+    if-nez v7, :cond_f9
 
     iget v7, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->level:I
 
@@ -467,7 +473,7 @@
     move-result v2
 
     .line 77
-    :cond_f3
+    :cond_f9
     sget-object v7, Lfr/testudo/spacecorsair/mod/ModAlerts;->engaged:Ljava/util/Map;
 
     sget-object v8, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
@@ -477,7 +483,7 @@
     goto :goto_cc
 
     .line 80
-    :cond_fb
+    :cond_101
     sput v3, Lfr/testudo/spacecorsair/mod/ModAlerts;->threatN:I
 
     .line 81
@@ -499,13 +505,13 @@
 
     move-result-object v1
 
-    :cond_10e
-    :goto_10e
+    :cond_114
+    :goto_114
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_174
+    if-eqz v0, :cond_180
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -521,11 +527,11 @@
     check-cast v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     .line 86
-    if-eqz v0, :cond_12d
+    if-eqz v0, :cond_133
 
     iget-boolean v2, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->removed:Z
 
-    if-nez v2, :cond_12d
+    if-nez v2, :cond_133
 
     iget v2, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->life:F
 
@@ -533,20 +539,20 @@
 
     cmpg-float v2, v2, v6
 
-    if-gtz v2, :cond_133
+    if-gtz v2, :cond_139
 
-    :cond_12d
+    :cond_133
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModAlerts;->drop:Ljava/util/ArrayList;
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_10e
+    goto :goto_114
 
     .line 87
-    :cond_133
+    :cond_139
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->attackTarget:Lfr/testudo/spacecorsair/business/Element;
 
-    if-eq v2, p0, :cond_10e
+    if-eq v2, p0, :cond_114
 
     .line 88
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModAlerts;->drop:Ljava/util/ArrayList;
@@ -562,7 +568,7 @@
 
     cmp-long v2, v6, v8
 
-    if-lez v2, :cond_10e
+    if-lez v2, :cond_114
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -576,7 +582,13 @@
 
     cmpg-float v2, v2, v6
 
-    if-gez v2, :cond_10e
+    if-gez v2, :cond_114
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModHelion;->searching(Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_114
 
     .line 90
     sput-wide v4, Lfr/testudo/spacecorsair/mod/ModAlerts;->lastDisengage:J
@@ -607,22 +619,22 @@
 
     invoke-static {v0, v2, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/Mod;->floatText(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    goto :goto_10e
+    goto :goto_114
 
     .line 96
-    :cond_174
+    :cond_180
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModAlerts;->drop:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v1
 
-    :goto_17a
+    :goto_186
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_18c
+    if-eqz v0, :cond_198
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -634,11 +646,11 @@
 
     invoke-interface {v2, v0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_17a
+    goto :goto_186
 
     .line 97
-    :cond_18c
-    if-lez v3, :cond_1b5
+    :cond_198
+    if-lez v3, :cond_1c1
 
     .line 98
     const-wide/16 v0, 0x0
@@ -686,7 +698,7 @@
     goto/16 :goto_6
 
     .line 107
-    :cond_1b5
+    :cond_1c1
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModAlerts;->combat:Z
 
     if-eqz v0, :cond_6
@@ -698,7 +710,7 @@
 
     cmp-long v0, v0, v2
 
-    if-nez v0, :cond_1c8
+    if-nez v0, :cond_1d4
 
     const-wide/16 v0, 0x1f40
 
@@ -709,7 +721,7 @@
     goto/16 :goto_6
 
     .line 109
-    :cond_1c8
+    :cond_1d4
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModAlerts;->clearAt:J
 
     cmp-long v0, v4, v0

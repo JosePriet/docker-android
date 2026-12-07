@@ -1245,6 +1245,15 @@
     .registers 3
 
     .prologue
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModHelion;->blocksCivil(Lfr/testudo/spacecorsair/business/world/civil/CivilShip;)Z
+
+    move-result v0
+
+    if-eqz v0, :helion_seen
+
+    return-void
+
+    :helion_seen
     .line 575
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/world/civil/CivilShip;->curState:Lfr/testudo/spacecorsair/business/world/civil/CivilState;
 
@@ -2539,6 +2548,15 @@
     .registers 7
 
     .prologue
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModHelion;->blocksCivil(Lfr/testudo/spacecorsair/business/world/civil/CivilShip;)Z
+
+    move-result v0
+
+    if-eqz v0, :helion_seen
+
+    return-void
+
+    :helion_seen
     const/high16 v2, 0x3f800000    # 1.0f
 
     const/4 v1, 0x0

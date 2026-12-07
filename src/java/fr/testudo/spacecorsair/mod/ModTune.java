@@ -32,6 +32,10 @@ public final class ModTune {
         "resolute.cd_s", "resolute.police_cd_s", "resolute.big_cut", "resolute.police_dr", "resolute.police_cap",
         "reaver.combat_s", "reaver.ramp_s", "reaver.drain_lo", "reaver.drain_hi", "reaver.bonus_lo", "reaver.bonus_hi", "reaver.floor",
         "reaver.heal_cap", "reaver.enemy_mult", "reaver.steal_s1", "reaver.steal_s2", "reaver.steal_s3", "reaver.steal_s4", "reaver.steal_s5",
+        "helion.arm_s", "helion.search_s", "helion.refill_s", "helion.cloak_s", "helion.visible_s", "helion.spot", "helion.big_dr",
+        "helion.own_alpha", "helion.partner_alpha", "helion.speed_s1", "helion.speed_s2", "helion.speed_s3", "helion.speed_s4", "helion.speed_s5",
+        "helion.flight_s1", "helion.flight_s2", "helion.flight_s3", "helion.flight_s4", "helion.flight_s5",
+        "helion.dmg_s1", "helion.dmg_s2", "helion.dmg_s3", "helion.dmg_s4", "helion.dmg_s5",
     };
 
     private static volatile Map<String, Float> vals;

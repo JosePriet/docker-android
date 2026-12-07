@@ -52,6 +52,7 @@ public final class ModMissile {
     /** true = this element is currently hostile to the player and a fair missile target. */
     public static boolean hostile(Element e) {
         if (e == null || e.removed || e.isPlayer) return false;
+        if (ModHelion.untargetable(e)) return false;   // v66: a veiled Helion ship cannot be locked
         if (e instanceof Ennemis) {
             if (Mod.isDrone(e)) return false;
             if ((e instanceof TaupeShip) && ((TaupeShip) e).isHiddenMode) return false;
