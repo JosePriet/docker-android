@@ -411,6 +411,7 @@ public final class ModWreck extends Element {
         if (e == null || e.removed || e instanceof ModWreck || e instanceof fr.testudo.spacecorsair.business.projectiles.Projectile) return;
         ModReaver.died(e);   // Reaver blood drain: a destroyed ship's fight is over (the respawned player starts calm)
         ModDimension.died(e);   // v67: the shift ends; energy starts over
+        ModIronclad.died(e);   // v68: an NPC Ironclad's armour state goes with it
         try {
             if (ObjectRegistry.INSTANCE.game.mapMode) return;
             if (e.isPlayer && e instanceof PlayerShip) {

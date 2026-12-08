@@ -495,6 +495,7 @@ public class ModQol {
                         GameRenderer.screenWidthY - (int) GameRenderer.shieldBar.centerPosition.y - 7, 1.0f, 0.55f, 0.85f, 1.0f, true, TextSize.LITTLE);
                 }
             }
+            ModIronclad.hud(gl, ps);   // v68: Ironclad armour bar over the hull bar
             if (threatReadout()) threatLine(gl, ps);   // QoL prototype P3
             int unread = ModPrologue.active ? 0 : unread();   // v46: no inbox banner during the prologue
             if (unread > 0) {

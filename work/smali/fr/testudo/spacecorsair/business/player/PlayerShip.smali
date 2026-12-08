@@ -3670,6 +3670,8 @@
 
     if-nez v0, :cond_71
 
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerDestroyed(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
+
     .line 802
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newRandomExplode()Lfr/testudo/spacecorsair/display/ExplosionAnim;
 

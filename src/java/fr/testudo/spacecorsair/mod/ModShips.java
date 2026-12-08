@@ -54,6 +54,7 @@ public class ModShips {
             if (dt != null) s = s + "<br>" + dt;
             if ("helion".equals(factionKey(this))) s = s + "<br>" + ModHelion.skillText(cls > DESTROYER);   // v66 Helion veil / cloak
             if ("kretari".equals(factionKey(this))) s = s + "<br>" + ModDimension.skillText();   // v67: dimension shift in the hull info
+            if (ModIronclad.FACTION.equals(factionKey(this)) && (ModIronclad.foundryOk || !"foundry".equals(art))) s = s + "<br>" + ModIronclad.skillText();   // v68 Ironclad armour
             int k = ModSkill.skillOfClass(cls);   // v59 item 6: the class's active skill
             return k < 0 ? s : s + "<br>" + ModSkill.text(k);
         }

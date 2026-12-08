@@ -49,6 +49,11 @@ Two kinds of update:
   (0.001-1), `drones.verdant_regrow_s=11` / `drones.verdant_down_s=7` (0.5-120), `drones.verdant_s1=0.4` .. `drones.verdant_s5=1`
   (0-5), `drones.refit_hull=0.5` (0-5) / `drones.refit_time=0.15` (0-0.9) at refit level 10, `drones.memory_s=5` (0.5-60),
   `drones.sub_hit=0.34` (Sanctum / Ironclad sub-turret hit, share of a drone's hull; 0.01-1).
+  v68 Ironclad armour: `ironclad.armour=1.5` (player armour, share of hull; 0..5), `ironclad.enemy_armour=0.75` (0..5),
+  `ironclad.split=0.75` (share of a hit on armour; 0..1), `ironclad.speed=0.35` (speed at no armour; 0..2),
+  `ironclad.gun_share=0.05` (sub-turret share of owner DPS; 0..1), `ironclad.drone_hit=0.34` (0..1), `ironclad.brood_cut=0.75` (0..1),
+  `ironclad.range=900` (100..5000), `ironclad.missile_s=1.5` / `ironclad.gun_s=1` (0.1..30), `ironclad.repair_s=10000` /
+  `ironclad.repair_m=20000` / `ironclad.repair_l=30000` (repair base by class; 0..1000000), `ironclad.repair_cap=30000`.
   v66 Helion cloak: `helion.arm_s=1.5` (0-30), `helion.search_s=4` (0-60), `helion.refill_s=3` (0-60), `helion.cloak_s=8` /
   `helion.visible_s=6` (0.5-120), `helion.spot=500` (0-5000), `helion.big_dr=0.1` (0-0.9), `helion.own_alpha=0.35` (0.05-1),
   `helion.partner_alpha=0.5` (0-1), `helion.speed_s1=0.05` .. `_s5=0.25` (0-2), `helion.flight_s1=0.1` .. `_s5=0.3` (0-5),

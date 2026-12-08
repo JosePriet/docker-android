@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 227
+    .line 226
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUi$8;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,10 +45,10 @@
     .registers 3
 
     .prologue
-    .line 227
+    .line 226
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$8;->val$activity:Landroid/app/Activity;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModComms;->showStandings(Landroid/app/Activity;)V
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLan;->showMenu(Landroid/app/Activity;)V
 
     return-void
 .end method

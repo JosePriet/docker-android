@@ -145,7 +145,7 @@ public final class ModCaps {
         ModV34.settleElites();  // audit F16: the game's own elite factors come back off
         // audit B7/B13: player death empties the drone bay; respawn resets the alert sounds
         boolean deadNow = ps == null || ps.removed || ps.life <= 0;
-        if (deadNow && !deadSeen) { deadSeen = true; Mod.dronesOnDeath(); ModCcef.playerDied(); }   // CCEF: death ends the hunt
+        if (deadNow && !deadSeen) { deadSeen = true; Mod.dronesOnDeath(); ModCcef.playerDied(); ModIronclad.playerDied(); }   // CCEF: death ends the hunt; v68: Ironclad armour comes back
         else if (!deadNow && deadSeen) { deadSeen = false; ModAlerts.reset(); }
         now += j;
         if (ps.shipSpec == null || ps.removed) return;
@@ -183,6 +183,7 @@ public final class ModCaps {
         ModResolute.tick(ps, j);   // v64 Resolute shield emitters (player + police)
         ModDrones.tick(ps, j);   // v65 Spartan drone boats (Mantis feathers, Verdant wings; player, co-op guest, enemy Mantis s5)
         ModHelion.tick(ps, j);   // v66 Helion cloak (player, Helion NPCs, NPCs losing a veiled target)
+        ModIronclad.tick(ps, j);   // v68 Ironclad armour, speed, sub-turrets (player + NPC / police Ironclads)
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures
         ModLance.tick(ps, j);   // v43a-17 Phoenix Lance heat, burn, sweep
@@ -386,6 +387,7 @@ public final class ModCaps {
         ModHornet.under(ps);   // v43a-16: Hornet s5 floating wings / wing shields
         ModReaver.drawUnder(ps);   // owner 2026-12-02: Reaver blood aura
         ModDimension.drawUnder(ps);   // v67: Kre'tari rift ring and after-images
+        ModIronclad.under(ps);   // v68: Ironclad speed aura (grows as the armour goes)
         ModLevDoom.drawUnder(ps);   // v38: Leviathan doomsday, space dims during the charge
         ModLevFx.under(ps);   // v43a-3: Leviathan heavy wake
         if (!ModMonolith.active()) ModVfx.shipTrail(ps, sz, p.er, p.eg, p.eb, thrust);   // v59 item 7: engine ribbon
@@ -451,6 +453,7 @@ public final class ModCaps {
             ModScars.draw(ps, hd, false);   // damage states: hit marks (the stage decals above are the player's own)
             ModDimension.drawOver(ps, hd);   // v67: shifted Kre'tari hull (right on the hull, before the overlays)
             ModReaver.drawOver(ps, hd);   // owner 2026-12-02: Reaver veins; plates off the player's hull when Reavers hit it
+            ModIronclad.over(ps, hd);   // v68: Ironclad sub-turrets, armour plates breaking off
             ModMonolith.over(ps);   // v38: Monolith s4/s5 heat, flame tongues, hit reactions
             if (hd != null) ModLive.living(ps, hd, false, thrust, true);
             ModShield.draw(ps);
