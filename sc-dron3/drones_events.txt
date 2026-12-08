@@ -1,0 +1,621 @@
+12-08 04:13:25.112 D/AndroidRuntime( 2502): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:13:25.232 I/AndroidRuntime( 2502): Using default boot image
+12-08 04:13:25.232 I/AndroidRuntime( 2502): Leaving lock profiling enabled
+12-08 04:13:25.524 D/AndroidRuntime( 2502): Calling main entry com.android.commands.monkey.Monkey
+12-08 04:13:25.804 I/AndroidRuntime( 2502): VM exiting with result code 0.
+12-08 04:13:42.845 D/AndroidRuntime( 2857): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:13:42.860 I/AndroidRuntime( 2857): Using default boot image
+12-08 04:13:42.860 I/AndroidRuntime( 2857): Leaving lock profiling enabled
+12-08 04:13:43.634 D/AndroidRuntime( 2857): Calling main entry com.android.commands.input.Input
+12-08 04:13:44.387 D/AndroidRuntime( 2857): Shutting down VM
+12-08 04:13:48.054 D/AndroidRuntime( 2882): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:13:48.064 I/AndroidRuntime( 2882): Using default boot image
+12-08 04:13:48.064 I/AndroidRuntime( 2882): Leaving lock profiling enabled
+12-08 04:13:48.327 D/AndroidRuntime( 2882): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:13:49.617 D/AndroidRuntime( 2882): Shutting down VM
+12-08 04:13:50.340 D/AndroidRuntime( 2904): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:13:50.346 I/AndroidRuntime( 2904): Using default boot image
+12-08 04:13:50.346 I/AndroidRuntime( 2904): Leaving lock profiling enabled
+12-08 04:13:50.812 D/AndroidRuntime( 2904): Calling main entry com.android.commands.input.Input
+12-08 04:13:50.856 D/AndroidRuntime( 2904): Shutting down VM
+12-08 04:13:55.798 D/AndroidRuntime( 2936): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:13:55.809 I/AndroidRuntime( 2936): Using default boot image
+12-08 04:13:55.809 I/AndroidRuntime( 2936): Leaving lock profiling enabled
+12-08 04:13:56.112 D/AndroidRuntime( 2936): Calling main entry com.android.commands.input.Input
+12-08 04:13:58.153 D/AndroidRuntime( 2936): Shutting down VM
+12-08 04:13:59.016 D/AndroidRuntime( 2958): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:13:59.028 I/AndroidRuntime( 2958): Using default boot image
+12-08 04:13:59.028 I/AndroidRuntime( 2958): Leaving lock profiling enabled
+12-08 04:13:59.339 D/AndroidRuntime( 2958): Calling main entry com.android.commands.input.Input
+12-08 04:14:01.365 D/AndroidRuntime( 2958): Shutting down VM
+12-08 04:14:02.224 D/AndroidRuntime( 2984): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:02.254 I/AndroidRuntime( 2984): Using default boot image
+12-08 04:14:02.254 I/AndroidRuntime( 2984): Leaving lock profiling enabled
+12-08 04:14:02.934 D/AndroidRuntime( 2984): Calling main entry com.android.commands.input.Input
+12-08 04:14:04.989 D/AndroidRuntime( 2984): Shutting down VM
+12-08 04:14:15.994 D/AndroidRuntime( 3050): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:16.002 I/AndroidRuntime( 3050): Using default boot image
+12-08 04:14:16.002 I/AndroidRuntime( 3050): Leaving lock profiling enabled
+12-08 04:14:16.253 D/AndroidRuntime( 3050): Calling main entry com.android.commands.input.Input
+12-08 04:14:16.661 D/AndroidRuntime( 3050): Shutting down VM
+12-08 04:14:18.260 D/AndroidRuntime( 3069): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:18.268 I/AndroidRuntime( 3069): Using default boot image
+12-08 04:14:18.268 I/AndroidRuntime( 3069): Leaving lock profiling enabled
+12-08 04:14:18.522 D/AndroidRuntime( 3069): Calling main entry com.android.commands.input.Input
+12-08 04:14:18.845 D/AndroidRuntime( 3069): Shutting down VM
+12-08 04:14:20.538 D/AndroidRuntime( 3092): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:20.549 I/AndroidRuntime( 3092): Using default boot image
+12-08 04:14:20.549 I/AndroidRuntime( 3092): Leaving lock profiling enabled
+12-08 04:14:20.840 D/AndroidRuntime( 3092): Calling main entry com.android.commands.input.Input
+12-08 04:14:21.158 D/AndroidRuntime( 3092): Shutting down VM
+12-08 04:14:22.737 D/AndroidRuntime( 3111): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:22.746 I/AndroidRuntime( 3111): Using default boot image
+12-08 04:14:22.746 I/AndroidRuntime( 3111): Leaving lock profiling enabled
+12-08 04:14:22.990 D/AndroidRuntime( 3111): Calling main entry com.android.commands.input.Input
+12-08 04:14:23.307 D/AndroidRuntime( 3111): Shutting down VM
+12-08 04:14:24.958 D/AndroidRuntime( 3130): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:24.965 I/AndroidRuntime( 3130): Using default boot image
+12-08 04:14:24.965 I/AndroidRuntime( 3130): Leaving lock profiling enabled
+12-08 04:14:25.335 D/AndroidRuntime( 3130): Calling main entry com.android.commands.input.Input
+12-08 04:14:25.641 D/AndroidRuntime( 3130): Shutting down VM
+12-08 04:14:27.287 D/AndroidRuntime( 3153): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:27.294 I/AndroidRuntime( 3153): Using default boot image
+12-08 04:14:27.294 I/AndroidRuntime( 3153): Leaving lock profiling enabled
+12-08 04:14:27.537 D/AndroidRuntime( 3153): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:14:28.735 D/AndroidRuntime( 3153): Shutting down VM
+12-08 04:14:29.424 D/AndroidRuntime( 3175): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:29.430 I/AndroidRuntime( 3175): Using default boot image
+12-08 04:14:29.431 I/AndroidRuntime( 3175): Leaving lock profiling enabled
+12-08 04:14:29.629 D/AndroidRuntime( 3175): Calling main entry com.android.commands.input.Input
+12-08 04:14:29.663 D/AndroidRuntime( 3175): Shutting down VM
+12-08 04:14:32.517 D/AndroidRuntime( 3202): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:32.525 I/AndroidRuntime( 3202): Using default boot image
+12-08 04:14:32.525 I/AndroidRuntime( 3202): Leaving lock profiling enabled
+12-08 04:14:32.833 D/AndroidRuntime( 3202): Calling main entry com.android.commands.input.Input
+12-08 04:14:34.614 D/AndroidRuntime( 3202): Shutting down VM
+12-08 04:14:36.439 D/AndroidRuntime( 3226): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:36.449 I/AndroidRuntime( 3226): Using default boot image
+12-08 04:14:36.449 I/AndroidRuntime( 3226): Leaving lock profiling enabled
+12-08 04:14:36.724 D/AndroidRuntime( 3226): Calling main entry com.android.commands.input.Input
+12-08 04:14:36.758 D/AndroidRuntime( 3226): Shutting down VM
+12-08 04:14:38.381 D/AndroidRuntime( 3245): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:38.388 I/AndroidRuntime( 3245): Using default boot image
+12-08 04:14:38.388 I/AndroidRuntime( 3245): Leaving lock profiling enabled
+12-08 04:14:38.640 D/AndroidRuntime( 3245): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:14:39.873 D/AndroidRuntime( 3245): Shutting down VM
+12-08 04:14:40.546 D/AndroidRuntime( 3270): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:40.565 I/AndroidRuntime( 3270): Using default boot image
+12-08 04:14:40.566 I/AndroidRuntime( 3270): Leaving lock profiling enabled
+12-08 04:14:40.930 D/AndroidRuntime( 3270): Calling main entry com.android.commands.input.Input
+12-08 04:14:40.956 D/AndroidRuntime( 3270): Shutting down VM
+12-08 04:14:45.364 D/AndroidRuntime( 3300): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:45.374 I/AndroidRuntime( 3300): Using default boot image
+12-08 04:14:45.374 I/AndroidRuntime( 3300): Leaving lock profiling enabled
+12-08 04:14:45.616 D/AndroidRuntime( 3300): Calling main entry com.android.commands.input.Input
+12-08 04:14:45.735 D/AndroidRuntime( 3300): Shutting down VM
+12-08 04:14:49.882 D/AndroidRuntime( 3331): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:49.892 I/AndroidRuntime( 3331): Using default boot image
+12-08 04:14:49.892 I/AndroidRuntime( 3331): Leaving lock profiling enabled
+12-08 04:14:50.251 D/AndroidRuntime( 3331): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:14:51.363 D/AndroidRuntime( 3331): Shutting down VM
+12-08 04:14:57.014 D/AndroidRuntime( 3373): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:57.022 I/AndroidRuntime( 3373): Using default boot image
+12-08 04:14:57.022 I/AndroidRuntime( 3373): Leaving lock profiling enabled
+12-08 04:14:57.272 D/AndroidRuntime( 3373): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:14:58.502 D/AndroidRuntime( 3373): Shutting down VM
+12-08 04:14:59.210 D/AndroidRuntime( 3395): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:59.216 I/AndroidRuntime( 3395): Using default boot image
+12-08 04:14:59.216 I/AndroidRuntime( 3395): Leaving lock profiling enabled
+12-08 04:14:59.411 D/AndroidRuntime( 3395): Calling main entry com.android.commands.input.Input
+12-08 04:14:59.455 D/AndroidRuntime( 3395): Shutting down VM
+12-08 04:15:03.320 D/AndroidRuntime( 3421): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:03.333 I/AndroidRuntime( 3421): Using default boot image
+12-08 04:15:03.336 I/AndroidRuntime( 3421): Leaving lock profiling enabled
+12-08 04:15:03.686 D/AndroidRuntime( 3421): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:15:04.787 D/AndroidRuntime( 3421): Shutting down VM
+12-08 04:15:44.601 I/CorsairMod( 3498): drones test switch mantis3,log,god,mark
+12-08 04:15:44.607 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:45.615 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:46.628 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:47.626 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:48.693 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:49.708 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:50.715 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:51.133 I/CorsairMod( 3498): drones player feather 0 launched hp=2871
+12-08 04:15:52.112 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=1 shots=0 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:52.780 I/CorsairMod( 3498): drones player feather 1 launched hp=2871
+12-08 04:15:53.127 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=2 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:54.164 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=8 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:55.174 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=14 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:56.185 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=21 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:57.185 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=28 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:57.227 D/AndroidRuntime( 3849): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:57.240 I/AndroidRuntime( 3849): Using default boot image
+12-08 04:15:57.240 I/AndroidRuntime( 3849): Leaving lock profiling enabled
+12-08 04:15:58.122 D/AndroidRuntime( 3849): Calling main entry com.android.commands.input.Input
+12-08 04:15:58.189 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=34 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:15:58.241 D/AndroidRuntime( 3849): Shutting down VM
+12-08 04:15:59.205 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=40 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:00.219 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=46 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:01.259 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=52 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:02.267 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=58 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:03.283 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=64 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:04.357 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=70 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:05.371 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=78 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:06.376 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:07.393 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:08.435 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:09.428 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:10.434 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:11.438 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:12.451 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:13.484 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:14.489 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:15.493 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:16.517 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:17.525 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:18.528 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:19.542 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:20.560 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:21.594 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:22.610 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:23.617 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:24.626 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:25.635 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:26.638 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:27.652 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:28.668 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:29.668 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:30.684 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:31.691 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:32.700 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:33.848 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:34.848 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:35.852 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:36.861 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:37.866 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:38.879 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:39.893 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:40.909 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:41.569 D/AndroidRuntime( 3959): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:41.579 I/AndroidRuntime( 3959): Using default boot image
+12-08 04:16:41.579 I/AndroidRuntime( 3959): Leaving lock profiling enabled
+12-08 04:16:41.912 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:42.490 D/AndroidRuntime( 3959): Calling main entry com.android.commands.input.Input
+12-08 04:16:42.557 D/AndroidRuntime( 3959): Shutting down VM
+12-08 04:16:42.566 I/AndroidRuntime( 3959): NOTE: attach of thread 'Binder:3959_1' failed
+12-08 04:16:42.917 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:43.922 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:44.954 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:45.976 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:46.989 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:48.002 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:49.009 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:50.068 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:51.139 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:52.146 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:53.160 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:54.163 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:55.164 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:56.169 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:57.178 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:58.224 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:16:59.286 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:00.275 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:01.308 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:02.312 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:03.320 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:04.323 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:05.327 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:06.339 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:07.351 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:08.354 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:09.378 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:10.405 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:11.418 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:12.425 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:13.427 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:14.439 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:15.449 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:16.452 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:17.459 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:18.546 I/CorsairMod( 3498): drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:19.544 I/CorsairMod( 3498): drones test switch mantis5,log,god,mark
+12-08 04:17:19.571 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:20.572 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:21.595 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:22.610 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:23.681 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:24.697 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:25.708 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:26.168 I/CorsairMod( 3498): drones player feather 0 launched hp=2871
+12-08 04:17:26.614 I/CorsairMod( 3498): drones player feather 1 launched hp=2871
+12-08 04:17:26.730 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=4 shots=81 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:27.061 I/CorsairMod( 3498): drones player feather 2 launched hp=2871
+12-08 04:17:27.549 I/CorsairMod( 3498): drones player feather 3 launched hp=2871
+12-08 04:17:27.730 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=88 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:28.741 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=99 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:29.810 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=112 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:30.819 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=124 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:31.562 D/AndroidRuntime( 4069): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:17:31.571 I/AndroidRuntime( 4069): Using default boot image
+12-08 04:17:31.571 I/AndroidRuntime( 4069): Leaving lock profiling enabled
+12-08 04:17:31.827 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=138 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:32.008 D/AndroidRuntime( 4069): Calling main entry com.android.commands.input.Input
+12-08 04:17:32.061 D/AndroidRuntime( 4069): Shutting down VM
+12-08 04:17:32.829 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=151 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:33.842 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=163 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:34.863 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=175 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:35.930 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=187 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:36.999 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=199 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:38.008 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=215 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:39.014 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=227 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:40.091 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=239 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:41.131 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=251 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:42.144 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=263 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:43.157 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=275 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:44.164 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=287 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:45.179 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=299 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:46.197 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=315 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:47.285 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=327 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:48.291 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=339 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:49.309 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=351 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:50.307 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=367 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:51.397 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:52.431 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:53.437 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:54.458 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:55.484 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:56.489 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:57.534 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:58.601 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:17:59.605 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:00.627 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:01.710 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:02.713 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:03.722 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:04.743 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:05.748 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:06.755 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:07.766 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:08.778 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:09.782 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:10.793 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:11.795 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:12.794 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:13.818 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:14.817 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:15.828 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:16.848 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:17.783 D/AndroidRuntime( 4179): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:18:17.793 I/AndroidRuntime( 4179): Using default boot image
+12-08 04:18:17.793 I/AndroidRuntime( 4179): Leaving lock profiling enabled
+12-08 04:18:17.886 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:18.383 D/AndroidRuntime( 4179): Calling main entry com.android.commands.input.Input
+12-08 04:18:18.536 D/AndroidRuntime( 4179): Shutting down VM
+12-08 04:18:18.893 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:19.904 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:20.914 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:22.004 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:23.014 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:24.050 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:25.056 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:26.056 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:27.062 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:28.067 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:29.079 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:30.095 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:31.191 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:32.215 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:33.216 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:34.224 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:35.226 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:36.234 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:37.245 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:38.255 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:39.257 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:40.275 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:41.297 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:42.420 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:43.433 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:44.452 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:45.498 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:46.498 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:47.507 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:48.521 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:49.531 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:50.532 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:51.549 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:52.559 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:53.566 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:54.580 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:55.593 I/CorsairMod( 3498): drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+12-08 04:18:56.505 I/CorsairMod( 3498): drones test switch verdant1,log,god,mark
+12-08 04:18:56.621 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:18:57.664 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:18:58.677 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:18:59.703 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:19:00.732 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:19:01.743 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:19:02.767 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:19:03.478 I/CorsairMod( 3498): drones player wing 0 launched hp=4786
+12-08 04:19:03.781 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=1 launches=7 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:19:03.930 I/CorsairMod( 3498): drones player wing 0 blast dmg=53 hits=2
+12-08 04:19:04.782 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=10158] hull=9571/31904
+12-08 04:19:05.787 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=9190] hull=9571/31904
+12-08 04:19:06.789 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=8206] hull=9571/31904
+12-08 04:19:07.789 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=7250] hull=9571/31904
+12-08 04:19:08.802 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=6237] hull=9571/31904
+12-08 04:19:09.084 D/AndroidRuntime( 4292): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:19:09.101 I/AndroidRuntime( 4292): Using default boot image
+12-08 04:19:09.101 I/AndroidRuntime( 4292): Leaving lock profiling enabled
+12-08 04:19:09.599 D/AndroidRuntime( 4292): Calling main entry com.android.commands.input.Input
+12-08 04:19:09.685 D/AndroidRuntime( 4292): Shutting down VM
+12-08 04:19:09.876 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=5304] hull=9571/31904
+12-08 04:19:10.886 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=4197] hull=9571/31904
+12-08 04:19:11.897 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=3200] hull=9571/31904
+12-08 04:19:12.924 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=2198] hull=9571/31904
+12-08 04:19:13.933 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=1177] hull=9571/31904
+12-08 04:19:14.953 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=162] hull=9571/31904
+12-08 04:19:15.998 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:17.040 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:18.049 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:19.063 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:20.070 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:21.100 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:22.116 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:23.132 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:24.132 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:25.156 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:26.264 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:27.268 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:28.277 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:29.284 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:30.294 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:31.290 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:32.353 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:33.369 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:34.381 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:35.390 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:36.507 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:37.523 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:38.528 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:39.542 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:40.564 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:41.556 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:42.685 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:43.687 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:44.688 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:45.706 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:46.724 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:47.744 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:48.756 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:49.756 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:50.770 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:51.782 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:52.800 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:53.801 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:53.976 D/AndroidRuntime( 4397): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:19:54.002 I/AndroidRuntime( 4397): Using default boot image
+12-08 04:19:54.002 I/AndroidRuntime( 4397): Leaving lock profiling enabled
+12-08 04:19:54.460 D/AndroidRuntime( 4397): Calling main entry com.android.commands.input.Input
+12-08 04:19:54.502 D/AndroidRuntime( 4397): Shutting down VM
+12-08 04:19:54.816 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:55.828 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:56.836 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:57.849 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:58.939 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:19:59.941 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:00.951 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:01.966 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:02.968 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:03.969 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:04.974 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:05.987 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:07.000 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:08.018 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:09.018 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:10.029 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:11.043 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:12.056 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:13.058 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:14.065 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:15.081 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:16.083 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:17.133 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:18.137 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:19.147 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:20.148 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:21.162 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:22.188 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:23.202 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:24.211 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:25.214 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:26.220 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:27.234 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:28.251 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:29.265 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:30.273 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:31.291 I/CorsairMod( 3498): drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+12-08 04:20:32.277 I/CorsairMod( 3498): drones test switch verdant5,log,god,mark
+12-08 04:20:32.292 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:33.296 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:34.316 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:35.330 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:36.418 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:37.452 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:38.431 I/CorsairMod( 3498): drones player wing 0 launched hp=4786
+12-08 04:20:38.464 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=8 shots=379 blasts=1 downs=0 repairs=0 [0:1 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:38.791 I/CorsairMod( 3498): drones player wing 0 blast dmg=133 hits=2
+12-08 04:20:39.471 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=10319] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:40.479 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=9314] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:41.497 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=8307] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:42.498 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=7306] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:43.503 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=6301] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:44.516 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=5288] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:44.787 D/AndroidRuntime( 4510): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:20:44.814 I/AndroidRuntime( 4510): Using default boot image
+12-08 04:20:44.814 I/AndroidRuntime( 4510): Leaving lock profiling enabled
+12-08 04:20:45.309 D/AndroidRuntime( 4510): Calling main entry com.android.commands.input.Input
+12-08 04:20:45.378 D/AndroidRuntime( 4510): Shutting down VM
+12-08 04:20:45.522 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=4282] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:46.534 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=3288] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:47.537 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=2291] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:48.549 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=1279] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:49.555 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=272] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:50.558 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:51.593 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:52.619 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:53.620 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:54.657 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:55.705 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:56.723 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:57.727 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:58.734 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:20:59.739 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:00.747 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:01.758 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:02.769 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:03.783 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:04.792 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:05.794 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:06.813 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:07.817 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:08.827 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:09.832 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:10.856 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:11.861 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:12.868 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:13.883 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:14.893 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:15.894 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:16.934 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:17.945 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:18.958 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:19.967 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:20.976 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:21.979 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:23.018 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:24.037 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:25.074 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:26.080 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:27.091 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:28.102 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:29.149 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:30.156 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:31.170 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:31.943 D/AndroidRuntime( 4614): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:21:31.956 I/AndroidRuntime( 4614): Using default boot image
+12-08 04:21:31.956 I/AndroidRuntime( 4614): Leaving lock profiling enabled
+12-08 04:21:32.172 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:32.728 D/AndroidRuntime( 4614): Calling main entry com.android.commands.input.Input
+12-08 04:21:32.801 D/AndroidRuntime( 4614): Shutting down VM
+12-08 04:21:33.188 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:34.188 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:35.194 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:36.263 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:37.271 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:38.284 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:39.284 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:40.324 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:41.331 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:42.347 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:43.385 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:44.393 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:45.450 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:46.463 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:47.549 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:48.551 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:49.564 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:50.584 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:51.586 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:52.601 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:53.603 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:54.623 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:55.634 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:56.645 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:57.649 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:58.662 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:21:59.680 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:00.679 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:01.692 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:02.703 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:03.718 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:04.727 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:05.739 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:06.754 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:07.755 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:08.767 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:09.771 I/CorsairMod( 3498): drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:10.738 I/CorsairMod( 3498): drones test switch foe,enemy,log,god,mark
+12-08 04:22:10.775 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:11.788 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+12-08 04:22:12.786 I/CorsairMod( 3498): drones enemy feather 0 launched hp=427
+12-08 04:22:12.800 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=1 shots=0 downs=0 [0:1 hp=427] [1:0 hp=427] [2:0 hp=427] [3:0 hp=427] hull=9571/31904
+12-08 04:22:13.244 I/CorsairMod( 3498): drones enemy feather 1 launched hp=427
+12-08 04:22:13.877 I/CorsairMod( 3498): drones enemy feather 2 launched hp=427
+12-08 04:22:13.881 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=3 shots=2 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:0 hp=427] hull=9571/31904
+12-08 04:22:14.331 I/CorsairMod( 3498): drones enemy feather 3 launched hp=427
+12-08 04:22:14.980 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=5 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:16.060 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=8 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:17.106 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=12 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:18.133 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=15 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:19.133 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=18 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:20.139 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=22 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:21.157 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=26 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:22.159 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=29 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:23.171 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=32 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:24.184 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=36 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:25.206 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=40 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:26.274 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=43 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:27.308 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=47 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:28.308 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=50 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:29.325 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=54 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:30.334 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=58 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:31.339 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=61 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:32.355 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=64 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:33.357 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=68 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:34.367 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=71 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:35.389 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=75 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:36.403 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=78 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:37.427 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=82 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:38.426 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=85 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:39.458 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=89 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:40.465 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=92 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:41.476 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=96 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:42.491 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=99 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:43.489 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=103 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:44.492 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=106 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:45.499 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=110 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:46.498 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=114 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:47.506 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=117 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:48.531 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=120 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:49.568 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=124 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:50.581 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=127 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:51.586 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=131 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:52.602 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=134 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:53.721 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=138 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:54.745 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=142 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:55.747 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=145 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:56.754 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=149 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:57.754 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=152 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:58.790 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=155 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:22:59.792 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=159 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:00.826 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=163 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:01.868 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=166 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:02.871 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=169 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:03.874 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=173 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:04.876 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=176 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:05.888 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=179 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:06.893 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=183 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:07.904 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=186 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:08.953 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=190 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:09.974 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=194 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:11.022 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=197 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:12.033 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=200 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:13.049 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=204 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:14.072 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=207 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:15.069 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=211 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:16.091 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=215 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:17.161 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=218 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+12-08 04:23:18.185 I/CorsairMod( 3498): drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=222 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904

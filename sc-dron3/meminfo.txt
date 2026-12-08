@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 636683 Realtime: 636683
+
+** MEMINFO in pid 3498 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    20088    20020        0        0    22432    29248    22765     2859
+  Dalvik Heap    11083    10956        0        0    14976    18998     9499     9499
+ Dalvik Other     1840     1148        0        0     3280                           
+        Stack      776      776        0        0      788                           
+       Ashmem    10725    10080        0        0    11508                           
+    Other dev      116        0      116        0      324                           
+     .so mmap     4621      256      388        0    44800                           
+    .jar mmap     1579        0       72        0    22616                           
+    .apk mmap     1094        0       48        0    24812                           
+    .ttf mmap       52        0        0        0      268                           
+    .dex mmap     3082       12     3056        0     3212                           
+    .oat mmap     1095        0        8        0    16044                           
+    .art mmap     1687     1048        4        0    19972                           
+   Other mmap      342       36       68        0     2448                           
+      Unknown      413      396        0        0      844                           
+        TOTAL    58593    44728     3760        0    58593    48246    32264    12358
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12008                          34948
+         Native Heap:    20020                          22432
+                Code:     3860                         113188

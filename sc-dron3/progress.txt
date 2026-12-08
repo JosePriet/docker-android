@@ -1,0 +1,115 @@
+[5s] install
+[7s] launch fr.testudo.spacecorsair
+[24s] shot launch ok
+[32s] cancel exit prompt
+[37s] shot after_back ok
+[52s] shot steering ok
+[52s] direct: BuyInapp gift
+[71s] tap 'id/txtGift' at 620 926
+[82s] tap 'id/btnGift' at 1253 939
+[87s] shot gift_box_redeemed ok
+[94s] direct: Settings
+[98s] shot settings_v36 ok
+[101s] seekbars on settings: 3
+[145s] shot start ok
+[152s] shot mantis3_docked ok
+[152s] EVIDENCE mantis3 docked: drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+[159s] shot mantis3_spawned ok
+[164s] shot mantis3_fight_1 ok
+[168s] shot mantis3_fight_2 ok
+[173s] shot mantis3_fight_3 ok
+[177s] shot mantis3_fight_4 ok
+[181s] shot mantis3_fight_5 ok
+[186s] shot mantis3_fight_6 ok
+[190s] shot mantis3_fight_7 ok
+[194s] shot mantis3_fight_8 ok
+[198s] shot mantis3_fight_9 ok
+[203s] shot mantis3_fight_10 ok
+[209s] shot mantis3_after_1 ok
+[214s] shot mantis3_after_2 ok
+[219s] shot mantis3_after_3 ok
+[223s] shot mantis3_after_4 ok
+[228s] shot mantis3_after_5 ok
+[233s] shot mantis3_after_6 ok
+[233s] EVIDENCE mantis3 fight: drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+[233s] EVIDENCE mantis3 events: 
+[247s] shot mantis5_docked ok
+[247s] EVIDENCE mantis5 docked: drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+[253s] shot mantis5_spawned ok
+[259s] shot mantis5_fight_1 ok
+[263s] shot mantis5_fight_2 ok
+[268s] shot mantis5_fight_3 ok
+[272s] shot mantis5_fight_4 ok
+[277s] shot mantis5_fight_5 ok
+[281s] shot mantis5_fight_6 ok
+[286s] shot mantis5_fight_7 ok
+[290s] shot mantis5_fight_8 ok
+[295s] shot mantis5_fight_9 ok
+[299s] shot mantis5_fight_10 ok
+[306s] shot mantis5_after_1 ok
+[310s] shot mantis5_after_2 ok
+[315s] shot mantis5_after_3 ok
+[320s] shot mantis5_after_4 ok
+[325s] shot mantis5_after_5 ok
+[329s] shot mantis5_after_6 ok
+[329s] EVIDENCE mantis5 fight: drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+[329s] EVIDENCE mantis5 events: 
+[344s] shot verdant1_docked ok
+[344s] EVIDENCE verdant1 docked: drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+[350s] shot verdant1_spawned ok
+[356s] shot verdant1_fight_1 ok
+[360s] shot verdant1_fight_2 ok
+[365s] shot verdant1_fight_3 ok
+[369s] shot verdant1_fight_4 ok
+[373s] shot verdant1_fight_5 ok
+[377s] shot verdant1_fight_6 ok
+[382s] shot verdant1_fight_7 ok
+[386s] shot verdant1_fight_8 ok
+[391s] shot verdant1_fight_9 ok
+[395s] shot verdant1_fight_10 ok
+[401s] shot verdant1_after_1 ok
+[406s] shot verdant1_after_2 ok
+[411s] shot verdant1_after_3 ok
+[416s] shot verdant1_after_4 ok
+[420s] shot verdant1_after_5 ok
+[425s] shot verdant1_after_6 ok
+[425s] EVIDENCE verdant1 fight: drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+[425s] EVIDENCE verdant1 events: 
+[440s] shot verdant5_docked ok
+[440s] EVIDENCE verdant5 docked: drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+[446s] shot verdant5_spawned ok
+[452s] shot verdant5_fight_1 ok
+[456s] shot verdant5_fight_2 ok
+[460s] shot verdant5_fight_3 ok
+[466s] shot verdant5_fight_4 ok
+[470s] shot verdant5_fight_5 ok
+[475s] shot verdant5_fight_6 ok
+[480s] shot verdant5_fight_7 ok
+[485s] shot verdant5_fight_8 ok
+[489s] shot verdant5_fight_9 ok
+[493s] shot verdant5_fight_10 ok
+[500s] shot verdant5_after_1 ok
+[504s] shot verdant5_after_2 ok
+[509s] shot verdant5_after_3 ok
+[514s] shot verdant5_after_4 ok
+[519s] shot verdant5_after_5 ok
+[523s] shot verdant5_after_6 ok
+[523s] EVIDENCE verdant5 fight: drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+[523s] EVIDENCE verdant5 events: 
+[540s] shot foe_spawned ok
+[545s] shot foe_1 ok
+[550s] shot foe_2 ok
+[556s] shot foe_3 ok
+[561s] shot foe_4 ok
+[566s] shot foe_5 ok
+[570s] shot foe_6 ok
+[575s] shot foe_7 ok
+[580s] shot foe_8 ok
+[585s] shot foe_9 ok
+[590s] shot foe_10 ok
+[594s] shot foe_11 ok
+[600s] shot foe_12 ok
+[600s] EVIDENCE enemy feathers: drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=218 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904 drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=222 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904 
+[600s] EVIDENCE errors: 156
+[603s] done; errors: 156 lines
+177 frames

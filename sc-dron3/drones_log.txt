@@ -1,0 +1,465 @@
+drones test switch mantis3,log,god,mark
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=0 shots=0 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones player feather 0 launched hp=2871
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=1 shots=0 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones player feather 1 launched hp=2871
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=2 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=8 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=14 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=21 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=28 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=34 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=40 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=46 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=52 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=58 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=64 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=70 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=78 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=1 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=3 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] hull=9571/31904
+drones test switch mantis5,log,god,mark
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=2 shots=80 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones player feather 0 launched hp=2871
+drones player feather 1 launched hp=2871
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=4 shots=81 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones player feather 2 launched hp=2871
+drones player feather 3 launched hp=2871
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=88 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=99 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=112 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=124 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=138 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=151 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=163 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=175 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=187 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=199 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=215 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=227 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=239 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=251 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=263 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=275 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=287 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=299 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=315 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=327 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=339 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=351 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=367 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=2871/2871 left=0] [1:1 hp=2871/2871 left=0] [2:1 hp=2871/2871 left=0] [3:1 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones p kind=0 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=2871/2871 left=0] [1:0 hp=2871/2871 left=0] [2:0 hp=2871/2871 left=0] [3:0 hp=2871/2871 left=0] hull=9571/31904
+drones test switch verdant1,log,god,mark
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=6 shots=379 blasts=0 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] hull=9571/31904
+drones player wing 0 launched hp=4786
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=1 launches=7 shots=379 blasts=0 downs=0 repairs=0 [0:1 hp=4786/4786 left=0] hull=9571/31904
+drones player wing 0 blast dmg=53 hits=2
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=10158] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=9190] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=8206] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=7250] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=2 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=6237] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=5304] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=4197] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=3200] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=2198] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=1177] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:4 hp=0/4786 left=162] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones p kind=1 stage=1 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=-15] hull=9571/31904
+drones test switch verdant5,log,god,mark
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=7 shots=379 blasts=1 downs=0 repairs=0 [0:0 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones player wing 0 launched hp=4786
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=1 launches=8 shots=379 blasts=1 downs=0 repairs=0 [0:1 hp=4786/4786 left=0] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones player wing 0 blast dmg=133 hits=2
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=10319] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=9314] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=8307] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=7306] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=2 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=6301] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=5288] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=4282] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=3288] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=2291] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=1279] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:4 hp=0/4786 left=272] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones test switch foe,enemy,log,god,mark
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] hull=9571/31904
+drones enemy feather 0 launched hp=427
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=1 shots=0 downs=0 [0:1 hp=427] [1:0 hp=427] [2:0 hp=427] [3:0 hp=427] hull=9571/31904
+drones enemy feather 1 launched hp=427
+drones enemy feather 2 launched hp=427
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=3 shots=2 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:0 hp=427] hull=9571/31904
+drones enemy feather 3 launched hp=427
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=5 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=8 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=12 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=15 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=18 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=22 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=26 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=29 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=32 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=36 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=40 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=43 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=47 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=50 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=54 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=58 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=61 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=64 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=68 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=71 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=75 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=78 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=82 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=85 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=89 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=92 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=96 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=99 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=103 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=106 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=110 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=114 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=117 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=120 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=124 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=127 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=131 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=134 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=138 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=142 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=145 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=149 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=152 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=155 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=159 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=163 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=166 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=169 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=173 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=176 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=179 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=183 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=186 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=190 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=194 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=197 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=200 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=204 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=207 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=211 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=215 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=218 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
+drones p kind=-1 stage=5 refit=0 D=64 shot=10 dps=33 targets=0 launches=8 shots=379 blasts=2 downs=0 repairs=0 [0:0 hp=4786/4786 left=-13] [1:0 hp=4786/4786 left=0] | enemy kind=0 launches=4 shots=222 downs=0 [0:1 hp=427] [1:1 hp=427] [2:1 hp=427] [3:1 hp=427] hull=9571/31904
