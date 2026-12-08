@@ -200,7 +200,7 @@ public final class ModDrones {
     static final Carrier P = new Carrier();
     static final Carrier G = new Carrier();   // host: the co-op guest's drones, flown next to its stand-in
     private static final Map<Element, Carrier> ENEMY = Collections.synchronizedMap(new WeakHashMap<Element, Carrier>());
-    private static final Map<Element, Object> SEEN = new WeakHashMap<Element, Object>();   // enemy -> the texture last checked for a Mantis hull
+    private static final Map<Element, Object> SEEN = Collections.synchronizedMap(new WeakHashMap<Element, Object>());   // enemy -> the texture last checked for a Mantis hull
     static { G.guest = true; }
 
     // ================================================================== sides (Mod.isDrone, ModAegisDrones.isDrone)
@@ -594,7 +594,7 @@ public final class ModDrones {
                 s.y += s.vy * j / 1000f;
                 trail(s);
                 place(s);
-                float reach = 40f + (alive(s.tgt) ? radiusOf(s.tgt) : 0f);
+                float reach = 40f + sp * j / 1000f + (alive(s.tgt) ? radiusOf(s.tgt) : 0f);   // this frame's step: no overshoot
                 if (d <= reach || age > DIVE_MAX_MS) { blow(c, s); grow(c, s, regrowMs(), tm); }
                 return;
             }
@@ -658,6 +658,8 @@ public final class ModDrones {
             }
         } catch (Throwable t) {
             if (errLogs++ < 5) log("blast error " + t);
+        } finally {
+            hostiles.clear();   // no dead hulls kept between blasts
         }
         log((c.guest ? "guest" : "player") + " wing " + s.k + " blast dmg=" + Math.round(dmg) + " hits=" + hit);
         // look: flipbook, shockwave, debris, sparks, heat; a small shake only near the player
@@ -1082,8 +1084,9 @@ public final class ModDrones {
                 } catch (Throwable t) { dk = NONE; }
             }
             boolean testLan = tv() != null && tv().contains("lan");   // emulator: the forced hull on both phones
-            if (d == null || (dk == NONE && !testLan)) v = null;
-            else v = checkInfo(info, testLan ? -1 : dk, ds, dr, lm == null ? 0 : lm.expShot * 1.05f, lm == null ? 0 : lm.expDps * 1.05f);
+            // no declaration, no ceilings or no reported hull yet: no guest drones (never unclamped numbers or 0 hp drones)
+            if (d == null || lm == null || lm.expShot <= 0 || lm.expDps <= 0 || ModLan.guestMaxHull() <= 0 || (dk == NONE && !testLan)) v = null;
+            else v = checkInfo(info, testLan ? -1 : dk, ds, dr, lm.expShot * 1.05f, lm.expDps * 1.05f);
         }
         if (v == null) {
             if (G.kind != NONE) { G.drop(); G.kind = NONE; G.sig = ""; G.owner = null; }
@@ -1134,7 +1137,7 @@ public final class ModDrones {
         byte[] b = remote;
         if (b == null || System.currentTimeMillis() - remoteAt > 3000 || b.length < 4) return null;
         int n = Math.max(0, Math.min(4, b[3]));
-        if (b.length < 4 + 2 * n || b[1] == NONE) return null;
+        if (b.length < 4 + 2 * n || b[1] < 0 || b[1] >= ARTS.length || b[2] < 1 || b[2] > 5) return null;
         int[] r = new int[2 + 2 * n];
         r[0] = b[1]; r[1] = b[2];
         for (int i = 0; i < n; i++) { r[2 + 2 * i] = b[4 + 2 * i]; r[3 + 2 * i] = b[5 + 2 * i] & 255; }
