@@ -329,6 +329,7 @@ public final class ModIronclad {
     private static float savedFrac = -1;
     private static long saveAt;
     static volatile boolean armourChanged;
+    private static long onAt = Long.MIN_VALUE / 2;   // game clock of the last live frame in the Ironclad (curKey)
 
     private static float load(String key) {
         SharedPreferences p = ModQol.prefs();
@@ -369,7 +370,9 @@ public final class ModIronclad {
     /** ModCaps.tick: the player died; the armour comes back (owner: on death). */
     static void playerDied() {
         try {
-            if (curKey == null || !curKey.equals(keyNow())) return;   // died in another hull: the Ironclad keeps its armour state
+            // died in another hull: the Ironclad keeps its armour state. The hull is read from the last live frame, since
+            // the current ship can read as none (or the next one) once the player is dead.
+            if (curKey == null || clock - onAt > 1500) return;
             if (P.frac < 1f) log("death: armour restored from " + P.frac);
             P.frac = 1f; P.bands = 0; P.pending.set(0);
             save(true);
@@ -487,7 +490,7 @@ public final class ModIronclad {
             test(ps);
             if (ps == null) return;
             boolean on = playerOn(ps) && !ps.removed;
-            if (on) sync(ps);
+            if (on) { sync(ps); if (ps.life > 0) onAt = clock; }
             speed(ps, on && ps.life > 0);
             if (on) {
                 Snap s = snap(ps);
@@ -922,10 +925,11 @@ public final class ModIronclad {
             }
         }
         long now = System.currentTimeMillis();
-        if (tv.contains("aggro") && testNpc != null) {
-            for (int i = 0; i < testNpc.size(); i++) {
-                Element e = testNpc.get(i);
-                if (alive(e) && e instanceof Ennemis) ((Ennemis) e).attackTarget = ps;
+        if (tv.contains("aggro") && !ps.isDocked && ps.life > 0) {
+            List<Element> els = ObjectRegistry.INSTANCE.game.currentLevel.elements;
+            for (int i = 0; i < els.size(); i++) {
+                Element e = els.get(i);
+                if (e instanceof Ennemis && alive(e) && !Mod.isDrone(e) && e.position.distance(ps.position) < 2500) ((Ennemis) e).attackTarget = ps;
             }
         }
         if (tv.contains("hit") && now >= hitNext && !ps.isDocked && ps.life > 0) {
@@ -943,7 +947,9 @@ public final class ModIronclad {
         try {
             float a0 = P.frac;
             float l0 = ps.life;
-            ps.applyDamage(ps.maxLife * 0.3f, null, null);
+            float dmg = ps.maxLife * 0.3f;
+            if (tv().contains("god") && P.frac <= 0) dmg = Math.min(dmg, ps.life - ps.maxLife * 0.31f);   // god: no armour left, the hull stops at 31%
+            if (dmg > 0) ps.applyDamage(dmg, null, null);
             log("test hit player armour " + Math.round(a0 * 1000) / 10f + "% -> " + Math.round(P.frac * 1000) / 10f + "% hull " + Math.round(l0) + " -> " + Math.round(ps.life) + " bands=" + P.bands + " price=" + repairPrice());
             if (testNpc == null) return;
             for (int i = 0; i < testNpc.size(); i++) {
