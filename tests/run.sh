@@ -81,7 +81,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ] || [ "$STAGE" = IRON ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -573,6 +573,34 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
   # ---- Reaver blood drain (owner 2026-12-02/03): Crimson Throne at refit 10 (s5, full effects), the Reaver flagship held
   # 1100 u above and attacking the player (aggro, no hull cut), fire held 16 s (ramp 10 s + 3.5 s settle), Furnace Nova,
   # then the flagship removed (combat ends, ramp resets). 1 s "reaver" log lines: ramp, bonus, drain, dealt, healed, plates.
+  # ---- v68 Ironclad armour + sub-turrets (owner 2026-12-02): Imperator (6 sub-turrets). Idle look + HUD armour bar, enemy
+  # volleys strip the armour (75/25 split, plates off, speed up), a spawned enemy is shot by the sub-turrets, hostile missiles
+  # get shot down, then "npc" makes the spawned enemies Ironclads (175% hull, their own sub-turrets on the player).
+  # 1 s "ironclad p" log lines: armour %, hull, force/base (speed), guns, shots, downs, repair price, NPC armour.
+  if [ "$STAGE" = IRON ]; then
+    LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    ir() { grep "CorsairMod.*ironclad" $LG | sed 's/^.*): //'; }
+    if fly hullImperator Imperator imperator; then
+      put corsair_ironclad log,god; sleep 5; shot iron_idle
+      log "EVIDENCE idle: $(ir | tail -2 | tr '\n' ' ')"
+      for k in 1 2 3 4 5 6 7 8 9 10; do put corsair_volley "14,x,6"; sleep 1.5; shot volley_$k; done
+      log "EVIDENCE armour under fire: $(ir | grep -E 'ironclad p' | tail -6 | tr '\n' ' ')"
+      put corsair_spawn defensor,ai; sleep 3; shot spawned
+      for k in 1 2 3 4 5 6; do sleep 2; shot turrets_$k; done
+      log "EVIDENCE sub-turrets on the enemy: $(ir | grep -E 'ironclad p' | tail -6 | tr '\n' ' ')"
+      put corsair_ironclad log,god,missile; for k in 1 2 3 4 5 6 7 8; do sleep 2; shot missile_$k; done
+      log "EVIDENCE missiles: $(ir | grep -E 'shot down|test missile' | tail -8 | tr '\n' ' ')"
+      put corsair_spawn albatros,ai; sleep 3; put corsair_ironclad log,god,npc; sleep 3; shot npc_ironclad
+      a shell input motionevent DOWN 1962 940
+      for k in 1 2 3 4 5 6 7 8; do sleep 2; shot npc_fight_$k; done
+      a shell input motionevent UP 1962 940
+      log "EVIDENCE npc ironclad: $(ir | grep -E 'test npc|npc ' | tail -8 | tr '\n' ' ')"
+      ir > $OUT/ironclad_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/iron_events.txt
+      a shell "rm -f $T/corsair_ironclad $T/corsair_spawn $T/corsair_volley"
+    fi
+    finish; exit 0
+  fi
   if [ "$STAGE" = REAV ]; then
     LG=$OUT/logcat_live.txt
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
