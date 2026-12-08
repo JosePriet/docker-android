@@ -1,12 +1,12 @@
 name: emulator-test
 on:
   push:
-    branches: [emulator-tests-reso]
+    branches: [emulator-tests-drones]
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: emulator-test-reso
+  group: emulator-test-drones
   cancel-in-progress: true
 jobs:
   run:
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-reso4, stage: RESO }
+          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-dron1, stage: DRON }
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -67,7 +67,7 @@ jobs:
         run: |
           cd out
           echo "run ${{ github.run_number }} sha ${{ github.sha }} $(date -u)" > RUN.txt
-          git init -q -b emulator-results-reso
+          git init -q -b emulator-results-drones
           git config user.name "emulator-bot"; git config user.email "emulator-bot@users.noreply.github.com"
           git add -A && git commit -qm "results run ${{ github.run_number }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" emulator-results-reso
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" emulator-results-drones

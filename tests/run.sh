@@ -248,6 +248,34 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
   fi
   # ---- Kre'tari Brood-Mother regeneration (owner 2026-12-02): spawn it, drop it to 29% + aggro (capfight), watch regen,
   # then hold artillery fire in four directions; the 1 s "kregen" log lines show hull, stacks, regen mult, fire hits.
+  # ---- v65 Spartan drones (owner 2026-12-03): corsair_drones mantis3/mantis5/verdant1/verdant5 = that boat's rules on the
+  # flown hull; an AI group is spawned and the player holds fire; the 1 s "drones p" log lines show launches, shots, blasts,
+  # downs, repairs and each slot's state. Then "foe,enemy": spawned enemies fly as enemy Mantis s5 and launch feathers.
+  if [ "$STAGE" = DRON ]; then
+    T=/data/local/tmp; LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    dr() { grep -E "CorsairMod.*drones" $LG | sed 's/^.*): //'; }
+    sleep 20; need flight; shot start
+    for K in mantis3 mantis5 verdant1 verdant5; do
+      put corsair_drones $K,log,god; sleep 4; shot ${K}_docked
+      log "EVIDENCE $K docked: $(dr | grep 'drones p' | tail -1)"
+      put corsair_spawn defensor,ai,$K; sleep 3; shot ${K}_spawned
+      a shell input motionevent DOWN 1962 940
+      for k in 1 2 3 4 5 6 7 8 9 10; do sleep 1.5; shot ${K}_fight_$k; need ${K}_$k; done
+      a shell input motionevent UP 1962 940
+      for k in 1 2 3 4 5 6; do sleep 2; shot ${K}_after_$k; done
+      log "EVIDENCE $K fight: $(dr | grep 'drones p' | tail -1)"
+      log "EVIDENCE $K events: $(dr | grep -vE 'drones p|test switch' | tail -8 | tr '\n' ' ')"
+      sleep 8
+    done
+    put corsair_drones foe,enemy,log,god; sleep 2; put corsair_spawn defensor,ai,foe; sleep 3; shot foe_spawned
+    for k in $(seq 1 12); do sleep 2; shot foe_$k; need foe_$k; done
+    log "EVIDENCE enemy feathers: $(dr | grep 'drones p' | grep enemy | tail -2 | tr '\n' ' ')"
+    dr > $OUT/drones_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/drones_events.txt
+    log "EVIDENCE errors: $(grep -cE 'FATAL|AndroidRuntime|VerifyError|tick error' $OUT/drones_events.txt)"
+    a shell "rm -f $T/corsair_drones $T/corsair_spawn"
+    finish; exit 0
+  fi
   # ---- v64 Resolute shield emitters (owner 2026-12-02/03): corsair_resolute force = the rules on the flown hull at s5;
   # enemy volleys trigger the soak (immune, soaked counted), then the 5 s fire-back; then "pol" turns a spawned enemy into a
   # police Resolute s5 that the player shoots (70% less in its window, fire-back on the player capped at 40% hull).
