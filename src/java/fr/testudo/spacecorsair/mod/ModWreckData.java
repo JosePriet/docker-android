@@ -218,6 +218,21 @@ final class ModWreckData {
                 new Piece(f(0.39941f, 0.35742f, 0.74707f, 0.75195f), f(0.00000f, 0.00000f, 0.34766f, 0.39453f), m("000078fc7ffe7ffe0ffe0ffe5ffe7ffe7ffc3ffe0ffe7ffe3ffe1ff81f000000")),
                 new Piece(f(0.22363f, 0.39453f, 0.38184f, 0.76465f), f(0.34961f, 0.00000f, 0.50781f, 0.37012f), m("00000fde1e7e3e3e3ffe1ffc1ffc3ffc7ffc7ff83ff03ff83ff03fe00bc00000")),
                 new Piece(f(0.25586f, 0.75488f, 0.73145f, 0.96777f), f(0.50977f, 0.34766f, 0.98535f, 0.56055f), m("000005401ff01ffc3ffc7ffc7ffe7ffeffceffcfffde7ffe7ffe3fb81d100000"))}}, true));
+        HULLS.put("moth", new Hull(new Piece[][] {
+            new Piece[] {
+                new Piece(f(0.03125f, 0.01270f, 0.96094f, 0.93750f), f(0.00000f, 0.00000f, 0.92969f, 0.46240f), m("0000004000f000b800fc01fe01fe01be03be07fe3ffe73ce0180018000000000")),
+                new Piece(f(0.55859f, 0.42676f, 0.96973f, 0.96680f), f(0.00000f, 0.46338f, 0.41113f, 0.73340f), m("00000000002000300070007801fe03fc07f81ff03fe07f807e003c0018000000"))},
+            new Piece[] {
+                new Piece(f(0.38965f, 0.04199f, 0.59375f, 0.41211f), f(0.36133f, 0.46387f, 0.56543f, 0.83398f), m("0000000004e00fe01fe03ff05ff87ffc3ff80fe007c00f8007c0038001000000")),
+                new Piece(f(0.57520f, 0.21680f, 0.95215f, 0.54004f), f(0.56738f, 0.46387f, 0.94434f, 0.78711f), m("000003201ff03ff03ffc7ffc7ffc3ffc3ffc3ff83ff03ff07f807f003e000000")),
+                new Piece(f(0.04395f, 0.21582f, 0.40332f, 0.90137f), f(0.00000f, 0.00000f, 0.35938f, 0.68555f), m("00000200060007000f400fe00ff83ffe0ffc0ff80ffc1ffe7ffc0ffc00fe0020")),
+                new Piece(f(0.36621f, 0.49805f, 0.93945f, 0.95996f), f(0.36133f, 0.00000f, 0.93457f, 0.46191f), m("000000080018023c027e037e03fe0ffc0ff81ff83ff87f787c18203800200000"))},
+            new Piece[] {
+                new Piece(f(0.40625f, 0.00000f, 0.58008f, 0.37109f), f(0.79688f, 0.00000f, 0.97070f, 0.18555f), m("000004600ff01ff81ff83ffc0ffe1ffc3fd81fd00f8007c007c0078001000000")),
+                new Piece(f(0.00488f, 0.14453f, 0.41895f, 0.49414f), f(0.00000f, 0.34033f, 0.41406f, 0.51514f), m("000000000db803fc17fc17fe1ffe0ffe1ffc3ffc3ffc0ffc03fe007e003c0000")),
+                new Piece(f(0.54297f, 0.16113f, 0.99512f, 0.83984f), f(0.00000f, 0.00000f, 0.45215f, 0.33936f), m("00000100018001c003c00fe81ff83ff03fe03ffc3ff87fe03fc83fc07f000800")),
+                new Piece(f(0.01855f, 0.49512f, 0.34277f, 0.85352f), f(0.45410f, 0.22461f, 0.77832f, 0.40381f), m("000000000200060006000c000e001fc03fe03ff07ff80ffc07fe09fc00780000")),
+                new Piece(f(0.30664f, 0.55273f, 0.64746f, 1.00000f), f(0.45410f, 0.00000f, 0.79492f, 0.22363f), m("0000008007800fc01fe07ff8fffa7ffe3ffc0ffc0ff40fe006e0042000000000"))}}, true));
         HULLS.put("mule", new Hull(new Piece[][] {
             new Piece[] {
                 new Piece(f(0.27344f, 0.08203f, 0.68555f, 0.92285f), f(0.00000f, 0.00000f, 0.41211f, 0.84082f), m("0f603ff04ffa0ffe7ff87ffc7ffc7ffc7fc47fe01ff007c00fc007c003800100"))},
