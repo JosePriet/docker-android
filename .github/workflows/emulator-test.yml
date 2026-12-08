@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-dim1, stage: DIM }
+          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-dim2, stage: DIM }
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
