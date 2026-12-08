@@ -277,3 +277,46 @@ Citadel visual part IS art: "make it switch towards dark gold and instead of pla
 
 1. Varn titan: owner asks "what exactly was the visual goal here".
 2. Kre'tari: owner asks what visual animations you would add (to harbinger and the secret Kre'tari) to make them feel alive without redrawing everything. List ideas; Claude/Gemini decide the effects.
+
+## Glow masks for hulls already in the game (do these first, small)
+
+The new hulls below went into the game, but their old glow masks no longer lined up, so they were removed. Draw new masks for the NEW hull art.
+Reference files in `gpt-carrier/22-redo-round2/glow-masks/`: `<name>.webp` = new hull (draw on this), `OLD_<name>.webp` + `OLD_<name>_glow_e/_l.webp` = previous hull and its masks (format reference only).
+
+- `hornet_stage4` (new hull from `gpt-results/20-review-redos/spartan/hornet/`)
+- `ironclad_frigate_1`
+- `ironclad_capital_1`
+
+Format, per hull, two files:
+- `<name>_glow_e.png`: engine/thruster exhaust glow only.
+- `<name>_glow_l.png`: running lights, windows, emissive panels only.
+- 1024x1024 RGBA, transparent everywhere else, pixel-aligned to the new hull (same canvas, same position). Colours as on the hull; no hull pixels.
+If the Hornet s4 or Ironclad frigate/capital is redone again in this round, draw the masks for the final version.
+Commit to `gpt-results/20-review-redos-r2/glow-masks/`.
+
+## Ability art (#21) fixes
+
+Owner reviewed the #21 ability art. Sources: `gpt-results/21-abilities/<item>/`. Commit fixes to `gpt-results/21-abilities-r2/<item>/` with the same file names.
+
+**02 Verdant wings, s4** — FIX `verdant_stage4_wingL.png`, `verdant_stage4_wingR.png`
+- Owner: "The wings seem to be taking extra parts from what would be the base hull on s4, so that needs a little change."
+- Wings must hold only wing parts; the hull keeps all of its own body. Recheck the hull+wings assembly lines up.
+
+**03 Ironclad sub-turrets** — FIX all stage mount sheets: imperator s1-s5; ironside, sanctum, secret_ironclad, tempest base + s1-s5; tortoise base.
+- Owner (Imperator): "The turrets aren't big enough to be noticeable; make them 2.5x bigger on average then scale it down to 2.0x if I'm not convinced on the next run. Also on s5 they just disappear? Where did they go"
+- Owner (Ironside): "s3 is empty and the turrets once more aren't noticeable enough here."
+- Owner (Sanctum): "Since this hull is larger the turrets could do with at least being visible, the way theyre place is fine but there's no way to distinguish them visually."
+- Same issue on Secret Ironclad, Tempest, Tortoise.
+- Do: turrets 2.5x current size on average, clearly readable against the hull (contrast, outline, shadow). Keep current placement. Imperator s5 and Ironside s3 must have their turrets. Update `ironclad_subturret_twin.png` if it no longer matches, and update `mount_points.csv` (positions/sizes).
+
+**04 Ironclad armour, stripped looks** — note-only fix (marked Keep): `sanctum_*stripped`, `secret_ironclad_*stripped`, `tortoise_stripped` (base + all stages).
+- Owner: larger hulls should show more damage on the inner armour once stripped; Secret Ironclad's stripped look "doesn't look all that different from the base design"; Tortoise "needs to show its inner armor a bit more damaged".
+- Do: heavier damage on the exposed inner armour (scorched, dented, torn plating, exposed structure), still the same silhouette and aligned to the armoured version. Other hulls' stripped looks stay.
+
+**06 Brood-Mother** (`kretari_titan_1` parts) — FIX `kretari_titan_1_hull.png`, `kretari_titan_1_stern_organL.png`, `kretari_titan_1_stern_organR.png`
+- Owner points to the Kre'tari hull notes above: no red/green side lights, half flesh / half bone armour, no propulsion, turrets as flesh bases ringed with thin bone.
+- Rebuild the hull and stern organs to match the redone `kretari_titan_1` from this round; other limbs were kept, so keep them attachable and matching. Do this after the Kre'tari titan fix.
+
+**07 Kre'tari dimension shift** — after the Kre'tari hull redos in this round, regenerate the `_shifted` versions of every Kre'tari hull/stage that changed, with the side lights removed (owner: "this faction will completely eliminate the green and red lights to the sides"; Secret Kre'tari s5: "make changes in general based on my notes").
+
+**Concept (owner request, one image)**: for an Ironclad hull still pending in this round, show what it would look like in the flat, 2D-like top-down style of the Frontier hull the owner liked, where the crew section stands out. Owner: "that design was probably among my favorites." Present it as a concept alongside the normal version, not a replacement.
