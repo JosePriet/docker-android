@@ -1,0 +1,458 @@
+12-08 03:52:15.263 D/AndroidRuntime( 2474): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:15.264 I/AndroidRuntime( 2474): Using default boot image
+12-08 03:52:15.264 I/AndroidRuntime( 2474): Leaving lock profiling enabled
+12-08 03:52:15.340 D/AndroidRuntime( 2474): Calling main entry com.android.commands.monkey.Monkey
+12-08 03:52:15.542 I/AndroidRuntime( 2474): VM exiting with result code 0.
+12-08 03:52:16.030 D/libEGL  ( 2496): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-08 03:52:16.032 D/libEGL  ( 2496): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-08 03:52:37.247 D/AndroidRuntime( 2682): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:37.335 I/AndroidRuntime( 2682): Using default boot image
+12-08 03:52:37.335 I/AndroidRuntime( 2682): Leaving lock profiling enabled
+12-08 03:52:37.405 D/AndroidRuntime( 2682): Calling main entry com.android.commands.input.Input
+12-08 03:52:38.441 D/AndroidRuntime( 2682): Shutting down VM
+12-08 03:52:42.041 D/AndroidRuntime( 2715): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:42.042 I/AndroidRuntime( 2715): Using default boot image
+12-08 03:52:42.042 I/AndroidRuntime( 2715): Leaving lock profiling enabled
+12-08 03:52:42.213 D/AndroidRuntime( 2715): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:52:43.332 D/AndroidRuntime( 2715): Shutting down VM
+12-08 03:52:43.997 D/AndroidRuntime( 2736): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:43.999 I/AndroidRuntime( 2736): Using default boot image
+12-08 03:52:43.999 I/AndroidRuntime( 2736): Leaving lock profiling enabled
+12-08 03:52:44.122 D/AndroidRuntime( 2736): Calling main entry com.android.commands.input.Input
+12-08 03:52:44.127 D/AndroidRuntime( 2736): Shutting down VM
+12-08 03:52:44.130 I/AndroidRuntime( 2736): NOTE: attach of thread 'Binder:2736_1' failed
+12-08 03:52:50.616 D/AndroidRuntime( 2779): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:50.621 I/AndroidRuntime( 2779): Using default boot image
+12-08 03:52:50.621 I/AndroidRuntime( 2779): Leaving lock profiling enabled
+12-08 03:52:50.814 D/AndroidRuntime( 2779): Calling main entry com.android.commands.input.Input
+12-08 03:52:53.030 D/AndroidRuntime( 2779): Shutting down VM
+12-08 03:52:53.600 D/AndroidRuntime( 2799): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:53.602 I/AndroidRuntime( 2799): Using default boot image
+12-08 03:52:53.602 I/AndroidRuntime( 2799): Leaving lock profiling enabled
+12-08 03:52:53.933 D/AndroidRuntime( 2799): Calling main entry com.android.commands.input.Input
+12-08 03:52:55.988 D/AndroidRuntime( 2799): Shutting down VM
+12-08 03:52:56.632 D/AndroidRuntime( 2821): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:52:56.634 I/AndroidRuntime( 2821): Using default boot image
+12-08 03:52:56.634 I/AndroidRuntime( 2821): Leaving lock profiling enabled
+12-08 03:52:56.752 D/AndroidRuntime( 2821): Calling main entry com.android.commands.input.Input
+12-08 03:52:58.814 D/AndroidRuntime( 2821): Shutting down VM
+12-08 03:53:08.053 D/AndroidRuntime( 2899): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:08.054 I/AndroidRuntime( 2899): Using default boot image
+12-08 03:53:08.054 I/AndroidRuntime( 2899): Leaving lock profiling enabled
+12-08 03:53:08.183 D/AndroidRuntime( 2899): Calling main entry com.android.commands.input.Input
+12-08 03:53:08.659 D/AndroidRuntime( 2899): Shutting down VM
+12-08 03:53:10.171 D/AndroidRuntime( 2917): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:10.172 I/AndroidRuntime( 2917): Using default boot image
+12-08 03:53:10.172 I/AndroidRuntime( 2917): Leaving lock profiling enabled
+12-08 03:53:10.302 D/AndroidRuntime( 2917): Calling main entry com.android.commands.input.Input
+12-08 03:53:10.621 D/AndroidRuntime( 2917): Shutting down VM
+12-08 03:53:12.129 D/AndroidRuntime( 2943): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:12.130 I/AndroidRuntime( 2943): Using default boot image
+12-08 03:53:12.130 I/AndroidRuntime( 2943): Leaving lock profiling enabled
+12-08 03:53:12.215 D/AndroidRuntime( 2943): Calling main entry com.android.commands.input.Input
+12-08 03:53:12.536 D/AndroidRuntime( 2943): Shutting down VM
+12-08 03:53:14.108 D/AndroidRuntime( 2966): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:14.111 I/AndroidRuntime( 2966): Using default boot image
+12-08 03:53:14.111 I/AndroidRuntime( 2966): Leaving lock profiling enabled
+12-08 03:53:14.178 D/AndroidRuntime( 2966): Calling main entry com.android.commands.input.Input
+12-08 03:53:14.488 D/AndroidRuntime( 2966): Shutting down VM
+12-08 03:53:16.120 D/AndroidRuntime( 2991): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:16.122 I/AndroidRuntime( 2991): Using default boot image
+12-08 03:53:16.122 I/AndroidRuntime( 2991): Leaving lock profiling enabled
+12-08 03:53:16.200 D/AndroidRuntime( 2991): Calling main entry com.android.commands.input.Input
+12-08 03:53:16.505 D/AndroidRuntime( 2991): Shutting down VM
+12-08 03:53:18.091 D/AndroidRuntime( 3016): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:18.093 I/AndroidRuntime( 3016): Using default boot image
+12-08 03:53:18.093 I/AndroidRuntime( 3016): Leaving lock profiling enabled
+12-08 03:53:18.224 D/AndroidRuntime( 3016): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:53:19.367 D/AndroidRuntime( 3016): Shutting down VM
+12-08 03:53:20.064 D/AndroidRuntime( 3044): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:20.066 I/AndroidRuntime( 3044): Using default boot image
+12-08 03:53:20.066 I/AndroidRuntime( 3044): Leaving lock profiling enabled
+12-08 03:53:20.141 D/AndroidRuntime( 3044): Calling main entry com.android.commands.input.Input
+12-08 03:53:20.219 D/AndroidRuntime( 3044): Shutting down VM
+12-08 03:53:20.629 D/libEGL  ( 1285): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-08 03:53:20.630 D/libEGL  ( 1285): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-08 03:53:22.917 D/AndroidRuntime( 3069): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:22.919 I/AndroidRuntime( 3069): Using default boot image
+12-08 03:53:22.919 I/AndroidRuntime( 3069): Leaving lock profiling enabled
+12-08 03:53:23.030 D/AndroidRuntime( 3069): Calling main entry com.android.commands.input.Input
+12-08 03:53:24.363 D/AndroidRuntime( 3069): Shutting down VM
+12-08 03:53:25.922 D/AndroidRuntime( 3093): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:25.927 I/AndroidRuntime( 3093): Using default boot image
+12-08 03:53:25.927 I/AndroidRuntime( 3093): Leaving lock profiling enabled
+12-08 03:53:26.050 D/AndroidRuntime( 3093): Calling main entry com.android.commands.input.Input
+12-08 03:53:26.060 D/AndroidRuntime( 3093): Shutting down VM
+12-08 03:53:27.639 D/AndroidRuntime( 3118): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:27.640 I/AndroidRuntime( 3118): Using default boot image
+12-08 03:53:27.640 I/AndroidRuntime( 3118): Leaving lock profiling enabled
+12-08 03:53:27.707 D/AndroidRuntime( 3118): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:53:28.849 D/AndroidRuntime( 3118): Shutting down VM
+12-08 03:53:29.473 D/AndroidRuntime( 3154): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:29.475 I/AndroidRuntime( 3154): Using default boot image
+12-08 03:53:29.475 I/AndroidRuntime( 3154): Leaving lock profiling enabled
+12-08 03:53:29.544 D/AndroidRuntime( 3154): Calling main entry com.android.commands.input.Input
+12-08 03:53:29.605 D/AndroidRuntime( 3154): Shutting down VM
+12-08 03:53:34.493 D/AndroidRuntime( 3199): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:34.495 I/AndroidRuntime( 3199): Using default boot image
+12-08 03:53:34.495 I/AndroidRuntime( 3199): Leaving lock profiling enabled
+12-08 03:53:34.556 D/AndroidRuntime( 3199): Calling main entry com.android.commands.input.Input
+12-08 03:53:34.690 D/AndroidRuntime( 3199): Shutting down VM
+12-08 03:53:34.734 D/libEGL  (  535): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-08 03:53:34.736 D/libEGL  (  535): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-08 03:53:38.268 D/AndroidRuntime( 3223): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:38.270 I/AndroidRuntime( 3223): Using default boot image
+12-08 03:53:38.270 I/AndroidRuntime( 3223): Leaving lock profiling enabled
+12-08 03:53:38.370 D/AndroidRuntime( 3223): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:53:39.452 D/AndroidRuntime( 3223): Shutting down VM
+12-08 03:53:47.865 D/AndroidRuntime( 3269): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:47.867 I/AndroidRuntime( 3269): Using default boot image
+12-08 03:53:47.867 I/AndroidRuntime( 3269): Leaving lock profiling enabled
+12-08 03:53:47.938 D/AndroidRuntime( 3269): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:53:49.059 D/AndroidRuntime( 3269): Shutting down VM
+12-08 03:53:49.633 D/AndroidRuntime( 3291): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:49.635 I/AndroidRuntime( 3291): Using default boot image
+12-08 03:53:49.635 I/AndroidRuntime( 3291): Leaving lock profiling enabled
+12-08 03:53:49.699 D/AndroidRuntime( 3291): Calling main entry com.android.commands.input.Input
+12-08 03:53:49.723 D/AndroidRuntime( 3291): Shutting down VM
+12-08 03:53:53.342 D/AndroidRuntime( 3310): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:53:53.344 I/AndroidRuntime( 3310): Using default boot image
+12-08 03:53:53.344 I/AndroidRuntime( 3310): Leaving lock profiling enabled
+12-08 03:53:53.434 D/AndroidRuntime( 3310): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:53:59.778 D/AndroidRuntime( 3310): Shutting down VM
+12-08 03:54:08.092 D/AndroidRuntime( 3367): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:54:08.094 I/AndroidRuntime( 3367): Using default boot image
+12-08 03:54:08.094 I/AndroidRuntime( 3367): Leaving lock profiling enabled
+12-08 03:54:08.182 D/AndroidRuntime( 3367): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:54:09.212 D/AndroidRuntime( 3367): Shutting down VM
+12-08 03:54:09.702 D/AndroidRuntime( 3391): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:54:09.704 I/AndroidRuntime( 3391): Using default boot image
+12-08 03:54:09.704 I/AndroidRuntime( 3391): Leaving lock profiling enabled
+12-08 03:54:09.755 D/AndroidRuntime( 3391): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:54:10.779 D/AndroidRuntime( 3391): Shutting down VM
+12-08 03:54:11.274 D/AndroidRuntime( 3414): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:54:11.276 I/AndroidRuntime( 3414): Using default boot image
+12-08 03:54:11.276 I/AndroidRuntime( 3414): Leaving lock profiling enabled
+12-08 03:54:11.329 D/AndroidRuntime( 3414): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:54:12.354 D/AndroidRuntime( 3414): Shutting down VM
+12-08 03:54:12.833 D/AndroidRuntime( 3437): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:54:12.835 I/AndroidRuntime( 3437): Using default boot image
+12-08 03:54:12.835 I/AndroidRuntime( 3437): Leaving lock profiling enabled
+12-08 03:54:12.892 D/AndroidRuntime( 3437): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:54:13.917 D/AndroidRuntime( 3437): Shutting down VM
+12-08 03:54:14.427 D/AndroidRuntime( 3460): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:54:14.429 I/AndroidRuntime( 3460): Using default boot image
+12-08 03:54:14.429 I/AndroidRuntime( 3460): Leaving lock profiling enabled
+12-08 03:54:14.490 D/AndroidRuntime( 3460): Calling main entry com.android.commands.input.Input
+12-08 03:54:14.494 D/AndroidRuntime( 3460): Shutting down VM
+12-08 03:54:23.139 D/AndroidRuntime( 3485): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:54:23.141 I/AndroidRuntime( 3485): Using default boot image
+12-08 03:54:23.141 I/AndroidRuntime( 3485): Leaving lock profiling enabled
+12-08 03:54:23.359 D/AndroidRuntime( 3485): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:54:24.451 D/AndroidRuntime( 3485): Shutting down VM
+12-08 03:54:25.490 I/CorsairMod( 2496): dimension me=true energy=11% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:26.497 I/CorsairMod( 2496): dimension me=true energy=14% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:27.501 I/CorsairMod( 2496): dimension me=true energy=16% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:28.515 I/CorsairMod( 2496): dimension me=true energy=19% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:29.525 I/CorsairMod( 2496): dimension me=true energy=21% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:30.531 I/CorsairMod( 2496): dimension me=true energy=24% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:31.544 I/CorsairMod( 2496): dimension me=true energy=26% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:32.558 I/CorsairMod( 2496): dimension me=true energy=29% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:33.560 I/CorsairMod( 2496): dimension me=true energy=31% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:34.572 I/CorsairMod( 2496): dimension me=true energy=34% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:35.585 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:36.599 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:37.614 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:38.637 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:39.653 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:40.676 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:41.686 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:42.704 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:44.602 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:45.610 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:47.437 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:48.441 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+12-08 03:54:49.472 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:50.481 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:51.484 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:52.500 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:53.501 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:54.541 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:55.540 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:56.553 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:57.556 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:58.565 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:54:59.588 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:00.577 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:01.594 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:02.614 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:03.618 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:04.648 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:05.747 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:06.773 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:07.793 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:08.794 I/CorsairMod( 2496): dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:55:09.886 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14948 combat=true snare=1.35 speed=1 shieldMult=1.75 life=281/870 cut=0 lost=0 shifts=1 drops=0 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:55:10.913 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=9886 combat=true snare=1.35 speed=2 shieldMult=1.75 life=174/870 cut=966 lost=207 shifts=1 drops=0 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:55:11.924 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=7855 combat=true snare=1.35 speed=789 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=1 drops=0 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:55:13.035 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=7037 combat=true snare=1.35 speed=603 shieldMult=1.75 life=174/870 cut=8 lost=15 shifts=1 drops=0 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:14.167 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4553 combat=true snare=1.35 speed=554 shieldMult=1.75 life=174/870 cut=241 lost=92 shifts=1 drops=0 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:15.191 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=532 combat=true snare=1.35 speed=385 shieldMult=1.75 life=174/870 cut=944 lost=100 shifts=1 drops=0 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:16.189 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14045 combat=true snare=1.35 speed=261 shieldMult=1.75 life=174/870 cut=2024 lost=99 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:17.198 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11103 combat=true snare=1.35 speed=186 shieldMult=1.75 life=174/870 cut=576 lost=99 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:18.204 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8226 combat=true snare=1.35 speed=146 shieldMult=1.75 life=174/870 cut=249 lost=96 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:19.210 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4223 combat=true snare=1.35 speed=106 shieldMult=1.75 life=174/870 cut=1656 lost=100 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:20.220 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1210 combat=true snare=1.35 speed=72 shieldMult=1.75 life=174/870 cut=598 lost=99 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:21.226 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14763 combat=true snare=1.35 speed=51 shieldMult=1.75 life=174/870 cut=361 lost=99 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:22.228 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11936 combat=true snare=1.35 speed=42 shieldMult=1.75 life=174/870 cut=465 lost=95 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:23.237 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11137 combat=true snare=1.35 speed=33 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:24.256 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=7120 combat=true snare=1.35 speed=23 shieldMult=1.75 life=174/870 cut=123 lost=99 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:25.269 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4105 combat=true snare=1.35 speed=16 shieldMult=1.75 life=174/870 cut=706 lost=99 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:26.274 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1403 combat=true snare=1.35 speed=71 shieldMult=1.75 life=174/870 cut=1773 lost=95 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:27.292 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14354 combat=true snare=1.35 speed=49 shieldMult=1.75 life=174/870 cut=339 lost=99 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:28.305 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11348 combat=true snare=1.35 speed=34 shieldMult=1.75 life=174/870 cut=728 lost=98 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:29.319 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8447 combat=true snare=1.35 speed=26 shieldMult=1.75 life=174/870 cut=836 lost=97 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:29.986 D/AndroidRuntime( 3642): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:55:29.988 I/AndroidRuntime( 3642): Using default boot image
+12-08 03:55:29.988 I/AndroidRuntime( 3642): Leaving lock profiling enabled
+12-08 03:55:30.110 D/AndroidRuntime( 3642): Calling main entry com.android.commands.input.Input
+12-08 03:55:30.141 D/AndroidRuntime( 3642): Shutting down VM
+12-08 03:55:30.435 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=5380 combat=true snare=1.35 speed=19 shieldMult=1.75 life=174/870 cut=919 lost=99 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:31.076 D/AndroidRuntime( 3661): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:55:31.077 I/AndroidRuntime( 3661): Using default boot image
+12-08 03:55:31.077 I/AndroidRuntime( 3661): Leaving lock profiling enabled
+12-08 03:55:31.279 D/AndroidRuntime( 3661): Calling main entry com.android.commands.input.Input
+12-08 03:55:31.338 D/AndroidRuntime( 3661): Shutting down VM
+12-08 03:55:31.457 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1365 combat=true snare=1.35 speed=69 shieldMult=1.75 life=174/870 cut=253 lost=98 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:32.469 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14244 combat=true snare=1.35 speed=259 shieldMult=1.75 life=174/870 cut=2602 lost=97 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:33.474 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11239 combat=true snare=1.35 speed=519 shieldMult=1.75 life=174/870 cut=249 lost=97 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:34.487 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=9267 combat=true snare=1.35 speed=780 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:35.491 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=6260 combat=true snare=1.35 speed=927 shieldMult=1.75 life=174/870 cut=339 lost=100 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:36.495 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4255 combat=true snare=1.35 speed=1016 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:37.505 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1245 combat=true snare=1.35 speed=1108 shieldMult=1.75 life=174/870 cut=227 lost=98 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:38.508 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14322 combat=true snare=1.35 speed=1133 shieldMult=1.75 life=174/870 cut=361 lost=98 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:39.519 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=13321 combat=true snare=1.35 speed=1175 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:40.517 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11313 combat=true snare=1.35 speed=1218 shieldMult=1.75 life=174/870 cut=8 lost=15 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:41.530 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8301 combat=true snare=1.35 speed=1254 shieldMult=1.75 life=174/870 cut=113 lost=99 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:42.544 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=5286 combat=true snare=1.35 speed=1257 shieldMult=1.75 life=174/870 cut=115 lost=99 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:43.546 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=3324 combat=true snare=1.35 speed=1254 shieldMult=1.75 life=174/870 cut=7 lost=13 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:44.561 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=320 combat=true snare=1.35 speed=1248 shieldMult=1.75 life=174/870 cut=222 lost=100 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:45.569 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14351 combat=true snare=1.35 speed=1269 shieldMult=1.75 life=174/870 cut=7 lost=13 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:46.399 D/AndroidRuntime( 3723): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:55:46.401 I/AndroidRuntime( 3723): Using default boot image
+12-08 03:55:46.401 I/AndroidRuntime( 3723): Leaving lock profiling enabled
+12-08 03:55:46.573 D/AndroidRuntime( 3723): Calling main entry com.android.commands.input.Input
+12-08 03:55:46.583 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11357 combat=true snare=1.35 speed=1272 shieldMult=1.75 life=174/870 cut=113 lost=98 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:46.593 D/AndroidRuntime( 3723): Shutting down VM
+12-08 03:55:47.502 D/AndroidRuntime( 3738): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:55:47.504 I/AndroidRuntime( 3738): Using default boot image
+12-08 03:55:47.504 I/AndroidRuntime( 3738): Leaving lock profiling enabled
+12-08 03:55:47.588 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8352 combat=true snare=1.35 speed=830 shieldMult=1.75 life=174/870 cut=115 lost=99 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:47.650 D/AndroidRuntime( 3738): Calling main entry com.android.commands.input.Input
+12-08 03:55:47.717 D/AndroidRuntime( 3738): Shutting down VM
+12-08 03:55:48.596 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4347 combat=true snare=1.35 speed=557 shieldMult=1.75 life=174/870 cut=249 lost=100 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:49.637 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1381 combat=true snare=1.35 speed=410 shieldMult=1.75 life=174/870 cut=2153 lost=100 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:50.638 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14421 combat=true snare=1.35 speed=296 shieldMult=1.75 life=174/870 cut=810 lost=98 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:51.667 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11376 combat=true snare=1.35 speed=210 shieldMult=1.75 life=174/870 cut=836 lost=99 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:52.678 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8365 combat=true snare=1.35 speed=200 shieldMult=1.75 life=174/870 cut=1523 lost=100 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:53.684 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4359 combat=true snare=1.35 speed=403 shieldMult=1.75 life=174/870 cut=831 lost=99 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:54.692 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=3351 combat=true snare=1.35 speed=272 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:55.705 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=338 combat=true snare=1.35 speed=185 shieldMult=1.75 life=174/870 cut=724 lost=99 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:56.719 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14235 combat=true snare=1.35 speed=865 shieldMult=1.75 life=174/870 cut=491 lost=99 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:57.751 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11276 combat=true snare=1.35 speed=650 shieldMult=1.75 life=174/870 cut=831 lost=100 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:58.753 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8271 combat=true snare=1.35 speed=441 shieldMult=1.75 life=174/870 cut=119 lost=97 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:55:59.770 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4264 combat=true snare=1.35 speed=381 shieldMult=1.75 life=174/870 cut=1071 lost=98 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:00.776 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1282 combat=true snare=1.35 speed=265 shieldMult=1.75 life=174/870 cut=1678 lost=100 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:01.785 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14739 combat=true snare=1.35 speed=233 shieldMult=1.75 life=174/870 cut=487 lost=95 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:02.822 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11705 combat=true snare=1.35 speed=159 shieldMult=1.75 life=174/870 cut=1764 lost=100 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:03.833 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8705 combat=true snare=1.35 speed=107 shieldMult=1.75 life=174/870 cut=253 lost=100 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:04.839 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=5690 combat=true snare=1.35 speed=75 shieldMult=1.75 life=174/870 cut=944 lost=100 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:05.855 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1782 combat=true snare=1.35 speed=60 shieldMult=1.75 life=174/870 cut=1307 lost=99 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:06.872 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14015 combat=true snare=1.35 speed=65 shieldMult=1.75 life=174/870 cut=1651 lost=100 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:07.882 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11287 combat=true snare=1.35 speed=115 shieldMult=1.75 life=174/870 cut=1990 lost=95 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:08.895 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=9286 combat=true snare=1.35 speed=79 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:09.895 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8368 combat=true snare=1.35 speed=998 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:10.903 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=7363 combat=true snare=1.35 speed=713 shieldMult=1.75 life=187/870 cut=0 lost=0 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:11.909 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=3354 combat=true snare=1.35 speed=476 shieldMult=1.75 life=174/870 cut=677 lost=112 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:12.926 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=339 combat=true snare=1.35 speed=334 shieldMult=1.75 life=174/870 cut=2369 lost=99 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:13.926 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14168 combat=true snare=1.35 speed=247 shieldMult=1.75 life=174/870 cut=1916 lost=99 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:14.935 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11159 combat=true snare=1.35 speed=163 shieldMult=1.75 life=174/870 cut=231 lost=100 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:15.946 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8191 combat=true snare=1.35 speed=115 shieldMult=1.75 life=174/870 cut=595 lost=98 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:16.967 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4183 combat=true snare=1.35 speed=67 shieldMult=1.75 life=174/870 cut=2602 lost=99 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:17.967 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1169 combat=true snare=1.35 speed=92 shieldMult=1.75 life=174/870 cut=1047 lost=99 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:18.969 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14803 combat=true snare=1.35 speed=63 shieldMult=1.75 life=174/870 cut=728 lost=99 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:19.969 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11801 combat=true snare=1.35 speed=47 shieldMult=1.75 life=174/870 cut=1441 lost=100 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:20.975 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=10796 combat=true snare=1.35 speed=33 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:21.981 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8791 combat=true snare=1.35 speed=22 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:23.047 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=7751 combat=true snare=1.35 speed=15 shieldMult=1.75 life=188/870 cut=0 lost=0 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:24.046 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=4911 combat=true snare=1.35 speed=10 shieldMult=1.75 life=174/870 cut=958 lost=111 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:25.053 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=940 combat=true snare=1.35 speed=7 shieldMult=1.75 life=174/870 cut=1203 lost=98 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:26.085 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=220 combat=true snare=1.35 speed=5 shieldMult=1.75 life=174/870 cut=12 lost=19 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:27.101 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=12226 combat=true snare=1.35 speed=4 shieldMult=1.75 life=174/870 cut=966 lost=100 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:28.102 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=9236 combat=true snare=1.35 speed=63 shieldMult=1.75 life=174/870 cut=2020 lost=100 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:29.123 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=6212 combat=true snare=1.35 speed=99 shieldMult=1.75 life=174/870 cut=1150 lost=99 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:30.119 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=3504 combat=true snare=1.35 speed=80 shieldMult=1.75 life=174/870 cut=966 lost=96 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:31.136 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14585 combat=true snare=1.35 speed=57 shieldMult=1.75 life=174/870 cut=1307 lost=98 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:32.137 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11570 combat=true snare=1.35 speed=41 shieldMult=1.75 life=174/870 cut=231 lost=98 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:33.180 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8527 combat=true snare=1.35 speed=28 shieldMult=1.75 life=174/870 cut=966 lost=98 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:34.198 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=5512 combat=true snare=1.35 speed=20 shieldMult=1.75 life=174/870 cut=1526 lost=100 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:34.866 D/AndroidRuntime( 3964): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:56:34.879 I/AndroidRuntime( 3964): Using default boot image
+12-08 03:56:34.879 I/AndroidRuntime( 3964): Leaving lock profiling enabled
+12-08 03:56:35.059 D/AndroidRuntime( 3964): Calling main entry com.android.commands.input.Input
+12-08 03:56:35.084 D/AndroidRuntime( 3964): Shutting down VM
+12-08 03:56:35.193 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1512 combat=true snare=1.35 speed=15 shieldMult=1.75 life=174/870 cut=728 lost=99 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:36.215 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14720 combat=true snare=1.35 speed=12 shieldMult=1.75 life=174/870 cut=491 lost=98 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:37.235 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11708 combat=true snare=1.35 speed=9 shieldMult=1.75 life=174/870 cut=966 lost=100 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:38.256 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8678 combat=true snare=1.35 speed=61 shieldMult=1.75 life=174/870 cut=1545 lost=100 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:39.257 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=5678 combat=true snare=1.35 speed=72 shieldMult=1.75 life=174/870 cut=1630 lost=100 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:40.277 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1694 combat=true snare=1.35 speed=51 shieldMult=1.75 life=174/870 cut=962 lost=98 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:41.282 I/CorsairMod( 2496): dimension me=true energy=2% on=false left=0 combat=true snare=1.0 speed=32 shieldMult=1.0 life=174/870 cut=241 lost=89 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:42.301 I/CorsairMod( 2496): dimension me=true energy=5% on=false left=0 combat=true snare=1.0 speed=21 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:43.299 I/CorsairMod( 2496): dimension me=true energy=7% on=false left=0 combat=true snare=1.0 speed=13 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:44.312 I/CorsairMod( 2496): dimension me=true energy=10% on=false left=0 combat=true snare=1.0 speed=9 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:56:45.308 I/CorsairMod( 2496): dimension me=true energy=12% on=false left=0 combat=true snare=1.0 speed=6 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:56:46.324 I/CorsairMod( 2496): dimension me=true energy=15% on=false left=0 combat=true snare=1.0 speed=5 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:47.332 I/CorsairMod( 2496): dimension me=true energy=17% on=false left=0 combat=true snare=1.0 speed=4 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:48.339 I/CorsairMod( 2496): dimension me=true energy=20% on=false left=0 combat=true snare=1.0 speed=61 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:49.341 I/CorsairMod( 2496): dimension me=true energy=22% on=false left=0 combat=true snare=1.0 speed=125 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:50.363 I/CorsairMod( 2496): dimension me=true energy=25% on=false left=0 combat=true snare=1.0 speed=87 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:51.366 I/CorsairMod( 2496): dimension me=true energy=27% on=false left=0 combat=true snare=1.0 speed=62 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:52.381 I/CorsairMod( 2496): dimension me=true energy=30% on=false left=0 combat=true snare=1.0 speed=44 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:53.384 I/CorsairMod( 2496): dimension me=true energy=32% on=false left=0 combat=true snare=1.0 speed=33 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:54.407 I/CorsairMod( 2496): dimension me=true energy=35% on=false left=0 combat=true snare=1.0 speed=24 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:55.416 I/CorsairMod( 2496): dimension me=true energy=37% on=false left=0 combat=true snare=1.0 speed=17 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:56.420 I/CorsairMod( 2496): dimension me=true energy=40% on=false left=0 combat=true snare=1.0 speed=14 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:57.425 I/CorsairMod( 2496): dimension me=true energy=42% on=false left=0 combat=true snare=1.0 speed=12 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:58.436 I/CorsairMod( 2496): dimension me=true energy=45% on=false left=0 combat=true snare=1.0 speed=57 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:56:59.549 I/CorsairMod( 2496): dimension me=true energy=47% on=false left=0 combat=true snare=1.0 speed=118 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:00.765 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:00.765 I/CorsairMod( 2496): dimension me=true energy=49% on=false left=0 combat=true snare=1.0 speed=98 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:01.872 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:01.872 I/CorsairMod( 2496): dimension me=true energy=50% on=false left=0 combat=true snare=1.0 speed=91 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:03.046 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:03.046 I/CorsairMod( 2496): dimension me=true energy=50% on=false left=0 combat=true snare=1.0 speed=85 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:04.409 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:04.409 I/CorsairMod( 2496): dimension me=true energy=51% on=false left=0 combat=true snare=1.0 speed=82 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:05.420 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:05.420 I/CorsairMod( 2496): dimension me=true energy=53% on=false left=0 combat=true snare=1.0 speed=68 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:06.684 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:06.684 I/CorsairMod( 2496): dimension me=true energy=55% on=false left=0 combat=true snare=1.0 speed=53 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:07.689 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:07.689 I/CorsairMod( 2496): dimension me=true energy=57% on=false left=0 combat=true snare=1.0 speed=44 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:08.755 I/CorsairMod( 2496): dimension brood life=1737288/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:08.755 I/CorsairMod( 2496): dimension me=true energy=59% on=false left=0 combat=true snare=1.0 speed=38 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:09.758 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:09.758 I/CorsairMod( 2496): dimension me=true energy=61% on=false left=0 combat=true snare=1.0 speed=29 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:10.783 I/CorsairMod( 2496): dimension brood life=1736431/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:10.783 I/CorsairMod( 2496): dimension me=true energy=64% on=false left=0 combat=true snare=1.0 speed=23 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:11.778 I/CorsairMod( 2496): dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+12-08 03:57:11.778 I/CorsairMod( 2496): dimension me=true energy=66% on=false left=0 combat=true snare=1.0 speed=19 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:12.784 I/CorsairMod( 2496): dimension brood life=509693/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:12.784 I/CorsairMod( 2496): dimension me=true energy=69% on=false left=0 combat=true snare=1.0 speed=62 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:13.785 I/CorsairMod( 2496): dimension brood life=512897/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:13.785 I/CorsairMod( 2496): dimension me=true energy=70% on=false left=0 combat=true snare=1.0 speed=124 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:14.798 I/CorsairMod( 2496): dimension brood life=519835/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:14.798 I/CorsairMod( 2496): dimension me=true energy=72% on=false left=0 combat=true snare=1.0 speed=84 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:15.799 I/CorsairMod( 2496): dimension brood life=526913/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:15.799 I/CorsairMod( 2496): dimension me=true energy=75% on=false left=0 combat=true snare=1.0 speed=58 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:16.815 I/CorsairMod( 2496): dimension brood life=533851/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:16.815 I/CorsairMod( 2496): dimension me=true energy=77% on=false left=0 combat=true snare=1.0 speed=40 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:17.828 I/CorsairMod( 2496): dimension brood life=540337/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:17.828 I/CorsairMod( 2496): dimension me=true energy=80% on=false left=0 combat=true snare=1.0 speed=32 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:18.830 I/CorsairMod( 2496): dimension brood life=545378/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:18.830 I/CorsairMod( 2496): dimension me=true energy=82% on=false left=0 combat=true snare=1.0 speed=27 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:19.839 I/CorsairMod( 2496): dimension brood life=552358/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:19.839 I/CorsairMod( 2496): dimension me=true energy=84% on=false left=0 combat=true snare=1.0 speed=20 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:57:20.848 I/CorsairMod( 2496): dimension brood life=558503/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:20.848 I/CorsairMod( 2496): dimension me=true energy=86% on=false left=0 combat=true snare=1.0 speed=18 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:57:21.850 I/CorsairMod( 2496): dimension brood life=565463/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:21.852 I/CorsairMod( 2496): dimension me=true energy=89% on=false left=0 combat=true snare=1.0 speed=13 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:57:22.865 I/CorsairMod( 2496): dimension brood life=572387/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:22.865 I/CorsairMod( 2496): dimension me=true energy=91% on=false left=0 combat=true snare=1.0 speed=12 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:57:23.925 I/CorsairMod( 2496): dimension brood life=579666/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:23.925 I/CorsairMod( 2496): dimension me=true energy=94% on=false left=0 combat=true snare=1.0 speed=51 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+12-08 03:57:24.945 I/CorsairMod( 2496): dimension brood life=586736/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:24.945 I/CorsairMod( 2496): dimension me=true energy=96% on=false left=0 combat=true snare=1.0 speed=80 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:26.005 I/CorsairMod( 2496): dimension brood life=594092/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:26.005 I/CorsairMod( 2496): dimension me=true energy=99% on=false left=0 combat=true snare=1.0 speed=55 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:27.002 I/CorsairMod( 2496): dimension brood life=601051/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:27.002 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=14395 combat=true snare=1.35 speed=40 shieldMult=1.75 life=174/870 cut=272 lost=7 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:28.010 I/CorsairMod( 2496): dimension brood life=608052/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:28.010 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=11388 combat=true snare=1.35 speed=30 shieldMult=1.75 life=174/870 cut=512 lost=100 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:29.029 I/CorsairMod( 2496): dimension brood life=615102/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:29.029 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=8374 combat=true snare=1.35 speed=25 shieldMult=1.75 life=174/870 cut=1445 lost=100 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:30.023 I/CorsairMod( 2496): dimension brood life=621971/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:30.023 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=5386 combat=true snare=1.35 speed=21 shieldMult=1.75 life=174/870 cut=512 lost=98 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:31.031 I/CorsairMod( 2496): dimension brood life=628937/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:31.031 I/CorsairMod( 2496): dimension me=true energy=0% on=true left=1384 combat=true snare=1.35 speed=18 shieldMult=1.75 life=174/870 cut=927 lost=100 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:32.040 I/CorsairMod( 2496): dimension brood life=635785/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:32.040 I/CorsairMod( 2496): dimension me=true energy=2% on=false left=0 combat=true snare=1.0 speed=16 shieldMult=1.0 life=174/870 cut=199 lost=88 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:32.831 D/AndroidRuntime( 4125): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:57:32.850 I/AndroidRuntime( 4125): Using default boot image
+12-08 03:57:32.850 I/AndroidRuntime( 4125): Leaving lock profiling enabled
+12-08 03:57:33.073 I/CorsairMod( 2496): dimension brood life=643175/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:33.073 I/CorsairMod( 2496): dimension me=true energy=5% on=false left=0 combat=true snare=1.0 speed=13 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:33.276 D/AndroidRuntime( 4125): Calling main entry com.android.commands.input.Input
+12-08 03:57:33.297 D/AndroidRuntime( 4125): Shutting down VM
+12-08 03:57:34.074 I/CorsairMod( 2496): dimension brood life=650134/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:34.074 I/CorsairMod( 2496): dimension me=true energy=7% on=false left=0 combat=true snare=1.0 speed=79 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:35.073 I/CorsairMod( 2496): dimension brood life=657079/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:35.073 I/CorsairMod( 2496): dimension me=true energy=10% on=false left=0 combat=true snare=1.0 speed=379 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:36.087 I/CorsairMod( 2496): dimension brood life=663663/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=231
+12-08 03:57:36.087 I/CorsairMod( 2496): dimension me=true energy=12% on=false left=0 combat=true snare=1.0 speed=281 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:37.101 I/CorsairMod( 2496): dimension brood life=670031/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:37.101 I/CorsairMod( 2496): dimension me=true energy=15% on=false left=0 combat=true snare=1.0 speed=157 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:38.112 I/CorsairMod( 2496): dimension brood life=676865/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:38.112 I/CorsairMod( 2496): dimension me=true energy=17% on=false left=0 combat=true snare=1.0 speed=132 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:39.120 I/CorsairMod( 2496): dimension brood life=683887/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:39.120 I/CorsairMod( 2496): dimension me=true energy=20% on=false left=0 combat=true snare=1.0 speed=419 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:40.128 I/CorsairMod( 2496): dimension brood life=689608/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:40.128 I/CorsairMod( 2496): dimension me=true energy=22% on=false left=0 combat=true snare=1.0 speed=310 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:41.134 I/CorsairMod( 2496): dimension brood life=696269/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:41.134 I/CorsairMod( 2496): dimension me=true energy=24% on=false left=0 combat=true snare=1.0 speed=217 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:42.131 I/CorsairMod( 2496): dimension brood life=703256/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:42.131 I/CorsairMod( 2496): dimension me=true energy=27% on=false left=0 combat=true snare=1.0 speed=145 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:43.215 I/CorsairMod( 2496): dimension brood life=710472/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:43.215 I/CorsairMod( 2496): dimension me=true energy=29% on=false left=0 combat=true snare=1.0 speed=477 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:44.214 I/CorsairMod( 2496): dimension brood life=717077/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:44.214 I/CorsairMod( 2496): dimension me=true energy=32% on=false left=0 combat=true snare=1.0 speed=350 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:57:45.451 I/CorsairMod( 2496): dimension brood life=722430/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:45.451 I/CorsairMod( 2496): dimension me=true energy=33% on=false left=0 combat=true snare=1.0 speed=266 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:46.469 I/CorsairMod( 2496): dimension brood life=729806/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:46.469 I/CorsairMod( 2496): dimension me=true energy=36% on=false left=0 combat=true snare=1.0 speed=185 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:47.491 I/CorsairMod( 2496): dimension brood life=735799/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:47.491 I/CorsairMod( 2496): dimension me=true energy=38% on=false left=0 combat=true snare=1.0 speed=136 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:48.486 I/CorsairMod( 2496): dimension brood life=742772/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:48.499 I/CorsairMod( 2496): dimension me=true energy=41% on=false left=0 combat=true snare=1.0 speed=389 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:49.496 I/CorsairMod( 2496): dimension brood life=749766/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:49.496 I/CorsairMod( 2496): dimension me=true energy=43% on=false left=0 combat=true snare=1.0 speed=399 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:50.494 I/CorsairMod( 2496): dimension brood life=756739/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:50.494 I/CorsairMod( 2496): dimension me=true energy=46% on=false left=0 combat=true snare=1.0 speed=269 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:51.507 I/CorsairMod( 2496): dimension brood life=763691/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:51.507 I/CorsairMod( 2496): dimension me=true energy=48% on=false left=0 combat=true snare=1.0 speed=186 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:52.512 I/CorsairMod( 2496): dimension brood life=770059/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:52.512 I/CorsairMod( 2496): dimension me=true energy=51% on=false left=0 combat=true snare=1.0 speed=477 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:53.517 I/CorsairMod( 2496): dimension brood life=777040/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:53.517 I/CorsairMod( 2496): dimension me=true energy=53% on=false left=0 combat=true snare=1.0 speed=376 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:54.558 I/CorsairMod( 2496): dimension brood life=783964/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:54.558 I/CorsairMod( 2496): dimension me=true energy=56% on=false left=0 combat=true snare=1.0 speed=256 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:55.575 I/CorsairMod( 2496): dimension brood life=791131/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:55.575 I/CorsairMod( 2496): dimension me=true energy=58% on=false left=0 combat=true snare=1.0 speed=193 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:56.591 I/CorsairMod( 2496): dimension brood life=797569/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:56.591 I/CorsairMod( 2496): dimension me=true energy=61% on=false left=0 combat=true snare=1.0 speed=535 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:57.598 I/CorsairMod( 2496): dimension brood life=804584/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:57.598 I/CorsairMod( 2496): dimension me=true energy=65% on=false left=0 combat=true snare=1.0 speed=357 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:58.604 I/CorsairMod( 2496): dimension brood life=808380/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:58.604 I/CorsairMod( 2496): dimension me=true energy=66% on=false left=0 combat=true snare=1.0 speed=298 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:57:59.613 I/CorsairMod( 2496): dimension brood life=815395/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:57:59.613 I/CorsairMod( 2496): dimension me=true energy=69% on=false left=0 combat=true snare=1.0 speed=197 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:58:00.636 I/CorsairMod( 2496): dimension brood life=822222/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:58:00.636 I/CorsairMod( 2496): dimension me=true energy=71% on=false left=0 combat=true snare=1.0 speed=482 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+12-08 03:58:01.379 D/AndroidRuntime( 4245): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:58:01.380 I/AndroidRuntime( 4245): Using default boot image
+12-08 03:58:01.380 I/AndroidRuntime( 4245): Leaving lock profiling enabled
+12-08 03:58:01.592 D/AndroidRuntime( 4245): Calling main entry com.android.commands.input.Input
+12-08 03:58:01.685 I/CorsairMod( 2496): dimension brood life=829758/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+12-08 03:58:01.685 I/CorsairMod( 2496): dimension me=true energy=74% on=false left=0 combat=true snare=1.0 speed=320 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+12-08 03:58:01.687 D/AndroidRuntime( 4245): Shutting down VM

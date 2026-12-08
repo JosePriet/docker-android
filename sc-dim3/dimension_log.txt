@@ -1,0 +1,271 @@
+dimension me=true energy=11% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=14% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=16% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=19% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=21% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=24% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=26% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=29% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=31% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=34% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=0 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=100% on=false left=0 combat=false snare=1.0 speed=0 shieldMult=1.0 life=870/870 cut=0 lost=0 shifts=0 drops=0 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=0% on=true left=14948 combat=true snare=1.35 speed=1 shieldMult=1.75 life=281/870 cut=0 lost=0 shifts=1 drops=0 npcKre=2 npcShifted=1 guestShift=false
+dimension me=true energy=0% on=true left=9886 combat=true snare=1.35 speed=2 shieldMult=1.75 life=174/870 cut=966 lost=207 shifts=1 drops=0 npcKre=2 npcShifted=1 guestShift=false
+dimension me=true energy=0% on=true left=7855 combat=true snare=1.35 speed=789 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=1 drops=0 npcKre=2 npcShifted=1 guestShift=false
+dimension me=true energy=0% on=true left=7037 combat=true snare=1.35 speed=603 shieldMult=1.75 life=174/870 cut=8 lost=15 shifts=1 drops=0 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4553 combat=true snare=1.35 speed=554 shieldMult=1.75 life=174/870 cut=241 lost=92 shifts=1 drops=0 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=532 combat=true snare=1.35 speed=385 shieldMult=1.75 life=174/870 cut=944 lost=100 shifts=1 drops=0 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14045 combat=true snare=1.35 speed=261 shieldMult=1.75 life=174/870 cut=2024 lost=99 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11103 combat=true snare=1.35 speed=186 shieldMult=1.75 life=174/870 cut=576 lost=99 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8226 combat=true snare=1.35 speed=146 shieldMult=1.75 life=174/870 cut=249 lost=96 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4223 combat=true snare=1.35 speed=106 shieldMult=1.75 life=174/870 cut=1656 lost=100 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1210 combat=true snare=1.35 speed=72 shieldMult=1.75 life=174/870 cut=598 lost=99 shifts=2 drops=1 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14763 combat=true snare=1.35 speed=51 shieldMult=1.75 life=174/870 cut=361 lost=99 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11936 combat=true snare=1.35 speed=42 shieldMult=1.75 life=174/870 cut=465 lost=95 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11137 combat=true snare=1.35 speed=33 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=7120 combat=true snare=1.35 speed=23 shieldMult=1.75 life=174/870 cut=123 lost=99 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4105 combat=true snare=1.35 speed=16 shieldMult=1.75 life=174/870 cut=706 lost=99 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1403 combat=true snare=1.35 speed=71 shieldMult=1.75 life=174/870 cut=1773 lost=95 shifts=3 drops=2 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14354 combat=true snare=1.35 speed=49 shieldMult=1.75 life=174/870 cut=339 lost=99 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11348 combat=true snare=1.35 speed=34 shieldMult=1.75 life=174/870 cut=728 lost=98 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8447 combat=true snare=1.35 speed=26 shieldMult=1.75 life=174/870 cut=836 lost=97 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=5380 combat=true snare=1.35 speed=19 shieldMult=1.75 life=174/870 cut=919 lost=99 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1365 combat=true snare=1.35 speed=69 shieldMult=1.75 life=174/870 cut=253 lost=98 shifts=4 drops=3 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14244 combat=true snare=1.35 speed=259 shieldMult=1.75 life=174/870 cut=2602 lost=97 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11239 combat=true snare=1.35 speed=519 shieldMult=1.75 life=174/870 cut=249 lost=97 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=9267 combat=true snare=1.35 speed=780 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=6260 combat=true snare=1.35 speed=927 shieldMult=1.75 life=174/870 cut=339 lost=100 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4255 combat=true snare=1.35 speed=1016 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1245 combat=true snare=1.35 speed=1108 shieldMult=1.75 life=174/870 cut=227 lost=98 shifts=5 drops=4 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14322 combat=true snare=1.35 speed=1133 shieldMult=1.75 life=174/870 cut=361 lost=98 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=13321 combat=true snare=1.35 speed=1175 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11313 combat=true snare=1.35 speed=1218 shieldMult=1.75 life=174/870 cut=8 lost=15 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8301 combat=true snare=1.35 speed=1254 shieldMult=1.75 life=174/870 cut=113 lost=99 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=5286 combat=true snare=1.35 speed=1257 shieldMult=1.75 life=174/870 cut=115 lost=99 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=3324 combat=true snare=1.35 speed=1254 shieldMult=1.75 life=174/870 cut=7 lost=13 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=320 combat=true snare=1.35 speed=1248 shieldMult=1.75 life=174/870 cut=222 lost=100 shifts=6 drops=5 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14351 combat=true snare=1.35 speed=1269 shieldMult=1.75 life=174/870 cut=7 lost=13 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11357 combat=true snare=1.35 speed=1272 shieldMult=1.75 life=174/870 cut=113 lost=98 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8352 combat=true snare=1.35 speed=830 shieldMult=1.75 life=174/870 cut=115 lost=99 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4347 combat=true snare=1.35 speed=557 shieldMult=1.75 life=174/870 cut=249 lost=100 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1381 combat=true snare=1.35 speed=410 shieldMult=1.75 life=174/870 cut=2153 lost=100 shifts=7 drops=6 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14421 combat=true snare=1.35 speed=296 shieldMult=1.75 life=174/870 cut=810 lost=98 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11376 combat=true snare=1.35 speed=210 shieldMult=1.75 life=174/870 cut=836 lost=99 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8365 combat=true snare=1.35 speed=200 shieldMult=1.75 life=174/870 cut=1523 lost=100 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4359 combat=true snare=1.35 speed=403 shieldMult=1.75 life=174/870 cut=831 lost=99 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=3351 combat=true snare=1.35 speed=272 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=338 combat=true snare=1.35 speed=185 shieldMult=1.75 life=174/870 cut=724 lost=99 shifts=8 drops=7 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14235 combat=true snare=1.35 speed=865 shieldMult=1.75 life=174/870 cut=491 lost=99 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11276 combat=true snare=1.35 speed=650 shieldMult=1.75 life=174/870 cut=831 lost=100 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8271 combat=true snare=1.35 speed=441 shieldMult=1.75 life=174/870 cut=119 lost=97 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4264 combat=true snare=1.35 speed=381 shieldMult=1.75 life=174/870 cut=1071 lost=98 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1282 combat=true snare=1.35 speed=265 shieldMult=1.75 life=174/870 cut=1678 lost=100 shifts=9 drops=8 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14739 combat=true snare=1.35 speed=233 shieldMult=1.75 life=174/870 cut=487 lost=95 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11705 combat=true snare=1.35 speed=159 shieldMult=1.75 life=174/870 cut=1764 lost=100 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8705 combat=true snare=1.35 speed=107 shieldMult=1.75 life=174/870 cut=253 lost=100 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=5690 combat=true snare=1.35 speed=75 shieldMult=1.75 life=174/870 cut=944 lost=100 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1782 combat=true snare=1.35 speed=60 shieldMult=1.75 life=174/870 cut=1307 lost=99 shifts=10 drops=9 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14015 combat=true snare=1.35 speed=65 shieldMult=1.75 life=174/870 cut=1651 lost=100 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11287 combat=true snare=1.35 speed=115 shieldMult=1.75 life=174/870 cut=1990 lost=95 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=9286 combat=true snare=1.35 speed=79 shieldMult=1.75 life=174/870 cut=16 lost=29 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8368 combat=true snare=1.35 speed=998 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=7363 combat=true snare=1.35 speed=713 shieldMult=1.75 life=187/870 cut=0 lost=0 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=3354 combat=true snare=1.35 speed=476 shieldMult=1.75 life=174/870 cut=677 lost=112 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=339 combat=true snare=1.35 speed=334 shieldMult=1.75 life=174/870 cut=2369 lost=99 shifts=11 drops=10 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14168 combat=true snare=1.35 speed=247 shieldMult=1.75 life=174/870 cut=1916 lost=99 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11159 combat=true snare=1.35 speed=163 shieldMult=1.75 life=174/870 cut=231 lost=100 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8191 combat=true snare=1.35 speed=115 shieldMult=1.75 life=174/870 cut=595 lost=98 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4183 combat=true snare=1.35 speed=67 shieldMult=1.75 life=174/870 cut=2602 lost=99 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1169 combat=true snare=1.35 speed=92 shieldMult=1.75 life=174/870 cut=1047 lost=99 shifts=12 drops=11 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14803 combat=true snare=1.35 speed=63 shieldMult=1.75 life=174/870 cut=728 lost=99 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11801 combat=true snare=1.35 speed=47 shieldMult=1.75 life=174/870 cut=1441 lost=100 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=10796 combat=true snare=1.35 speed=33 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8791 combat=true snare=1.35 speed=22 shieldMult=1.75 life=174/870 cut=12 lost=22 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=7751 combat=true snare=1.35 speed=15 shieldMult=1.75 life=188/870 cut=0 lost=0 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=4911 combat=true snare=1.35 speed=10 shieldMult=1.75 life=174/870 cut=958 lost=111 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=940 combat=true snare=1.35 speed=7 shieldMult=1.75 life=174/870 cut=1203 lost=98 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=220 combat=true snare=1.35 speed=5 shieldMult=1.75 life=174/870 cut=12 lost=19 shifts=13 drops=12 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=12226 combat=true snare=1.35 speed=4 shieldMult=1.75 life=174/870 cut=966 lost=100 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=9236 combat=true snare=1.35 speed=63 shieldMult=1.75 life=174/870 cut=2020 lost=100 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=6212 combat=true snare=1.35 speed=99 shieldMult=1.75 life=174/870 cut=1150 lost=99 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=3504 combat=true snare=1.35 speed=80 shieldMult=1.75 life=174/870 cut=966 lost=96 shifts=14 drops=13 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14585 combat=true snare=1.35 speed=57 shieldMult=1.75 life=174/870 cut=1307 lost=98 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11570 combat=true snare=1.35 speed=41 shieldMult=1.75 life=174/870 cut=231 lost=98 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8527 combat=true snare=1.35 speed=28 shieldMult=1.75 life=174/870 cut=966 lost=98 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=5512 combat=true snare=1.35 speed=20 shieldMult=1.75 life=174/870 cut=1526 lost=100 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1512 combat=true snare=1.35 speed=15 shieldMult=1.75 life=174/870 cut=728 lost=99 shifts=15 drops=14 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=14720 combat=true snare=1.35 speed=12 shieldMult=1.75 life=174/870 cut=491 lost=98 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=11708 combat=true snare=1.35 speed=9 shieldMult=1.75 life=174/870 cut=966 lost=100 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=8678 combat=true snare=1.35 speed=61 shieldMult=1.75 life=174/870 cut=1545 lost=100 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=5678 combat=true snare=1.35 speed=72 shieldMult=1.75 life=174/870 cut=1630 lost=100 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=0% on=true left=1694 combat=true snare=1.35 speed=51 shieldMult=1.75 life=174/870 cut=962 lost=98 shifts=16 drops=15 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=2% on=false left=0 combat=true snare=1.0 speed=32 shieldMult=1.0 life=174/870 cut=241 lost=89 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=5% on=false left=0 combat=true snare=1.0 speed=21 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=7% on=false left=0 combat=true snare=1.0 speed=13 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=10% on=false left=0 combat=true snare=1.0 speed=9 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension me=true energy=12% on=false left=0 combat=true snare=1.0 speed=6 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension me=true energy=15% on=false left=0 combat=true snare=1.0 speed=5 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=17% on=false left=0 combat=true snare=1.0 speed=4 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=20% on=false left=0 combat=true snare=1.0 speed=61 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=22% on=false left=0 combat=true snare=1.0 speed=125 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=25% on=false left=0 combat=true snare=1.0 speed=87 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=27% on=false left=0 combat=true snare=1.0 speed=62 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=30% on=false left=0 combat=true snare=1.0 speed=44 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=32% on=false left=0 combat=true snare=1.0 speed=33 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=35% on=false left=0 combat=true snare=1.0 speed=24 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=37% on=false left=0 combat=true snare=1.0 speed=17 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=40% on=false left=0 combat=true snare=1.0 speed=14 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=42% on=false left=0 combat=true snare=1.0 speed=12 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=45% on=false left=0 combat=true snare=1.0 speed=57 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension me=true energy=47% on=false left=0 combat=true snare=1.0 speed=118 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=49% on=false left=0 combat=true snare=1.0 speed=98 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=50% on=false left=0 combat=true snare=1.0 speed=91 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=50% on=false left=0 combat=true snare=1.0 speed=85 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=51% on=false left=0 combat=true snare=1.0 speed=82 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=53% on=false left=0 combat=true snare=1.0 speed=68 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=55% on=false left=0 combat=true snare=1.0 speed=53 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=57% on=false left=0 combat=true snare=1.0 speed=44 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=1737288/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=59% on=false left=0 combat=true snare=1.0 speed=38 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=61% on=false left=0 combat=true snare=1.0 speed=29 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=1736431/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=64% on=false left=0 combat=true snare=1.0 speed=23 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=1738000/1738000 on=false perm=false regenMult=1.0 snare=1.0 cut=0
+dimension me=true energy=66% on=false left=0 combat=true snare=1.0 speed=19 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=509693/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=69% on=false left=0 combat=true snare=1.0 speed=62 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=512897/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=70% on=false left=0 combat=true snare=1.0 speed=124 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=519835/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=72% on=false left=0 combat=true snare=1.0 speed=84 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=526913/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=75% on=false left=0 combat=true snare=1.0 speed=58 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=533851/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=77% on=false left=0 combat=true snare=1.0 speed=40 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=540337/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=80% on=false left=0 combat=true snare=1.0 speed=32 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=545378/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=82% on=false left=0 combat=true snare=1.0 speed=27 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=552358/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=84% on=false left=0 combat=true snare=1.0 speed=20 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension brood life=558503/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=86% on=false left=0 combat=true snare=1.0 speed=18 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension brood life=565463/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=89% on=false left=0 combat=true snare=1.0 speed=13 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension brood life=572387/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=91% on=false left=0 combat=true snare=1.0 speed=12 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension brood life=579666/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=94% on=false left=0 combat=true snare=1.0 speed=51 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=2 guestShift=false
+dimension brood life=586736/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=96% on=false left=0 combat=true snare=1.0 speed=80 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=594092/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=99% on=false left=0 combat=true snare=1.0 speed=55 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=16 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=601051/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=0% on=true left=14395 combat=true snare=1.35 speed=40 shieldMult=1.75 life=174/870 cut=272 lost=7 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=608052/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=0% on=true left=11388 combat=true snare=1.35 speed=30 shieldMult=1.75 life=174/870 cut=512 lost=100 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=615102/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=0% on=true left=8374 combat=true snare=1.35 speed=25 shieldMult=1.75 life=174/870 cut=1445 lost=100 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=621971/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=0% on=true left=5386 combat=true snare=1.35 speed=21 shieldMult=1.75 life=174/870 cut=512 lost=98 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=628937/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=0% on=true left=1384 combat=true snare=1.35 speed=18 shieldMult=1.75 life=174/870 cut=927 lost=100 shifts=17 drops=16 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=635785/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=2% on=false left=0 combat=true snare=1.0 speed=16 shieldMult=1.0 life=174/870 cut=199 lost=88 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=643175/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=5% on=false left=0 combat=true snare=1.0 speed=13 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=650134/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=7% on=false left=0 combat=true snare=1.0 speed=79 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=657079/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=10% on=false left=0 combat=true snare=1.0 speed=379 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=663663/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=231
+dimension me=true energy=12% on=false left=0 combat=true snare=1.0 speed=281 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=670031/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=15% on=false left=0 combat=true snare=1.0 speed=157 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=676865/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=17% on=false left=0 combat=true snare=1.0 speed=132 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=683887/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=20% on=false left=0 combat=true snare=1.0 speed=419 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=689608/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=22% on=false left=0 combat=true snare=1.0 speed=310 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=696269/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=24% on=false left=0 combat=true snare=1.0 speed=217 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=703256/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=27% on=false left=0 combat=true snare=1.0 speed=145 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=710472/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=29% on=false left=0 combat=true snare=1.0 speed=477 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=717077/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=32% on=false left=0 combat=true snare=1.0 speed=350 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
+dimension brood life=722430/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=33% on=false left=0 combat=true snare=1.0 speed=266 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=729806/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=36% on=false left=0 combat=true snare=1.0 speed=185 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=735799/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=38% on=false left=0 combat=true snare=1.0 speed=136 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=742772/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=41% on=false left=0 combat=true snare=1.0 speed=389 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=749766/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=43% on=false left=0 combat=true snare=1.0 speed=399 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=756739/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=46% on=false left=0 combat=true snare=1.0 speed=269 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=763691/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=48% on=false left=0 combat=true snare=1.0 speed=186 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=770059/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=51% on=false left=0 combat=true snare=1.0 speed=477 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=777040/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=53% on=false left=0 combat=true snare=1.0 speed=376 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=783964/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=56% on=false left=0 combat=true snare=1.0 speed=256 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=791131/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=58% on=false left=0 combat=true snare=1.0 speed=193 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=797569/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=61% on=false left=0 combat=true snare=1.0 speed=535 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=804584/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=65% on=false left=0 combat=true snare=1.0 speed=357 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=808380/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=66% on=false left=0 combat=true snare=1.0 speed=298 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=815395/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=69% on=false left=0 combat=true snare=1.0 speed=197 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=822222/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=71% on=false left=0 combat=true snare=1.0 speed=482 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=1 guestShift=false
+dimension brood life=829758/1738000 on=true perm=true regenMult=0.5 snare=1.35 cut=0
+dimension me=true energy=74% on=false left=0 combat=true snare=1.0 speed=320 shieldMult=1.0 life=174/870 cut=0 lost=0 shifts=17 drops=17 npcKre=2 npcShifted=0 guestShift=false
