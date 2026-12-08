@@ -71,6 +71,7 @@ finish() {
 case $GAME in
   sc) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair.apk ;;
   sc44) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v44.apk; export LAN_V44=1 ;;   # 2026-11-18: v44 bandwidth baseline (spec item 7)
+  scfull) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair.apk; GAME=sc; FULL=1 ;;   # 2026-12-08: not QUICK
   # 2026-12-08 v46 release check: start from the released v45 (downloaded), update in game to v46 + asset packs
   sc45rel) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v45.apk; GAME=sc
      [ -s $APK ] || curl -sSL -o $APK https://github.com/JosePriet/docker-android/releases/download/v45/space-corsair-mod.apk
@@ -712,7 +713,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
   SHORT=1  # v37c: titan flights skipped so the V37 stage fits the 30 min limit; set to 1 to skip the Warlord/Harbinger stages
   HARB=    # set to 1 to run the Harbinger stage (v33: off)
   V37=     # v37: sector-by-sector stage after the Warlord flight
-  QUICK=1  # v36: quick run (audio/settings/minimap change). v35b: full run at pilot level 34 after the owner decisions (cores, repeatable bosses, wreck loot, prices)
+  QUICK=1; [ -n "$FULL" ] && QUICK=  # game scfull = full run (2026-12-08 release check). v36: quick run (audio/settings/minimap change). v35b: full run at pilot level 34 after the owner decisions (cores, repeatable bosses, wreck loot, prices)
   if [ -z "$SHORT" ] && fly hullWarlord Warlord warlord; then
     sleep 4; shot warlord_living
     a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE 222 650; sleep 2; shot warlord_thrust; a shell input motionevent UP 222 650
