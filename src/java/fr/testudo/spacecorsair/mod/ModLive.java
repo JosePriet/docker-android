@@ -63,12 +63,15 @@ public final class ModLive {
 
     /** Smali hook (GameThread.doPhysic): queues an element with the v30 layers around it. */
     public static void draw(Element e) {
+        if (ModHelion.skip(e)) return;   // v66: a veiled Helion NPC is not drawn (only its ripple)
         if (ModLan.connected) {   // v49 LAN co-op
             if (ModLan.drawProxy(e)) return;   // host: the guest's ship sprites at its stand-in
             if (ModLan.guestActive()) {
                 if (!ModLan.guestDraw(e)) return;   // guest: the world comes from the host's stream
                 ModLan.shipStart();
+                int hm = ModHelion.mark(e);
                 drawPlain(e);
+                ModHelion.drawn(e, hm);   // v66: veiled hull alpha, shimmer, after-images (inside the streamed ship range)
                 ModLan.shipEnd();
                 return;
             }
@@ -79,7 +82,9 @@ public final class ModLive {
                 return;
             }
         }
+        int hm = ModHelion.mark(e);
         drawPlain(e);
+        ModHelion.drawn(e, hm);   // v66 Helion cloak look
     }
 
     private static void drawPlain(Element e) {
@@ -598,6 +603,7 @@ public final class ModLive {
             out = ModAnchor.beam(target, out, p);   // v39: enemy beams through the Leviathan anchor wall
             if (out <= 0 && dmg > 0) return 0;
             out = ModReaver.outgoing(p, out);   // owner 2026-12-02: Reaver blood drain damage ramp (+5% to +25%)
+            out = ModHelion.hitIn(target, out, p);   // v66: cloaked big Helion +20-35% out, 10% less in; combat state
             out = ModDimension.hitIn(target, out, p);   // v67 Kre'tari dimension shift: +30% dealt, NPCs -35% taken, +1% energy per hit
             out = ModSkill.damageIn(target, out, p);   // v59 Bulwark Field: less damage inside the dome
             out = ModV34.damage(target, out, p);

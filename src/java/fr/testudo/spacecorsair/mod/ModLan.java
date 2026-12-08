@@ -105,7 +105,7 @@ public final class ModLan {
     private static final int OK = 0, DECLINED = 1, VERSION = 2, KICKED = 3, BADCODE = 4, FILES = 5;   // FILES (owner 2026-11-18, spec item 6): same version, different game files   // owner 2026-11-18: BADCODE = a private local room, code missing or wrong
     private static final int MSG_DEF = 1, MSG_FRAME = 2, MSG_STATE = 3, MSG_SHOT = 4, MSG_BYE = 5, MSG_Z = 6, MSG_CHAT = 7, MSG_KILL = 8, MSG_PING = 9, MSG_LFRAME = 10, MSG_LSTATE = 11, MSG_STYLE = 12, MSG_DECL = 13,
         MSG_DRONE = 14, MSG_DOOM = 15, MSG_REAVER = 16,
-        MSG_DIM = 19;   // v67 Kre'tari dimension shift (ModDimension); 17/18/20 are taken by the v65/v66/v68 ability branches   // owner 2026-12-03: Reaver blood drain for the co-op guest (ModReaver)   // GPT check BH04 prototype (switch ModLan.extra, off): guest drone launch, guest doomsday ticks   // v45: 6 = a deflated FRAME / STATE (type byte first)
+        MSG_HELION = 18, MSG_DIM = 19;   // v66 Helion cloak: guest -> host {kind, hidden} (ModHelion; 17/20 kept for v65/v68); v67 Kre'tari dimension shift (ModDimension)   // owner 2026-12-03: Reaver blood drain for the co-op guest (ModReaver)   // GPT check BH04 prototype (switch ModLan.extra, off): guest drone launch, guest doomsday ticks   // v45: 6 = a deflated FRAME / STATE (type byte first)
     private static final int R_SPRITE = 0, R_FX = 1, R_TEXT = 2, R_POINT = 3, R_BAR = 4;
     private static final int MAX_REMOTE = 2200;   // render queue holds 2500 per frame
 
@@ -1105,7 +1105,7 @@ public final class ModLan {
             Object type = fType.get(re);
             Vector2 p = (Vector2) fPos.get(re);
             if (p == null) continue;
-            float a = fA.getFloat(re), r = fR.getFloat(re), g = fG.getFloat(re), b = fB.getFloat(re);
+            float a = fA.getFloat(re) * ModHelion.peerAlpha(i), r = fR.getFloat(re), g = fG.getFloat(re), b = fB.getFloat(re);   // v66: my veiled hull as the other player sees it
             boolean zoom = fZoom.getBoolean(re);
             if (type == RenderElementType.SPRITE) {
                 Drawable d = re.drawable;
@@ -1483,6 +1483,11 @@ public final class ModLan {
             float v = fin(in.readFloat());
             if (role == HOST) ModReaver.lanIn(true, rv, v);
             else if (role == GUEST) ModReaver.lanIn(false, rv, v);
+        } else if (type == MSG_HELION && role == HOST) {   // v66: guest -> host {Helion kind, hidden now}
+            if (b.length > 8) throw new IOException("helion state too large");
+            int k = in.readByte();
+            boolean h = in.readBoolean();
+            ModHelion.lanIn(k, h);
         } else if (type == MSG_DIM) {   // v67: guest -> host {1, shifted, 0}; host -> guest {2, false, hits its shots landed}
             if (b.length > 16) throw new IOException("dimension state too large");
             int kind = in.readUnsignedByte();
@@ -2469,6 +2474,19 @@ public final class ModLan {
         }
     }
 
+    /** v66 ModHelion: guest -> host its Helion kind (0 none, 1 small, 2 big) and whether it is hidden now. */
+    static void sendHelion(int kind, boolean hidden) {
+        if (!connected) return;
+        try {
+            ByteArrayOutputStream bo = new ByteArrayOutputStream(4);
+            DataOutputStream o = new DataOutputStream(bo);
+            o.writeByte(kind); o.writeBoolean(hidden);
+            sendReliable(MSG_HELION, bo);
+        } catch (Throwable t) {
+            // sent again with the next change
+        }
+    }
+
     /** v67 ModDimension: guest -> host its shift (kind 1); host -> guest the running total of hits its shots landed (kind 2). */
     static void sendDim(int kind, boolean on, int v) {
         if (!connected) return;
@@ -2480,6 +2498,15 @@ public final class ModLan {
         } catch (Throwable t) {
             // sent again with the next change
         }
+    }
+
+    /** v66 ModHelion: the other player's world position (host: the guest's stand-in; guest: the host's ship), null = none. */
+    static float[] peerPos() {
+        if (!connected) return null;
+        if (role == HOST) { Ennemis p = proxy; return p == null ? null : new float[] {p.position.x, p.position.y}; }
+        InFrame f;
+        synchronized (inLock) { f = inFrame; }
+        return f == null ? null : new float[] {f.hx, f.hy};
     }
 
     private static boolean isOwnDrone(Object sender) {
