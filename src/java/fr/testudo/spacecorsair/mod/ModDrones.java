@@ -406,8 +406,11 @@ public final class ModDrones {
     /** On the screen of the carrier's player: the local view, or the co-op guest's view (host side). */
     private static boolean onScreen(Carrier c, Element e) {
         if (c.guest) return !ModLan.outsideGuestView(e.position);
-        return !ModView.outside(e);
+        return !ModView.outside(e.position, -radiusOf(e) - EDGE_PAD);   // any part of it visible, edge margin included
     }
+
+    /** ModView.outside keeps a 15% inner margin; a hull at the very edge of the screen still counts as on screen. */
+    static final float EDGE_PAD = 200f;
 
     private static boolean valid(Carrier c, Element e) {
         if (!alive(e)) return false;
@@ -1438,7 +1441,7 @@ public final class ModDrones {
             float bd = 2500f;
             for (int i = 0; i < testList.size(); i++) {
                 Element e = testList.get(i);
-                if (!alive(e) || e instanceof Drone || ModV35.standing(e) != -1) continue;
+                if (!alive(e) || e instanceof Drone || ModV35.standing(e) != -1 || !onScreen(P, e)) continue;
                 float d = e.position.distance(ps.position);
                 if (d < bd) { bd = d; best = e; }
             }
