@@ -1,0 +1,548 @@
+12-08 04:14:33.694 D/AndroidRuntime( 2457): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:33.696 I/AndroidRuntime( 2457): Using default boot image
+12-08 04:14:33.696 I/AndroidRuntime( 2457): Leaving lock profiling enabled
+12-08 04:14:33.797 D/AndroidRuntime( 2457): Calling main entry com.android.commands.monkey.Monkey
+12-08 04:14:33.957 I/AndroidRuntime( 2457): VM exiting with result code 0.
+12-08 04:14:55.069 D/AndroidRuntime( 2681): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:55.071 I/AndroidRuntime( 2681): Using default boot image
+12-08 04:14:55.071 I/AndroidRuntime( 2681): Leaving lock profiling enabled
+12-08 04:14:55.221 D/AndroidRuntime( 2681): Calling main entry com.android.commands.input.Input
+12-08 04:14:55.294 D/AndroidRuntime( 2681): Shutting down VM
+12-08 04:14:58.871 D/AndroidRuntime( 2713): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:14:58.877 I/AndroidRuntime( 2713): Using default boot image
+12-08 04:14:58.877 I/AndroidRuntime( 2713): Leaving lock profiling enabled
+12-08 04:14:59.059 D/AndroidRuntime( 2713): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:15:00.111 D/AndroidRuntime( 2713): Shutting down VM
+12-08 04:15:00.854 D/AndroidRuntime( 2740): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:00.856 I/AndroidRuntime( 2740): Using default boot image
+12-08 04:15:00.856 I/AndroidRuntime( 2740): Leaving lock profiling enabled
+12-08 04:15:01.062 D/AndroidRuntime( 2740): Calling main entry com.android.commands.input.Input
+12-08 04:15:01.067 D/AndroidRuntime( 2740): Shutting down VM
+12-08 04:15:08.112 D/AndroidRuntime( 2776): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:08.124 I/AndroidRuntime( 2776): Using default boot image
+12-08 04:15:08.124 I/AndroidRuntime( 2776): Leaving lock profiling enabled
+12-08 04:15:08.282 D/AndroidRuntime( 2776): Calling main entry com.android.commands.input.Input
+12-08 04:15:10.449 D/AndroidRuntime( 2776): Shutting down VM
+12-08 04:15:11.195 D/AndroidRuntime( 2798): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:11.197 I/AndroidRuntime( 2798): Using default boot image
+12-08 04:15:11.197 I/AndroidRuntime( 2798): Leaving lock profiling enabled
+12-08 04:15:11.380 D/AndroidRuntime( 2798): Calling main entry com.android.commands.input.Input
+12-08 04:15:13.698 D/AndroidRuntime( 2798): Shutting down VM
+12-08 04:15:14.282 D/AndroidRuntime( 2824): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:14.284 I/AndroidRuntime( 2824): Using default boot image
+12-08 04:15:14.284 I/AndroidRuntime( 2824): Leaving lock profiling enabled
+12-08 04:15:14.419 D/AndroidRuntime( 2824): Calling main entry com.android.commands.input.Input
+12-08 04:15:16.561 D/AndroidRuntime( 2824): Shutting down VM
+12-08 04:15:27.252 D/AndroidRuntime( 2901): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:27.254 I/AndroidRuntime( 2901): Using default boot image
+12-08 04:15:27.254 I/AndroidRuntime( 2901): Leaving lock profiling enabled
+12-08 04:15:27.325 D/AndroidRuntime( 2901): Calling main entry com.android.commands.input.Input
+12-08 04:15:27.733 D/AndroidRuntime( 2901): Shutting down VM
+12-08 04:15:29.269 D/AndroidRuntime( 2926): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:29.271 I/AndroidRuntime( 2926): Using default boot image
+12-08 04:15:29.271 I/AndroidRuntime( 2926): Leaving lock profiling enabled
+12-08 04:15:29.379 D/AndroidRuntime( 2926): Calling main entry com.android.commands.input.Input
+12-08 04:15:29.736 D/AndroidRuntime( 2926): Shutting down VM
+12-08 04:15:31.266 D/AndroidRuntime( 2945): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:31.267 I/AndroidRuntime( 2945): Using default boot image
+12-08 04:15:31.267 I/AndroidRuntime( 2945): Leaving lock profiling enabled
+12-08 04:15:31.329 D/AndroidRuntime( 2945): Calling main entry com.android.commands.input.Input
+12-08 04:15:31.640 D/AndroidRuntime( 2945): Shutting down VM
+12-08 04:15:33.197 D/AndroidRuntime( 2971): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:33.199 I/AndroidRuntime( 2971): Using default boot image
+12-08 04:15:33.199 I/AndroidRuntime( 2971): Leaving lock profiling enabled
+12-08 04:15:33.325 D/AndroidRuntime( 2971): Calling main entry com.android.commands.input.Input
+12-08 04:15:33.634 D/AndroidRuntime( 2971): Shutting down VM
+12-08 04:15:35.237 D/AndroidRuntime( 3026): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:35.239 I/AndroidRuntime( 3026): Using default boot image
+12-08 04:15:35.239 I/AndroidRuntime( 3026): Leaving lock profiling enabled
+12-08 04:15:35.328 D/AndroidRuntime( 3026): Calling main entry com.android.commands.input.Input
+12-08 04:15:35.639 D/AndroidRuntime( 3026): Shutting down VM
+12-08 04:15:37.173 D/AndroidRuntime( 3048): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:37.174 I/AndroidRuntime( 3048): Using default boot image
+12-08 04:15:37.174 I/AndroidRuntime( 3048): Leaving lock profiling enabled
+12-08 04:15:37.240 D/AndroidRuntime( 3048): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:15:38.393 D/AndroidRuntime( 3048): Shutting down VM
+12-08 04:15:39.030 D/AndroidRuntime( 3073): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:39.031 I/AndroidRuntime( 3073): Using default boot image
+12-08 04:15:39.031 I/AndroidRuntime( 3073): Leaving lock profiling enabled
+12-08 04:15:39.127 D/AndroidRuntime( 3073): Calling main entry com.android.commands.input.Input
+12-08 04:15:39.136 D/AndroidRuntime( 3073): Shutting down VM
+12-08 04:15:41.867 D/AndroidRuntime( 3102): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:41.868 I/AndroidRuntime( 3102): Using default boot image
+12-08 04:15:41.868 I/AndroidRuntime( 3102): Leaving lock profiling enabled
+12-08 04:15:41.954 D/AndroidRuntime( 3102): Calling main entry com.android.commands.input.Input
+12-08 04:15:42.815 D/AndroidRuntime( 3102): Shutting down VM
+12-08 04:15:44.393 D/AndroidRuntime( 3125): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:44.395 I/AndroidRuntime( 3125): Using default boot image
+12-08 04:15:44.395 I/AndroidRuntime( 3125): Leaving lock profiling enabled
+12-08 04:15:44.465 D/AndroidRuntime( 3125): Calling main entry com.android.commands.input.Input
+12-08 04:15:44.483 D/AndroidRuntime( 3125): Shutting down VM
+12-08 04:15:45.991 D/AndroidRuntime( 3147): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:45.993 I/AndroidRuntime( 3147): Using default boot image
+12-08 04:15:45.993 I/AndroidRuntime( 3147): Leaving lock profiling enabled
+12-08 04:15:46.056 D/AndroidRuntime( 3147): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:15:47.178 D/AndroidRuntime( 3147): Shutting down VM
+12-08 04:15:47.859 D/AndroidRuntime( 3177): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:47.861 I/AndroidRuntime( 3177): Using default boot image
+12-08 04:15:47.861 I/AndroidRuntime( 3177): Leaving lock profiling enabled
+12-08 04:15:47.977 D/AndroidRuntime( 3177): Calling main entry com.android.commands.input.Input
+12-08 04:15:48.003 D/AndroidRuntime( 3177): Shutting down VM
+12-08 04:15:53.211 D/AndroidRuntime( 3226): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:53.213 I/AndroidRuntime( 3226): Using default boot image
+12-08 04:15:53.213 I/AndroidRuntime( 3226): Leaving lock profiling enabled
+12-08 04:15:53.282 D/AndroidRuntime( 3226): Calling main entry com.android.commands.input.Input
+12-08 04:15:53.415 D/AndroidRuntime( 3226): Shutting down VM
+12-08 04:15:56.960 D/AndroidRuntime( 3256): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:15:56.962 I/AndroidRuntime( 3256): Using default boot image
+12-08 04:15:56.962 I/AndroidRuntime( 3256): Leaving lock profiling enabled
+12-08 04:15:57.031 D/AndroidRuntime( 3256): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:15:58.090 D/AndroidRuntime( 3256): Shutting down VM
+12-08 04:16:05.556 D/AndroidRuntime( 3304): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:05.559 I/AndroidRuntime( 3304): Using default boot image
+12-08 04:16:05.559 I/AndroidRuntime( 3304): Leaving lock profiling enabled
+12-08 04:16:05.630 D/AndroidRuntime( 3304): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:06.672 D/AndroidRuntime( 3304): Shutting down VM
+12-08 04:16:07.282 D/AndroidRuntime( 3326): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:07.284 I/AndroidRuntime( 3326): Using default boot image
+12-08 04:16:07.284 I/AndroidRuntime( 3326): Leaving lock profiling enabled
+12-08 04:16:07.359 D/AndroidRuntime( 3326): Calling main entry com.android.commands.input.Input
+12-08 04:16:07.394 D/AndroidRuntime( 3326): Shutting down VM
+12-08 04:16:10.987 D/AndroidRuntime( 3350): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:10.989 I/AndroidRuntime( 3350): Using default boot image
+12-08 04:16:10.989 I/AndroidRuntime( 3350): Leaving lock profiling enabled
+12-08 04:16:11.085 D/AndroidRuntime( 3350): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:16.350 D/AndroidRuntime( 3350): Shutting down VM
+12-08 04:16:24.486 D/AndroidRuntime( 3403): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:24.488 I/AndroidRuntime( 3403): Using default boot image
+12-08 04:16:24.488 I/AndroidRuntime( 3403): Leaving lock profiling enabled
+12-08 04:16:24.557 D/AndroidRuntime( 3403): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:25.642 D/AndroidRuntime( 3403): Shutting down VM
+12-08 04:16:26.269 D/AndroidRuntime( 3425): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:26.271 I/AndroidRuntime( 3425): Using default boot image
+12-08 04:16:26.271 I/AndroidRuntime( 3425): Leaving lock profiling enabled
+12-08 04:16:26.343 D/AndroidRuntime( 3425): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:27.403 D/AndroidRuntime( 3425): Shutting down VM
+12-08 04:16:27.879 D/AndroidRuntime( 3449): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:27.880 I/AndroidRuntime( 3449): Using default boot image
+12-08 04:16:27.880 I/AndroidRuntime( 3449): Leaving lock profiling enabled
+12-08 04:16:27.928 D/AndroidRuntime( 3449): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:28.952 D/AndroidRuntime( 3449): Shutting down VM
+12-08 04:16:29.420 D/AndroidRuntime( 3472): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:29.421 I/AndroidRuntime( 3472): Using default boot image
+12-08 04:16:29.421 I/AndroidRuntime( 3472): Leaving lock profiling enabled
+12-08 04:16:29.470 D/AndroidRuntime( 3472): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:30.493 D/AndroidRuntime( 3472): Shutting down VM
+12-08 04:16:30.982 D/AndroidRuntime( 3495): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:30.984 I/AndroidRuntime( 3495): Using default boot image
+12-08 04:16:30.984 I/AndroidRuntime( 3495): Leaving lock profiling enabled
+12-08 04:16:31.030 D/AndroidRuntime( 3495): Calling main entry com.android.commands.input.Input
+12-08 04:16:31.034 D/AndroidRuntime( 3495): Shutting down VM
+12-08 04:16:31.279 I/CorsairMod( 2479): ironclad hull v68_armour_hullImperator armour=1.0
+12-08 04:16:39.682 D/AndroidRuntime( 3524): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 04:16:39.683 I/AndroidRuntime( 3524): Using default boot image
+12-08 04:16:39.683 I/AndroidRuntime( 3524): Leaving lock profiling enabled
+12-08 04:16:39.872 D/AndroidRuntime( 3524): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 04:16:41.534 D/AndroidRuntime( 3524): Shutting down VM
+12-08 04:16:43.043 I/CorsairMod( 2479): ironclad test switch log,god
+12-08 04:16:43.043 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:44.100 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:45.225 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:46.206 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:47.213 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:48.224 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:49.277 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:50.558 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:51.559 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:52.592 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:53.617 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:16:55.167 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:16:56.178 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:16:57.185 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:16:58.193 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:16:59.210 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:00.228 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:01.242 I/CorsairMod( 2479): ironclad test switch log,god,aggro
+12-08 04:17:01.242 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:02.252 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:03.309 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:04.333 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:05.338 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:06.359 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:07.360 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:08.365 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:09.369 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:10.513 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:11.515 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:12.517 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:13.525 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:14.562 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:15.597 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:16.598 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:17.601 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:18.647 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:19.648 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:20.657 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:21.665 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:22.668 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:23.678 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:24.689 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:25.714 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:26.734 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:27.798 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:28.811 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:29.837 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:30.843 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:31.859 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:32.878 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:33.890 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:34.906 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:36.051 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:37.055 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:38.068 I/CorsairMod( 2479): ironclad test switch log,god,aggro,missile
+12-08 04:17:38.073 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:17:38.073 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:38.291 I/CorsairMod( 2479): ironclad player shot down Missile at 833
+12-08 04:17:39.079 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:40.084 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:41.102 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:42.082 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:17:42.114 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:17:42.745 I/CorsairMod( 2479): ironclad player shot down Missile at 856
+12-08 04:17:43.138 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:44.153 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:45.167 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:46.085 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:17:46.180 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:17:46.972 I/CorsairMod( 2479): ironclad player shot down Missile at 871
+12-08 04:17:47.197 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:48.205 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:49.207 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:50.102 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:17:50.414 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:17:51.418 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:17:51.468 I/CorsairMod( 2479): ironclad player shot down Missile at 841
+12-08 04:17:52.429 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=4 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:53.487 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=4 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:54.137 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:17:54.503 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=4 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:17:55.042 I/CorsairMod( 2479): ironclad player shot down Missile at 896
+12-08 04:17:55.518 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:56.525 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:57.528 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:17:58.118 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:17:58.528 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:17:59.341 I/CorsairMod( 2479): ironclad player shot down Missile at 851
+12-08 04:17:59.535 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:00.536 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:01.555 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:02.133 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:02.569 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:18:03.341 I/CorsairMod( 2479): ironclad player shot down Missile at 852
+12-08 04:18:03.592 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:04.604 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:05.605 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:06.140 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:06.622 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:18:07.298 I/CorsairMod( 2479): ironclad player shot down Missile at 864
+12-08 04:18:07.628 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:08.640 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:09.657 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:10.151 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:10.664 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:18:11.270 I/CorsairMod( 2479): ironclad player shot down Missile at 874
+12-08 04:18:11.680 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:12.698 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:13.708 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:14.165 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:14.722 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:18:15.343 I/CorsairMod( 2479): ironclad player shot down Missile at 860
+12-08 04:18:15.747 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:16.758 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:17.764 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:18.181 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:18.770 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:18:19.228 I/CorsairMod( 2479): ironclad player shot down Missile at 897
+12-08 04:18:19.787 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:20.792 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:21.834 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:22.188 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:22.841 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+12-08 04:18:23.257 I/CorsairMod( 2479): ironclad player shot down Missile at 892
+12-08 04:18:23.888 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:24.895 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:25.905 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+12-08 04:18:26.195 I/CorsairMod( 2479): ironclad test missile launched=true
+12-08 04:18:26.886 I/CorsairMod( 2479): ironclad test switch log,god,hit
+12-08 04:18:26.917 I/CorsairMod( 2479): ironclad test hit player armour 100.0% -> 87.7% hull 2250 -> 2111 bands=0 price=2277
+12-08 04:18:26.917 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=87.7% hull=2111/2250 force=0.17733833 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=2277 missiles=1 drones=0 hostiles=1
+12-08 04:18:27.424 I/CorsairMod( 2479): ironclad player shot down Missile at 862
+12-08 04:18:27.923 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=87.7% hull=2111/2250 force=0.17733833 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=2277 missiles=0 drones=0 hostiles=1
+12-08 04:18:28.394 I/CorsairMod( 2479): ironclad test hit player armour 87.7% -> 72.7% hull 2111 -> 1943 bands=2 price=5037
+12-08 04:18:29.269 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=72.7% hull=1943/2250 force=0.18623362 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5037 missiles=0 drones=0 hostiles=1
+12-08 04:18:29.911 I/CorsairMod( 2479): ironclad test hit player armour 72.7% -> 57.7% hull 1943 -> 1774 bands=3 price=7807
+12-08 04:18:30.274 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=57.7% hull=1774/2250 force=0.19515863 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=7807 missiles=0 drones=0 hostiles=1
+12-08 04:18:31.275 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=57.7% hull=1774/2250 force=0.19515863 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=7807 missiles=0 drones=0 hostiles=1
+12-08 04:18:31.414 I/CorsairMod( 2479): ironclad test hit player armour 57.7% -> 42.7% hull 1774 -> 1606 bands=4 price=10574
+12-08 04:18:32.293 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=42.7% hull=1606/2250 force=0.20407706 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=10574 missiles=0 drones=0 hostiles=1
+12-08 04:18:32.946 I/CorsairMod( 2479): ironclad test hit player armour 42.7% -> 27.7% hull 1606 -> 1437 bands=5 price=13343
+12-08 04:18:33.299 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=27.7% hull=1437/2250 force=0.21300206 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=13343 missiles=0 drones=0 hostiles=1
+12-08 04:18:34.305 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=27.7% hull=1437/2250 force=0.21300206 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=13343 missiles=0 drones=0 hostiles=1
+12-08 04:18:34.549 I/CorsairMod( 2479): ironclad test hit player armour 27.7% -> 12.7% hull 1437 -> 1268 bands=6 price=16112
+12-08 04:18:35.307 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=12.7% hull=1268/2250 force=0.22192706 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16112 missiles=0 drones=0 hostiles=1
+12-08 04:18:36.050 I/CorsairMod( 2479): ironclad test hit player armour 12.7% -> 0.0% hull 1268 -> 1023 bands=8 price=18462
+12-08 04:18:36.330 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=1023/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:37.343 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=1023/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:37.562 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 1023 -> 700 bands=8 price=18462
+12-08 04:18:38.352 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=700/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:39.063 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 700 -> 698 bands=8 price=18462
+12-08 04:18:39.354 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:40.368 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:40.571 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:41.378 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:42.087 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:42.378 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:43.407 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:43.596 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:44.411 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:45.104 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:45.414 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:46.414 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:46.621 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:47.429 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:48.129 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:48.432 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:49.464 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:49.643 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:50.469 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:51.155 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:51.478 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:52.491 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:52.732 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:53.706 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:54.233 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:54.707 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:55.710 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:55.750 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:56.732 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:57.267 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:57.741 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:58.744 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:18:58.777 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:18:59.759 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:00.325 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:00.763 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:01.774 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:01.839 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:02.783 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:03.355 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:03.793 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:04.802 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:04.870 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:05.803 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:06.383 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:06.812 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:07.820 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:07.884 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:08.834 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:09.393 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:09.850 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:10.858 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:10.903 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:11.868 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:12.408 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:12.869 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:13.871 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:13.917 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:14.881 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:15.424 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:15.890 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:16.905 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:16.937 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:17.904 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:18.440 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:18.914 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:19.932 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+12-08 04:19:19.948 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:20.945 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2
+12-08 04:19:21.462 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:21.958 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2
+12-08 04:19:22.958 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2
+12-08 04:19:23.019 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+12-08 04:19:23.477 I/CorsairMod( 2479): ironclad test switch log,god,npc,aggro
+12-08 04:19:23.477 I/CorsairMod( 2479): ironclad test npc ironclad DefensorShip hull=3164
+12-08 04:19:23.477 I/CorsairMod( 2479): ironclad test npc ironclad Albatros hull=12477
+12-08 04:19:24.250 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=4 downs=0 droneHits=0
+12-08 04:19:25.256 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=683/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=5 downs=0 droneHits=0
+12-08 04:19:26.266 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=6 downs=0 droneHits=0
+12-08 04:19:27.267 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=6 downs=0 droneHits=0
+12-08 04:19:28.282 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=4 downs=0 droneHits=0
+12-08 04:19:29.295 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:30.307 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:31.321 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:31.543 I/CorsairMod( 2479): ironclad test switch log,god,npc,aggro,hit
+12-08 04:19:31.543 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:31.543 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 100% -> 80% hull 2782 -> 2623/3164 bands=0
+12-08 04:19:31.543 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 100% -> 80% hull 12477 -> 11853/12477 bands=0
+12-08 04:19:32.324 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=80% life=2623/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=80% life=11853/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:33.045 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:33.045 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 80% -> 60% hull 2623 -> 2465/3164 bands=1
+12-08 04:19:33.045 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 80% -> 60% hull 11853 -> 11229/12477 bands=1
+12-08 04:19:33.340 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=60% life=2465/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=60% life=11229/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:34.350 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=60% life=2465/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=60% life=11229/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:34.553 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:34.553 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 60% -> 40% hull 2465 -> 2307/3164 bands=2
+12-08 04:19:34.553 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 60% -> 40% hull 11229 -> 10605/12477 bands=2
+12-08 04:19:35.381 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=40% life=2307/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=40% life=10605/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:36.053 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:36.053 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 40% -> 20% hull 2307 -> 2149/3164 bands=3
+12-08 04:19:36.053 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 40% -> 20% hull 10605 -> 9982/12477 bands=3
+12-08 04:19:36.389 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=20% life=2149/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=20% life=9982/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:37.393 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=20% life=2149/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=20% life=9982/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:37.566 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:37.566 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 20% -> 0% hull 2149 -> 1991/3164 bands=4
+12-08 04:19:37.566 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 20% -> 0% hull 9982 -> 9358/12477 bands=4
+12-08 04:19:38.406 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=1991/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=9358/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:39.081 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:39.081 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 0% -> 0% hull 1991 -> 1358/3164 bands=4
+12-08 04:19:39.081 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 0% -> 0% hull 9358 -> 6862/12477 bands=4
+12-08 04:19:39.413 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=1358/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=6862/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:40.423 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=1358/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=6862/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:40.588 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:40.588 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 0% -> 0% hull 1358 -> 725/3164 bands=4
+12-08 04:19:40.588 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 0% -> 0% hull 6862 -> 4367/12477 bands=4
+12-08 04:19:41.465 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=725/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=4367/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:42.128 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:42.128 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 0% -> 0% hull 725 -> 92/3164 bands=4
+12-08 04:19:42.128 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 0% -> 0% hull 4367 -> 1872/12477 bands=4
+12-08 04:19:42.468 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=92/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=1872/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:43.486 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=92/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=1872/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:43.636 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:43.642 I/CorsairMod( 2479): ironclad test hit npc DefensorShip armour 0% -> none hull 92 -> 0/3164
+12-08 04:19:43.656 I/CorsairMod( 2479): ironclad test hit npc Albatros armour 0% -> 0% hull 1872 -> 0/12477 bands=4
+12-08 04:19:44.495 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:45.393 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:45.512 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:46.513 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:46.894 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:47.539 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:48.403 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:48.557 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:49.557 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:49.903 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+12-08 04:19:50.573 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+12-08 04:19:51.590 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 170603 -> 119542 bands=8 price=18718
+12-08 04:19:51.590 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=119542/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:52.590 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=119542/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:52.934 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 119542 -> 68361 bands=8 price=18718
+12-08 04:19:53.590 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=68361/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:54.459 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 68361 -> 52900 bands=8 price=18718
+12-08 04:19:54.595 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52900/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:55.604 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52900/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:55.963 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52900 -> 52890 bands=8 price=18718
+12-08 04:19:56.610 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52890/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:57.469 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52890 -> 52887 bands=8 price=18718
+12-08 04:19:57.618 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:58.618 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:19:58.985 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:19:59.632 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:00.497 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:00.646 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:01.653 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:02.025 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:02.665 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:03.541 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:03.683 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:04.720 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:05.047 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:05.746 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:06.556 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:06.767 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:07.774 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:08.064 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:08.791 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:09.576 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:09.826 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:10.858 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:11.093 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:11.861 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:12.605 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:13.033 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:14.042 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:14.119 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:15.047 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:15.625 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:16.048 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:17.054 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:17.139 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:18.060 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:18.640 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:19.065 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:20.066 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:20.152 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:21.076 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:21.664 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+12-08 04:20:22.078 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:23.062 I/CorsairMod( 2479): ironclad test switch log,hit
+12-08 04:20:23.079 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:23.180 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 1826 bands=8 price=18718
+12-08 04:20:24.080 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=1826/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:24.691 I/CorsairMod( 2479): ironclad death: armour restored from 0.0
+12-08 04:20:24.692 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 100.0% hull 1826 -> 0 bands=0 price=-1
+12-08 04:20:28.721 I/CorsairMod( 2479): ironclad test hit player armour 100.0% -> 100.0% hull 170603 -> 119542 bands=0 price=-1
+12-08 04:20:28.721 I/CorsairMod( 2479): ironclad p on=false cls=-1 armour=100.0% hull=119542/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:20:29.747 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=119538/170603 force=0.17000046 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:20:30.225 I/CorsairMod( 2479): ironclad test hit player armour 100.0% -> 85.0% hull 119538 -> 106743 bands=1 price=2808
+12-08 04:20:30.814 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=85.0% hull=106743/170603 force=0.17892547 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=2808 missiles=0 drones=0 hostiles=0
+12-08 04:20:31.740 I/CorsairMod( 2479): ironclad test hit player armour 85.0% -> 70.0% hull 106743 -> 93948 bands=2 price=5616
+12-08 04:20:31.818 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=70.0% hull=93948/170603 force=0.18785048 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+12-08 04:20:32.821 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=70.0% hull=93948/170603 force=0.18785048 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+12-08 04:20:33.250 I/CorsairMod( 2479): ironclad test hit player armour 70.0% -> 55.0% hull 93948 -> 81153 bands=3 price=8424
+12-08 04:20:33.828 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=55.0% hull=81153/170603 force=0.19677567 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=8424 missiles=0 drones=0 hostiles=0
+12-08 04:20:34.754 I/CorsairMod( 2479): ironclad test hit player armour 55.0% -> 40.0% hull 81153 -> 68357 bands=4 price=11231
+12-08 04:20:34.860 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=40.0% hull=68357/170603 force=0.20570068 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=11231 missiles=0 drones=0 hostiles=0
+12-08 04:20:35.876 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=40.0% hull=68357/170603 force=0.20570068 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=11231 missiles=0 drones=0 hostiles=0
+12-08 04:20:36.259 I/CorsairMod( 2479): ironclad test hit player armour 40.0% -> 25.0% hull 68357 -> 55562 bands=6 price=14039
+12-08 04:20:36.919 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=25.0% hull=55562/170603 force=0.21462569 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=14039 missiles=0 drones=0 hostiles=0
+12-08 04:20:37.775 I/CorsairMod( 2479): ironclad test hit player armour 25.0% -> 10.0% hull 55562 -> 42767 bands=7 price=16847
+12-08 04:20:38.171 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=10.0% hull=42767/170603 force=0.22355065 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16847 missiles=0 drones=0 hostiles=0
+12-08 04:20:39.181 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=10.0% hull=42767/170603 force=0.22355065 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16847 missiles=0 drones=0 hostiles=0
+12-08 04:20:39.298 I/CorsairMod( 2479): ironclad test hit player armour 10.0% -> 0.0% hull 42767 -> 17174 bands=8 price=18718
+12-08 04:20:40.185 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=17174/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:40.798 I/CorsairMod( 2479): ironclad death: armour restored from 0.0
+12-08 04:20:40.801 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 100.0% hull 17174 -> 0 bands=0 price=-1
+12-08 04:20:44.881 I/CorsairMod( 2479): ironclad test hit player armour 100.0% -> 100.0% hull 170603 -> 119542 bands=0 price=-1
+12-08 04:20:44.881 I/CorsairMod( 2479): ironclad p on=false cls=-1 armour=100.0% hull=119542/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:20:45.883 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=119542/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:20:46.364 I/CorsairMod( 2479): ironclad test hit player armour 100.0% -> 85.0% hull 119542 -> 106747 bands=1 price=2808
+12-08 04:20:46.893 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=85.0% hull=106747/170603 force=0.17892501 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=2808 missiles=0 drones=0 hostiles=0
+12-08 04:20:47.889 I/CorsairMod( 2479): ironclad test hit player armour 85.0% -> 70.0% hull 106747 -> 93951 bands=2 price=5616
+12-08 04:20:47.894 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=70.0% hull=93951/170603 force=0.18785 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+12-08 04:20:48.924 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=70.0% hull=93951/170603 force=0.18785 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+12-08 04:20:49.518 I/CorsairMod( 2479): ironclad test hit player armour 70.0% -> 55.0% hull 93951 -> 81156 bands=3 price=8424
+12-08 04:20:49.927 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=55.0% hull=81156/170603 force=0.196775 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=8424 missiles=0 drones=0 hostiles=0
+12-08 04:20:50.933 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=55.0% hull=81156/170603 force=0.196775 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=8424 missiles=0 drones=0 hostiles=0
+12-08 04:20:51.033 I/CorsairMod( 2479): ironclad test hit player armour 55.0% -> 40.0% hull 81156 -> 68361 bands=4 price=11231
+12-08 04:20:52.068 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=40.0% hull=68361/170603 force=0.2056998 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=11231 missiles=0 drones=0 hostiles=0
+12-08 04:20:52.531 I/CorsairMod( 2479): ironclad test hit player armour 40.0% -> 25.0% hull 68361 -> 55566 bands=6 price=14039
+12-08 04:20:53.085 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=25.0% hull=55566/170603 force=0.2146248 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=14039 missiles=0 drones=0 hostiles=0
+12-08 04:20:54.045 I/CorsairMod( 2479): ironclad test hit player armour 25.0% -> 10.0% hull 55566 -> 42774 bands=7 price=16846
+12-08 04:20:54.129 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=10.0% hull=42774/170603 force=0.2235478 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16846 missiles=0 drones=0 hostiles=0
+12-08 04:20:55.133 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=10.0% hull=42774/170603 force=0.2235478 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16846 missiles=0 drones=0 hostiles=0
+12-08 04:20:55.544 I/CorsairMod( 2479): ironclad test hit player armour 10.0% -> 0.0% hull 42774 -> 17195 bands=8 price=18718
+12-08 04:20:56.144 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=0.0% hull=17195/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+12-08 04:20:57.044 I/CorsairMod( 2479): ironclad death: armour restored from 0.0
+12-08 04:20:57.049 I/CorsairMod( 2479): ironclad test hit player armour 0.0% -> 100.0% hull 17195 -> 0 bands=0 price=-1
+12-08 04:21:01.079 I/CorsairMod( 2479): ironclad test switch log
+12-08 04:21:01.084 I/CorsairMod( 2479): ironclad p on=false cls=-1 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:02.108 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:03.117 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:04.128 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:05.134 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:06.139 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:07.188 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:08.203 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:09.205 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:10.212 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:11.220 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+12-08 04:21:12.227 I/CorsairMod( 2479): ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0

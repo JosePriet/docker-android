@@ -1,0 +1,403 @@
+ironclad hull v68_armour_hullImperator armour=1.0
+ironclad test switch log,god
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test switch log,god,aggro
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=6 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test switch log,god,aggro,missile
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad player shot down Missile at 833
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=1 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 856
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=2 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 871
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=3 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 841
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=4 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=4 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=4 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 896
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=5 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 851
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=6 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 852
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=7 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 864
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=8 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 874
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=9 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 860
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=10 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 897
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=11 droneHits=0 price=-1 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 892
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+ironclad test missile launched=true
+ironclad test switch log,god,hit
+ironclad test hit player armour 100.0% -> 87.7% hull 2250 -> 2111 bands=0 price=2277
+ironclad p on=true cls=4 armour=87.7% hull=2111/2250 force=0.17733833 base=0.17 guns=6 shots=0 downs=12 droneHits=0 price=2277 missiles=1 drones=0 hostiles=1
+ironclad player shot down Missile at 862
+ironclad p on=true cls=4 armour=87.7% hull=2111/2250 force=0.17733833 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=2277 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 87.7% -> 72.7% hull 2111 -> 1943 bands=2 price=5037
+ironclad p on=true cls=4 armour=72.7% hull=1943/2250 force=0.18623362 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5037 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 72.7% -> 57.7% hull 1943 -> 1774 bands=3 price=7807
+ironclad p on=true cls=4 armour=57.7% hull=1774/2250 force=0.19515863 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=7807 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=57.7% hull=1774/2250 force=0.19515863 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=7807 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 57.7% -> 42.7% hull 1774 -> 1606 bands=4 price=10574
+ironclad p on=true cls=4 armour=42.7% hull=1606/2250 force=0.20407706 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=10574 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 42.7% -> 27.7% hull 1606 -> 1437 bands=5 price=13343
+ironclad p on=true cls=4 armour=27.7% hull=1437/2250 force=0.21300206 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=13343 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=27.7% hull=1437/2250 force=0.21300206 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=13343 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 27.7% -> 12.7% hull 1437 -> 1268 bands=6 price=16112
+ironclad p on=true cls=4 armour=12.7% hull=1268/2250 force=0.22192706 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16112 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 12.7% -> 0.0% hull 1268 -> 1023 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=1023/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=1023/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 1023 -> 700 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=700/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 700 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2
+ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462
+ironclad test switch log,god,npc,aggro
+ironclad test npc ironclad DefensorShip hull=3164
+ironclad test npc ironclad Albatros hull=12477
+ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=4 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=683/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=5 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=6 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=6 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=6 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=4 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=100% life=2782/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=100% life=12477/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test switch log,god,npc,aggro,hit
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 100% -> 80% hull 2782 -> 2623/3164 bands=0
+ironclad test hit npc Albatros armour 100% -> 80% hull 12477 -> 11853/12477 bands=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=80% life=2623/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=80% life=11853/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 80% -> 60% hull 2623 -> 2465/3164 bands=1
+ironclad test hit npc Albatros armour 80% -> 60% hull 11853 -> 11229/12477 bands=1
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=60% life=2465/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=60% life=11229/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=60% life=2465/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=60% life=11229/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 60% -> 40% hull 2465 -> 2307/3164 bands=2
+ironclad test hit npc Albatros armour 60% -> 40% hull 11229 -> 10605/12477 bands=2
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=40% life=2307/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=40% life=10605/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 40% -> 20% hull 2307 -> 2149/3164 bands=3
+ironclad test hit npc Albatros armour 40% -> 20% hull 10605 -> 9982/12477 bands=3
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=20% life=2149/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=20% life=9982/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=20% life=2149/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=20% life=9982/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 20% -> 0% hull 2149 -> 1991/3164 bands=4
+ironclad test hit npc Albatros armour 20% -> 0% hull 9982 -> 9358/12477 bands=4
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=1991/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=9358/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 0% -> 0% hull 1991 -> 1358/3164 bands=4
+ironclad test hit npc Albatros armour 0% -> 0% hull 9358 -> 6862/12477 bands=4
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=1358/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=6862/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=1358/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=6862/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 0% -> 0% hull 1358 -> 725/3164 bands=4
+ironclad test hit npc Albatros armour 0% -> 0% hull 6862 -> 4367/12477 bands=4
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=725/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=4367/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 0% -> 0% hull 725 -> 92/3164 bands=4
+ironclad test hit npc Albatros armour 0% -> 0% hull 4367 -> 1872/12477 bands=4
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=92/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=1872/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=2 | npc DefensorShip armour=0% life=92/3164 guns=4 shots=0 downs=0 droneHits=0 | npc Albatros armour=0% life=1872/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad test hit npc DefensorShip armour 0% -> none hull 92 -> 0/3164
+ironclad test hit npc Albatros armour 0% -> 0% hull 1872 -> 0/12477 bands=4
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 675 -> 675 bands=8 price=18462
+ironclad p on=true cls=4 armour=0.0% hull=675/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=0 | npc Albatros armour=0% life=0/12477 guns=6 shots=0 downs=0 droneHits=0
+ironclad test hit player armour 0.0% -> 0.0% hull 170603 -> 119542 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=119542/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=119542/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 119542 -> 68361 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=68361/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 68361 -> 52900 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52900/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52900/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52900 -> 52890 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52890/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52890 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 52887 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test switch log,hit
+ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 0.0% -> 0.0% hull 52887 -> 1826 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=1826/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad death: armour restored from 0.0
+ironclad test hit player armour 0.0% -> 100.0% hull 1826 -> 0 bands=0 price=-1
+ironclad test hit player armour 100.0% -> 100.0% hull 170603 -> 119542 bands=0 price=-1
+ironclad p on=false cls=-1 armour=100.0% hull=119542/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=119538/170603 force=0.17000046 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 100.0% -> 85.0% hull 119538 -> 106743 bands=1 price=2808
+ironclad p on=true cls=4 armour=85.0% hull=106743/170603 force=0.17892547 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=2808 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 85.0% -> 70.0% hull 106743 -> 93948 bands=2 price=5616
+ironclad p on=true cls=4 armour=70.0% hull=93948/170603 force=0.18785048 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=70.0% hull=93948/170603 force=0.18785048 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 70.0% -> 55.0% hull 93948 -> 81153 bands=3 price=8424
+ironclad p on=true cls=4 armour=55.0% hull=81153/170603 force=0.19677567 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=8424 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 55.0% -> 40.0% hull 81153 -> 68357 bands=4 price=11231
+ironclad p on=true cls=4 armour=40.0% hull=68357/170603 force=0.20570068 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=11231 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=40.0% hull=68357/170603 force=0.20570068 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=11231 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 40.0% -> 25.0% hull 68357 -> 55562 bands=6 price=14039
+ironclad p on=true cls=4 armour=25.0% hull=55562/170603 force=0.21462569 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=14039 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 25.0% -> 10.0% hull 55562 -> 42767 bands=7 price=16847
+ironclad p on=true cls=4 armour=10.0% hull=42767/170603 force=0.22355065 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16847 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=10.0% hull=42767/170603 force=0.22355065 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16847 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 10.0% -> 0.0% hull 42767 -> 17174 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=17174/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad death: armour restored from 0.0
+ironclad test hit player armour 0.0% -> 100.0% hull 17174 -> 0 bands=0 price=-1
+ironclad test hit player armour 100.0% -> 100.0% hull 170603 -> 119542 bands=0 price=-1
+ironclad p on=false cls=-1 armour=100.0% hull=119542/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=119542/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 100.0% -> 85.0% hull 119542 -> 106747 bands=1 price=2808
+ironclad p on=true cls=4 armour=85.0% hull=106747/170603 force=0.17892501 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=2808 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 85.0% -> 70.0% hull 106747 -> 93951 bands=2 price=5616
+ironclad p on=true cls=4 armour=70.0% hull=93951/170603 force=0.18785 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=70.0% hull=93951/170603 force=0.18785 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=5616 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 70.0% -> 55.0% hull 93951 -> 81156 bands=3 price=8424
+ironclad p on=true cls=4 armour=55.0% hull=81156/170603 force=0.196775 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=8424 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=55.0% hull=81156/170603 force=0.196775 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=8424 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 55.0% -> 40.0% hull 81156 -> 68361 bands=4 price=11231
+ironclad p on=true cls=4 armour=40.0% hull=68361/170603 force=0.2056998 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=11231 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 40.0% -> 25.0% hull 68361 -> 55566 bands=6 price=14039
+ironclad p on=true cls=4 armour=25.0% hull=55566/170603 force=0.2146248 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=14039 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 25.0% -> 10.0% hull 55566 -> 42774 bands=7 price=16846
+ironclad p on=true cls=4 armour=10.0% hull=42774/170603 force=0.2235478 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16846 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=10.0% hull=42774/170603 force=0.2235478 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=16846 missiles=0 drones=0 hostiles=0
+ironclad test hit player armour 10.0% -> 0.0% hull 42774 -> 17195 bands=8 price=18718
+ironclad p on=true cls=4 armour=0.0% hull=17195/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+ironclad death: armour restored from 0.0
+ironclad test hit player armour 0.0% -> 100.0% hull 17195 -> 0 bands=0 price=-1
+ironclad test switch log
+ironclad p on=false cls=-1 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0

@@ -1,0 +1,67 @@
+[5s] install
+[6s] launch fr.testudo.spacecorsair
+[27s] shot launch ok
+[33s] cancel exit prompt
+[40s] shot after_back ok
+[54s] shot steering ok
+[54s] direct: BuyInapp gift
+[71s] tap 'id/txtGift' at 620 926
+[80s] tap 'id/btnGift' at 1253 939
+[85s] shot gift_box_redeemed ok
+[91s] direct: Settings
+[97s] shot settings_v36 ok
+[99s] seekbars on settings: 3
+[118s] Imperator page found=1
+[123s] tap '^(Use|USE)' at 1971 1008
+[145s] shot iron_idle ok
+[145s] EVIDENCE idle: ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0 ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0 
+[152s] shot spawned ok
+[159s] shot turrets_1 ok
+[165s] shot turrets_2 ok
+[171s] shot turrets_3 ok
+[178s] shot turrets_4 ok
+[184s] shot turrets_5 ok
+[190s] shot turrets_6 ok
+[190s] EVIDENCE sub-turrets on the enemy: ironclad p on=true cls=4 armour=100.0% hull=2250/2250 force=0.17 base=0.17 guns=6 shots=0 downs=0 droneHits=0 price=-1 missiles=0 drones=0 hostiles=1
+[195s] shot missile_1 ok
+[202s] shot missile_2 ok
+[208s] shot missile_3 ok
+[213s] shot missile_4 ok
+[220s] shot missile_5 ok
+[226s] shot missile_6 ok
+[232s] shot missile_7 ok
+[238s] shot missile_8 ok
+[238s] EVIDENCE missiles: ironclad player shot down Missile at 874 ironclad test missile launched=true ironclad player shot down Missile at 860 ironclad test missile launched=true ironclad player shot down Missile at 897 ironclad test missile launched=true ironclad player shot down Missile at 892 ironclad test missile launched=true 
+[243s] shot hit_1 ok
+[248s] shot hit_2 ok
+[253s] shot hit_3 ok
+[259s] shot hit_4 ok
+[264s] shot hit_5 ok
+[270s] shot hit_6 ok
+[276s] shot hit_7 ok
+[281s] shot hit_8 ok
+[287s] shot hit_9 ok
+[292s] shot hit_10 ok
+[292s] EVIDENCE armour under fire: ironclad test hit player armour 100.0% -> 87.7% hull 2250 -> 2111 bands=0 price=2277 ironclad test hit player armour 87.7% -> 72.7% hull 2111 -> 1943 bands=2 price=5037 ironclad test hit player armour 72.7% -> 57.7% hull 1943 -> 1774 bands=3 price=7807 ironclad test hit player armour 57.7% -> 42.7% hull 1774 -> 1606 bands=4 price=10574 ironclad test hit player armour 42.7% -> 27.7% hull 1606 -> 1437 bands=5 price=13343 ironclad test hit player armour 27.7% -> 12.7% hull 1437 -> 1268 bands=6 price=16112 ironclad test hit player armour 12.7% -> 0.0% hull 1268 -> 1023 bands=8 price=18462 ironclad test hit player armour 0.0% -> 0.0% hull 1023 -> 700 bands=8 price=18462 ironclad test hit player armour 0.0% -> 0.0% hull 700 -> 698 bands=8 price=18462 ironclad test hit player armour 0.0% -> 0.0% hull 698 -> 698 bands=8 price=18462 
+[292s] EVIDENCE speed: ironclad p on=true cls=4 armour=0.0% hull=698/2250 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18462 missiles=0 drones=0 hostiles=1
+[303s] shot npc_ironclad ok
+[309s] shot npc_fight_1 ok
+[315s] shot npc_fight_2 ok
+[322s] shot npc_fight_3 ok
+[330s] shot npc_fight_4 ok
+[337s] shot npc_fight_5 ok
+[343s] shot npc_fight_6 ok
+[349s] shot npc_fight_7 ok
+[354s] shot npc_fight_8 ok
+[354s] EVIDENCE npc ironclad: ironclad test hit npc DefensorShip armour 40% -> 20% hull 2307 -> 2149/3164 bands=3 ironclad test hit npc Albatros armour 40% -> 20% hull 10605 -> 9982/12477 bands=3 ironclad test hit npc DefensorShip armour 20% -> 0% hull 2149 -> 1991/3164 bands=4 ironclad test hit npc Albatros armour 20% -> 0% hull 9982 -> 9358/12477 bands=4 ironclad test hit npc DefensorShip armour 0% -> 0% hull 1991 -> 1358/3164 bands=4 ironclad test hit npc Albatros armour 0% -> 0% hull 9358 -> 6862/12477 bands=4 ironclad test hit npc DefensorShip armour 0% -> 0% hull 1358 -> 725/3164 bands=4 ironclad test hit npc Albatros armour 0% -> 0% hull 6862 -> 4367/12477 bands=4 ironclad test hit npc DefensorShip armour 0% -> 0% hull 725 -> 92/3164 bands=4 ironclad test hit npc Albatros armour 0% -> 0% hull 4367 -> 1872/12477 bands=4 ironclad test hit npc DefensorShip armour 0% -> none hull 92 -> 0/3164 ironclad test hit npc Albatros armour 0% -> 0% hull 1872 -> 0/12477 bands=4 
+[354s] EVIDENCE npc guns: ironclad p on=true cls=4 armour=0.0% hull=52887/170603 force=0.22950001 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=18718 missiles=0 drones=0 hostiles=0
+[360s] shot death_1 ok
+[367s] shot death_2 ok
+[373s] shot death_3 ok
+[379s] shot death_4 ok
+[386s] shot death_5 ok
+[393s] shot death_6 ok
+[405s] shot after_death ok
+[405s] EVIDENCE death restore: ironclad hull v68_armour_hullImperator armour=1.0 ironclad death: armour restored from 0.0 ironclad death: armour restored from 0.0 ironclad death: armour restored from 0.0  | ironclad p on=true cls=4 armour=100.0% hull=170603/170603 force=0.17 base=0.17 guns=6 shots=0 downs=13 droneHits=0 price=-1 missiles=0 drones=0 hostiles=0
+[408s] done; errors: 145 lines
+95 frames
