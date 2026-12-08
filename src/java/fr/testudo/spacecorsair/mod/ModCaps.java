@@ -383,6 +383,7 @@ public final class ModCaps {
         ModWings.under(ps);   // v43a-2: Mantis/Verdant s5 rear wings (under the hull)
         ModHornet.under(ps);   // v43a-16: Hornet s5 floating wings / wing shields
         ModReaver.drawUnder(ps);   // owner 2026-12-02: Reaver blood aura
+        ModDimension.drawUnder(ps);   // v67: Kre'tari rift ring and after-images
         ModIronclad.under(ps);   // v68: Ironclad speed aura (grows as the armour goes)
         ModLevDoom.drawUnder(ps);   // v38: Leviathan doomsday, space dims during the charge
         ModLevFx.under(ps);   // v43a-3: Leviathan heavy wake
@@ -447,6 +448,7 @@ public final class ModCaps {
 
             fr.testudo.spacecorsair.display.Drawable hd = ps.getDrawableObject();
             ModScars.draw(ps, hd, false);   // damage states: hit marks (the stage decals above are the player's own)
+            ModDimension.drawOver(ps, hd);   // v67: shifted Kre'tari hull (right on the hull, before the overlays)
             ModReaver.drawOver(ps, hd);   // owner 2026-12-02: Reaver veins; plates off the player's hull when Reavers hit it
             ModIronclad.over(ps, hd);   // v68: Ironclad sub-turrets, armour plates breaking off
             ModMonolith.over(ps);   // v38: Monolith s4/s5 heat, flame tongues, hit reactions

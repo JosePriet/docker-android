@@ -408,6 +408,7 @@ public class ModPolice {
             ModLan.added(toAdd);   // v49: the LAN guest mirrors its shots to the host
             ModReaver.fired(toAdd);   // owner 2026-12-02: a Reaver that fires is in combat (wrapped)
             ModHelion.fired(toAdd);   // v66: firing breaks the Helion veil (wrapped)
+            ModDimension.fired(toAdd);   // v67: a Kre'tari ship that fires is in combat (wrapped)
         }
     }
 

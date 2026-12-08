@@ -286,6 +286,10 @@ public class ModArt {
     }
 
     static boolean assetExists(String name) {
+        if (name != null && name.startsWith(DMASK)) {   // v67
+            String src = name.substring(DMASK.length());
+            return src.startsWith("#") ? src.length() > 1 : assetExists(src);
+        }
         if (assetNames == null && name != null && (name.startsWith("pol_") || name.startsWith("wreck_cap_"))) listAssets();   // v43: generated art
         if (assetNames != null) return assetNames.contains(name);
         Boolean b = exists.get(name);
@@ -428,9 +432,54 @@ public class ModArt {
         }
     }
 
+    // ------------------------------------------------------------------ v67 white silhouettes (dimension shift)
+    /**
+     * "@dmask/<art>" or "@dmask/#<resource>": a lazy texture holding a white silhouette of that art (RGB = alpha once
+     * uploaded, Android bitmaps being premultiplied). Blend passes drawn with it leave transparent texels untouched
+     * with no alpha test and no texture combiner: sc-dim2 showed the emulator's GLES 1 honours neither.
+     */
+    static final String DMASK = "@dmask/";
+
+    /** The silhouette's lazy-texture name for a hull texture, null when its source cannot be found. */
+    static String maskName(Texture t) {
+        if (t == null || t instanceof Lazy && ((Lazy) t).asset.startsWith(DMASK)) return null;
+        String a = artOf(t);
+        if (a != null && assetExists(a)) return DMASK + a;
+        return t.resource != 0 ? DMASK + "#" + t.resource : null;
+    }
+
+    private static Bitmap mask(Context c, String name) {
+        String src = name.substring(DMASK.length());
+        Bitmap b = null, a = null;
+        try {
+            if (src.startsWith("#")) {
+                BitmapFactory.Options o = new BitmapFactory.Options();
+                o.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                o.inScaled = false;
+                b = BitmapFactory.decodeResource(c.getResources(), Integer.parseInt(src.substring(1)), o);
+            } else {
+                b = decodeFull(src);
+            }
+            if (b == null) return null;
+            a = b.getConfig() == Bitmap.Config.ALPHA_8 ? b : b.extractAlpha();
+            if (a == null) return null;
+            Bitmap out = Bitmap.createBitmap(a.getWidth(), a.getHeight(), Bitmap.Config.ARGB_8888);
+            android.graphics.Paint p = new android.graphics.Paint();
+            p.setColor(0xFFFFFFFF);
+            new android.graphics.Canvas(out).drawBitmap(a, 0, 0, p);   // an ALPHA_8 bitmap draws in the paint colour
+            return out;
+        } catch (Throwable e) {
+            return null;   // out of memory or unreadable: the caller keeps the plain look
+        } finally {
+            try { if (a != null && a != b) a.recycle(); } catch (Throwable e) { /* ignore */ }
+            try { if (b != null) b.recycle(); } catch (Throwable e) { /* ignore */ }
+        }
+    }
+
     private static Bitmap decodeFull(String name) {
         Context c = appCtx;
         if (c == null) return null;
+        if (name != null && name.startsWith(DMASK)) return mask(c, name);   // v67
         if (name != null && (name.startsWith("pol_") || name.startsWith("wreck_cap_")) && !shipsFile(c, name)) return generated(name);   // v43
         InputStream in = null;
         try {

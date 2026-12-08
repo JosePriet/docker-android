@@ -23,7 +23,7 @@
     .registers 3
 
     .prologue
-    .line 526
+    .line 528
     invoke-static {}, Lfr/testudo/spacecorsair/business/loot/LootRarety;->values()[Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
     move-result-object v0

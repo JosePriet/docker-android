@@ -17,6 +17,8 @@
 # instance fields
 .field additive:Z
 
+.field blend:I
+
 .field private bu0:F
 
 .field private bu1:F
@@ -57,7 +59,7 @@
 
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 70
+    .line 72
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -78,7 +80,7 @@
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->v1:F
 
-    .line 50
+    .line 52
     iput v3, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->bu0:F
 
     iput v3, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->bv0:F
@@ -87,7 +89,7 @@
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->bv1:F
 
-    .line 71
+    .line 73
     return-void
 .end method
 
@@ -101,7 +103,7 @@
 
     const/4 v1, 0x0
 
-    .line 58
+    .line 60
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->u0:F
 
     cmpl-float v0, v0, v1
@@ -131,11 +133,11 @@
 
     move-result-object v0
 
-    .line 66
+    .line 68
     :goto_20
     return-object v0
 
-    .line 59
+    .line 61
     :cond_21
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
@@ -173,7 +175,7 @@
 
     if-eqz v0, :cond_a7
 
-    .line 60
+    .line 62
     :cond_45
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
@@ -190,7 +192,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
-    .line 61
+    .line 63
     :cond_53
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
@@ -222,7 +224,7 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
 
-    .line 62
+    .line 64
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
     const/4 v1, 0x4
@@ -255,12 +257,12 @@
 
     invoke-virtual {v0, v1, v2}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
 
-    .line 63
+    .line 65
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
     invoke-virtual {v0, v3}, Ljava/nio/FloatBuffer;->position(I)Ljava/nio/Buffer;
 
-    .line 64
+    .line 66
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->u0:F
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->bu0:F
@@ -277,7 +279,7 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->bv1:F
 
-    .line 66
+    .line 68
     :cond_a7
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uv:Ljava/nio/FloatBuffer;
 
@@ -287,496 +289,561 @@
 
 # virtual methods
 .method public draw(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/engine/Vector2;FZFFFFZZ)V
-    .registers 18
+    .registers 23
 
     .prologue
-    .line 75
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModFx;->PUMP:Lfr/testudo/spacecorsair/mod/ModFx$Sprite;
+    .line 77
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModFx;->PUMP:Lfr/testudo/spacecorsair/mod/ModFx$Sprite;
 
-    if-ne p0, v0, :cond_8
+    if-ne p0, v4, :cond_8
 
-    .line 76
+    .line 78
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModArt;->pump(Ljavax/microedition/khronos/opengles/GL10;)V
 
-    .line 133
+    .line 147
     :cond_7
     :goto_7
     return-void
 
-    .line 79
-    :cond_8
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
-
-    .line 80
-    if-eqz v1, :cond_7
-
     .line 81
-    instance-of v0, v1, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
-
-    if-eqz v0, :cond_16
-
-    move-object v0, v1
-
-    check-cast v0, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
-
-    invoke-static {p1, v0}, Lfr/testudo/spacecorsair/mod/ModArt;->use(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)V
+    :cond_8
+    iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
     .line 82
-    :cond_16
-    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->additive:Z
-
-    if-eqz v0, :cond_20
-
-    const/16 v0, 0x302
-
-    const/4 v2, 0x1
-
-    invoke-interface {p1, v0, v2}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
+    if-eqz v5, :cond_7
 
     .line 83
-    :cond_20
-    const/16 v0, 0xde1
+    instance-of v4, v5, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
 
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glEnable(I)V
+    if-eqz v4, :cond_16
+
+    move-object v4, v5
+
+    check-cast v4, Lfr/testudo/spacecorsair/mod/ModArt$Lazy;
+
+    invoke-static {p1, v4}, Lfr/testudo/spacecorsair/mod/ModArt;->use(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/mod/ModArt$Lazy;)V
 
     .line 84
-    const/16 v0, 0xde1
+    :cond_16
+    iget-boolean v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->additive:Z
 
-    iget v1, v1, Lfr/testudo/spacecorsair/display/Texture;->name:I
+    if-eqz v4, :cond_20
 
-    invoke-interface {p1, v0, v1}, Ljavax/microedition/khronos/opengles/GL10;->glBindTexture(II)V
+    const/16 v4, 0x302
+
+    const/4 v6, 0x1
+
+    invoke-interface {p1, v4, v6}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
 
     .line 85
-    invoke-interface {p1}, Ljavax/microedition/khronos/opengles/GL10;->glLoadIdentity()V
+    :cond_20
+    const/16 v4, 0xde1
+
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glEnable(I)V
 
     .line 86
-    sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+    const/16 v4, 0xde1
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->config:Lfr/testudo/spacecorsair/game/Config;
+    iget v5, v5, Lfr/testudo/spacecorsair/display/Texture;->name:I
 
-    iget v0, v0, Lfr/testudo/spacecorsair/game/Config;->Zindex:F
-
-    neg-float v1, v0
-
-    if-eqz p9, :cond_137
-
-    const/4 v0, 0x0
-
-    :goto_39
-    sub-float v0, v1, v0
+    invoke-interface {p1, v4, v5}, Ljavax/microedition/khronos/opengles/GL10;->glBindTexture(II)V
 
     .line 87
-    if-eqz p4, :cond_13f
+    invoke-interface {p1}, Ljavax/microedition/khronos/opengles/GL10;->glLoadIdentity()V
 
     .line 88
-    iget v1, p2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+    sget-object v4, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
-    sget v2, Lfr/testudo/spacecorsair/engine/GameRenderer;->screenMidWidthX:I
+    iget-object v4, v4, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->config:Lfr/testudo/spacecorsair/game/Config;
 
-    int-to-float v2, v2
+    iget v4, v4, Lfr/testudo/spacecorsair/game/Config;->Zindex:F
 
-    sub-float/2addr v1, v2
+    neg-float v5, v4
 
-    iget v2, p2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+    if-eqz p9, :cond_156
 
-    sget v3, Lfr/testudo/spacecorsair/engine/GameRenderer;->screenMidWidthY:I
+    const/4 v4, 0x0
 
-    int-to-float v3, v3
+    :goto_39
+    sub-float v4, v5, v4
 
-    sub-float/2addr v2, v3
+    .line 89
+    if-eqz p4, :cond_15e
 
-    invoke-interface {p1, v1, v2, v0}, Ljavax/microedition/khronos/opengles/GL10;->glTranslatef(FFF)V
+    .line 90
+    iget v5, p2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
-    .line 92
-    :goto_4c
-    const v0, 0x8074
+    sget v6, Lfr/testudo/spacecorsair/engine/GameRenderer;->screenMidWidthX:I
 
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glEnableClientState(I)V
+    int-to-float v6, v6
 
-    .line 93
-    const v0, 0x8078
+    sub-float/2addr v5, v6
 
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glEnableClientState(I)V
+    iget v6, p2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sget v7, Lfr/testudo/spacecorsair/engine/GameRenderer;->screenMidWidthY:I
+
+    int-to-float v7, v7
+
+    sub-float/2addr v6, v7
+
+    invoke-interface {p1, v5, v6, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTranslatef(FFF)V
 
     .line 94
-    invoke-interface {p1, p6, p7, p8, p5}, Ljavax/microedition/khronos/opengles/GL10;->glColor4f(FFFF)V
+    :goto_4c
+    const v4, 0x8074
+
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glEnableClientState(I)V
 
     .line 95
-    const/4 v0, 0x3
+    const v4, 0x8078
 
-    const/16 v1, 0x1406
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glEnableClientState(I)V
 
-    const/4 v2, 0x0
+    .line 96
+    move/from16 v0, p6
+
+    move/from16 v1, p7
+
+    move/from16 v2, p8
+
+    move/from16 v3, p5
+
+    invoke-interface {p1, v0, v1, v2, v3}, Ljavax/microedition/khronos/opengles/GL10;->glColor4f(FFFF)V
+
+    .line 97
+    const/4 v4, 0x3
+
+    const/16 v5, 0x1406
+
+    const/4 v6, 0x0
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModFx;->QUAD:Ljava/nio/FloatBuffer;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModFx;->access$200()Ljava/nio/FloatBuffer;
 
-    move-result-object v3
+    move-result-object v7
 
-    invoke-interface {p1, v0, v1, v2, v3}, Ljavax/microedition/khronos/opengles/GL10;->glVertexPointer(IIILjava/nio/Buffer;)V
+    invoke-interface {p1, v4, v5, v6, v7}, Ljavax/microedition/khronos/opengles/GL10;->glVertexPointer(IIILjava/nio/Buffer;)V
 
-    .line 96
-    const/4 v0, 0x2
+    .line 98
+    const/4 v4, 0x2
 
-    const/16 v1, 0x1406
+    const/16 v5, 0x1406
 
-    const/4 v2, 0x0
+    const/4 v6, 0x0
 
     invoke-direct {p0}, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->uvBuf()Ljava/nio/FloatBuffer;
 
-    move-result-object v3
+    move-result-object v7
 
-    invoke-interface {p1, v0, v1, v2, v3}, Ljavax/microedition/khronos/opengles/GL10;->glTexCoordPointer(IIILjava/nio/Buffer;)V
-
-    .line 97
-    iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->repeatT:Z
-
-    .line 98
-    if-eqz v2, :cond_7f
-
-    const/16 v0, 0xde1
-
-    const/16 v1, 0x2803
-
-    const v3, 0x46240400    # 10497.0f
-
-    invoke-interface {p1, v0, v1, v3}, Ljavax/microedition/khronos/opengles/GL10;->glTexParameterf(IIF)V
+    invoke-interface {p1, v4, v5, v6, v7}, Ljavax/microedition/khronos/opengles/GL10;->glTexCoordPointer(IIILjava/nio/Buffer;)V
 
     .line 99
-    :cond_7f
-    const/4 v0, 0x0
-
-    const/4 v1, 0x0
-
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-interface {p1, p3, v0, v1, v3}, Ljavax/microedition/khronos/opengles/GL10;->glRotatef(FFFF)V
+    iget-boolean v7, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->repeatT:Z
 
     .line 100
-    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->w:F
+    if-eqz v7, :cond_87
 
-    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->h:F
+    const/16 v4, 0xde1
 
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/16 v5, 0x2803
 
-    invoke-interface {p1, v0, v1, v3}, Ljavax/microedition/khronos/opengles/GL10;->glScalef(FFF)V
+    const v6, 0x46240400    # 10497.0f
+
+    invoke-interface {p1, v4, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glTexParameterf(IIF)V
 
     .line 101
-    iget-boolean v3, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->flat:Z
-
-    .line 102
-    if-eqz v3, :cond_f3
-
-    .line 104
-    const/16 v0, 0x2300
-
-    const/16 v1, 0x2200
-
-    const v4, 0x47057000    # 34160.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 105
-    const/16 v0, 0x2300
-
-    const v1, 0x8571
-
-    const v4, 0x45f00800    # 7681.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 106
-    const/16 v0, 0x2300
-
-    const v1, 0x8580
-
-    const v4, 0x47057700    # 34167.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 107
-    const/16 v0, 0x2300
-
-    const v1, 0x8590
-
-    const/high16 v4, 0x44400000    # 768.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 108
-    const/16 v0, 0x2300
-
-    const v1, 0x8572
-
-    const/high16 v4, 0x46040000    # 8448.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 109
-    const/16 v0, 0x2300
-
-    const v1, 0x8588
-
-    const v4, 0x45b81000    # 5890.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 110
-    const/16 v0, 0x2300
-
-    const v1, 0x8598
-
-    const v4, 0x44408000    # 770.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 111
-    const/16 v0, 0x2300
-
-    const v1, 0x8589
-
-    const v4, 0x47057700    # 34167.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 112
-    const/16 v0, 0x2300
-
-    const v1, 0x8599
-
-    const v4, 0x44408000    # 770.0f
-
-    invoke-interface {p1, v0, v1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
-
-    .line 114
-    :cond_f3
-    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->edgeA:[F
-
-    .line 115
-    if-eqz v4, :cond_16d
-
-    .line 116
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
-
-    if-nez v0, :cond_105
-
-    const/16 v0, 0x10
-
-    new-array v0, v0, [F
-
-    # invokes: Lfr/testudo/spacecorsair/mod/ModFx;->buf([F)Ljava/nio/FloatBuffer;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFx;->access$100([F)Ljava/nio/FloatBuffer;
-
-    move-result-object v0
-
-    iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
-
-    .line 117
-    :cond_105
-    const/4 v0, 0x0
-
-    move v1, v0
-
-    :goto_107
-    const/4 v0, 0x4
-
-    if-ge v1, v0, :cond_15e
-
-    .line 118
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
-
-    mul-int/lit8 v5, v1, 0x4
-
-    invoke-virtual {v0, v5, p6}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
-
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
-
-    mul-int/lit8 v5, v1, 0x4
-
-    add-int/lit8 v5, v5, 0x1
-
-    invoke-virtual {v0, v5, p7}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
-
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
-
-    mul-int/lit8 v5, v1, 0x4
-
-    add-int/lit8 v5, v5, 0x2
-
-    invoke-virtual {v0, v5, p8}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
-
-    .line 119
-    iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
-
-    mul-int/lit8 v0, v1, 0x4
-
-    add-int/lit8 v6, v0, 0x3
-
-    const/4 v0, 0x2
-
-    if-ge v1, v0, :cond_15a
-
-    const/4 v0, 0x0
-
-    aget v0, v4, v0
-
-    :goto_12f
-    mul-float/2addr v0, p5
-
-    invoke-virtual {v5, v6, v0}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
-
-    .line 117
-    add-int/lit8 v0, v1, 0x1
-
-    move v1, v0
-
-    goto :goto_107
-
-    .line 86
-    :cond_137
-    sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->camera:Lfr/testudo/spacecorsair/engine/Camera;
-
-    iget v0, v0, Lfr/testudo/spacecorsair/engine/Camera;->curZDecal:F
-
-    goto/16 :goto_39
-
-    .line 90
-    :cond_13f
-    iget v1, p2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->camera:Lfr/testudo/spacecorsair/engine/Camera;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/Camera;->centerPosition:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sub-float/2addr v1, v2
-
-    iget v2, p2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    sget-object v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v3, v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->camera:Lfr/testudo/spacecorsair/engine/Camera;
-
-    iget-object v3, v3, Lfr/testudo/spacecorsair/engine/Camera;->centerPosition:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    sub-float/2addr v2, v3
-
-    invoke-interface {p1, v1, v2, v0}, Ljavax/microedition/khronos/opengles/GL10;->glTranslatef(FFF)V
-
-    goto/16 :goto_4c
-
-    .line 119
-    :cond_15a
-    const/4 v0, 0x1
-
-    aget v0, v4, v0
-
-    goto :goto_12f
-
-    .line 121
-    :cond_15e
-    const v0, 0x8076
-
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glEnableClientState(I)V
-
-    .line 122
-    const/4 v0, 0x4
-
-    const/16 v1, 0x1406
+    :cond_87
+    const/4 v4, 0x0
 
     const/4 v5, 0x0
 
-    iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
+    const/high16 v6, 0x3f800000    # 1.0f
 
-    invoke-interface {p1, v0, v1, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glColorPointer(IIILjava/nio/Buffer;)V
+    invoke-interface {p1, p3, v4, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glRotatef(FFFF)V
 
-    .line 124
-    :cond_16d
-    const/4 v0, 0x5
+    .line 102
+    iget v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->w:F
 
-    const/4 v1, 0x0
+    iget v5, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->h:F
 
-    const/4 v5, 0x4
+    const/high16 v6, 0x3f800000    # 1.0f
 
-    invoke-interface {p1, v0, v1, v5}, Ljavax/microedition/khronos/opengles/GL10;->glDrawArrays(III)V
+    invoke-interface {p1, v4, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glScalef(FFF)V
+
+    .line 103
+    iget-boolean v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->flat:Z
+
+    .line 104
+    iget v8, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->blend:I
+
+    .line 105
+    if-eqz v8, :cond_1ec
+
+    .line 109
+    const/4 v4, 0x0
+
+    .line 110
+    const/4 v5, 0x1
+
+    if-ne v8, v5, :cond_179
+
+    const/16 v5, 0x307
+
+    const/16 v6, 0x301
+
+    invoke-interface {p1, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
+
+    move v6, v4
+
+    .line 113
+    :goto_a9
+    if-eqz v6, :cond_10b
+
+    .line 115
+    const/16 v4, 0x2300
+
+    const/16 v5, 0x2200
+
+    const v9, 0x47057000    # 34160.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 116
+    const/16 v4, 0x2300
+
+    const v5, 0x8571
+
+    const v9, 0x45f00800    # 7681.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 117
+    const/16 v4, 0x2300
+
+    const v5, 0x8580
+
+    const v9, 0x47057700    # 34167.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 118
+    const/16 v4, 0x2300
+
+    const v5, 0x8590
+
+    const/high16 v9, 0x44400000    # 768.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 119
+    const/16 v4, 0x2300
+
+    const v5, 0x8572
+
+    const/high16 v9, 0x46040000    # 8448.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 120
+    const/16 v4, 0x2300
+
+    const v5, 0x8588
+
+    const v9, 0x45b81000    # 5890.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 121
+    const/16 v4, 0x2300
+
+    const v5, 0x8598
+
+    const v9, 0x44408000    # 770.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 122
+    const/16 v4, 0x2300
+
+    const v5, 0x8589
+
+    const v9, 0x47057700    # 34167.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 123
+    const/16 v4, 0x2300
+
+    const v5, 0x8599
+
+    const v9, 0x44408000    # 770.0f
+
+    invoke-interface {p1, v4, v5, v9}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
 
     .line 125
-    if-eqz v4, :cond_17b
-
-    const v0, 0x8076
-
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glDisableClientState(I)V
+    :cond_10b
+    iget-object v9, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->edgeA:[F
 
     .line 126
-    :cond_17b
-    if-eqz v3, :cond_186
-
-    const/16 v0, 0x2300
-
-    const/16 v1, 0x2200
-
-    const/high16 v3, 0x46040000    # 8448.0f
-
-    invoke-interface {p1, v0, v1, v3}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+    if-eqz v9, :cond_195
 
     .line 127
-    :cond_186
-    if-eqz v2, :cond_192
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
 
-    const/16 v0, 0xde1
+    if-nez v4, :cond_11d
 
-    const/16 v1, 0x2803
+    const/16 v4, 0x10
 
-    const v2, 0x47012f00    # 33071.0f
+    new-array v4, v4, [F
 
-    invoke-interface {p1, v0, v1, v2}, Ljavax/microedition/khronos/opengles/GL10;->glTexParameterf(IIF)V
+    # invokes: Lfr/testudo/spacecorsair/mod/ModFx;->buf([F)Ljava/nio/FloatBuffer;
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModFx;->access$100([F)Ljava/nio/FloatBuffer;
+
+    move-result-object v4
+
+    iput-object v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
 
     .line 128
-    :cond_192
-    const/high16 v0, 0x3f800000    # 1.0f
+    :cond_11d
+    const/4 v4, 0x0
 
-    const/high16 v1, 0x3f800000    # 1.0f
+    move v5, v4
 
-    const/high16 v2, 0x3f800000    # 1.0f
+    :goto_11f
+    const/4 v4, 0x4
 
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    invoke-interface {p1, v0, v1, v2, v3}, Ljavax/microedition/khronos/opengles/GL10;->glColor4f(FFFF)V
+    if-ge v5, v4, :cond_186
 
     .line 129
-    const v0, 0x8074
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
 
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glDisableClientState(I)V
+    mul-int/lit8 v10, v5, 0x4
+
+    move/from16 v0, p6
+
+    invoke-virtual {v4, v10, v0}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
+
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
+
+    mul-int/lit8 v10, v5, 0x4
+
+    add-int/lit8 v10, v10, 0x1
+
+    move/from16 v0, p7
+
+    invoke-virtual {v4, v10, v0}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
+
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
+
+    mul-int/lit8 v10, v5, 0x4
+
+    add-int/lit8 v10, v10, 0x2
+
+    move/from16 v0, p8
+
+    invoke-virtual {v4, v10, v0}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
 
     .line 130
-    const v0, 0x8078
+    iget-object v10, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
 
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glDisableClientState(I)V
+    mul-int/lit8 v4, v5, 0x4
 
-    .line 131
-    const/16 v0, 0xde1
+    add-int/lit8 v11, v4, 0x3
 
-    invoke-interface {p1, v0}, Ljavax/microedition/khronos/opengles/GL10;->glDisable(I)V
+    const/4 v4, 0x2
+
+    if-ge v5, v4, :cond_182
+
+    const/4 v4, 0x0
+
+    aget v4, v9, v4
+
+    :goto_14d
+    mul-float v4, v4, p5
+
+    invoke-virtual {v10, v11, v4}, Ljava/nio/FloatBuffer;->put(IF)Ljava/nio/FloatBuffer;
+
+    .line 128
+    add-int/lit8 v4, v5, 0x1
+
+    move v5, v4
+
+    goto :goto_11f
+
+    .line 88
+    :cond_156
+    sget-object v4, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v4, v4, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->camera:Lfr/testudo/spacecorsair/engine/Camera;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Camera;->curZDecal:F
+
+    goto/16 :goto_39
+
+    .line 92
+    :cond_15e
+    iget v5, p2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sget-object v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v6, v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->camera:Lfr/testudo/spacecorsair/engine/Camera;
+
+    iget-object v6, v6, Lfr/testudo/spacecorsair/engine/Camera;->centerPosition:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sub-float/2addr v5, v6
+
+    iget v6, p2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sget-object v7, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v7, v7, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->camera:Lfr/testudo/spacecorsair/engine/Camera;
+
+    iget-object v7, v7, Lfr/testudo/spacecorsair/engine/Camera;->centerPosition:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v7, v7, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sub-float/2addr v6, v7
+
+    invoke-interface {p1, v5, v6, v4}, Ljavax/microedition/khronos/opengles/GL10;->glTranslatef(FFF)V
+
+    goto/16 :goto_4c
+
+    .line 111
+    :cond_179
+    const/4 v5, 0x0
+
+    const/16 v6, 0x301
+
+    invoke-interface {p1, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
+
+    move v6, v4
+
+    goto/16 :goto_a9
+
+    .line 130
+    :cond_182
+    const/4 v4, 0x1
+
+    aget v4, v9, v4
+
+    goto :goto_14d
 
     .line 132
-    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->additive:Z
+    :cond_186
+    const v4, 0x8076
 
-    if-eqz v0, :cond_7
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glEnableClientState(I)V
 
-    const/16 v0, 0x302
+    .line 133
+    const/4 v4, 0x4
 
-    const/16 v1, 0x303
+    const/16 v5, 0x1406
 
-    invoke-interface {p1, v0, v1}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
+    const/4 v10, 0x0
+
+    iget-object v11, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->col:Ljava/nio/FloatBuffer;
+
+    invoke-interface {p1, v4, v5, v10, v11}, Ljavax/microedition/khronos/opengles/GL10;->glColorPointer(IIILjava/nio/Buffer;)V
+
+    .line 135
+    :cond_195
+    const/4 v4, 0x5
+
+    const/4 v5, 0x0
+
+    const/4 v10, 0x4
+
+    invoke-interface {p1, v4, v5, v10}, Ljavax/microedition/khronos/opengles/GL10;->glDrawArrays(III)V
+
+    .line 136
+    if-eqz v9, :cond_1a3
+
+    const v4, 0x8076
+
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glDisableClientState(I)V
+
+    .line 137
+    :cond_1a3
+    if-eqz v6, :cond_1ae
+
+    const/16 v4, 0x2300
+
+    const/16 v5, 0x2200
+
+    const/high16 v6, 0x46040000    # 8448.0f
+
+    invoke-interface {p1, v4, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glTexEnvf(IIF)V
+
+    .line 138
+    :cond_1ae
+    if-eqz v8, :cond_1b7
+
+    .line 139
+    const/16 v4, 0x302
+
+    const/16 v5, 0x303
+
+    invoke-interface {p1, v4, v5}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
+
+    .line 141
+    :cond_1b7
+    if-eqz v7, :cond_1c3
+
+    const/16 v4, 0xde1
+
+    const/16 v5, 0x2803
+
+    const v6, 0x47012f00    # 33071.0f
+
+    invoke-interface {p1, v4, v5, v6}, Ljavax/microedition/khronos/opengles/GL10;->glTexParameterf(IIF)V
+
+    .line 142
+    :cond_1c3
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const/high16 v6, 0x3f800000    # 1.0f
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    invoke-interface {p1, v4, v5, v6, v7}, Ljavax/microedition/khronos/opengles/GL10;->glColor4f(FFFF)V
+
+    .line 143
+    const v4, 0x8074
+
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glDisableClientState(I)V
+
+    .line 144
+    const v4, 0x8078
+
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glDisableClientState(I)V
+
+    .line 145
+    const/16 v4, 0xde1
+
+    invoke-interface {p1, v4}, Ljavax/microedition/khronos/opengles/GL10;->glDisable(I)V
+
+    .line 146
+    iget-boolean v4, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->additive:Z
+
+    if-eqz v4, :cond_7
+
+    const/16 v4, 0x302
+
+    const/16 v5, 0x303
+
+    invoke-interface {p1, v4, v5}, Ljavax/microedition/khronos/opengles/GL10;->glBlendFunc(II)V
 
     goto/16 :goto_7
+
+    :cond_1ec
+    move v6, v4
+
+    goto/16 :goto_a9
 .end method
 
 .method fullUV()V
@@ -787,7 +854,7 @@
 
     const/4 v0, 0x0
 
-    .line 53
+    .line 55
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->u0:F
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->v0:F
@@ -796,11 +863,11 @@
 
     iput v1, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->v1:F
 
-    .line 54
+    .line 56
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModFx$Sprite;->repeatT:Z
 
-    .line 55
+    .line 57
     return-void
 .end method
