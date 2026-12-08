@@ -584,18 +584,22 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     if fly hullImperator Imperator imperator; then
       put corsair_ironclad log,god; sleep 5; shot iron_idle
       log "EVIDENCE idle: $(ir | tail -2 | tr '\n' ' ')"
-      for k in 1 2 3 4 5 6 7 8 9 10; do put corsair_volley "14,x,6"; sleep 1.5; shot volley_$k; done
-      log "EVIDENCE armour under fire: $(ir | grep -E 'ironclad p' | tail -6 | tr '\n' ' ')"
       put corsair_spawn defensor,ai; sleep 3; shot spawned
+      put corsair_ironclad log,god,hit; for k in 1 2 3 4 5 6 7 8 9 10; do sleep 1.5; shot hit_$k; done
+      put corsair_ironclad log,god
+      log "EVIDENCE armour under fire: $(ir | grep -E 'test hit player' | tail -10 | tr '\n' ' ')"
+      log "EVIDENCE speed: $(ir | grep -E 'ironclad p' | tail -1)"
       for k in 1 2 3 4 5 6; do sleep 2; shot turrets_$k; done
-      log "EVIDENCE sub-turrets on the enemy: $(ir | grep -E 'ironclad p' | tail -6 | tr '\n' ' ')"
+      log "EVIDENCE sub-turrets on the enemy: $(ir | grep -E 'ironclad p' | tail -2 | tr '\n' ' ')"
       put corsair_ironclad log,god,missile; for k in 1 2 3 4 5 6 7 8; do sleep 2; shot missile_$k; done
       log "EVIDENCE missiles: $(ir | grep -E 'shot down|test missile' | tail -8 | tr '\n' ' ')"
-      put corsair_spawn albatros,ai; sleep 3; put corsair_ironclad log,god,npc; sleep 3; shot npc_ironclad
+      put corsair_spawn albatros,ai; sleep 3; put corsair_ironclad log,god,npc,aggro; sleep 3; shot npc_ironclad
+      put corsair_ironclad log,god,npc,aggro,hit
       a shell input motionevent DOWN 1962 940
       for k in 1 2 3 4 5 6 7 8; do sleep 2; shot npc_fight_$k; done
       a shell input motionevent UP 1962 940
-      log "EVIDENCE npc ironclad: $(ir | grep -E 'test npc|npc ' | tail -8 | tr '\n' ' ')"
+      log "EVIDENCE npc ironclad: $(ir | grep -E 'test npc|test hit npc' | tail -12 | tr '\n' ' ')"
+      log "EVIDENCE npc guns: $(ir | grep -E 'ironclad p' | tail -1)"
       ir > $OUT/ironclad_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/iron_events.txt
       a shell "rm -f $T/corsair_ironclad $T/corsair_spawn $T/corsair_volley"
     fi
