@@ -519,7 +519,7 @@ public final class ModHelion {
                 log("veil armed stage=" + m.stage);
             }
             m.fsMax = ps.shield == null ? 0 : flightPct(m.stage) * ps.shield.capacity;
-            if (m.fs < 0) m.fs = m.fsMax;
+            if (m.fs < 0 || m.fs > m.fsMax) m.fs = m.fsMax;   // first tick, or a smaller shield fitted
             if (m.fs < m.fsMax && m.clock - m.fsHitAt >= refillMs()) m.fs = m.fsMax;   // refills 3 s after its last hit
             if (m.veiled && sp > 0.01f) {   // faster: the same flight, further each frame (world speed is per 10 ms)
                 float b = speedBonus(m.stage) * j / 10f;
