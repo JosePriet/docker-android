@@ -181,6 +181,7 @@ public final class ModCaps {
         ModCcef.tick(ps, j);   // CCEF hunt (owner 2026-11-22)
         ModElite.tick(ps, j);   // v62 elite police / CCEF Sentry abilities
         ModResolute.tick(ps, j);   // v64 Resolute shield emitters (player + police)
+        ModHelion.tick(ps, j);   // v66 Helion cloak (player, Helion NPCs, NPCs losing a veiled target)
         ModIronclad.tick(ps, j);   // v68 Ironclad armour, speed, sub-turrets (player + NPC / police Ironclads)
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures

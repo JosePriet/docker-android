@@ -47,6 +47,10 @@ Two kinds of update:
   `ironclad.gun_share=0.05` (sub-turret share of owner DPS; 0..1), `ironclad.drone_hit=0.34` (0..1), `ironclad.brood_cut=0.75` (0..1),
   `ironclad.range=900` (100..5000), `ironclad.missile_s=1.5` / `ironclad.gun_s=1` (0.1..30), `ironclad.repair_s=10000` /
   `ironclad.repair_m=20000` / `ironclad.repair_l=30000` (repair base by class; 0..1000000), `ironclad.repair_cap=30000`.
+  v66 Helion cloak: `helion.arm_s=1.5` (0-30), `helion.search_s=4` (0-60), `helion.refill_s=3` (0-60), `helion.cloak_s=8` /
+  `helion.visible_s=6` (0.5-120), `helion.spot=500` (0-5000), `helion.big_dr=0.1` (0-0.9), `helion.own_alpha=0.35` (0.05-1),
+  `helion.partner_alpha=0.5` (0-1), `helion.speed_s1=0.05` .. `_s5=0.25` (0-2), `helion.flight_s1=0.1` .. `_s5=0.3` (0-5),
+  `helion.dmg_s1=0.2` .. `_s5=0.35` (0-5).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.

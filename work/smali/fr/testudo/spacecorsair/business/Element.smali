@@ -910,6 +910,15 @@
     .registers 5
 
     .prologue
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModHelion;->passes(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v0
+
+    if-eqz v0, :helion_collide
+
+    return-void
+
+    :helion_collide
     .line 443
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/projectiles/Projectile;
 

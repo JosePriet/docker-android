@@ -35,6 +35,10 @@ public final class ModTune {
         "ironclad.armour", "ironclad.enemy_armour", "ironclad.split", "ironclad.speed", "ironclad.gun_share", "ironclad.drone_hit",
         "ironclad.brood_cut", "ironclad.range", "ironclad.missile_s", "ironclad.gun_s", "ironclad.repair_s", "ironclad.repair_m",
         "ironclad.repair_l", "ironclad.repair_cap",
+        "helion.arm_s", "helion.search_s", "helion.refill_s", "helion.cloak_s", "helion.visible_s", "helion.spot", "helion.big_dr",
+        "helion.own_alpha", "helion.partner_alpha", "helion.speed_s1", "helion.speed_s2", "helion.speed_s3", "helion.speed_s4", "helion.speed_s5",
+        "helion.flight_s1", "helion.flight_s2", "helion.flight_s3", "helion.flight_s4", "helion.flight_s5",
+        "helion.dmg_s1", "helion.dmg_s2", "helion.dmg_s3", "helion.dmg_s4", "helion.dmg_s5",
     };
 
     private static volatile Map<String, Float> vals;
