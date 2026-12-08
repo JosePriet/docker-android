@@ -3,12 +3,12 @@
 .source "ModUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModUi;->wireArrows(Landroid/app/Activity;Landroid/view/ViewGroup;)V
+    value = Lfr/testudo/spacecorsair/mod/ModUi;->ensureBar(Landroid/app/Activity;I)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,14 +18,20 @@
 
 
 # instance fields
-.field final synthetic val$a:Landroid/app/Activity;
+.field final later:Ljava/lang/Runnable;
 
-.field final synthetic val$step:I
+.field seen:J
+
+.field final synthetic val$activity:Landroid/app/Activity;
+
+.field final synthetic val$lbar:Landroid/view/View;
+
+.field final synthetic val$lroot:Landroid/view/ViewGroup;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;I)V
-    .registers 3
+.method constructor <init>(Landroid/app/Activity;Landroid/view/View;Landroid/view/ViewGroup;)V
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -33,95 +39,114 @@
     .end annotation
 
     .prologue
-    .line 341
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$a:Landroid/app/Activity;
+    .line 241
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$activity:Landroid/app/Activity;
 
-    iput p2, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$step:I
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lbar:Landroid/view/View;
+
+    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lroot:Landroid/view/ViewGroup;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 245
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModUi$11$1;
+
+    invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModUi$11$1;-><init>(Lfr/testudo/spacecorsair/mod/ModUi$11;)V
+
+    iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->later:Ljava/lang/Runnable;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
+.method public onGlobalLayout()V
     .registers 5
 
     .prologue
-    .line 344
-    const/4 v1, 0x0
+    .line 248
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$activity:Landroid/app/Activity;
 
-    .line 345
-    :try_start_1
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$a:Landroid/app/Activity;
+    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
 
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    move-result v0
 
-    move-result-object v0
+    if-nez v0, :cond_10
 
-    :goto_7
-    if-eqz v0, :cond_16
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lbar:Landroid/view/View;
 
-    if-nez v1, :cond_16
-
-    const-string v1, "shipsPager"
-
-    # invokes: Lfr/testudo/spacecorsair/mod/ModUi;->hasField(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUi;->access$800(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/reflect/Field;
-
-    move-result-object v1
-
-    invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
+    invoke-virtual {v0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
 
-    goto :goto_7
+    if-nez v0, :cond_1a
 
-    .line 346
-    :cond_16
-    if-nez v1, :cond_19
+    .line 249
+    :cond_10
+    :try_start_10
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lroot:Landroid/view/ViewGroup;
 
-    .line 353
-    :cond_18
-    :goto_18
+    invoke-virtual {v0}, Landroid/view/ViewGroup;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeGlobalOnLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+    :try_end_19
+    .catch Ljava/lang/Throwable; {:try_start_10 .. :try_end_19} :catch_43
+
+    .line 255
+    :goto_19
     return-void
 
-    .line 347
-    :cond_19
-    const/4 v0, 0x1
+    .line 252
+    :cond_1a
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lroot:Landroid/view/ViewGroup;
 
-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->later:Ljava/lang/Runnable;
 
-    .line 348
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$a:Landroid/app/Activity;
+    invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    .line 253
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lroot:Landroid/view/ViewGroup;
 
-    move-result-object v0
+    iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->seen:J
 
-    check-cast v0, Landroid/support/v4/view/ViewPager;
+    invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModScroll;->screenChanged(Landroid/view/View;J)Z
 
-    .line 349
-    if-eqz v0, :cond_18
+    move-result v0
 
-    invoke-virtual {v0}, Landroid/support/v4/view/ViewPager;->getCurrentItem()I
+    if-eqz v0, :cond_39
 
-    move-result v1
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lroot:Landroid/view/ViewGroup;
 
-    iget v2, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$step:I
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModScroll;->screenKey(Landroid/view/View;)J
 
-    add-int/2addr v1, v2
+    move-result-wide v0
 
-    invoke-virtual {v0, v1}, Landroid/support/v4/view/ViewPager;->setCurrentItem(I)V
-    :try_end_31
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_31} :catch_32
+    iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->seen:J
 
-    goto :goto_18
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$activity:Landroid/app/Activity;
 
-    .line 350
-    :catch_32
+    # invokes: Lfr/testudo/spacecorsair/mod/ModUi;->update(Landroid/app/Activity;)V
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUi;->access$400(Landroid/app/Activity;)V
+
+    goto :goto_19
+
+    .line 254
+    :cond_39
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->val$lroot:Landroid/view/ViewGroup;
+
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUi$11;->later:Ljava/lang/Runnable;
+
+    const-wide/16 v2, 0x12c
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/view/ViewGroup;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto :goto_19
+
+    .line 249
+    :catch_43
     move-exception v0
 
-    goto :goto_18
+    goto :goto_19
 .end method

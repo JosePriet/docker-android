@@ -234,6 +234,13 @@ public class ModBoss extends MissionListener {
         return l instanceof ModBoss ? (ModBoss) l : null;
     }
 
+    /** v68: one of the Empress's brood (Kre'tari brood drones for the Ironclad sub-turrets). */
+    static boolean isBrood(Element e) {
+        if (e == null) return false;
+        ModBoss m = engine();
+        return m != null && m.brood.contains(e);
+    }
+
     /** Boss kind for the boss (or one of its illusions), else -1. */
     static int kindOf(Element e) {
         if (e == null) return -1;
