@@ -37,5 +37,6 @@ for k, v in json.load(open(S + '/i18n/gpt/v59b_skills_es.json', encoding='utf-8'
 for k, v in json.load(open(S + '/i18n/gpt/v62_elite_es.json', encoding='utf-8')).items(): d[k] = v   # v62 elite police / CCEF banners (Claude ES 2026-12-02)
 for k, v in json.load(open(S + '/i18n/gpt/v64_resolute_es.json', encoding='utf-8')).items(): d[k] = v   # v64 Resolute emitters (Claude ES 2026-12-03)
 for k, v in json.load(open(S + '/i18n/gpt/v63_reaver_es.json', encoding='utf-8')).items(): d[k] = v   # Reaver blood drain hull line (Claude ES 2026-12-03)
+for k, v in json.load(open(S + '/i18n/gpt/v66_helion_es.json', encoding='utf-8')).items(): d[k] = v   # v66 Helion veil / cloak hull lines (Claude ES 2026-12-07)
 json.dump(d, open(S + '/i18n/lang/es_full.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 print('entries', len(d))

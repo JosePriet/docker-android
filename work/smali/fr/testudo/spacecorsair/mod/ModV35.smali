@@ -325,7 +325,7 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModV35;->AI_T0:J
 
-    .line 881
+    .line 882
     new-array v0, v7, [[Ljava/lang/Object;
 
     const/16 v1, 0x11
@@ -338,7 +338,7 @@
 
     const/4 v2, 0x4
 
-    .line 882
+    .line 883
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -429,7 +429,7 @@
 
     const v3, 0xdbba0
 
-    .line 884
+    .line 885
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
@@ -452,7 +452,7 @@
 
     aput-object v2, v1, v4
 
-    .line 885
+    .line 886
     invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -541,7 +541,7 @@
 
     const v3, 0x124f80
 
-    .line 887
+    .line 888
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
@@ -566,7 +566,7 @@
 
     const/4 v2, 0x6
 
-    .line 888
+    .line 889
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
@@ -655,7 +655,7 @@
 
     const v3, 0x1e8480
 
-    .line 890
+    .line 891
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
@@ -672,7 +672,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModV35;->FINALE:[[Ljava/lang/Object;
 
-    .line 900
+    .line 901
     new-array v0, v8, [F
 
     fill-array-data v0, :array_1fa
@@ -1069,28 +1069,35 @@
     const/4 v1, 0x1
 
     .line 799
-    invoke-static {p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModCcef;->ai(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;J)Z
+    invoke-static {p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModHelion;->search(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;J)Z
 
     move-result v0
 
     if-eqz v0, :cond_d
 
-    .line 850
+    .line 851
     :cond_c
     :goto_c
     return-void
 
-    .line 801
+    .line 800
     :cond_d
-    :try_start_d
-    iget-object v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->attackTarget:Lfr/testudo/spacecorsair/business/Element;
+    invoke-static {p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModCcef;->ai(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;J)Z
+
+    move-result v0
+
+    if-nez v0, :cond_c
 
     .line 802
+    :try_start_13
+    iget-object v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->attackTarget:Lfr/testudo/spacecorsair/business/Element;
+
+    .line 803
     sget-object v5, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v7, v5, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 803
+    .line 804
     if-eqz v0, :cond_c
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
@@ -1119,7 +1126,7 @@
 
     if-nez v0, :cond_c
 
-    .line 804
+    .line 805
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModV35;->ai:Ljava/util/WeakHashMap;
 
     invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1128,7 +1135,7 @@
 
     check-cast v0, [F
 
-    .line 805
+    .line 806
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
@@ -1137,10 +1144,10 @@
 
     sub-long/2addr v8, v10
 
-    .line 806
-    if-nez v0, :cond_55
-
     .line 807
+    if-nez v0, :cond_5b
+
+    .line 808
     const/4 v0, 0x3
 
     new-array v0, v0, [F
@@ -1163,15 +1170,15 @@
 
     aput v6, v0, v5
 
-    .line 808
+    .line 809
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModV35;->ai:Ljava/util/WeakHashMap;
 
     invoke-virtual {v5, p0, v0}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    :cond_55
+    :cond_5b
     move-object v6, v0
 
-    .line 810
+    .line 811
     const/4 v0, 0x2
 
     aget v0, v6, v0
@@ -1180,31 +1187,31 @@
 
     cmp-long v0, v8, v10
 
-    if-ltz v0, :cond_9a
+    if-ltz v0, :cond_a0
 
-    .line 811
+    .line 812
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModBoss;->isBoss(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    if-nez v0, :cond_6a
+    if-nez v0, :cond_70
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModBoss;->kindOf(Lfr/testudo/spacecorsair/business/Element;)I
 
     move-result v0
 
-    if-ltz v0, :cond_10e
+    if-ltz v0, :cond_114
 
-    :cond_6a
+    :cond_70
     move v5, v1
 
-    .line 812
-    :goto_6b
+    .line 813
+    :goto_71
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->maxLife:F
 
     cmpl-float v0, v0, v3
 
-    if-lez v0, :cond_111
+    if-lez v0, :cond_117
 
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->life:F
 
@@ -1212,8 +1219,8 @@
 
     div-float/2addr v0, v10
 
-    .line 813
-    :goto_76
+    .line 814
+    :goto_7c
     const/4 v10, 0x1
 
     const/4 v11, 0x1
@@ -1230,7 +1237,7 @@
 
     aput v0, v6, v10
 
-    .line 814
+    .line 815
     const/4 v0, 0x2
 
     const-wide/16 v10, 0x1f4
@@ -1241,7 +1248,7 @@
 
     aput v5, v6, v0
 
-    .line 815
+    .line 816
     const/4 v0, 0x0
 
     aget v5, v6, v0
@@ -1252,24 +1259,24 @@
 
     cmpl-float v0, v0, v4
 
-    if-nez v0, :cond_114
+    if-nez v0, :cond_11a
 
     const v0, 0x3fcccccd    # 1.6f
 
-    :goto_97
+    :goto_9d
     mul-float/2addr v0, v5
 
     iput v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->desengagementDistance:F
 
-    .line 817
-    :cond_9a
+    .line 818
+    :cond_a0
     const/4 v0, 0x1
 
     aget v0, v6, v0
 
     float-to-int v5, v0
 
-    .line 818
+    .line 819
     iget-object v0, v7, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v0, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -1290,7 +1297,7 @@
 
     sub-float v7, v0, v7
 
-    .line 819
+    .line 820
     mul-float v0, v6, v6
 
     mul-float v8, v7, v7
@@ -1305,12 +1312,12 @@
 
     double-to-float v8, v8
 
-    .line 822
+    .line 823
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->maxLife:F
 
     cmpl-float v0, v0, v3
 
-    if-lez v0, :cond_c9
+    if-lez v0, :cond_cf
 
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->life:F
 
@@ -1320,24 +1327,24 @@
 
     move v4, v0
 
-    .line 823
-    :cond_c9
-    if-ne v5, v12, :cond_d2
+    .line 824
+    :cond_cf
+    if-ne v5, v12, :cond_d8
 
     const v0, 0x3e99999a    # 0.3f
 
     cmpg-float v0, v4, v0
 
-    if-ltz v0, :cond_123
+    if-ltz v0, :cond_129
 
-    :cond_d2
+    :cond_d8
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModView;->outside(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_123
+    if-eqz v0, :cond_129
 
-    .line 824
+    .line 825
     float-to-double v4, v7
 
     float-to-double v6, v6
@@ -1360,7 +1367,7 @@
 
     move-result v0
 
-    .line 825
+    .line 826
     iget v4, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->spin:F
 
     sub-float/2addr v0, v4
@@ -1369,7 +1376,7 @@
 
     move-result v0
 
-    .line 826
+    .line 827
     invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
     move-result v4
@@ -1378,12 +1385,12 @@
 
     cmpg-float v4, v4, v5
 
-    if-gez v4, :cond_116
+    if-gez v4, :cond_11c
 
-    :goto_fb
+    :goto_101
     iput v3, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->spinSpeed:F
 
-    .line 827
+    .line 828
     invoke-static {v0}, Ljava/lang/Math;->abs(F)F
 
     move-result v0
@@ -1392,68 +1399,68 @@
 
     cmpg-float v0, v0, v3
 
-    if-gez v0, :cond_121
+    if-gez v0, :cond_127
 
-    :goto_107
+    :goto_10d
     iput-boolean v1, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->isPousee:Z
 
     goto/16 :goto_c
 
-    .line 847
-    :catch_10b
+    .line 848
+    :catch_111
     move-exception v0
 
     goto/16 :goto_c
 
-    :cond_10e
+    :cond_114
     move v5, v2
 
-    .line 811
-    goto/16 :goto_6b
-
-    :cond_111
-    move v0, v4
-
     .line 812
-    goto/16 :goto_76
+    goto/16 :goto_71
 
-    :cond_114
+    :cond_117
     move v0, v4
 
-    .line 815
-    goto :goto_97
+    .line 813
+    goto/16 :goto_7c
 
-    .line 826
-    :cond_116
+    :cond_11a
+    move v0, v4
+
+    .line 816
+    goto :goto_9d
+
+    .line 827
+    :cond_11c
     cmpl-float v3, v0, v3
 
-    if-lez v3, :cond_11d
+    if-lez v3, :cond_123
 
     iget v3, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->maxTurnFactor:F
 
-    goto :goto_fb
+    goto :goto_101
 
-    :cond_11d
+    :cond_123
     iget v3, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->maxTurnFactor:F
 
     neg-float v3, v3
 
-    goto :goto_fb
+    goto :goto_101
 
-    :cond_121
+    :cond_127
     move v1, v2
 
-    .line 827
-    goto :goto_107
-
-    .line 830
-    :cond_123
-    if-eqz v5, :cond_c
+    .line 828
+    goto :goto_10d
 
     .line 831
-    if-ne v5, v1, :cond_132
+    :cond_129
+    if-eqz v5, :cond_c
 
     .line 832
+    if-ne v5, v1, :cond_138
+
+    .line 833
     const/high16 v0, 0x435c0000    # 220.0f
 
     cmpl-float v0, v8, v0
@@ -1466,8 +1473,8 @@
 
     goto/16 :goto_c
 
-    .line 835
-    :cond_132
+    .line 836
+    :cond_138
     const/high16 v0, 0x43960000    # 300.0f
 
     iget v9, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->distanceShoot:F
@@ -1492,15 +1499,15 @@
 
     move-result v0
 
-    .line 836
-    if-eq v5, v12, :cond_150
+    .line 837
+    if-eq v5, v12, :cond_156
 
     cmpg-float v0, v8, v0
 
-    if-gez v0, :cond_1bc
+    if-gez v0, :cond_1c2
 
-    .line 838
-    :cond_150
+    .line 839
+    :cond_156
     neg-float v0, v7
 
     float-to-double v10, v0
@@ -1527,7 +1534,7 @@
 
     move-result v0
 
-    .line 840
+    .line 841
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModView;->radius()F
 
     move-result v6
@@ -1538,28 +1545,28 @@
 
     cmpl-float v6, v8, v6
 
-    if-lez v6, :cond_189
+    if-lez v6, :cond_18f
 
-    if-ne v5, v12, :cond_179
+    if-ne v5, v12, :cond_17f
 
     const v5, 0x3e99999a    # 0.3f
 
     cmpg-float v4, v4, v5
 
-    if-ltz v4, :cond_189
+    if-ltz v4, :cond_18f
 
-    :cond_179
+    :cond_17f
     invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
 
     move-result v4
 
     rem-int/lit8 v4, v4, 0x2
 
-    if-nez v4, :cond_1ac
+    if-nez v4, :cond_1b2
 
     const/16 v4, 0x5a
 
-    :goto_183
+    :goto_189
     int-to-float v4, v4
 
     add-float/2addr v0, v4
@@ -1568,8 +1575,8 @@
 
     move-result v0
 
-    .line 841
-    :cond_189
+    .line 842
+    :cond_18f
     iget v4, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->spin:F
 
     sub-float/2addr v0, v4
@@ -1578,7 +1585,7 @@
 
     move-result v4
 
-    .line 842
+    .line 843
     invoke-static {v4}, Ljava/lang/Math;->abs(F)F
 
     move-result v0
@@ -1587,14 +1594,14 @@
 
     cmpg-float v0, v0, v5
 
-    if-gez v0, :cond_1af
+    if-gez v0, :cond_1b5
 
     move v0, v3
 
-    :goto_19b
+    :goto_1a1
     iput v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->spinSpeed:F
 
-    .line 843
+    .line 844
     invoke-static {v4}, Ljava/lang/Math;->abs(F)F
 
     move-result v0
@@ -1603,58 +1610,58 @@
 
     cmpg-float v0, v0, v3
 
-    if-gez v0, :cond_1ba
+    if-gez v0, :cond_1c0
 
     move v0, v1
 
-    :goto_1a8
+    :goto_1ae
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->isPousee:Z
 
     goto/16 :goto_c
 
-    .line 840
-    :cond_1ac
+    .line 841
+    :cond_1b2
     const/16 v4, -0x5a
 
-    goto :goto_183
+    goto :goto_189
 
-    .line 842
-    :cond_1af
+    .line 843
+    :cond_1b5
     cmpl-float v0, v4, v3
 
-    if-lez v0, :cond_1b6
+    if-lez v0, :cond_1bc
 
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->maxTurnFactor:F
 
-    goto :goto_19b
+    goto :goto_1a1
 
-    :cond_1b6
+    :cond_1bc
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->maxTurnFactor:F
 
     neg-float v0, v0
 
-    goto :goto_19b
+    goto :goto_1a1
 
-    :cond_1ba
+    :cond_1c0
     move v0, v2
 
-    .line 843
-    goto :goto_1a8
-
     .line 844
-    :cond_1bc
+    goto :goto_1ae
+
+    .line 845
+    :cond_1c2
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->distanceShoot:F
 
     cmpg-float v0, v8, v0
 
     if-gez v0, :cond_c
 
-    .line 845
+    .line 846
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->isPousee:Z
-    :try_end_1c5
-    .catch Ljava/lang/Throwable; {:try_start_d .. :try_end_1c5} :catch_10b
+    :try_end_1cb
+    .catch Ljava/lang/Throwable; {:try_start_13 .. :try_end_1cb} :catch_111
 
     goto/16 :goto_c
 .end method
@@ -3156,7 +3163,7 @@
     .registers 5
 
     .prologue
-    .line 863
+    .line 864
     if-eqz p2, :cond_15
 
     :try_start_2
@@ -3180,16 +3187,16 @@
 
     if-gtz v0, :cond_16
 
-    .line 871
+    .line 872
     :cond_15
     :goto_15
     return p1
 
-    .line 864
+    .line 865
     :cond_16
     check-cast p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
-    .line 865
+    .line 866
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->elite:Z
 
     if-nez v0, :cond_15
@@ -3230,12 +3237,12 @@
 
     if-nez v0, :cond_15
 
-    .line 866
+    .line 867
     iget-object v0, p2, Lfr/testudo/spacecorsair/business/projectiles/Projectile;->sender:Lfr/testudo/spacecorsair/business/Element;
 
     check-cast v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 867
+    .line 868
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV34;->factionOf(Lfr/testudo/spacecorsair/business/Element;)Ljava/lang/String;
 
     move-result-object v1
@@ -3244,12 +3251,12 @@
 
     move-result-object v0
 
-    .line 868
+    .line 869
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModV35;->wheel(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
-    .line 869
+    .line 870
     neg-int v0, v0
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV35;->ttkFactor(I)F
@@ -3262,7 +3269,7 @@
 
     goto :goto_15
 
-    .line 870
+    .line 871
     :catch_57
     move-exception v0
 
@@ -3531,7 +3538,7 @@
     .registers 2
 
     .prologue
-    .line 895
+    .line 896
     const/4 v0, 0x4
 
     if-lt p0, v0, :cond_9
@@ -3707,7 +3714,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 909
+    .line 910
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModV35;->GEAR_MIN:[F
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModV35;->GEAR_MIN:[F
@@ -3726,7 +3733,7 @@
 
     aget v0, v0, v1
 
-    .line 910
+    .line 911
     const/16 v1, 0x28
 
     invoke-static {v1, p1}, Ljava/lang/Math;->min(II)I
@@ -3737,7 +3744,7 @@
 
     move-result v1
 
-    .line 911
+    .line 912
     const/16 v2, 0x64
 
     const/high16 v3, 0x42700000    # 60.0f
@@ -4279,7 +4286,7 @@
     .registers 3
 
     .prologue
-    .line 904
+    .line 905
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV34;->bounty(I)F
 
     move-result v0
@@ -4419,14 +4426,14 @@
     .prologue
     const/high16 v2, 0x40400000    # 3.0f
 
-    .line 947
+    .line 948
     if-gtz p0, :cond_5
 
-    .line 949
+    .line 950
     :goto_4
     return p0
 
-    .line 948
+    .line 949
     :cond_5
     int-to-float v0, p0
 
@@ -4440,7 +4447,7 @@
 
     move-result v0
 
-    .line 949
+    .line 950
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModV34;->bounty(I)F
 
     move-result v1
@@ -4460,12 +4467,12 @@
     .registers 3
 
     .prologue
-    .line 954
+    .line 955
     if-eqz p0, :cond_5
 
     const/high16 v0, 0x41000000    # 8.0f
 
-    .line 955
+    .line 956
     :goto_4
     return v0
 
@@ -4640,10 +4647,10 @@
     .prologue
     const/high16 v2, 0x43b40000    # 360.0f
 
-    .line 854
+    .line 855
     rem-float v0, p0, v2
 
-    .line 855
+    .line 856
     const/high16 v1, 0x43340000    # 180.0f
 
     cmpl-float v1, v0, v1
@@ -4652,7 +4659,7 @@
 
     sub-float/2addr v0, v2
 
-    .line 856
+    .line 857
     :cond_b
     const/high16 v1, -0x3ccc0000    # -180.0f
 
@@ -4662,7 +4669,7 @@
 
     add-float/2addr v0, v2
 
-    .line 857
+    .line 858
     :cond_12
     return v0
 .end method
@@ -5659,21 +5666,21 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 918
+    .line 919
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModV35;->priced:Z
 
     if-eqz v0, :cond_6
 
-    .line 939
+    .line 940
     :cond_5
     :goto_5
     return-void
 
-    .line 919
+    .line 920
     :cond_6
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModV35;->priced:Z
 
-    .line 921
+    .line 922
     :try_start_8
     const-class v0, Lfr/testudo/spacecorsair/business/economy/Price;
 
@@ -5683,7 +5690,7 @@
 
     move-result-object v1
 
-    .line 922
+    .line 923
     const-class v0, Lfr/testudo/spacecorsair/business/economy/Price;
 
     const-string v2, "max"
@@ -5692,17 +5699,17 @@
 
     move-result-object v2
 
-    .line 923
+    .line 924
     const/4 v0, 0x1
 
     invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 924
+    .line 925
     const/4 v0, 0x1
 
     invoke-virtual {v2, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 925
+    .line 926
     invoke-static {}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->values()[Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v3
@@ -5716,17 +5723,17 @@
 
     aget-object v5, v3, v0
 
-    .line 926
+    .line 927
     invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
     move-result-object v6
 
-    .line 927
+    .line 928
     invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getObjectPrice()Lfr/testudo/spacecorsair/business/economy/Price;
 
     move-result-object v7
 
-    .line 928
+    .line 929
     if-eqz v6, :cond_42
 
     if-eqz v7, :cond_42
@@ -5743,14 +5750,14 @@
 
     if-eqz v8, :cond_45
 
-    .line 925
+    .line 926
     :cond_42
     :goto_42
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_26
 
-    .line 929
+    .line 930
     :cond_45
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModWeapons;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
@@ -5770,7 +5777,7 @@
 
     if-nez v8, :cond_42
 
-    .line 930
+    .line 931
     invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
     move-result-object v8
@@ -5787,7 +5794,7 @@
 
     if-le v8, v9, :cond_42
 
-    .line 931
+    .line 932
     invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
     move-result-object v5
@@ -5806,13 +5813,13 @@
 
     move-result v5
 
-    .line 932
+    .line 933
     invoke-virtual {v1, v7, v5}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
-    .line 933
+    .line 934
     invoke-virtual {v2, v7, v5}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
-    .line 934
+    .line 935
     int-to-float v5, v5
 
     iput v5, v7, Lfr/testudo/spacecorsair/business/economy/Price;->current:F
@@ -5821,7 +5828,7 @@
 
     goto :goto_42
 
-    .line 936
+    .line 937
     :catch_83
     move-exception v0
 

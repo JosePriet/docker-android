@@ -71,7 +71,7 @@ public final class ModAlerts {
             Element e = els.get(i);
             if (!(e instanceof Ennemis) || e.removed || e.life <= 0) continue;
             Ennemis en = (Ennemis) e;
-            if (en.attackTarget == ps && en.position.distance(ps.position) < 2600) {
+            if (en.attackTarget == ps && en.position.distance(ps.position) < 2600 && !ModHelion.hidden(en)) {   // v66: a veiled Helion ship is not shown
                 near++;
                 if (!Mod.isDrone(en)) top = Math.max(top, en.level);
                 engaged.put(en, Boolean.TRUE);
@@ -86,7 +86,7 @@ public final class ModAlerts {
             if (e == null || e.removed || e.life <= 0) { drop.add(e); continue; }
             if (e.attackTarget != ps) {
                 drop.add(e);
-                if (now - lastDisengage > 4000 && e.position.distance(ps.position) < 4000) {
+                if (now - lastDisengage > 4000 && e.position.distance(ps.position) < 4000 && !ModHelion.searching(e)) {   // v66: lost you, not disengaging
                     lastDisengage = now;
                     ModSound.play("disengage", 0.6f, 1.0f, 1500);
                     Mod.floatText(e, ModLang.tr("DISENGAGING"), 0.7f, 0.85f, 1.0f);
