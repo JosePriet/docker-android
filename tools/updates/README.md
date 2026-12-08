@@ -46,6 +46,10 @@ Two kinds of update:
   `helion.visible_s=6` (0.5-120), `helion.spot=500` (0-5000), `helion.big_dr=0.1` (0-0.9), `helion.own_alpha=0.35` (0.05-1),
   `helion.partner_alpha=0.5` (0-1), `helion.speed_s1=0.05` .. `_s5=0.25` (0-2), `helion.flight_s1=0.1` .. `_s5=0.3` (0-5),
   `helion.dmg_s1=0.2` .. `_s5=0.35` (0-5).
+  v67 Kre'tari dimension shift: `dimension.fill_s=40` (1..600), `dimension.hit_add=0.01` (0..1), `dimension.dur_s=15` (1..120),
+  `dimension.cut_pct=0.05` (0.005..1), `dimension.cut_s=1` (0..60), `dimension.combat_s=3.5` (0.5..20), `dimension.speed=0.35` (0..3),
+  `dimension.shield_regen=0.75` (0..5), `dimension.dmg=0.3` (0..3), `dimension.taken=0.35` (0..0.95), `dimension.brood_at=0.5` (0..1),
+  `dimension.brood_regen=0.5` (0..1).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.

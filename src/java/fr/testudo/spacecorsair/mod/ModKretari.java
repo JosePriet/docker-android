@@ -179,7 +179,7 @@ public final class ModKretari {
         if (g.removed || g.life <= 0 || g.maxLife <= 0) return;
         float m = mult(stacks(s, s.clock), stackCut());
         if (g.life < g.maxLife && m > 0) {
-            float add = Math.min(g.maxLife - g.life, regen(g.maxLife, regenPct(), m, j));
+            float add = Math.min(g.maxLife - g.life, regen(g.maxLife, regenPct() * ModDimension.regenMult(g), m, j));   // v67: half while shifted
             g.life += add;
             s.healAcc += add;
             g.lifeInPourc = 100f * g.life / g.maxLife;

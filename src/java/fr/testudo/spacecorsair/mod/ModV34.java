@@ -636,7 +636,7 @@ public class ModV34 {
     private static Sh charge(Element e, long now) {
         Sh h = bigShield.get(e);
         if (h == null) return null;
-        if (h.last > 0 && now > h.last) h.cur = Math.min(h.cap, h.cur + regen(h.rate, (now - h.last) / 1000f, now - h.hit));
+        if (h.last > 0 && now > h.last) h.cur = Math.min(h.cap, h.cur + regen(h.rate * ModDimension.shieldMult(e), (now - h.last) / 1000f, now - h.hit));   // v67: shifted Kre'tari +75%
         h.last = now;
         return h;
     }

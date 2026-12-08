@@ -1909,11 +1909,11 @@
 
     cmpg-float v0, v0, v3
 
-    if-gez v0, :cond_76
+    if-gez v0, :cond_7b
 
     cmpl-float v0, v2, v8
 
-    if-lez v0, :cond_76
+    if-lez v0, :cond_7b
 
     .line 182
     iget v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->maxLife:F
@@ -1927,6 +1927,12 @@
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModKretari;->regenPct()F
 
     move-result v4
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDimension;->regenMult(Lfr/testudo/spacecorsair/business/Element;)F
+
+    move-result v5
+
+    mul-float/2addr v4, v5
 
     invoke-static {v3, v4, v2, p1, p2}, Lfr/testudo/spacecorsair/mod/ModKretari;->regen(FFFJ)F
 
@@ -1966,7 +1972,7 @@
     .line 186
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->lifeBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
-    if-eqz v0, :cond_76
+    if-eqz v0, :cond_7b
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->lifeBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
@@ -1975,7 +1981,7 @@
     invoke-virtual {v0, v3}, Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;->setValue(F)V
 
     .line 188
-    :cond_76
+    :cond_7b
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
@@ -1985,7 +1991,7 @@
 
     cmp-long v0, v4, v6
 
-    if-ltz v0, :cond_142
+    if-ltz v0, :cond_147
 
     const-string v0, "corsair_kregen"
 
@@ -1994,7 +2000,7 @@
     move-result-object v0
 
     .line 190
-    :goto_86
+    :goto_8b
     if-eqz v0, :cond_10
 
     .line 191
@@ -2010,7 +2016,7 @@
     iget-object v3, v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
     .line 193
-    if-eqz v3, :cond_a6
+    if-eqz v3, :cond_ab
 
     const-string v4, "god"
 
@@ -2018,7 +2024,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_a6
+    if-eqz v4, :cond_ab
 
     const/4 v4, 0x1
 
@@ -2028,20 +2034,20 @@
 
     cmpg-float v4, v4, v9
 
-    if-gez v4, :cond_a6
+    if-gez v4, :cond_ab
 
     iput v9, v3, Lfr/testudo/spacecorsair/business/player/PlayerShip;->life:F
 
     .line 194
-    :cond_a6
+    :cond_ab
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v4
 
     .line 195
-    if-eqz v3, :cond_ca
+    if-eqz v3, :cond_cf
 
-    if-eqz v4, :cond_ca
+    if-eqz v4, :cond_cf
 
     const-string v5, "near"
 
@@ -2049,7 +2055,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_ca
+    if-eqz v0, :cond_cf
 
     iget-object v0, v4, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->anchor:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -2070,7 +2076,7 @@
     invoke-virtual {v0, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
     .line 196
-    :cond_ca
+    :cond_cf
     const-string v0, "CorsairMod"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2195,8 +2201,8 @@
     goto/16 :goto_10
 
     .line 189
-    :cond_142
+    :cond_147
     const/4 v0, 0x0
 
-    goto/16 :goto_86
+    goto/16 :goto_8b
 .end method
