@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-dron2, stage: DRON }
+          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-dron3, stage: DRON }
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
