@@ -215,6 +215,10 @@ public class ModUi {
                     refit.setText(ModLang.tr("Refit"));
                     refit.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModRefitScreen.show(activity); } });
                     bar.addView(refit, bl);
+                    Button armour = button(activity, "armour");   // v68: Ironclad armour repair (shown only when armour is missing)
+                    armour.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModIronclad.repairAsk(activity); } });
+                    armour.setVisibility(View.GONE);
+                    bar.addView(armour, bl);
                 }
                 if (activity.getClass().getName().contains("StationActivity")) {
                     Button lan = button(activity, "lan");   // v49 LAN co-op
@@ -293,6 +297,12 @@ public class ModUi {
             if (sort != null) { Integer m = sorts.get(k); setText(sort, ModLang.tr("Sort: ") + ModLang.re(SORT_NAMES[m == null ? 0 : m])); }
             Button junk = (Button) bar.findViewWithTag("junk");
             if (junk != null) setVis(junk, "SELL".equals(k) ? View.VISIBLE : View.GONE);
+            Button armour = (Button) bar.findViewWithTag("armour");
+            if (armour != null) {   // v68: Ironclad armour repair price
+                String al = ModIronclad.repairLabel();
+                setVis(armour, al == null ? View.GONE : View.VISIBLE);
+                if (al != null) setText(armour, al);
+            }
             Button inbox = (Button) bar.findViewWithTag("inbox");
             if (inbox != null) { int u = ModQol.unread(); setText(inbox, u > 0 ? ModLang.tr("Inbox (") + u + ")" : ModLang.tr("Inbox")); inbox.setTextColor(u > 0 ? 0xFF41FF16 : Color.WHITE); }
         } catch (Exception e) {
@@ -409,6 +419,14 @@ public class ModUi {
             }
             c = c.getSuperclass();
         }
+    }
+
+    /** v68: after an armour repair, the toolbar label and the station's credit line. */
+    static void refreshBar(Activity a) {
+        try {
+            if (a instanceof fr.testudo.spacecorsair.activity.StationActivity) ((fr.testudo.spacecorsair.activity.StationActivity) a).updateTexts();
+        } catch (Throwable t) { /* credits shown on the next update */ }
+        update(a);
     }
 
     private static void setVis(View v, int vis) { if (v.getVisibility() != vis) v.setVisibility(vis); }

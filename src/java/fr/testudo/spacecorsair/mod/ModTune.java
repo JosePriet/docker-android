@@ -32,6 +32,9 @@ public final class ModTune {
         "resolute.cd_s", "resolute.police_cd_s", "resolute.big_cut", "resolute.police_dr", "resolute.police_cap",
         "reaver.combat_s", "reaver.ramp_s", "reaver.drain_lo", "reaver.drain_hi", "reaver.bonus_lo", "reaver.bonus_hi", "reaver.floor",
         "reaver.heal_cap", "reaver.enemy_mult", "reaver.steal_s1", "reaver.steal_s2", "reaver.steal_s3", "reaver.steal_s4", "reaver.steal_s5",
+        "ironclad.armour", "ironclad.enemy_armour", "ironclad.split", "ironclad.speed", "ironclad.gun_share", "ironclad.drone_hit",
+        "ironclad.brood_cut", "ironclad.range", "ironclad.missile_s", "ironclad.gun_s", "ironclad.repair_s", "ironclad.repair_m",
+        "ironclad.repair_l", "ironclad.repair_cap",
     };
 
     private static volatile Map<String, Float> vals;

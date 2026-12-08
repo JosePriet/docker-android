@@ -114,6 +114,7 @@ public final class ModLive {
             try {
                 over(e);
                 ModReaver.over(e);   // owner 2026-12-02: enemy Reaver veins, plates off hulls a Reaver hit
+                ModIronclad.overEnemy(e);   // v68: NPC Ironclad sub-turrets, armour plates breaking off
                 ModPolice.lights(e);   // v42: police light bar
                 ModStationGuns.draw(e);   // v44: station turrets on the POI art
             } catch (Throwable t) {
@@ -614,6 +615,7 @@ public final class ModLive {
             out = ModResolute.capPlayer(target, out, p);   // v64: police Resolute fire-back at most 40% of the player's hull
             ModKretari.onHit(target, p, out);   // owner 2026-12-02: fire hits on the hull (after the shield) scorch the Brood-Mother
             ModReaver.onHit(target, p, pre, out);   // owner 2026-12-02: Reaver lifesteal, combat state, plate stripping
+            ModIronclad.playerHit(target, p);   // v68: the ship the player fights (police / faction ships join the sub-turrets' targets)
             onHit(target);
             if (target.isPlayer && p != null) {
                 PlayerShip ps = (PlayerShip) target;

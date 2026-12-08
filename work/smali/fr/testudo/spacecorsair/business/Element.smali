@@ -1069,6 +1069,10 @@
 
     move-result p1
 
+    invoke-static {p0, p1, p2, p3}, Lfr/testudo/spacecorsair/mod/ModIronclad;->damage(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+
+    move-result p1
+
     invoke-static {p0, p1, p2, p3}, Lfr/testudo/spacecorsair/mod/ModScars;->damage(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
     const/4 v2, 0x0
