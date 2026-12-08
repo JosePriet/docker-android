@@ -35,7 +35,7 @@ def down(m, size):
     return np.asarray(im.resize(size, Image.BOX)).astype(float) / 65535
 
 
-wing = load('monolith_stage5_wingL')
+wing = load('monolith_stage4_wingL')   # v69: the old s5 parts are now stage 4
 PIV = (323.7, 299.1)
 
 # ------------------------------------------------------------------ plasma flipbook (preview plasma(), g = 1)
@@ -149,9 +149,9 @@ def aura_atlas(spr, name, wing_open=False):
         save_mask(m, 'mfx_mono_aura_%s_%s' % (name, kind))
     print('aura', name)
 
-aura_atlas(load('monolith_stage5_hull'), 'hull')
+aura_atlas(load('monolith_stage4_hull'), 'hull')
 aura_atlas(wing, 'wing', True)
-aura_atlas(load('monolith_stage4'), 's4')
+aura_atlas(load('monolith_stage5'), 's5')   # v69: new mechanical-phoenix s5 (single sprite)
 
 java = '''package fr.testudo.spacecorsair.mod;
 

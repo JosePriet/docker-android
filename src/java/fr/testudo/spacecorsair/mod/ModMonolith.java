@@ -22,11 +22,23 @@ import fr.testudo.spacecorsair.engine.Vector2;
  * thin glow strips; src/genmono41.py bakes them with the preview's own formulas (34 streaks per wing as an 18-frame
  * flipbook with its fading trail; the aura's glow, rim and noisy flame shell per speed level and noise phase) and this
  * class draws those masks in the preview's colours. Hit reactions (flare, ripple, heavy pulse, agitation, lean) stay.
+ * v69 (owner 2026-12-08, Hull Redo Review note "spartan-monolith"): the old s5 becomes s4 and a new mechanical-phoenix s5
+ * comes in. The wing parts, plasma and aura now belong to s4 (monolith_stage4_hull / _wingL / _wingR), at full strength
+ * with the wings opening fully (owner: "allow the wings on s4 to open entirely, dont dim down the effect"). s5 is a single
+ * sprite with its own baked aura (mfx_mono_aura_s5, src/genmono41.py), drawn stronger (S5_STR, S5_REACH), plus the burn
+ * aura (ModMonoBurn). The colour/heat speed is the ship's own speed: the top-speed calibration ignores the booster and its
+ * coast-down (BOOST_TAIL_MS), and full colour is reached at FULL_AT of that top speed.
  */
 public final class ModMonolith {
     private ModMonolith() {}
 
     static final float MAX_ANG = 80, X_OPEN = 0.6f, HOLD_MS = 2500;
+    /** v69: calibration waits this long after the booster stops; full colour at this share of the own top speed. */
+    static final long BOOST_TAIL_MS = 2500;
+    static final float FULL_AT = 0.9f;
+    /** v69: s5 aura strength and reach over s4 (owner: "strengthens its flames"). */
+    static final float S5_STR = 1.35f, S5_REACH = 1.12f;
+    private static long boostT = -1;          // last time the booster was on (-1 never)
 
     private static int stage;                 // 0 = not a Monolith s4/s5
     private static long lastT;
@@ -64,9 +76,14 @@ public final class ModMonolith {
         return stage != 0;
     }
 
-    /** s5 hull without the painted closed wings (ModV35.playerArt), when the parts ship. */
+    /** s4 hull without the painted closed wings (ModV35.playerArt), when the parts ship (v69: the old s5 parts). */
     static boolean useParts(String art, int s) {
-        return "monolith".equals(art) && s == 5 && ModV35.art("monolith_stage5_hull") && ModV35.art("monolith_stage5_wingL") && ModV35.art("monolith_stage5_wingR");
+        return "monolith".equals(art) && s == 4 && ModV35.art("monolith_stage4_hull") && ModV35.art("monolith_stage4_wingL") && ModV35.art("monolith_stage4_wingR");
+    }
+
+    /** Effect strength: s4 full (owner: no dimming), s5 stronger. */
+    static float strength(int s) {
+        return s == 5 ? S5_STR : 1.0f;
     }
 
     // ------------------------------------------------------------------ state
@@ -74,13 +91,16 @@ public final class ModMonolith {
         float dt = lastT == 0 ? 0.016f : Math.max(0, Math.min(0.1f, (t - lastT) / 1000f));
         lastT = t;
         float spd = (float) Math.sqrt(ps.speed.x * ps.speed.x + ps.speed.y * ps.speed.y);
-        // top speed: decays slowly only while cruising (parked time must not shrink it), never below half the session best
-        if (!ps.isBoosterEnabled) {
+        // top speed: decays slowly only while cruising (parked time must not shrink it), never below half the session best.
+        // v69 (owner: colour follows the ship's own speed, not speed + booster): no calibration while boosting or while
+        // the boosted speed coasts down, so the booster cannot inflate the top speed the colour is measured against.
+        if (ps.isBoosterEnabled) boostT = t;
+        if (!ps.isBoosterEnabled && (boostT < 0 || t - boostT >= BOOST_TAIL_MS || t < boostT)) {
             if (spd > 0.5f * vmax) vmax *= 1 - 0.02f * dt;
             vmax = Math.max(Math.max(vmax, spd), 0.5f * vbest);
             vbest = Math.max(vbest, spd);
         }
-        float v = Math.min(1, spd / Math.max(vmax, 1e-3f));
+        float v = Math.min(1, spd / Math.max(FULL_AT * vmax, 1e-3f));
         if (t - histT >= 100) {
             histT = t;
             histPos = (histPos + 1) % hist.length;
@@ -97,7 +117,7 @@ public final class ModMonolith {
         }
         peak = stoppedSince >= 0 && t - stoppedSince >= HOLD_MS ? 0 : Math.max(peak, held);
         float kf = dt * 12;
-        if (stage == 5) {
+        if (useParts("monolith", stage)) {
             float target = MAX_ANG * (float) Math.pow(Math.min(peak / X_OPEN, 1), 0.7);
             vel += (target - ang) * 0.18f * kf * kf;
             vel *= (float) Math.pow(0.72, kf);
@@ -185,11 +205,10 @@ public final class ModMonolith {
 
     // ------------------------------------------------------------------ v42: police Monolith (owner 23:13: keep or adapt effects)
     private static final float[] P_EDGE = {0.16f, 0.30f, 1.0f}, P_CORE = {0.92f, 0.96f, 1.0f};   // police white/blue aura
-    private static final Vector2 pa = new Vector2(), pb = new Vector2();
 
     /**
-     * The s5 aura (same baked masks as the player's) around a police Monolith NPC, in police white/blue: hull shell plus
-     * both wing shells at the closed pose (the police hull is the single s5 sprite). World coordinates, its own phase.
+     * The s5 aura (same baked mask as the player's) around a police Monolith NPC, in police white/blue. World coordinates,
+     * its own phase. v69: police fly the new single-sprite s5, so the aura is the s5 shell alone (no wing shells).
      */
     static void policeAura(Element e, float size) {
         if (e == null || size <= 0) return;
@@ -204,13 +223,7 @@ public final class ModMonolith {
             float breathe = 1 + 0.02f * (float) Math.sin(2 * Math.PI * (t % 6500) / 6500.0);
             float sz = size * (1 + 2 * ModMonoFx.A_PAD) * breathe;
             float lv = 0.45f, al = 0.8f;
-            aura("mfx_mono_aura_hull", e.position.x, e.position.y, sz, e.spin, false, lv, al);
-            for (int w = 0; w < 2; w++) {
-                boolean left = w == 0;
-                wingPt(left, 512, 512, 0, pa);
-                ModFx.local(e.position, e.spin, pa.x, pa.y, pb);
-                aura("mfx_mono_aura_wing", pb.x, pb.y, sz, e.spin, !left, lv, al);
-            }
+            aura("mfx_mono_aura_s5", e.position.x, e.position.y, sz, e.spin, false, lv, al);
         } catch (Throwable th) {
             // no aura
         } finally {
@@ -236,7 +249,7 @@ public final class ModMonolith {
             if (hd == null || hd.dimensions == null) return;
             D = hd.dimensions.x;
             boolean parts = useParts("monolith", stage);
-            float str = stage == 5 ? 1.0f : 0.5f;
+            float str = strength(stage);
             float wdeg = parts ? ang + 3.0f * (float) Math.sin(2 * Math.PI * flapT / 1.8) * Math.min(ang / MAX_ANG, 1) : 0;
             ModFx.relative = true;
             try {
@@ -249,7 +262,7 @@ public final class ModMonolith {
                     ramp(AURA_EDGE, vc, edge);
                     float breathe = 1 + 0.02f * (float) Math.sin(2 * Math.PI * (t % 6500) / 6500.0);
                     float al = str * (1 + heavyPulse(t)) * (0.4f + 0.6f * sh);
-                    float sz = D * (1 + 2 * ModMonoFx.A_PAD) * breathe * (1 + 0.06f * Math.min(agit, 1.5f));
+                    float sz = D * (1 + 2 * ModMonoFx.A_PAD) * breathe * (1 + 0.06f * Math.min(agit, 1.5f)) * (stage == 5 ? S5_REACH : 1);
                     float lv = Math.min(1, held + 0.25f * Math.min(agit, 1.5f));
                     leanOffset(ps, t, c);
                     Vector2 sc = GameRenderer.screenCenter;
@@ -262,7 +275,7 @@ public final class ModMonolith {
                             aura("mfx_mono_aura_wing", b.x + c.x, b.y + c.y, sz, ps.spin + (left ? wdeg : -wdeg), !left, lv, al * JOINT_TONE);
                         }
                     } else {
-                        aura(stage == 5 ? "mfx_mono_aura_hull" : "mfx_mono_aura_s4", sc.x + c.x, sc.y + c.y, sz, ps.spin, false, lv, al);
+                        aura(stage == 5 ? "mfx_mono_aura_s5" : "mfx_mono_aura_hull", sc.x + c.x, sc.y + c.y, sz, ps.spin, false, lv, al);
                     }
                 }
                 if (!parts) return;
@@ -270,7 +283,7 @@ public final class ModMonolith {
                 // wings under the hull, heated with the plates, lights on
                 for (int w = 0; w < 2; w++) {
                     boolean left = w == 0;
-                    String n = left ? "monolith_stage5_wingL" : "monolith_stage5_wingR";
+                    String n = left ? "monolith_stage4_wingL" : "monolith_stage4_wingR";
                     wingPt(left, 512, 512, wdeg, a);
                     toScreen(ps, a, b);
                     float rot = ps.spin + (left ? wdeg : -wdeg);
@@ -438,11 +451,11 @@ public final class ModMonolith {
             D = hd.dimensions.x;
             long t = System.currentTimeMillis();
             boolean parts = useParts("monolith", stage);
-            float str = stage == 5 ? 1.0f : 0.5f;
+            float str = strength(stage);
             Vector2 sc = GameRenderer.screenCenter;
             ModFx.relative = true;
             try {
-                String hot = parts ? "monolith_stage5_hull_hot" : stage == 4 ? "monolith_stage4_hot" : null;
+                String hot = parts ? "monolith_stage4_hull_hot" : null;   // v69: the new s5 has no baked heat layer
                 if (hot != null && heat > 0.02f) ModFx.sprR(hot, sc.x, sc.y, D, D, ps.spin, 1, 1, 1, heat * str, false);
                 if (parts) {
                     float wdeg = ang + 3.0f * (float) Math.sin(2 * Math.PI * flapT / 1.8) * Math.min(ang / MAX_ANG, 1);
@@ -453,7 +466,7 @@ public final class ModMonolith {
                 float v = held + 0.3f * Math.min(agit, 1.5f);
                 ramp(AURA_CORE, v, core);
                 ramp(AURA_EDGE, v, edge);
-                float[] o = parts || stage == 5 ? ModMonoData.HULL : ModMonoData.S4;
+                float[] o = ModMonoData.HULL;   // v69: the s4 parts hull; the new s5 keeps the same silhouette and pads
                 hits(ps, t, o, str);
             } finally {
                 ModFx.relative = false;

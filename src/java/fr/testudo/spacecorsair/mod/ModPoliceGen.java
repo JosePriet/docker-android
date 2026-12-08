@@ -58,6 +58,16 @@ public final class ModPoliceGen {
         return false;
     }
 
+    /** v69: hulls whose top owner-kept refit stage is below 5 (Citadel: only s2 is kept, 2026-12-08 hull review). */
+    static final String[][] TOP_STAGE = {{"spartan_capital_1", "_stage2"}};
+
+    /** Refit-stage suffix the police copy of art is made from ("" = the base hull). */
+    static String topStage(String art) {
+        if (stage5(art)) return "_stage5";
+        for (String[] t : TOP_STAGE) if (t[0].equals(art)) return t[1];
+        return "";
+    }
+
     /** "pol_<art>[<comp>]" -> {art, comp} (comp "" for the hull), or null. pol_wreck_cap_* -> {"wreck_cap_*", "#wreck"}. */
     static String[] split(String pol) {
         if (pol == null || !pol.startsWith("pol_")) return null;
@@ -80,7 +90,8 @@ public final class ModPoliceGen {
         int f = factionOf(s[0]);
         if (f < 0) return null;
         if ("_glow_e".equals(s[1]) && f == KRETARI) return null;   // the High Council shows no engines
-        String src = stage5(s[0]) && shipped.contains(s[0] + "_stage5") ? s[0] + "_stage5" : s[0];
+        String top = topStage(s[0]);
+        String src = top.length() > 0 && shipped.contains(s[0] + top) ? s[0] + top : s[0];
         return shipped.contains(src + s[1]) ? src + s[1] : null;
     }
 
@@ -118,7 +129,8 @@ public final class ModPoliceGen {
         }
         int f = factionOf(s[0]);
         if (f < 0) return null;
-        String src = stage5(s[0]) && ld.load(s[0] + "_stage5") != null ? s[0] + "_stage5" : s[0];
+        String top = topStage(s[0]);
+        String src = top.length() > 0 && ld.load(s[0] + top) != null ? s[0] + top : s[0];
         Img im = ld.load(src + s[1]);
         if (im == null) return null;
         boolean council = f == KRETARI;

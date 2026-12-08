@@ -5072,7 +5072,7 @@
 
     if-eqz v1, :cond_43
 
-    const-string v1, "monolith_stage5_hull"
+    const-string v1, "monolith_stage4_hull"
 
     goto :goto_20
 

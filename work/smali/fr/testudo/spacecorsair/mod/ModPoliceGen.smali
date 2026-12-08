@@ -55,6 +55,8 @@
 
 .field static final STAGE5:[Ljava/lang/String;
 
+.field static final TOP_STAGE:[[Ljava/lang/String;
+
 .field static final VARN:I = 0x3
 
 .field static final VIOLET:[F
@@ -224,185 +226,202 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->COMPS:[Ljava/lang/String;
 
-    .line 251
+    .line 62
+    new-array v0, v5, [[Ljava/lang/String;
+
+    new-array v1, v6, [Ljava/lang/String;
+
+    const-string v2, "spartan_capital_1"
+
+    aput-object v2, v1, v4
+
+    const-string v2, "_stage2"
+
+    aput-object v2, v1, v5
+
+    aput-object v1, v0, v4
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->TOP_STAGE:[[Ljava/lang/String;
+
+    .line 263
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_de
+    fill-array-data v0, :array_ee
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->COUNCIL:[F
 
-    .line 252
+    .line 264
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_e8
+    fill-array-data v0, :array_f8
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->SILVER:[F
 
-    .line 281
+    .line 293
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_f2
+    fill-array-data v0, :array_102
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->LIGHT_RED:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_fc
+    fill-array-data v0, :array_10c
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->LIGHT_BLUE:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_106
+    fill-array-data v0, :array_116
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->ENGINE:[F
 
-    .line 282
+    .line 294
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_110
+    fill-array-data v0, :array_120
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->COUNCIL_RAW:[F
 
-    .line 307
+    .line 319
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_11a
+    fill-array-data v0, :array_12a
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->GOLD:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_124
+    fill-array-data v0, :array_134
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->BLOOD:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_12e
+    fill-array-data v0, :array_13e
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->LGOLD:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_138
+    fill-array-data v0, :array_148
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->VIOLET:[F
 
-    .line 308
+    .line 320
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_142
+    fill-array-data v0, :array_152
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->MGREEN:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_14c
+    fill-array-data v0, :array_15c
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->CAMO:[F
 
     new-array v0, v3, [F
 
-    fill-array-data v0, :array_156
+    fill-array-data v0, :array_166
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->DARKSPOT:[F
 
     return-void
 
-    .line 251
+    .line 263
     nop
 
-    :array_de
+    :array_ee
     .array-data 4
         0x3f241a42
         0x3e906907
         0x3f800000    # 1.0f
     .end array-data
 
-    .line 252
-    :array_e8
+    .line 264
+    :array_f8
     .array-data 4
         0x3f75c28f    # 0.96f
         0x3f7ae148    # 0.98f
         0x3f800000    # 1.0f
     .end array-data
 
-    .line 281
-    :array_f2
+    .line 293
+    :array_102
     .array-data 4
         0x3f800000    # 1.0f
         0x3df5c28f    # 0.12f
         0x3dcccccd    # 0.1f
     .end array-data
 
-    :array_fc
+    :array_10c
     .array-data 4
         0x3e19999a    # 0.15f
         0x3ed70a3d    # 0.42f
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_106
+    :array_116
     .array-data 4
         0x3f0ccccd    # 0.55f
         0x3f47ae14    # 0.78f
         0x3f800000    # 1.0f
     .end array-data
 
-    .line 282
-    :array_110
+    .line 294
+    :array_120
     .array-data 4
         0x3f000000    # 0.5f
         0x3e6147ae    # 0.22f
         0x3f47ae14    # 0.78f
     .end array-data
 
-    .line 307
-    :array_11a
+    .line 319
+    :array_12a
     .array-data 4
         0x435e0000    # 222.0f
         0x43320000    # 178.0f
         0x428c0000    # 70.0f
     .end array-data
 
-    :array_124
+    :array_134
     .array-data 4
         0x43160000    # 150.0f
         0x41000000    # 8.0f
         0x41800000    # 16.0f
     .end array-data
 
-    :array_12e
+    :array_13e
     .array-data 4
         0x437f0000    # 255.0f
         0x43640000    # 228.0f
         0x43160000    # 150.0f
     .end array-data
 
-    :array_138
+    :array_148
     .array-data 4
         0x428c0000    # 70.0f
         0x41f00000    # 30.0f
         0x42dc0000    # 110.0f
     .end array-data
 
-    .line 308
-    :array_142
+    .line 320
+    :array_152
     .array-data 4
         0x42800000    # 64.0f
         0x42b40000    # 90.0f
         0x42400000    # 48.0f
     .end array-data
 
-    :array_14c
+    :array_15c
     .array-data 4
         0x41900000    # 18.0f
         0x41a00000    # 20.0f
         0x41800000    # 16.0f
     .end array-data
 
-    :array_156
+    :array_166
     .array-data 4
         0x42080000    # 34.0f
         0x41d00000    # 26.0f
@@ -424,7 +443,7 @@
     .registers 28
 
     .prologue
-    .line 311
+    .line 323
     move-object/from16 v0, p1
 
     iget v9, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->w:I
@@ -439,7 +458,7 @@
 
     array-length v11, v2
 
-    .line 312
+    .line 324
     invoke-static {v9, v10}, Ljava/lang/Math;->max(II)I
 
     move-result v2
@@ -450,7 +469,7 @@
 
     div-float v7, v2, v3
 
-    .line 313
+    .line 325
     new-array v12, v11, [F
 
     new-array v13, v11, [F
@@ -463,14 +482,14 @@
 
     move-object/from16 v16, v0
 
-    .line 314
+    .line 326
     new-array v2, v11, [F
 
     new-array v3, v11, [F
 
     new-array v4, v11, [F
 
-    .line 315
+    .line 327
     const/4 v5, 0x0
 
     move v6, v5
@@ -478,7 +497,7 @@
     :goto_2a
     if-ge v6, v11, :cond_a9
 
-    .line 316
+    .line 328
     move-object/from16 v0, p1
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
@@ -491,7 +510,7 @@
 
     aget v8, v8, v6
 
-    .line 317
+    .line 329
     shr-int/lit8 v17, v5, 0x10
 
     move/from16 v0, v17
@@ -536,7 +555,7 @@
 
     aput v17, v14, v6
 
-    .line 318
+    .line 330
     const v17, 0x3e991687    # 0.299f
 
     aget v18, v12, v6
@@ -561,7 +580,7 @@
 
     aput v17, v15, v6
 
-    .line 319
+    .line 331
     move-object/from16 v0, p1
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->opaque:Z
@@ -584,7 +603,7 @@
     :goto_8e
     aput v5, v16, v6
 
-    .line 320
+    .line 332
     shr-int/lit8 v5, v8, 0x10
 
     and-int/lit16 v5, v5, 0xff
@@ -607,28 +626,28 @@
 
     aput v5, v4, v6
 
-    .line 315
+    .line 327
     add-int/lit8 v5, v6, 0x1
 
     move v6, v5
 
     goto :goto_2a
 
-    .line 319
+    .line 331
     :cond_a7
     const/4 v5, 0x0
 
     goto :goto_8e
 
-    .line 322
+    .line 334
     :cond_a9
     packed-switch p0, :pswitch_data_4a0
 
-    .line 399
+    .line 411
     :cond_ac
     new-array v6, v11, [I
 
-    .line 400
+    .line 412
     const/4 v5, 0x0
 
     :goto_af
@@ -678,21 +697,21 @@
 
     goto :goto_af
 
-    .line 324
+    .line 336
     :pswitch_d8
     const/4 v5, 0x0
 
     :goto_d9
     if-ge v5, v11, :cond_ac
 
-    .line 325
+    .line 337
     aget v6, v12, v5
 
     aget v7, v13, v5
 
     aget v8, v14, v5
 
-    .line 326
+    .line 338
     invoke-static {v7, v8}, Ljava/lang/Math;->max(FF)F
 
     move-result v17
@@ -713,7 +732,7 @@
 
     move-result v18
 
-    .line 327
+    .line 339
     sub-float v18, v17, v18
 
     const/high16 v19, 0x3f800000    # 1.0f
@@ -728,7 +747,7 @@
 
     div-float v18, v18, v19
 
-    .line 328
+    .line 340
     cmpl-float v19, v6, v7
 
     if-lez v19, :cond_158
@@ -763,7 +782,7 @@
 
     const/4 v6, 0x1
 
-    .line 329
+    .line 341
     :goto_123
     if-eqz v6, :cond_15a
 
@@ -789,7 +808,7 @@
 
     mul-float/2addr v7, v6
 
-    .line 330
+    .line 342
     :goto_13c
     const/4 v6, 0x0
 
@@ -815,25 +834,25 @@
 
     invoke-static/range {v2 .. v8}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->mix([F[F[FI[FFF)V
 
-    .line 324
+    .line 336
     :cond_155
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_d9
 
-    .line 328
+    .line 340
     :cond_158
     const/4 v6, 0x0
 
     goto :goto_123
 
-    .line 329
+    .line 341
     :cond_15a
     const/4 v7, 0x0
 
     goto :goto_13c
 
-    .line 334
+    .line 346
     :pswitch_15c
     const/high16 v5, 0x41200000    # 10.0f
 
@@ -845,7 +864,7 @@
 
     move-result-object v7
 
-    .line 335
+    .line 347
     const/4 v5, 0x0
 
     move v6, v5
@@ -853,14 +872,14 @@
     :goto_167
     if-ge v6, v11, :cond_ac
 
-    .line 336
+    .line 348
     aget v5, v12, v6
 
     aget v8, v13, v6
 
     aget v17, v14, v6
 
-    .line 337
+    .line 349
     move/from16 v0, v17
 
     invoke-static {v8, v0}, Ljava/lang/Math;->max(FF)F
@@ -885,7 +904,7 @@
 
     move-result v19
 
-    .line 338
+    .line 350
     sub-float v19, v18, v19
 
     const/high16 v20, 0x3f800000    # 1.0f
@@ -900,7 +919,7 @@
 
     div-float v18, v19, v18
 
-    .line 339
+    .line 351
     const v19, 0x3e3851ec    # 0.18f
 
     const v20, 0x3ea3d70a    # 0.32f
@@ -937,7 +956,7 @@
 
     mul-float v5, v5, v18
 
-    .line 340
+    .line 352
     const/4 v8, 0x0
 
     const/high16 v17, 0x3f800000    # 1.0f
@@ -958,7 +977,7 @@
 
     move-result v8
 
-    .line 341
+    .line 353
     const v17, 0x3df5c28f    # 0.12f
 
     const v18, 0x3faccccd    # 1.35f
@@ -991,7 +1010,7 @@
 
     add-float v18, v18, v19
 
-    .line 342
+    .line 354
     sget-object v19, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->BLOOD:[F
 
     const/16 v20, 0x0
@@ -1020,7 +1039,7 @@
 
     aput v19, v2, v6
 
-    .line 343
+    .line 355
     sget-object v19, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->BLOOD:[F
 
     const/16 v20, 0x1
@@ -1049,7 +1068,7 @@
 
     aput v19, v3, v6
 
-    .line 344
+    .line 356
     sget-object v19, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->BLOOD:[F
 
     const/16 v20, 0x2
@@ -1078,7 +1097,7 @@
 
     aput v5, v4, v6
 
-    .line 345
+    .line 357
     aget v5, v16, v6
 
     const/16 v17, 0x0
@@ -1093,7 +1112,7 @@
 
     mul-float v5, v5, v17
 
-    .line 346
+    .line 358
     :goto_257
     const/16 v17, 0x0
 
@@ -1101,7 +1120,7 @@
 
     if-lez v17, :cond_2b7
 
-    .line 347
+    .line 359
     const v17, 0x3f19999a    # 0.6f
 
     const v18, 0x3f19999a    # 0.6f
@@ -1110,7 +1129,7 @@
 
     add-float v8, v8, v17
 
-    .line 348
+    .line 360
     aget v17, v2, v6
 
     const/high16 v18, 0x3f800000    # 1.0f
@@ -1137,7 +1156,7 @@
 
     aput v17, v2, v6
 
-    .line 349
+    .line 361
     aget v17, v3, v6
 
     const/high16 v18, 0x3f800000    # 1.0f
@@ -1164,7 +1183,7 @@
 
     aput v17, v3, v6
 
-    .line 350
+    .line 362
     aget v17, v4, v6
 
     const/high16 v18, 0x3f800000    # 1.0f
@@ -1191,7 +1210,7 @@
 
     aput v5, v4, v6
 
-    .line 335
+    .line 347
     :cond_2b7
     add-int/lit8 v5, v6, 0x1
 
@@ -1199,20 +1218,20 @@
 
     goto/16 :goto_167
 
-    .line 345
+    .line 357
     :cond_2bc
     const/4 v5, 0x0
 
     goto :goto_257
 
-    .line 356
+    .line 368
     :pswitch_2be
     const/4 v5, 0x0
 
     :goto_2bf
     if-ge v5, v11, :cond_ac
 
-    .line 357
+    .line 369
     aget v6, v12, v5
 
     aget v7, v13, v5
@@ -1227,7 +1246,7 @@
 
     move-result v6
 
-    .line 358
+    .line 370
     const/high16 v7, 0x3f800000    # 1.0f
 
     const/high16 v8, 0x43160000    # 150.0f
@@ -1246,7 +1265,7 @@
 
     move-result v6
 
-    .line 359
+    .line 371
     const v7, 0x3e99999a    # 0.3f
 
     aget v8, v15, v5
@@ -1261,7 +1280,7 @@
 
     mul-float/2addr v7, v8
 
-    .line 360
+    .line 372
     aget v8, v12, v5
 
     mul-float/2addr v8, v6
@@ -1282,7 +1301,7 @@
 
     aput v8, v2, v5
 
-    .line 361
+    .line 373
     aget v8, v13, v5
 
     mul-float/2addr v8, v6
@@ -1303,7 +1322,7 @@
 
     aput v8, v3, v5
 
-    .line 362
+    .line 374
     aget v8, v14, v5
 
     mul-float/2addr v6, v8
@@ -1324,12 +1343,12 @@
 
     aput v6, v4, v5
 
-    .line 356
+    .line 368
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_2bf
 
-    .line 366
+    .line 378
     :pswitch_329
     const v5, 0x3f333333    # 0.7f
 
@@ -1341,13 +1360,13 @@
 
     move-result v6
 
-    .line 367
+    .line 379
     const/4 v5, 0x0
 
     :goto_335
     if-ge v5, v11, :cond_ac
 
-    .line 368
+    .line 380
     aget v7, v12, v5
 
     aget v8, v13, v5
@@ -1380,7 +1399,7 @@
 
     move-result v8
 
-    .line 369
+    .line 381
     sub-float v8, v7, v8
 
     const/high16 v16, 0x3f800000    # 1.0f
@@ -1403,7 +1422,7 @@
 
     move-result v7
 
-    .line 370
+    .line 382
     const/high16 v8, 0x437f0000    # 255.0f
 
     aget v16, v15, v5
@@ -1440,7 +1459,7 @@
 
     add-float v16, v16, v17
 
-    .line 371
+    .line 383
     aget v17, v15, v5
 
     const/high16 v18, 0x41900000    # 18.0f
@@ -1465,7 +1484,7 @@
 
     mul-float v7, v7, v17
 
-    .line 372
+    .line 384
     mul-float/2addr v8, v7
 
     const/high16 v17, 0x3f800000    # 1.0f
@@ -1482,12 +1501,12 @@
 
     aput v7, v2, v5
 
-    .line 367
+    .line 379
     add-int/lit8 v5, v5, 0x1
 
     goto/16 :goto_335
 
-    .line 377
+    .line 389
     :pswitch_3bc
     const v5, 0x3cf5c28f    # 0.03f
 
@@ -1509,20 +1528,20 @@
 
     move-result v13
 
-    .line 378
+    .line 390
     move-object/from16 v0, p3
 
     invoke-static {v9, v10, v0}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->camo(IILjava/lang/String;)[F
 
     move-result-object v14
 
-    .line 379
+    .line 391
     const/4 v5, 0x0
 
     :goto_3d8
     if-ge v5, v11, :cond_ac
 
-    .line 380
+    .line 392
     const/4 v6, 0x0
 
     const/high16 v7, 0x3f800000    # 1.0f
@@ -1549,7 +1568,7 @@
 
     move-result v6
 
-    .line 381
+    .line 393
     const v7, 0x3dcccccd    # 0.1f
 
     const v8, 0x3fa66666    # 1.3f
@@ -1572,7 +1591,7 @@
 
     add-float/2addr v6, v7
 
-    .line 382
+    .line 394
     const/high16 v7, 0x437f0000    # 255.0f
 
     sget-object v8, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->MGREEN:[F
@@ -1621,7 +1640,7 @@
 
     aput v6, v4, v5
 
-    .line 383
+    .line 395
     aget v6, v16, v5
 
     const/4 v7, 0x0
@@ -1636,7 +1655,7 @@
 
     mul-float/2addr v7, v6
 
-    .line 384
+    .line 396
     :goto_443
     const/4 v6, 0x0
 
@@ -1662,19 +1681,19 @@
 
     invoke-static/range {v2 .. v8}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->mix([F[F[FI[FFF)V
 
-    .line 379
+    .line 391
     :cond_45b
     add-int/lit8 v5, v5, 0x1
 
     goto/16 :goto_3d8
 
-    .line 383
+    .line 395
     :cond_45f
     const/4 v7, 0x0
 
     goto :goto_443
 
-    .line 389
+    .line 401
     :pswitch_461
     const/high16 v5, 0x40e00000    # 7.0f
 
@@ -1686,13 +1705,13 @@
 
     move-result-object v12
 
-    .line 390
+    .line 402
     const/4 v5, 0x0
 
     :goto_46b
     if-ge v5, v11, :cond_ac
 
-    .line 391
+    .line 403
     aget v6, v16, v5
 
     const/4 v7, 0x0
@@ -1707,7 +1726,7 @@
 
     mul-float/2addr v7, v6
 
-    .line 392
+    .line 404
     :goto_47a
     const/4 v6, 0x0
 
@@ -1733,19 +1752,19 @@
 
     invoke-static/range {v2 .. v8}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->mix([F[F[FI[FFF)V
 
-    .line 390
+    .line 402
     :cond_491
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_46b
 
-    .line 391
+    .line 403
     :cond_494
     const/4 v7, 0x0
 
     goto :goto_47a
 
-    .line 401
+    .line 413
     :cond_496
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
 
@@ -1757,7 +1776,7 @@
 
     return-object v2
 
-    .line 322
+    .line 334
     :pswitch_data_4a0
     .packed-switch 0x0
         :pswitch_d8
@@ -1775,7 +1794,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 241
+    .line 253
     const/4 v0, 0x1
 
     float-to-int v2, p3
@@ -1784,19 +1803,19 @@
 
     move-result v2
 
-    .line 242
+    .line 254
     invoke-static {p0, p1, p2, v2}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->minFilter([FIII)[F
 
     move-result-object v3
 
-    .line 243
+    .line 255
     array-length v0, p0
 
     new-array v4, v0, [F
 
     move v0, v1
 
-    .line 244
+    .line 256
     :goto_f
     array-length v5, v4
 
@@ -1828,7 +1847,7 @@
 
     goto :goto_f
 
-    .line 245
+    .line 257
     :cond_27
     int-to-float v0, v2
 
@@ -1840,7 +1859,7 @@
 
     move-result-object v0
 
-    .line 246
+    .line 258
     :goto_30
     array-length v2, v0
 
@@ -1858,7 +1877,7 @@
 
     goto :goto_30
 
-    .line 247
+    .line 259
     :cond_3d
     return-object v0
 .end method
@@ -1871,7 +1890,7 @@
 
     const/high16 v8, 0x3f800000    # 1.0f
 
-    .line 428
+    .line 440
     add-int/lit8 v0, p1, -0x1
 
     int-to-float v0, v0
@@ -1896,7 +1915,7 @@
 
     move-result v1
 
-    .line 429
+    .line 441
     float-to-int v2, v0
 
     float-to-int v3, v1
@@ -1917,7 +1936,7 @@
 
     move-result v5
 
-    .line 430
+    .line 442
     int-to-float v6, v2
 
     sub-float/2addr v0, v6
@@ -1926,7 +1945,7 @@
 
     sub-float/2addr v1, v6
 
-    .line 431
+    .line 443
     mul-int v6, v3, p1
 
     add-int/2addr v6, v2
@@ -1967,7 +1986,7 @@
 
     add-float/2addr v0, v2
 
-    .line 432
+    .line 444
     sub-float v2, v8, v1
 
     mul-float/2addr v2, v3
@@ -1983,7 +2002,7 @@
     .registers 15
 
     .prologue
-    .line 206
+    .line 218
     const v0, 0x3e99999a    # 0.3f
 
     cmpg-float v0, p3, v0
@@ -1996,11 +2015,11 @@
 
     check-cast v0, [F
 
-    .line 236
+    .line 248
     :goto_d
     return-object v0
 
-    .line 207
+    .line 219
     :cond_e
     const/high16 v0, 0x40400000    # 3.0f
 
@@ -2014,17 +2033,17 @@
 
     double-to-int v6, v0
 
-    .line 208
+    .line 220
     mul-int/lit8 v0, v6, 0x2
 
     add-int/lit8 v0, v0, 0x1
 
     new-array v7, v0, [F
 
-    .line 209
+    .line 221
     const/4 v1, 0x0
 
-    .line 210
+    .line 222
     neg-int v0, v6
 
     :goto_1f
@@ -2066,7 +2085,7 @@
 
     goto :goto_1f
 
-    .line 211
+    .line 223
     :cond_3b
     const/4 v0, 0x0
 
@@ -2085,7 +2104,7 @@
 
     goto :goto_3c
 
-    .line 212
+    .line 224
     :cond_47
     array-length v0, p0
 
@@ -2095,7 +2114,7 @@
 
     new-array v1, v0, [F
 
-    .line 213
+    .line 225
     const/4 v0, 0x0
 
     move v5, v0
@@ -2103,10 +2122,10 @@
     :goto_4f
     if-ge v5, p2, :cond_7f
 
-    .line 214
+    .line 226
     mul-int v9, v5, p1
 
-    .line 215
+    .line 227
     const/4 v0, 0x0
 
     move v4, v0
@@ -2114,10 +2133,10 @@
     :goto_55
     if-ge v4, p1, :cond_7b
 
-    .line 216
+    .line 228
     const/4 v3, 0x0
 
-    .line 217
+    .line 229
     neg-int v0, v6
 
     move v2, v0
@@ -2125,15 +2144,15 @@
     :goto_5a
     if-gt v2, v6, :cond_73
 
-    .line 218
+    .line 230
     add-int v0, v4, v2
 
-    .line 219
+    .line 231
     if-gez v0, :cond_6e
 
     const/4 v0, 0x0
 
-    .line 220
+    .line 232
     :cond_61
     :goto_61
     add-int/2addr v0, v9
@@ -2148,14 +2167,14 @@
 
     add-float/2addr v3, v0
 
-    .line 217
+    .line 229
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
 
     goto :goto_5a
 
-    .line 219
+    .line 231
     :cond_6e
     if-lt v0, p1, :cond_61
 
@@ -2163,20 +2182,20 @@
 
     goto :goto_61
 
-    .line 222
+    .line 234
     :cond_73
     add-int v0, v9, v4
 
     aput v3, v8, v0
 
-    .line 215
+    .line 227
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto :goto_55
 
-    .line 213
+    .line 225
     :cond_7b
     add-int/lit8 v0, v5, 0x1
 
@@ -2184,7 +2203,7 @@
 
     goto :goto_4f
 
-    .line 225
+    .line 237
     :cond_7f
     const/4 v0, 0x0
 
@@ -2193,7 +2212,7 @@
     :goto_81
     if-ge v5, p2, :cond_b1
 
-    .line 226
+    .line 238
     const/4 v0, 0x0
 
     move v4, v0
@@ -2201,10 +2220,10 @@
     :goto_85
     if-ge v4, p1, :cond_ad
 
-    .line 227
+    .line 239
     const/4 v3, 0x0
 
-    .line 228
+    .line 240
     neg-int v0, v6
 
     move v2, v0
@@ -2212,15 +2231,15 @@
     :goto_8a
     if-gt v2, v6, :cond_a4
 
-    .line 229
+    .line 241
     add-int v0, v5, v2
 
-    .line 230
+    .line 242
     if-gez v0, :cond_9f
 
     const/4 v0, 0x0
 
-    .line 231
+    .line 243
     :cond_91
     :goto_91
     mul-int/2addr v0, p1
@@ -2237,14 +2256,14 @@
 
     add-float/2addr v3, v0
 
-    .line 228
+    .line 240
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
 
     goto :goto_8a
 
-    .line 230
+    .line 242
     :cond_9f
     if-lt v0, p2, :cond_91
 
@@ -2252,7 +2271,7 @@
 
     goto :goto_91
 
-    .line 233
+    .line 245
     :cond_a4
     mul-int v0, v5, p1
 
@@ -2260,14 +2279,14 @@
 
     aput v3, v1, v0
 
-    .line 226
+    .line 238
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto :goto_85
 
-    .line 225
+    .line 237
     :cond_ad
     add-int/lit8 v0, v5, 0x1
 
@@ -2278,7 +2297,7 @@
     :cond_b1
     move-object v0, v1
 
-    .line 236
+    .line 248
     goto/16 :goto_d
 .end method
 
@@ -2294,7 +2313,7 @@
 
     const/high16 v10, 0x3f000000    # 0.5f
 
-    .line 412
+    .line 424
     new-instance v2, Ljava/util/Random;
 
     invoke-virtual {p2}, Ljava/lang/String;->hashCode()I
@@ -2305,14 +2324,14 @@
 
     invoke-direct {v2, v4, v5}, Ljava/util/Random;-><init>(J)V
 
-    .line 413
+    .line 425
     const/16 v0, 0x144
 
     new-array v3, v0, [F
 
     move v0, v1
 
-    .line 414
+    .line 426
     :goto_16
     array-length v4, v3
 
@@ -2328,24 +2347,24 @@
 
     goto :goto_16
 
-    .line 415
+    .line 427
     :cond_22
     const/16 v4, 0x80
 
-    .line 416
+    .line 428
     const/16 v0, 0x4000
 
     new-array v5, v0, [F
 
     move v2, v1
 
-    .line 417
+    .line 429
     :goto_29
     if-ge v2, v4, :cond_4a
 
     move v0, v1
 
-    .line 418
+    .line 430
     :goto_2c
     if-ge v0, v4, :cond_46
 
@@ -2387,7 +2406,7 @@
 
     goto :goto_2c
 
-    .line 417
+    .line 429
     :cond_46
     add-int/lit8 v0, v2, 0x1
 
@@ -2395,7 +2414,7 @@
 
     goto :goto_29
 
-    .line 419
+    .line 431
     :cond_4a
     int-to-float v0, v4
 
@@ -2409,24 +2428,24 @@
 
     move-result-object v3
 
-    .line 420
+    .line 432
     mul-int v0, p0, p1
 
     new-array v5, v0, [F
 
     move v2, v1
 
-    .line 421
+    .line 433
     :goto_59
     if-ge v2, p1, :cond_86
 
     move v0, v1
 
-    .line 422
+    .line 434
     :goto_5c
     if-ge v0, p0, :cond_82
 
-    .line 423
+    .line 435
     mul-int v6, v2, p0
 
     add-int/2addr v6, v0
@@ -2473,12 +2492,12 @@
 
     aput v7, v5, v6
 
-    .line 422
+    .line 434
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5c
 
-    .line 421
+    .line 433
     :cond_82
     add-int/lit8 v0, v2, 0x1
 
@@ -2486,7 +2505,7 @@
 
     goto :goto_59
 
-    .line 424
+    .line 436
     :cond_86
     return-object v5
 .end method
@@ -2497,12 +2516,12 @@
     .prologue
     const/16 v0, 0xff
 
-    .line 155
+    .line 167
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
     move-result v1
 
-    .line 156
+    .line 168
     if-gez v1, :cond_a
 
     const/4 v0, 0x0
@@ -2702,17 +2721,17 @@
     .registers 15
 
     .prologue
-    .line 285
+    .line 297
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->w:I
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
     array-length v6, v0
 
-    .line 286
+    .line 298
     new-array v7, v6, [I
 
-    .line 287
+    .line 299
     const/4 v0, 0x0
 
     move v4, v0
@@ -2720,12 +2739,12 @@
     :goto_9
     if-ge v4, v6, :cond_b2
 
-    .line 288
+    .line 300
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
     aget v8, v0, v4
 
-    .line 289
+    .line 301
     shr-int/lit8 v0, v8, 0x10
 
     and-int/lit16 v0, v0, 0xff
@@ -2746,10 +2765,10 @@
 
     int-to-float v3, v0
 
-    .line 291
+    .line 303
     if-eqz p2, :cond_56
 
-    .line 292
+    .line 304
     const v0, 0x3f19999a    # 0.6f
 
     mul-float/2addr v3, v0
@@ -2772,7 +2791,7 @@
 
     aget v0, v0, v9
 
-    .line 301
+    .line 313
     :goto_37
     const/high16 v9, -0x1000000
 
@@ -2808,18 +2827,18 @@
 
     aput v0, v7, v4
 
-    .line 287
+    .line 299
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto :goto_9
 
-    .line 293
+    .line 305
     :cond_56
     if-eqz p1, :cond_a2
 
-    .line 294
+    .line 306
     rem-int v0, v4, v5
 
     int-to-float v0, v0
@@ -2852,7 +2871,7 @@
 
     move-result v0
 
-    .line 295
+    .line 307
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->LIGHT_RED:[F
 
     const/4 v2, 0x0
@@ -2875,7 +2894,7 @@
 
     add-float/2addr v2, v1
 
-    .line 296
+    .line 308
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->LIGHT_RED:[F
 
     const/4 v9, 0x1
@@ -2898,7 +2917,7 @@
 
     add-float/2addr v1, v9
 
-    .line 297
+    .line 309
     sget-object v9, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->LIGHT_RED:[F
 
     const/4 v10, 0x2
@@ -2921,10 +2940,10 @@
 
     add-float/2addr v0, v9
 
-    .line 298
+    .line 310
     goto :goto_37
 
-    .line 299
+    .line 311
     :cond_a2
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->ENGINE:[F
 
@@ -2946,7 +2965,7 @@
 
     goto :goto_37
 
-    .line 303
+    .line 315
     :cond_b2
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
 
@@ -2965,18 +2984,18 @@
     .registers 14
 
     .prologue
-    .line 255
+    .line 267
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
     array-length v2, v0
 
-    .line 256
+    .line 268
     new-array v3, v2, [I
 
-    .line 257
+    .line 269
     new-array v4, v2, [F
 
-    .line 258
+    .line 270
     const/4 v0, 0x0
 
     :goto_8
@@ -2996,25 +3015,25 @@
 
     goto :goto_8
 
-    .line 259
+    .line 271
     :cond_17
     if-eqz p1, :cond_69
 
     const/4 v0, 0x0
 
-    .line 260
+    .line 272
     :goto_1a
     const/4 v1, 0x0
 
     :goto_1b
     if-ge v1, v2, :cond_f0
 
-    .line 261
+    .line 273
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
     aget v5, v5, v1
 
-    .line 262
+    .line 274
     shr-int/lit8 v6, v5, 0x10
 
     and-int/lit16 v6, v6, 0xff
@@ -3025,13 +3044,13 @@
 
     and-int/lit16 v8, v5, 0xff
 
-    .line 263
+    .line 275
     aget v9, v4, v1
 
-    .line 264
+    .line 276
     if-eqz p1, :cond_72
 
-    .line 265
+    .line 277
     const v6, 0x3f59999a    # 0.85f
 
     const/high16 v7, 0x430c0000    # 140.0f
@@ -3046,7 +3065,7 @@
 
     add-float/2addr v6, v7
 
-    .line 266
+    .line 278
     const/high16 v7, -0x1000000
 
     and-int/2addr v5, v7
@@ -3099,13 +3118,13 @@
 
     aput v5, v3, v1
 
-    .line 260
+    .line 272
     :goto_66
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1b
 
-    .line 259
+    .line 271
     :cond_69
     const/high16 v0, 0x3f000000    # 0.5f
 
@@ -3117,7 +3136,7 @@
 
     goto :goto_1a
 
-    .line 269
+    .line 281
     :cond_72
     invoke-static {v7, v8}, Ljava/lang/Math;->max(II)I
 
@@ -3135,7 +3154,7 @@
 
     move-result v6
 
-    .line 270
+    .line 282
     sub-int v6, v10, v6
 
     int-to-float v6, v6
@@ -3158,7 +3177,7 @@
 
     move-result v6
 
-    .line 271
+    .line 283
     const/high16 v7, 0x437f0000    # 255.0f
 
     const/high16 v8, 0x437f0000    # 255.0f
@@ -3175,7 +3194,7 @@
 
     mul-float/2addr v7, v8
 
-    .line 272
+    .line 284
     const v8, 0x3e99999a    # 0.3f
 
     mul-float/2addr v8, v9
@@ -3184,7 +3203,7 @@
 
     add-float/2addr v8, v10
 
-    .line 273
+    .line 285
     const/high16 v10, 0x41900000    # 18.0f
 
     sub-float v10, v0, v10
@@ -3207,7 +3226,7 @@
 
     mul-float/2addr v6, v9
 
-    .line 274
+    .line 286
     mul-float/2addr v7, v6
 
     const/high16 v9, 0x3f800000    # 1.0f
@@ -3218,7 +3237,7 @@
 
     add-float/2addr v6, v7
 
-    .line 275
+    .line 287
     const/high16 v7, -0x1000000
 
     and-int/2addr v5, v7
@@ -3273,7 +3292,7 @@
 
     goto/16 :goto_66
 
-    .line 277
+    .line 289
     :cond_f0
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
 
@@ -3292,7 +3311,7 @@
     .registers 4
 
     .prologue
-    .line 160
+    .line 172
     const v0, 0x3e991687    # 0.299f
 
     shr-int/lit8 v1, p0, 0x10
@@ -3340,7 +3359,7 @@
 
     const/4 v1, 0x0
 
-    .line 109
+    .line 120
     const-string v2, "wreck_cap_"
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -3353,21 +3372,21 @@
 
     move-result-object v3
 
-    .line 129
+    .line 141
     :cond_10
     :goto_10
     return-object v3
 
-    .line 110
+    .line 121
     :cond_11
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v4
 
-    .line 111
+    .line 122
     if-eqz v4, :cond_10
 
-    .line 112
+    .line 123
     const-string v2, "#wreck"
 
     aget-object v5, v4, v0
@@ -3378,17 +3397,17 @@
 
     if-eqz v2, :cond_7b
 
-    .line 113
+    .line 124
     aget-object v2, v4, v1
 
     invoke-static {v2, p1}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->wreck(Ljava/lang/String;Lfr/testudo/spacecorsair/mod/ModPoliceGen$Loader;)Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
 
     move-result-object v5
 
-    .line 114
+    .line 125
     if-eqz v5, :cond_10
 
-    .line 115
+    .line 126
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -3427,7 +3446,7 @@
 
     move-result v2
 
-    .line 116
+    .line 127
     if-ne v2, v9, :cond_77
 
     :goto_52
@@ -3435,7 +3454,7 @@
 
     move-result-object v1
 
-    .line 117
+    .line 128
     if-eqz v2, :cond_5e
 
     const/4 v0, 0x5
@@ -3477,16 +3496,16 @@
     :cond_77
     move v0, v1
 
-    .line 116
+    .line 127
     goto :goto_52
 
     :cond_79
     move v0, v2
 
-    .line 117
+    .line 128
     goto :goto_5f
 
-    .line 119
+    .line 130
     :cond_7b
     aget-object v2, v4, v1
 
@@ -3494,31 +3513,58 @@
 
     move-result v5
 
-    .line 120
+    .line 131
     if-ltz v5, :cond_10
 
-    .line 121
+    .line 132
     aget-object v2, v4, v1
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->stage5(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_eb
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    aget-object v6, v4, v1
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->topStage(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    const-string v6, "_stage5"
+    .line 133
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
 
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result v6
+
+    if-lez v6, :cond_eb
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    aget-object v7, v4, v1
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-interface {p1, v6}, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Loader;->load(Ljava/lang/String;)Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
+
+    move-result-object v6
+
+    if-eqz v6, :cond_eb
+
+    new-instance v6, Ljava/lang/StringBuilder;
+
+    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+
+    aget-object v7, v4, v1
+
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -3526,33 +3572,7 @@
 
     move-result-object v2
 
-    invoke-interface {p1, v2}, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Loader;->load(Ljava/lang/String;)Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
-
-    move-result-object v2
-
-    if-eqz v2, :cond_eb
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    aget-object v6, v4, v1
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v6, "_stage5"
-
-    invoke-virtual {v2, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    .line 122
+    .line 134
     :goto_bb
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -3576,19 +3596,19 @@
 
     move-result-object v6
 
-    .line 123
+    .line 135
     if-eqz v6, :cond_10
 
-    .line 124
+    .line 136
     if-ne v5, v9, :cond_ee
 
     move v2, v0
 
-    .line 125
+    .line 137
     :goto_d7
     aget-object v7, v4, v0
 
-    .line 126
+    .line 138
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
     move-result v8
@@ -3607,7 +3627,7 @@
 
     goto/16 :goto_10
 
-    .line 121
+    .line 133
     :cond_eb
     aget-object v2, v4, v1
 
@@ -3616,10 +3636,10 @@
     :cond_ee
     move v2, v1
 
-    .line 124
+    .line 136
     goto :goto_d7
 
-    .line 127
+    .line 139
     :cond_f0
     const-string v5, "_glow_l"
 
@@ -3635,7 +3655,7 @@
 
     goto/16 :goto_10
 
-    .line 128
+    .line 140
     :cond_fe
     const-string v0, "_glow_e"
 
@@ -3661,7 +3681,7 @@
 
     goto :goto_109
 
-    .line 129
+    .line 141
     :cond_111
     if-eqz v2, :cond_11c
 
@@ -3694,7 +3714,7 @@
 
     const/4 v5, 0x0
 
-    .line 183
+    .line 195
     array-length v0, p0
 
     new-array v7, v0, [F
@@ -3705,20 +3725,20 @@
 
     move v6, v5
 
-    .line 184
+    .line 196
     :goto_b
     if-ge v6, p2, :cond_49
 
-    .line 185
+    .line 197
     mul-int v9, v6, p1
 
     move v4, v5
 
-    .line 186
+    .line 198
     :goto_10
     if-ge v4, p1, :cond_45
 
-    .line 188
+    .line 200
     sub-int v0, v4, p3
 
     invoke-static {v5, v0}, Ljava/lang/Math;->max(II)I
@@ -3755,7 +3775,7 @@
 
     goto :goto_21
 
-    .line 189
+    .line 201
     :cond_32
     sub-int v2, v4, p3
 
@@ -3770,20 +3790,20 @@
     :cond_3c
     move v0, v1
 
-    .line 190
+    .line 202
     :cond_3d
     add-int v2, v9, v4
 
     aput v0, v7, v2
 
-    .line 186
+    .line 198
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto :goto_10
 
-    .line 184
+    .line 196
     :cond_45
     add-int/lit8 v0, v6, 0x1
 
@@ -3794,17 +3814,17 @@
     :cond_49
     move v6, v5
 
-    .line 193
+    .line 205
     :goto_4a
     if-ge v6, p1, :cond_89
 
     move v4, v5
 
-    .line 194
+    .line 206
     :goto_4d
     if-ge v4, p2, :cond_85
 
-    .line 196
+    .line 208
     sub-int v0, v4, p3
 
     invoke-static {v5, v0}, Ljava/lang/Math;->max(II)I
@@ -3845,7 +3865,7 @@
 
     goto :goto_5e
 
-    .line 197
+    .line 209
     :cond_71
     sub-int v2, v4, p3
 
@@ -3860,7 +3880,7 @@
     :cond_7b
     move v0, v1
 
-    .line 198
+    .line 210
     :cond_7c
     mul-int v2, v4, p1
 
@@ -3868,14 +3888,14 @@
 
     aput v0, v8, v2
 
-    .line 194
+    .line 206
     add-int/lit8 v0, v4, 0x1
 
     move v4, v0
 
     goto :goto_4d
 
-    .line 193
+    .line 205
     :cond_85
     add-int/lit8 v0, v6, 0x1
 
@@ -3883,7 +3903,7 @@
 
     goto :goto_4a
 
-    .line 201
+    .line 213
     :cond_89
     return-object v8
 .end method
@@ -3894,7 +3914,7 @@
     .prologue
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 405
+    .line 417
     aget v0, p0, p3
 
     sub-float v1, v2, p5
@@ -3913,7 +3933,7 @@
 
     aput v0, p0, p3
 
-    .line 406
+    .line 418
     aget v0, p1, p3
 
     sub-float v1, v2, p5
@@ -3932,7 +3952,7 @@
 
     aput v0, p1, p3
 
-    .line 407
+    .line 419
     aget v0, p2, p3
 
     sub-float v1, v2, p5
@@ -3951,7 +3971,7 @@
 
     aput v0, p2, p3
 
-    .line 408
+    .line 420
     return-void
 .end method
 
@@ -3965,20 +3985,20 @@
 
     const/4 v1, 0x0
 
-    .line 165
+    .line 177
     new-array v3, v7, [I
 
     move v0, v1
 
     move v2, v1
 
-    .line 167
+    .line 179
     :goto_9
     array-length v4, p1
 
     if-ge v0, v4, :cond_30
 
-    .line 168
+    .line 180
     iget-boolean v4, p0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->opaque:Z
 
     if-nez v4, :cond_1d
@@ -3993,13 +4013,13 @@
 
     if-gt v4, v5, :cond_1d
 
-    .line 167
+    .line 179
     :goto_1a
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_9
 
-    .line 169
+    .line 181
     :cond_1d
     const/16 v4, 0x3ff
 
@@ -4019,21 +4039,21 @@
 
     aput v5, v3, v4
 
-    .line 170
+    .line 182
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_1a
 
-    .line 172
+    .line 184
     :cond_30
     if-nez v2, :cond_33
 
-    .line 178
+    .line 190
     :cond_32
     :goto_32
     return p3
 
-    .line 173
+    .line 185
     :cond_33
     add-int/lit8 v0, v2, -0x1
 
@@ -4053,16 +4073,16 @@
 
     move v2, v1
 
-    .line 174
+    .line 186
     :goto_3f
     if-ge v0, v7, :cond_32
 
-    .line 175
+    .line 187
     aget v1, v3, v0
 
     add-int/2addr v2, v1
 
-    .line 176
+    .line 188
     if-le v2, v4, :cond_4d
 
     int-to-float v0, v0
@@ -4075,7 +4095,7 @@
 
     goto :goto_32
 
-    .line 174
+    .line 186
     :cond_4d
     add-int/lit8 v1, v0, 0x1
 
@@ -4092,19 +4112,19 @@
 
     const/4 v0, 0x0
 
-    .line 149
+    .line 161
     sub-float v2, p0, p1
 
     sub-float v3, p2, p1
 
     div-float/2addr v2, v3
 
-    .line 150
+    .line 162
     cmpg-float v3, v2, v0
 
     if-gez v3, :cond_17
 
-    .line 151
+    .line 163
     :goto_c
     mul-float v1, v0, v0
 
@@ -4120,7 +4140,7 @@
 
     return v0
 
-    .line 150
+    .line 162
     :cond_17
     cmpl-float v0, v2, v1
 
@@ -4159,15 +4179,15 @@
 
     const/4 v6, 0x0
 
-    .line 72
+    .line 82
     if-nez p0, :cond_7
 
-    .line 84
+    .line 95
     :cond_6
     :goto_6
     return-object v0
 
-    .line 73
+    .line 83
     :cond_7
     const-string v1, "wreck_cap_"
 
@@ -4229,16 +4249,16 @@
 
     goto :goto_6
 
-    .line 74
+    .line 84
     :cond_44
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v2
 
-    .line 75
+    .line 85
     if-eqz v2, :cond_6
 
-    .line 76
+    .line 86
     const-string v1, "#wreck"
 
     aget-object v3, v2, v5
@@ -4249,7 +4269,7 @@
 
     if-eqz v1, :cond_a0
 
-    .line 77
+    .line 87
     aget-object v1, v2, v6
 
     const/16 v3, 0xa
@@ -4266,7 +4286,7 @@
 
     move-result-object v1
 
-    .line 78
+    .line 88
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -4325,7 +4345,7 @@
 
     goto/16 :goto_6
 
-    .line 80
+    .line 90
     :cond_a0
     aget-object v1, v2, v6
 
@@ -4333,10 +4353,10 @@
 
     move-result v1
 
-    .line 81
+    .line 91
     if-ltz v1, :cond_6
 
-    .line 82
+    .line 92
     const-string v3, "_glow_e"
 
     aget-object v4, v2, v5
@@ -4351,29 +4371,56 @@
 
     if-eq v1, v3, :cond_6
 
-    .line 83
+    .line 93
     :cond_b5
     aget-object v1, v2, v6
 
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->stage5(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_11b
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    aget-object v3, v2, v6
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->topStage(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    const-string v3, "_stage5"
+    .line 94
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
 
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result v3
+
+    if-lez v3, :cond_11b
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    aget-object v4, v2, v6
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-interface {p1, v3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_11b
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    aget-object v4, v2, v6
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
@@ -4381,33 +4428,7 @@
 
     move-result-object v1
 
-    invoke-interface {p1, v1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_11b
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    aget-object v3, v2, v6
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v3, "_stage5"
-
-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 84
+    .line 95
     :goto_ed
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -4453,7 +4474,7 @@
 
     goto/16 :goto_6
 
-    .line 83
+    .line 94
     :cond_11b
     aget-object v1, v2, v6
 
@@ -4470,7 +4491,7 @@
 
     const/4 v1, 0x0
 
-    .line 63
+    .line 73
     if-eqz p0, :cond_d
 
     const-string v0, "pol_"
@@ -4484,11 +4505,11 @@
     :cond_d
     const/4 v0, 0x0
 
-    .line 67
+    .line 77
     :goto_e
     return-object v0
 
-    .line 64
+    .line 74
     :cond_f
     const/4 v0, 0x4
 
@@ -4496,7 +4517,7 @@
 
     move-result-object v2
 
-    .line 65
+    .line 75
     const-string v0, "wreck_cap_"
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -4515,7 +4536,7 @@
 
     goto :goto_e
 
-    .line 66
+    .line 76
     :cond_25
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->COMPS:[Ljava/lang/String;
 
@@ -4561,7 +4582,7 @@
 
     goto :goto_29
 
-    .line 67
+    .line 77
     :cond_4a
     new-array v0, v8, [Ljava/lang/String;
 
@@ -4611,6 +4632,64 @@
     goto :goto_5
 .end method
 
+.method static topStage(Ljava/lang/String;)Ljava/lang/String;
+    .registers 7
+
+    .prologue
+    const/4 v1, 0x0
+
+    .line 66
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->stage5(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    const-string v0, "_stage5"
+
+    .line 68
+    :goto_9
+    return-object v0
+
+    .line 67
+    :cond_a
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->TOP_STAGE:[[Ljava/lang/String;
+
+    array-length v3, v2
+
+    move v0, v1
+
+    :goto_e
+    if-ge v0, v3, :cond_21
+
+    aget-object v4, v2, v0
+
+    aget-object v5, v4, v1
+
+    invoke-virtual {v5, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1e
+
+    const/4 v0, 0x1
+
+    aget-object v0, v4, v0
+
+    goto :goto_9
+
+    :cond_1e
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_e
+
+    .line 68
+    :cond_21
+    const-string v0, ""
+
+    goto :goto_9
+.end method
+
 .method public static virtualNames(Ljava/util/Set;)Ljava/util/Set;
     .registers 10
     .annotation system Ldalvik/annotation/Signature;
@@ -4630,12 +4709,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 89
+    .line 100
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 90
+    .line 101
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceData;->arts()Ljava/util/List;
@@ -4644,7 +4723,7 @@
 
     invoke-direct {v3, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 91
+    .line 102
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->KEYS:[Ljava/lang/String;
 
     array-length v5, v4
@@ -4680,7 +4759,7 @@
 
     goto :goto_13
 
-    .line 92
+    .line 103
     :cond_30
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -4699,7 +4778,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 93
+    .line 104
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -4718,7 +4797,7 @@
 
     move-result-object v4
 
-    .line 94
+    .line 105
     invoke-static {v4, p0}, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->sourceOf(Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String;
 
     move-result-object v0
@@ -4727,7 +4806,7 @@
 
     invoke-interface {v2, v4}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 95
+    .line 106
     :cond_5c
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModPoliceGen;->COMPS:[Ljava/lang/String;
 
@@ -4785,7 +4864,7 @@
 
     goto :goto_60
 
-    .line 97
+    .line 108
     :cond_92
     invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
@@ -4805,7 +4884,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 98
+    .line 109
     const-string v3, "wrd_cap_"
 
     invoke-virtual {v0, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -4814,7 +4893,7 @@
 
     if-eqz v3, :cond_96
 
-    .line 99
+    .line 110
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -4839,10 +4918,10 @@
 
     move-result-object v0
 
-    .line 100
+    .line 111
     invoke-interface {v2, v0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
-    .line 101
+    .line 112
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -4889,7 +4968,7 @@
 
     goto :goto_96
 
-    .line 103
+    .line 114
     :cond_f5
     return-object v2
 .end method
@@ -4900,7 +4979,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 134
+    .line 146
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4929,7 +5008,7 @@
 
     move-result-object v2
 
-    .line 135
+    .line 147
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4964,7 +5043,7 @@
 
     move-result-object v3
 
-    .line 136
+    .line 148
     if-eqz v2, :cond_50
 
     if-eqz v3, :cond_50
@@ -4984,11 +5063,11 @@
     :cond_50
     const/4 v0, 0x0
 
-    .line 144
+    .line 156
     :goto_51
     return-object v0
 
-    .line 137
+    .line 149
     :cond_52
     iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
@@ -4998,18 +5077,18 @@
 
     move v0, v1
 
-    .line 138
+    .line 150
     :goto_58
     array-length v5, v4
 
     if-ge v0, v5, :cond_77
 
-    .line 139
+    .line 151
     iget-object v5, v2, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;->px:[I
 
     aget v5, v5, v0
 
-    .line 140
+    .line 152
     ushr-int/lit8 v6, v5, 0x18
 
     if-nez v6, :cond_6c
@@ -5020,13 +5099,13 @@
 
     aput v5, v4, v0
 
-    .line 138
+    .line 150
     :goto_69
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_58
 
-    .line 141
+    .line 153
     :cond_6c
     const v6, -0xff01
 
@@ -5036,13 +5115,13 @@
 
     goto :goto_69
 
-    .line 142
+    .line 154
     :cond_74
     aput v5, v4, v0
 
     goto :goto_69
 
-    .line 144
+    .line 156
     :cond_77
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModPoliceGen$Img;
 

@@ -25,7 +25,7 @@
     .registers 1
 
     .prologue
-    .line 96
+    .line 97
     invoke-direct {p0}, Lfr/testudo/spacecorsair/business/ennemis/FrelonShip;-><init>()V
 
     return-void
@@ -37,7 +37,7 @@
     .registers 2
 
     .prologue
-    .line 98
+    .line 99
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFleet$Raider;->d:Lfr/testudo/spacecorsair/display/Drawable;
 
     if-eqz v0, :cond_7
@@ -59,7 +59,7 @@
     .registers 2
 
     .prologue
-    .line 99
+    .line 100
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFleet$Raider;->phys:Lfr/testudo/spacecorsair/engine/Vector2;
 
     return-object v0

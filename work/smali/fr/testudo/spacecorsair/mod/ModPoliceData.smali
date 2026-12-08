@@ -66,28 +66,28 @@
     .line 23
     new-array v0, v10, [I
 
-    fill-array-data v0, :array_2bc
+    fill-array-data v0, :array_2e8
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->CLASS_SIZE:[I
 
     .line 25
     new-array v0, v10, [I
 
-    fill-array-data v0, :array_2cc
+    fill-array-data v0, :array_2f8
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->CLASS_MIN:[I
 
     .line 26
     new-array v0, v10, [I
 
-    fill-array-data v0, :array_2dc
+    fill-array-data v0, :array_308
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->CLASS_MAX:[I
 
     .line 28
     new-array v0, v10, [I
 
-    fill-array-data v0, :array_2ec
+    fill-array-data v0, :array_318
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->AI:[I
 
@@ -150,11 +150,15 @@
 
     const/4 v2, 0x5
 
-    new-array v3, v7, [Ljava/lang/String;
+    new-array v3, v8, [Ljava/lang/String;
 
     const-string v4, "leviathan:880"
 
     aput-object v4, v3, v6
+
+    const-string v4, "spartan_capital_1:800"
+
+    aput-object v4, v3, v7
 
     aput-object v3, v1, v2
 
@@ -310,11 +314,15 @@
 
     const/4 v2, 0x4
 
-    new-array v3, v7, [Ljava/lang/String;
+    new-array v3, v8, [Ljava/lang/String;
 
     const-string v4, "kt_battleship:450"
 
     aput-object v4, v3, v6
+
+    const-string v4, "kretari_battleship_1:450"
+
+    aput-object v4, v3, v7
 
     aput-object v3, v1, v2
 
@@ -532,11 +540,15 @@
 
     const/4 v3, 0x5
 
-    new-array v4, v7, [Ljava/lang/String;
+    new-array v4, v8, [Ljava/lang/String;
 
     const-string v5, "helion_capital_1:800"
 
     aput-object v5, v4, v6
+
+    const-string v5, "helion_titan_1:880"
+
+    aput-object v5, v4, v7
 
     aput-object v4, v2, v3
 
@@ -596,11 +608,15 @@
 
     const/4 v2, 0x5
 
-    new-array v3, v7, [Ljava/lang/String;
+    new-array v3, v8, [Ljava/lang/String;
 
     const-string v4, "warden_capital_1:800"
 
     aput-object v4, v3, v6
+
+    const-string v4, "warden_titan_1:880"
+
+    aput-object v4, v3, v7
 
     aput-object v3, v1, v2
 
@@ -609,7 +625,7 @@
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->ROSTER:[[[Ljava/lang/String;
 
     .line 61
-    const/16 v0, 0xc
+    const/16 v0, 0xe
 
     new-array v0, v0, [[Ljava/lang/String;
 
@@ -771,9 +787,37 @@
 
     aput-object v2, v0, v1
 
+    const/16 v1, 0xc
+
+    new-array v2, v8, [Ljava/lang/String;
+
+    const-string v3, "spartan_capital_1"
+
+    aput-object v3, v2, v6
+
+    const-string v3, "Citadel"
+
+    aput-object v3, v2, v7
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xd
+
+    new-array v2, v8, [Ljava/lang/String;
+
+    const-string v3, "kretari_battleship_1"
+
+    aput-object v3, v2, v6
+
+    const-string v3, "Carapace"
+
+    aput-object v3, v2, v7
+
+    aput-object v2, v0, v1
+
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->HULL_NAMES:[[Ljava/lang/String;
 
-    .line 139
+    .line 142
     new-instance v0, Ljava/util/concurrent/ConcurrentHashMap;
 
     invoke-direct {v0}, Ljava/util/concurrent/ConcurrentHashMap;-><init>()V
@@ -783,7 +827,7 @@
     return-void
 
     .line 23
-    :array_2bc
+    :array_2e8
     .array-data 4
         0x5f
         0xa0
@@ -794,7 +838,7 @@
     .end array-data
 
     .line 25
-    :array_2cc
+    :array_2f8
     .array-data 4
         0x3c
         0x6e
@@ -805,7 +849,7 @@
     .end array-data
 
     .line 26
-    :array_2dc
+    :array_308
     .array-data 4
         0x64
         0xc8
@@ -816,7 +860,7 @@
     .end array-data
 
     .line 28
-    :array_2ec
+    :array_318
     .array-data 4
         0x0
         0x2
@@ -852,12 +896,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 115
+    .line 118
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 116
+    .line 119
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModPoliceData;->ROSTER:[[[Ljava/lang/String;
 
     array-length v6, v5
@@ -887,7 +931,7 @@
 
     aget-object v11, v9, v0
 
-    .line 117
+    .line 120
     const/16 v12, 0x3a
 
     invoke-virtual {v11, v12}, Ljava/lang/String;->indexOf(I)I
@@ -898,7 +942,7 @@
 
     move-result-object v11
 
-    .line 118
+    .line 121
     invoke-virtual {v4, v11}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
 
     move-result v12
@@ -907,7 +951,7 @@
 
     invoke-virtual {v4, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 116
+    .line 119
     :cond_2d
     add-int/lit8 v0, v0, 0x1
 
@@ -927,7 +971,7 @@
 
     goto :goto_a
 
-    .line 120
+    .line 123
     :cond_38
     return-object v4
 .end method
@@ -936,7 +980,7 @@
     .registers 7
 
     .prologue
-    .line 143
+    .line 146
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -961,23 +1005,23 @@
 
     move-result-object v2
 
-    .line 144
+    .line 147
     if-eqz v2, :cond_20
 
     move-object v1, v2
 
-    .line 145
+    .line 148
     :goto_1c
     if-nez v1, :cond_28
 
     const/4 v0, 0x0
 
-    .line 154
+    .line 157
     :cond_1f
     :goto_1f
     return-object v0
 
-    .line 144
+    .line 147
     :cond_20
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;->art:Ljava/lang/String;
 
@@ -989,7 +1033,7 @@
 
     goto :goto_1c
 
-    .line 146
+    .line 149
     :cond_28
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -1026,7 +1070,7 @@
 
     move-result-object v3
 
-    .line 147
+    .line 150
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->drawables:Ljava/util/Map;
 
     invoke-interface {v0, v3}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1035,14 +1079,14 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/display/Drawable;
 
-    .line 148
+    .line 151
     if-eqz v0, :cond_59
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/display/Drawable;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
     if-eq v4, v1, :cond_1f
 
-    .line 149
+    .line 152
     :cond_59
     new-instance v4, Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -1056,17 +1100,17 @@
 
     invoke-direct {v4, v0, v5}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>(FF)V
 
-    .line 150
+    .line 153
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModArt$Art;
 
     const/4 v5, 0x0
 
     invoke-direct {v0, v4, v1, v5}, Lfr/testudo/spacecorsair/mod/ModArt$Art;-><init>(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/display/Texture;Z)V
 
-    .line 151
+    .line 154
     if-eqz v2, :cond_75
 
-    .line 152
+    .line 155
     :goto_6c
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPoliceData;->drawables:Ljava/util/Map;
 
@@ -1074,13 +1118,13 @@
 
     goto :goto_1f
 
-    .line 146
+    .line 149
     :cond_72
     const-string v0, "tint:"
 
     goto :goto_31
 
-    .line 151
+    .line 154
     :cond_75
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModPoliceData$Tinted;
 
@@ -1109,21 +1153,21 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 99
+    .line 102
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModPoliceData;->sourceClass(II)I
 
     move-result v1
 
-    .line 100
+    .line 103
     if-gez v1, :cond_9
 
     const/4 v0, 0x0
 
-    .line 104
+    .line 107
     :goto_8
     return-object v0
 
-    .line 101
+    .line 104
     :cond_9
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->ROSTER:[[[Ljava/lang/String;
 
@@ -1131,7 +1175,7 @@
 
     aget-object v0, v0, v1
 
-    .line 102
+    .line 105
     invoke-static {v4, p2}, Ljava/lang/Math;->max(II)I
 
     move-result v2
@@ -1142,14 +1186,14 @@
 
     aget-object v2, v0, v2
 
-    .line 103
+    .line 106
     const/16 v0, 0x3a
 
     invoke-virtual {v2, v0}, Ljava/lang/String;->indexOf(I)I
 
     move-result v3
 
-    .line 104
+    .line 107
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModPoliceData$Hull;
 
     invoke-virtual {v2, v4, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
@@ -1181,7 +1225,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 70
+    .line 73
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModPoliceData;->HULL_NAMES:[[Ljava/lang/String;
 
     array-length v3, v2
@@ -1205,17 +1249,17 @@
 
     aget-object v0, v4, v0
 
-    .line 71
+    .line 74
     :goto_14
     return-object v0
 
-    .line 70
+    .line 73
     :cond_15
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5
 
-    .line 71
+    .line 74
     :cond_18
     const/4 v0, 0x0
 
@@ -1226,17 +1270,17 @@
     .registers 6
 
     .prologue
-    .line 108
+    .line 111
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModPoliceData;->sourceClass(II)I
 
     move-result v0
 
-    .line 109
+    .line 112
     if-gez v0, :cond_8
 
     const/4 v0, 0x0
 
-    .line 110
+    .line 113
     :goto_7
     return-object v0
 
@@ -1270,14 +1314,14 @@
     .registers 5
 
     .prologue
-    .line 93
+    .line 96
     if-eq p1, p0, :cond_7
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->CLASS_SIZE:[I
 
     aget v0, v0, p0
 
-    .line 94
+    .line 97
     :goto_6
     return v0
 
@@ -1307,7 +1351,7 @@
     .prologue
     const/4 v1, -0x1
 
-    .line 83
+    .line 86
     if-ltz p0, :cond_8
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->ROSTER:[[[Ljava/lang/String;
@@ -1319,25 +1363,25 @@
     :cond_8
     move p1, v1
 
-    .line 88
+    .line 91
     :cond_9
     :goto_9
     return p1
 
-    .line 84
+    .line 87
     :cond_a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceData;->ROSTER:[[[Ljava/lang/String;
 
     aget-object v2, v0, p0
 
-    .line 85
+    .line 88
     aget-object v0, v2, p1
 
     array-length v0, v0
 
     if-gtz v0, :cond_9
 
-    .line 86
+    .line 89
     add-int/lit8 v0, p1, -0x1
 
     :goto_15
@@ -1358,7 +1402,7 @@
 
     goto :goto_15
 
-    .line 87
+    .line 90
     :cond_21
     add-int/lit8 p1, p1, 0x1
 
@@ -1380,6 +1424,6 @@
     :cond_2e
     move p1, v1
 
-    .line 88
+    .line 91
     goto :goto_9
 .end method

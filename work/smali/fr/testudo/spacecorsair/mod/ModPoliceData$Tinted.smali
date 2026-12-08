@@ -23,15 +23,15 @@
     .registers 4
 
     .prologue
-    .line 129
+    .line 132
     iget-object v0, p2, Lfr/testudo/spacecorsair/display/Drawable;->myTexture:Lfr/testudo/spacecorsair/display/Texture;
 
     invoke-direct {p0, p1, v0}, Lfr/testudo/spacecorsair/display/Drawable;-><init>(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/display/Texture;)V
 
-    .line 130
+    .line 133
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModPoliceData$Tinted;->base:Lfr/testudo/spacecorsair/display/Drawable;
 
-    .line 131
+    .line 134
     return-void
 .end method
 
@@ -41,7 +41,7 @@
     .registers 22
 
     .prologue
-    .line 135
+    .line 138
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPoliceData$Tinted;->base:Lfr/testudo/spacecorsair/display/Drawable;
 
     const v1, 0x3f0ccccd    # 0.55f
@@ -72,6 +72,6 @@
 
     invoke-virtual/range {v0 .. v10}, Lfr/testudo/spacecorsair/display/Drawable;->draw(Ljavax/microedition/khronos/opengles/GL10;Lfr/testudo/spacecorsair/engine/Vector2;FZFFFFZZ)V
 
-    .line 136
+    .line 139
     return-void
 .end method

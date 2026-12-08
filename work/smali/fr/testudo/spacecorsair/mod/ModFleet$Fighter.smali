@@ -25,7 +25,7 @@
     .registers 1
 
     .prologue
-    .line 89
+    .line 90
     invoke-direct {p0}, Lfr/testudo/spacecorsair/business/ennemis/BasicEnnemyShip;-><init>()V
 
     return-void
@@ -37,7 +37,7 @@
     .registers 2
 
     .prologue
-    .line 91
+    .line 92
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFleet$Fighter;->d:Lfr/testudo/spacecorsair/display/Drawable;
 
     if-eqz v0, :cond_7
@@ -59,7 +59,7 @@
     .registers 2
 
     .prologue
-    .line 92
+    .line 93
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFleet$Fighter;->phys:Lfr/testudo/spacecorsair/engine/Vector2;
 
     return-object v0
@@ -69,7 +69,7 @@
     .registers 2
 
     .prologue
-    .line 93
+    .line 94
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModElite;->holdFire(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;)Z
 
     move-result v0

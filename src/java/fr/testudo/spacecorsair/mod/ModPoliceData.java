@@ -34,14 +34,14 @@ final class ModPoliceData {
     /** FACTIONS order (spartan, reaver, kretari, varn, ironclad, helion, warden); per class "art:size" entries. */
     static final String[][][] ROSTER = {
         {   // spartan
-            {"spartan_frigate_1:95"}, {"bastion:130", "hornet:200"}, {"mantis:300"}, {"verdant:420", "secret_spartan:460"}, {"monolith:600"}, {"leviathan:880"}},   // v43: Leviathan (stage 5) as the Spartan capital
+            {"spartan_frigate_1:95"}, {"bastion:130", "hornet:200"}, {"mantis:300"}, {"verdant:420", "secret_spartan:460"}, {"monolith:600"}, {"leviathan:880", "spartan_capital_1:800"}},   // v43: Leviathan (stage 5) as the Spartan capital; v69: Citadel
         {   // reaver
             {"viper:80", "rv_raider:90", "rv_gunship:100"}, {"bulldog:150", "rv_hunter:120", "rv_marauder:150"},
             {"albatros:300", "raptor:300", "rv_corsair:160", "rv_lancer:190"}, {"warlord:400", "rv_warlord:300"},
             {"secret_reaver:640", "rv_dreadnought:420"}, {"crimson_throne:880"}},   // v43: Crimson Throne as the Reaver capital
         {   // kretari
             {"kt_scout:90", "kt_bomber:100", "kt_frigate:150"}, {"kt_destroyer:180"}, {"secret_kretari:330", "kt_cruiser:260", "kt_heavycruiser:300"},
-            {"harbinger:420", "kt_battlecruiser:380"}, {"kt_battleship:450"}, {"kt_mothership:700"}},
+            {"harbinger:420", "kt_battlecruiser:380"}, {"kt_battleship:450", "kretari_battleship_1:450"}, {"kt_mothership:700"}},   // v69: Carapace
         {   // varn
             {"varn_frigate_1:95"}, {"cobalt:190"}, {"hydra:300", "cardinal:320"}, {"sovereign:440", "sunlance:460", "secret_varn:460"},
             {"wraith:600", "bastille:660"}, {"moth:800"}},
@@ -50,10 +50,10 @@ final class ModPoliceData {
             {"tempest:600", "imperator:640", "secret_ironclad:640"}, {"ironclad_capital_1:800"}},
         {   // helion
             {"comet:90", "talon:85", "nightjar:95"}, {"aurora:150", "raven:150"}, {"helion_cruiser_1:300"}, {"secret_helion:460"},
-            {"helion_battleship_1:580"}, {"helion_capital_1:800"}},
+            {"helion_battleship_1:580"}, {"helion_capital_1:800", "helion_titan_1:880"}},   // v69: Helion titan
         {   // warden
             {"shade:70", "kite:90"}, {"seraph:140", "tidewarden:130"}, {"secret_warden:330"}, {"warden_battlecruiser_1:410"},
-            {"warden_battleship_1:580"}, {"warden_capital_1:800"}},
+            {"warden_battleship_1:580"}, {"warden_capital_1:800", "warden_titan_1:880"}},   // v69: Warden titan
     };
 
     /** Audit F8 (owner 2026-11-17): the 12 staged GPT hulls (incoming/gpt-v34-s1-*) fill the class gaps that flew stand-ins;
@@ -63,6 +63,9 @@ final class ModPoliceData {
         {"ironclad_battlecruiser_1", "Rampart"}, {"ironclad_capital_1", "Crucible"}, {"helion_cruiser_1", "Sundart"},
         {"helion_battleship_1", "Daybreak"}, {"helion_capital_1", "Solstice"}, {"warden_battlecruiser_1", "Lodestar"},
         {"warden_battleship_1", "Gatekeeper"}, {"warden_capital_1", "Haven"},
+        // v69 (owner exception 2026-12-08, hulls held back by PR #34): names from the same hull_names.csv; the two faction
+        // titans have no name yet (gpt-catchup #6), so their police label stays faction + class.
+        {"spartan_capital_1", "Citadel"}, {"kretari_battleship_1", "Carapace"},
     };
 
     /** The staged hull's name, null for the older hulls (their police label stays faction + class). */

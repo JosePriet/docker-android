@@ -59,6 +59,7 @@ public class ModFleet {
         new Type("kt_cruiser", "Kre'tari Cruiser", FRELON, 260, 12, 2.5f, 1.3f, true),
         new Type("kt_heavycruiser", "Kre'tari Heavy Cruiser", FRELON, 300, 13, 3.2f, 1.4f, true),
         new Type("kt_battlecruiser", "Kre'tari Battlecruiser", ALBATROS, 380, 13, 1.6f, 1.2f, true),
+        new Type("kretari_battleship_1", "Kre'tari Carapace", ALBATROS, 450, 14, 2.2f, 1.3f, true),   // v69: new living battleship (owner-kept 2026-12-08), kt_battleship's stats
         new Type("kt_battleship", "Kre'tari Battleship", ALBATROS, 450, 14, 2.2f, 1.3f, true),
         new Type("kt_mothership", "Kre'tari Mothership", BLATTE, 700, 15, 1.5f, 1.2f, true),
     };
@@ -144,7 +145,7 @@ public class ModFleet {
         if ("rv_warlord".equals(art)) return ModShips.BATTLECRUISER;
         if ("rv_dreadnought".equals(art)) return ModShips.BATTLESHIP;
         if ("kt_battlecruiser".equals(art)) return ModShips.BATTLECRUISER;   // audit F16: off the raw Albatros row too
-        if ("kt_battleship".equals(art)) return ModShips.BATTLESHIP;
+        if ("kt_battleship".equals(art) || "kretari_battleship_1".equals(art)) return ModShips.BATTLESHIP;
         return -1;
     }
 
