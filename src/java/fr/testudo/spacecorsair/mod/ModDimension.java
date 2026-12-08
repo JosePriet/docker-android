@@ -104,6 +104,9 @@ public final class ModDimension {
         final float[] tx = new float[TRAIL_N], ty = new float[TRAIL_N], tr = new float[TRAIL_N];
         int ti, tn;
         long trailAcc;
+        // white silhouette of the hull (ModArt.DMASK), looked up per hull texture
+        Texture maskSrc;
+        String maskName;
         // log counters
         int shifts, drops, hitsLog;
         float takenCut, lostLog;
@@ -574,18 +577,22 @@ public final class ModDimension {
 
     /** Before the hull: rift ring and after-images. */
     private static void drawBelow(Element e, St s, Drawable d) {
-        if (s.vis <= 0.01f && s.tn == 0) return;
+        if (s.vis <= 0.01f && s.tn == 0) {
+            if (d.myTexture != null && (s.brood || s.energy >= 0.6f)) mask(s, d.myTexture);   // decode the silhouette before the shift
+            return;
+        }
         Texture t = d.myTexture;
         float w = dw(d), h = dh(d), side = Math.max(w, h);
         if (t == null || side <= 0) return;
         float u0 = 0, v0 = 0, u1 = 1, v1 = 1;
         if (d instanceof ModFx.Sprite) { ModFx.Sprite sp = (ModFx.Sprite) d; u0 = sp.u0; v0 = sp.v0; u1 = sp.u1; v1 = sp.v1; }
+        Texture m = mask(s, t);   // also starts the silhouette's background decode at first sight
         int n = ModVfx.quality() == ModVfx.LOW ? Math.min(3, s.tn) : s.tn;
         for (int k = 1; k <= n; k++) {   // newest first, fading
             int i = ((s.ti - k) % TRAIL_N + TRAIL_N) % TRAIL_N;
             float a = 0.42f * (1f - (k - 1f) / TRAIL_N) * Math.max(0.3f, s.vis);
-            ModFx.flatNext = true;
-            ModFx.sprTex(t, s.tx[i], s.ty[i], w, h, s.tr[i], R, G, B, a, true, u0, v0, u1, v1);
+            if (m == null) ModFx.flatNext = true;
+            ModFx.sprTex(m != null ? m : t, s.tx[i], s.ty[i], w, h, s.tr[i], R, G, B, a, true, u0, v0, u1, v1);
         }
         if (s.vis <= 0.01f) return;
         float rs = side * 1.45f, rot = (clock / 60f) % 360;
@@ -597,7 +604,19 @@ public final class ModDimension {
         }
     }
 
-    /** After the hull: the hull redrawn inverted, then multiplied by the tint, then a faint tinted glow on its shape. */
+    /** The hull's white silhouette once it is on the GPU, else null (its decode is requested; never stalls a frame). */
+    private static Texture mask(St s, Texture t) {
+        if (s.maskSrc != t) {
+            s.maskSrc = t;
+            s.maskName = ModArt.maskName(t);
+        }
+        return s.maskName == null ? null : ModArt.ready(s.maskName);
+    }
+
+    /**
+     * After the hull, on its white silhouette: inverted, then darkened toward the tint (dst x lerp(1, tint, k)), then a
+     * faint tinted glow. Until the silhouette is uploaded (or if it cannot be made): darkened and glowing only.
+     */
     private static void drawShifted(St s, Drawable d, float x, float y, float spin) {
         if (s.vis <= 0.01f) return;
         Texture t = d.myTexture;
@@ -606,15 +625,21 @@ public final class ModDimension {
         float u0 = 0, v0 = 0, u1 = 1, v1 = 1;
         if (d instanceof ModFx.Sprite) { ModFx.Sprite sp = (ModFx.Sprite) d; u0 = sp.u0; v0 = sp.v0; u1 = sp.u1; v1 = sp.v1; }
         float k = s.vis;
+        float pulse = 0.5f + 0.5f * (float) Math.sin(clock / 260.0);
+        Texture m = mask(s, t);
+        if (m == null) {
+            ModFx.sprTex(t, x, y, w, h, spin, 0, 0, 0, 0.45f * k, false, u0, v0, u1, v1);   // plain alpha blend: shape-exact
+            ModFx.flatNext = true;
+            ModFx.sprTex(t, x, y, w, h, spin, R, G, B, (0.2f + 0.1f * pulse) * k, true, u0, v0, u1, v1);
+            return;
+        }
         if (INVERT) {
             ModFx.blendNext = ModFx.INVERT;
-            ModFx.sprTex(t, x, y, w, h, spin, 0.9f * k, 0.9f * k, 0.9f * k, 1f, false, u0, v0, u1, v1);   // alpha 1: the pass is cut by an alpha test
+            ModFx.sprTex(m, x, y, w, h, spin, 0.9f * k, 0.9f * k, 0.9f * k, 1f, false, u0, v0, u1, v1);
         }
-        ModFx.blendNext = ModFx.MULTIPLY;
-        ModFx.sprTex(t, x, y, w, h, spin, 1f + (R - 1f) * k, 1f + (G - 1f) * k, 1f + (B - 1f) * k, 1f, false, u0, v0, u1, v1);
-        float pulse = 0.5f + 0.5f * (float) Math.sin(clock / 260.0);
-        ModFx.flatNext = true;
-        ModFx.sprTex(t, x, y, w, h, spin, R, G, B, (0.12f + 0.1f * pulse) * k, true, u0, v0, u1, v1);
+        ModFx.blendNext = ModFx.DARKEN;
+        ModFx.sprTex(m, x, y, w, h, spin, (1f - R) * k, (1f - G) * k, (1f - B) * k, 1f, false, u0, v0, u1, v1);
+        ModFx.sprTex(m, x, y, w, h, spin, R, G, B, (0.12f + 0.1f * pulse) * k, true, u0, v0, u1, v1);
     }
 
     /** ModCaps.drawUnder: the player's ring and after-images. */

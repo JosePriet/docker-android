@@ -35,6 +35,10 @@
 
 .field lostLog:F
 
+.field maskName:Ljava/lang/String;
+
+.field maskSrc:Lfr/testudo/spacecorsair/display/Texture;
+
 .field npc:Z
 
 .field on:Z
