@@ -247,6 +247,7 @@ public final class ModDimension {
             St s = state.get(e);
             if (s == null || !isKre(e)) return f;
             s.last = clock;
+            if (testGod && e.isPlayer && e.life - f < 0.1f * e.maxLife) f = Math.max(0f, e.life - 0.1f * e.maxLife);   // emulator switch only
             if (!s.on) return f;
             float out = f;
             if (!e.isPlayer) {
@@ -382,7 +383,7 @@ public final class ModDimension {
             if (s.left <= 0) end(e, s, true);
         } else {
             s.energy = fill(s.energy, j, fillS(), s.hits, hitAdd());
-            if (testFull && e instanceof PlayerShip) s.energy = 1f;
+            if (testFull) s.energy = 1f;
             if (ready(s.energy, inCombat(s) || (testForce && e instanceof PlayerShip), s.on)) start(e, s, false);
         }
         s.hits = 0;
@@ -477,18 +478,19 @@ public final class ModDimension {
     }
 
     // ------------------------------------------------------------------ test switch
-    private static boolean testForce, testFull;
+    private static boolean testForce, testFull, testGod;
 
     private static void log(PlayerShip ps) {
         long now = System.currentTimeMillis();
         if (now < logNext) return;
         logNext = now + 1000;
         tv = ModDev.testValue("corsair_dimension");
-        // emulator: "force" = the player shifts when full without combat, "full" = the player's energy is always full,
-        // "god" = the player's hull never drops below 20%, "near" = Kre'tari NPCs held 900 u above the player and attacking,
+        // emulator: "force" = the player shifts when full without combat, "full" = energy always full (player and NPCs),
+        // "god" = the player's hull never drops below 10% (hull hook), "near" = Kre'tari NPCs held 900 u above the player and attacking,
         // "brood" = the Brood-Mother held 1100 u above and attacking
         testForce = tv != null && tv.contains("force");
         testFull = tv != null && tv.contains("full");
+        testGod = tv != null && tv.contains("god");
         if (tv == null || ps == null) return;
         if (tv.contains("god") && ps.life > 0 && ps.life < 0.2f * ps.maxLife) ps.life = 0.2f * ps.maxLife;
         if (tv.contains("mark")) {   // "mark" = enemies spawned by corsair_spawn within 3000 u fly as Kre'tari ships (by name)
@@ -595,7 +597,7 @@ public final class ModDimension {
         float k = s.vis;
         if (INVERT) {
             ModFx.blendNext = ModFx.INVERT;
-            ModFx.sprTex(t, x, y, w, h, spin, 0.9f * k, 0.9f * k, 0.9f * k, 0.9f * k, false, u0, v0, u1, v1);
+            ModFx.sprTex(t, x, y, w, h, spin, 0.9f * k, 0.9f * k, 0.9f * k, 1f, false, u0, v0, u1, v1);   // alpha 1: the pass is cut by an alpha test
         }
         ModFx.blendNext = ModFx.MULTIPLY;
         ModFx.sprTex(t, x, y, w, h, spin, 1f + (R - 1f) * k, 1f + (G - 1f) * k, 1f + (B - 1f) * k, 1f, false, u0, v0, u1, v1);
