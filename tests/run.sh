@@ -277,6 +277,42 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     a shell "rm -f $T/corsair_resolute $T/corsair_spawn $T/corsair_volley"
     finish; exit 0
   fi
+  # ---- v66 Helion cloak (owner 2026-12-02): corsair_helion small/big = the rules on the flown hull; firing breaks the
+  # veil, 1.5 s later it arms and the defensors lose the ship (lost / searching / gave up lines); thrust for speed and
+  # after-images; "npc" turns new enemies into small Helion NPCs (veiled while hunting, visible when they fire);
+  # then big: the Far Meridian 8 s / 6 s cycle in combat and big Helion NPCs.
+  if [ "$STAGE" = HELI ]; then
+    T=/data/local/tmp; LG=$OUT/logcat_live.txt
+    put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
+    hl() { grep -E "CorsairMod.*helion" $LG | sed 's/^.*): //'; }
+    fire() { a shell input motionevent DOWN 1962 940; sleep $1; a shell input motionevent UP 1962 940; }
+    sleep 20; need flight; shot start
+    put corsair_helion small,s5,log,god; sleep 4; shot veil_armed_1; sleep 1; shot veil_armed_2
+    log "EVIDENCE armed: $(hl | grep -E 'armed|test switch|kind=' | tail -3 | tr '\n' ' ')"
+    put corsair_spawn defensor,ai; sleep 6; shot spawned_while_veiled
+    log "EVIDENCE spawned while veiled: $(hl | grep 'kind=' | tail -2 | tr '\n' ' ')"
+    fire 3; shot fired_1; sleep 1; shot fired_2
+    log "EVIDENCE broken by fire: $(hl | grep -E 'broken|hunting=' | tail -3 | tr '\n' ' ')"
+    for k in 1 2 3 4 5 6; do sleep 1.5; shot lost_$k; done
+    log "EVIDENCE lost/search: $(hl | grep -E 'armed|lost|searching|gave up|reacquired|civil' | tail -12 | tr '\n' ' ')"
+    a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE 220 760; sleep 0.2; a shell input motionevent MOVE 222 650
+    sleep 2.5; shot thrust_1; sleep 1; shot thrust_2; sleep 1; shot thrust_3
+    a shell input motionevent UP 222 650
+    log "EVIDENCE speed: $(hl | grep 'kind=' | tail -4 | tr '\n' ' ')"
+    sleep 6; log "EVIDENCE gave up: $(hl | grep -E 'searching|gave up' | tail -6 | tr '\n' ' ')"
+    put corsair_helion small,s5,log,god,npc; put corsair_spawn frelon,ai; sleep 3; fire 1.5
+    for k in 1 2 3 4 5 6 7 8; do sleep 2; shot npc_small_$k; done
+    log "EVIDENCE npc small: $(hl | grep -E 'test npc|npc small' | tail -10 | tr '\n' ' ')"
+    a shell "touch $T/corsair_kill; chmod 644 $T/corsair_*"; sleep 3; a shell "rm -f $T/corsair_kill"
+    put corsair_helion big,s5,log,god,npcbig; put corsair_spawn defensor,ai,b; sleep 3
+    for k in $(seq 1 12); do fire 0.8; sleep 1.2; shot big_$k; done
+    for k in $(seq 1 6); do sleep 2; shot big_idle_$k; done
+    log "EVIDENCE big cycle: $(hl | grep -E 'cloak on|cloak off|npc big|test npc' | tail -14 | tr '\n' ' ')"
+    log "EVIDENCE big lines: $(hl | grep 'kind=2' | tail -6 | tr '\n' ' ')"
+    hl > $OUT/helion_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/helion_events.txt
+    a shell "rm -f $T/corsair_helion $T/corsair_spawn $T/corsair_kill"
+    finish; exit 0
+  fi
   if [ "$STAGE" = KREG ]; then
     T=/data/local/tmp; LG=$OUT/logcat_live.txt
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
