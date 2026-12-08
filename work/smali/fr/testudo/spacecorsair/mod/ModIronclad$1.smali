@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 402
+    .line 425
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 6
 
     .prologue
-    .line 406
+    .line 429
     :try_start_0
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;
 
@@ -59,7 +59,7 @@
     :try_end_b
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_b} :catch_1d
 
-    .line 410
+    .line 433
     :goto_b
     if-eqz v0, :cond_17
 
@@ -73,20 +73,20 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 411
+    .line 434
     :cond_17
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUi;->refreshBar(Landroid/app/Activity;)V
 
-    .line 412
+    .line 435
     return-void
 
-    .line 407
+    .line 430
     :catch_1d
     move-exception v0
 
-    .line 408
+    .line 431
     const/4 v0, 0x0
 
     goto :goto_b

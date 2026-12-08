@@ -6,6 +6,7 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;,
         Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
     }
 .end annotation
@@ -82,15 +83,17 @@
 
 .field private static barText:Ljava/lang/String;
 
-.field private static cachedAt:J
-
-.field private static cachedCls:I
-
-.field private static cachedOn:Z
-
-.field private static cachedPs:Lfr/testudo/spacecorsair/business/player/PlayerShip;
-
-.field private static cachedSentinel:Z
+.field private static final chips:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map",
+            "<",
+            "Lfr/testudo/spacecorsair/business/projectiles/Projectile;",
+            "Ljava/lang/Long;",
+            ">;"
+        }
+    .end annotation
+.end field
 
 .field static clock:J
 
@@ -122,6 +125,10 @@
 .field private static forceWant:F
 
 .field static volatile foundryOk:Z
+
+.field private static final gTmp:Lfr/testudo/spacecorsair/engine/Vector2;
+
+.field private static final gTmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
 .field private static halfDone:Z
 
@@ -185,6 +192,8 @@
 
 .field private static savedFrac:F
 
+.field private static volatile snap:Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
+
 .field private static testNpc:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -209,23 +218,25 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 4
+    .registers 9
 
     .prologue
-    const/4 v3, 0x1
+    const/4 v4, 0x0
 
-    const/4 v2, -0x1
+    const/4 v8, 0x1
 
-    const/high16 v1, -0x40800000    # -1.0f
+    const/4 v5, -0x1
 
-    .line 173
+    const/high16 v7, -0x40800000    # -1.0f
+
+    .line 174
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    invoke-direct {v0, v3}, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;-><init>(Z)V
+    invoke-direct {v0, v8}, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;-><init>(Z)V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    .line 174
+    .line 175
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -236,41 +247,51 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
-    .line 178
+    .line 179
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->missiles:Ljava/util/List;
 
-    .line 179
+    .line 180
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->drones:Ljava/util/List;
 
-    .line 180
+    .line 181
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->hostiles:Ljava/util/List;
 
-    .line 181
+    .line 182
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->own:Ljava/util/List;
 
-    .line 187
-    sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedCls:I
+    .line 197
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
 
-    .line 189
-    sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->foundryOk:Z
+    const/4 v1, 0x0
 
-    .line 210
+    const-wide/high16 v2, -0x4000000000000000L    # -2.0
+
+    move v6, v4
+
+    invoke-direct/range {v0 .. v6}, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;-><init>(Lfr/testudo/spacecorsair/business/player/PlayerShip;JZIZ)V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap:Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
+
+    .line 198
+    sput-boolean v8, Lfr/testudo/spacecorsair/mod/ModIronclad;->foundryOk:Z
+
+    .line 228
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -281,7 +302,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->npcCache:Ljava/util/Map;
 
-    .line 284
+    .line 304
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
@@ -294,28 +315,52 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 308
-    sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
+    .line 305
+    new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 443
-    sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceBase:F
+    invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
 
-    sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceSet:F
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceWant:F
+    new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 458
+    invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp2:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 329
+    sput v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
+
+    .line 466
+    sput v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceBase:F
+
+    sput v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceSet:F
+
+    sput v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceWant:F
+
+    .line 481
     const-wide/16 v0, -0x2710
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->dpsAt:J
 
-    .line 801
-    sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->hudBar:Z
+    .line 578
+    new-instance v0, Ljava/util/WeakHashMap;
 
-    .line 805
-    sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->barA:I
+    invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
-    sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->barB:I
+    invoke-static {v0}, Ljava/util/Collections;->synchronizedMap(Ljava/util/Map;)Ljava/util/Map;
+
+    move-result-object v0
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->chips:Ljava/util/Map;
+
+    .line 835
+    sput-boolean v8, Lfr/testudo/spacecorsair/mod/ModIronclad;->hudBar:Z
+
+    .line 839
+    sput v5, Lfr/testudo/spacecorsair/mod/ModIronclad;->barA:I
+
+    sput v5, Lfr/testudo/spacecorsair/mod/ModIronclad;->barB:I
 
     return-void
 .end method
@@ -324,7 +369,7 @@
     .registers 1
 
     .prologue
-    .line 51
+    .line 52
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -334,7 +379,7 @@
     .registers 1
 
     .prologue
-    .line 50
+    .line 51
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairNow()Ljava/lang/String;
 
     move-result-object v0
@@ -346,7 +391,7 @@
     .registers 10
 
     .prologue
-    .line 580
+    .line 612
     const/4 v0, 0x0
 
     :goto_1
@@ -377,7 +422,7 @@
 
     goto :goto_1
 
-    .line 581
+    .line 613
     :cond_19
     return-void
 .end method
@@ -386,7 +431,7 @@
     .registers 3
 
     .prologue
-    .line 495
+    .line 522
     if-eqz p0, :cond_f
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
@@ -416,7 +461,7 @@
     .registers 8
 
     .prologue
-    .line 636
+    .line 669
     sub-float v0, p3, p1
 
     float-to-double v0, v0
@@ -446,7 +491,7 @@
     .registers 4
 
     .prologue
-    .line 67
+    .line 68
     const-string v0, "ironclad.armour"
 
     const/high16 v1, 0x3fc00000    # 1.5f
@@ -466,7 +511,7 @@
     .registers 6
 
     .prologue
-    .line 135
+    .line 136
     const/4 v0, 0x0
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -510,7 +555,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 510
+    .line 537
     :try_start_1
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->isDrone(Lfr/testudo/spacecorsair/business/Element;)Z
 
@@ -536,12 +581,12 @@
     :cond_13
     const/4 v0, 0x1
 
-    .line 512
+    .line 539
     :cond_14
     :goto_14
     return v0
 
-    .line 511
+    .line 538
     :catch_15
     move-exception v1
 
@@ -552,7 +597,7 @@
     .registers 4
 
     .prologue
-    .line 73
+    .line 74
     const-string v0, "ironclad.brood_cut"
 
     const/high16 v1, 0x3f400000    # 0.75f
@@ -572,7 +617,7 @@
     .registers 8
 
     .prologue
-    .line 130
+    .line 131
     const/4 v0, 0x0
 
     mul-float v1, p0, p1
@@ -600,7 +645,7 @@
 
     const/4 v0, 0x0
 
-    .line 149
+    .line 150
     cmpg-float v2, p0, v0
 
     if-gez v2, :cond_9
@@ -625,11 +670,12 @@
     .registers 2
 
     .prologue
-    .line 360
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
+    .line 383
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
 
-    .line 361
-    sget v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedCls:I
+    move-result-object v0
+
+    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->cls:I
 
     return v0
 .end method
@@ -640,7 +686,7 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 254
+    .line 274
     if-eqz p0, :cond_f
 
     cmpg-float v1, p1, v4
@@ -656,25 +702,25 @@
 
     if-eqz v1, :cond_10
 
-    .line 280
+    .line 300
     :cond_f
     :goto_f
     return p1
 
-    .line 257
+    .line 277
     :cond_10
     instance-of v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
     if-eqz v1, :cond_76
 
-    .line 258
+    .line 278
     move-object v0, p0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
     move-object v1, v0
 
-    .line 259
+    .line 279
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
 
     move-result v2
@@ -687,10 +733,10 @@
 
     if-lez v2, :cond_f
 
-    .line 260
+    .line 280
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    .line 261
+    .line 281
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->armour()F
 
     move-result v3
@@ -699,7 +745,7 @@
 
     mul-float/2addr v1, v3
 
-    .line 268
+    .line 288
     :goto_2d
     cmpg-float v3, v1, v4
 
@@ -711,7 +757,7 @@
 
     if-lez v3, :cond_f
 
-    .line 269
+    .line 289
     iget v3, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
     mul-float/2addr v3, v1
@@ -724,7 +770,7 @@
 
     move-result-object v3
 
-    .line 270
+    .line 290
     const/4 v4, 0x1
 
     aget v4, v3, v4
@@ -737,7 +783,7 @@
 
     iput v1, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
-    .line 271
+    .line 291
     iget v4, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
     iget-boolean v1, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->player:Z
@@ -751,29 +797,27 @@
 
     move-result v1
 
-    .line 272
+    .line 292
     iget v4, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->bands:I
 
     if-le v1, v4, :cond_6b
 
-    .line 273
-    iget v4, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    .line 293
+    iget-object v4, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
 
     iget v5, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->bands:I
 
     sub-int v5, v1, v5
 
-    add-int/2addr v4, v5
+    invoke-virtual {v4, v5}, Ljava/util/concurrent/atomic/AtomicInteger;->addAndGet(I)I
 
-    iput v4, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
-
-    .line 274
+    .line 294
     iput v1, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->bands:I
 
-    .line 275
+    .line 295
     invoke-static {p0, v2, p2, p3}, Lfr/testudo/spacecorsair/mod/ModIronclad;->hitSpot(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
-    .line 277
+    .line 297
     :cond_6b
     iget-boolean v1, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->player:Z
 
@@ -783,7 +827,7 @@
 
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->armourChanged:Z
 
-    .line 278
+    .line 298
     :cond_72
     const/4 v1, 0x0
 
@@ -791,7 +835,7 @@
 
     goto :goto_f
 
-    .line 263
+    .line 283
     :cond_76
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
@@ -803,15 +847,15 @@
 
     if-lez v1, :cond_f
 
-    .line 264
+    .line 284
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->npc(Lfr/testudo/spacecorsair/business/Element;)Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     move-result-object v2
 
-    .line 265
+    .line 285
     if-eqz v2, :cond_f
 
-    .line 266
+    .line 286
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->enemyArmour()F
 
     move-result v1
@@ -824,13 +868,13 @@
 
     goto :goto_2d
 
-    .line 271
+    .line 291
     :cond_8e
     const/4 v1, 0x4
 
     goto :goto_55
 
-    .line 279
+    .line 299
     :catch_90
     move-exception v1
 
@@ -841,7 +885,7 @@
     .registers 2
 
     .prologue
-    .line 796
+    .line 830
     if-eqz p0, :cond_10
 
     :try_start_2
@@ -859,12 +903,12 @@
     :try_end_10
     .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_10} :catch_11
 
-    .line 798
+    .line 832
     :cond_10
     :goto_10
     return-void
 
-    .line 797
+    .line 831
     :catch_11
     move-exception v0
 
@@ -875,7 +919,7 @@
     .registers 22
 
     .prologue
-    .line 640
+    .line 673
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->aim:[F
@@ -902,7 +946,7 @@
 
     aput v3, v2, p2
 
-    .line 641
+    .line 674
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->tx:[F
@@ -943,28 +987,28 @@
 
     aput-wide v4, v2, p2
 
-    .line 642
+    .line 675
     const/4 v2, 0x0
 
     move-object/from16 v0, p5
 
     iput v2, v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;->radiusDamage:F
 
-    .line 643
+    .line 676
     const/4 v2, 0x0
 
     move-object/from16 v0, p5
 
     iput v2, v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;->damage:F
 
-    .line 644
+    .line 677
     const-wide/16 v2, 0x0
 
     move-object/from16 v0, p5
 
     iput-wide v2, v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;->lifeTimeInMilli:J
 
-    .line 645
+    .line 678
     move-object/from16 v0, p1
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->downs:I
@@ -975,7 +1019,7 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->downs:I
 
-    .line 646
+    .line 679
     const-string v2, "fx_core"
 
     move-object/from16 v0, p5
@@ -1014,7 +1058,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 647
+    .line 680
     const-string v2, "fx_sparks_sheet"
 
     const/4 v3, 0x4
@@ -1047,7 +1091,7 @@
 
     invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 648
+    .line 681
     const-string v3, "wpn_auto"
 
     move-object/from16 v0, p0
@@ -1065,7 +1109,7 @@
 
     invoke-static {v3, v2, v4, v6, v7}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 649
+    .line 682
     move-object/from16 v0, p1
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->downs:I
@@ -1141,17 +1185,17 @@
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModIronclad;->log(Ljava/lang/String;)V
 
-    .line 650
+    .line 683
     :cond_ff
     return-void
 
-    .line 648
+    .line 681
     :cond_100
     const v2, 0x3e6147ae    # 0.22f
 
     goto :goto_ac
 
-    .line 649
+    .line 682
     :cond_104
     const-string v2, "npc"
 
@@ -1162,7 +1206,7 @@
     .registers 26
 
     .prologue
-    .line 692
+    .line 726
     invoke-static/range {p2 .. p2}, Lfr/testudo/spacecorsair/mod/ModScars;->dimW(Lfr/testudo/spacecorsair/display/Drawable;)F
 
     move-result v20
@@ -1175,35 +1219,31 @@
 
     move-result v5
 
-    .line 693
+    .line 727
     const/4 v4, 0x0
 
     cmpg-float v4, v5, v4
 
     if-gtz v4, :cond_12
 
-    .line 713
+    .line 747
     :cond_11
     return-void
 
-    .line 694
+    .line 728
     :cond_12
-    :goto_12
     move-object/from16 v0, p1
 
-    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    if-lez v4, :cond_2e
+    const/4 v6, 0x0
 
-    move-object/from16 v0, p1
+    invoke-virtual {v4, v6}, Ljava/util/concurrent/atomic/AtomicInteger;->getAndSet(I)I
 
-    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    move-result v4
 
-    add-int/lit8 v4, v4, -0x1
-
-    move-object/from16 v0, p1
-
-    iput v4, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    :goto_1b
+    if-lez v4, :cond_2b
 
     move-object/from16 v0, p0
 
@@ -1215,10 +1255,12 @@
 
     invoke-static {v0, v1, v2, v3, v5}, Lfr/testudo/spacecorsair/mod/ModIronclad;->shed(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;FFF)V
 
-    goto :goto_12
+    add-int/lit8 v4, v4, -0x1
 
-    .line 695
-    :cond_2e
+    goto :goto_1b
+
+    .line 729
+    :cond_2b
     const/16 v4, 0x8
 
     move-object/from16 v0, p1
@@ -1229,15 +1271,15 @@
 
     move-result v22
 
-    .line 696
+    .line 730
     if-lez v22, :cond_11
 
-    .line 697
+    .line 731
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->gunTex()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 698
+    .line 732
     const/high16 v6, 0x41600000    # 14.0f
 
     const/high16 v7, 0x42280000    # 42.0f
@@ -1254,19 +1296,19 @@
 
     move-result v7
 
-    .line 699
+    .line 733
     const/4 v5, 0x0
 
     move/from16 v19, v5
 
-    :goto_51
+    :goto_4e
     move/from16 v0, v19
 
     move/from16 v1, v22
 
     if-ge v0, v1, :cond_11
 
-    .line 700
+    .line 734
     move/from16 v0, v19
 
     move/from16 v1, v22
@@ -1275,7 +1317,7 @@
 
     move-result-object v5
 
-    .line 701
+    .line 735
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1300,7 +1342,7 @@
 
     invoke-static {v6, v8, v9, v5, v10}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 702
+    .line 736
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -1309,7 +1351,7 @@
 
     iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
 
-    .line 703
+    .line 737
     move-object/from16 v0, p1
 
     iget-object v8, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->aim:[F
@@ -1320,7 +1362,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_99
+    if-nez v8, :cond_96
 
     sget-wide v8, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
@@ -1336,15 +1378,15 @@
 
     cmp-long v8, v8, v10
 
-    if-lez v8, :cond_147
+    if-lez v8, :cond_144
 
-    :cond_99
+    :cond_96
     move-object/from16 v0, p0
 
     iget v9, v0, Lfr/testudo/spacecorsair/business/Element;->spin:F
 
-    .line 704
-    :goto_9d
+    .line 738
+    :goto_9a
     const v10, 0x3f59999a    # 0.85f
 
     const v11, 0x3f51eb85    # 0.82f
@@ -1359,7 +1401,7 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 705
+    .line 739
     const/4 v8, 0x0
 
     const/high16 v10, 0x3f800000    # 1.0f
@@ -1386,14 +1428,14 @@
 
     move-result v17
 
-    .line 706
+    .line 740
     const/4 v8, 0x0
 
     cmpl-float v8, v17, v8
 
-    if-lez v8, :cond_100
+    if-lez v8, :cond_fd
 
-    .line 707
+    .line 741
     sget-object v8, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const/4 v10, 0x0
@@ -1416,7 +1458,7 @@
 
     invoke-virtual {v8, v10, v11}, Lfr/testudo/spacecorsair/engine/Vector2;->applyRotatation(D)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 708
+    .line 742
     const-string v8, "fx_core"
 
     sget-object v9, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1455,8 +1497,8 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 710
-    :cond_100
+    .line 744
+    :cond_fd
     const/4 v8, 0x0
 
     const/high16 v9, 0x3f800000    # 1.0f
@@ -1483,12 +1525,12 @@
 
     move-result v9
 
-    .line 711
+    .line 745
     const/4 v8, 0x0
 
     cmpl-float v8, v9, v8
 
-    if-lez v8, :cond_141
+    if-lez v8, :cond_13e
 
     const-string v8, "fx_beam"
 
@@ -1526,33 +1568,33 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 699
-    :cond_141
+    .line 733
+    :cond_13e
     add-int/lit8 v5, v19, 0x1
 
     move/from16 v19, v5
 
-    goto/16 :goto_51
+    goto/16 :goto_4e
 
-    .line 703
-    :cond_147
+    .line 737
+    :cond_144
     move-object/from16 v0, p1
 
     iget-object v8, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->aim:[F
 
     aget v9, v8, v19
 
-    goto/16 :goto_9d
+    goto/16 :goto_9a
 .end method
 
 .method private static drone(Lfr/testudo/spacecorsair/business/Element;ZF)Lfr/testudo/spacecorsair/business/Element;
     .registers 9
 
     .prologue
-    .line 600
+    .line 632
     const/4 v3, 0x0
 
-    .line 602
+    .line 634
     const/4 v0, 0x0
 
     move v4, v0
@@ -1568,7 +1610,7 @@
 
     if-ge v4, v0, :cond_4f
 
-    .line 603
+    .line 635
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->drones:Ljava/util/List;
 
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -1577,7 +1619,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 604
+    .line 636
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
@@ -1588,7 +1630,7 @@
 
     move-object v0, v3
 
-    .line 602
+    .line 634
     :cond_1c
     :goto_1c
     add-int/lit8 v4, v4, 0x1
@@ -1599,13 +1641,13 @@
 
     goto :goto_4
 
-    .line 605
+    .line 637
     :cond_21
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/Mod;->isDrone(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
 
-    .line 606
+    .line 638
     if-ne p1, v1, :cond_2a
 
     move v1, v2
@@ -1614,7 +1656,7 @@
 
     goto :goto_1c
 
-    .line 607
+    .line 639
     :cond_2a
     if-eqz p1, :cond_40
 
@@ -1642,7 +1684,7 @@
 
     goto :goto_1c
 
-    .line 608
+    .line 640
     :cond_40
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -1652,7 +1694,7 @@
 
     move-result v1
 
-    .line 609
+    .line 641
     cmpg-float v5, v1, v2
 
     if-ltz v5, :cond_1c
@@ -1663,7 +1705,7 @@
 
     goto :goto_1c
 
-    .line 611
+    .line 643
     :cond_4f
     return-object v3
 .end method
@@ -1674,7 +1716,7 @@
     .prologue
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 125
+    .line 126
     mul-float v1, p0, p2
 
     if-eqz p1, :cond_7
@@ -1691,7 +1733,7 @@
     .registers 4
 
     .prologue
-    .line 72
+    .line 73
     const-string v0, "ironclad.drone_hit"
 
     const v1, 0x3eae147b    # 0.34f
@@ -1711,7 +1753,7 @@
     .registers 4
 
     .prologue
-    .line 68
+    .line 69
     const-string v0, "ironclad.enemy_armour"
 
     const/high16 v1, 0x3f400000    # 0.75f
@@ -1731,10 +1773,10 @@
     .registers 5
 
     .prologue
-    .line 628
+    .line 661
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->attackTarget:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 629
+    .line 662
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
@@ -1759,18 +1801,18 @@
 
     if-gez v1, :cond_1b
 
-    .line 632
+    .line 665
     :cond_1a
     :goto_1a
     return-object v0
 
-    .line 630
+    .line 663
     :cond_1b
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 631
+    .line 664
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
@@ -1793,7 +1835,7 @@
 
     if-ltz v1, :cond_1a
 
-    .line 632
+    .line 665
     :cond_35
     const/4 v0, 0x0
 
@@ -1804,10 +1846,10 @@
     .registers 3
 
     .prologue
-    .line 534
+    .line 561
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->attackTarget:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 535
+    .line 562
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
@@ -1849,12 +1891,12 @@
     .registers 2
 
     .prologue
-    .line 371
+    .line 393
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->keyNow()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 372
+    .line 394
     if-eqz v0, :cond_13
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
@@ -1888,7 +1930,7 @@
 
     const/4 v0, 0x4
 
-    .line 98
+    .line 99
     if-nez p1, :cond_9
 
     if-eq p0, v1, :cond_9
@@ -1900,12 +1942,12 @@
     :cond_9
     const/16 v0, 0x8
 
-    .line 100
+    .line 101
     :cond_b
     :goto_b
     return v0
 
-    .line 99
+    .line 100
     :cond_c
     if-eq p0, v0, :cond_11
 
@@ -1923,7 +1965,7 @@
     .registers 5
 
     .prologue
-    .line 76
+    .line 77
     const/high16 v0, 0x447a0000    # 1000.0f
 
     const-string v1, "ironclad.gun_s"
@@ -1949,7 +1991,7 @@
     .registers 4
 
     .prologue
-    .line 71
+    .line 72
     const-string v0, "ironclad.gun_share"
 
     const v1, 0x3d4ccccd    # 0.05f
@@ -1969,7 +2011,7 @@
     .registers 2
 
     .prologue
-    .line 686
+    .line 720
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -1978,7 +2020,7 @@
 
     move-result-object v0
 
-    .line 687
+    .line 721
     if-eqz v0, :cond_9
 
     :goto_8
@@ -1994,7 +2036,7 @@
     .registers 22
 
     .prologue
-    .line 558
+    .line 590
     const/16 v2, 0x8
 
     move-object/from16 v0, p1
@@ -2005,25 +2047,25 @@
 
     move-result v11
 
-    .line 559
+    .line 591
     if-gtz v11, :cond_d
 
-    .line 577
+    .line 609
     :cond_c
     return-void
 
-    .line 560
+    .line 592
     :cond_d
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->range()F
 
     move-result v12
 
-    .line 561
+    .line 593
     invoke-virtual/range {p0 .. p0}, Lfr/testudo/spacecorsair/business/Element;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v3
 
-    .line 562
+    .line 594
     if-nez v3, :cond_3b
 
     const/high16 v2, 0x43480000    # 200.0f
@@ -2037,14 +2079,14 @@
 
     move v9, v2
 
-    .line 563
+    .line 595
     :goto_1f
     const/4 v4, 0x0
 
     :goto_20
     if-ge v4, v11, :cond_c
 
-    .line 564
+    .line 596
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->reload:[J
@@ -2055,7 +2097,7 @@
 
     aput-wide v6, v2, v4
 
-    .line 565
+    .line 597
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->reload:[J
@@ -2068,13 +2110,13 @@
 
     if-lez v2, :cond_47
 
-    .line 563
+    .line 595
     :goto_38
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_20
 
-    .line 562
+    .line 594
     :cond_3b
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModScars;->dimW(Lfr/testudo/spacecorsair/display/Drawable;)F
 
@@ -2093,13 +2135,13 @@
 
     goto :goto_1f
 
-    .line 566
+    .line 598
     :cond_47
     invoke-static {v4, v11}, Lfr/testudo/spacecorsair/mod/ModIronclad;->slot(II)[F
 
     move-result-object v2
 
-    .line 567
+    .line 599
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2120,20 +2162,20 @@
 
     mul-float/2addr v2, v9
 
-    sget-object v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp2:Lfr/testudo/spacecorsair/engine/Vector2;
+    sget-object v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-static {v3, v5, v6, v2, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 568
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp2:Lfr/testudo/spacecorsair/engine/Vector2;
+    .line 600
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v5, v2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp2:Lfr/testudo/spacecorsair/engine/Vector2;
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v6, v2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
 
-    .line 569
+    .line 601
     move-object/from16 v0, p0
 
     move/from16 v1, p4
@@ -2142,7 +2184,7 @@
 
     move-result-object v7
 
-    .line 570
+    .line 602
     if-eqz v7, :cond_84
 
     move-object/from16 v2, p0
@@ -2163,7 +2205,7 @@
 
     goto :goto_38
 
-    .line 571
+    .line 603
     :cond_84
     move-object/from16 v0, p0
 
@@ -2173,7 +2215,7 @@
 
     move-result-object v7
 
-    .line 572
+    .line 604
     if-eqz v7, :cond_a0
 
     move-object/from16 v2, p0
@@ -2194,7 +2236,7 @@
 
     goto :goto_38
 
-    .line 573
+    .line 605
     :cond_a0
     if-eqz p4, :cond_d0
 
@@ -2204,7 +2246,7 @@
 
     move-result-object v7
 
-    .line 574
+    .line 606
     :goto_a8
     if-eqz v7, :cond_d9
 
@@ -2249,7 +2291,7 @@
     :cond_d0
     move-object/from16 v2, p0
 
-    .line 573
+    .line 605
     check-cast v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     invoke-static {v2, v12}, Lfr/testudo/spacecorsair/mod/ModIronclad;->enemyTarget(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;F)Lfr/testudo/spacecorsair/business/Element;
@@ -2258,7 +2300,7 @@
 
     goto :goto_a8
 
-    .line 575
+    .line 607
     :cond_d9
     move-object/from16 v0, p1
 
@@ -2275,7 +2317,7 @@
     .registers 21
 
     .prologue
-    .line 653
+    .line 686
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->aim:[F
@@ -2302,7 +2344,7 @@
 
     aput v3, v2, p2
 
-    .line 654
+    .line 687
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->tx:[F
@@ -2343,7 +2385,7 @@
 
     aput-wide v4, v2, p2
 
-    .line 655
+    .line 688
     move-object/from16 v0, p5
 
     iget v2, v0, Lfr/testudo/spacecorsair/business/Element;->maxLife:F
@@ -2364,19 +2406,19 @@
 
     move-result v2
 
-    .line 656
+    .line 689
     move-object/from16 v0, p5
 
     iget v14, v0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
-    .line 657
+    .line 690
     const/4 v3, 0x0
 
     move-object/from16 v0, p5
 
     invoke-virtual {v0, v2, p0, v3}, Lfr/testudo/spacecorsair/business/Element;->applyDamage(FLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
-    .line 658
+    .line 691
     move-object/from16 v0, p1
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->droneHits:I
@@ -2387,7 +2429,7 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->droneHits:I
 
-    .line 659
+    .line 692
     const-string v2, "fx_sparks_sheet"
 
     const/4 v3, 0x4
@@ -2420,7 +2462,7 @@
 
     invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 660
+    .line 693
     const-string v3, "wpn_auto"
 
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
@@ -2436,7 +2478,7 @@
 
     invoke-static {v3, v2, v4, v6, v7}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 661
+    .line 694
     move-object/from16 v0, p1
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->droneHits:I
@@ -2531,17 +2573,17 @@
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModIronclad;->log(Ljava/lang/String;)V
 
-    .line 662
+    .line 695
     :cond_fa
     return-void
 
-    .line 660
+    .line 693
     :cond_fb
     const v2, 0x3e6147ae    # 0.22f
 
     goto :goto_94
 
-    .line 661
+    .line 694
     :cond_ff
     const-string v2, "npc"
 
@@ -2563,7 +2605,7 @@
 
     const-wide/high16 v2, 0x3fe0000000000000L    # 0.5
 
-    .line 288
+    .line 309
     if-eqz p3, :cond_29
 
     :try_start_8
@@ -2573,13 +2615,13 @@
 
     iget-object v0, p3, Lfr/testudo/spacecorsair/business/projectiles/Projectile;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 289
+    .line 310
     :goto_e
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/Element;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v1
 
-    .line 290
+    .line 311
     if-eqz v0, :cond_16
 
     if-nez v1, :cond_32
@@ -2609,12 +2651,12 @@
 
     iput v0, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->hv:F
 
-    .line 299
+    .line 320
     :cond_28
     :goto_28
     return-void
 
-    .line 288
+    .line 309
     :cond_29
     if-eqz p2, :cond_30
 
@@ -2629,7 +2671,7 @@
 
     goto :goto_e
 
-    .line 291
+    .line 312
     :cond_32
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModScars;->dimW(Lfr/testudo/spacecorsair/display/Drawable;)F
 
@@ -2639,7 +2681,7 @@
 
     move-result v1
 
-    .line 292
+    .line 313
     cmpg-float v3, v2, v4
 
     if-lez v3, :cond_28
@@ -2648,8 +2690,8 @@
 
     if-lez v3, :cond_28
 
-    .line 293
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp:Lfr/testudo/spacecorsair/engine/Vector2;
+    .line 314
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v4, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
@@ -2683,12 +2725,12 @@
 
     invoke-virtual {v0, v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;->applyRotatation(D)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 294
+    .line 315
     const v0, -0x41333333    # -0.4f
 
     const v3, 0x3ecccccd    # 0.4f
 
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp:Lfr/testudo/spacecorsair/engine/Vector2;
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
@@ -2704,12 +2746,12 @@
 
     iput v0, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->hu:F
 
-    .line 295
+    .line 316
     const v0, -0x41333333    # -0.4f
 
     const v2, 0x3ecccccd    # 0.4f
 
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp:Lfr/testudo/spacecorsair/engine/Vector2;
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->gTmp:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
 
@@ -2729,7 +2771,7 @@
 
     goto :goto_28
 
-    .line 296
+    .line 317
     :catch_8e
     move-exception v0
 
@@ -2740,10 +2782,11 @@
     .registers 8
 
     .prologue
-    .line 615
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitByPlayer:Lfr/testudo/spacecorsair/business/Element;
+    .line 647
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitByPlayer:Lfr/testudo/spacecorsair/business/Element;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
+    .line 648
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
@@ -2751,19 +2794,17 @@
 
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
-    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitAt:J
+    sget-wide v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitAt:J
 
-    sub-long/2addr v0, v2
+    sub-long/2addr v0, v4
 
-    const-wide/16 v2, 0xfa0
+    const-wide/16 v4, 0xfa0
 
-    cmp-long v0, v0, v2
+    cmp-long v0, v0, v4
 
     if-gez v0, :cond_2e
 
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitByPlayer:Lfr/testudo/spacecorsair/business/Element;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+    iget-object v0, v3, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -2777,25 +2818,27 @@
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->hostiles:Ljava/util/List;
 
-    sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitByPlayer:Lfr/testudo/spacecorsair/business/Element;
-
-    invoke-interface {v0, v1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+    invoke-interface {v0, v3}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
     move-result v0
 
     if-eqz v0, :cond_2e
 
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitByPlayer:Lfr/testudo/spacecorsair/business/Element;
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerMayShoot(Lfr/testudo/spacecorsair/business/Element;)Z
 
-    .line 624
+    move-result v0
+
+    if-eqz v0, :cond_2e
+
+    .line 657
     :cond_2d
     return-object v3
 
-    .line 616
+    .line 649
     :cond_2e
     const/4 v3, 0x0
 
-    .line 618
+    .line 651
     const/4 v0, 0x0
 
     move v4, v0
@@ -2811,7 +2854,7 @@
 
     if-ge v4, v0, :cond_2d
 
-    .line 619
+    .line 652
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->hostiles:Ljava/util/List;
 
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -2820,7 +2863,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 620
+    .line 653
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->alive(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v2
@@ -2835,7 +2878,7 @@
 
     move-object v0, v3
 
-    .line 618
+    .line 651
     :goto_4f
     add-int/lit8 v2, v4, 0x1
 
@@ -2845,7 +2888,7 @@
 
     goto :goto_32
 
-    .line 621
+    .line 654
     :cond_54
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -2855,7 +2898,7 @@
 
     move-result v2
 
-    .line 622
+    .line 655
     cmpg-float v5, v2, v1
 
     if-gez v5, :cond_62
@@ -2876,7 +2919,7 @@
     .prologue
     const/high16 v6, 0x40000000    # 2.0f
 
-    .line 810
+    .line 844
     :try_start_2
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->hudBar:Z
 
@@ -2894,16 +2937,16 @@
 
     if-nez v0, :cond_13
 
-    .line 827
+    .line 861
     :cond_12
     :goto_12
     return-void
 
-    .line 811
+    .line 845
     :cond_13
     sget-object v0, Lfr/testudo/spacecorsair/engine/GameRenderer;->lifeBar:Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
-    .line 812
+    .line 846
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
     if-eqz v1, :cond_1d
@@ -2912,7 +2955,7 @@
 
     if-eq v1, v0, :cond_4f
 
-    .line 813
+    .line 847
     :cond_1d
     new-instance v1, Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
@@ -2948,7 +2991,7 @@
 
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
-    .line 814
+    .line 848
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
     const v2, 0x3f733333    # 0.95f
@@ -2961,10 +3004,10 @@
 
     invoke-virtual {v1, v2, v3, v4, v5}, Lfr/testudo/spacecorsair/display/hud/InfoBar;->setValueColor(FFFF)V
 
-    .line 815
+    .line 849
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->barFor:Ljava/lang/Object;
 
-    .line 817
+    .line 851
     :cond_4f
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
@@ -2978,12 +3021,12 @@
 
     invoke-virtual {v1, v2}, Lfr/testudo/spacecorsair/display/hud/InfoBar;->setValue(F)V
 
-    .line 818
+    .line 852
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBar;
 
     invoke-virtual {v1, p0}, Lfr/testudo/spacecorsair/display/hud/InfoBar;->draw(Ljavax/microedition/khronos/opengles/GL10;)V
 
-    .line 819
+    .line 853
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     iget v1, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
@@ -3014,7 +3057,7 @@
 
     move-result v2
 
-    .line 820
+    .line 854
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->barText:Ljava/lang/String;
 
     if-eqz v3, :cond_87
@@ -3072,7 +3115,7 @@
 
     sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->barB:I
 
-    .line 821
+    .line 855
     :cond_b4
     iget-object v1, v0, Lfr/testudo/spacecorsair/display/hud/InfoBar;->centerPosition:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -3090,7 +3133,7 @@
 
     float-to-int v2, v1
 
-    .line 822
+    .line 856
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->barText:Ljava/lang/String;
 
     sget v3, Lfr/testudo/spacecorsair/engine/GameRenderer;->screenWidthY:I
@@ -3135,7 +3178,7 @@
 
     goto/16 :goto_12
 
-    .line 824
+    .line 858
     :catch_ea
     move-exception v0
 
@@ -3146,12 +3189,12 @@
     .registers 3
 
     .prologue
-    .line 365
+    .line 387
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
 
-    .line 366
+    .line 388
     if-nez v0, :cond_8
 
     const/4 v0, 0x0
@@ -3191,7 +3234,7 @@
     .prologue
     const/high16 v2, 0x3f000000    # 0.5f
 
-    .line 112
+    .line 113
     add-int/lit8 v0, p0, -0x1
 
     int-to-float v0, v0
@@ -3204,7 +3247,7 @@
 
     move-result v0
 
-    .line 113
+    .line 114
     mul-float/2addr v0, v2
 
     add-float/2addr v0, v2
@@ -3218,7 +3261,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 518
+    .line 545
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->missiles:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
@@ -3235,7 +3278,7 @@
 
     invoke-interface {v0}, Ljava/util/List;->clear()V
 
-    .line 519
+    .line 546
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -3246,7 +3289,7 @@
 
     move v2, v3
 
-    .line 520
+    .line 547
     :goto_1e
     invoke-interface {v4}, Ljava/util/List;->size()I
 
@@ -3254,21 +3297,21 @@
 
     if-ge v2, v0, :cond_a9
 
-    .line 521
+    .line 548
     invoke-interface {v4, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 522
+    .line 549
     if-eqz v0, :cond_30
 
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
     if-eqz v1, :cond_34
 
-    .line 520
+    .line 547
     :cond_30
     :goto_30
     add-int/lit8 v0, v2, 0x1
@@ -3277,7 +3320,7 @@
 
     goto :goto_1e
 
-    .line 523
+    .line 550
     :cond_34
     instance-of v1, v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;
 
@@ -3301,7 +3344,7 @@
 
     goto :goto_30
 
-    .line 524
+    .line 551
     :cond_49
     instance-of v1, v0, Lfr/testudo/spacecorsair/business/projectiles/Projectile;
 
@@ -3325,7 +3368,7 @@
 
     if-eq v0, p0, :cond_30
 
-    .line 525
+    .line 552
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/Mod;->isDrone(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
@@ -3354,7 +3397,7 @@
     :cond_76
     const/4 v1, 0x1
 
-    .line 526
+    .line 553
     :goto_77
     if-eqz v1, :cond_81
 
@@ -3367,10 +3410,10 @@
     :cond_7f
     move v1, v3
 
-    .line 525
+    .line 552
     goto :goto_77
 
-    .line 527
+    .line 554
     :cond_81
     instance-of v1, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
@@ -3392,7 +3435,7 @@
 
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 528
+    .line 555
     :cond_96
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerSide(Lfr/testudo/spacecorsair/business/Element;)Z
 
@@ -3414,7 +3457,7 @@
 
     goto :goto_30
 
-    .line 530
+    .line 557
     :cond_a9
     return-void
 .end method
@@ -3423,12 +3466,12 @@
     .registers 3
 
     .prologue
-    .line 313
+    .line 334
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v0
 
-    .line 314
+    .line 335
     if-eqz v0, :cond_8
 
     if-nez p0, :cond_b
@@ -3436,7 +3479,7 @@
     :cond_8
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 315
+    .line 336
     :goto_a
     return v0
 
@@ -3464,7 +3507,7 @@
     .registers 4
 
     .prologue
-    .line 917
+    .line 952
     sget v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->logs:I
 
     add-int/lit8 v1, v0, 0x1
@@ -3497,7 +3540,7 @@
 
     invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 918
+    .line 953
     :cond_22
     return-void
 .end method
@@ -3508,30 +3551,30 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 890
+    .line 924
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 891
+    .line 925
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->logNext:J
 
     cmp-long v2, v0, v2
 
     if-gez v2, :cond_c
 
-    .line 914
+    .line 949
     :cond_b
     :goto_b
     return-void
 
-    .line 892
+    .line 926
     :cond_c
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->tv()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 893
+    .line 927
     if-eqz v2, :cond_b
 
     const-string v3, "log"
@@ -3542,43 +3585,46 @@
 
     if-eqz v2, :cond_b
 
-    .line 894
+    .line 928
     const-wide/16 v2, 0x3e8
 
     add-long/2addr v0, v2
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->logNext:J
 
-    .line 895
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "ironclad p on="
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
-
-    move-result v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+    .line 929
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
 
     move-result-object v0
 
-    const-string v1, " cls="
+    .line 930
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, "ironclad p on="
 
-    move-result-object v0
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    sget v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedCls:I
+    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->on:Z
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " cls="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->cls:I
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
     const-string v1, " armour="
 
-    .line 896
+    .line 931
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -3639,7 +3685,7 @@
 
     const-string v1, " force="
 
-    .line 897
+    .line 932
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -3678,7 +3724,7 @@
 
     const-string v1, " shots="
 
-    .line 898
+    .line 933
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -3721,7 +3767,7 @@
 
     const-string v1, " price="
 
-    .line 899
+    .line 934
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -3768,7 +3814,7 @@
 
     const-string v1, " hostiles="
 
-    .line 900
+    .line 935
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -3783,18 +3829,18 @@
 
     move-result-object v2
 
-    .line 901
+    .line 936
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->shots:I
 
-    .line 902
+    .line 937
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
     monitor-enter v3
 
-    .line 903
-    :try_start_108
+    .line 938
+    :try_start_10a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
@@ -3805,13 +3851,13 @@
 
     move-result-object v4
 
-    :cond_112
-    :goto_112
+    :cond_114
+    :goto_114
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1ac
+    if-eqz v0, :cond_1ae
 
     invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3819,28 +3865,28 @@
 
     check-cast v0, Ljava/util/Map$Entry;
 
-    .line 904
+    .line 939
     invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    .line 905
+    .line 940
     invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 906
-    if-eqz v0, :cond_112
+    .line 941
+    if-eqz v0, :cond_114
 
     iget-boolean v5, v0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-nez v5, :cond_112
+    if-nez v5, :cond_114
 
-    .line 907
+    .line 942
     const-string v5, " | npc "
 
     invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -3887,7 +3933,7 @@
 
     iget v6, v0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
-    .line 908
+    .line 943
     invoke-static {v6}, Ljava/lang/Math;->round(F)I
 
     move-result v6
@@ -3938,7 +3984,7 @@
 
     const-string v5, " downs="
 
-    .line 909
+    .line 944
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -3959,30 +4005,30 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 910
+    .line 945
     const/4 v0, 0x0
 
     iput v0, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->shots:I
 
-    goto/16 :goto_112
+    goto/16 :goto_114
 
-    .line 912
-    :catchall_1a9
+    .line 947
+    :catchall_1ab
     move-exception v0
 
     monitor-exit v3
-    :try_end_1ab
-    .catchall {:try_start_108 .. :try_end_1ab} :catchall_1a9
+    :try_end_1ad
+    .catchall {:try_start_10a .. :try_end_1ad} :catchall_1ab
 
     throw v0
 
-    :cond_1ac
-    :try_start_1ac
+    :cond_1ae
+    :try_start_1ae
     monitor-exit v3
-    :try_end_1ad
-    .catchall {:try_start_1ac .. :try_end_1ad} :catchall_1a9
+    :try_end_1af
+    .catchall {:try_start_1ae .. :try_end_1af} :catchall_1ab
 
-    .line 913
+    .line 948
     const-string v0, "CorsairMod"
 
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -3998,10 +4044,10 @@
     .registers 9
 
     .prologue
-    .line 585
+    .line 617
     const/4 v3, 0x0
 
-    .line 587
+    .line 619
     const/4 v0, 0x0
 
     move v4, v0
@@ -4017,7 +4063,7 @@
 
     if-ge v4, v0, :cond_5c
 
-    .line 588
+    .line 620
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->missiles:Ljava/util/List;
 
     invoke-interface {v0, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -4026,7 +4072,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;
 
-    .line 589
+    .line 621
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->missileAlive(Lfr/testudo/spacecorsair/business/projectiles/Missile;)Z
 
     move-result v2
@@ -4043,7 +4089,7 @@
 
     move-object v0, v3
 
-    .line 587
+    .line 619
     :goto_23
     add-int/lit8 v2, v4, 0x1
 
@@ -4053,7 +4099,7 @@
 
     goto :goto_4
 
-    .line 590
+    .line 622
     :cond_28
     if-eqz p1, :cond_34
 
@@ -4082,11 +4128,11 @@
 
     goto :goto_23
 
-    .line 591
+    .line 623
     :cond_3e
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;->target:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 592
+    .line 624
     if-eqz v2, :cond_4e
 
     if-eq v2, p0, :cond_4e
@@ -4103,7 +4149,7 @@
 
     goto :goto_23
 
-    .line 593
+    .line 625
     :cond_4e
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/projectiles/Missile;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -4113,7 +4159,7 @@
 
     move-result v2
 
-    .line 594
+    .line 626
     cmpg-float v5, v2, v1
 
     if-gez v5, :cond_5d
@@ -4122,7 +4168,7 @@
 
     goto :goto_23
 
-    .line 596
+    .line 628
     :cond_5c
     return-object v3
 
@@ -4136,7 +4182,7 @@
     .registers 5
 
     .prologue
-    .line 499
+    .line 526
     if-eqz p0, :cond_10
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/projectiles/Missile;->removed:Z
@@ -4166,7 +4212,7 @@
     .registers 5
 
     .prologue
-    .line 75
+    .line 76
     const/high16 v0, 0x447a0000    # 1000.0f
 
     const-string v1, "ironclad.missile_s"
@@ -4189,27 +4235,29 @@
 .end method
 
 .method private static npc(Lfr/testudo/spacecorsair/business/Element;)Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
-    .registers 6
+    .registers 8
 
     .prologue
-    const/4 v4, 0x0
+    const/high16 v6, 0x3f800000    # 1.0f
 
-    .line 233
+    const/4 v5, 0x0
+
+    .line 251
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->npcIronclad(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v1
 
-    if-nez v1, :cond_9
+    if-nez v1, :cond_b
 
     const/4 v1, 0x0
 
-    .line 243
-    :cond_8
-    :goto_8
+    .line 263
+    :cond_a
+    :goto_a
     return-object v1
 
-    .line 234
-    :cond_9
+    .line 252
+    :cond_b
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
     invoke-interface {v1, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4218,19 +4266,19 @@
 
     check-cast v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    .line 235
-    if-nez v1, :cond_8
+    .line 253
+    if-nez v1, :cond_35
 
-    .line 236
+    .line 254
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    invoke-direct {v3, v4}, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;-><init>(Z)V
+    invoke-direct {v3, v5}, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;-><init>(Z)V
 
-    .line 237
+    .line 255
     const/4 v2, -0x1
 
-    .line 238
-    :try_start_19
+    .line 256
+    :try_start_1b
     move-object v0, p0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
@@ -4238,38 +4286,78 @@
     move-object v1, v0
 
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModV35;->enemyClass(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;)I
-    :try_end_20
-    .catch Ljava/lang/Throwable; {:try_start_19 .. :try_end_20} :catch_30
+    :try_end_22
+    .catch Ljava/lang/Throwable; {:try_start_1b .. :try_end_22} :catch_32
 
     move-result v1
 
-    .line 239
-    :goto_21
+    .line 257
+    :goto_23
     iput v1, v3, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->cls:I
 
-    .line 240
-    invoke-static {v1, v4}, Lfr/testudo/spacecorsair/mod/ModIronclad;->gunCount(IZ)I
+    .line 258
+    invoke-static {v1, v5}, Lfr/testudo/spacecorsair/mod/ModIronclad;->gunCount(IZ)I
 
     move-result v1
 
     iput v1, v3, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->guns:I
 
-    .line 241
+    .line 259
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
     invoke-interface {v1, p0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     move-object v1, v3
 
-    goto :goto_8
+    .line 260
+    goto :goto_a
 
-    .line 238
-    :catch_30
+    .line 256
+    :catch_32
     move-exception v1
 
     move v1, v2
 
-    goto :goto_21
+    goto :goto_23
+
+    .line 260
+    :cond_35
+    iget v2, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
+
+    cmpg-float v2, v2, v6
+
+    if-gez v2, :cond_a
+
+    iget v2, p0, Lfr/testudo/spacecorsair/business/Element;->life:F
+
+    iget v3, p0, Lfr/testudo/spacecorsair/business/Element;->maxLife:F
+
+    const v4, 0x3f7fbe77    # 0.999f
+
+    mul-float/2addr v3, v4
+
+    cmpl-float v2, v2, v3
+
+    if-ltz v2, :cond_a
+
+    iget v2, p0, Lfr/testudo/spacecorsair/business/Element;->maxLife:F
+
+    const/4 v3, 0x0
+
+    cmpl-float v2, v2, v3
+
+    if-lez v2, :cond_a
+
+    .line 261
+    iput v6, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
+
+    iput v5, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->bands:I
+
+    iget-object v2, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
+
+    invoke-virtual {v2, v5}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
+
+    goto :goto_a
 .end method
 
 .method static npcIronclad(Lfr/testudo/spacecorsair/business/Element;)Z
@@ -4282,7 +4370,7 @@
 
     const/4 v2, 0x0
 
-    .line 214
+    .line 232
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     if-eqz v0, :cond_10
@@ -4298,17 +4386,17 @@
     :cond_10
     move v0, v2
 
-    .line 229
+    .line 247
     :goto_11
     return v0
 
-    .line 215
+    .line 233
     :cond_12
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v6
 
-    .line 216
+    .line 234
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->npcCache:Ljava/util/Map;
 
     invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4317,7 +4405,7 @@
 
     check-cast v0, [J
 
-    .line 217
+    .line 235
     if-eqz v0, :cond_34
 
     aget-wide v8, v0, v1
@@ -4345,7 +4433,7 @@
 
     goto :goto_11
 
-    .line 220
+    .line 238
     :cond_34
     :try_start_34
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->isDrone(Lfr/testudo/spacecorsair/business/Element;)Z
@@ -4378,7 +4466,7 @@
 
     if-nez v0, :cond_5e
 
-    .line 221
+    .line 239
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->isCcef(Ljava/lang/Object;)Z
 
     move-result v0
@@ -4394,7 +4482,7 @@
     :cond_5e
     move v0, v2
 
-    .line 224
+    .line 242
     :goto_5f
     if-nez v0, :cond_6e
 
@@ -4414,7 +4502,7 @@
 
     move v0, v1
 
-    .line 228
+    .line 246
     :cond_6e
     :goto_6e
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->npcCache:Ljava/util/Map;
@@ -4436,7 +4524,7 @@
 
     goto :goto_11
 
-    .line 222
+    .line 240
     :cond_7f
     :try_start_7f
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPolice;->isPolice(Lfr/testudo/spacecorsair/business/Element;)Z
@@ -4469,7 +4557,7 @@
 
     goto :goto_5f
 
-    .line 223
+    .line 241
     :cond_96
     const-string v0, "ironclad"
 
@@ -4485,13 +4573,13 @@
 
     goto :goto_5f
 
-    .line 225
+    .line 243
     :catch_a1
     move-exception v0
 
     move v0, v2
 
-    .line 226
+    .line 244
     goto :goto_6e
 .end method
 
@@ -4499,7 +4587,7 @@
     .registers 3
 
     .prologue
-    .line 774
+    .line 808
     if-eqz p1, :cond_14
 
     :try_start_2
@@ -4521,12 +4609,12 @@
 
     if-eqz v0, :cond_15
 
-    .line 779
+    .line 813
     :cond_14
     :goto_14
     return-void
 
-    .line 775
+    .line 809
     :cond_15
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
@@ -4536,7 +4624,7 @@
 
     goto :goto_14
 
-    .line 776
+    .line 810
     :catch_1b
     move-exception v0
 
@@ -4547,7 +4635,7 @@
     .registers 3
 
     .prologue
-    .line 784
+    .line 818
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
@@ -4557,7 +4645,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    .line 785
+    .line 819
     if-eqz v0, :cond_14
 
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
@@ -4570,18 +4658,18 @@
 
     if-nez v1, :cond_15
 
-    .line 791
+    .line 825
     :cond_14
     :goto_14
     return-void
 
-    .line 786
+    .line 820
     :cond_15
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/Element;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v1
 
-    .line 787
+    .line 821
     if-eqz v1, :cond_14
 
     invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->draw(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;Lfr/testudo/spacecorsair/display/Drawable;)V
@@ -4590,7 +4678,7 @@
 
     goto :goto_14
 
-    .line 788
+    .line 822
     :catch_1f
     move-exception v0
 
@@ -4603,7 +4691,7 @@
     .prologue
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 349
+    .line 372
     :try_start_2
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
 
@@ -4621,12 +4709,12 @@
 
     if-nez v0, :cond_13
 
-    .line 356
+    .line 379
     :cond_12
     :goto_12
     return-void
 
-    .line 350
+    .line 373
     :cond_13
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
@@ -4660,7 +4748,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->log(Ljava/lang/String;)V
 
-    .line 351
+    .line 374
     :cond_35
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
@@ -4676,68 +4764,124 @@
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
+
     const/4 v1, 0x0
 
-    iput v1, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 352
+    .line 375
     const/4 v0, 0x1
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)V
-    :try_end_49
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_49} :catch_4a
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)Z
+    :try_end_4c
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_4c} :catch_4d
 
     goto :goto_12
 
-    .line 353
-    :catch_4a
+    .line 376
+    :catch_4d
     move-exception v0
 
     goto :goto_12
 .end method
 
 .method static playerHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
-    .registers 4
+    .registers 8
 
     .prologue
-    .line 544
-    if-eqz p1, :cond_18
+    .line 571
+    if-eqz p1, :cond_29
 
     :try_start_2
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->chips:Ljava/util/Map;
+
+    invoke-interface {v0, p1}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Long;
+
+    .line 572
+    :goto_a
+    if-eqz v0, :cond_2b
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
+
+    invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v0
+
+    sub-long v0, v2, v0
+
+    const-wide/16 v2, 0xfa
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->range()F
+
+    move-result v4
+
+    const v5, 0x3f933333    # 1.15f
+
+    mul-float/2addr v4, v5
+
+    const v5, 0x3fb33333    # 1.4f
+
+    div-float/2addr v4, v5
+
+    float-to-long v4, v4
+
+    add-long/2addr v2, v4
+
+    cmp-long v0, v0, v2
+
+    if-gtz v0, :cond_2b
+
+    .line 575
+    :cond_28
+    :goto_28
+    return-void
+
+    .line 571
+    :cond_29
+    const/4 v0, 0x0
+
+    goto :goto_a
+
+    .line 573
+    :cond_2b
+    if-eqz p1, :cond_28
+
     iget-object v0, p1, Lfr/testudo/spacecorsair/business/projectiles/Projectile;->sender:Lfr/testudo/spacecorsair/business/Element;
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_28
 
     iget-object v0, p1, Lfr/testudo/spacecorsair/business/projectiles/Projectile;->sender:Lfr/testudo/spacecorsair/business/Element;
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v0, :cond_18
+    if-eqz v0, :cond_28
 
-    if-eqz p0, :cond_18
+    if-eqz p0, :cond_28
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-nez v0, :cond_18
+    if-nez v0, :cond_28
 
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitByPlayer:Lfr/testudo/spacecorsair/business/Element;
 
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->lastHitAt:J
-    :try_end_18
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_18} :catch_19
+    :try_end_43
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_43} :catch_44
 
-    .line 546
-    :cond_18
-    :goto_18
-    return-void
+    goto :goto_28
 
-    .line 545
-    :catch_19
+    .line 574
+    :catch_44
     move-exception v0
 
-    goto :goto_18
+    goto :goto_28
 .end method
 
 .method private static playerMayShoot(Lfr/testudo/spacecorsair/business/Element;)Z
@@ -4748,12 +4892,12 @@
 
     const/4 v2, 0x1
 
-    .line 550
+    .line 582
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     if-nez v0, :cond_7
 
-    .line 554
+    .line 586
     :cond_6
     :goto_6
     return v2
@@ -4761,10 +4905,10 @@
     :cond_7
     move-object v0, p0
 
-    .line 551
+    .line 583
     check-cast v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
-    .line 552
+    .line 584
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPolice;->isPolice(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v3
@@ -4786,11 +4930,11 @@
     :cond_1c
     move v3, v2
 
-    .line 553
+    .line 585
     :goto_1d
     if-eqz v3, :cond_6
 
-    .line 554
+    .line 586
     iget-object v0, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->attackTarget:Lfr/testudo/spacecorsair/business/Element;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerSide(Lfr/testudo/spacecorsair/business/Element;)Z
@@ -4826,238 +4970,35 @@
     :cond_39
     move v3, v1
 
-    .line 552
+    .line 584
     goto :goto_1d
 
     :cond_3b
     move v0, v1
 
-    .line 554
+    .line 586
     goto :goto_37
 .end method
 
 .method static playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
-    .registers 9
+    .registers 2
 
     .prologue
-    const/4 v0, 0x1
-
-    const/4 v1, 0x0
-
-    .line 194
-    :try_start_2
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    .line 195
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedPs:Lfr/testudo/spacecorsair/business/player/PlayerShip;
-
-    if-ne p0, v4, :cond_17
-
-    sget-wide v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedAt:J
-
-    sub-long v4, v2, v4
-
-    const-wide/16 v6, 0xc8
-
-    cmp-long v4, v4, v6
-
-    if-gez v4, :cond_17
-
-    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedOn:Z
-
-    .line 206
-    :cond_16
-    :goto_16
-    return v0
-
-    .line 196
-    :cond_17
-    sput-object p0, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedPs:Lfr/testudo/spacecorsair/business/player/PlayerShip;
-
-    sput-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedAt:J
-
-    const/4 v2, 0x0
-
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedOn:Z
-
-    const/4 v2, -0x1
-
-    sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedCls:I
-
-    const/4 v2, 0x0
-
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedSentinel:Z
-
-    .line 197
-    if-eqz p0, :cond_34
-
-    iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
-
-    if-nez v2, :cond_34
-
-    iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
-
-    if-eqz v2, :cond_34
-
-    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
-
-    if-eq p0, v2, :cond_36
-
-    :cond_34
-    move v0, v1
-
-    goto :goto_16
-
-    .line 198
-    :cond_36
-    iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModShips;->hullFor(Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;)Lfr/testudo/spacecorsair/mod/ModShips$Hull;
-
-    move-result-object v3
-
-    .line 199
-    if-eqz v3, :cond_71
-
-    iget v2, v3, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
-
-    :goto_40
-    sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedCls:I
-
-    .line 200
-    if-eqz v3, :cond_78
-
-    const-string v2, "secret_ironclad"
-
-    iget-object v4, v3, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
-
-    invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_78
-
-    move v2, v0
-
-    :goto_4f
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedSentinel:Z
-
-    .line 201
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->tv()Ljava/lang/String;
-
-    move-result-object v2
-
     .line 202
-    if-eqz v2, :cond_7a
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
 
-    const-string v4, "force"
+    move-result-object v0
 
-    invoke-virtual {v2, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->on:Z
 
-    move-result v4
-
-    if-eqz v4, :cond_7a
-
-    const/4 v3, 0x1
-
-    sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedOn:Z
-
-    const-string v3, "sentinel"
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_16
-
-    const/4 v2, 0x1
-
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedSentinel:Z
-
-    goto :goto_16
-
-    .line 205
-    :catch_6e
-    move-exception v0
-
-    move v0, v1
-
-    .line 206
-    goto :goto_16
-
-    .line 199
-    :cond_71
-    iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModShips;->originalClass(Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;)I
-
-    move-result v2
-
-    goto :goto_40
-
-    :cond_78
-    move v2, v1
-
-    .line 200
-    goto :goto_4f
-
-    .line 203
-    :cond_7a
-    if-eqz v3, :cond_9c
-
-    const-string v2, "ironclad"
-
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v2, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_9c
-
-    sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->foundryOk:Z
-
-    if-nez v2, :cond_96
-
-    const-string v2, "foundry"
-
-    iget-object v3, v3, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
-
-    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_9c
-
-    :cond_96
-    :goto_96
-    sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedOn:Z
-
-    .line 204
-    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedOn:Z
-    :try_end_9a
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_9a} :catch_6e
-
-    goto/16 :goto_16
-
-    :cond_9c
-    move v0, v1
-
-    .line 203
-    goto :goto_96
+    return v0
 .end method
 
 .method private static playerSide(Lfr/testudo/spacecorsair/business/Element;)Z
     .registers 2
 
     .prologue
-    .line 504
+    .line 531
     if-eqz p0, :cond_e
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
@@ -5086,7 +5027,7 @@
     .registers 8
 
     .prologue
-    .line 118
+    .line 119
     const/high16 v0, 0x3f800000    # 1.0f
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->clamp01(F)F
@@ -5095,7 +5036,7 @@
 
     sub-float/2addr v0, v1
 
-    .line 119
+    .line 120
     const v1, 0x3a03126f    # 5.0E-4f
 
     cmpg-float v1, v0, v1
@@ -5104,7 +5045,7 @@
 
     const/4 v0, 0x0
 
-    .line 120
+    .line 121
     :goto_f
     return v0
 
@@ -5144,7 +5085,7 @@
     .registers 4
 
     .prologue
-    .line 74
+    .line 75
     const-string v0, "ironclad.range"
 
     const/high16 v1, 0x44610000    # 900.0f
@@ -5164,20 +5105,20 @@
     .registers 7
 
     .prologue
-    .line 397
+    .line 420
     :try_start_0
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairPrice()I
 
     move-result v0
 
-    .line 398
+    .line 421
     if-gez v0, :cond_7
 
-    .line 418
+    .line 441
     :goto_6
     return-void
 
-    .line 399
+    .line 422
     :cond_7
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->fracNow()F
 
@@ -5191,7 +5132,7 @@
 
     move-result v1
 
-    .line 400
+    .line 423
     new-instance v2, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v2, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -5214,7 +5155,7 @@
 
     const/4 v5, 0x0
 
-    .line 401
+    .line 424
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
@@ -5239,7 +5180,7 @@
 
     const-string v1, "Repair"
 
-    .line 402
+    .line 425
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -5254,7 +5195,7 @@
 
     const-string v1, "Not now"
 
-    .line 414
+    .line 437
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -5271,7 +5212,7 @@
 
     goto :goto_6
 
-    .line 415
+    .line 438
     :catch_5a
     move-exception v0
 
@@ -5282,7 +5223,7 @@
     .registers 6
 
     .prologue
-    .line 105
+    .line 106
     if-nez p1, :cond_8
 
     const/4 v0, 0x6
@@ -5296,12 +5237,12 @@
     :cond_8
     move p2, p4
 
-    .line 107
+    .line 108
     :cond_9
     :goto_9
     return p2
 
-    .line 106
+    .line 107
     :cond_a
     const/4 v0, 0x4
 
@@ -5321,7 +5262,7 @@
     .registers 4
 
     .prologue
-    .line 80
+    .line 81
     const-string v0, "ironclad.repair_cap"
 
     const/16 v1, 0x7530
@@ -5341,7 +5282,7 @@
     .registers 4
 
     .prologue
-    .line 79
+    .line 80
     const-string v0, "ironclad.repair_l"
 
     const/16 v1, 0x7530
@@ -5361,17 +5302,17 @@
     .registers 4
 
     .prologue
-    .line 390
+    .line 413
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairPrice()I
 
     move-result v0
 
-    .line 391
+    .line 414
     if-gez v0, :cond_8
 
     const/4 v0, 0x0
 
-    .line 392
+    .line 415
     :goto_7
     return-object v0
 
@@ -5401,7 +5342,7 @@
     .registers 4
 
     .prologue
-    .line 78
+    .line 79
     const-string v0, "ironclad.repair_m"
 
     const/16 v1, 0x4e20
@@ -5423,13 +5364,13 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 422
+    .line 445
     :try_start_1
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 423
+    .line 446
     if-eqz v1, :cond_b
 
     iget-boolean v2, v1, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
@@ -5443,12 +5384,12 @@
 
     move-result-object v0
 
-    .line 437
+    .line 460
     :cond_11
     :goto_11
     return-object v0
 
-    .line 424
+    .line 447
     :cond_12
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
 
@@ -5456,25 +5397,25 @@
 
     if-eqz v2, :cond_11
 
-    .line 425
+    .line 448
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->sync(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 426
+    .line 449
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairPrice()I
 
     move-result v1
 
-    .line 427
+    .line 450
     if-ltz v1, :cond_11
 
-    .line 428
+    .line 451
     sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
 
-    .line 429
+    .line 452
     invoke-virtual {v2}, Lfr/testudo/spacecorsair/business/player/Inventory;->getCredit()J
 
     move-result-wide v4
@@ -5493,16 +5434,16 @@
 
     goto :goto_11
 
-    .line 430
+    .line 453
     :cond_37
     invoke-virtual {v2, v1}, Lfr/testudo/spacecorsair/business/player/Inventory;->removeCredit(I)V
 
-    .line 431
+    .line 454
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     iget v2, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
-    .line 432
+    .line 455
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -5517,16 +5458,18 @@
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
+    iget-object v3, v3, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
+
     const/4 v4, 0x0
 
-    iput v4, v3, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    invoke-virtual {v3, v4}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 433
+    .line 456
     const/4 v3, 0x1
 
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)V
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)Z
 
-    .line 434
+    .line 457
     const-string v3, "ironclad"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -5573,19 +5516,19 @@
 
     invoke-static {v3, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 435
+    .line 458
     const-string v1, "Armour repaired."
 
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-    :try_end_86
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_86} :catch_88
+    :try_end_89
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_89} :catch_8b
 
     move-result-object v0
 
     goto :goto_11
 
-    .line 436
-    :catch_88
+    .line 459
+    :catch_8b
     move-exception v1
 
     goto :goto_11
@@ -5597,42 +5540,43 @@
     .prologue
     const/4 v0, -0x1
 
-    .line 378
+    .line 400
     :try_start_1
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 379
-    if-eqz v1, :cond_d
+    .line 401
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
 
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
+    move-result-object v2
 
-    move-result v2
+    .line 402
+    if-eqz v1, :cond_f
 
-    if-nez v2, :cond_e
+    iget-boolean v1, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->on:Z
 
-    .line 384
-    :cond_d
-    :goto_d
+    if-nez v1, :cond_10
+
+    .line 407
+    :cond_f
+    :goto_f
     return v0
 
-    .line 380
-    :cond_e
+    .line 403
+    :cond_10
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV34;->playerLevel()I
 
-    move-result v2
+    move-result v1
 
-    .line 381
+    .line 404
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->fracNow()F
 
     move-result v3
 
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->classNow(Lfr/testudo/spacecorsair/business/player/PlayerShip;)I
+    iget v4, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->cls:I
 
-    move-result v1
-
-    sget-boolean v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedSentinel:Z
+    iget-boolean v2, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->sentinel:Z
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairS()I
 
@@ -5646,39 +5590,39 @@
 
     move-result v7
 
-    invoke-static {v1, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairBase(IZIII)I
+    invoke-static {v4, v2, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairBase(IZIII)I
 
-    move-result v1
+    move-result v2
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->repairCap()I
 
     move-result v4
 
-    invoke-static {v3, v1, v2, v4}, Lfr/testudo/spacecorsair/mod/ModIronclad;->price(FIII)I
+    invoke-static {v3, v2, v1, v4}, Lfr/testudo/spacecorsair/mod/ModIronclad;->price(FIII)I
     :try_end_33
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_33} :catch_38
 
     move-result v1
 
-    .line 382
-    if-lez v1, :cond_d
+    .line 405
+    if-lez v1, :cond_f
 
     move v0, v1
 
-    goto :goto_d
+    goto :goto_f
 
-    .line 383
+    .line 406
     :catch_38
     move-exception v1
 
-    goto :goto_d
+    goto :goto_f
 .end method
 
 .method static repairS()I
     .registers 4
 
     .prologue
-    .line 77
+    .line 78
     const-string v0, "ironclad.repair_s"
 
     const/16 v1, 0x2710
@@ -5694,129 +5638,145 @@
     return v0
 .end method
 
-.method private static save(Z)V
-    .registers 5
+.method private static save(Z)Z
+    .registers 7
 
     .prologue
-    .line 320
-    :try_start_0
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
+    const/4 v0, 0x1
 
-    if-nez v0, :cond_5
+    const/4 v1, 0x0
 
-    .line 331
-    :cond_4
-    :goto_4
-    return-void
+    .line 342
+    :try_start_2
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
 
-    .line 321
-    :cond_5
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
+    if-nez v2, :cond_7
 
-    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
+    .line 352
+    :cond_6
+    :goto_6
+    return v0
 
-    sget v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
-
-    sub-float/2addr v0, v1
-
-    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
-
-    move-result v0
-
-    const v1, 0x3a03126f    # 5.0E-4f
-
-    cmpg-float v0, v0, v1
-
-    if-ltz v0, :cond_4
-
-    .line 322
-    if-nez p0, :cond_24
-
-    sget-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
-
-    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->saveAt:J
-
-    sub-long/2addr v0, v2
-
-    const-wide/16 v2, 0x7d0
-
-    cmp-long v0, v0, v2
-
-    if-ltz v0, :cond_4
-
-    .line 323
-    :cond_24
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
-
-    move-result-object v0
-
-    .line 324
-    if-eqz v0, :cond_4
-
-    .line 325
-    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v0
-
-    sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
-
+    .line 343
+    :cond_7
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     iget v2, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
-    const/high16 v3, 0x447a0000    # 1000.0f
+    sget v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
 
-    mul-float/2addr v2, v3
+    sub-float/2addr v2, v3
 
-    invoke-static {v2}, Ljava/lang/Math;->round(F)I
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
 
     move-result v2
 
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+    const v3, 0x3a03126f    # 5.0E-4f
 
-    move-result-object v0
+    cmpg-float v2, v2, v3
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    if-ltz v2, :cond_6
 
-    .line 326
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
+    .line 344
+    if-nez p0, :cond_28
 
-    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
-    sput v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
+    sget-wide v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->saveAt:J
 
-    .line 327
-    sget-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
+    sub-long/2addr v2, v4
 
-    sput-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->saveAt:J
-    :try_end_4c
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_4c} :catch_4d
+    const-wide/16 v4, 0x7d0
 
-    goto :goto_4
+    cmp-long v2, v2, v4
 
-    .line 328
-    :catch_4d
+    if-gez v2, :cond_28
+
+    move v0, v1
+
+    goto :goto_6
+
+    .line 345
+    :cond_28
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
+
+    move-result-object v2
+
+    .line 346
+    if-nez v2, :cond_30
+
+    move v0, v1
+
+    goto :goto_6
+
+    .line 347
+    :cond_30
+    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
+
+    const/high16 v5, 0x447a0000    # 1000.0f
+
+    mul-float/2addr v4, v5
+
+    invoke-static {v4}, Ljava/lang/Math;->round(F)I
+
+    move-result v4
+
+    invoke-interface {v2, v3, v4}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 348
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
+
+    iget v2, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
+
+    sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
+
+    .line 349
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
+
+    sput-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->saveAt:J
+    :try_end_52
+    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_52} :catch_53
+
+    goto :goto_6
+
+    .line 351
+    :catch_53
     move-exception v0
 
-    goto :goto_4
+    move v0, v1
+
+    .line 352
+    goto :goto_6
 .end method
 
 .method private static shed(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;FFF)V
     .registers 31
 
     .prologue
-    .line 717
+    .line 751
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->quality()I
 
     move-result v4
 
     if-nez v4, :cond_7
 
-    .line 747
+    .line 781
     :goto_6
     return-void
 
-    .line 718
+    .line 752
     :cond_7
     move-object/from16 v0, p0
 
@@ -5850,7 +5810,7 @@
 
     invoke-static {v4, v5, v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 719
+    .line 753
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->tmp2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v0, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -5863,7 +5823,7 @@
 
     move/from16 v20, v0
 
-    .line 720
+    .line 754
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5880,7 +5840,7 @@
 
     sub-float v5, v20, v4
 
-    .line 721
+    .line 755
     mul-float v4, v6, v6
 
     mul-float v7, v5, v5
@@ -5895,7 +5855,7 @@
 
     double-to-float v4, v8
 
-    .line 722
+    .line 756
     const/high16 v7, 0x3f800000    # 1.0f
 
     cmpg-float v7, v4, v7
@@ -5908,13 +5868,13 @@
 
     const/high16 v4, 0x3f800000    # 1.0f
 
-    .line 723
+    .line 757
     :cond_5a
     div-float v21, v6, v4
 
     div-float v22, v5, v4
 
-    .line 724
+    .line 758
     const-string v4, "fx_hull_plate_1"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModArt;->lazyTex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
@@ -5927,7 +5887,7 @@
 
     move/from16 v17, v4
 
-    .line 725
+    .line 759
     :goto_69
     const/high16 v4, 0x43c80000    # 400.0f
 
@@ -5939,7 +5899,7 @@
 
     move/from16 v16, v4
 
-    .line 726
+    .line 760
     :goto_72
     const/high16 v4, 0x43c80000    # 400.0f
 
@@ -5952,7 +5912,7 @@
     :goto_7b
     mul-float v23, p4, v4
 
-    .line 727
+    .line 761
     const/4 v4, 0x0
 
     :goto_7e
@@ -5960,7 +5920,7 @@
 
     if-ge v4, v0, :cond_143
 
-    .line 728
+    .line 762
     move/from16 v0, v22
 
     float-to-double v6, v0
@@ -5987,7 +5947,7 @@
 
     add-double/2addr v6, v8
 
-    .line 729
+    .line 763
     const v5, 0x3e4ccccd    # 0.2f
 
     const v8, 0x3e99999a    # 0.3f
@@ -6004,7 +5964,7 @@
 
     mul-float v5, v5, p4
 
-    .line 730
+    .line 764
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v8
@@ -6041,7 +6001,7 @@
 
     add-float v10, v20, v8
 
-    .line 731
+    .line 765
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lfr/testudo/spacecorsair/business/Element;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -6082,7 +6042,7 @@
 
     add-float v15, v8, v5
 
-    .line 732
+    .line 766
     const/high16 v5, 0x3f400000    # 0.75f
 
     const/high16 v6, 0x3f000000    # 0.5f
@@ -6099,7 +6059,7 @@
 
     mul-float v11, v23, v5
 
-    .line 733
+    .line 767
     if-eqz v17, :cond_130
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -6142,13 +6102,13 @@
 
     invoke-static/range {v5 .. v15}, Lfr/testudo/spacecorsair/mod/ModScars;->debris(Ljava/lang/String;IIIFFFJFF)V
 
-    .line 727
+    .line 761
     :goto_11d
     add-int/lit8 v4, v4, 0x1
 
     goto/16 :goto_7e
 
-    .line 724
+    .line 758
     :cond_121
     const/4 v4, 0x0
 
@@ -6156,7 +6116,7 @@
 
     goto/16 :goto_69
 
-    .line 725
+    .line 759
     :cond_126
     const/4 v4, 0x2
 
@@ -6164,13 +6124,13 @@
 
     goto/16 :goto_72
 
-    .line 726
+    .line 760
     :cond_12b
     const v4, 0x3e19999a    # 0.15f
 
     goto/16 :goto_7b
 
-    .line 734
+    .line 768
     :cond_130
     const-string v5, "debris_sheet"
 
@@ -6194,7 +6154,7 @@
 
     goto :goto_11d
 
-    .line 736
+    .line 770
     :cond_143
     const-string v4, "fx_armour_chip_01"
 
@@ -6204,7 +6164,7 @@
 
     if-eqz v4, :cond_1de
 
-    .line 737
+    .line 771
     const/4 v4, 0x0
 
     move/from16 v18, v4
@@ -6216,7 +6176,7 @@
 
     if-ge v0, v4, :cond_1de
 
-    .line 738
+    .line 772
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v4
@@ -6229,7 +6189,7 @@
 
     add-int/lit8 v4, v4, 0x1
 
-    .line 739
+    .line 773
     move/from16 v0, v22
 
     float-to-double v6, v0
@@ -6256,7 +6216,7 @@
 
     add-double/2addr v8, v6
 
-    .line 740
+    .line 774
     const v5, 0x3ecccccd    # 0.4f
 
     const v6, 0x3ecccccd    # 0.4f
@@ -6273,7 +6233,7 @@
 
     mul-float v5, v5, p4
 
-    .line 741
+    .line 775
     const/16 v6, 0xa
 
     if-ge v4, v6, :cond_1ca
@@ -6341,14 +6301,14 @@
 
     invoke-static/range {v4 .. v17}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 737
+    .line 771
     add-int/lit8 v4, v18, 0x1
 
     move/from16 v18, v4
 
     goto :goto_14e
 
-    .line 741
+    .line 775
     :cond_1ca
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -6370,7 +6330,7 @@
 
     goto :goto_198
 
-    .line 744
+    .line 778
     :cond_1de
     const-string v4, "fx_sparks_sheet"
 
@@ -6398,7 +6358,7 @@
 
     invoke-static/range {v4 .. v15}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 745
+    .line 779
     move-object/from16 v0, p0
 
     move/from16 v1, v19
@@ -6407,7 +6367,7 @@
 
     invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModScars;->plateMark(Lfr/testudo/spacecorsair/business/Element;FF)V
 
-    .line 746
+    .line 780
     const-string v4, "hull_breach"
 
     const v5, 0x3e99999a    # 0.3f
@@ -6425,18 +6385,18 @@
     .registers 17
 
     .prologue
-    .line 666
+    .line 699
     const/4 v0, 0x0
 
     cmpg-float v0, p6, v0
 
     if-gtz v0, :cond_6
 
-    .line 682
+    .line 716
     :goto_5
     return-void
 
-    .line 667
+    .line 700
     :cond_6
     iget-object v0, p5, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -6460,12 +6420,12 @@
 
     double-to-float v0, v0
 
-    .line 668
+    .line 701
     const/high16 v1, 0x44af0000    # 1400.0f
 
     div-float/2addr v0, v1
 
-    .line 669
+    .line 702
     iget-object v1, p5, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v1, v1, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -6498,17 +6458,17 @@
 
     add-float/2addr v0, v2
 
-    .line 670
+    .line 703
     invoke-static {p3, p4, v1, v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->angTo(FFFF)F
 
     move-result v9
 
-    .line 671
+    .line 704
     iget-object v0, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->aim:[F
 
     aput v9, v0, p2
 
-    .line 672
+    .line 705
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newEnnergyBullet()Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;
 
     move-result-object v0
@@ -6533,12 +6493,12 @@
 
     move-object v3, p0
 
-    .line 673
+    .line 706
     invoke-virtual/range {v0 .. v8}, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->init(FILfr/testudo/spacecorsair/business/Element;FFFFLfr/testudo/spacecorsair/business/loot/stuff/alteration/AlterationSpecs;)Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;
 
     move-result-object v0
 
-    .line 674
+    .line 707
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->range()F
 
     move-result v1
@@ -6555,12 +6515,12 @@
 
     iput-wide v2, v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->lifeTimeInMilli:J
 
-    .line 675
+    .line 708
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {v1, p3, p4}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 676
+    .line 709
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const/4 v2, 0x0
@@ -6579,10 +6539,10 @@
 
     invoke-virtual {v1, v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->applyRotatation(D)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 677
+    .line 710
     iput v9, v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->spin:F
 
-    .line 678
+    .line 711
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -6593,30 +6553,46 @@
 
     invoke-interface {v1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 679
+    .line 712
+    iget-boolean v1, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->player:Z
+
+    if-eqz v1, :cond_97
+
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->chips:Ljava/util/Map;
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
+
+    invoke-static {v2, v3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v2
+
+    invoke-interface {v1, v0, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 713
+    :cond_97
     iget-object v0, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->flash:[J
 
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
     aput-wide v2, v0, p2
 
-    .line 680
+    .line 714
     iget v0, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->shots:I
 
     add-int/lit8 v0, v0, 0x1
 
     iput v0, p1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->shots:I
 
-    .line 681
+    .line 715
     const-string v1, "wpn_auto"
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v0, :cond_a6
+    if-eqz v0, :cond_b5
 
     const/high16 v0, 0x3e800000    # 0.25f
 
-    :goto_9c
+    :goto_ab
     const v2, 0x3fcccccd    # 1.6f
 
     const-wide/16 v4, 0xa0
@@ -6625,17 +6601,17 @@
 
     goto/16 :goto_5
 
-    :cond_a6
+    :cond_b5
     const v0, 0x3e19999a    # 0.15f
 
-    goto :goto_9c
+    goto :goto_ab
 .end method
 
 .method static skillText()Ljava/lang/String;
     .registers 1
 
     .prologue
-    .line 303
+    .line 324
     const-string v0, "<b>Ironclad armour</b> (faction passive): armour worth 150% of the hull takes 75% of every hit until it is gone (250% hull in all). Plates break off as it drops and the ship gets faster, up to +35% at no armour. Armour comes back on death or by a station repair. Sub-turrets chip at anything in range, kill drones in 3 hits and shoot down incoming missiles."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -6655,7 +6631,7 @@
 
     const/4 v5, 0x1
 
-    .line 140
+    .line 141
     add-int/lit8 v0, p1, 0x1
 
     div-int/lit8 v0, v0, 0x2
@@ -6664,23 +6640,23 @@
 
     move-result v2
 
-    .line 141
+    .line 142
     div-int/lit8 v3, p0, 0x2
 
-    .line 142
+    .line 143
     if-ne v2, v6, :cond_2e
 
     const v0, -0x41f0a3d7    # -0.14f
 
     move v1, v0
 
-    .line 143
+    .line 144
     :goto_13
     if-ne v2, v6, :cond_3a
 
     const v0, 0x3e23d70a    # 0.16f
 
-    .line 144
+    .line 145
     :goto_18
     if-ne v2, v5, :cond_44
 
@@ -6688,13 +6664,13 @@
 
     move v1, v0
 
-    .line 145
+    .line 146
     :goto_1c
     if-nez v3, :cond_4e
 
     const v0, 0x3e051eb8    # 0.13f
 
-    .line 146
+    .line 147
     :goto_21
     new-array v2, v6, [F
 
@@ -6713,7 +6689,7 @@
 
     return-object v2
 
-    .line 142
+    .line 143
     :cond_2e
     if-ne v2, v4, :cond_35
 
@@ -6730,7 +6706,7 @@
 
     goto :goto_13
 
-    .line 143
+    .line 144
     :cond_3a
     if-ne v2, v4, :cond_40
 
@@ -6743,7 +6719,7 @@
 
     goto :goto_18
 
-    .line 144
+    .line 145
     :cond_44
     sub-float/2addr v0, v1
 
@@ -6763,11 +6739,254 @@
 
     goto :goto_1c
 
-    .line 145
+    .line 146
     :cond_4e
     const v0, 0x3e2e147b    # 0.17f
 
     goto :goto_21
+.end method
+
+.method private static snap(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
+    .registers 11
+
+    .prologue
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    .line 206
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    .line 207
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap:Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
+
+    .line 208
+    iget-object v5, v4, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->ps:Lfr/testudo/spacecorsair/business/player/PlayerShip;
+
+    if-ne p0, v5, :cond_18
+
+    iget-wide v6, v4, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->at:J
+
+    sub-long v6, v2, v6
+
+    const-wide/16 v8, 0xc8
+
+    cmp-long v5, v6, v8
+
+    if-gez v5, :cond_18
+
+    move-object v0, v4
+
+    .line 225
+    :goto_17
+    return-object v0
+
+    .line 210
+    :cond_18
+    const/4 v4, -0x1
+
+    .line 212
+    if-eqz p0, :cond_98
+
+    :try_start_1b
+    iget-boolean v5, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
+
+    if-nez v5, :cond_98
+
+    iget-object v5, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
+
+    if-eqz v5, :cond_98
+
+    sget-object v5, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v5, v5, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
+
+    if-ne p0, v5, :cond_98
+
+    .line 213
+    iget-object v5, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
+
+    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModShips;->hullFor(Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;)Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    move-result-object v5
+
+    .line 214
+    if-eqz v5, :cond_63
+
+    iget v4, v5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
+
+    .line 215
+    :goto_33
+    if-eqz v5, :cond_6a
+
+    const-string v6, "secret_ironclad"
+
+    iget-object v7, v5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    :try_end_3c
+    .catch Ljava/lang/Throwable; {:try_start_1b .. :try_end_3c} :catch_8d
+
+    move-result v6
+
+    if-eqz v6, :cond_6a
+
+    move v6, v0
+
+    .line 216
+    :goto_40
+    :try_start_40
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->tv()Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 217
+    if-eqz v7, :cond_6c
+
+    const-string v8, "force"
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_6c
+
+    const-string v5, "sentinel"
+
+    invoke-virtual {v7, v5}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    :try_end_53
+    .catch Ljava/lang/Throwable; {:try_start_40 .. :try_end_53} :catch_92
+
+    move-result v1
+
+    if-eqz v1, :cond_95
+
+    move v5, v4
+
+    move v6, v0
+
+    move v7, v0
+
+    :goto_59
+    move v4, v7
+
+    .line 223
+    :goto_5a
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
+
+    move-object v1, p0
+
+    invoke-direct/range {v0 .. v6}, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;-><init>(Lfr/testudo/spacecorsair/business/player/PlayerShip;JZIZ)V
+
+    .line 224
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap:Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
+
+    goto :goto_17
+
+    .line 214
+    :cond_63
+    :try_start_63
+    iget-object v6, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
+
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModShips;->originalClass(Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;)I
+    :try_end_68
+    .catch Ljava/lang/Throwable; {:try_start_63 .. :try_end_68} :catch_8d
+
+    move-result v4
+
+    goto :goto_33
+
+    :cond_6a
+    move v6, v1
+
+    .line 215
+    goto :goto_40
+
+    .line 218
+    :cond_6c
+    if-eqz v5, :cond_8b
+
+    :try_start_6e
+    const-string v7, "ironclad"
+
+    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_8b
+
+    sget-boolean v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->foundryOk:Z
+
+    if-nez v7, :cond_88
+
+    const-string v7, "foundry"
+
+    iget-object v5, v5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-virtual {v7, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    :try_end_85
+    .catch Ljava/lang/Throwable; {:try_start_6e .. :try_end_85} :catch_92
+
+    move-result v5
+
+    if-nez v5, :cond_8b
+
+    :cond_88
+    :goto_88
+    move v5, v4
+
+    move v7, v0
+
+    goto :goto_59
+
+    :cond_8b
+    move v0, v1
+
+    goto :goto_88
+
+    .line 220
+    :catch_8d
+    move-exception v0
+
+    move v5, v4
+
+    move v6, v1
+
+    :goto_90
+    move v4, v1
+
+    .line 221
+    goto :goto_5a
+
+    .line 220
+    :catch_92
+    move-exception v0
+
+    move v5, v4
+
+    goto :goto_90
+
+    :cond_95
+    move v5, v4
+
+    move v7, v0
+
+    goto :goto_59
+
+    :cond_98
+    move v5, v4
+
+    move v6, v1
+
+    move v7, v1
+
+    goto :goto_59
 .end method
 
 .method private static speed(Lfr/testudo/spacecorsair/business/player/PlayerShip;Z)V
@@ -6776,10 +6995,10 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 446
+    .line 469
     iget v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxPouseeForce:F
 
-    .line 447
+    .line 470
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->forcePs:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
     if-eq v0, p0, :cond_14
@@ -6788,7 +7007,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceBase:F
 
-    .line 449
+    .line 472
     :cond_b
     :goto_b
     sget v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceBase:F
@@ -6799,11 +7018,11 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceSet:F
 
-    .line 454
+    .line 477
     :goto_13
     return-void
 
-    .line 448
+    .line 471
     :cond_14
     sget v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceSet:F
 
@@ -6821,7 +7040,7 @@
 
     goto :goto_b
 
-    .line 450
+    .line 473
     :cond_23
     sget v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceBase:F
 
@@ -6842,7 +7061,7 @@
     :goto_33
     mul-float/2addr v0, v2
 
-    .line 451
+    .line 474
     cmpl-float v2, v1, v4
 
     if-lez v2, :cond_3e
@@ -6853,18 +7072,18 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxPouseeForce:F
 
-    .line 452
+    .line 475
     :cond_3e
     sput v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceWant:F
 
-    .line 453
+    .line 476
     iget v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxPouseeForce:F
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->forceSet:F
 
     goto :goto_13
 
-    .line 450
+    .line 473
     :cond_45
     const/high16 v0, 0x3f800000    # 1.0f
 
@@ -6875,7 +7094,7 @@
     .registers 4
 
     .prologue
-    .line 70
+    .line 71
     const-string v0, "ironclad.speed"
 
     const v1, 0x3eb33333    # 0.35f
@@ -6897,7 +7116,7 @@
     .prologue
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 93
+    .line 94
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->clamp01(F)F
 
     move-result v0
@@ -6923,7 +7142,7 @@
 
     const/4 v2, 0x0
 
-    .line 85
+    .line 86
     cmpg-float v0, p0, v2
 
     if-lez v0, :cond_c
@@ -6947,17 +7166,17 @@
 
     aput v1, v0, v4
 
-    .line 88
+    .line 89
     :goto_1a
     return-object v0
 
-    .line 86
+    .line 87
     :cond_1b
     mul-float v1, p0, p2
 
     sub-float v0, p0, v1
 
-    .line 87
+    .line 88
     cmpl-float v2, v1, p1
 
     if-lez v2, :cond_26
@@ -6968,7 +7187,7 @@
 
     move v1, p1
 
-    .line 88
+    .line 89
     :cond_26
     new-array v2, v5, [F
 
@@ -6987,7 +7206,7 @@
     .registers 4
 
     .prologue
-    .line 69
+    .line 70
     const-string v0, "ironclad.split"
 
     const/high16 v1, 0x3f400000    # 0.75f
@@ -7007,24 +7226,24 @@
     .registers 5
 
     .prologue
-    .line 335
+    .line 358
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->keyNow()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 336
+    .line 359
     if-nez v0, :cond_b
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
 
     if-nez v1, :cond_13
 
-    .line 344
+    .line 367
     :cond_a
     :goto_a
     return-void
 
-    .line 336
+    .line 359
     :cond_b
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
 
@@ -7034,16 +7253,16 @@
 
     if-nez v1, :cond_a
 
-    .line 337
+    .line 360
     :cond_13
     const/4 v1, 0x1
 
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)V
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)Z
 
-    .line 338
+    .line 361
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->curKey:Ljava/lang/String;
 
-    .line 339
+    .line 362
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->load(Ljava/lang/String;)F
@@ -7052,14 +7271,14 @@
 
     iput v2, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
-    .line 340
+    .line 363
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     iget v1, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->savedFrac:F
 
-    .line 341
+    .line 364
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
@@ -7074,14 +7293,16 @@
 
     iput v2, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->bands:I
 
-    .line 342
+    .line 365
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
+
+    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
 
     const/4 v2, 0x0
 
-    iput v2, v1, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:I
+    invoke-virtual {v1, v2}, Ljava/util/concurrent/atomic/AtomicInteger;->set(I)V
 
-    .line 343
+    .line 366
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -7129,22 +7350,22 @@
 
     const v3, 0x3e99999a    # 0.3f
 
-    .line 847
+    .line 881
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->tv()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 848
+    .line 882
     if-eqz v2, :cond_e
 
     if-nez p0, :cond_f
 
-    .line 869
+    .line 903
     :cond_e
     :goto_e
     return-void
 
-    .line 849
+    .line 883
     :cond_f
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->testSeen:Ljava/lang/String;
 
@@ -7176,7 +7397,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->log(Ljava/lang/String;)V
 
-    .line 850
+    .line 884
     :cond_2f
     const-string v0, "god"
 
@@ -7202,7 +7423,7 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->life:F
 
-    .line 851
+    .line 885
     :cond_45
     const-string v0, "half"
 
@@ -7246,7 +7467,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->log(Ljava/lang/String;)V
 
-    .line 852
+    .line 886
     :cond_71
     const-string v0, "npc"
 
@@ -7256,7 +7477,7 @@
 
     if-eqz v0, :cond_10e
 
-    .line 853
+    .line 887
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->testNpc:Ljava/util/List;
 
     if-nez v0, :cond_84
@@ -7267,7 +7488,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->testNpc:Ljava/util/List;
 
-    .line 854
+    .line 888
     :cond_84
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -7277,7 +7498,7 @@
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/game/levels/Level;->elements:Ljava/util/List;
 
-    .line 855
+    .line 889
     const/4 v0, 0x0
 
     move v1, v0
@@ -7289,14 +7510,14 @@
 
     if-ge v1, v0, :cond_10e
 
-    .line 856
+    .line 890
     invoke-interface {v3, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 857
+    .line 891
     instance-of v4, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     if-eqz v4, :cond_b8
@@ -7327,7 +7548,7 @@
 
     if-eqz v4, :cond_bc
 
-    .line 855
+    .line 889
     :cond_b8
     :goto_b8
     add-int/lit8 v0, v1, 0x1
@@ -7336,7 +7557,7 @@
 
     goto :goto_8e
 
-    .line 858
+    .line 892
     :cond_bc
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -7362,17 +7583,17 @@
 
     if-gt v4, v5, :cond_b8
 
-    .line 859
+    .line 893
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->testNpc:Ljava/util/List;
 
     invoke-interface {v4, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 860
+    .line 894
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModIronclad;->npcCache:Ljava/util/Map;
 
     invoke-interface {v4, v0}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 861
+    .line 895
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -7419,13 +7640,13 @@
 
     goto :goto_b8
 
-    .line 864
+    .line 898
     :cond_10e
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 865
+    .line 899
     const-string v3, "missile"
 
     invoke-virtual {v2, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -7452,14 +7673,14 @@
 
     if-lez v2, :cond_e
 
-    .line 866
+    .line 900
     const-wide/16 v2, 0xfa0
 
     add-long/2addr v0, v2
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->missileNext:J
 
-    .line 867
+    .line 901
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->testMissile(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
     goto/16 :goto_e
@@ -7471,13 +7692,13 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 873
+    .line 907
     const/4 v3, 0x0
 
-    .line 874
+    .line 908
     const v1, 0x4e6e6b28    # 1.0E9f
 
-    .line 875
+    .line 909
     :try_start_5
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -7489,7 +7710,7 @@
 
     move v5, v4
 
-    .line 876
+    .line 910
     :goto_e
     invoke-interface {v6}, Ljava/util/List;->size()I
 
@@ -7497,14 +7718,14 @@
 
     if-ge v5, v0, :cond_3e
 
-    .line 877
+    .line 911
     invoke-interface {v6, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 878
+    .line 912
     instance-of v2, v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     if-eqz v2, :cond_7a
@@ -7523,7 +7744,7 @@
 
     move-object v0, v3
 
-    .line 876
+    .line 910
     :goto_2b
     add-int/lit8 v2, v5, 0x1
 
@@ -7533,7 +7754,7 @@
 
     goto :goto_e
 
-    .line 879
+    .line 913
     :cond_30
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -7543,7 +7764,7 @@
 
     move-result v2
 
-    .line 880
+    .line 914
     cmpg-float v7, v2, v1
 
     if-gez v7, :cond_7a
@@ -7552,7 +7773,7 @@
 
     goto :goto_2b
 
-    .line 882
+    .line 916
     :cond_3e
     if-eqz v3, :cond_60
 
@@ -7566,7 +7787,7 @@
 
     const/4 v0, 0x1
 
-    .line 883
+    .line 917
     :goto_49
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -7590,21 +7811,21 @@
     :try_end_5f
     .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_5f} :catch_62
 
-    .line 887
+    .line 921
     :goto_5f
     return-void
 
     :cond_60
     move v0, v4
 
-    .line 882
+    .line 916
     goto :goto_49
 
-    .line 884
+    .line 918
     :catch_62
     move-exception v0
 
-    .line 885
+    .line 919
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -7645,14 +7866,14 @@
 
     const/4 v9, 0x0
 
-    .line 462
+    .line 485
     cmp-long v3, p1, v10
 
-    if-gez v3, :cond_f5
+    if-gez v3, :cond_105
 
     move-wide v4, v10
 
-    .line 463
+    .line 486
     :goto_a
     :try_start_a
     sget-wide v6, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
@@ -7661,81 +7882,101 @@
 
     sput-wide v6, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
-    .line 464
+    .line 487
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->test(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 465
+    .line 488
     if-nez p0, :cond_15
 
-    .line 492
+    .line 519
     :cond_14
     :goto_14
     return-void
 
-    .line 466
+    .line 489
     :cond_15
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_a5
+    if-eqz v3, :cond_b4
 
     iget-boolean v3, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
 
-    if-nez v3, :cond_a5
+    if-nez v3, :cond_b4
 
     move v3, v2
 
-    .line 467
+    .line 490
     :goto_20
     if-eqz v3, :cond_25
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->sync(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 468
+    .line 491
     :cond_25
-    if-eqz v3, :cond_a8
+    if-eqz v3, :cond_b7
 
     iget v6, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->life:F
 
     cmpl-float v6, v6, v8
 
-    if-lez v6, :cond_a8
+    if-lez v6, :cond_b7
 
     :goto_2d
     invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModIronclad;->speed(Lfr/testudo/spacecorsair/business/player/PlayerShip;Z)V
 
-    .line 469
-    if-eqz v3, :cond_49
+    .line 492
+    if-eqz v3, :cond_58
 
-    .line 470
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
+    .line 493
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->snap(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;
 
-    sget v6, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedCls:I
+    move-result-object v2
 
-    sget-boolean v7, Lfr/testudo/spacecorsair/mod/ModIronclad;->cachedSentinel:Z
+    .line 494
+    sget-object v6, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    invoke-static {v6, v7}, Lfr/testudo/spacecorsair/mod/ModIronclad;->gunCount(IZ)I
+    iget v7, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->cls:I
 
-    move-result v6
+    iget-boolean v2, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->sentinel:Z
 
-    iput v6, v2, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->guns:I
+    invoke-static {v7, v2}, Lfr/testudo/spacecorsair/mod/ModIronclad;->gunCount(IZ)I
 
-    .line 471
+    move-result v2
+
+    iput v2, v6, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->guns:I
+
+    .line 495
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->armourChanged:Z
 
-    if-eqz v2, :cond_49
+    if-nez v2, :cond_4a
 
+    iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
+
+    if-eqz v2, :cond_58
+
+    .line 496
+    :cond_4a
     const/4 v2, 0x0
 
     sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->armourChanged:Z
 
-    const/4 v2, 0x0
+    .line 497
+    iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)V
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModIronclad;->save(Z)Z
 
-    .line 473
-    :cond_49
+    move-result v2
+
+    if-nez v2, :cond_58
+
+    const/4 v2, 0x1
+
+    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->armourChanged:Z
+
+    .line 500
+    :cond_58
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
 
     if-nez v2, :cond_14
@@ -7748,23 +7989,23 @@
 
     if-nez v2, :cond_14
 
-    .line 474
+    .line 501
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->lists(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 475
-    if-eqz v3, :cond_87
+    .line 502
+    if-eqz v3, :cond_96
 
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
 
-    if-nez v2, :cond_87
+    if-nez v2, :cond_96
 
     iget v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->life:F
 
     cmpl-float v2, v2, v8
 
-    if-lez v2, :cond_87
+    if-lez v2, :cond_96
 
-    .line 476
+    .line 503
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
     sget-wide v6, Lfr/testudo/spacecorsair/mod/ModIronclad;->dpsAt:J
@@ -7775,7 +8016,7 @@
 
     cmp-long v2, v2, v6
 
-    if-lez v2, :cond_7e
+    if-lez v2, :cond_8d
 
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->clock:J
 
@@ -7793,8 +8034,8 @@
 
     sput v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->dpsCache:F
 
-    .line 477
-    :cond_7e
+    .line 504
+    :cond_8d
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
     const/4 v6, 0x1
@@ -7805,18 +8046,18 @@
 
     invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModIronclad;->guns(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;JZF)V
 
-    .line 479
-    :cond_87
-    :goto_87
+    .line 506
+    :cond_96
+    :goto_96
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->own:Ljava/util/List;
 
     invoke-interface {v2}, Ljava/util/List;->size()I
 
     move-result v2
 
-    if-ge v9, v2, :cond_f0
+    if-ge v9, v2, :cond_100
 
-    .line 480
+    .line 507
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->own:Ljava/util/List;
 
     invoke-interface {v2, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -7825,7 +8066,7 @@
 
     check-cast v2, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 481
+    .line 508
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->NPC:Ljava/util/Map;
 
     invoke-interface {v3, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -7834,55 +8075,55 @@
 
     check-cast v3, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
-    .line 482
-    if-nez v3, :cond_aa
+    .line 509
+    if-nez v3, :cond_ba
 
-    .line 479
-    :goto_a1
+    .line 506
+    :goto_b0
     add-int/lit8 v2, v9, 0x1
 
     move v9, v2
 
-    goto :goto_87
+    goto :goto_96
 
-    :cond_a5
+    :cond_b4
     move v3, v9
 
-    .line 466
+    .line 489
     goto/16 :goto_20
 
-    :cond_a8
+    :cond_b7
     move v2, v9
 
-    .line 468
-    goto :goto_2d
+    .line 491
+    goto/16 :goto_2d
 
-    .line 483
-    :cond_aa
+    .line 510
+    :cond_ba
     move-object v0, v2
 
     check-cast v0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
     move-object v6, v0
 
-    .line 484
+    .line 511
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModIronclad;->engaged(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;)Z
 
     move-result v7
 
-    if-nez v7, :cond_da
+    if-nez v7, :cond_ea
 
     invoke-static {v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModIronclad;->aimIdle(Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;J)V
-    :try_end_b7
-    .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_b7} :catch_b8
+    :try_end_c7
+    .catch Ljava/lang/Throwable; {:try_start_a .. :try_end_c7} :catch_c8
 
-    goto :goto_a1
+    goto :goto_b0
 
-    .line 489
-    :catch_b8
+    .line 516
+    :catch_c8
     move-exception v2
 
-    .line 490
+    .line 517
     sget v3, Lfr/testudo/spacecorsair/mod/ModIronclad;->errLogs:I
 
     add-int/lit8 v4, v3, 0x1
@@ -7915,14 +8156,14 @@
 
     goto/16 :goto_14
 
-    .line 485
-    :cond_da
-    :try_start_da
+    .line 512
+    :cond_ea
+    :try_start_ea
     iget-wide v12, v6, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->milleSecBetweenShots:J
 
     cmp-long v7, v12, v10
 
-    if-lez v7, :cond_ee
+    if-lez v7, :cond_fe
 
     iget v7, v6, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->bulletDamage:F
 
@@ -7936,29 +8177,29 @@
 
     div-float/2addr v7, v6
 
-    .line 486
-    :goto_e9
+    .line 513
+    :goto_f9
     const/4 v6, 0x0
 
     invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModIronclad;->guns(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;JZF)V
 
-    goto :goto_a1
+    goto :goto_b0
 
-    :cond_ee
+    :cond_fe
     move v7, v8
 
-    .line 485
-    goto :goto_e9
+    .line 512
+    goto :goto_f9
 
-    .line 488
-    :cond_f0
+    .line 515
+    :cond_100
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->logLine(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
-    :try_end_f3
-    .catch Ljava/lang/Throwable; {:try_start_da .. :try_end_f3} :catch_b8
+    :try_end_103
+    .catch Ljava/lang/Throwable; {:try_start_ea .. :try_end_103} :catch_c8
 
     goto/16 :goto_14
 
-    :cond_f5
+    :cond_105
     move-wide/from16 v4, p1
 
     goto/16 :goto_a
@@ -7968,12 +8209,12 @@
     .registers 6
 
     .prologue
-    .line 841
+    .line 875
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 842
+    .line 876
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModIronclad;->tvAt:J
 
     sub-long v2, v0, v2
@@ -7994,7 +8235,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->tvCache:Ljava/lang/String;
 
-    .line 843
+    .line 877
     :cond_18
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->tvCache:Ljava/lang/String;
 
@@ -8011,7 +8252,7 @@
 
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 752
+    .line 786
     :try_start_6
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->playerOn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Z
 
@@ -8029,12 +8270,12 @@
 
     if-gtz v0, :cond_17
 
-    .line 769
+    .line 803
     :cond_16
     :goto_16
     return-void
 
-    .line 753
+    .line 787
     :cond_17
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModIronclad;->P:Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;
 
@@ -8042,27 +8283,27 @@
 
     sub-float v0, v1, v0
 
-    .line 754
+    .line 788
     const v1, 0x3ca3d70a    # 0.02f
 
     cmpg-float v1, v0, v1
 
     if-ltz v1, :cond_16
 
-    .line 755
+    .line 789
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/player/PlayerShip;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v1
 
-    .line 756
+    .line 790
     if-eqz v1, :cond_16
 
-    .line 757
+    .line 791
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLive;->sizeOf(Lfr/testudo/spacecorsair/display/Drawable;)F
 
     move-result v1
 
-    .line 758
+    .line 792
     const v2, 0x3f59999a    # 0.85f
 
     const v3, 0x3e19999a    # 0.15f
@@ -8085,7 +8326,7 @@
 
     add-float/2addr v2, v3
 
-    .line 759
+    .line 793
     const v3, 0x3d75c28f    # 0.06f
 
     const v4, 0x3e99999a    # 0.3f
@@ -8096,7 +8337,7 @@
 
     mul-float v9, v3, v2
 
-    .line 760
+    .line 794
     const v2, 0x3faccccd    # 1.35f
 
     const/high16 v3, 0x3e800000    # 0.25f
@@ -8107,7 +8348,7 @@
 
     mul-float v3, v1, v0
 
-    .line 761
+    .line 795
     const-string v0, "fx_ironclad_speed_aura"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModArt;->lazyTex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
@@ -8116,7 +8357,7 @@
 
     if-eqz v0, :cond_7b
 
-    .line 762
+    .line 796
     const-string v0, "fx_ironclad_speed_aura"
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -8143,13 +8384,13 @@
 
     goto :goto_16
 
-    .line 766
+    .line 800
     :catch_79
     move-exception v0
 
     goto :goto_16
 
-    .line 764
+    .line 798
     :cond_7b
     const-string v0, "fx_glow"
 

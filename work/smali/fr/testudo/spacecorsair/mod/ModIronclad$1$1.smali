@@ -36,7 +36,7 @@
     .registers 2
 
     .prologue
-    .line 406
+    .line 429
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModIronclad$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -55,7 +55,7 @@
     .end annotation
 
     .prologue
-    .line 406
+    .line 429
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;->call()Ljava/lang/String;
 
     move-result-object v0
@@ -67,7 +67,7 @@
     .registers 2
 
     .prologue
-    .line 406
+    .line 429
     # invokes: Lfr/testudo/spacecorsair/mod/ModIronclad;->repairNow()Ljava/lang/String;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModIronclad;->access$000()Ljava/lang/String;
 

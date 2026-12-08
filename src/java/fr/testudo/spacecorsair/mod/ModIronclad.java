@@ -23,6 +23,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.microedition.khronos.opengles.GL10;
 
 /**
@@ -156,7 +157,7 @@ public final class ModIronclad {
         float frac = 1f;              // armour share left
         int guns;
         int bands;                    // plate bands already shed
-        int pending;                  // plates to shed on the next draw
+        final AtomicInteger pending = new AtomicInteger();   // plates to shed on the next draw (game thread adds, GL takes)
         float hu, hv;                 // last hit, hull-local fraction of the hull canvas
             long checked;
         int cls = -1;
@@ -181,30 +182,47 @@ public final class ModIronclad {
     private static final List<Element> own = new ArrayList<Element>();   // NPC Ironclads this frame
 
     // ================================================================== who is an Ironclad
-    private static PlayerShip cachedPs;
-    private static long cachedAt;
-    private static boolean cachedOn;
-    private static int cachedCls = -1;
-    private static boolean cachedSentinel;
-    static volatile boolean foundryOk = true;   // owner card pending: Foundry (industrial) counts as Ironclad
+    /** One immutable look at the player's hull, published whole (game, GL and UI threads all read it). */
+    private static final class Snap {
+        final PlayerShip ps;
+        final long at;
+        final boolean on;
+        final int cls;
+        final boolean sentinel;
+        Snap(PlayerShip ps, long at, boolean on, int cls, boolean sentinel) {
+            this.ps = ps; this.at = at; this.on = on; this.cls = cls; this.sentinel = sentinel;
+        }
+    }
+
+    private static volatile Snap snap = new Snap(null, Long.MIN_VALUE / 2, false, -1, false);
+    static volatile boolean foundryOk = true;   // owner card: Foundry (industrial) counts as Ironclad
 
     /** The local player flies an Ironclad hull (cached 200 ms). The emulator switch "force" takes any hull. */
     static boolean playerOn(PlayerShip ps) {
+        return snap(ps).on;
+    }
+
+    private static Snap snap(PlayerShip ps) {
+        long now = System.currentTimeMillis();
+        Snap s = snap;
+        if (ps == s.ps && now - s.at < 200) return s;
+        boolean on = false, sentinel = false;
+        int cls = -1;
         try {
-            long now = System.currentTimeMillis();
-            if (ps == cachedPs && now - cachedAt < 200) return cachedOn;
-            cachedPs = ps; cachedAt = now; cachedOn = false; cachedCls = -1; cachedSentinel = false;
-            if (ps == null || ps.removed || ps.shipSpec == null || ps != ObjectRegistry.INSTANCE.playerShip) return false;
-            ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
-            cachedCls = h != null ? h.cls : ModShips.originalClass(ps.shipSpec);
-            cachedSentinel = h != null && SENTINEL.equals(h.art);
-            String tv = tv();
-            if (tv != null && tv.contains("force")) { cachedOn = true; if (tv.contains("sentinel")) cachedSentinel = true; return true; }
-            cachedOn = h != null && FACTION.equals(ModShips.factionKey(h)) && (foundryOk || !"foundry".equals(h.art));
-            return cachedOn;
+            if (ps != null && !ps.removed && ps.shipSpec != null && ps == ObjectRegistry.INSTANCE.playerShip) {
+                ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
+                cls = h != null ? h.cls : ModShips.originalClass(ps.shipSpec);
+                sentinel = h != null && SENTINEL.equals(h.art);
+                String tv = tv();
+                if (tv != null && tv.contains("force")) { on = true; if (tv.contains("sentinel")) sentinel = true; }
+                else on = h != null && FACTION.equals(ModShips.factionKey(h)) && (foundryOk || !"foundry".equals(h.art));
+            }
         } catch (Throwable t) {
-            return false;
+            on = false;
         }
+        s = new Snap(ps, now, on, cls, sentinel);
+        snap = s;
+        return s;
     }
 
     private static final Map<Element, long[]> npcCache = Collections.synchronizedMap(new WeakHashMap<Element, long[]>());
@@ -239,6 +257,8 @@ public final class ModIronclad {
             a.cls = cls;
             a.guns = gunCount(cls, false);
             NPC.put(e, a);
+        } else if (a.frac < 1f && e.life >= e.maxLife * 0.999f && e.maxLife > 0) {
+            a.frac = 1f; a.bands = 0; a.pending.set(0);   // pooled ship respawned at full hull: fresh armour
         }
         return a;
     }
@@ -270,7 +290,7 @@ public final class ModIronclad {
             a.frac = clamp01(r[1] / max);
             int b = band(a.frac, a.player ? BANDS : ENEMY_BANDS);
             if (b > a.bands) {
-                a.pending += b - a.bands;
+                a.pending.addAndGet(b - a.bands);
                 a.bands = b;
                 hitSpot(e, a, sender, p);
             }
@@ -281,7 +301,8 @@ public final class ModIronclad {
         }
     }
 
-    private static final Vector2 tmp = new Vector2(), tmp2 = new Vector2();
+    private static final Vector2 tmp = new Vector2(), tmp2 = new Vector2();     // GL thread (draw, shed)
+    private static final Vector2 gTmp = new Vector2(), gTmp2 = new Vector2();   // game thread (damage, guns)
 
     private static void hitSpot(Element e, Arm a, Element sender, Projectile p) {
         try {
@@ -290,9 +311,9 @@ public final class ModIronclad {
             if (at == null || d == null) { a.hu = (float) (Math.random() - 0.5) * 0.6f; a.hv = (float) (Math.random() - 0.5) * 0.6f; return; }
             float W = ModScars.dimW(d), H = ModScars.dimH(d);
             if (W <= 0 || H <= 0) return;
-            tmp.set(at.x - e.position.x, at.y - e.position.y).applyRotatation(-Math.toRadians(e.spin));
-            a.hu = Math.max(-0.4f, Math.min(0.4f, tmp.x / W));
-            a.hv = Math.max(-0.4f, Math.min(0.4f, tmp.y / H));
+            gTmp.set(at.x - e.position.x, at.y - e.position.y).applyRotatation(-Math.toRadians(e.spin));
+            a.hu = Math.max(-0.4f, Math.min(0.4f, gTmp.x / W));
+            a.hv = Math.max(-0.4f, Math.min(0.4f, gTmp.y / H));
         } catch (Throwable t) {
             // a plate still drops at the centre
         }
@@ -315,18 +336,20 @@ public final class ModIronclad {
         return clamp01(ModQol.saved(p, key, 1000) / 1000f);
     }
 
-    private static void save(boolean now) {
+    /** Writes the flown hull's armour; true = stored (or nothing to store), false = held back, try again later. */
+    private static boolean save(boolean now) {
         try {
-            if (curKey == null) return;
-            if (Math.abs(P.frac - savedFrac) < 0.0005f) return;
-            if (!now && clock - saveAt < 2000) return;
+            if (curKey == null) return true;
+            if (Math.abs(P.frac - savedFrac) < 0.0005f) return true;
+            if (!now && clock - saveAt < 2000) return false;
             SharedPreferences p = ModQol.prefs();
-            if (p == null) return;
+            if (p == null) return false;
             p.edit().putInt(curKey, Math.round(P.frac * 1000)).apply();
             savedFrac = P.frac;
             saveAt = clock;
+            return true;
         } catch (Throwable t) {
-            // saved next time
+            return false;   // saved next time
         }
     }
 
@@ -339,7 +362,7 @@ public final class ModIronclad {
         P.frac = load(k);
         savedFrac = P.frac;
         P.bands = band(P.frac, BANDS);
-        P.pending = 0;
+        P.pending.set(0);
         log("hull " + k + " armour=" + P.frac);
     }
 
@@ -348,7 +371,7 @@ public final class ModIronclad {
         try {
             if (curKey == null || !curKey.equals(keyNow())) return;   // died in another hull: the Ironclad keeps its armour state
             if (P.frac < 1f) log("death: armour restored from " + P.frac);
-            P.frac = 1f; P.bands = 0; P.pending = 0;
+            P.frac = 1f; P.bands = 0; P.pending.set(0);
             save(true);
         } catch (Throwable t) {
             // restored next frame anyway
@@ -357,8 +380,7 @@ public final class ModIronclad {
 
     // ================================================================== station repair (ModUi station toolbar)
     private static int classNow(PlayerShip ps) {
-        playerOn(ps);
-        return cachedCls;
+        return snap(ps).cls;
     }
 
     private static String keyNow() {
@@ -376,9 +398,10 @@ public final class ModIronclad {
     static int repairPrice() {
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
-            if (ps == null || !playerOn(ps)) return -1;
+            Snap s = snap(ps);
+            if (ps == null || !s.on) return -1;
             int lvl = ModV34.playerLevel();
-            int pr = price(fracNow(), repairBase(classNow(ps), cachedSentinel, repairS(), repairM(), repairL()), lvl, repairCap());
+            int pr = price(fracNow(), repairBase(s.cls, s.sentinel, repairS(), repairM(), repairL()), lvl, repairCap());
             return pr <= 0 ? -1 : pr;
         } catch (Throwable t) {
             return -1;
@@ -429,7 +452,7 @@ public final class ModIronclad {
             if (inv.getCredit() < pr) return ModLang.tr("Not enough credits for the armour repair.");
             inv.removeCredit(pr);
             float was = P.frac;
-            P.frac = 1f; P.bands = 0; P.pending = 0;
+            P.frac = 1f; P.bands = 0; P.pending.set(0);
             save(true);
             ModDev.ev("ironclad", "armour repaired " + Math.round(was * 100) + "% -> 100% for " + pr + " cr");
             return ModLang.tr("Armour repaired.");
@@ -467,8 +490,12 @@ public final class ModIronclad {
             if (on) sync(ps);
             speed(ps, on && ps.life > 0);
             if (on) {
-                P.guns = gunCount(cachedCls, cachedSentinel);
-                if (armourChanged) { armourChanged = false; save(false); }
+                Snap s = snap(ps);
+                P.guns = gunCount(s.cls, s.sentinel);
+                if (armourChanged || ps.isDocked) {
+                    armourChanged = false;
+                    if (!save(ps.isDocked)) armourChanged = true;   // held back by the 2 s throttle: try next frame
+                }
             }
             if (ps.removed || ObjectRegistry.INSTANCE.game.mapMode) return;
             lists(ps);
@@ -541,9 +568,14 @@ public final class ModIronclad {
     /** ModLive.hit: the player's hits mark the ship it is fighting (police / faction ships count only then). */
     static void playerHit(Element target, Projectile p) {
         try {
+            Long fired = p != null ? chips.remove(p) : null;   // sub-turret rounds never start a fight with police / faction ships
+            if (fired != null && clock - fired <= 250 + (long) (range() * 1.15f / (SHOT_SPEED * 0.1f))) return;
             if (p != null && p.sender != null && p.sender.isPlayer && target != null && !target.isPlayer) { lastHitByPlayer = target; lastHitAt = clock; }
         } catch (Throwable t) { /* none */ }
     }
+
+    /** Sub-turret rounds in flight, by fire time. Bullets are pooled: a mark older than a round's flight is stale (the bullet was reused). */
+    private static final Map<Projectile, Long> chips = Collections.synchronizedMap(new WeakHashMap<Projectile, Long>());
 
     /** The player's sub-turrets may shoot e: hostile, and police / faction / CCEF ships only once they fight the player. */
     private static boolean playerMayShoot(Element e) {
@@ -564,8 +596,8 @@ public final class ModIronclad {
             a.reload[i] -= j;
             if (a.reload[i] > 0) continue;
             float[] sl = slot(i, n);
-            ModFx.local(self.position, self.spin, sl[0] * W, sl[1] * H, tmp2);
-            float gx = tmp2.x, gy = tmp2.y;
+            ModFx.local(self.position, self.spin, sl[0] * W, sl[1] * H, gTmp2);
+            float gx = gTmp2.x, gy = gTmp2.y;
             Missile m = missile(self, player, R);
             if (m != null) { down(self, a, i, gx, gy, m); a.reload[i] = missileMs(); continue; }
             Element dr = drone(self, player, R);
@@ -612,7 +644,8 @@ public final class ModIronclad {
     }
 
     private static Element hostile(Element self, float R) {
-        if (alive(lastHitByPlayer) && clock - lastHitAt < 4000 && lastHitByPlayer.position.distance(self.position) < R && hostiles.contains(lastHitByPlayer)) return lastHitByPlayer;
+        Element lh = lastHitByPlayer;
+        if (alive(lh) && clock - lastHitAt < 4000 && lh.position.distance(self.position) < R && hostiles.contains(lh) && playerMayShoot(lh)) return lh;
         Element best = null;
         float bd = R;
         for (int k = 0; k < hostiles.size(); k++) {
@@ -676,6 +709,7 @@ public final class ModIronclad {
         p.speed.set(0.0f, -SHOT_SPEED).applyRotatation(Math.toRadians(ang));
         p.spin = ang;
         ((List<Object>) (List) ObjectRegistry.INSTANCE.game.currentLevel.toAdd).add(p);
+        if (a.player) chips.put(p, clock);
         a.flash[i] = clock;
         a.shots++;
         ModSound.play("wpn_auto", self.isPlayer ? 0.25f : 0.15f, 1.6f, 160);
@@ -691,7 +725,7 @@ public final class ModIronclad {
     private static void draw(Element e, Arm a, Drawable d) {
         float W = ModScars.dimW(d), H = ModScars.dimH(d), side = Math.max(W, H);
         if (side <= 0) return;
-        while (a.pending > 0) { a.pending--; shed(e, a, W, H, side); }
+        for (int k = a.pending.getAndSet(0); k > 0; k--) shed(e, a, W, H, side);
         int n = Math.min(MAXG, a.guns);
         if (n <= 0) return;
         String tex = gunTex();
@@ -892,7 +926,8 @@ public final class ModIronclad {
         String tv = tv();
         if (tv == null || !tv.contains("log")) return;
         logNext = now + 1000;
-        StringBuilder sb = new StringBuilder("ironclad p on=").append(playerOn(ps)).append(" cls=").append(cachedCls)
+        Snap sn = snap(ps);
+        StringBuilder sb = new StringBuilder("ironclad p on=").append(sn.on).append(" cls=").append(sn.cls)
             .append(" armour=").append(Math.round(P.frac * 1000) / 10f).append("% hull=").append(Math.round(ps.life)).append("/").append(Math.round(ps.maxLife))
             .append(" force=").append(ps.maxPouseeForce).append(" base=").append(forceBase).append(" guns=").append(P.guns)
             .append(" shots=").append(P.shots).append(" downs=").append(P.downs).append(" droneHits=").append(P.droneHits)
