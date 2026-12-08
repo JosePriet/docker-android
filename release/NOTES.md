@@ -1,7 +1,9 @@
-Space Corsair mod v45 (build 52, sc-mod-workspace 113d24f). Install over v44 or a v45 test build; your save is kept. Both players need this same APK.
+Space Corsair mod v46 (build 53, sc-mod-workspace 6df844ca). Install over v45; your save is kept. v45 players can also update inside the game (flight menu, Updates: a 2.2 MB patch). Both multiplayer players need v46 and the same downloaded packs.
 
-- Multiplayer is back in the flight menu (top-left button, Multiplayer): local games on the same Wi-Fi, and internet games. Host a private game and send your friend the 4-character code, or host a public game. Direct connection when the networks allow it, otherwise through the relay.
-- Pirate havens (red-map sectors): no police patrols or waves; police no longer turn on you for fighting pirates or for stray hits.
-- Leveling and XP: stock-pace XP curve (existing pilots are re-leveled once), mission levels on the 0-40 scale, sector enemies inside their level band, ship unlock levels and new ship prices.
-- In-game updates (flight menu, Updates): later content and game updates download inside the game, no full reinstall.
-- Plus everything from the v45 test builds: internet play, whole-game audit fixes, QoL set, sector events and kill chain, co-op rules.
+After installing, the game offers two downloads (flight menu, Updates, or the prompt at start): ship refit-stage art (32 MB) and wrecks + effects art (70 MB). Without them ships show their first form and the plain effects; everything else works offline.
+
+- New faction abilities: Reaver blood drain, SRS Resolute shield emitters, Spartan drone boats (Mantis feathers, Verdant wings), Helion cloak, Kre'tari dimension shift and Brood-Mother regeneration, Ironclad armour with sub-turrets.
+- Police: elite police and CCEF abilities (tether, dash, sirens), the CCEF elite hunt in sectors level 20+.
+- Visuals: per-weapon shot looks (muzzle, flight, impact), new explosions and impacts, a Visual quality option (Settings, Corsair mod options), hit marks by weapon type, hand-drawn wrecks for 38 hulls.
+- In-game updates can now also carry balance numbers, text and music; old downloads are cleaned up by themselves.
+- Many fixes from the code audits (multiplayer, saves, performance).

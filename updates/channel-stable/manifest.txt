@@ -1,7 +1,10 @@
 sc-manifest=1
-seq=1
-apk.version=v45
-apk.build=52
-apk.sha256=58c889c3db494afbeb20d6021a601c2bbecceefbe8f281ceced237fa495d399b
-apk.size=91732969
-apk.url=https://github.com/JosePriet/docker-android/releases/download/v45/space-corsair-mod.apk
+seq=2
+apk.version=v46
+apk.build=53
+apk.sha256=bbfd06ddc4b21f38feb4b72a7328e0e40fe428b971373e1afea8ac2dace956b9
+apk.size=70304058
+apk.url=https://github.com/JosePriet/docker-android/releases/download/v46/space-corsair-mod.apk
+patch=58c889c3db494afbeb20d6021a601c2bbecceefbe8f281ceced237fa495d399b|https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v45-v46.scp|75ece8bac8654920eba23376945a575bd2f7cfca490094ca46d7dc7dfadd1f73|2218291
+pack=0|1|art-1|https://github.com/JosePriet/docker-android/releases/download/channel-stable/art-1.zip|4e297bc43097450d27b3df06d60071c764b993fd5fbe99ca388ac3fd2bfa5fb4|70482213|Wrecks and effects art|Arte de restos y efectos
+pack=0|1|stages-1|https://github.com/JosePriet/docker-android/releases/download/channel-stable/stages-1.zip|f625e6d79bd097c5d1025c25e97a720c7dbee0a934ae55bb50be3b735232a3df|32027566|Ship refit stage art|Arte de etapas de mejora de naves
