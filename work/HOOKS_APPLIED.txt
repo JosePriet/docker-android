@@ -38,3 +38,4 @@ hooks60_scars 2026-11-30: Element.applyDamage -> ModScars.damage after Mod.credi
 hooks61_noverbox 2026-12-01: UserEngagement.proposeVersionUpdate no longer opens the stock 1.5.1 changelog box after an update (version prefs still written)
 hooks64_resolute 2026-12-03: PlayerShip.applyDamage -> ModResolute.playerDamage first; Element.applyDamage -> ModResolute.enemyDamage before ModScars.damage (v64 Resolute shield emitters)
 hooks68_ironclad 2026-12-07: Element.applyDamage -> ModIronclad.damage after ModResolute.enemyDamage, before ModScars.damage (v68 Ironclad armour: 75% of each hull hit to armour)
+hooks68b_ironclad_death 2026-12-08: PlayerShip.onDestroyed -> ModIronclad.playerDestroyed after the removed check (v68 Ironclad armour restored on death; ModCaps.tick never sees the dead frame)

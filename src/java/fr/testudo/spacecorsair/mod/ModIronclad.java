@@ -367,7 +367,16 @@ public final class ModIronclad {
         log("hull " + k + " armour=" + P.frac);
     }
 
-    /** ModCaps.tick: the player died; the armour comes back (owner: on death). */
+    /** Smali hook (hooks68b) in PlayerShip.onDestroyed: the local player's ship blew up. */
+    public static void playerDestroyed(PlayerShip ps) {
+        try {
+            if (ps != null && ps == ObjectRegistry.INSTANCE.playerShip) playerDied();
+        } catch (Throwable t) {
+            // ModCaps.tick still tries
+        }
+    }
+
+    /** ModCaps.tick / playerDestroyed: the player died; the armour comes back (owner: on death). */
     static void playerDied() {
         try {
             // died in another hull: the Ironclad keeps its armour state. The hull is read from the last live frame, since
