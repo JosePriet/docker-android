@@ -255,9 +255,9 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     T=/data/local/tmp; LG=$OUT/logcat_live.txt
     put() { a shell "echo $2 > $T/$1; chmod 644 $T/corsair_*"; }
     dr() { grep -E "CorsairMod.*drones" $LG | sed 's/^.*): //'; }
-    sleep 20; need flight; shot start
+    sleep 35; need flight; shot start
     for K in mantis3 mantis5 verdant1 verdant5; do
-      put corsair_drones $K,log,god; sleep 4; shot ${K}_docked
+      put corsair_drones $K,log,god,mark; sleep 4; shot ${K}_docked
       log "EVIDENCE $K docked: $(dr | grep 'drones p' | tail -1)"
       put corsair_spawn defensor,ai,$K; sleep 3; shot ${K}_spawned
       a shell input motionevent DOWN 1962 940
@@ -268,7 +268,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
       log "EVIDENCE $K events: $(dr | grep -vE 'drones p|test switch' | tail -8 | tr '\n' ' ')"
       sleep 8
     done
-    put corsair_drones foe,enemy,log,god; sleep 2; put corsair_spawn defensor,ai,foe; sleep 3; shot foe_spawned
+    put corsair_drones foe,enemy,log,god,mark; sleep 2; put corsair_spawn defensor,ai,foe; sleep 3; shot foe_spawned
     for k in $(seq 1 12); do sleep 2; shot foe_$k; need foe_$k; done
     log "EVIDENCE enemy feathers: $(dr | grep 'drones p' | grep enemy | tail -2 | tr '\n' ' ')"
     dr > $OUT/drones_log.txt; grep -E "CorsairMod|FATAL|AndroidRuntime|VerifyError" $LG > $OUT/drones_events.txt
