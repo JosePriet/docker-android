@@ -687,11 +687,36 @@ public final class ModIronclad {
         a.tx[i] = dr.position.x; a.ty[i] = dr.position.y; a.tracer[i] = clock; a.flash[i] = clock;
         float dmg = droneHit(dr.maxLife, brood(dr), droneHitShare(), broodCut());
         float before = dr.life;
+        float ad = abilityDroneHit(dr);
+        if (ad > 0) dmg = ad;   // Spartan drone: its own hp, ModResolute routes the hit into ModDrones
         dr.applyDamage(dmg, self, null);
         a.droneHits++;
         ModLive.fx("fx_sparks_sheet", 4, 16, dr.position.x, dr.position.y, 70, 300, 1.0f, 0.8f, 0.45f, true);
         ModSound.play("wpn_auto", self.isPlayer ? 0.35f : 0.22f, 1.4f, 120);
         if (a.droneHits <= 20) log((a.player ? "player" : "npc") + " drone hit " + Math.round(before) + " -> " + Math.round(dr.life) + "/" + Math.round(dr.maxLife) + (brood(dr) ? " brood" : ""));
+    }
+
+    private static java.lang.reflect.Method subTurretHit;
+    private static boolean subTurretLooked;
+
+    /**
+     * Spartan drones (v65, ModDrones) keep their hp outside the element: ModDrones.subTurretHit gives one sub-turret
+     * hit (34% of the drone's own hull), 0 for anything else. Looked up by name so this builds with or without v65.
+     */
+    private static float abilityDroneHit(Element e) {
+        try {
+            if (!subTurretLooked) {
+                subTurretLooked = true;
+                Class<?> c = Class.forName("fr.testudo.spacecorsair.mod.ModDrones", false, ModIronclad.class.getClassLoader());
+                subTurretHit = c.getDeclaredMethod("subTurretHit", Element.class);
+                subTurretHit.setAccessible(true);
+            }
+            if (subTurretHit == null || !"Drone".equals(e.getClass().getSimpleName())) return 0f;
+            Object r = subTurretHit.invoke(null, e);
+            return r instanceof Number ? ((Number) r).floatValue() : 0f;
+        } catch (Throwable t) {
+            return 0f;   // no v65 in this build
+        }
     }
 
     @SuppressWarnings("unchecked")
