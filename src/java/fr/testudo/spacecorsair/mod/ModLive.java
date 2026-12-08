@@ -90,6 +90,11 @@ public final class ModLive {
             e.registerYourselfToDrawQueue();
             return;
         }
+        if (e instanceof ModDrones.Drone) {   // v65: a Mantis feather / Verdant wing in flight is drawn from its hull art
+            if (!frameDone && !ObjectRegistry.INSTANCE.game.mapMode) frame();
+            ModDrones.draw((ModDrones.Drone) e);
+            return;
+        }
         boolean on = !ObjectRegistry.INSTANCE.game.mapMode && !e.isPlayer;
         if (e.isPlayer && e == ObjectRegistry.INSTANCE.playerShip && !ObjectRegistry.INSTANCE.game.mapMode && ModQol.radarEdge()) {
             try { radarEdge((PlayerShip) e); } catch (Throwable t) { /* QoL prototype P4 is cosmetic */ }
@@ -102,6 +107,7 @@ public final class ModLive {
                 under(e);
                 ModPolice.under(e);   // v42: police Monolith aura
                 ModWings.underEnemy(e);   // v43a-2: Mantis/Verdant s5 enemy rear wings
+                ModDrones.underEnemy(e);   // v65: enemy Mantis s5 docked feathers, repair rings
                 ModHornet.underEnemy(e);   // v43a-16: Hornet s5 enemy wings, wing shields, Stinger
             } catch (Throwable t) {
                 // visuals never break the frame
@@ -593,6 +599,7 @@ public final class ModLive {
     public static float hit(Element target, float dmg, Projectile p) {
         float out = dmg;
         try {
+            ModDrones.onHit(target, p);   // v65: drone boats remember who they shot and who shot them
             out = ModAnchor.beam(target, out, p);   // v39: enemy beams through the Leviathan anchor wall
             if (out <= 0 && dmg > 0) return 0;
             out = ModReaver.outgoing(p, out);   // owner 2026-12-02: Reaver blood drain damage ramp (+5% to +25%)

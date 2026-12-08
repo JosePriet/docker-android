@@ -48,7 +48,7 @@
 
     .prologue
     .line 21
-    const/16 v0, 0x41
+    const/16 v0, 0x57
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -442,16 +442,148 @@
 
     aput-object v2, v0, v1
 
+    const/16 v1, 0x41
+
+    const-string v2, "drones.mantis_s3"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x42
+
+    const-string v2, "drones.mantis_s4"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x43
+
+    const-string v2, "drones.mantis_s5"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x44
+
+    const-string v2, "drones.mantis_hull"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x45
+
+    const-string v2, "drones.mantis_repair_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x46
+
+    const-string v2, "drones.verdant_range"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x47
+
+    const-string v2, "drones.verdant_radius"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x48
+
+    const-string v2, "drones.verdant_push"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x49
+
+    const-string v2, "drones.verdant_dps_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4a
+
+    const-string v2, "drones.verdant_big_pct"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4b
+
+    const-string v2, "drones.verdant_hull"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4c
+
+    const-string v2, "drones.verdant_regrow_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4d
+
+    const-string v2, "drones.verdant_down_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4e
+
+    const-string v2, "drones.verdant_s1"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x4f
+
+    const-string v2, "drones.verdant_s2"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x50
+
+    const-string v2, "drones.verdant_s3"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x51
+
+    const-string v2, "drones.verdant_s4"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x52
+
+    const-string v2, "drones.verdant_s5"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x53
+
+    const-string v2, "drones.refit_hull"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x54
+
+    const-string v2, "drones.refit_time"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x55
+
+    const-string v2, "drones.memory_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x56
+
+    const-string v2, "drones.sub_hit"
+
+    aput-object v2, v0, v1
+
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->KEYS:[Ljava/lang/String;
 
-    .line 38
+    .line 43
     invoke-static {}, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
 
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->NONE:Ljava/util/Map;
 
-    .line 39
+    .line 44
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
@@ -475,17 +607,17 @@
     .registers 5
 
     .prologue
-    .line 42
+    .line 47
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->vals:Ljava/util/Map;
 
-    .line 43
+    .line 48
     if-nez v0, :cond_8
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTune;->load()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 44
+    .line 49
     :cond_8
     invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -493,21 +625,21 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 45
+    .line 50
     if-nez v0, :cond_11
 
-    .line 51
+    .line 56
     :cond_10
     :goto_10
     return p1
 
-    .line 46
+    .line 51
     :cond_11
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result p1
 
-    .line 47
+    .line 52
     cmpg-float v0, p1, p2
 
     if-ltz v0, :cond_1d
@@ -516,11 +648,11 @@
 
     if-lez v0, :cond_10
 
-    .line 48
+    .line 53
     :cond_1d
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModTune;->warn(Ljava/lang/String;F)V
 
-    .line 49
+    .line 54
     cmpg-float v0, p1, p2
 
     if-gez v0, :cond_26
@@ -540,7 +672,7 @@
     .registers 7
 
     .prologue
-    .line 55
+    .line 60
     int-to-float v0, p1
 
     int-to-float v1, p2
@@ -572,7 +704,7 @@
     .end annotation
 
     .prologue
-    .line 65
+    .line 70
     const-class v3, Lfr/testudo/spacecorsair/mod/ModTune;
 
     monitor-enter v3
@@ -586,13 +718,13 @@
     :try_end_9
     .catchall {:try_start_3 .. :try_end_9} :catchall_70
 
-    .line 77
+    .line 82
     :goto_9
     monitor-exit v3
 
     return-object v0
 
-    .line 66
+    .line 71
     :cond_b
     :try_start_b
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->isReady()Z
@@ -603,7 +735,7 @@
 
     if-nez v0, :cond_23
 
-    .line 67
+    .line 72
     :try_start_11
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -616,7 +748,7 @@
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_1a} :catch_a2
     .catchall {:try_start_11 .. :try_end_1a} :catchall_70
 
-    .line 68
+    .line 73
     :goto_1a
     :try_start_1a
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->isReady()Z
@@ -629,13 +761,13 @@
 
     goto :goto_9
 
-    .line 70
+    .line 75
     :cond_23
     new-instance v1, Ljava/util/HashMap;
 
     invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
 
-    .line 71
+    .line 76
     const/4 v0, 0x0
 
     const-string v2, "data/tune.txt"
@@ -663,7 +795,7 @@
     :try_end_3f
     .catchall {:try_start_1a .. :try_end_3f} :catchall_70
 
-    .line 72
+    .line 77
     :try_start_3f
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->readLines(Ljava/io/InputStream;)[Ljava/lang/String;
 
@@ -674,7 +806,7 @@
     .catch Ljava/lang/Throwable; {:try_start_3f .. :try_end_46} :catch_4c
     .catchall {:try_start_3f .. :try_end_46} :catchall_6b
 
-    .line 73
+    .line 78
     :try_start_46
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_49
@@ -688,7 +820,7 @@
 
     goto :goto_33
 
-    .line 72
+    .line 77
     :catch_4c
     move-exception v2
 
@@ -717,7 +849,7 @@
     :try_end_65
     .catchall {:try_start_4d .. :try_end_65} :catchall_6b
 
-    .line 73
+    .line 78
     :try_start_65
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_68
@@ -746,7 +878,7 @@
     :try_end_70
     .catchall {:try_start_6f .. :try_end_70} :catchall_70
 
-    .line 65
+    .line 70
     :catchall_70
     move-exception v0
 
@@ -754,7 +886,7 @@
 
     throw v0
 
-    .line 75
+    .line 80
     :cond_73
     :try_start_73
     invoke-interface {v1}, Ljava/util/Map;->isEmpty()Z
@@ -795,7 +927,7 @@
 
     invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 76
+    .line 81
     :cond_9b
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModTune;->vals:Ljava/util/Map;
     :try_end_9d
@@ -803,16 +935,16 @@
 
     move-object v0, v1
 
-    .line 77
+    .line 82
     goto/16 :goto_9
 
-    .line 73
+    .line 78
     :catch_a0
     move-exception v0
 
     goto :goto_6f
 
-    .line 67
+    .line 72
     :catch_a2
     move-exception v0
 
@@ -836,7 +968,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 82
+    .line 87
     array-length v2, p0
 
     move v0, v1
@@ -846,7 +978,7 @@
 
     aget-object v3, p0, v0
 
-    .line 83
+    .line 88
     const-string v4, "#"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -855,14 +987,14 @@
 
     if-eqz v4, :cond_12
 
-    .line 82
+    .line 87
     :cond_f
     :goto_f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3
 
-    .line 84
+    .line 89
     :cond_12
     const/16 v4, 0x3d
 
@@ -870,10 +1002,10 @@
 
     move-result v4
 
-    .line 85
+    .line 90
     if-lez v4, :cond_f
 
-    .line 86
+    .line 91
     invoke-virtual {v3, v1, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v5
@@ -882,7 +1014,7 @@
 
     move-result-object v5
 
-    .line 88
+    .line 93
     add-int/lit8 v4, v4, 0x1
 
     :try_start_24
@@ -898,7 +1030,7 @@
 
     move-result v3
 
-    .line 89
+    .line 94
     invoke-static {v3}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v4
@@ -935,13 +1067,13 @@
 
     goto :goto_f
 
-    .line 90
+    .line 95
     :catch_52
     move-exception v3
 
     goto :goto_f
 
-    .line 92
+    .line 97
     :cond_54
     return-void
 .end method
@@ -960,7 +1092,7 @@
     .end annotation
 
     .prologue
-    .line 95
+    .line 100
     const-class v1, Lfr/testudo/spacecorsair/mod/ModTune;
 
     monitor-enter v1
@@ -1012,7 +1144,7 @@
     .registers 5
 
     .prologue
-    .line 59
+    .line 64
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTune;->warned:Ljava/util/Set;
 
     monitor-enter v1
@@ -1028,17 +1160,17 @@
 
     monitor-exit v1
 
-    .line 61
+    .line 66
     :goto_c
     return-void
 
-    .line 59
+    .line 64
     :cond_d
     monitor-exit v1
     :try_end_e
     .catchall {:try_start_3 .. :try_end_e} :catchall_37
 
-    .line 60
+    .line 65
     const-string v0, "content"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1079,7 +1211,7 @@
 
     goto :goto_c
 
-    .line 59
+    .line 64
     :catchall_37
     move-exception v0
 

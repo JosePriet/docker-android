@@ -32,6 +32,11 @@ public final class ModTune {
         "resolute.cd_s", "resolute.police_cd_s", "resolute.big_cut", "resolute.police_dr", "resolute.police_cap",
         "reaver.combat_s", "reaver.ramp_s", "reaver.drain_lo", "reaver.drain_hi", "reaver.bonus_lo", "reaver.bonus_hi", "reaver.floor",
         "reaver.heal_cap", "reaver.enemy_mult", "reaver.steal_s1", "reaver.steal_s2", "reaver.steal_s3", "reaver.steal_s4", "reaver.steal_s5",
+        "drones.mantis_s3", "drones.mantis_s4", "drones.mantis_s5", "drones.mantis_hull", "drones.mantis_repair_s",
+        "drones.verdant_range", "drones.verdant_radius", "drones.verdant_push", "drones.verdant_dps_s", "drones.verdant_big_pct",
+        "drones.verdant_hull", "drones.verdant_regrow_s", "drones.verdant_down_s", "drones.verdant_s1", "drones.verdant_s2",
+        "drones.verdant_s3", "drones.verdant_s4", "drones.verdant_s5", "drones.refit_hull", "drones.refit_time", "drones.memory_s",
+        "drones.sub_hit",
     };
 
     private static volatile Map<String, Float> vals;

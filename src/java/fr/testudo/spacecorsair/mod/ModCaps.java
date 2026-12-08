@@ -181,6 +181,7 @@ public final class ModCaps {
         ModCcef.tick(ps, j);   // CCEF hunt (owner 2026-11-22)
         ModElite.tick(ps, j);   // v62 elite police / CCEF Sentry abilities
         ModResolute.tick(ps, j);   // v64 Resolute shield emitters (player + police)
+        ModDrones.tick(ps, j);   // v65 Spartan drone boats (Mantis feathers, Verdant wings; player, co-op guest, enemy Mantis s5)
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures
         ModLance.tick(ps, j);   // v43a-17 Phoenix Lance heat, burn, sweep
@@ -195,6 +196,7 @@ public final class ModCaps {
             ModVfx.clear();   // visual upgrade: pending secondary blasts
             ModShots.clear();   // v60: tracked shots, fading lines, emitters
             ModSkill.clear();   // v59 item 6: no dome or volley carries into the next sector
+            ModDrones.onLevel();   // v65: drones are home after a jump
             ModCapitals.onLevel();
             ModArt.freeReq = true;   // audit A7
             Mod.dronesOnSector(ps);   // audit B7: living drones jump with the player
@@ -379,6 +381,7 @@ public final class ModCaps {
         }
         ModMonolith.under(ps);   // v38: Monolith s4/s5 aura, wings, plasma (under the hull)
         ModWings.under(ps);   // v43a-2: Mantis/Verdant s5 rear wings (under the hull)
+        ModDrones.under(ps);   // v65: docked feathers / wings, repair rings, regrowing stubs
         ModHornet.under(ps);   // v43a-16: Hornet s5 floating wings / wing shields
         ModReaver.drawUnder(ps);   // owner 2026-12-02: Reaver blood aura
         ModLevDoom.drawUnder(ps);   // v38: Leviathan doomsday, space dims during the charge

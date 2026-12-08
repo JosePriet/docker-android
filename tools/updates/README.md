@@ -42,6 +42,13 @@ Two kinds of update:
   (hull per s; 0..0.2), `reaver.bonus_lo=0.05` / `reaver.bonus_hi=0.25` (0..2), `reaver.floor=0.35` (0..1), `reaver.heal_cap=0.05`
   (heal per s, fraction of max hull; 0..1), `reaver.enemy_mult=0.33` (enemy lifesteal, heal cap, bonus; 0..1),
   `reaver.steal_s1=0.15` .. `reaver.steal_s5=0.35` (0..1).
+  v65 Spartan drone boats: `drones.mantis_s3=0.4` / `drones.mantis_s4=0.55` / `drones.mantis_s5=0.45` (share of one turret's
+  damage per feather; 0-5), `drones.mantis_hull=0.09` (per feather, share of the ship's hull; 0.001-1), `drones.mantis_repair_s=6`
+  (0.5-60), `drones.verdant_range=2500` (200-10000), `drones.verdant_radius=500` (50-3000), `drones.verdant_push=700` (0-5000),
+  `drones.verdant_dps_s=4` (seconds of gun damage per blast; 0-60), `drones.verdant_big_pct=0.015` (0-1), `drones.verdant_hull=0.15`
+  (0.001-1), `drones.verdant_regrow_s=11` / `drones.verdant_down_s=7` (0.5-120), `drones.verdant_s1=0.4` .. `drones.verdant_s5=1`
+  (0-5), `drones.refit_hull=0.5` (0-5) / `drones.refit_time=0.15` (0-0.9) at refit level 10, `drones.memory_s=5` (0.5-60),
+  `drones.sub_hit=0.34` (Sanctum / Ironclad sub-turret hit, share of a drone's hull; 0.01-1).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.
