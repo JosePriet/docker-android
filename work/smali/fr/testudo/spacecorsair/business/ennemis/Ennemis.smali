@@ -1606,6 +1606,15 @@
     .registers 4
 
     .prologue
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModHelion;->blocks(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v0
+
+    if-eqz v0, :helion_seen
+
+    return-void
+
+    :helion_seen
     const/high16 v1, 0x43480000    # 200.0f
 
     .line 299
@@ -1649,6 +1658,15 @@
     .registers 3
 
     .prologue
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModHelion;->blocks(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v0
+
+    if-eqz v0, :helion_seen
+
+    return-object p0
+
+    :helion_seen
     .line 564
     if-eqz p1, :cond_6
 

@@ -798,6 +798,7 @@ public class ModV35 {
 
     /** Smali hook at the end of Ennemis.doPhysic (after the stock doIa): steering by advantage while it fights the player. */
     public static void ai(Ennemis e, long j) {
+        if (ModHelion.search(e, j)) return;   // v66: lost a veiled target, flies to where it last saw it and searches
         if (ModCcef.ai(e, j)) return;   // CCEF squad: its own steering (PR #6 kiting, harder)
         try {
             Element tg = e.attackTarget;

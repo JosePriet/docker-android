@@ -448,7 +448,9 @@ public final class ModWreck extends Element {
             boolean elite = e instanceof Ennemis && ((Ennemis) e).elite;
             boolean boss = ModBoss.kindOf(e) >= 0;
             ModCapitals.Cap cap = ModCapitals.cap(e);
-            ModWreck[] made = cap == null ? breakUpVariant(e, d, art, fam, false, 0) : null;   // damage states: hand-drawn variants
+            // damage states: hand-drawn variants; flagships (and their police copies) use wreck_cap_<faction>_v<k> (owner 2026-12-01:
+            // the v31 banded wreck_cap_*_a/_b were straight cuts, kept only as the fallback)
+            ModWreck[] made = breakUpVariant(e, d, cap == null ? art : cap.f != null ? "cap_" + cap.f.key : null, fam, false, 0);
             if (made == null && cls == 1) {
                 ModWreck hk = husk(e, d);   // destroyers without variant art: the v35 husk
                 if (hk != null) carryMarks(e, new ModWreck[] {hk}, d);
@@ -607,7 +609,17 @@ public final class ModWreck extends Element {
      * (ModScars.variantFor; Low quality: always the second one, or the only one), every piece placed where it sat on the
      * hull canvas. Battleship+ sheets also throw their own debris chunks. Null when the hull has no variant art.
      */
+    /** Refit stages share their base hull's wrecks: "monolith_stage4" -> "monolith"; police copies their source's ("pol_cap_varn" -> "cap_varn"). */
+    static String wreckArt(String art) {
+        if (art == null) return null;
+        if (art.startsWith("pol_")) art = art.substring(4);
+        for (char ch : new char[] {'[', '#'}) { int k = art.indexOf(ch); if (k > 0) art = art.substring(0, k); }
+        int i = art.indexOf("_stage");
+        return i > 0 ? art.substring(0, i) : art;
+    }
+
     static ModWreck[] breakUpVariant(Element e, Drawable d, String art, int fam, boolean visualOnly, long lifeMs) {
+        art = wreckArt(art);
         ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
         if (hull == null || hull.variants.length == 0) return null;
         float W, H;
@@ -664,6 +676,7 @@ public final class ModWreck extends Element {
 
     /** Damage states: while a hull with variant art is badly hurt, decode the variant its damage points to ahead of the kill. */
     static void prefetchVariant(Element e, String art, int quality) {
+        art = wreckArt(art);
         ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
         if (hull == null || hull.variants.length == 0) return;
         int fam = ModScars.killFamily(e);

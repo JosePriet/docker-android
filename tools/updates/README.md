@@ -49,6 +49,10 @@ Two kinds of update:
   (0.001-1), `drones.verdant_regrow_s=11` / `drones.verdant_down_s=7` (0.5-120), `drones.verdant_s1=0.4` .. `drones.verdant_s5=1`
   (0-5), `drones.refit_hull=0.5` (0-5) / `drones.refit_time=0.15` (0-0.9) at refit level 10, `drones.memory_s=5` (0.5-60),
   `drones.sub_hit=0.34` (Sanctum / Ironclad sub-turret hit, share of a drone's hull; 0.01-1).
+  v66 Helion cloak: `helion.arm_s=1.5` (0-30), `helion.search_s=4` (0-60), `helion.refill_s=3` (0-60), `helion.cloak_s=8` /
+  `helion.visible_s=6` (0.5-120), `helion.spot=500` (0-5000), `helion.big_dr=0.1` (0-0.9), `helion.own_alpha=0.35` (0.05-1),
+  `helion.partner_alpha=0.5` (0-1), `helion.speed_s1=0.05` .. `_s5=0.25` (0-2), `helion.flight_s1=0.1` .. `_s5=0.3` (0-5),
+  `helion.dmg_s1=0.2` .. `_s5=0.35` (0-5).
 - `data/text.json`: mission, lore, faction and reputation tables, `{"ModFactionData.COMMANDER_LINE.2": "...", "ModV30Data.BOSS_EN.1.0": "..."}`.
   One element of an existing array per key (index from 0, same type as the element; numbers as strings). Allowed classes:
   ModFactionData, ModV30Data, ModRepData; KEYS, SITE_SECTOR, SITE_HULLS, SECRET_SHIP and SECRET_WEAPON are locked.

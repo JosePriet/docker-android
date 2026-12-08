@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 3448
+    .line 3477
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLan$50;->val$addr:Ljava/lang/String;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLan$50;->val$code:Ljava/lang/String;
@@ -53,14 +53,14 @@
     .registers 3
 
     .prologue
-    .line 3450
+    .line 3479
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$50;->val$addr:Ljava/lang/String;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLan$50;->val$code:Ljava/lang/String;
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLan;->join(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 3451
+    .line 3480
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$50;->val$a:Landroid/app/Activity;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModLan$50$1;
@@ -69,6 +69,6 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 3452
+    .line 3481
     return-void
 .end method

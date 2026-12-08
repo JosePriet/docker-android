@@ -182,6 +182,7 @@ public final class ModCaps {
         ModElite.tick(ps, j);   // v62 elite police / CCEF Sentry abilities
         ModResolute.tick(ps, j);   // v64 Resolute shield emitters (player + police)
         ModDrones.tick(ps, j);   // v65 Spartan drone boats (Mantis feathers, Verdant wings; player, co-op guest, enemy Mantis s5)
+        ModHelion.tick(ps, j);   // v66 Helion cloak (player, Helion NPCs, NPCs losing a veiled target)
         ModStationGuns.tick(ps, j);   // v44 station turrets
         ModEnemyGuns.tick(ps, j);   // v43a-15 faction weapon signatures
         ModLance.tick(ps, j);   // v43a-17 Phoenix Lance heat, burn, sweep

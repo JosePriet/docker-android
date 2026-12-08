@@ -407,6 +407,7 @@ public class ModPolice {
             ModVfx.spawned(toAdd);   // visual upgrade: muzzle flashes (wrapped; skips ModShots' shots)
             ModLan.added(toAdd);   // v49: the LAN guest mirrors its shots to the host
             ModReaver.fired(toAdd);   // owner 2026-12-02: a Reaver that fires is in combat (wrapped)
+            ModHelion.fired(toAdd);   // v66: firing breaks the Helion veil (wrapped)
         }
     }
 
@@ -815,6 +816,7 @@ public class ModPolice {
     private static void visualsClear() {
         ModElite.clear();   // v62
         ModResolute.clear();   // v64
+        ModHelion.clear();   // v66
         lightBar.clear();
         monoAura.clear();
         policeMono.clear();

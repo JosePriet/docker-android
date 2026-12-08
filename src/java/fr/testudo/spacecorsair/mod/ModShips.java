@@ -52,6 +52,7 @@ public class ModShips {
             if ("reaver".equals(factionKey(this))) s = s + "<br>" + ModReaver.skillText();   // owner 2026-12-03: the passive in the hull info
             String dt = ModDrones.skillText(art);   // v65: Mantis feathers / Verdant wings
             if (dt != null) s = s + "<br>" + dt;
+            if ("helion".equals(factionKey(this))) s = s + "<br>" + ModHelion.skillText(cls > DESTROYER);   // v66 Helion veil / cloak
             int k = ModSkill.skillOfClass(cls);   // v59 item 6: the class's active skill
             return k < 0 ? s : s + "<br>" + ModSkill.text(k);
         }

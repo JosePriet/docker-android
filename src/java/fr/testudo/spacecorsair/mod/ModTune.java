@@ -37,6 +37,10 @@ public final class ModTune {
         "drones.verdant_hull", "drones.verdant_regrow_s", "drones.verdant_down_s", "drones.verdant_s1", "drones.verdant_s2",
         "drones.verdant_s3", "drones.verdant_s4", "drones.verdant_s5", "drones.refit_hull", "drones.refit_time", "drones.memory_s",
         "drones.sub_hit",
+        "helion.arm_s", "helion.search_s", "helion.refill_s", "helion.cloak_s", "helion.visible_s", "helion.spot", "helion.big_dr",
+        "helion.own_alpha", "helion.partner_alpha", "helion.speed_s1", "helion.speed_s2", "helion.speed_s3", "helion.speed_s4", "helion.speed_s5",
+        "helion.flight_s1", "helion.flight_s2", "helion.flight_s3", "helion.flight_s4", "helion.flight_s5",
+        "helion.dmg_s1", "helion.dmg_s2", "helion.dmg_s3", "helion.dmg_s4", "helion.dmg_s5",
     };
 
     private static volatile Map<String, Float> vals;
