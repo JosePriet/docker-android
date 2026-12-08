@@ -888,8 +888,9 @@ public final class ModIronclad {
     // ================================================================== emulator switch corsair_ironclad
     // Values (comma list): "force" = rules on any flown hull ("sentinel" = 8 guns, 30k base); "log" = one line a second;
     // "god" = the hull never drops under 30%; "npc" = enemies within 2500 become Ironclads; "half" = armour set to 50% once;
-    // "missile" = a hostile missile is launched at the player every 4 s.
-    private static long logNext, missileNext;
+    // "missile" = a hostile missile is launched at the player every 4 s; "hit" = every 1.5 s the player takes 30% of its hull
+    // and test NPCs 20% (through applyDamage); "aggro" = test NPCs attack the player.
+    private static long logNext, missileNext, hitNext;
     private static String tvCache, testSeen;
     private static long tvAt;
     private static boolean halfDone;
@@ -921,9 +922,42 @@ public final class ModIronclad {
             }
         }
         long now = System.currentTimeMillis();
+        if (tv.contains("aggro") && testNpc != null) {
+            for (int i = 0; i < testNpc.size(); i++) {
+                Element e = testNpc.get(i);
+                if (alive(e) && e instanceof Ennemis) ((Ennemis) e).attackTarget = ps;
+            }
+        }
+        if (tv.contains("hit") && now >= hitNext && !ps.isDocked && ps.life > 0) {
+            hitNext = now + 1500;
+            testHits(ps);
+        }
         if (tv.contains("missile") && now >= missileNext && !ps.isDocked && ps.life > 0) {
             missileNext = now + 4000;
             testMissile(ps);
+        }
+    }
+
+    /** "hit": the player takes 30% of its hull through applyDamage (shield first, then the hook), test NPCs take 20%. */
+    private static void testHits(PlayerShip ps) {
+        try {
+            float a0 = P.frac;
+            float l0 = ps.life;
+            ps.applyDamage(ps.maxLife * 0.3f, null, null);
+            log("test hit player armour " + Math.round(a0 * 1000) / 10f + "% -> " + Math.round(P.frac * 1000) / 10f + "% hull " + Math.round(l0) + " -> " + Math.round(ps.life) + " bands=" + P.bands + " price=" + repairPrice());
+            if (testNpc == null) return;
+            for (int i = 0; i < testNpc.size(); i++) {
+                Element e = testNpc.get(i);
+                if (!alive(e)) continue;
+                Arm a = NPC.get(e);
+                float f0 = a == null ? 1f : a.frac, h0 = e.life;
+                e.applyDamage(e.maxLife * 0.2f, ps, null);
+                a = NPC.get(e);
+                log("test hit npc " + e.getClass().getSimpleName() + " armour " + Math.round(f0 * 100) + "% -> " + (a == null ? "none" : Math.round(a.frac * 100) + "%")
+                    + " hull " + Math.round(h0) + " -> " + Math.round(e.life) + "/" + Math.round(e.maxLife) + (a == null ? "" : " bands=" + a.bands));
+            }
+        } catch (Throwable t) {
+            log("test hit failed " + t);
         }
     }
 
