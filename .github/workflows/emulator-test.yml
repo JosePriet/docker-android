@@ -16,7 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-reaver2, stage: REAV }
+          - { game: sc, gpu: swiftshader_indirect, build: "7425822", tag: sc-v46-full, stage: "" }
+          - { game: sc45rel, gpu: swiftshader_indirect, build: "7425822", tag: sc-v46-update, stage: RELP }
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
