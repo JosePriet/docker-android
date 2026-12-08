@@ -1149,19 +1149,19 @@ public final class ModDrones {
     }
 
     // ================================================================== art
-    /** Part centres in the 1024 px stage art (src/gendrones65.py output): [kind][stage][k] = {x, y}. */
+    /** Part centres in the 1024 px stage art (src/gendrones65.py output; #21 GPT parts: alpha centroid): [kind][stage][k] = {x, y}. */
     static final float[][][][] CENTRE = {
         {   // mantis
             null, null, null,
-            {{360, 757}, {662, 758}},
-            {{347, 746}, {676, 747}},
+            {{330, 708}, {694, 707}},   // #21 GPT feathers (owner Keep 2026-12-08)
+            {{307, 681}, {718, 681}},   // #21 GPT feathers
             {{347, 747}, {674, 748}, {317, 528}, {705, 530}},
         },
         {   // verdant
             null,
-            {{164, 575}},
-            {{160, 575}},
-            {{157, 589}},
+            {{182, 574}},   // #21 GPT wings (s1-s3; s4 stays on the cut stand-in until its wings are redrawn)
+            {{176, 573}},
+            {{177, 578}},
             {{306, 745}, {717, 746}},
             {{308, 736}, {715, 736}},
         },

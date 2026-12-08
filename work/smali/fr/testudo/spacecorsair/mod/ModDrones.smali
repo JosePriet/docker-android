@@ -460,26 +460,26 @@
     .line 1153
     :array_11c
     .array-data 4
-        0x43b40000    # 360.0f
-        0x443d4000    # 757.0f
+        0x43a50000    # 330.0f
+        0x44310000    # 708.0f
     .end array-data
 
     :array_124
     .array-data 4
-        0x44258000    # 662.0f
-        0x443d8000    # 758.0f
+        0x442d8000    # 694.0f
+        0x4430c000    # 707.0f
     .end array-data
 
     :array_12c
     .array-data 4
-        0x43ad8000    # 347.0f
-        0x443a8000    # 746.0f
+        0x43998000    # 307.0f
+        0x442a4000    # 681.0f
     .end array-data
 
     :array_134
     .array-data 4
-        0x44290000    # 676.0f
-        0x443ac000    # 747.0f
+        0x44338000    # 718.0f
+        0x442a4000    # 681.0f
     .end array-data
 
     :array_13c
@@ -508,20 +508,20 @@
 
     :array_15c
     .array-data 4
-        0x43240000    # 164.0f
-        0x440fc000    # 575.0f
+        0x43360000    # 182.0f
+        0x440f8000    # 574.0f
     .end array-data
 
     :array_164
     .array-data 4
-        0x43200000    # 160.0f
-        0x440fc000    # 575.0f
+        0x43300000    # 176.0f
+        0x440f4000    # 573.0f
     .end array-data
 
     :array_16c
     .array-data 4
-        0x431d0000    # 157.0f
-        0x44134000    # 589.0f
+        0x43310000    # 177.0f
+        0x44108000    # 578.0f
     .end array-data
 
     :array_174

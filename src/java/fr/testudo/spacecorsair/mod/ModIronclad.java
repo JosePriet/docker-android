@@ -13,6 +13,7 @@ import fr.testudo.spacecorsair.business.projectiles.Missile;
 import fr.testudo.spacecorsair.business.projectiles.Projectile;
 import fr.testudo.spacecorsair.business.world.Mine;
 import fr.testudo.spacecorsair.display.Drawable;
+import fr.testudo.spacecorsair.display.Texture;
 import fr.testudo.spacecorsair.display.hud.InfoBar;
 import fr.testudo.spacecorsair.engine.GameRenderer;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
@@ -815,6 +816,70 @@ public final class ModIronclad {
         ModLive.fx("fx_sparks_sheet", 4, 16, hx, hy, size * 1.3f, 420, 1.0f, 0.7f, 0.4f, true);
         ModScars.plateMark(e, hx, hy);
         ModSound.play("hull_breach", 0.3f, 1.3f, 400);
+    }
+
+    // ------------------------------------------------------------------ #21 armour look (GPT art, owner Keep 2026-12-08)
+    /** Per hull texture: {<art>_armoured, <art>_stripped}, or an empty array when the pair does not ship. */
+    private static final Map<Texture, String[]> PLATES = Collections.synchronizedMap(new WeakHashMap<Texture, String[]>());
+    private static final String[] NO_PLATES = new String[0];
+
+    private static String[] plateArt(Texture t) {
+        String[] n = PLATES.get(t);
+        if (n == null) {
+            String a = ModArt.artOf(t);
+            if (a == null) a = ModArt.nameOf(t);
+            n = a != null && ModV35.art(a + "_armoured") && ModV35.art(a + "_stripped") ? new String[] {a + "_armoured", a + "_stripped"} : NO_PLATES;
+            if (ModArt.listed()) PLATES.put(t, n);
+        }
+        return n;
+    }
+
+    /**
+     * Right after the hull, before marks and lights: the stripped hull, with the armoured hull over it at the armour share
+     * left (so the plates fade off as armour is lost). Only once both are on the GPU (asset packs); else the plain hull.
+     */
+    private static void plates(Drawable d, float frac, float x, float y, float spin) {
+        Texture t = d.myTexture;
+        if (t == null) return;
+        String[] n = plateArt(t);
+        if (n.length == 0) return;
+        Texture arm = ModArt.ready(n[0]), str = ModArt.ready(n[1]);
+        if (arm == null || str == null) return;
+        float w = ModScars.dimW(d), h = ModScars.dimH(d);
+        if (w <= 0 || h <= 0) return;
+        float f = clamp01(frac);
+        if (f < 0.995f) ModFx.sprTex(str, x, y, w, h, spin, 1f, 1f, 1f, 1f, false, 0, 0, 1, 1);
+        if (f > 0.005f) ModFx.sprTex(arm, x, y, w, h, spin, 1f, 1f, 1f, f, false, 0, 0, 1, 1);
+    }
+
+    /** ModCaps.drawOver, first: the player's armour look (camera-relative, like the hull). */
+    static void skin(PlayerShip ps) {
+        try {
+            if (!playerOn(ps) || ps.removed || ObjectRegistry.INSTANCE.game.mapMode) return;
+            Drawable d = ps.getDrawableObject();
+            if (d == null) return;
+            Vector2 c = GameRenderer.screenCenter;
+            try {
+                ModFx.relative = true;
+                plates(d, P.frac, c.x, c.y, ps.spin);
+            } finally {
+                ModFx.relative = false;
+            }
+        } catch (Throwable t) {
+            // visuals never break the frame
+        }
+    }
+
+    /** ModLive.drawPlain, right after the hull: an NPC Ironclad's armour look (not while it warps out). */
+    static void skinEnemy(Element e) {
+        try {
+            Arm a = NPC.get(e);
+            if (a == null || e.removed || ModWarpOut.active(e) || !npcIronclad(e)) return;
+            Drawable d = e.getDrawableObject();
+            if (d != null) plates(d, a.frac, e.position.x, e.position.y, e.spin);
+        } catch (Throwable t) {
+            // visuals never break the frame
+        }
     }
 
     /** ModCaps.drawUnder: the player's speed aura, fainter the more armour is left. */

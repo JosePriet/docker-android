@@ -31,10 +31,10 @@
     .registers 7
 
     .prologue
-    .line 192
+    .line 193
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 193
+    .line 194
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->ps:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
     iput-wide p2, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->at:J
@@ -45,6 +45,6 @@
 
     iput-boolean p6, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Snap;->sentinel:Z
 
-    .line 194
+    .line 195
     return-void
 .end method

@@ -45,6 +45,10 @@
 
 .field perm:Z
 
+.field shiftName:Ljava/lang/String;
+
+.field shiftSrc:Lfr/testudo/spacecorsair/display/Texture;
+
 .field shifts:I
 
 .field snare:Z
