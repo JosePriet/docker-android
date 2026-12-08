@@ -927,6 +927,12 @@ public final class ModDrones {
         return tv != null && tv.contains("enemy");
     }
 
+    /** Test switch "foe" (emulator only): any plain enemy is flown as an enemy Mantis s5 (no Mantis spawner there). */
+    private static boolean testFoe() {
+        String tv = tv();
+        return tv != null && tv.contains("foe");
+    }
+
     private static Carrier enemyCarrier(Ennemis e) {
         Carrier c = ENEMY.get(e);
         if (c == null) {
@@ -1263,7 +1269,8 @@ public final class ModDrones {
                     SEEN.put(e, tex);
                     String a = ModArt.artOf(d.myTexture);
                     Carrier had = ENEMY.get(e);
-                    if ("mantis".equals(a) && !Mod.isDrone(e) && !ModLan.isProxy(e)) enemyCarrier((Ennemis) e);
+                    boolean foe = testFoe() && !ModAegisDrones.isDrone(e) && !ModBoss.isBoss(e);
+                    if (("mantis".equals(a) || foe) && !Mod.isDrone(e) && !ModLan.isProxy(e)) enemyCarrier((Ennemis) e);
                     else if (had != null && !had.police) { ENEMY.remove(e); had.drop(); }
                 }
             }
@@ -1408,7 +1415,8 @@ public final class ModDrones {
 
     // ================================================================== emulator switch corsair_drones
     // Values (any mix): "mantis3".."mantis5" / "verdant1".."verdant5" = those rules on the flown hull; "log" = one line a
-    // second; "god" = the hull never drops under 30%; "enemy" = every enemy Mantis counts as s5; "lan" = co-op host
+    // second; "god" = the hull never drops under 30%; "enemy" = every enemy Mantis counts as s5; "foe" = any plain enemy
+    // seen from now on is an enemy Mantis carrier (with "enemy": s5); "lan" = co-op host
     // accepts a forced guest hull. Never present on a phone.
     private static long logNext;
     private static String testSeen;
