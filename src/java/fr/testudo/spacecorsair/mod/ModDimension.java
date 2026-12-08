@@ -72,8 +72,8 @@ public final class ModDimension {
     static long[] cut(long left, float acc, float lost, float max, float cutPct, long cutMs) {
         acc += Math.max(0f, lost);
         float step = cutPct * max;
-        long n = step > 0 ? (long) Math.floor(acc / step) : 0;
-        if (n > 0) acc -= n * step;
+        long n = step > 0 ? (long) Math.floor(acc / step + 1e-4f) : 0;   // epsilon: an exact 5% still counts
+        if (n > 0) acc = Math.max(0f, acc - n * step);
         return new long[] {Math.max(0, left - n * cutMs), Float.floatToIntBits(acc)};
     }
 
@@ -96,6 +96,7 @@ public final class ModDimension {
         float lostAcc;                     // hull lost toward the next 1 s cut
         long last = Long.MIN_VALUE / 4;    // clock of the last combat event
         int hits;                          // landed hits since the last tick (energy)
+        long lastHit = Long.MIN_VALUE / 4;  // clock of the last counted hit
         float vis;                         // look 0..1 (fades in and out)
         boolean snare;                     // the speed boost is in alterationSnareValue
         float snareSet;
@@ -109,6 +110,7 @@ public final class ModDimension {
     }
 
     static final int TRAIL_N = 5;
+    static final long HIT_GAP_MS = 100;
     static final long TRAIL_STEP_MS = 70;
 
     static final Map<Element, St> state = Collections.synchronizedMap(new WeakHashMap<Element, St>());
@@ -121,6 +123,7 @@ public final class ModDimension {
     static volatile boolean guestShift;
     static volatile long guestAt;
     private static int guestHits, guestHitsSent;
+    private static long guestHitAt = Long.MIN_VALUE / 4;
     private static long guestSendAt, stateSendAt;
     private static boolean stateSent;
     static volatile int inHits = -1;
@@ -198,11 +201,11 @@ public final class ModDimension {
             if (s != null && s != target && ship) {
                 if (ModLan.isProxy(s)) {
                     if (shifted(s)) out *= 1f + dmg();
-                    guestHits++;   // host: the guest's own energy, sent back to it
+                    if (clock - guestHitAt >= HIT_GAP_MS) { guestHits++; guestHitAt = clock; }   // host: the guest's own energy, sent back to it
                 } else if (isKre(s)) {
                     St ss = st(s, !(s instanceof PlayerShip));
                     ss.last = clock;
-                    ss.hits++;
+                    if (clock - ss.lastHit >= HIT_GAP_MS) { ss.hits++; ss.lastHit = clock; }   // beams hit every frame: at most one count per 100 ms
                     if (ss.on && !ss.brood) out *= 1f + dmg();
                 }
             }
@@ -243,6 +246,8 @@ public final class ModDimension {
      */
     static float hull(Element e, float f, Projectile p) {
         try {
+            Projectile rp = reducedP;
+            reducedP = null;   // one use: a stale reference never skips a later cut
             if (e == null || f <= 0 || ModLan.isProxy(e)) return f;
             St s = state.get(e);
             if (s == null || !isKre(e)) return f;
@@ -251,8 +256,7 @@ public final class ModDimension {
             if (!s.on) return f;
             float out = f;
             if (!e.isPlayer) {
-                if (p != null && p == reducedP) reducedP = null;
-                else {
+                if (p == null || p != rp) {
                     float cut = f * taken();
                     s.takenCut += cut;
                     out = f - cut;

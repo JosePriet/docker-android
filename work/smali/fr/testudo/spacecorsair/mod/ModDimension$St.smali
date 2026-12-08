@@ -27,6 +27,8 @@
 
 .field last:J
 
+.field lastHit:J
+
 .field left:J
 
 .field lostAcc:F
@@ -64,29 +66,32 @@
 
 # direct methods
 .method constructor <init>()V
-    .registers 4
+    .registers 5
 
     .prologue
-    const/4 v2, 0x5
+    const-wide/high16 v2, -0x2000000000000000L    # -2.6815615859885194E154
+
+    const/4 v1, 0x5
 
     .line 91
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 97
-    const-wide/high16 v0, -0x2000000000000000L    # -2.6815615859885194E154
+    iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModDimension$St;->last:J
 
-    iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModDimension$St;->last:J
+    .line 99
+    iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModDimension$St;->lastHit:J
 
-    .line 103
-    new-array v0, v2, [F
+    .line 104
+    new-array v0, v1, [F
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModDimension$St;->tx:[F
 
-    new-array v0, v2, [F
+    new-array v0, v1, [F
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModDimension$St;->ty:[F
 
-    new-array v0, v2, [F
+    new-array v0, v1, [F
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModDimension$St;->tr:[F
 
