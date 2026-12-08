@@ -278,22 +278,6 @@ Citadel visual part IS art: "make it switch towards dark gold and instead of pla
 1. Varn titan: owner asks "what exactly was the visual goal here".
 2. Kre'tari: owner asks what visual animations you would add (to harbinger and the secret Kre'tari) to make them feel alive without redrawing everything. List ideas; Claude/Gemini decide the effects.
 
-## Glow masks for hulls already in the game (do these first, small)
-
-The new hulls below went into the game, but their old glow masks no longer lined up, so they were removed. Draw new masks for the NEW hull art.
-Reference files in `gpt-carrier/22-redo-round2/glow-masks/`: `<name>.webp` = new hull (draw on this), `OLD_<name>.webp` + `OLD_<name>_glow_e/_l.webp` = previous hull and its masks (format reference only).
-
-- `hornet_stage4` (new hull from `gpt-results/20-review-redos/spartan/hornet/`)
-- `ironclad_frigate_1`
-- `ironclad_capital_1`
-
-Format, per hull, two files:
-- `<name>_glow_e.png`: engine/thruster exhaust glow only.
-- `<name>_glow_l.png`: running lights, windows, emissive panels only.
-- 1024x1024 RGBA, transparent everywhere else, pixel-aligned to the new hull (same canvas, same position). Colours as on the hull; no hull pixels.
-If the Hornet s4 or Ironclad frigate/capital is redone again in this round, draw the masks for the final version.
-Commit to `gpt-results/20-review-redos-r2/glow-masks/`.
-
 ## Ability art (#21) fixes
 
 Owner reviewed the #21 ability art. Sources: `gpt-results/21-abilities/<item>/`. Commit fixes to `gpt-results/21-abilities-r2/<item>/` with the same file names.
@@ -320,3 +304,19 @@ Owner reviewed the #21 ability art. Sources: `gpt-results/21-abilities/<item>/`.
 **07 Kre'tari dimension shift** — after the Kre'tari hull redos in this round, regenerate the `_shifted` versions of every Kre'tari hull/stage that changed, with the side lights removed (owner: "this faction will completely eliminate the green and red lights to the sides"; Secret Kre'tari s5: "make changes in general based on my notes").
 
 **Concept (owner request, one image)**: for an Ironclad hull still pending in this round, show what it would look like in the flat, 2D-like top-down style of the Frontier hull the owner liked, where the crew section stands out. Owner: "that design was probably among my favorites." Present it as a concept alongside the normal version, not a replacement.
+
+## Glow masks for hulls already in the game (do LAST, after every fix/redo below and above)
+
+The new hulls below went into the game, but their old glow masks no longer lined up, so they were removed. Draw new masks for the NEW hull art.
+Reference files in `gpt-carrier/22-redo-round2/glow-masks/`: `<name>.webp` = new hull (draw on this), `OLD_<name>.webp` + `OLD_<name>_glow_e/_l.webp` = previous hull and its masks (format reference only).
+
+- `hornet_stage4` (new hull from `gpt-results/20-review-redos/spartan/hornet/`)
+- `ironclad_frigate_1`
+- `ironclad_capital_1`
+
+Format, per hull, two files:
+- `<name>_glow_e.png`: engine/thruster exhaust glow only.
+- `<name>_glow_l.png`: running lights, windows, emissive panels only.
+- 1024x1024 RGBA, transparent everywhere else, pixel-aligned to the new hull (same canvas, same position). Colours as on the hull; no hull pixels.
+If the Hornet s4 or Ironclad frigate/capital is redone again in this round, draw the masks for the final version.
+Commit to `gpt-results/20-review-redos-r2/glow-masks/`.
