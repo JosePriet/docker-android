@@ -81,7 +81,7 @@ downloaded instead. build.sh fails above 90,000,000 bytes and warns above 85,000
 Two asset packs, one folder each (neither ships in the APK; step 4 above does not apply to them):
 - `work/packart/modart/`: hand-drawn wrecks (scripts/wreck_pack.py) and the v59 effect art (shots, impacts, rings,
   boom/debris sheets, nebula layers). Pack id `art-N` (about 6 MB now, about 40 MB with all wrecks).
-- `work/packart_stages/modart/`: every refit-stage image (`*_stage<N>*`, 133 files, 22 MB). Pack id `stages-N`.
+- `work/packart_stages/modart/`: every refit-stage image (`*_stage<N>*`, 250 files, 69 MB on 2026-12-08). Pack id `stages-N`.
   build.sh refuses a `*_stage<N>*` file in work/modart, so new stage art from GPT goes here.
 - What stays in the APK: base (form I) hulls and their glow masks, flagships, stations, turrets, icons, UI and the
   stock-replacement effects, so the game is complete offline before anything is downloaded.
