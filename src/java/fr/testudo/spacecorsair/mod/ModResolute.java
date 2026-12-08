@@ -295,6 +295,7 @@ public final class ModResolute {
     public static float enemyDamage(Element e, float f, Element sender, Projectile p) {
         f = ModDimension.hull(e, f, p);   // v67 Kre'tari dimension shift: NPC 35% less, hull lost shortens the shift (wrapped)
         try {
+            if (e instanceof ModDrones.Drone) return ModDrones.damage((ModDrones.Drone) e, f, sender, p);   // v65: drone hull, never the element's
             if (e == null || e.isPlayer || f <= 0 || POL.isEmpty()) return f;
             St s = POL.get(e);
             if (s == null || !policeS5(e, s)) return f;

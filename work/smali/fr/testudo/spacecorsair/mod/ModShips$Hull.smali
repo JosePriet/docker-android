@@ -174,7 +174,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_c7
+    if-eqz v0, :cond_e6
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->leviathanSkill(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
 
@@ -222,6 +222,39 @@
 
     .line 53
     :cond_36
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModDrones;->skillText(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 54
+    if-eqz v2, :cond_55
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "<br>"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 55
+    :cond_55
     const-string v2, "helion"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -232,7 +265,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_62
+    if-eqz v2, :cond_81
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -250,11 +283,11 @@
 
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
 
-    if-le v0, v1, :cond_cf
+    if-le v0, v1, :cond_ee
 
     move v0, v1
 
-    :goto_56
+    :goto_75
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModHelion;->skillText(Z)Ljava/lang/String;
 
     move-result-object v0
@@ -267,8 +300,8 @@
 
     move-result-object v0
 
-    .line 54
-    :cond_62
+    .line 56
+    :cond_81
     const-string v1, "kretari"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -279,7 +312,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_89
+    if-eqz v1, :cond_a8
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -307,8 +340,8 @@
 
     move-result-object v0
 
-    .line 55
-    :cond_89
+    .line 57
+    :cond_a8
     const-string v1, "ironclad"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -319,11 +352,11 @@
 
     move-result v1
 
-    if-eqz v1, :cond_be
+    if-eqz v1, :cond_dd
 
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->foundryOk:Z
 
-    if-nez v1, :cond_a3
+    if-nez v1, :cond_c2
 
     const-string v1, "foundry"
 
@@ -333,9 +366,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_be
+    if-nez v1, :cond_dd
 
-    :cond_a3
+    :cond_c2
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -362,22 +395,22 @@
 
     move-result-object v0
 
-    .line 56
-    :cond_be
+    .line 58
+    :cond_dd
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
 
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModSkill;->skillOfClass(I)I
 
     move-result v1
 
-    .line 57
-    if-gez v1, :cond_d1
+    .line 59
+    if-gez v1, :cond_f0
 
-    :goto_c6
+    :goto_e5
     return-object v0
 
     .line 51
-    :cond_c7
+    :cond_e6
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->re(Ljava/lang/String;)Ljava/lang/String;
@@ -386,14 +419,14 @@
 
     goto/16 :goto_f
 
-    .line 53
-    :cond_cf
+    .line 55
+    :cond_ee
     const/4 v0, 0x0
 
-    goto :goto_56
+    goto :goto_75
 
-    .line 57
-    :cond_d1
+    .line 59
+    :cond_f0
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -420,5 +453,5 @@
 
     move-result-object v0
 
-    goto :goto_c6
+    goto :goto_e5
 .end method

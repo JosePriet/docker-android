@@ -129,6 +129,7 @@ public final class ModWings {
             try {
                 for (int w = 0; w < 2; w++) {
                     boolean left = w == 0;
+                    if (ModDrones.wingAway(null, left)) continue;   // v65: launched as a drone (or regrowing)
                     String n = ARTS[cur] + (left ? "_stage5_wingL" : "_stage5_wingR");
                     wingPt(left, wdeg, a);
                     b.set(a.x, a.y).applyRotatation(Math.toRadians(ps.spin));
@@ -194,6 +195,7 @@ public final class ModWings {
             try {
                 for (int w = 0; w < 2; w++) {
                     boolean left = w == 0;
+                    if (ModDrones.wingAway(e, left)) continue;   // v65: enemy Mantis s5 feather out
                     String n = ARTS[cur] + (left ? "_stage5_wingL" : "_stage5_wingR");
                     wingPt(left, wdeg, a);
                     b.set(a.x, a.y).applyRotatation(Math.toRadians(e.spin));

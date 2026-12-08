@@ -95,7 +95,7 @@ public final class ModAegisDrones {
 
     /** Loot, parts, salvage and bounty hooks skip drones. */
     public static boolean isDrone(Object e) {
-        return e instanceof Ennemis && reload.containsKey(e);
+        return e instanceof Ennemis && (reload.containsKey(e) || ModDrones.hostileDrone(e));   // v65: enemy Mantis feathers too
     }
 
     static void clear() {

@@ -596,7 +596,8 @@ public class ModV35 {
             if (h == null) return null;
             int s = stage(level(currentShip()));
             if (s <= 0) return null;
-            String n = ModHornet.useParts(h.art, s) ? "hornet_stage5_hull" : ModMonolith.useParts(h.art, s) ? "monolith_stage5_hull" : ModWings.useParts(h.art, s) ? h.art + "_stage5_hull" : h.art + "_stage" + s;   // v38: s5 wings drawn apart; v43a-2: Mantis/Verdant rear wings
+            String dn = ModDrones.hullArt(h.art, s);   // v65: Mantis / Verdant drone boats draw the hull without the drone parts
+            String n = dn != null ? dn : ModHornet.useParts(h.art, s) ? "hornet_stage5_hull" : ModMonolith.useParts(h.art, s) ? "monolith_stage5_hull" : ModWings.useParts(h.art, s) ? h.art + "_stage5_hull" : h.art + "_stage" + s;   // v38: s5 wings drawn apart; v43a-2: Mantis/Verdant rear wings
             return art(n) ? skin(n, PlayerShip.drawableDimension) : null;
         } catch (Throwable t) {
             return null;
@@ -654,6 +655,7 @@ public class ModV35 {
             if (n == null) return d;
             n = ModWings.enemySkin(e, n);   // v43a-2: Mantis/Verdant s5 enemies draw the hull part; wings from ModWings.underEnemy
             n = ModHornet.enemySkin(e, n);   // v43a-16: Hornet s5 enemies: hull part, wings/shields/Stinger from ModHornet.underEnemy
+            n = ModDrones.enemySkin(e, a, n);   // v65: enemy Mantis s5 = drone boat (hull without the mid feathers)
             Drawable o = skin(n, d.dimensions);
             return o == null ? d : o;
         } catch (Throwable t) {

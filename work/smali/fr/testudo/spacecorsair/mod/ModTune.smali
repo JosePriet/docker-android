@@ -48,7 +48,7 @@
 
     .prologue
     .line 21
-    const/16 v0, 0x73
+    const/16 v0, 0x89
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -516,227 +516,359 @@
 
     const/16 v1, 0x4d
 
-    const-string v2, "ironclad.armour"
+    const-string v2, "drones.mantis_s3"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x4e
 
-    const-string v2, "ironclad.enemy_armour"
+    const-string v2, "drones.mantis_s4"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x4f
 
-    const-string v2, "ironclad.split"
+    const-string v2, "drones.mantis_s5"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x50
 
-    const-string v2, "ironclad.speed"
+    const-string v2, "drones.mantis_hull"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x51
 
-    const-string v2, "ironclad.gun_share"
+    const-string v2, "drones.mantis_repair_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x52
 
-    const-string v2, "ironclad.drone_hit"
+    const-string v2, "drones.verdant_range"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x53
 
-    const-string v2, "ironclad.brood_cut"
+    const-string v2, "drones.verdant_radius"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x54
 
-    const-string v2, "ironclad.range"
+    const-string v2, "drones.verdant_push"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x55
 
-    const-string v2, "ironclad.missile_s"
+    const-string v2, "drones.verdant_dps_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x56
 
-    const-string v2, "ironclad.gun_s"
+    const-string v2, "drones.verdant_big_pct"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x57
 
-    const-string v2, "ironclad.repair_s"
+    const-string v2, "drones.verdant_hull"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x58
 
-    const-string v2, "ironclad.repair_m"
+    const-string v2, "drones.verdant_regrow_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x59
 
-    const-string v2, "ironclad.repair_l"
+    const-string v2, "drones.verdant_down_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x5a
 
-    const-string v2, "ironclad.repair_cap"
+    const-string v2, "drones.verdant_s1"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x5b
 
-    const-string v2, "helion.arm_s"
+    const-string v2, "drones.verdant_s2"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x5c
 
-    const-string v2, "helion.search_s"
+    const-string v2, "drones.verdant_s3"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x5d
 
-    const-string v2, "helion.refill_s"
+    const-string v2, "drones.verdant_s4"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x5e
 
-    const-string v2, "helion.cloak_s"
+    const-string v2, "drones.verdant_s5"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x5f
 
-    const-string v2, "helion.visible_s"
+    const-string v2, "drones.refit_hull"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x60
 
-    const-string v2, "helion.spot"
+    const-string v2, "drones.refit_time"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x61
 
-    const-string v2, "helion.big_dr"
+    const-string v2, "drones.memory_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x62
 
-    const-string v2, "helion.own_alpha"
+    const-string v2, "drones.sub_hit"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x63
 
-    const-string v2, "helion.partner_alpha"
+    const-string v2, "ironclad.armour"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x64
 
-    const-string v2, "helion.speed_s1"
+    const-string v2, "ironclad.enemy_armour"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x65
 
-    const-string v2, "helion.speed_s2"
+    const-string v2, "ironclad.split"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x66
 
-    const-string v2, "helion.speed_s3"
+    const-string v2, "ironclad.speed"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x67
 
-    const-string v2, "helion.speed_s4"
+    const-string v2, "ironclad.gun_share"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x68
 
-    const-string v2, "helion.speed_s5"
+    const-string v2, "ironclad.drone_hit"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x69
 
-    const-string v2, "helion.flight_s1"
+    const-string v2, "ironclad.brood_cut"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x6a
 
-    const-string v2, "helion.flight_s2"
+    const-string v2, "ironclad.range"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x6b
 
-    const-string v2, "helion.flight_s3"
+    const-string v2, "ironclad.missile_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x6c
 
-    const-string v2, "helion.flight_s4"
+    const-string v2, "ironclad.gun_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x6d
 
-    const-string v2, "helion.flight_s5"
+    const-string v2, "ironclad.repair_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x6e
 
-    const-string v2, "helion.dmg_s1"
+    const-string v2, "ironclad.repair_m"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x6f
 
-    const-string v2, "helion.dmg_s2"
+    const-string v2, "ironclad.repair_l"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x70
 
-    const-string v2, "helion.dmg_s3"
+    const-string v2, "ironclad.repair_cap"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x71
 
-    const-string v2, "helion.dmg_s4"
+    const-string v2, "helion.arm_s"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x72
+
+    const-string v2, "helion.search_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x73
+
+    const-string v2, "helion.refill_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x74
+
+    const-string v2, "helion.cloak_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x75
+
+    const-string v2, "helion.visible_s"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x76
+
+    const-string v2, "helion.spot"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x77
+
+    const-string v2, "helion.big_dr"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x78
+
+    const-string v2, "helion.own_alpha"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x79
+
+    const-string v2, "helion.partner_alpha"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x7a
+
+    const-string v2, "helion.speed_s1"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x7b
+
+    const-string v2, "helion.speed_s2"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x7c
+
+    const-string v2, "helion.speed_s3"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x7d
+
+    const-string v2, "helion.speed_s4"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x7e
+
+    const-string v2, "helion.speed_s5"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x7f
+
+    const-string v2, "helion.flight_s1"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x80
+
+    const-string v2, "helion.flight_s2"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x81
+
+    const-string v2, "helion.flight_s3"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x82
+
+    const-string v2, "helion.flight_s4"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x83
+
+    const-string v2, "helion.flight_s5"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x84
+
+    const-string v2, "helion.dmg_s1"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x85
+
+    const-string v2, "helion.dmg_s2"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x86
+
+    const-string v2, "helion.dmg_s3"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x87
+
+    const-string v2, "helion.dmg_s4"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x88
 
     const-string v2, "helion.dmg_s5"
 
@@ -744,14 +876,14 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->KEYS:[Ljava/lang/String;
 
-    .line 47
+    .line 52
     invoke-static {}, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
 
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->NONE:Ljava/util/Map;
 
-    .line 48
+    .line 53
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
@@ -775,17 +907,17 @@
     .registers 5
 
     .prologue
-    .line 51
+    .line 56
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTune;->vals:Ljava/util/Map;
 
-    .line 52
+    .line 57
     if-nez v0, :cond_8
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTune;->load()Ljava/util/Map;
 
     move-result-object v0
 
-    .line 53
+    .line 58
     :cond_8
     invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -793,21 +925,21 @@
 
     check-cast v0, Ljava/lang/Float;
 
-    .line 54
+    .line 59
     if-nez v0, :cond_11
 
-    .line 60
+    .line 65
     :cond_10
     :goto_10
     return p1
 
-    .line 55
+    .line 60
     :cond_11
     invoke-virtual {v0}, Ljava/lang/Float;->floatValue()F
 
     move-result p1
 
-    .line 56
+    .line 61
     cmpg-float v0, p1, p2
 
     if-ltz v0, :cond_1d
@@ -816,11 +948,11 @@
 
     if-lez v0, :cond_10
 
-    .line 57
+    .line 62
     :cond_1d
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModTune;->warn(Ljava/lang/String;F)V
 
-    .line 58
+    .line 63
     cmpg-float v0, p1, p2
 
     if-gez v0, :cond_26
@@ -840,7 +972,7 @@
     .registers 7
 
     .prologue
-    .line 64
+    .line 69
     int-to-float v0, p1
 
     int-to-float v1, p2
@@ -872,7 +1004,7 @@
     .end annotation
 
     .prologue
-    .line 74
+    .line 79
     const-class v3, Lfr/testudo/spacecorsair/mod/ModTune;
 
     monitor-enter v3
@@ -886,13 +1018,13 @@
     :try_end_9
     .catchall {:try_start_3 .. :try_end_9} :catchall_70
 
-    .line 86
+    .line 91
     :goto_9
     monitor-exit v3
 
     return-object v0
 
-    .line 75
+    .line 80
     :cond_b
     :try_start_b
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->isReady()Z
@@ -903,7 +1035,7 @@
 
     if-nez v0, :cond_23
 
-    .line 76
+    .line 81
     :try_start_11
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -916,7 +1048,7 @@
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_1a} :catch_a2
     .catchall {:try_start_11 .. :try_end_1a} :catchall_70
 
-    .line 77
+    .line 82
     :goto_1a
     :try_start_1a
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->isReady()Z
@@ -929,13 +1061,13 @@
 
     goto :goto_9
 
-    .line 79
+    .line 84
     :cond_23
     new-instance v1, Ljava/util/HashMap;
 
     invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
 
-    .line 80
+    .line 85
     const/4 v0, 0x0
 
     const-string v2, "data/tune.txt"
@@ -963,7 +1095,7 @@
     :try_end_3f
     .catchall {:try_start_1a .. :try_end_3f} :catchall_70
 
-    .line 81
+    .line 86
     :try_start_3f
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->readLines(Ljava/io/InputStream;)[Ljava/lang/String;
 
@@ -974,7 +1106,7 @@
     .catch Ljava/lang/Throwable; {:try_start_3f .. :try_end_46} :catch_4c
     .catchall {:try_start_3f .. :try_end_46} :catchall_6b
 
-    .line 82
+    .line 87
     :try_start_46
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_49
@@ -988,7 +1120,7 @@
 
     goto :goto_33
 
-    .line 81
+    .line 86
     :catch_4c
     move-exception v2
 
@@ -1017,7 +1149,7 @@
     :try_end_65
     .catchall {:try_start_4d .. :try_end_65} :catchall_6b
 
-    .line 82
+    .line 87
     :try_start_65
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
     :try_end_68
@@ -1046,7 +1178,7 @@
     :try_end_70
     .catchall {:try_start_6f .. :try_end_70} :catchall_70
 
-    .line 74
+    .line 79
     :catchall_70
     move-exception v0
 
@@ -1054,7 +1186,7 @@
 
     throw v0
 
-    .line 84
+    .line 89
     :cond_73
     :try_start_73
     invoke-interface {v1}, Ljava/util/Map;->isEmpty()Z
@@ -1095,7 +1227,7 @@
 
     invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 85
+    .line 90
     :cond_9b
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModTune;->vals:Ljava/util/Map;
     :try_end_9d
@@ -1103,16 +1235,16 @@
 
     move-object v0, v1
 
-    .line 86
+    .line 91
     goto/16 :goto_9
 
-    .line 82
+    .line 87
     :catch_a0
     move-exception v0
 
     goto :goto_6f
 
-    .line 76
+    .line 81
     :catch_a2
     move-exception v0
 
@@ -1136,7 +1268,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 91
+    .line 96
     array-length v2, p0
 
     move v0, v1
@@ -1146,7 +1278,7 @@
 
     aget-object v3, p0, v0
 
-    .line 92
+    .line 97
     const-string v4, "#"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -1155,14 +1287,14 @@
 
     if-eqz v4, :cond_12
 
-    .line 91
+    .line 96
     :cond_f
     :goto_f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_3
 
-    .line 93
+    .line 98
     :cond_12
     const/16 v4, 0x3d
 
@@ -1170,10 +1302,10 @@
 
     move-result v4
 
-    .line 94
+    .line 99
     if-lez v4, :cond_f
 
-    .line 95
+    .line 100
     invoke-virtual {v3, v1, v4}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v5
@@ -1182,7 +1314,7 @@
 
     move-result-object v5
 
-    .line 97
+    .line 102
     add-int/lit8 v4, v4, 0x1
 
     :try_start_24
@@ -1198,7 +1330,7 @@
 
     move-result v3
 
-    .line 98
+    .line 103
     invoke-static {v3}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v4
@@ -1235,13 +1367,13 @@
 
     goto :goto_f
 
-    .line 99
+    .line 104
     :catch_52
     move-exception v3
 
     goto :goto_f
 
-    .line 101
+    .line 106
     :cond_54
     return-void
 .end method
@@ -1260,7 +1392,7 @@
     .end annotation
 
     .prologue
-    .line 104
+    .line 109
     const-class v1, Lfr/testudo/spacecorsair/mod/ModTune;
 
     monitor-enter v1
@@ -1312,7 +1444,7 @@
     .registers 5
 
     .prologue
-    .line 68
+    .line 73
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTune;->warned:Ljava/util/Set;
 
     monitor-enter v1
@@ -1328,17 +1460,17 @@
 
     monitor-exit v1
 
-    .line 70
+    .line 75
     :goto_c
     return-void
 
-    .line 68
+    .line 73
     :cond_d
     monitor-exit v1
     :try_end_e
     .catchall {:try_start_3 .. :try_end_e} :catchall_37
 
-    .line 69
+    .line 74
     const-string v0, "content"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1379,7 +1511,7 @@
 
     goto :goto_c
 
-    .line 68
+    .line 73
     :catchall_37
     move-exception v0
 

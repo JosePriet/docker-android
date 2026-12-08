@@ -793,6 +793,7 @@ public class ModPolice {
         factionOf.put(e, fi);   // v43a-9
         ModElite.built(e, h.art, ccef);   // v62: Spartan Sentry abilities (police s5 / CCEF)
         ModResolute.built(e, h.art, ccef);   // v64: police Resolute emitters / skill
+        ModDrones.policeBuilt(e, h.art, ccef);   // v65: police Mantis s5 feathers
         if (ccef) return e;   // CCEF: cyan lights (ModCcef.lights), no faction aura or Monolith effect
         if (!ModPoliceTitan.council(ModCapitals.FACTIONS[fi].key)) lightBar.put(e, (float) h.size);
         ModPoliceAura.put(e, h.art, fi, h.size);   // v43: animated faction aura
@@ -806,6 +807,7 @@ public class ModPolice {
         factionOf.remove(e);   // v43a-9
         ModElite.forget(e);   // v62
         ModResolute.forget(e);   // v64
+        ModDrones.forget(e);   // v65
         lightBar.remove(e);
         monoAura.remove(e);
         policeMono.remove(e);

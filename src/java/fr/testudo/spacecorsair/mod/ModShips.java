@@ -50,6 +50,8 @@ public class ModShips {
         String skillText() {
             String s = "hullLeviathan".equals(id) ? ModTitan.leviathanSkill(this) : ModLang.re(skill);
             if ("reaver".equals(factionKey(this))) s = s + "<br>" + ModReaver.skillText();   // owner 2026-12-03: the passive in the hull info
+            String dt = ModDrones.skillText(art);   // v65: Mantis feathers / Verdant wings
+            if (dt != null) s = s + "<br>" + dt;
             if ("helion".equals(factionKey(this))) s = s + "<br>" + ModHelion.skillText(cls > DESTROYER);   // v66 Helion veil / cloak
             if ("kretari".equals(factionKey(this))) s = s + "<br>" + ModDimension.skillText();   // v67: dimension shift in the hull info
             if (ModIronclad.FACTION.equals(factionKey(this)) && (ModIronclad.foundryOk || !"foundry".equals(art))) s = s + "<br>" + ModIronclad.skillText();   // v68 Ironclad armour

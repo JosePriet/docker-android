@@ -624,7 +624,7 @@
     .line 98
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
-    if-eqz v0, :cond_e
+    if-eqz v0, :cond_14
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModAegisDrones;->reload:Ljava/util/Map;
 
@@ -632,17 +632,24 @@
 
     move-result v0
 
-    if-eqz v0, :cond_e
+    if-nez v0, :cond_12
 
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDrones;->hostileDrone(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    :cond_12
     const/4 v0, 0x1
 
-    :goto_d
+    :goto_13
     return v0
 
-    :cond_e
+    :cond_14
     const/4 v0, 0x0
 
-    goto :goto_d
+    goto :goto_13
 .end method
 
 .method static maxDrones()I
