@@ -188,7 +188,7 @@ public final class ModHelion {
     // ================================================================== NPC state
     static final class N {
         boolean big;
-        int stage = 1;
+        int stage;   // 0 until npcs() reads it once (dmgBonus treats 0 as s1)
         long clock;
         long lastFire = Long.MIN_VALUE / 4;
         long combatAt = Long.MIN_VALUE / 4;
@@ -483,8 +483,7 @@ public final class ModHelion {
             if (j > 250) j = 250;
             test(ps);
             player(ps, j);
-            npcs(ps, j);
-            sweep(ps);
+            if (!ModLan.guestActive()) { npcs(ps, j); sweep(ps); }   // NPCs live on the host
             lan();
             anyVeil = (ME.kind == SMALL && ME.veiled) || npcVeiled;
             logLine(ps);
@@ -543,7 +542,17 @@ public final class ModHelion {
     }
 
     /** Any NPC targeting or searching for the player counts as combat for the big cycle. */
-    private static boolean hunted(PlayerShip ps) {
+    private static long huntedAt = Long.MIN_VALUE / 4;
+    private static boolean huntedWas;
+
+    private static boolean hunted(PlayerShip ps) {   // rescanned every 250 ms
+        long now = ME.clock;
+        if (now - huntedAt < 250 && now >= huntedAt) return huntedWas;
+        huntedAt = now;
+        return huntedWas = huntedScan(ps);
+    }
+
+    private static boolean huntedScan(PlayerShip ps) {
         if (!SEARCH.isEmpty()) {
             synchronized (SEARCH) { for (S s : SEARCH.values()) if (s.target == ps) return true; }
         }
@@ -574,6 +583,7 @@ public final class ModHelion {
     }
 
     private static boolean npcVeiled;
+    private static long npcSweepMs;
 
     private static void npcs(PlayerShip ps, long j) {
         boolean any = false;
@@ -591,7 +601,7 @@ public final class ModHelion {
             }
             n.big = k == BIG;
             n.clock += j;
-            n.stage = clampSt(ModV35.enemyStage(e));
+            if (n.stage == 0) n.stage = clampSt(ModV35.enemyStage(e));   // fixed for the NPC's life
             Element at = ((Ennemis) e).attackTarget;
             boolean hunting = at != null && !at.removed && (at.isPlayer || ModLan.isProxy(at));
             if (!n.big) {
@@ -609,7 +619,9 @@ public final class ModHelion {
             if (n.veiled) any = true;
         }
         npcVeiled = any;
-        if (!NPC.isEmpty()) {   // gone from the level (respawned elsewhere, removed)
+        npcSweepMs += j;
+        if (!NPC.isEmpty() && npcSweepMs >= 500) {   // gone from the level (respawned elsewhere, removed), twice a second
+            npcSweepMs = 0;
             Element[] ks;
             synchronized (NPC) { ks = NPC.keySet().toArray(NOKEYS); }
             for (Element e : ks) if (e == null || e.removed || e.life <= 0) NPC.remove(e);
@@ -741,19 +753,22 @@ public final class ModHelion {
     private static Field fA, fIdx, fSize;
 
     /** Multiplies the alpha of queue entries [from, end) by k (the hull, its shield and every layer drawn with it). */
+    private static int fadeErr;
+
     private static void fade(int from, float k) {
         try {
-            if (fA == null) {
-                fA = RenderElement.class.getDeclaredField("a"); fA.setAccessible(true);
-                fIdx = RenderQueue.class.getDeclaredField("waitingQueueIndex"); fIdx.setAccessible(true);
-                fSize = RenderQueue.class.getDeclaredField("queueSize"); fSize.setAccessible(true);
+            if (fA == null) {   // all three or none, so a partial failure does not throw every frame
+                java.lang.reflect.Field a = RenderElement.class.getDeclaredField("a"); a.setAccessible(true);
+                java.lang.reflect.Field x = RenderQueue.class.getDeclaredField("waitingQueueIndex"); x.setAccessible(true);
+                java.lang.reflect.Field z = RenderQueue.class.getDeclaredField("queueSize"); z.setAccessible(true);
+                fIdx = x; fSize = z; fA = a;
             }
             RenderQueue q = ObjectRegistry.INSTANCE.renderQueue;
             int to = fSize.getInt(q);
             RenderElement[] arr = q.objectQueue[fIdx.getInt(q)];
             for (int i = from; i < to && i < arr.length; i++) if (arr[i] != null) fA.setFloat(arr[i], fA.getFloat(arr[i]) * k);
         } catch (Throwable t) {
-            // drawn solid this frame
+            if (fadeErr++ == 0) log("fade error " + t);   // drawn solid this frame
         }
     }
 

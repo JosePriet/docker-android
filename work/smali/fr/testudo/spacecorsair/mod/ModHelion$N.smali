@@ -45,15 +45,12 @@
     .registers 5
 
     .prologue
-    const-wide/high16 v2, -0x2000000000000000L    # -2.6815615859885194E154
-
     const/4 v1, 0x1
+
+    const-wide/high16 v2, -0x2000000000000000L    # -2.6815615859885194E154
 
     .line 189
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    .line 191
-    iput v1, p0, Lfr/testudo/spacecorsair/mod/ModHelion$N;->stage:I
 
     .line 193
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModHelion$N;->lastFire:J
