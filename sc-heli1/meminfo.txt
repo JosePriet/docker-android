@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 440519 Realtime: 440519
+
+** MEMINFO in pid 3449 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    21832    21760        0        0    24256    29248    22708     3037
+  Dalvik Heap     9654     9532        0        0    13552    19080     9556     9524
+ Dalvik Other     1439     1032        0        0     2596                           
+        Stack      640      640        0        0      656                           
+       Ashmem    10915    10676        0        0    11260                           
+    Other dev      120        0      120        0      328                           
+     .so mmap     4571      252      436        0    44352                           
+    .jar mmap     1585        0       64        0    22884                           
+    .apk mmap     1037        0        4        0    24784                           
+    .ttf mmap       92        0       48        0      276                           
+    .dex mmap     3066       12     3040        0     3196                           
+    .oat mmap     1080        0        4        0    15936                           
+    .art mmap     1648     1032        4        0    19972                           
+   Other mmap      358       36       64        0     2708                           
+      Unknown      415      400        0        0      844                           
+        TOTAL    58452    45372     3784        0    58452    48328    32264    12561
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    10568                          33524
+         Native Heap:    21760                          24256
+                Code:     3860                         112276

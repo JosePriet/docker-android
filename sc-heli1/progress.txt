@@ -1,0 +1,65 @@
+[4s] install
+[5s] launch fr.testudo.spacecorsair
+[25s] shot launch ok
+[31s] cancel exit prompt
+[39s] shot after_back ok
+[51s] shot steering ok
+[51s] direct: BuyInapp gift
+[68s] tap 'id/txtGift' at 620 926
+[77s] tap 'id/btnGift' at 1253 939
+[82s] shot gift_box_redeemed ok
+[88s] direct: Settings
+[95s] shot settings_v36 ok
+[97s] seekbars on settings: 0
+[131s] shot start ok
+[137s] shot veil_armed_1 ok
+[146s] shot veil_armed_2 ok
+[146s] EVIDENCE armed: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 
+[155s] shot spawned_while_veiled ok
+[155s] EVIDENCE spawned while veiled: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 
+[164s] shot fired_1 ok
+[169s] shot fired_2 ok
+[169s] EVIDENCE broken by fire: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 
+[173s] shot lost_1 ok
+[179s] shot lost_2 ok
+[184s] shot lost_3 ok
+[190s] shot lost_4 ok
+[195s] shot lost_5 ok
+[200s] shot lost_6 ok
+[200s] EVIDENCE lost/search: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 
+[210s] shot thrust_1 ok
+[214s] shot thrust_2 ok
+[219s] shot thrust_3 ok
+[220s] EVIDENCE speed: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=8.93 top=10.39 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.57 top=10.39 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.91 top=10.39 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.19 top=10.43 hunting=0 searching=0 hull=9571/31904 
+[226s] EVIDENCE gave up: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=5.7 top=10.43 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=2.7 top=10.43 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=1.88 top=10.43 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.95 top=10.43 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.45 top=10.43 hunting=0 searching=0 hull=9571/31904 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.24 top=10.43 hunting=0 searching=0 hull=9571/31904 
+[239s] shot npc_small_1 ok
+[246s] shot npc_small_2 ok
+[252s] shot npc_small_3 ok
+[258s] shot npc_small_4 ok
+[263s] shot npc_small_5 ok
+[269s] shot npc_small_6 ok
+[275s] shot npc_small_7 ok
+[280s] shot npc_small_8 ok
+[281s] EVIDENCE npc small: helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563 
+[295s] shot big_1 ok
+[303s] shot big_2 ok
+[311s] shot big_3 ok
+[319s] shot big_4 ok
+[326s] shot big_5 ok
+[333s] shot big_6 ok
+[340s] shot big_7 ok
+[349s] shot big_8 ok
+[356s] shot big_9 ok
+[363s] shot big_10 ok
+[371s] shot big_11 ok
+[378s] shot big_12 ok
+[383s] shot big_idle_1 ok
+[389s] shot big_idle_2 ok
+[393s] shot big_idle_3 ok
+[399s] shot big_idle_4 ok
+[405s] shot big_idle_5 ok
+[411s] shot big_idle_6 ok
+[411s] EVIDENCE big cycle: helion cloak on phase 0->1 stage=5 helion cloak off phase 1->2 stage=5 helion cloak on phase 0->1 stage=5 helion cloak off phase 1->0 stage=5 helion cloak on phase 0->1 stage=5 helion cloak off phase 1->0 stage=5 helion cloak on phase 0->1 stage=5 helion cloak off phase 1->0 stage=5 helion cloak on phase 0->1 stage=5 helion cloak off phase 1->0 stage=5 helion cloak on phase 0->1 stage=5 helion cloak off phase 1->0 stage=5 helion cloak on phase 0->1 stage=5 helion cloak off phase 1->0 stage=5 
+[411s] EVIDENCE big lines: helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563 helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563 helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563 helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563 helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563 helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563 
+[413s] done; errors: 277 lines
+96 frames

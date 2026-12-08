@@ -1,0 +1,572 @@
+12-08 03:34:06.931 D/AndroidRuntime( 2489): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:06.933 I/AndroidRuntime( 2489): Using default boot image
+12-08 03:34:06.933 I/AndroidRuntime( 2489): Leaving lock profiling enabled
+12-08 03:34:07.277 D/AndroidRuntime( 2489): Calling main entry com.android.commands.monkey.Monkey
+12-08 03:34:07.318 I/AndroidRuntime( 2489): VM exiting with result code 0.
+12-08 03:34:27.069 D/AndroidRuntime( 2690): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:27.071 I/AndroidRuntime( 2690): Using default boot image
+12-08 03:34:27.071 I/AndroidRuntime( 2690): Leaving lock profiling enabled
+12-08 03:34:27.221 D/AndroidRuntime( 2690): Calling main entry com.android.commands.input.Input
+12-08 03:34:27.259 D/AndroidRuntime( 2690): Shutting down VM
+12-08 03:34:30.909 D/AndroidRuntime( 2725): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:30.911 I/AndroidRuntime( 2725): Using default boot image
+12-08 03:34:30.911 I/AndroidRuntime( 2725): Leaving lock profiling enabled
+12-08 03:34:31.116 D/AndroidRuntime( 2725): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:34:32.225 D/AndroidRuntime( 2725): Shutting down VM
+12-08 03:34:32.873 D/AndroidRuntime( 2752): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:32.874 I/AndroidRuntime( 2752): Using default boot image
+12-08 03:34:32.874 I/AndroidRuntime( 2752): Leaving lock profiling enabled
+12-08 03:34:32.938 D/AndroidRuntime( 2752): Calling main entry com.android.commands.input.Input
+12-08 03:34:32.941 D/AndroidRuntime( 2752): Shutting down VM
+12-08 03:34:40.762 D/AndroidRuntime( 2789): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:40.772 I/AndroidRuntime( 2789): Using default boot image
+12-08 03:34:40.772 I/AndroidRuntime( 2789): Leaving lock profiling enabled
+12-08 03:34:40.885 D/AndroidRuntime( 2789): Calling main entry com.android.commands.input.Input
+12-08 03:34:42.918 D/AndroidRuntime( 2789): Shutting down VM
+12-08 03:34:43.674 D/AndroidRuntime( 2816): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:43.683 I/AndroidRuntime( 2816): Using default boot image
+12-08 03:34:43.683 I/AndroidRuntime( 2816): Leaving lock profiling enabled
+12-08 03:34:43.944 D/AndroidRuntime( 2816): Calling main entry com.android.commands.input.Input
+12-08 03:34:46.180 D/AndroidRuntime( 2816): Shutting down VM
+12-08 03:34:46.832 D/AndroidRuntime( 2835): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:46.833 I/AndroidRuntime( 2835): Using default boot image
+12-08 03:34:46.833 I/AndroidRuntime( 2835): Leaving lock profiling enabled
+12-08 03:34:47.097 D/AndroidRuntime( 2835): Calling main entry com.android.commands.input.Input
+12-08 03:34:49.134 D/AndroidRuntime( 2835): Shutting down VM
+12-08 03:34:58.125 D/AndroidRuntime( 2912): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:34:58.126 I/AndroidRuntime( 2912): Using default boot image
+12-08 03:34:58.126 I/AndroidRuntime( 2912): Leaving lock profiling enabled
+12-08 03:34:58.200 D/AndroidRuntime( 2912): Calling main entry com.android.commands.input.Input
+12-08 03:34:58.657 D/AndroidRuntime( 2912): Shutting down VM
+12-08 03:35:00.242 D/AndroidRuntime( 2942): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:00.244 I/AndroidRuntime( 2942): Using default boot image
+12-08 03:35:00.244 I/AndroidRuntime( 2942): Leaving lock profiling enabled
+12-08 03:35:00.338 D/AndroidRuntime( 2942): Calling main entry com.android.commands.input.Input
+12-08 03:35:00.658 D/AndroidRuntime( 2942): Shutting down VM
+12-08 03:35:02.199 D/AndroidRuntime( 2967): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:02.201 I/AndroidRuntime( 2967): Using default boot image
+12-08 03:35:02.201 I/AndroidRuntime( 2967): Leaving lock profiling enabled
+12-08 03:35:02.300 D/AndroidRuntime( 2967): Calling main entry com.android.commands.input.Input
+12-08 03:35:02.629 D/AndroidRuntime( 2967): Shutting down VM
+12-08 03:35:04.131 D/AndroidRuntime( 2989): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:04.141 I/AndroidRuntime( 2989): Using default boot image
+12-08 03:35:04.141 I/AndroidRuntime( 2989): Leaving lock profiling enabled
+12-08 03:35:04.263 D/AndroidRuntime( 2989): Calling main entry com.android.commands.input.Input
+12-08 03:35:04.575 D/AndroidRuntime( 2989): Shutting down VM
+12-08 03:35:06.146 D/AndroidRuntime( 3015): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:06.147 I/AndroidRuntime( 3015): Using default boot image
+12-08 03:35:06.147 I/AndroidRuntime( 3015): Leaving lock profiling enabled
+12-08 03:35:06.233 D/AndroidRuntime( 3015): Calling main entry com.android.commands.input.Input
+12-08 03:35:06.534 D/AndroidRuntime( 3015): Shutting down VM
+12-08 03:35:08.084 D/AndroidRuntime( 3041): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:08.086 I/AndroidRuntime( 3041): Using default boot image
+12-08 03:35:08.086 I/AndroidRuntime( 3041): Leaving lock profiling enabled
+12-08 03:35:08.202 D/AndroidRuntime( 3041): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:35:09.439 D/AndroidRuntime( 3041): Shutting down VM
+12-08 03:35:09.991 D/AndroidRuntime( 3097): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:09.992 I/AndroidRuntime( 3097): Using default boot image
+12-08 03:35:09.992 I/AndroidRuntime( 3097): Leaving lock profiling enabled
+12-08 03:35:10.058 D/AndroidRuntime( 3097): Calling main entry com.android.commands.input.Input
+12-08 03:35:10.112 D/AndroidRuntime( 3097): Shutting down VM
+12-08 03:35:12.771 D/AndroidRuntime( 3120): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:12.780 I/AndroidRuntime( 3120): Using default boot image
+12-08 03:35:12.780 I/AndroidRuntime( 3120): Leaving lock profiling enabled
+12-08 03:35:12.893 D/AndroidRuntime( 3120): Calling main entry com.android.commands.input.Input
+12-08 03:35:14.019 D/AndroidRuntime( 3120): Shutting down VM
+12-08 03:35:15.564 D/AndroidRuntime( 3150): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:15.566 I/AndroidRuntime( 3150): Using default boot image
+12-08 03:35:15.566 I/AndroidRuntime( 3150): Leaving lock profiling enabled
+12-08 03:35:15.623 D/AndroidRuntime( 3150): Calling main entry com.android.commands.input.Input
+12-08 03:35:15.634 D/AndroidRuntime( 3150): Shutting down VM
+12-08 03:35:17.168 D/AndroidRuntime( 3169): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:17.170 I/AndroidRuntime( 3169): Using default boot image
+12-08 03:35:17.170 I/AndroidRuntime( 3169): Leaving lock profiling enabled
+12-08 03:35:17.241 D/AndroidRuntime( 3169): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:35:18.409 D/AndroidRuntime( 3169): Shutting down VM
+12-08 03:35:19.055 D/AndroidRuntime( 3199): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:19.057 I/AndroidRuntime( 3199): Using default boot image
+12-08 03:35:19.057 I/AndroidRuntime( 3199): Leaving lock profiling enabled
+12-08 03:35:19.130 D/AndroidRuntime( 3199): Calling main entry com.android.commands.input.Input
+12-08 03:35:19.138 D/AndroidRuntime( 3199): Shutting down VM
+12-08 03:35:23.911 D/AndroidRuntime( 3245): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:23.913 I/AndroidRuntime( 3245): Using default boot image
+12-08 03:35:23.913 I/AndroidRuntime( 3245): Leaving lock profiling enabled
+12-08 03:35:23.972 D/AndroidRuntime( 3245): Calling main entry com.android.commands.input.Input
+12-08 03:35:24.108 D/AndroidRuntime( 3245): Shutting down VM
+12-08 03:35:27.654 D/AndroidRuntime( 3286): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:27.669 I/AndroidRuntime( 3286): Using default boot image
+12-08 03:35:27.669 I/AndroidRuntime( 3286): Leaving lock profiling enabled
+12-08 03:35:27.735 D/AndroidRuntime( 3286): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:35:28.796 D/AndroidRuntime( 3286): Shutting down VM
+12-08 03:35:36.554 D/AndroidRuntime( 3343): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:36.556 I/AndroidRuntime( 3343): Using default boot image
+12-08 03:35:36.556 I/AndroidRuntime( 3343): Leaving lock profiling enabled
+12-08 03:35:36.673 D/AndroidRuntime( 3343): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:35:37.697 D/AndroidRuntime( 3343): Shutting down VM
+12-08 03:35:38.348 D/AndroidRuntime( 3366): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:38.350 I/AndroidRuntime( 3366): Using default boot image
+12-08 03:35:38.350 I/AndroidRuntime( 3366): Leaving lock profiling enabled
+12-08 03:35:38.417 D/AndroidRuntime( 3366): Calling main entry com.android.commands.input.Input
+12-08 03:35:38.460 D/AndroidRuntime( 3366): Shutting down VM
+12-08 03:35:42.114 D/AndroidRuntime( 3389): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:35:42.116 I/AndroidRuntime( 3389): Using default boot image
+12-08 03:35:42.116 I/AndroidRuntime( 3389): Leaving lock profiling enabled
+12-08 03:35:42.197 D/AndroidRuntime( 3389): Calling main entry com.android.commands.uiautomator.Launcher
+12-08 03:35:48.678 D/AndroidRuntime( 3389): Shutting down VM
+12-08 03:36:19.427 I/CorsairMod( 3449): helion test switch small,s5,log,god
+12-08 03:36:19.428 I/CorsairMod( 3449): helion veil armed stage=5
+12-08 03:36:19.428 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:20.566 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:21.554 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:22.541 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:23.546 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:24.720 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:25.750 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:26.759 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:27.892 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:29.153 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:30.272 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:31.332 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:32.349 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:33.364 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:34.378 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:35.632 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:36.599 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:37.144 D/AndroidRuntime( 3666): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:36:37.146 I/AndroidRuntime( 3666): Using default boot image
+12-08 03:36:37.146 I/AndroidRuntime( 3666): Leaving lock profiling enabled
+12-08 03:36:37.625 D/AndroidRuntime( 3666): Calling main entry com.android.commands.input.Input
+12-08 03:36:37.803 D/AndroidRuntime( 3666): Shutting down VM
+12-08 03:36:37.840 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:38.068 I/CorsairMod( 3449): helion veil broken by fire
+12-08 03:36:38.844 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:39.947 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:40.977 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:41.407 D/AndroidRuntime( 3696): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:36:41.536 I/AndroidRuntime( 3696): Using default boot image
+12-08 03:36:41.536 I/AndroidRuntime( 3696): Leaving lock profiling enabled
+12-08 03:36:41.642 D/AndroidRuntime( 3696): Calling main entry com.android.commands.input.Input
+12-08 03:36:41.814 D/AndroidRuntime( 3696): Shutting down VM
+12-08 03:36:42.002 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:43.061 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:43.163 I/CorsairMod( 3449): helion veil armed stage=5
+12-08 03:36:44.102 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:45.114 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:46.200 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:47.268 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:48.270 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:49.307 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:50.564 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:51.572 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:52.686 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:53.956 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:54.968 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:55.972 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:57.021 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:58.066 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:36:59.225 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:00.340 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:01.354 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:02.368 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:03.445 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:04.664 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:05.526 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:06.565 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:07.668 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:08.678 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:10.032 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:11.043 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:12.056 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:13.069 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:14.189 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:15.192 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:16.299 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:17.305 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:18.454 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:19.465 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:20.492 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:21.501 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:21.785 D/AndroidRuntime( 3818): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:37:21.819 I/AndroidRuntime( 3818): Using default boot image
+12-08 03:37:21.819 I/AndroidRuntime( 3818): Leaving lock profiling enabled
+12-08 03:37:21.995 D/AndroidRuntime( 3818): Calling main entry com.android.commands.input.Input
+12-08 03:37:22.062 D/AndroidRuntime( 3818): Shutting down VM
+12-08 03:37:22.520 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:22.930 D/AndroidRuntime( 3835): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:37:22.932 I/AndroidRuntime( 3835): Using default boot image
+12-08 03:37:22.932 I/AndroidRuntime( 3835): Leaving lock profiling enabled
+12-08 03:37:23.124 D/AndroidRuntime( 3835): Calling main entry com.android.commands.input.Input
+12-08 03:37:23.245 D/AndroidRuntime( 3835): Shutting down VM
+12-08 03:37:23.790 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.29 top=0.29 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:24.076 D/AndroidRuntime( 3851): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:37:24.078 I/AndroidRuntime( 3851): Using default boot image
+12-08 03:37:24.078 I/AndroidRuntime( 3851): Leaving lock profiling enabled
+12-08 03:37:24.192 D/AndroidRuntime( 3851): Calling main entry com.android.commands.input.Input
+12-08 03:37:24.267 D/AndroidRuntime( 3851): Shutting down VM
+12-08 03:37:24.899 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=3.01 top=3.01 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:25.931 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=5.91 top=5.91 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:26.959 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=7.84 top=7.85 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:28.026 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=8.7 top=8.79 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:29.027 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=8.45 top=9.09 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:30.089 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.84 top=10.09 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:31.103 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.21 top=10.15 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:32.113 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.42 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:33.140 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=8.6 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:34.312 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.92 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:35.402 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.61 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:36.631 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.04 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:37.638 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=8.93 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:38.673 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.57 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:39.807 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.91 top=10.39 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:41.025 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=9.19 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:41.275 D/AndroidRuntime( 3910): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:37:41.277 I/AndroidRuntime( 3910): Using default boot image
+12-08 03:37:41.277 I/AndroidRuntime( 3910): Leaving lock profiling enabled
+12-08 03:37:41.359 D/AndroidRuntime( 3910): Calling main entry com.android.commands.input.Input
+12-08 03:37:41.381 D/AndroidRuntime( 3910): Shutting down VM
+12-08 03:37:42.031 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=5.7 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:43.051 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=2.7 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:44.084 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=1.88 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:45.290 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.95 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:46.299 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.45 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:47.343 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.24 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:48.155 I/CorsairMod( 3449): helion test switch small,s5,log,god,npc
+12-08 03:37:48.361 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.12 top=10.43 hunting=0 searching=0 hull=9571/31904
+12-08 03:37:48.614 I/CorsairMod( 3449): helion test npc small FrelonShip
+12-08 03:37:49.361 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.07 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=572
+12-08 03:37:50.457 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.04 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=566
+12-08 03:37:51.288 D/AndroidRuntime( 3949): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:37:51.290 I/AndroidRuntime( 3949): Using default boot image
+12-08 03:37:51.290 I/AndroidRuntime( 3949): Leaving lock profiling enabled
+12-08 03:37:51.409 D/AndroidRuntime( 3949): Calling main entry com.android.commands.input.Input
+12-08 03:37:51.486 D/AndroidRuntime( 3949): Shutting down VM
+12-08 03:37:51.624 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.02 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:37:51.651 I/CorsairMod( 3449): helion veil broken by fire
+12-08 03:37:52.738 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.02 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=561
+12-08 03:37:53.943 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.01 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=561
+12-08 03:37:54.132 D/AndroidRuntime( 3968): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:37:54.134 I/AndroidRuntime( 3968): Using default boot image
+12-08 03:37:54.134 I/AndroidRuntime( 3968): Leaving lock profiling enabled
+12-08 03:37:54.215 D/AndroidRuntime( 3968): Calling main entry com.android.commands.input.Input
+12-08 03:37:54.500 D/AndroidRuntime( 3968): Shutting down VM
+12-08 03:37:55.021 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=false phase=0 fs=30/30 speed=0.01 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=561
+12-08 03:37:55.830 I/CorsairMod( 3449): helion veil armed stage=5
+12-08 03:37:56.023 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=561
+12-08 03:37:57.049 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:37:58.075 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:37:59.088 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:00.095 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:01.116 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:02.125 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:03.141 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:04.154 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:05.208 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:06.208 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:07.272 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:08.571 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=562
+12-08 03:38:09.639 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:10.641 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:11.709 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:12.713 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:13.727 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:14.731 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:15.808 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:16.809 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:17.833 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:18.837 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:19.889 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:20.861 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:21.939 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:22.949 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:23.958 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:24.974 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:25.978 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:27.085 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:28.096 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:29.108 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:30.133 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:31.137 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:32.157 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:33.205 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:34.229 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:35.236 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:36.288 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:37.303 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:38.299 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:39.302 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:40.390 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:41.456 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:42.458 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:43.516 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:44.534 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:45.539 I/CorsairMod( 3449): helion me kind=1 stage=5 hidden=true phase=0 fs=30/30 speed=0.0 top=10.43 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=563
+12-08 03:38:46.085 I/CorsairMod( 3449): helion test npc small DefensorShip
+12-08 03:38:46.248 I/CorsairMod( 3449): helion test switch big,s5,log,god,npcbig
+12-08 03:38:46.660 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:47.628 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:48.632 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:49.028 D/AndroidRuntime( 4106): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:38:49.030 I/AndroidRuntime( 4106): Using default boot image
+12-08 03:38:49.030 I/AndroidRuntime( 4106): Leaving lock profiling enabled
+12-08 03:38:49.158 D/AndroidRuntime( 4106): Calling main entry com.android.commands.input.Input
+12-08 03:38:49.187 D/AndroidRuntime( 4106): Shutting down VM
+12-08 03:38:49.206 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:38:49.712 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:50.667 D/AndroidRuntime( 4125): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:38:50.672 I/AndroidRuntime( 4125): Using default boot image
+12-08 03:38:50.672 I/AndroidRuntime( 4125): Leaving lock profiling enabled
+12-08 03:38:50.752 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:50.881 D/AndroidRuntime( 4125): Calling main entry com.android.commands.input.Input
+12-08 03:38:50.908 D/AndroidRuntime( 4125): Shutting down VM
+12-08 03:38:51.815 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:52.770 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:53.786 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:54.793 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:55.617 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:38:55.813 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:56.856 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:57.247 D/AndroidRuntime( 4151): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:38:57.249 I/AndroidRuntime( 4151): Using default boot image
+12-08 03:38:57.249 I/AndroidRuntime( 4151): Leaving lock profiling enabled
+12-08 03:38:57.371 D/AndroidRuntime( 4151): Calling main entry com.android.commands.input.Input
+12-08 03:38:57.403 D/AndroidRuntime( 4151): Shutting down VM
+12-08 03:38:57.582 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:38:57.858 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:58.802 D/AndroidRuntime( 4170): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:38:58.803 I/AndroidRuntime( 4170): Using default boot image
+12-08 03:38:58.803 I/AndroidRuntime( 4170): Leaving lock profiling enabled
+12-08 03:38:58.869 D/AndroidRuntime( 4170): Calling main entry com.android.commands.input.Input
+12-08 03:38:58.890 D/AndroidRuntime( 4170): Shutting down VM
+12-08 03:38:58.899 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:38:59.904 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:01.009 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:02.016 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:03.029 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:04.064 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:04.100 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:39:05.102 D/AndroidRuntime( 4193): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:05.114 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:05.116 I/AndroidRuntime( 4193): Using default boot image
+12-08 03:39:05.116 I/AndroidRuntime( 4193): Leaving lock profiling enabled
+12-08 03:39:05.305 D/AndroidRuntime( 4193): Calling main entry com.android.commands.input.Input
+12-08 03:39:05.331 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:05.333 D/AndroidRuntime( 4193): Shutting down VM
+12-08 03:39:06.123 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:06.769 D/AndroidRuntime( 4208): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:06.772 I/AndroidRuntime( 4208): Using default boot image
+12-08 03:39:06.772 I/AndroidRuntime( 4208): Leaving lock profiling enabled
+12-08 03:39:06.881 D/AndroidRuntime( 4208): Calling main entry com.android.commands.input.Input
+12-08 03:39:06.910 D/AndroidRuntime( 4208): Shutting down VM
+12-08 03:39:07.160 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:08.161 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:09.204 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:10.348 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:11.520 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:12.289 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:39:12.533 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:12.798 D/AndroidRuntime( 4231): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:12.801 I/AndroidRuntime( 4231): Using default boot image
+12-08 03:39:12.801 I/AndroidRuntime( 4231): Leaving lock profiling enabled
+12-08 03:39:12.934 D/AndroidRuntime( 4231): Calling main entry com.android.commands.input.Input
+12-08 03:39:12.962 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:13.118 D/AndroidRuntime( 4231): Shutting down VM
+12-08 03:39:13.548 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:14.575 D/AndroidRuntime( 4253): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:14.577 I/AndroidRuntime( 4253): Using default boot image
+12-08 03:39:14.577 I/AndroidRuntime( 4253): Leaving lock profiling enabled
+12-08 03:39:14.597 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:14.781 D/AndroidRuntime( 4253): Calling main entry com.android.commands.input.Input
+12-08 03:39:14.803 D/AndroidRuntime( 4253): Shutting down VM
+12-08 03:39:15.622 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:16.723 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:17.717 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:18.718 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:19.683 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:39:19.719 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:20.725 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:21.074 D/AndroidRuntime( 4276): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:21.075 I/AndroidRuntime( 4276): Using default boot image
+12-08 03:39:21.075 I/AndroidRuntime( 4276): Leaving lock profiling enabled
+12-08 03:39:21.170 D/AndroidRuntime( 4276): Calling main entry com.android.commands.input.Input
+12-08 03:39:21.215 D/AndroidRuntime( 4276): Shutting down VM
+12-08 03:39:21.271 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:21.736 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:22.586 D/AndroidRuntime( 4291): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:22.588 I/AndroidRuntime( 4291): Using default boot image
+12-08 03:39:22.588 I/AndroidRuntime( 4291): Leaving lock profiling enabled
+12-08 03:39:22.740 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:22.789 D/AndroidRuntime( 4291): Calling main entry com.android.commands.input.Input
+12-08 03:39:22.813 D/AndroidRuntime( 4291): Shutting down VM
+12-08 03:39:23.752 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:24.764 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:25.775 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:26.778 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:27.662 D/AndroidRuntime( 4314): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:27.663 I/AndroidRuntime( 4314): Using default boot image
+12-08 03:39:27.663 I/AndroidRuntime( 4314): Leaving lock profiling enabled
+12-08 03:39:27.766 D/AndroidRuntime( 4314): Calling main entry com.android.commands.input.Input
+12-08 03:39:27.782 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:27.787 D/AndroidRuntime( 4314): Shutting down VM
+12-08 03:39:28.788 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:29.197 D/AndroidRuntime( 4333): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:29.198 I/AndroidRuntime( 4333): Using default boot image
+12-08 03:39:29.198 I/AndroidRuntime( 4333): Leaving lock profiling enabled
+12-08 03:39:29.271 D/AndroidRuntime( 4333): Calling main entry com.android.commands.input.Input
+12-08 03:39:29.300 D/AndroidRuntime( 4333): Shutting down VM
+12-08 03:39:29.706 I/CorsairMod( 3449): helion cloak off phase 1->2 stage=5
+12-08 03:39:29.796 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=2 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:30.808 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=2 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:31.825 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=2 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:33.011 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=2 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:34.021 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=2 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:35.038 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:35.247 D/AndroidRuntime( 4361): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:35.248 I/AndroidRuntime( 4361): Using default boot image
+12-08 03:39:35.248 I/AndroidRuntime( 4361): Leaving lock profiling enabled
+12-08 03:39:35.356 D/AndroidRuntime( 4361): Calling main entry com.android.commands.input.Input
+12-08 03:39:35.389 D/AndroidRuntime( 4361): Shutting down VM
+12-08 03:39:35.400 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:36.039 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:36.993 D/AndroidRuntime( 4377): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:36.994 I/AndroidRuntime( 4377): Using default boot image
+12-08 03:39:36.994 I/AndroidRuntime( 4377): Leaving lock profiling enabled
+12-08 03:39:37.044 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:37.140 D/AndroidRuntime( 4377): Calling main entry com.android.commands.input.Input
+12-08 03:39:37.240 D/AndroidRuntime( 4377): Shutting down VM
+12-08 03:39:38.046 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:39.055 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:40.069 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:41.072 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:41.971 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:39:42.095 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:42.301 D/AndroidRuntime( 4400): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:42.304 I/AndroidRuntime( 4400): Using default boot image
+12-08 03:39:42.304 I/AndroidRuntime( 4400): Leaving lock profiling enabled
+12-08 03:39:42.405 D/AndroidRuntime( 4400): Calling main entry com.android.commands.input.Input
+12-08 03:39:42.426 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:42.428 D/AndroidRuntime( 4400): Shutting down VM
+12-08 03:39:43.110 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:44.084 D/AndroidRuntime( 4421): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:44.087 I/AndroidRuntime( 4421): Using default boot image
+12-08 03:39:44.087 I/AndroidRuntime( 4421): Leaving lock profiling enabled
+12-08 03:39:44.122 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:44.300 D/AndroidRuntime( 4421): Calling main entry com.android.commands.input.Input
+12-08 03:39:44.323 D/AndroidRuntime( 4421): Shutting down VM
+12-08 03:39:44.388 I/AndroidRuntime( 4421): NOTE: attach of thread 'Binder:4421_2' failed
+12-08 03:39:45.137 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:46.143 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:47.201 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:48.216 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:49.125 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:39:49.230 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:50.263 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:50.546 D/AndroidRuntime( 4444): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:50.552 I/AndroidRuntime( 4444): Using default boot image
+12-08 03:39:50.552 I/AndroidRuntime( 4444): Leaving lock profiling enabled
+12-08 03:39:50.688 D/AndroidRuntime( 4444): Calling main entry com.android.commands.input.Input
+12-08 03:39:50.710 D/AndroidRuntime( 4444): Shutting down VM
+12-08 03:39:50.716 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:51.273 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:52.174 D/AndroidRuntime( 4463): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:52.176 I/AndroidRuntime( 4463): Using default boot image
+12-08 03:39:52.176 I/AndroidRuntime( 4463): Leaving lock profiling enabled
+12-08 03:39:52.283 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:52.301 D/AndroidRuntime( 4463): Calling main entry com.android.commands.input.Input
+12-08 03:39:52.348 D/AndroidRuntime( 4463): Shutting down VM
+12-08 03:39:53.284 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:54.297 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:55.320 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:56.324 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:57.325 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:39:57.325 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:58.209 D/AndroidRuntime( 4486): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:58.217 I/AndroidRuntime( 4486): Using default boot image
+12-08 03:39:58.217 I/AndroidRuntime( 4486): Leaving lock profiling enabled
+12-08 03:39:58.337 D/AndroidRuntime( 4486): Calling main entry com.android.commands.input.Input
+12-08 03:39:58.338 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:58.360 D/AndroidRuntime( 4486): Shutting down VM
+12-08 03:39:58.380 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:39:59.339 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:39:59.881 D/AndroidRuntime( 4501): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:39:59.886 I/AndroidRuntime( 4501): Using default boot image
+12-08 03:39:59.886 I/AndroidRuntime( 4501): Leaving lock profiling enabled
+12-08 03:40:00.034 D/AndroidRuntime( 4501): Calling main entry com.android.commands.input.Input
+12-08 03:40:00.055 D/AndroidRuntime( 4501): Shutting down VM
+12-08 03:40:00.342 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:01.348 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:02.406 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:03.421 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:04.429 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:04.899 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:40:05.226 D/AndroidRuntime( 4528): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:40:05.228 I/AndroidRuntime( 4528): Using default boot image
+12-08 03:40:05.228 I/AndroidRuntime( 4528): Leaving lock profiling enabled
+12-08 03:40:05.426 D/AndroidRuntime( 4528): Calling main entry com.android.commands.input.Input
+12-08 03:40:05.437 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:05.476 D/AndroidRuntime( 4528): Shutting down VM
+12-08 03:40:05.502 I/AndroidRuntime( 4528): NOTE: attach of thread 'Binder:4528_1' failed
+12-08 03:40:05.573 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:40:06.438 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:06.867 D/AndroidRuntime( 4542): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:40:06.868 I/AndroidRuntime( 4542): Using default boot image
+12-08 03:40:06.868 I/AndroidRuntime( 4542): Leaving lock profiling enabled
+12-08 03:40:06.965 D/AndroidRuntime( 4542): Calling main entry com.android.commands.input.Input
+12-08 03:40:06.997 D/AndroidRuntime( 4542): Shutting down VM
+12-08 03:40:07.448 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:08.577 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:09.593 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:10.595 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:11.597 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:11.724 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:40:12.623 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:12.655 D/AndroidRuntime( 4565): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:40:12.657 I/AndroidRuntime( 4565): Using default boot image
+12-08 03:40:12.657 I/AndroidRuntime( 4565): Leaving lock profiling enabled
+12-08 03:40:12.802 D/AndroidRuntime( 4565): Calling main entry com.android.commands.input.Input
+12-08 03:40:12.828 D/AndroidRuntime( 4565): Shutting down VM
+12-08 03:40:12.833 I/CorsairMod( 3449): helion cloak on phase 0->1 stage=5
+12-08 03:40:13.644 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:14.444 D/AndroidRuntime( 4584): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 03:40:14.449 I/AndroidRuntime( 4584): Using default boot image
+12-08 03:40:14.449 I/AndroidRuntime( 4584): Leaving lock profiling enabled
+12-08 03:40:14.577 D/AndroidRuntime( 4584): Calling main entry com.android.commands.input.Input
+12-08 03:40:14.615 D/AndroidRuntime( 4584): Shutting down VM
+12-08 03:40:14.663 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:15.680 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:16.683 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:17.725 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:18.743 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=true phase=1 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:19.585 I/CorsairMod( 3449): helion cloak off phase 1->0 stage=5
+12-08 03:40:19.749 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:20.755 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:21.773 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:22.773 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:23.773 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:24.786 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:25.800 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:26.813 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:27.827 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:28.838 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:29.850 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:30.852 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:31.861 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:32.940 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:33.957 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:34.967 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:35.967 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:36.976 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:37.991 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:38.997 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:40.009 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:41.011 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:42.017 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:43.020 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:44.023 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:45.039 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:46.041 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:47.083 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:48.203 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:49.207 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:50.222 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:51.244 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
+12-08 03:40:52.254 I/CorsairMod( 3449): helion me kind=2 stage=5 hidden=false phase=0 fs=0/30 speed=0.0 top=0.0 hunting=0 searching=0 hull=9571/31904 | npc small veiled=false hidden=false d=851 | npc small veiled=false hidden=false d=563
