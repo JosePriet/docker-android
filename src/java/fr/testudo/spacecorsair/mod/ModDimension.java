@@ -115,9 +115,10 @@ public final class ModDimension {
 
     static final Map<Element, St> state = Collections.synchronizedMap(new WeakHashMap<Element, St>());
     private static final Map<Element, long[]> npcCache = Collections.synchronizedMap(new WeakHashMap<Element, long[]>());
-    static long clock;
+    static volatile long clock;
     /** Projectile whose damage was already cut before the target's shields (ModLive.hit), skipped in hull(). */
     private static Projectile reducedP;
+    private static Element reducedT;   // and its target (an ion jump re-uses the projectile on another ship)
 
     // co-op (ModLan MSG_DIM): guest -> host {1, shifted}; host -> guest {2, total hits its shots landed}
     static volatile boolean guestShift;
@@ -130,6 +131,10 @@ public final class ModDimension {
     private static int seenHits = -1;
 
     private static St st(Element e, boolean npc) {
+        synchronized (state) { return st0(e, npc); }
+    }
+
+    private static St st0(Element e, boolean npc) {
         St s = state.get(e);
         if (s == null) {
             s = new St();
@@ -195,6 +200,7 @@ public final class ModDimension {
         try {
             if (p == null || target == null || dmg <= 0) return dmg;
             reducedP = null;
+            reducedT = null;
             Element s = p.sender;
             float out = dmg;
             boolean ship = target instanceof Ennemis || target instanceof CivilShip || target instanceof PlayerShip || ModLan.isProxy(target);
@@ -217,6 +223,7 @@ public final class ModDimension {
                     ts.takenCut += cut;
                     out -= cut;
                     reducedP = p;
+                    reducedT = target;
                 }
             }
             return out;
@@ -246,8 +253,8 @@ public final class ModDimension {
      */
     static float hull(Element e, float f, Projectile p) {
         try {
-            Projectile rp = reducedP;
-            reducedP = null;   // one use: a stale reference never skips a later cut
+            Projectile rp = reducedT == e ? reducedP : null;
+            if (reducedT == e) { reducedP = null; reducedT = null; }   // one use: a stale reference never skips a later cut
             if (e == null || f <= 0 || ModLan.isProxy(e)) return f;
             St s = state.get(e);
             if (s == null || !isKre(e)) return f;
