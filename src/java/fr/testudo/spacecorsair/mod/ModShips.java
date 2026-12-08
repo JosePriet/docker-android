@@ -53,6 +53,7 @@ public class ModShips {
             String dt = ModDrones.skillText(art);   // v65: Mantis feathers / Verdant wings
             if (dt != null) s = s + "<br>" + dt;
             if ("helion".equals(factionKey(this))) s = s + "<br>" + ModHelion.skillText(cls > DESTROYER);   // v66 Helion veil / cloak
+            if ("kretari".equals(factionKey(this))) s = s + "<br>" + ModDimension.skillText();   // v67: dimension shift in the hull info
             int k = ModSkill.skillOfClass(cls);   // v59 item 6: the class's active skill
             return k < 0 ? s : s + "<br>" + ModSkill.text(k);
         }

@@ -44,6 +44,8 @@ public final class ModFx {
         boolean repeatT;
         /** v30: draw the texture's shape in the flat tint colour (rim lights): RGB = vertex colour, alpha = texture alpha. */
         boolean flat;
+        /** v67 Kre'tari dimension shift: 0 normal, INVERT or DARKEN over what is already drawn (texture = a white silhouette). */
+        int blend;
         /** v33: per-corner alpha, v0 side then v1 side (x the queued alpha); null = uniform. Wreck burn gradients. */
         float[] edgeA;
         private FloatBuffer uv, col;
@@ -99,6 +101,15 @@ public final class ModFx {
             gl.glRotatef(spin, 0, 0, 1);
             gl.glScalef(w, h, 1);
             boolean fl = flat;
+            int bl = blend;
+            if (bl != 0) {
+                // v67: plain MODULATE on a white silhouette (ModArt.DMASK, RGB = alpha), so src = alpha x glColor and a
+                // transparent texel adds nothing; no alpha test or combiner (sc-dim1/2: the emulator honoured neither).
+                // INVERT: dst -> s(1 - dst) + (1 - s) dst; DARKEN: dst -> dst (1 - s), per channel.
+                fl = false;
+                if (bl == INVERT) gl.glBlendFunc(0x0307, 0x0301);   // GL_ONE_MINUS_DST_COLOR, GL_ONE_MINUS_SRC_COLOR
+                else gl.glBlendFunc(0, 0x0301);               // GL_ZERO, GL_ONE_MINUS_SRC_COLOR
+            }
             if (fl) {
                 // GLES 1.1 texture combiner: colour from glColor, alpha = texture alpha x glColor alpha
                 gl.glTexEnvf(GL10.GL_TEXTURE_ENV, GL10.GL_TEXTURE_ENV_MODE, 0x8570);        // GL_COMBINE
@@ -124,6 +135,9 @@ public final class ModFx {
             gl.glDrawArrays(GL10.GL_TRIANGLE_STRIP, 0, 4);
             if (ea != null) gl.glDisableClientState(GL10.GL_COLOR_ARRAY);
             if (fl) gl.glTexEnvf(GL10.GL_TEXTURE_ENV, GL10.GL_TEXTURE_ENV_MODE, GL10.GL_MODULATE);
+            if (bl != 0) {
+                gl.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);   // the scene's normal blend
+            }
             if (rep) gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, GL10.GL_CLAMP_TO_EDGE);
             gl.glColor4f(1, 1, 1, 1);
             gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
@@ -176,6 +190,7 @@ public final class ModFx {
         if (s == null) return;
         s.fullUV();
         s.flat = false;
+        s.blend = 0;
         queue(s, x, y, w, h, rot, r, g, b, a, add);
     }
 
@@ -185,6 +200,7 @@ public final class ModFx {
         Sprite s = take(tex, a);
         if (s == null) return;
         s.flat = false;
+        s.blend = 0;
         s.u0 = u0; s.v0 = v0; s.u1 = u1; s.v1 = v1;
         s.repeatT = repeatT;
         queue(s, x, y, w, h, rot, r, g, b, a, add);
@@ -204,6 +220,8 @@ public final class ModFx {
                               float u0, float v0, float u1, float v1) {
         boolean fl = flatNext;
         flatNext = false;
+        int bl = blendNext;
+        blendNext = 0;
         if (t == null || a <= 0.01f || budget <= 0) return;
         budget--;
         Sprite s = RING[ringPos];
@@ -212,6 +230,7 @@ public final class ModFx {
         s.u0 = u0; s.v0 = v0; s.u1 = u1; s.v1 = v1;
         s.repeatT = false;
         s.flat = fl;
+        s.blend = bl;
         queue(s, x, y, w, h, rot, r, g, b, a, add);
     }
 
@@ -225,6 +244,7 @@ public final class ModFx {
         s.u0 = 0; s.v0 = 1; s.u1 = 1; s.v1 = 0;   // upright, like ModLive.upright (scene drawn y-up)
         s.repeatT = false;
         s.flat = false;
+        s.blend = 0;
         s.edgeA = null;
         s.w = w;
         s.h = h;
@@ -235,6 +255,9 @@ public final class ModFx {
 
     /** v30: the next sprTex draws a flat-colour silhouette (rim lights). */
     static boolean flatNext;
+    /** v67: the next sprTex draws INVERT or DARKEN; use it only with a white silhouette (ModArt.DMASK). */
+    static int blendNext;
+    static final int INVERT = 1, DARKEN = 2;
 
     /** v30: on-demand art (ModArt.ready): skipped until the texture is on the GPU. */
     public static void sprR(String tex, float x, float y, float w, float h, float rot, float r, float g, float b, float a, boolean add) {

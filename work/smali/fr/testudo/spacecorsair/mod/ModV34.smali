@@ -961,19 +961,25 @@
 
     cmp-long v1, v2, v4
 
-    if-lez v1, :cond_37
+    if-lez v1, :cond_3c
 
     iget-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->last:J
 
     cmp-long v1, p1, v2
 
-    if-lez v1, :cond_37
+    if-lez v1, :cond_3c
 
     iget v1, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->cap:F
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->cur:F
 
     iget v3, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->rate:F
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDimension;->shieldMult(Lfr/testudo/spacecorsair/business/Element;)F
+
+    move-result v4
+
+    mul-float/2addr v3, v4
 
     iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->last:J
 
@@ -1002,7 +1008,7 @@
     iput v1, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->cur:F
 
     .line 640
-    :cond_37
+    :cond_3c
     iput-wide p1, v0, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->last:J
 
     goto :goto_b

@@ -394,6 +394,7 @@ public class Mod {
             ModAnchor.tick(ps, j);   // v39: Leviathan anchor stance
             ModHornet.tick(ps, j);   // v43a-16: Hornet s5 wing shields + Stinger
             ModReaver.tick(ps, j);   // owner 2026-12-02: Reaver blood drain (player, enemy Reavers, co-op guest)
+            ModDimension.tick(ps, j);   // v67 Kre'tari dimension shift (player, Kre'tari NPCs, Brood-Mother enrage)
         } catch (Exception e) {
             // v17 visuals never break the frame
         }
