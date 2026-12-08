@@ -438,6 +438,7 @@ public final class ModDrones {
     private static Element hostileTarget(Carrier c) {
         if (!(c.owner instanceof Ennemis)) return null;
         Element at = ((Ennemis) c.owner).attackTarget;
+        if (!alive(at) && testMark()) at = ObjectRegistry.INSTANCE.playerShip;
         if (!alive(at)) return null;
         boolean player = at == ObjectRegistry.INSTANCE.playerShip || ModLan.isProxy(at) || friendly(at);
         if (!player || at.position.distance(c.owner.position) > 3000f) return null;
@@ -1418,7 +1419,8 @@ public final class ModDrones {
 
     // ================================================================== emulator switch corsair_drones
     // Values (any mix): "mantis3".."mantis5" / "verdant1".."verdant5" = those rules on the flown hull; "log" = one line a
-    // second; "god" = the hull never drops under 30%; "enemy" = every enemy Mantis counts as s5; "foe" = any plain enemy
+    // second; "god" = the hull never drops under 30%; "mark" = the nearest enemy within 2,500 counts as shot by the player
+    // and an idle enemy carrier targets the player (the emulator ship cannot aim); "enemy" = every enemy Mantis counts as s5; "foe" = any plain enemy
     // seen from now on is an enemy Mantis carrier (with "enemy": s5); "lan" = co-op host
     // accepts a forced guest hull. Never present on a phone.
     private static long logNext;
@@ -1429,6 +1431,28 @@ public final class ModDrones {
         if (tv == null || ps == null) return;
         if (tv.contains("god") && ps.life < ps.maxLife * 0.3f) ps.life = ps.maxLife * 0.3f;
         if (!tv.equals(testSeen)) { testSeen = tv; log("test switch " + tv); }
+        if (tv.contains("mark") && P.kind != NONE) {   // emulator: the nearest enemy within 2,500 counts as shot by the player
+            testList.clear();
+            Mod.enemiesInto(testList);
+            Element best = null;
+            float bd = 2500f;
+            for (int i = 0; i < testList.size(); i++) {
+                Element e = testList.get(i);
+                if (!alive(e) || e instanceof Drone || ModV35.standing(e) != -1) continue;
+                float d = e.position.distance(ps.position);
+                if (d < bd) { bd = d; best = e; }
+            }
+            testList.clear();
+            if (best != null) { put(P, best); P.engaged = best; P.engagedAt = P.clock; }
+        }
+    }
+
+    private static final ArrayList<Element> testList = new ArrayList<Element>();
+
+    /** Emulator "mark": an enemy carrier whose ship is not attacking the player still targets it within 3,000. */
+    private static boolean testMark() {
+        String tv = tv();
+        return tv != null && tv.contains("mark");
     }
 
     private static void logLine(PlayerShip ps) {
