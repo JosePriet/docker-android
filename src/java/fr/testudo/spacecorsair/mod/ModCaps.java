@@ -432,6 +432,7 @@ public final class ModCaps {
             Profile p = profile(ps);
             float sz = size(ps);
             long t = now;
+            ModIronclad.skin(ps);   // #21: Ironclad armoured / stripped hull art by armour left (right on the hull, under the decals)
 
             // damage decals ride on the hull
             if (damageStage > 0 && p.data >= 0) {

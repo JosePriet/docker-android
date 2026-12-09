@@ -107,6 +107,9 @@ public final class ModDimension {
         // white silhouette of the hull (ModArt.DMASK), looked up per hull texture
         Texture maskSrc;
         String maskName;
+        // GPT's shifted hull art (<art>_shifted), looked up per hull texture; "" = none ships
+        Texture shiftSrc;
+        String shiftName;
         // log counters
         int shifts, drops, hitsLog;
         float takenCut, lostLog;
@@ -578,7 +581,7 @@ public final class ModDimension {
     /** Before the hull: rift ring and after-images. */
     private static void drawBelow(Element e, St s, Drawable d) {
         if (s.vis <= 0.01f && s.tn == 0) {
-            if (d.myTexture != null && (s.brood || s.energy >= 0.6f)) mask(s, d.myTexture);   // decode the silhouette before the shift
+            if (d.myTexture != null && (s.brood || s.energy >= 0.6f)) { mask(s, d.myTexture); shiftArt(s, d.myTexture); }   // decode the silhouette and shifted art before the shift
             return;
         }
         Texture t = d.myTexture;
@@ -614,6 +617,22 @@ public final class ModDimension {
     }
 
     /**
+     * GPT's shifted hull (#21, owner Keep 2026-12-08): <art>_shifted for the drawn hull art (animation frames _anim_NN use
+     * the hull's), once it is on the GPU; else null (decode requested). Ships in the asset packs; without them the
+     * procedural look stays.
+     */
+    private static Texture shiftArt(St s, Texture t) {
+        if (s.shiftSrc != t) {
+            s.shiftSrc = t;
+            String a = ModArt.artOf(t);
+            if (a == null) a = ModArt.nameOf(t);
+            s.shiftName = a == null ? "" : a.replaceFirst("_anim_\\d+$", "") + "_shifted";
+            if (s.shiftName.length() > 0 && !ModV35.art(s.shiftName)) s.shiftName = "";
+        }
+        return s.shiftName.length() == 0 ? null : ModArt.ready(s.shiftName);
+    }
+
+    /**
      * After the hull, on its white silhouette: inverted, then darkened toward the tint (dst x lerp(1, tint, k)), then a
      * faint tinted glow. Until the silhouette is uploaded (or if it cannot be made): darkened and glowing only.
      */
@@ -631,6 +650,8 @@ public final class ModDimension {
             ModFx.sprTex(t, x, y, w, h, spin, 0, 0, 0, 0.45f * k, false, u0, v0, u1, v1);   // plain alpha blend: shape-exact
             ModFx.flatNext = true;
             ModFx.sprTex(t, x, y, w, h, spin, R, G, B, (0.2f + 0.1f * pulse) * k, true, u0, v0, u1, v1);
+            Texture sa = shiftArt(s, t);
+            if (sa != null) ModFx.sprTex(sa, x, y, w, h, spin, 1f, 1f, 1f, k, false, 0, 0, 1, 1);
             return;
         }
         if (INVERT) {
@@ -640,6 +661,8 @@ public final class ModDimension {
         ModFx.blendNext = ModFx.DARKEN;
         ModFx.sprTex(m, x, y, w, h, spin, (1f - R) * k, (1f - G) * k, (1f - B) * k, 1f, false, u0, v0, u1, v1);
         ModFx.sprTex(m, x, y, w, h, spin, R, G, B, (0.12f + 0.1f * pulse) * k, true, u0, v0, u1, v1);
+        Texture sa = shiftArt(s, t);   // GPT shifted hull over the procedural look (which still shows where outlines differ)
+        if (sa != null) ModFx.sprTex(sa, x, y, w, h, spin, 1f, 1f, 1f, k, false, 0, 0, 1, 1);
     }
 
     /** ModCaps.drawUnder: the player's ring and after-images. */

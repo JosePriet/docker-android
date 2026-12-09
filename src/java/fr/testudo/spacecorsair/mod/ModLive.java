@@ -124,6 +124,7 @@ public final class ModLive {
         if (wm >= 0) ModWarpOut.fade(e, wm);   // audit A4/B4: warping out
         if (on) {
             try {
+                ModIronclad.skinEnemy(e);   // #21: Ironclad armoured / stripped hull art by armour left (before marks and lights)
                 over(e);
                 ModReaver.over(e);   // owner 2026-12-02: enemy Reaver veins, plates off hulls a Reaver hit
                 ModDimension.over(e);   // v67: shifted Kre'tari hull

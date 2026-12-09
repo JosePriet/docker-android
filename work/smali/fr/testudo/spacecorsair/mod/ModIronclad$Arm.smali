@@ -61,32 +61,32 @@
 
     const/16 v6, 0x8
 
-    .line 168
+    .line 169
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 157
+    .line 158
     const/high16 v0, 0x3f800000    # 1.0f
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->frac:F
 
-    .line 160
+    .line 161
     new-instance v0, Ljava/util/concurrent/atomic/AtomicInteger;
 
     invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicInteger;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->pending:Ljava/util/concurrent/atomic/AtomicInteger;
 
-    .line 163
+    .line 164
     const/4 v0, -0x1
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->cls:I
 
-    .line 164
+    .line 165
     new-array v0, v6, [F
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->aim:[F
 
-    .line 165
+    .line 166
     new-array v0, v6, [J
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->reload:[J
@@ -99,7 +99,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->tracer:[J
 
-    .line 166
+    .line 167
     new-array v0, v6, [F
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->tx:[F
@@ -108,10 +108,10 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->ty:[F
 
-    .line 169
+    .line 170
     iput-boolean p1, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$Arm;->player:Z
 
-    .line 170
+    .line 171
     const/4 v0, 0x0
 
     :goto_31
@@ -145,7 +145,7 @@
 
     goto :goto_31
 
-    .line 171
+    .line 172
     :cond_4c
     return-void
 .end method
