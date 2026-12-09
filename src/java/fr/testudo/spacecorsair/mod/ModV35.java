@@ -597,7 +597,7 @@ public class ModV35 {
             int s = stage(level(currentShip()));
             if (s <= 0) return null;
             String dn = ModDrones.hullArt(h.art, s);   // v65: Mantis / Verdant drone boats draw the hull without the drone parts
-            String n = dn != null ? dn : ModHornet.useParts(h.art, s) ? "hornet_stage5_hull" : ModMonolith.useParts(h.art, s) ? "monolith_stage5_hull" : ModWings.useParts(h.art, s) ? h.art + "_stage5_hull" : h.art + "_stage" + s;   // v38: s5 wings drawn apart; v43a-2: Mantis/Verdant rear wings
+            String n = dn != null ? dn : ModHornet.useParts(h.art, s) ? "hornet_stage5_hull" : ModMonolith.useParts(h.art, s) ? "monolith_stage4_hull" : ModWings.useParts(h.art, s) ? h.art + "_stage5_hull" : h.art + "_stage" + s;   // v38: s5 wings drawn apart; v43a-2: Mantis/Verdant rear wings
             return art(n) ? skin(n, PlayerShip.drawableDimension) : null;
         } catch (Throwable t) {
             return null;
