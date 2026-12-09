@@ -786,6 +786,8 @@ public class ModArt {
     public static Drawable missile(fr.testudo.spacecorsair.business.projectiles.Missile m) {
         Drawable titan = ModTitan.missile(m);
         if (titan != null) return titan;
+        Drawable npc = ModShots.missileBody(m);   // v60b: small shaded body for NPC missiles
+        if (npc != null) return npc;
         if (!devActive || devMissile == null || m.sender == null || !m.sender.isPlayer) return null;
         return devMissile;
     }
