@@ -110,6 +110,10 @@ public final class ModEnemyGuns {
     private static final ArrayList<Element> reaverS = new ArrayList<Element>(), kretariS = new ArrayList<Element>(),
         ironcladS = new ArrayList<Element>(), bitsS = new ArrayList<Element>();
     private static final ArrayList<EnergyBullet> bits = new ArrayList<EnergyBullet>();
+    /** v60b: the player's own Shrapnel Flak shells in flight (burst within BURST_RANGE of an enemy). */
+    private static final ArrayList<EnergyBullet> pflak = new ArrayList<EnergyBullet>();
+    /** Player bursts keep the shell's damage: the bits share it (Reaver bits are 25% each, aimed at the player). */
+    static final float PLAYER_BURST_DMG = 1.0f / BURST_N;
 
     @SuppressWarnings("unchecked")
     public static void swap(List<?> toAdd) {
@@ -122,6 +126,12 @@ public final class ModEnemyGuns {
                 Projectile p = (Projectile) o;
                 EnergyBullet lance = ModLance.enemyShot(p);   // v43a-17: elites, bosses and police may carry the Phoenix Lance
                 if (lance != null) { ((List<Object>) toAdd).set(i, lance); continue; }
+                // v60b (owner 2026-12-01): the player's Shrapnel Flak bursts near an enemy like the Reaver flak
+                if (ps != null && p.sender == ps && p instanceof EnergyBullet && !shrapnel.containsKey(p)
+                    && ModWeapons.familyOf(p) == ModWeapons.AUTO && ModWeapons.reskinOf(ps.laserSpec) == 0) {
+                    pflak.add((EnergyBullet) p);
+                    continue;
+                }
                 int[] w = shooter(p.sender);
                 if (w[0] < 0) continue;
                 if (o instanceof EnergyLaser || o instanceof AlienLaser) {
@@ -181,6 +191,7 @@ public final class ModEnemyGuns {
     public static void onLevel() {
         held.clear();
         reaver.clear(); reaverS.clear();
+        pflak.clear();
         for (int i = 0; i < lances.size(); i++) if (lances.get(i).sender == lanceS.get(i)) lances.get(i).destroyedOnImpact = true;
         lances.clear(); lanceS.clear(); lanceHit.clear(); lanceDmg.clear();
         kretari.clear(); kretariS.clear();
@@ -222,8 +233,17 @@ public final class ModEnemyGuns {
                 if (!alive(b, s, ModWeapons.AUTO)) { reaver.remove(i); reaverS.remove(i); continue; }
                 if (b.position.distance(ps.position) > BURST_RANGE) continue;
                 reaver.remove(i); reaverS.remove(i);
-                burst(b, s);
+                burst(b, s, BURST_DMG);
                 log("burst", "reaver burst dmg=" + b.damage);
+            }
+            // v60b: the player's Shrapnel Flak bursts near the closest enemy (same damage in total)
+            for (int i = pflak.size() - 1; i >= 0; i--) {
+                EnergyBullet b = pflak.get(i);
+                if (!alive(b, ps, ModWeapons.AUTO)) { pflak.remove(i); continue; }
+                if (Mod.findEnemy(b.position, BURST_RANGE) == null) continue;
+                pflak.remove(i);
+                burst(b, ps, PLAYER_BURST_DMG);
+                log("pburst", "player flak burst dmg=" + b.damage);
             }
             lanceTick();
             // expired Ironclad shells and shrapnel bits (pooled bullets: unflag before reuse)
@@ -311,10 +331,12 @@ public final class ModEnemyGuns {
         }
     }
 
-    private static void burst(EnergyBullet b, Element s) {
+    private static final float[] szTmp = new float[1];
+
+    private static void burst(EnergyBullet b, Element s, float share) {
         float v = (float) Math.hypot(b.speed.x, b.speed.y);
         float base = (float) Math.toDegrees(Math.atan2(b.speed.x, -b.speed.y));
-        float x = b.position.x, y = b.position.y, dmg = b.damage * BURST_DMG;
+        float x = b.position.x, y = b.position.y, dmg = b.damage * share;
         b.lifeTimeInMilli = 0;
         for (int k = 0; k < BURST_N; k++) {
             float deg = base + (k - (BURST_N - 1) / 2.0f) * BURST_STEP;
@@ -330,7 +352,7 @@ public final class ModEnemyGuns {
             bits.add(n); bitsS.add(s);
             ObjectRegistry.INSTANCE.game.currentLevel.toAdd.add(n);
         }
-        int sz = ModCapitals.cap(s) != null ? 2 : shooter(s)[1];
+        int sz = ModCapitals.cap(s) != null ? 2 : s instanceof PlayerShip ? ModShots.tierOf(s, szTmp) : shooter(s)[1];
         ModShots.flakBurst(x, y, b.speed.x, b.speed.y, sz);   // v60: bright flash + cone of shrapnel streaks
     }
 
