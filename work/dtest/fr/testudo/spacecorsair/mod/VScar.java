@@ -86,7 +86,8 @@ public class VScar {
         ModWreckData.Hull h = ModWreckData.HULLS.get("albatros");
         is("albatros has 3 variants", h != null && h.variants.length == 3);
         if (h != null) {
-            is("pieces 2, 2, 3", h.variants[0].length == 2 && h.variants[1].length == 2 && h.variants[2].length == 3);
+            // r3 (owner 2026-12-01 no straight cuts): v1 "gutted" is one piece for a cruiser
+            is("pieces 1, 2, 3", h.variants[0].length == 1 && h.variants[1].length == 2 && h.variants[2].length == 3);
             boolean order = true, boxes = true, masks = true;
             for (ModWreckData.Piece[] v : h.variants) {
                 for (int i = 0; i < v.length; i++) {
@@ -128,7 +129,14 @@ public class VScar {
         is("refit stages use the base hull's wrecks", "monolith".equals(ModWreck.wreckArt("monolith_stage4")) && "albatros".equals(ModWreck.wreckArt("albatros")) && ModWreck.wreckArt(null) == null);
         is("police flagships use their source's wrecks", "cap_varn".equals(ModWreck.wreckArt("pol_cap_varn")) && "cap_varn".equals(ModWreck.wreckArt("pol_cap_varn[2]")));
         ModWreckData.Hull mo = ModWreckData.HULLS.get("monolith");
-        is("monolith: pieces 3, 3, 4 + debris", mo != null && mo.variants.length == 3 && mo.variants[0].length == 3 && mo.variants[1].length == 3 && mo.variants[2].length == 4 && mo.debris);
+        is("monolith: pieces 2, 3, 4 + debris", mo != null && mo.variants.length == 3 && mo.variants[0].length == 2 && mo.variants[1].length == 3 && mo.variants[2].length == 4 && mo.debris);
+        // capitals (Nebula Moth + the 7 faction flagships): pieces 2, 4, 5 + debris (PASTE.txt Titan/Capital row)
+        boolean caps = true;
+        for (String k : new String[] {"moth", "cap_spartan", "cap_reaver", "cap_kretari", "cap_varn", "cap_ironclad", "cap_helion", "cap_warden"}) {
+            ModWreckData.Hull ch = ModWreckData.HULLS.get(k);
+            if (ch == null || ch.variants.length != 3 || ch.variants[0].length != 2 || ch.variants[1].length != 4 || ch.variants[2].length != 5 || !ch.debris) { caps = false; System.out.println("  capital " + k + " wrong"); }
+        }
+        is("capitals: pieces 2, 4, 5 + debris", caps);
 
         System.out.println(bad == 0 ? "VSCAR VALUES-OK" : "VSCAR FAILED " + bad);
     }
