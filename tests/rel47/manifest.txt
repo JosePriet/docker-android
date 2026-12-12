@@ -1,0 +1,15 @@
+sc-manifest=1
+seq=5002
+apk.version=v47
+apk.build=54
+apk.sha256=cc7bb2bac4c1944bc5c9aae2df76c518246774a5d034fe451bc99af5be12d556
+apk.size=73290365
+apk.url=https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/apks/space-corsair.apk
+patch=bbfd06ddc4b21f38feb4b72a7328e0e40fe428b971373e1afea8ac2dace956b9|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel47/patch-v46-v47.scp|a5af5efaea42af6167d00526fca0fff4eb75a013d6f0c812ef5c4bd8e017090d|7706548
+pack=0|1|art-1|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel/art-1.zip|4e297bc43097450d27b3df06d60071c764b993fd5fbe99ca388ac3fd2bfa5fb4|70482213|Wrecks and effects art|Arte de restos y efectos
+pack=0|1|wrecks-2|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel47/wrecks-2.zip|11272bc5c71f81c6a8ffa990a10d8fbef6a1283028ccb7448ec587ef67a5feb6|19949230|Flagship wrecks|Restos de buques insignia
+pack=54|1|wrecks-54-1|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel47/wrecks-54-1.zip|98f4502a1a9dfaa837cbc44096fb5802e36fc6775cfafb21cdff51440185db83|3721602|Albatros and Monolith wreck redraws|Restos redibujados del Albatros y el Monolith
+pack=0|1|art-2|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel47/art-2.zip|0afc0087969bcd0d6800de1e01c7273eeb5af2fbb32d93a7de0f20942b2c95a6|13833905|Ability art (armour, shift, wings)|Arte de habilidades (blindaje, cambio, alas)
+pack=0|1|stages-2|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel47/stages-2.zip|21060fb66ab43d10a1b64d5d10806c404f6ab2121fa233e2e098b31946da1552|51219152|Ship refit stage art (1/2)|Arte de etapas de mejora de naves (1/2)
+pack=0|1|stages-3|https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel47/stages-3.zip|3b8ccd2b3910f7aaf5c6dd0ae4c40e992b851e0565532755dba54f2812714c76|53345172|Ship refit stage art (2/2)|Arte de etapas de mejora de naves (2/2)
+revoked=stages-1
