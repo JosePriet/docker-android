@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 499736 Realtime: 499736
+
+** MEMINFO in pid 5251 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    32248    32180        0        0    34628    53872    47675     2136
+  Dalvik Heap    17779    17652        0        0    21672    19472     9736     9736
+ Dalvik Other     1351     1120        0        0     2332                           
+        Stack      720      720        0        0      736                           
+       Ashmem     6674     6500        0        0     7100                           
+    Other dev      124        0      124        0      332                           
+     .so mmap     4385      256      424        0    44352                           
+    .jar mmap     1513        0       72        0    22468                           
+    .apk mmap     1023        0        8        0    24720                           
+    .ttf mmap       52        0        0        0      264                           
+    .dex mmap     3150       12     3124        0     3276                           
+    .oat mmap     1051        0        0        0    16056                           
+    .art mmap     1662     1024        0        0    19964                           
+   Other mmap      407       36      132        0     2608                           
+      Unknown      431      412        0        0      856                           
+        TOTAL    72570    59912     3884        0    72570    73344    57411    11872
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    18676                          41636
+         Native Heap:    32180                          34628
+                Code:     3900                         111636

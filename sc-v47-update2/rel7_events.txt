@@ -1,0 +1,12 @@
+12-12 03:49:52.008 I/ModTest ( 2516): update manifest seq 2 apk v46/53 packs 2
+12-12 03:51:31.843 I/ModTest ( 3444): update manifest seq 5001 apk v46/53 packs 2
+12-12 03:52:21.968 I/ModTest ( 3444): update chain set art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5
+12-12 03:52:57.111 I/ModTest ( 3950): content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files)
+12-12 03:52:57.366 I/ModTest ( 3950): update manifest seq 5001 apk v46/53 packs 2
+12-12 03:53:25.651 I/ModTest ( 4170): content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files)
+12-12 03:53:26.104 I/ModTest ( 4170): update manifest seq 5002 apk v47/54 packs 6
+12-12 03:54:38.605 I/ModTest ( 4715): content crash guard: chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 off after 2 crashes
+12-12 03:54:39.634 I/ModTest ( 4715): update manifest seq 5002 apk v47/54 packs 6
+12-12 03:55:42.043 I/ModTest ( 4715): update chain set art-1:4e297bc43097450d,wrecks-2:11272bc5c71f81c6,wrecks-54-1:98f4502a1a9dfaa8,art-2:0afc0087969bcd0d,stages-2:21060fb66ab43d10,stages-3:3b8ccd2b3910f7aa
+12-12 03:56:17.117 I/ModTest ( 5251): content chain art-1:4e297bc43097450d,wrecks-2:11272bc5c71f81c6,wrecks-54-1:98f4502a1a9dfaa8,art-2:0afc0087969bcd0d,stages-2:21060fb66ab43d10,stages-3:3b8ccd2b3910f7aa (551 files)
+12-12 03:56:17.399 I/ModTest ( 5251): update manifest seq 5002 apk v47/54 packs 6
