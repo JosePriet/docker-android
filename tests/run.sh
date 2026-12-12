@@ -363,9 +363,9 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     files() { a shell "ls -laR /data/data/$PKG/app_content 2>/dev/null | grep -vE '^total|^$' | head -40" > $OUT/files_$1.txt 2>&1; log "EVIDENCE files $1: $(tr -s ' ' < $OUT/files_$1.txt | cut -d' ' -f5,9 | tr '\n' ' ' | cut -c1-700)"; }
     boot() { a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; for k in $(seq 1 10); do sleep 8; dump $1_$k; grep -q 'Update available' $OUT/last.xml && break; done; need $1; shot $1
       log "EVIDENCE $1 prompt: $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Update available|version|Download update|Later|art|Size|•' | tr '\n' ' ')"; }
-    waitdl() { for k in $(seq 1 40); do sleep 10; dump $1_$k; grep -qiE 'Restart the game now|refused|failed|damaged|space' $OUT/last.xml && break; done; shot $1
+    waitdl() { for k in $(seq 1 40); do sleep 10; dump $1_$k; grep -qiE 'Restart the game now|refused|failed|damaged|not enough' $OUT/last.xml && break; done; shot $1
       log "EVIDENCE $1 ($((k*10)) s): $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Restart|Content|refused|fail|space|damaged' | tr '\n' ' ')"; }
-    restart() { tap_text "^(Restart the game now|RESTART THE GAME NOW)" $1; sleep 30; [ -z "$(timeout 5 adb shell pidof $PKG)" ] && { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 25; }; need $1; }
+    restart() { tap_text "^(Restart the game now|RESTART THE GAME NOW)" $1 || { log "restart: force-stop + relaunch"; a shell am force-stop $PKG; sleep 3; }; sleep 30; [ -z "$(timeout 5 adb shell pidof $PKG)" ] && { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 25; }; need $1; }
     a shell "echo https://raw.githubusercontent.com/JosePriet/docker-android/emulator-tests/tests/rel46/ > $T/corsair_upd_url; chmod 644 $T/corsair_*"
     a shell appops set $PKG REQUEST_INSTALL_PACKAGES allow; sleep 3
     log "EVIDENCE start version: $(a shell dumpsys package $PKG | grep -E 'versionName|versionCode' | tr -s ' ' | tr '\n' ' ')"
