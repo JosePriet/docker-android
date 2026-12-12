@@ -1,9 +1,10 @@
-Space Corsair mod v46 (build 53, sc-mod-workspace 6df844ca). Install over v45; your save is kept. v45 players can also update inside the game (flight menu, Updates: a 2.2 MB patch). Both multiplayer players need v46 and the same downloaded packs.
+Space Corsair mod v47 (build 54, sc-mod-workspace c88513ed). Install over v46; your save is kept. v45 and v46 players can also update inside the game (flight menu, Updates: a 7.7-8.2 MB patch). Both multiplayer players need v47 and the same downloaded packs.
 
-After installing, the game offers two downloads (flight menu, Updates, or the prompt at start): ship refit-stage art (32 MB) and wrecks + effects art (70 MB). Without them ships show their first form and the plain effects; everything else works offline.
+After installing, the game offers the art downloads (flight menu, Updates, or the prompt at start). From v46 with its packs: about 142 MB (the refit-stage art is replaced in full). Fresh install: about 212 MB. Without them ships show their first form and the plain effects; everything else works offline.
 
-- New faction abilities: Reaver blood drain, SRS Resolute shield emitters, Spartan drone boats (Mantis feathers, Verdant wings), Helion cloak, Kre'tari dimension shift and Brood-Mother regeneration, Ironclad armour with sub-turrets.
-- Police: elite police and CCEF abilities (tether, dash, sirens), the CCEF elite hunt in sectors level 20+.
-- Visuals: per-weapon shot looks (muzzle, flight, impact), new explosions and impacts, a Visual quality option (Settings, Corsair mod options), hit marks by weapon type, hand-drawn wrecks for 38 hulls.
-- In-game updates can now also carry balance numbers, text and music; old downloads are cleaned up by themselves.
-- Many fixes from the code audits (multiplayer, saves, performance).
+- Hand-drawn wrecks for all 45 hulls, now including the 7 faction flagships; Albatros and Monolith wrecks redrawn (no straight cuts).
+- Redrawn refit-stage and hull art from the December art review; new Monolith stage 4/5 with burn aura; Helion and Warden titans, Kre'tari Carapace and Citadel as police/NPC hulls.
+- Ability art: Mantis feathers, Verdant wings, Ironclad armoured/stripped plating, Sentry stage 5, Kre'tari shifted hulls.
+- Shot looks: Shrapnel Flak bursts near enemies (same damage), NPC missile bodies, extra trails and impacts at Medium quality.
+- Engine glow for Hornet stage 4 and two Ironclad hulls.
+- Note: on v46, the new stage art makes the Monolith look different until you install v47.
