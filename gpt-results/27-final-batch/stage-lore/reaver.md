@@ -38,7 +38,7 @@
 | 4 | Hooked shoulders overhang the mounts and start to close off the flanks. The crew tests the shape for fights where targets turn to face the Raptor. | Hombros ganchudos sobresalen sobre los montajes y empiezan a cerrar los flancos. La tripulación prueba la forma contra objetivos que viran para encararla. |
 | 5 | Blood-red claws and black gaps frame a broadened hull. Pirates rebuild the shoulders and stern so the ship can survive return fire after a target turns inside its approach. | Garras rojo sangre y huecos negros enmarcan un casco ensanchado. Los piratas rehacen hombros y popa para resistir la respuesta de un blanco que vira hacia su trayectoria. |
 
-## Reaver Prototype
+## Pillager's Due
 | Stage | EN | ES |
 |---|---|---|
 | 0 | A rare raider hull carries paired rows of mounts beside a rusty open spine for quick work between raids. | Un casco pirata poco común lleva dos filas de montajes a los lados de una espina oxidada y abierta para repararlos entre incursiones. |
