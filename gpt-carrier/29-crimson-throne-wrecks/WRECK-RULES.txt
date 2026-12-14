@@ -1,0 +1,96 @@
+Ignore any other images or project files; use ONLY the files attached to this message.
+Reply with each image as its own PNG named <file key>.png, one image per reply (or commit them to the repo route the project uses). No ZIP, no manifest, no glow masks. Put any text in a plain table in your reply.
+
+You are making wreck art for the Space Corsair Android mod (owner decision 2026-11-30: every wreck variant hand-drawn). When a ship is destroyed, the game swaps it for one of your wreck variants. The owner wants EVE Online-style wrecks: burnt, broken hulls that show how the ship died, and different every time from a small set. A darkened copy of the ship cut in half is NOT acceptable (see example/wreck-look-now-vs-bake.png, middle).
+
+ONE IMAGE = ONE WHOLE VARIANT. Draw the broken ship with all its pieces on one canvas, the pieces pulled slightly apart so a clear, fully transparent gap of at least 12 px separates every piece. Claude cuts the pieces apart by those gaps and the game sends them drifting. Do NOT draw separate images per piece.
+
+Canvas and placement (what the game can load):
+- Same canvas size as the attached hull sprite (hulls/<art>.png), nose up, same scale and position: the pieces sit roughly where those parts of the ship were, just nudged apart by the gaps.
+- PNG, RGBA, transparent background. No text, background, shadow, glow, fire, smoke or sparks (the game adds its own).
+- Draw at your native size; Claude downscales once. Never upscale.
+- Exactly the number of pieces in the table. No small loose bits floating around (loose debris goes on the debris sheet). Each piece at least about 1/8 of the hull's length.
+
+Look (every variant):
+- Torn, jagged, irregular breaks (never straight, see NO STRAIGHT CUTS below), bent and peeled plating at the breaks, exposed girders, ribs and deck layers inside each break.
+- Scorched, desaturated paint; use the wreck_char texture for burnt areas. Soot gathered around breaks and holes.
+- Burn holes and missing plates you can see through to space on the bigger pieces.
+- RUST (owner 2026-11-30, after seeing the first Albatros set): the hull must look old and rusted, not freshly burnt. Rust streaks running down from seams, rivet lines and breaks; orange-brown corrosion patches on flat plates; flaking, peeling paint showing rusted metal beneath. Keep the faction colours readable under the rust and soot.
+- MORE DAMAGE (same owner note): clearly more battered than the first Albatros set on every variant: more dents and buckled plates, more missing panels, more scorch and burn holes, gouges and cracks across the whole hull, not only at the breaks. Piece counts stay as in the table.
+- All lights, windows and engine glow dead (dark).
+- The faction shape and silhouette must stay recognisable.
+- The three variants of a hull must break in clearly DIFFERENT places.
+
+NO STRAIGHT CUTS (owner rule 2026-12-01): nothing in space slices a ship neatly. No straight, linear or clean diagonal cut lines anywhere, in any variant, and no gaps that run as a straight band across the hull. Every break follows the structure: irregular, torn, crumpled. Think of capital ships dying in Halo cinematics and EVE Online wrecks: hulls that collapse into themselves, sections caved in, huge holes blown through, parts torn open but still hanging on to the ship by twisted girders and plating.
+
+Variants (the game picks the variant from what killed the ship):
+- v1 "gutted" (railgun / laser / lance kills): the hull mostly stays together (see the piece table) but has collapsed into itself: sections caved in and crumpled, the spine buckled, large holes burned or punched right through, long molten gouges, parts torn open but still attached by bent girders. No clean cut.
+- v2 "snapped" (general kills): the hull broke at its weakest points: irregular torn breaks (never straight), crumpled edges, pieces still partly hanging together, buckled plates, burn holes.
+- v3 "blown apart" (missile / artillery kills): ragged, many craters and blown-out plates, big holes, the most pieces.
+- Destroyer-size and the Mule: v1 is a HUSK instead: the whole hull in ONE piece, burned out, cracked and holed but not broken. v2 is snapped in 2. No v3.
+
+Debris sheet (battleships, titans, capital only): `wreck_<art>_debris.png` on the same canvas: 8 loose chunks of that hull's plating and machinery, one centred in each cell of a 4 x 2 grid.
+
+Names: `wreck_<art>_v1.png`, `wreck_<art>_v2.png`, `wreck_<art>_v3.png`, `wreck_<art>_debris.png`. <art> is the key in the first column, lowercase.
+
+Pieces per variant:
+| class | v1 | v2 | v3 | debris |
+|---|---|---|---|---|
+| Destroyer, Mule | husk, 1 piece | 2 | none | no |
+| Cruiser, Industrial, Battlecruiser | 1 | 2 | 3 | no |
+| Battleship | 2 | 3 | 4 | yes |
+| Titan, Capital | 2 | 4 | 5 | yes |
+(v1 has fewer pieces since 2026-12-01: the gutted hull hangs together.)
+
+| art key | ship | class | canvas px |
+|---|---|---|---|
+| bastion | Bastion | Destroyer | 1024 |
+| hornet | Hornet | Destroyer | 512 |
+| seraph | Seraph | Destroyer | 1024 |
+| aurora | Aurora | Destroyer | 512 |
+| raven | Raven | Destroyer | 512 |
+| bulldog | Bulldog | Destroyer | 1024 |
+| tidewarden | Tidewarden | Destroyer | 1024 |
+| cobalt | Cobalt | Destroyer | 512 |
+| mule | Mule | Industrial (husk) | 1024 |
+| albatros | Albatros | Cruiser | 1024 |
+| raptor | Raptor | Cruiser | 1024 |
+| sanctum | Sanctum | Cruiser | 1024 |
+| ironside | Ironside | Cruiser | 1024 |
+| mantis | Mantis | Cruiser | 1024 |
+| hydra | Hydra | Cruiser | 1024 |
+| cardinal | Cardinal | Cruiser | 1024 |
+| secret_warden | Wayfarer Prime | Cruiser | 1024 |
+| tortoise | Tortoise | Industrial | 1024 |
+| bulwark | Bulwark | Industrial | 1024 |
+| foundry | Foundry | Industrial | 1024 |
+| graywall | Graywall | Industrial | 1024 |
+| warlord | Warlord | Battlecruiser | 1024 |
+| verdant | Verdant | Battlecruiser | 1024 |
+| sovereign | Sovereign | Battlecruiser | 1024 |
+| sunlance | Sunlance | Battlecruiser | 1024 |
+| secret_spartan | SRS Resolute | Battlecruiser | 1024 |
+| secret_varn | Indemnity Crown | Battlecruiser | 1024 |
+| secret_helion | Far Meridian | Battlecruiser | 1024 |
+| monolith | Monolith | Battleship | 1024 |
+| tempest | Tempest | Battleship | 1024 |
+| imperator | Imperator | Battleship | 1024 |
+| wraith | Wraith | Battleship | 1024 |
+| bastille | Bastille | Battleship | 1024 |
+| secret_reaver | Pillager's Due | Battleship | 1024 |
+| secret_ironclad | Foundry Sentinel | Battleship | 1024 |
+| leviathan | Leviathan | Titan | 1024 |
+| crimson_throne | Crimson Throne | Titan | 1024 |
+| moth | Nebula Moth | Capital | 1024 |
+| cap_spartan | Spartan flagship | Capital | 1024 |
+| cap_reaver | Reaver flagship | Capital | 1024 |
+| cap_kretari | Kretari flagship | Capital | 1024 |
+| cap_varn | Varn flagship | Capital | 1024 |
+| cap_ironclad | Ironclad flagship | Capital | 1024 |
+| cap_helion | Helion flagship | Capital | 1024 |
+| cap_warden | Warden flagship | Capital | 1024 |
+(Flagship rows added 2026-12-01: they replace the old banded wreck_cap_<faction>_a/_b, which the owner marked REDO. Files: wreck_cap_<faction>_v1..v3 + _debris.)
+
+Totals: 9 hulls x 2 + 19 x 3 + 7 x 4 + 10 x 4 = 143 images (incl. the 7 flagships).
+
+Work one hull at a time (all its variants, then its debris sheet). Show the FIRST hull's v1-v3 and wait for the owner's approval of the look before continuing. Suggested first hull: albatros (cruiser), then monolith (battleship).
