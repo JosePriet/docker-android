@@ -100,7 +100,7 @@ def jf(vals):
 # hand-placed nozzle banks (x, y, width as fractions) where the scan merges separate nozzles into one block
 ENGINE_OVERRIDE = {
     'leviathan': [(-0.070, 0.470, 0.03), (-0.036, 0.470, 0.03), (-0.002, 0.470, 0.03), (0.032, 0.470, 0.03), (0.067, 0.470, 0.03)],
-    'crimson_throne': [(-0.070, 0.478, 0.04), (-0.026, 0.478, 0.04), (0.018, 0.478, 0.04), (0.066, 0.478, 0.04)],
+    'crimson_throne': [(-0.0776, 0.478, 0.04), (-0.0229, 0.478, 0.04), (0.0259, 0.478, 0.04), (0.0806, 0.478, 0.04)],   # v75 base
 }
 lines = []
 for art in ARTS:
