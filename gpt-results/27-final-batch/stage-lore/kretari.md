@@ -8,7 +8,7 @@
 | 4 | The shoulders fuse into a wide shell and stern tendrils curl around the yellow organs. The brood grows the shell around the vulnerable organs its older hulls lost in close fights. | Los hombros se funden en un caparazón ancho y los tentáculos de popa rodean los órganos amarillos. La prole protege así los órganos que perdía en combates a corta distancia. |
 | 5 | Overlapping bone ribs spread from the prow to the stern tendrils. The brood grows this continuous shell after prey ships learn to fire through the gaps around the Harbinger's organs. | Costillas de hueso superpuestas cubren desde la proa hasta los tentáculos de popa. La prole cultiva este caparazón continuo cuando sus presas aprenden a disparar entre las costillas. |
 
-## Kre'tari Prototype
+## Cradle of Echoes
 | Stage | EN | ES |
 |---|---|---|
 | 0 | The brood grows this rare hull around paired violet nodules sheltered by slender bone. Trailing tendrils leave room for the body to flex in close quarters. | La prole cultiva este casco poco común alrededor de nódulos violetas protegidos por huesos delgados. Los tentáculos de popa dejan espacio para que el cuerpo se flexione a corta distancia. |
