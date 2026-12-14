@@ -246,7 +246,8 @@ public final class ModVfx {
     static final float LOAD_FPS = 45.0f;   // under this for LOAD_WIN windows: pressure 1 (Large-only layers off)
     static final float OK_FPS = 50.0f;    // at or over this for OK_WIN windows: one pressure step back
     static final int LOAD_WIN = 2, OK_WIN = 3;
-    private static int pressure, loadN, okN;
+    static final int LARGE_HOLD = 45;      // frames (about 0.75 s) Large-only layers stay off after a frame past the soft line
+    private static int pressure, loadN, okN, largeHold;
     private static float lastScreens;
     private static boolean largeOff;
 
@@ -268,7 +269,9 @@ public final class ModVfx {
     /** ModLive.frame (game thread, first draw of the frame): closes the last frame's meter and opens this one's. */
     static void capFrame() {
         lastScreens = ModFx.addScreens();
-        largeOff = pressure >= 1 || lastScreens > SOFT_SCREENS;
+        if (lastScreens > SOFT_SCREENS) largeHold = LARGE_HOLD;   // held, so the layers do not flicker frame to frame
+        else if (largeHold > 0) largeHold--;
+        largeOff = pressure >= 1 || largeHold > 0;
         if (pressure >= 2) ModFx.capFrame(CAP_LOADED, SOFT_LOADED);
         else ModFx.capFrame(CAP_SCREENS, SOFT_SCREENS);
     }

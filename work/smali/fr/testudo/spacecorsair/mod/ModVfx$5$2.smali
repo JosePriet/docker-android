@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 331
+    .line 334
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$2;->this$0:Lfr/testudo/spacecorsair/mod/ModVfx$5;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,6 +40,6 @@
     .registers 3
 
     .prologue
-    .line 332
+    .line 335
     return-void
 .end method

@@ -356,7 +356,7 @@ public final class ModCaps {
     public static void drawUnder(PlayerShip ps) {
         ModLive.frame();
         if (ModFx.budget < 420) ModFx.budget = 420;   // map mode has no GameThread.doPhysic frame start
-        if (ObjectRegistry.INSTANCE.game.mapMode) ModFx.addArea = 0;   // FX batch 0: same for the additive cap meter
+        if (++ModLive.underDraws > 1) ModFx.addArea = 0;   // FX batch 0: no frame start (map, pause): new meter per draw
         if (ps.shipSpec == null || ps.removed || ObjectRegistry.INSTANCE.game.mapMode) return;
         Profile p = profile(ps);
         float sz = size(ps);

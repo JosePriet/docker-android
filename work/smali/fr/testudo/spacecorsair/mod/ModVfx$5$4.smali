@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 338
+    .line 341
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->this$0:Lfr/testudo/spacecorsair/mod/ModVfx$5;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
@@ -53,7 +53,7 @@
     .registers 5
 
     .prologue
-    .line 339
+    .line 342
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5$4;->val$once:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
