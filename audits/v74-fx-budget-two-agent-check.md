@@ -1,0 +1,4 @@
+# v74 FX batch 0 two-agent check (2026-12-14)
+Verifier (Sonnet, static read of 69d985b7): no hard bugs; cosmetic flag always restored (try/finally), no NPE path. Findings: (1) meter could accumulate on frames without frameStart (pause) -> FIXED 56b17161 (ModLive.underDraws, reset on a second player draw); (2) Large-only layers could flicker frame to frame -> FIXED (LARGE_HOLD 45 frames); (3) CCEF/Elite warp-in particles droppable past the cap -> kept, documented; (4)/(5) new Low/Medium cost -> intended (pick B).
+Cross-check (Sonnet, 56b17161): fixes (1) and (2) correct; drawUnder has one caller per player draw (no co-op/drone double call), frameStart one caller; no mid-frame reset path. No problems.
+check.sh 54 PASS after fixes; APK sha256 4811ec0944a828d3170d8d221a57056eb582d6fd0bd08dbbe72d2da0ed0cbca2.
