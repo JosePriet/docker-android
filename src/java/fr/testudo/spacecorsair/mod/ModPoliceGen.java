@@ -33,7 +33,10 @@ public final class ModPoliceGen {
     /** Police fly the top refit stage of these hulls (genpolice42.STAGE5). */
     static final String[] STAGE5 = {"bastion", "mantis", "verdant", "monolith", "leviathan", "hornet"};
     static final String[] COMPS = {"_glow_l", "_veins", "_anim_01", "_anim_02", "_anim_03", "_anim_04", "_anim_05", "_anim_06",
-        "_anim_07", "_anim_08", "_glow_e"};
+        "_anim_07", "_anim_08", "_glow_e",
+        // v73 Crucible stern vents (ModVents): louvre frames, fire through the gaps, bloom
+        "_vent_01", "_vent_02", "_vent_03", "_vent_04", "_vent_05", "_vent_06",
+        "_ventfire_01", "_ventfire_02", "_ventfire_03", "_ventfire_04", "_ventfire_05", "_ventfire_06", "_ventglow"};
     public static final int MAGENTA = 0xFFFF00FF;   // wreck delta: hole in the hull
 
     // ------------------------------------------------------------------ names
@@ -138,7 +141,35 @@ public final class ModPoliceGen {
         if (c.length() == 0) return accent(f, im, hull(im, council), s[0]);
         if ("_glow_l".equals(c)) return glow(im, true, council);
         if ("_glow_e".equals(c)) return council ? null : glow(im, false, false);
+        if (c.startsWith("_ventfire_") || "_ventglow".equals(c)) return glow(im, false, false);   // v73: police-blue fire
+        if (c.startsWith("_vent_")) return ventLouvres(f, im, ld.load(src), s[0]);
         return council ? accent(KRETARI, im, im, s[0]) : hull(im, false);   // _veins, _anim_0N
+    }
+
+    /**
+     * v73: a police louvre frame. The frame is laid over the hull and the whole picture goes through the same livery as
+     * the police hull (so the louvres match it), then only the frame's own pixels are kept.
+     */
+    static Img ventLouvres(int f, Img frame, Img hullIm, String art) {
+        if (hullIm == null || hullIm.w != frame.w || hullIm.h != frame.h) return null;
+        int n = frame.px.length;
+        int[] c = new int[n];
+        for (int i = 0; i < n; i++) {
+            int a = frame.px[i] >>> 24;
+            c[i] = a == 0 ? hullIm.px[i] : a == 255 ? frame.px[i] : blend(hullIm.px[i], frame.px[i], a);
+        }
+        Img comp = new Img(frame.w, frame.h, c, false);
+        Img pol = accent(f, comp, hull(comp, false), art);
+        int[] o = new int[n];
+        for (int i = 0; i < n; i++) o[i] = (frame.px[i] & 0xFF000000) | (pol.px[i] & 0x00FFFFFF);
+        return new Img(frame.w, frame.h, o, false);
+    }
+
+    private static int blend(int under, int over, int a) {
+        int r = (((over >> 16) & 255) * a + ((under >> 16) & 255) * (255 - a)) / 255;
+        int g = (((over >> 8) & 255) * a + ((under >> 8) & 255) * (255 - a)) / 255;
+        int b = ((over & 255) * a + (under & 255) * (255 - a)) / 255;
+        return (under & 0xFF000000) | (r << 16) | (g << 8) | b;
     }
 
     // ------------------------------------------------------------------ wreck delta

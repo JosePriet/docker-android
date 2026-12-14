@@ -437,6 +437,7 @@ public final class ModLive {
         if (enemy) { lr = 1.0f; lg = 0.8f; lb = 0.75f; }
         if (!enemy && e.isPlayer) la *= ModLevDoom.lightMul();   // v38: Leviathan doomsday power-down / reboot
         ModFx.sprR(nm[0], x, y, w, w, sp, lr, lg, lb, la, true);
+        if (ModVents.has(art)) ModVents.draw(e, art, x, y, w, sp, thrust, enemy, rel, t, ph);   // v73: Crucible stern vents
         // engines follow thrust; enemies burn red-shifted
         float ea = 0.18f + 0.82f * Math.max(0, Math.min(1, thrust));
         if (fire) ea = Math.min(1.0f, ea + 0.25f);
