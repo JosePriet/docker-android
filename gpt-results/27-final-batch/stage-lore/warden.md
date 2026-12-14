@@ -8,7 +8,7 @@
 | 4 | Smooth swept plates bridge the wing seams and leave recessed slots at the roots. The layout prepares the wings for longer pursuits away from the patrol lanes. | Placas lisas unen las alas en flecha y dejan ranuras empotradas en su raíz. La disposición prepara las alas para persecuciones más largas lejos de las rutas de patrulla. |
 | 5 | Layered wing blades sweep back around the blue channels. Warden yards adopt this shape after long pursuits expose the Kite's outer wing panels to repeated crossing fire. | Hojas de blindaje en flecha rodean los canales azules. Los astilleros Warden adoptan esta forma tras perder paneles de ala bajo fuego cruzado en persecuciones largas. |
 
-## Warden Prototype
+## Wayfarer Prime
 | Stage | EN | ES |
 |---|---|---|
 | 0 | This rare patrol prototype puts its round mounts along a narrow spine for coverage on both sides of a Warden cordon. | Este prototipo de patrulla alinea sus montajes circulares a lo largo de una espina estrecha para cubrir ambos lados de un cordón Warden. |
