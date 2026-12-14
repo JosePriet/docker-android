@@ -1,0 +1,27 @@
+Use ONLY the 4 attached images and the attached lore file (spartan_lore_and_roles.md). Each image shows one Spartan Republic ship left to right: base (refit 0), stage 1 (refit 1-2), stage 2 (3-4), stage 3 (5-6), stage 4 (7-8), stage 5 (9-10).
+
+Task: write the in-game info text for EVERY stage of these 4 ships (Mantis, Verdant, Leviathan, Bastion), in English and Spanish. Each text explains what changed on the hull at that stage and WHY: the in-world reason that led the Republic to make that refit. This is text only; do not make images.
+
+Rules:
+- Stage 5 changes each ship's whole silhouette. Its text must give a clear, believable lore reason for a redesign that big (for example a doctrine change, lessons from a named kind of battle, a new shield or drive technology entering service). Stage 4 should foreshadow it.
+- Stay consistent with the lore file: Republic doctrine is shield-first defence of civilians and lanes, formation discipline, restraint. Spartan propulsion = field-drive vents (flat blue slots), introduced at stage 1 when the old rocket nozzles were retired. Do not invent new factions or named characters.
+- Describe only what can be seen in the images. Do not promise stats or numbers.
+- Length: 1-2 sentences, at most 220 characters per text, per language.
+- Same tone as an in-game ship description: short, factual, military.
+
+What is visible (from Claude's measurements; use it with the images):
+- Mantis (strike cruiser, fast response): gradual. Stages add gold blade armour and blue cells step by step; stage 5 is a denser, more compact blade-armoured form.
+- Verdant (line battlecruiser, missile warfare): stages 1-4 keep the winged layout with tall wingtip pods and add bolted gold armour, shield rings around the 3 turret pads and armoured missile bays. Stage 5 is a full redesign: dark graphite, swept bronze blade armour, wingtip pods merged into the hull, turret pads moved.
+- Leviathan (titan, fleet command/siege): stages 1-2 add trim, vents and armour plates; stage 3 adds shield housings and starts a heavy ring around the pods; stages 4-5 become a broad armoured hull with a closed shield-ring cage and 3 large vent blocks.
+- Bastion (destroyer, shield lane-holder, 1 turret until stage 4): stages 1-3 keep the wide stepped hull, adding vents, bolted plates, then a shield ring around the turret, shoulder shield emitters and short crest horns. Stage 4 is a new slim, streamlined hull with TWO turrets; stage 5 completes it with full gold armour and 4 crest horns.
+
+Output format, one block per ship, nothing else:
+## <Ship>
+| Stage | EN | ES |
+|---|---|---|
+| 0 | ... | ... |
+| 1 | ... | ... |
+| 2 | ... | ... |
+| 3 | ... | ... |
+| 4 | ... | ... |
+| 5 | ... | ... |

@@ -1,0 +1,8 @@
+Ignore any other images or project files; use ONLY the attached image.
+Attached: verdant_stage5_for_gpt.png (approved Verdant stage 5).
+
+Make image 2 of 2: the LEFT part only (viewer's left) of the two rear outer blade wings, nothing else.
+- Same canvas size, same position, same scale, same lighting: it must line up pixel for pixel with the attached image when laid over the hull.
+- Include: the whole left rear outer blade wing, from beside the left side pad down to its stern tips; nothing of the central hull.
+- The inner edge, which touched the hull, gets a finished armoured edge (gold trim, navy edge panel), because it shows when the part opens.
+- Everything else transparent. Real transparent background (alpha channel), no fringe, no text, no shadow, no glow halo. Reply with one PNG named verdant_stage5_wingL.png.

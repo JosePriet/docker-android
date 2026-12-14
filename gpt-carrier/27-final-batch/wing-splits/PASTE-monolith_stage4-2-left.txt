@@ -1,0 +1,8 @@
+Ignore any other images or project files; use ONLY the attached image.
+Attached: monolith_stage4_for_gpt.png (approved Monolith stage 4).
+
+Make image 2 of 2: the LEFT part only (viewer's left) of the two side wing sections, nothing else.
+- Same canvas size, same position, same scale, same lighting: it must line up pixel for pixel with the attached image when laid over the hull.
+- Include: the whole left outer wing section, from its side turret pad ring at the shoulder down to its gold wing tip; no tail feathers.
+- The inner edge, which touched the hull, gets a finished armoured edge (gold trim, navy edge panel), because it shows when the part opens.
+- Everything else transparent. Real transparent background (alpha channel), no fringe, no text, no shadow, no glow halo. Reply with one PNG named monolith_stage4_wingL.png.
