@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 108
+    .line 112
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,12 +34,12 @@
     .registers 5
 
     .prologue
-    .line 110
+    .line 114
     const v0, 0x5c100
 
     sub-int v0, p2, v0
 
-    .line 111
+    .line 115
     if-ltz v0, :cond_d
 
     const/4 v1, 0x2
@@ -48,7 +48,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModVfx;->setQuality(I)V
 
-    .line 112
+    .line 116
     :cond_d
     return-void
 .end method

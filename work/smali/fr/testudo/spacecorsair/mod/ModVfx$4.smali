@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 136
+    .line 140
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 3
 
     .prologue
-    .line 137
+    .line 141
     invoke-static {p2}, Lfr/testudo/spacecorsair/mod/ModVfx;->setTimeFx(Z)V
 
     return-void

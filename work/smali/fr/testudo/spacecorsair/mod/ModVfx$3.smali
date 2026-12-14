@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 128
+    .line 132
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 3
 
     .prologue
-    .line 129
+    .line 133
     invoke-static {p2}, Lfr/testudo/spacecorsair/mod/ModSkill;->setCutIns(Z)V
 
     return-void

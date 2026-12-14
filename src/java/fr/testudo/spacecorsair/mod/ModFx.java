@@ -222,6 +222,7 @@ public final class ModFx {
         flatNext = false;
         int bl = blendNext;
         blendNext = 0;
+        glowNext = false;
         if (t == null || a <= 0.01f || budget <= 0) return;
         budget--;
         Sprite s = RING[ringPos];
@@ -282,13 +283,78 @@ public final class ModFx {
         if (t == null) t = ModArt.ready(tex);   // v59 visual: on-demand art (Gemini fx_*) once it is on the GPU, else skipped
         if (t == null) return null;
         budget--;
+        glowNext = "fx_glow".equals(tex);
         Sprite s = RING[ringPos];
         ringPos = (ringPos + 1) % RING.length;
         s.myTexture = t;
         return s;
     }
 
+    // ------------------------------------------------------------------ FX batch 0: additive glow cap (owner pick 13 B)
+    // Every additive sprite queued through here adds its on-screen area to addArea (world units^2). Sprites queued while
+    // `cosmetic` is set (particles, timed flipbooks, ModVfx halos and ribbons) are dropped once the frame is past the cap;
+    // soft glows (fx_glow) go first, past softCap. Everything else (shots, shields, hull lights) is counted, never dropped.
+    static float addArea, addCap = Float.MAX_VALUE, addSoft = Float.MAX_VALUE;
+    static float viewCx, viewCy, viewHw = 1e9f, viewHh = 1e9f, viewArea = 0;
+    static boolean cosmetic;
+    private static boolean glowNext;
+    static int capDrops, softDrops;
+
+    /** ModLive.frame: new frame. capScreens / softScreens in whole-screen areas. */
+    static void capFrame(float capScreens, float softScreens) {
+        addArea = 0;
+        try {
+            fr.testudo.spacecorsair.engine.Vector2 c = ObjectRegistry.INSTANCE.camera.centerPosition;
+            viewHw = ModView.halfW();
+            viewHh = ModView.halfH();
+            if (c == null || viewHw >= 1e8f || viewHh >= 1e8f) { addCap = addSoft = Float.MAX_VALUE; viewArea = 0; return; }
+            viewCx = c.x;
+            viewCy = c.y;
+            viewArea = 4 * viewHw * viewHh;
+            addCap = viewArea * capScreens;
+            addSoft = viewArea * softScreens;
+        } catch (Throwable t) {
+            addCap = addSoft = Float.MAX_VALUE;
+            viewArea = 0;
+        }
+    }
+
+    /** Screen-area share of the frame's additive layers so far (0 when the view is unknown). */
+    static float addScreens() {
+        return viewArea > 0 ? addArea / viewArea : 0;
+    }
+
+    /** On-screen area of an additive sprite: its bounding square clipped to the view (rotation ignored: an upper bound). */
+    static float visibleArea(float x, float y, float w, float h, boolean rel) {
+        if (viewArea <= 0) return 0;
+        float half = Math.max(Math.abs(w), Math.abs(h)) * 0.5f;
+        float cx = rel ? 0 : viewCx, cy = rel ? 0 : viewCy;
+        float ox = Math.min(x + half, cx + viewHw) - Math.max(x - half, cx - viewHw);
+        float oy = Math.min(y + half, cy + viewHh) - Math.max(y - half, cy - viewHh);
+        if (ox <= 0 || oy <= 0) return 0;
+        return Math.min(ox * oy, Math.abs(w * h));
+    }
+
+    static final int DRAW = 0, CAP_DROP = 1, SOFT_DROP = 2;
+
+    /** Cap rule for one additive sprite: only cosmetic layers are ever dropped; soft glows go first. */
+    static int capVerdict(float area, float cost, float cap, float soft, boolean cosmetic, boolean glow) {
+        if (!cosmetic || cost <= 0) return DRAW;
+        if (area + cost > cap) return CAP_DROP;
+        if (glow && area + cost > soft) return SOFT_DROP;
+        return DRAW;
+    }
+
     private static void queue(Sprite s, float x, float y, float w, float h, float rot, float r, float g, float b, float a, boolean add) {
+        boolean glow = glowNext;
+        glowNext = false;
+        if (add) {
+            float cost = visibleArea(x, y, w, h, relative);
+            int v = capVerdict(addArea, cost, addCap, addSoft, cosmetic, glow);
+            if (v == CAP_DROP) { capDrops++; return; }
+            if (v == SOFT_DROP) { softDrops++; return; }
+            addArea += cost;
+        }
         s.w = w;
         s.h = h;
         s.additive = add;
@@ -456,6 +522,16 @@ public final class ModFx {
     /** Queue the particles of one layer (over = drawn after the player ship). */
     public static void drawParticles(boolean over) {
         if (!over) ObjectRegistry.INSTANCE.renderQueue.addToWaitingQueue(pumpAt, false, PUMP, 0.0f);
+        boolean was = cosmetic;
+        cosmetic = true;   // batch 0: particles and flipbook booms are the first layers the additive cap drops
+        try {
+            drawParticlesNow(over);
+        } finally {
+            cosmetic = was;
+        }
+    }
+
+    private static void drawParticlesNow(boolean over) {
         if (over) {
             for (int i = 0; i < booms; i++) {
                 float t = bage[i] / bdur[i];

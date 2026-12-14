@@ -50,10 +50,12 @@ public final class ModLive {
         ModFx.budget = 1000;
         nowMs = System.currentTimeMillis();
         ModV34.incomeTick(nowMs);   // v37: real income for the death-fee cap
+        ModVfx.capFrame();   // FX batch 0: additive glow cap for this frame
         try {
             ModVfx.tick(nowMs);   // visual upgrade: delayed secondary blasts
             ModNebula.draw();     // v59 item 9: parallax nebula, under every ship
-            drawFx();
+            ModFx.cosmetic = true;   // batch 0: timed flipbooks may be dropped by the additive cap
+            try { drawFx(); } finally { ModFx.cosmetic = false; }
             ModScars.frame();   // damage states: per-frame mark budget, persistent debris
         } catch (Throwable t) {
             // effects never break the frame
