@@ -60,7 +60,7 @@ public final class ModFactionFx {
         float hx, hy;          // last hit, ship-local
         float dx, dy;          // drain source, world
         float life = -1, shield = -1, thrust;
-        boolean shifted, veiled;
+        boolean shifted, veiled, seen;   // seen: edges were read once (a ship first seen shifted does not shed)
         int facetA, facetB;
         long facetAt = -99999;
     }
@@ -100,46 +100,64 @@ public final class ModFactionFx {
 
     // ================================================================== events
     /** ModLive.hit (any ship hit by a projectile). */
+    private static final Vector2 hv = new Vector2();   // hit() only (game thread), apart from the draw temporaries
+
     static void hit(Element t, Projectile p) {
-        if (t == null || p == null || p.position == null || t.position == null) return;
-        S s = ST.get(t);
-        if (s == null) return;   // only ships drawn at least once
-        s.hitAt = now();
-        tv.set(p.position.x - t.position.x, p.position.y - t.position.y).applyRotatation(-Math.toRadians(t.spin));
-        s.hx = tv.x;
-        s.hy = tv.y;
+        try {
+            if (t == null || p == null || p.position == null || t.position == null) return;
+            S s = ST.get(t);
+            if (s == null) return;   // only ships drawn at least once
+            s.hitAt = now();
+            hv.set(p.position.x - t.position.x, p.position.y - t.position.y).applyRotatation(-Math.toRadians(t.spin));
+            s.hx = hv.x;
+            s.hy = hv.y;
+        } catch (Throwable th) {
+            // cosmetic: combat goes on
+        }
     }
 
     /** ModLive.fired: the ship just fired. */
     static void fired(Element e) {
-        S s = e == null ? null : ST.get(e);
-        if (s != null) s.firedAt = now();
+        try {
+            S s = e == null ? null : ST.get(e);
+            if (s != null) s.firedAt = now();
+        } catch (Throwable t) {
+            // cosmetic
+        }
     }
 
     /** ModReaver.steal (visual path): r drained a target at (hx, hy). */
     static void drain(Element r, float hx, float hy) {
-        S s = r == null ? null : ST.get(r);
-        if (s == null) return;
-        s.drainAt = now();
-        s.dx = hx;
-        s.dy = hy;
+        try {
+            S s = r == null ? null : ST.get(r);
+            if (s == null) return;
+            s.drainAt = now();
+            s.dx = hx;
+            s.dy = hy;
+        } catch (Throwable t) {
+            // cosmetic
+        }
     }
 
     // ================================================================== drawing
     /** ModLive.living, after the hull layers (every hull, player included): the faction signature. */
     static void over(Element e, Drawable d, String art, float w, float thrust) {
-        if (e == null || d == null || w <= 0 || ModVfx.quality() == ModVfx.LOW || ObjectRegistry.INSTANCE.game.mapMode) return;
+        if (e == null || d == null || w <= 0) return;
         boolean was = ModFx.cosmetic;
-        ModFx.cosmetic = true;
         try {
+            if (ModVfx.quality() == ModVfx.LOW || ObjectRegistry.INSTANCE.game.mapMode) return;
+            ModFx.cosmetic = true;
             long t = now();
             S s = st(e);
+            int old = s.fac;
             int f = faction(e, s, t);
+            if (old >= 0 && f != old) { S n = new S(); n.fac = f; n.facAt = s.facAt; ST.put(e, n); s = n; }   // pooled respawn: fresh state
             float hp = e.maxLife > 0 ? Math.max(0, Math.min(1, e.life / e.maxLife)) : 1;
-            if (s.life >= 0 && e.life > s.life + e.maxLife * 0.0005f && t - s.healAt > 1500) s.healAt = t;
+            // a wound that regrows: life rising within 20 s of a hit (not passive regen at full health); one knit per 4 s
+            if (s.life >= 0 && e.life > s.life && hp < 0.98f && t - s.hitAt < 20000 && t - s.healAt > 4000) s.healAt = t;
             s.life = e.life;
             s.thrust = s.thrust * 0.9f + thrust * 0.1f;
-            String gl = art == null ? null : art + "_glow_l";
+            String gl = art == null || f == NONE || f == POLICE || f == CCEF || f == WARDEN || f == IRONCLAD || f == VARN ? null : glow(art);
             switch (f) {
                 case SPARTAN: spartan(e, d, s, w, gl, t); break;
                 case REAVER: reaver(e, s, w, gl, t, hp); break;
@@ -151,11 +169,20 @@ public final class ModFactionFx {
                 case VARN: varn(e, s, w, t); break;
                 default: break;
             }
+            if (f == KRETARI || f == HELION) s.seen = true;
         } catch (Throwable th) {
             // cosmetic
         } finally {
             ModFx.cosmetic = was;
         }
+    }
+
+    private static final java.util.HashMap<String, String> GLOW = new java.util.HashMap<String, String>();
+
+    private static String glow(String art) {
+        String g = GLOW.get(art);
+        if (g == null) { g = art + "_glow_l"; GLOW.put(art, g); }
+        return g;
     }
 
     /** A horizontal band [c - hb/2, c + hb/2] (0 = nose, 1 = stern) of a hull-sized layer, additive. */
@@ -288,7 +315,7 @@ public final class ModFactionFx {
         }
         // B: phase shed as the ship shifts
         boolean sh = ModDimension.shifted(e);
-        if (sh && !s.shifted) s.shiftAt = t;
+        if (sh && !s.shifted && s.life >= 0 && s.seen) s.shiftAt = t;
         s.shifted = sh;
         long sa = t - s.shiftAt;
         Texture tx = d.myTexture;
@@ -316,7 +343,7 @@ public final class ModFactionFx {
         }
         if (!large(e)) return;
         boolean v = ModHelion.veiledAny(e);   // B: veil break
-        if (!v && s.veiled) s.unveilAt = t;
+        if (!v && s.veiled && s.seen) s.unveilAt = t;
         s.veiled = v;
         long ua = t - s.unveilAt;
         if (ua >= 0 && ua < 450) {
@@ -432,6 +459,7 @@ public final class ModFactionFx {
     private static void varn(Element e, S s, float w, long t) {
         if (!large(e) || t < s.nextPull) return;
         s.nextPull = t + 160;
+        if (ObjectRegistry.INSTANCE.game.currentLevel == null || ObjectRegistry.INSTANCE.game.currentLevel.elements == null) return;
         java.util.List<Element> els = ObjectRegistry.INSTANCE.game.currentLevel.elements;
         float r2 = (w * PULL_RANGE) * (w * PULL_RANGE);
         ModFx.local(e.position, e.spin, 0, -w * 0.42f, tv2);   // the maw at the bow

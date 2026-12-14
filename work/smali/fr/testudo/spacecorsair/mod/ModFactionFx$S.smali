@@ -49,6 +49,8 @@
 
 .field nextPull:J
 
+.field seen:Z
+
 .field shield:F
 
 .field shiftAt:J
