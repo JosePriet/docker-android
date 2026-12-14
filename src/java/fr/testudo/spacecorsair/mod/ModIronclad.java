@@ -926,6 +926,13 @@ public final class ModIronclad {
         }
     }
 
+    /** FX batch 2 (read only): armour share left, 1 = full; player only when it flies an Ironclad, -1 = no armour tracked. */
+    static float armourFrac(Element e) {
+        if (e instanceof PlayerShip) return e == ObjectRegistry.INSTANCE.playerShip && "ironclad".equals(ModShips.factionKey((PlayerShip) e)) ? P.frac : -1;
+        Arm a = e == null ? null : NPC.get(e);
+        return a == null ? -1 : a.frac;
+    }
+
     /** ModWreck.onDestroyed: an NPC's armour state goes with it (pooled ships come back with full armour). */
     static void died(Element e) {
         try {

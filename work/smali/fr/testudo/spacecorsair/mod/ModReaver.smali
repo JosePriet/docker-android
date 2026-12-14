@@ -4751,7 +4751,7 @@
 
     iget-boolean v0, p1, Lfr/testudo/spacecorsair/mod/ModReaver$St;->npc:Z
 
-    if-eqz v0, :cond_64
+    if-eqz v0, :cond_67
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModReaver;->enemyMult()F
 
@@ -4843,9 +4843,11 @@
 
     invoke-static {p0, p1, p3, p4}, Lfr/testudo/spacecorsair/mod/ModReaver;->mist(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/mod/ModReaver$St;FF)V
 
+    invoke-static {p0, p3, p4}, Lfr/testudo/spacecorsair/mod/ModFactionFx;->drain(Lfr/testudo/spacecorsair/business/Element;FF)V
+
     goto :goto_f
 
-    :cond_64
+    :cond_67
     move v0, v1
 
     .line 267

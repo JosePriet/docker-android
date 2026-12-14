@@ -293,6 +293,13 @@ public final class ModHelion {
         return false;
     }
 
+    /** FX batch 2 (read only): this ship's veil / cloak is up (player any kind, NPC small or big). */
+    static boolean veiledAny(Element e) {
+        if (e instanceof PlayerShip) return e == ObjectRegistry.INSTANCE.playerShip && ME.kind != NONE && ME.veiled;
+        N n = e == null ? null : NPC.get(e);
+        return n != null && n.veiled;
+    }
+
     private static boolean veiledShip(Element e) {
         if (e instanceof PlayerShip) return e == ObjectRegistry.INSTANCE.playerShip && ME.kind == SMALL && ME.veiled;
         N n = NPC.get(e);
