@@ -38,7 +38,7 @@
 | 4 | Cyan strips extend beneath broad new wing plates. The plates provide the bracing needed to carry larger blue cells beside the spine. | Franjas cian se extienden bajo nuevas placas anchas de ala. El blindaje proporciona los apoyos para montar celdas azules mayores junto a la espina. |
 | 5 | Tall blue cells and gilded rails rise on either side of the central deck. The faithful rebuild the wing roots around the cells after their smaller housings cannot contain them. | Celdas azules altas y rieles dorados flanquean la cubierta central. Los fieles rehacen la raíz de las alas cuando las carcasas pequeñas dejan de contener las celdas. |
 
-## Helion Prototype
+## Far Meridian
 | Stage | EN | ES |
 |---|---|---|
 | 0 | Gold hoops encircle this rare hull and its central seal. The faithful leave the gaps open to watch the light move between the hoops. | Aros dorados rodean este casco poco común y su sello central. Los fieles dejan los huecos abiertos para observar cómo se desplaza la luz entre los aros. |
