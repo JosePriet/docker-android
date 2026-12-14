@@ -396,6 +396,7 @@ public final class ModLive {
             ModFx.relative = false;
         }
         damage(e, art, w, thrust);
+        ModShipFx.over(e, w, nowMs != 0 ? nowMs : System.currentTimeMillis(), st(e)[4]);   // FX batch 1 #3: fault light, hot barrels
     }
 
     /** Derived asset names per art (built once; the draw path runs for every visible hull every frame). */
@@ -441,6 +442,8 @@ public final class ModLive {
         float lr = 1, lg = 1, lb = 1;
         if (enemy) { lr = 1.0f; lg = 0.8f; lb = 0.75f; }
         if (!enemy && e.isPlayer) la *= ModLevDoom.lightMul();   // v38: Leviathan doomsday power-down / reboot
+        float[] em = alien ? null : ModShipFx.emergency(hp, t, ph);   // FX batch 1 #3: red emergency lighting under 25%
+        if (em != null) { lr = em[0]; lg = em[1]; lb = em[2]; la = Math.min(la, em[3]); }
         ModFx.sprR(nm[0], x, y, w, w, sp, lr, lg, lb, la, true);
         if (ModVents.has(art)) ModVents.draw(e, art, x, y, w, sp, thrust, enemy, rel, t, ph);   // v73: Crucible stern vents
         // engines follow thrust; enemies burn red-shifted
@@ -487,7 +490,8 @@ public final class ModLive {
         // manoeuvring thrusters: puffs at the bow when turning hard
         float dl = normDelta(sp - s[3]);
         s[3] = sp;
-        if (!alien && Math.abs(dl) > 1.2f && Math.random() < 0.35) {
+        if (!alien && ModShipFx.steers(e)) ModShipFx.steer(e, w, dl);   // FX batch 1 #2: thin steering trails on cruiser+ hulls
+        else if (!alien && Math.abs(dl) > 1.2f && Math.random() < 0.35) {
             float side = dl >= 0 ? 1 : -1;
             ModFx.local(e.position, sp, side * w * 0.22f, -w * 0.3f, tmp);
             fx("fx_vent_sheet", 4, 16, tmp.x, tmp.y, w * 0.12f, 380, 0.75f, 0.85f, 1.0f, true);
@@ -645,10 +649,11 @@ public final class ModLive {
                 ModLevFx.hit(ps, out);   // v43a-3: Leviathan war drum speeds up under fire
                 if (ps.shield != null && ps.shield.currentValue > 0) {
                     float deg = Element.normalizeSpin(((float) Math.toDegrees(ps.position.getAngularWithInRad(p.position))) % 360.0f + 90.0f);
-                    ModShield.impact(deg);
+                    ModShield.impact(deg, ps.shield.capacity > 0 ? out / ps.shield.capacity : 0);
                     ModMonolith.hit(ps, p.position, out);   // v38: Monolith s4/s5 aura reacts to the hit
                 }
             } else if (p != null && dmg > 0) {
+                ModShipFx.npcHit(target, p.position, dmg);   // FX batch 1 #1: big NPC shield ripple at the impact point
                 Drawable d = target.getDrawableObject();
                 if (d != null && alienArt(ModArt.artOf(d.myTexture)) && Math.random() < 0.6) {
                     fx("fx_ichor_sheet", 4, 16, p.position.x, p.position.y, Math.max(60, sizeOf(d) * 0.18f), 520, 0.6f, 0.3f, 1.0f, true);

@@ -169,7 +169,7 @@ public final class ModShield {
             testWas = f;
         }
         float cur = s.currentValue;
-        if (last > 0 && cur <= 0) fizzleAt = System.currentTimeMillis();
+        if (last > 0 && cur <= 0) { fizzleAt = System.currentTimeMillis(); java.util.Arrays.fill(shardDone, false); }
         regen = cur > last + 1e-4f;
         if (last > 0 && cur <= 0 && rebootLeft <= 0) {
             if (used < allowed(ps)) {
@@ -214,7 +214,15 @@ public final class ModShield {
     private static final ModFx.Sprite[] SEG = new ModFx.Sprite[SEGMENTS];
     private static final ModFx.Sprite PULSE = new ModFx.Sprite(), PULSE2 = new ModFx.Sprite();
     private static final ModFx.Sprite[] RIP = new ModFx.Sprite[4], SPUT = new ModFx.Sprite[6];
-    private static final float[] ripAng = new float[4];
+    private static final float[] ripAng = new float[4], ripK = new float[4];
+    // FX batch 1 #1 (owner pick C + note): the bubble dents at the impact point (deeper for heavier hits, the far side
+    // bulges a little) and, when it runs dry, breaks in sequence from the last impact point round to the opposite side.
+    static final float DENT = 0.07f, BULGE = 0.02f;
+    static final long BREAK_MS = 650;
+    private static float breakDeg;
+    private static final boolean[] shardDone = new boolean[SEGMENTS];
+    private static final ModFx.Sprite[] SEG_FL = new ModFx.Sprite[SEGMENTS];
+    static { for (int i = 0; i < SEGMENTS; i++) { SEG_FL[i] = new ModFx.Sprite(); SEG_FL[i].additive = true; } }
     private static final long[] ripAt = new long[4];
     private static int ripNext;
     private static final fr.testudo.spacecorsair.engine.Vector2 at = new fr.testudo.spacecorsair.engine.Vector2();
@@ -231,11 +239,27 @@ public final class ModShield {
     }
 
     /** Impact on the player's shield (ModLive.hit): ripple at the hit point. Angle in world degrees from the ship centre. */
-    static void impact(float worldDeg) {
+    static void impact(float worldDeg, float share) {
         int i = ripNext;
         ripNext = (ripNext + 1) % RIP.length;
         ripAng[i] = worldDeg;
+        ripK[i] = Math.max(0.25f, Math.min(1.0f, share * 8.0f));   // 12.5% of the capacity in one hit = the full dent
         ripAt[i] = System.currentTimeMillis();
+        breakDeg = worldDeg;
+    }
+
+    /** Dent factor for a segment centred at segDeg: < 1 near fresh impacts, slightly > 1 opposite them. Pure (tested). */
+    static float dent(float segDeg, long now, float[] ang, long[] at, float[] k) {
+        float f = 1.0f;
+        for (int i = 0; i < ang.length; i++) {
+            long age = now - at[i];
+            if (age < 0 || age >= HIT_MS) continue;
+            float fade = 1.0f - age / (float) HIT_MS;
+            float c = (float) Math.cos(Math.toRadians(ModLive.normDelta(segDeg - ang[i])));
+            if (c > 0) f -= DENT * k[i] * fade * fade * c * c;
+            else f += BULGE * k[i] * fade * fade * c * c;
+        }
+        return f;
     }
 
     /**
@@ -303,11 +327,23 @@ public final class ModShield {
                 float prog = 1.0f - rebootLeft / (float) REBOOT_MS;            // segments relight behind the pulse
                 a = (seg / (float) SEGMENTS) < prog ? 0.45f : 0.03f;
             }
-            if (frac <= 0 && !rebooting) {
-                long f = now - fizzleAt;
-                a = f < FIZZLE_MS ? 0.6f * (1.0f - f / (float) FIZZLE_MS) * (float) Math.random() : 0.0f;
+            float segDeg = ps.spin + seg * 30.0f;
+            float sw = ModShipFx.on() ? W * dent(segDeg + 15.0f, now, ripAng, ripAt, ripK) : W;   // batch 1: no dent at Low
+            long f = now - fizzleAt;
+            if (f >= 0 && f < BREAK_MS + 160 && ModShipFx.on()) {
+                // FX batch 1 #1: sequential break from the last impact point round both sides to the opposite point
+                // (also while a reboot starts on the same frame: the reboot relight shows behind the wave)
+                float bt = ModShipFx.breakAt(segDeg + 15.0f, breakDeg);
+                float l = f - bt;
+                a = l < 0 ? 0.42f : rebooting ? a : 0.0f;                   // still holding / broken
+                if (l >= 0 && l < 160) {                                     // flashes as it shatters
+                    q(SEG_FL[seg], "shield_segment", sw * 1.02f, segDeg, 0.95f * (1 - l / 160.0f), r, g, b, 0, 0);
+                    if (!shardDone[seg]) { shardDone[seg] = true; shards(ps, segDeg + 15.0f, rad, r, g, b); }
+                }
+            } else if (frac <= 0 && !rebooting) {   // Low quality / after the wave: the v30 fizzle, then dark
+                a = f >= 0 && f < FIZZLE_MS ? 0.6f * (1.0f - f / (float) FIZZLE_MS) * (float) Math.random() : 0.0f;
             }
-            q(SEG[seg], "shield_segment", W, ps.spin + seg * 30.0f, a, r, g, b, 0, 0);
+            q(SEG[seg], "shield_segment", sw, segDeg, a, r, g, b, 0, 0);
         }
         // recharge pulse: a comet running round the rim (one lap per reboot, faster laps while charging)
         if (rebooting || charging) {
@@ -329,8 +365,9 @@ public final class ModShield {
             float ox = off.x, oy = off.y;
             q(RIP[i], "shield_ripple", d * (0.32f + 0.18f * k), ripAng[i], (1 - k) * (1 - k) * 0.95f, r, g, b, ox, oy);
         }
-        // sputter sparks below 25% and while fizzling out
-        boolean fizz = frac <= 0 && !rebooting && now - fizzleAt < FIZZLE_MS;
+        // sputter sparks below 25% and while the break wave runs
+        boolean fizz = ModShipFx.on() ? now - fizzleAt >= 0 && now - fizzleAt < BREAK_MS + 160
+            : frac <= 0 && !rebooting && now - fizzleAt < FIZZLE_MS;   // Low: the v30 fizzle as before
         if (low || fizz) {
             int n = fizz ? SPUT.length : 2;
             for (int i = 0; i < n; i++) {
@@ -343,6 +380,29 @@ public final class ModShield {
                 sp.u0 = (fr % 4) * 0.25f; sp.v0 = (fr / 4) * 0.25f; sp.u1 = sp.u0 + 0.25f; sp.v1 = sp.v0 + 0.25f;
                 q(sp, "shield_sputter_sheet", d * 0.22f, deg, 0.9f, r, g, b, ox, oy);
             }
+        }
+    }
+
+    /** FX batch 1 #1: shield shards fly off a breaking segment, Battleship / Titan / Capital hulls at High only (Large tier). */
+    private static void shards(PlayerShip ps, float deg, float rad, float r, float g, float b) {
+        if (ModVfx.quality() != ModVfx.HIGH || !ModVfx.largeOk() || ModScars.cls(ps) < 3) return;
+        boolean was = ModFx.cosmetic;
+        ModFx.cosmetic = true;
+        try {
+            for (int i = 0; i < 3; i++) {
+                float dd = deg + (float) (Math.random() * 24 - 12);
+                rim(dd, rad);
+                float ox = off.x, oy = off.y, l = (float) Math.sqrt(ox * ox + oy * oy);
+                float sp = 140 + (float) Math.random() * 160;
+                String t = "fx_armour_chip_" + (i == 0 ? "01" : i == 1 ? "07" : "13");
+                if (ModArt.ready(t) == null) t = "fx_spark";
+                ModFx.part(t, ps.position.x + ox, ps.position.y + oy, ox / l * sp, oy / l * sp, 520, rad * 0.16f, rad * 0.05f, r, g, b, 0.9f, true, true);
+                ModFx.lastDrag(1.5f);
+            }
+        } catch (Throwable t) {
+            // cosmetic
+        } finally {
+            ModFx.cosmetic = was;
         }
     }
 

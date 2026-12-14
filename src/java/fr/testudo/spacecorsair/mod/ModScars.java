@@ -112,6 +112,7 @@ public final class ModScars {
             if (cls < 1) return;
             float max = e.maxLife > 0 ? e.maxLife : 1;
             s.pend[fam] += f;
+            ModShipFx.hitAt(e, p.position, fam);   // FX batch 1 #3: seams follow where the damage lands
             if (s.pend[fam] < max * STAMP_FRAC) return;
             s.pend[fam] = 0;
             stamp(e, s, fam, p.position.x, p.position.y, cls, q);
@@ -310,6 +311,7 @@ public final class ModScars {
             if (W <= 0 || H <= 0) return;
             float alpha = Math.max(0, Math.min(1, e.a));
             if (stages && ModCapitals.cap(e) == null) drawStages(e, d, W, H, hp, cls, alpha, q == ModVfx.HIGH);
+            ModShipFx.drawSeams(e, d, W, H, hp, alpha);   // FX batch 1 #3: glowing seams on the wreck break lines
             State s = STATES.get(e);
             if (s == null || s.n == 0) return;
             heal(s, hp);
@@ -429,9 +431,10 @@ public final class ModScars {
         float side = Math.max(W, H);
         float ds = Math.max(30, side * (cls >= 3 ? 0.12f : 0.16f));
         long t = System.currentTimeMillis();
+        boolean burn = ModShipFx.burns(e);   // FX batch 1 #3 (owner note): burn marks only for heat-producing damage
         for (int k = 0; k < n; k++) {
             ModFx.local(e.position, e.spin, (an[2 * k] - 0.5f) * W, (an[2 * k + 1] - 0.5f) * H, tmp2);
-            ModFx.spr("fx_scorch", tmp2.x, tmp2.y, ds, ds, e.spin + k * 67, 1, 1, 1, 0.85f * alpha, false);
+            if (burn) ModFx.spr("fx_scorch", tmp2.x, tmp2.y, ds, ds, e.spin + k * 67, 1, 1, 1, 0.85f * alpha, false);   // batch 1: heat only
             if (stage >= 2 && k % 2 == 0) {
                 float pulse = 0.55f + 0.45f * (float) Math.sin(t / 130.0d + k);
                 ModFx.spr("fx_crack", tmp2.x, tmp2.y, ds * 1.3f, ds * 1.3f, e.spin + k * 41, 1, 1, 1, (0.6f + 0.4f * pulse) * alpha, false);
