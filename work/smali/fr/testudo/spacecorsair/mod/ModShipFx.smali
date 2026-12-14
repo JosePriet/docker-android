@@ -321,6 +321,12 @@
 
     .prologue
     .line 247
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModShipFx;->on()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShipFx;->heatShare(Lfr/testudo/spacecorsair/business/Element;)F
 
     move-result v0
@@ -329,17 +335,18 @@
 
     cmpl-float v0, v0, v1
 
-    if-ltz v0, :cond_c
+    if-ltz v0, :cond_12
 
+    :cond_10
     const/4 v0, 0x1
 
-    :goto_b
+    :goto_11
     return v0
 
-    :cond_c
+    :cond_12
     const/4 v0, 0x0
 
-    goto :goto_b
+    goto :goto_11
 .end method
 
 .method static drawSeams(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/display/Drawable;FFFF)V
@@ -3793,17 +3800,23 @@
 
     const/4 v1, 0x2
 
-    if-lt v0, v1, :cond_9
+    if-lt v0, v1, :cond_f
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModShipFx;->on()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_f
 
     const/4 v0, 0x1
 
-    :goto_8
+    :goto_e
     return v0
 
-    :cond_9
+    :cond_f
     const/4 v0, 0x0
 
-    goto :goto_8
+    goto :goto_e
 .end method
 
 .method private static thruster(Lfr/testudo/spacecorsair/business/Element;FFFFFF)V

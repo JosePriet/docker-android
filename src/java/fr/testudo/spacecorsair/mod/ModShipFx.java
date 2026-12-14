@@ -182,7 +182,7 @@ public final class ModShipFx {
 
     /** Cruiser and bigger (size class 2+) steer with thin trails; smaller hulls keep the vent puffs. */
     static boolean steers(Element e) {
-        return ModScars.cls(e) >= 2;
+        return ModScars.cls(e) >= 2 && on();   // Low keeps the vent puffs
     }
 
     /** ModLive.damage: thin, short side trails at the bow and stern thrusters while the hull turns (dl = spin change). */
@@ -244,7 +244,7 @@ public final class ModShipFx {
     static final float BURN_SHARE = 0.25f;
 
     static boolean burns(Element e) {
-        return heatShare(e) >= BURN_SHARE;
+        return !on() || heatShare(e) >= BURN_SHARE;   // Low: decals as before
     }
 
     // ---------------- seams along the wreck break lines
