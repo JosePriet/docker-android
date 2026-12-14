@@ -38,7 +38,7 @@
 | 4 | Thicker shoulder bridges tie both pods to the centerline. The cartel trials the joins under loads that used to twist the arms apart. | Puentes más gruesos en los hombros unen los módulos al eje central. El cartel prueba las uniones con cargas que antes torcían y separaban los brazos. |
 | 5 | Broad armored yokes wrap the pods into one frame around the pilot. Varn rebuilds the Hydra to hold heavy salvage evenly across both tractor arms. | Yugos blindados anchos integran los módulos en un bastidor alrededor del piloto. Varn rehace el Hydra para repartir las cargas pesadas entre ambos brazos tractores. |
 
-## Moth
+## Nebula Moth
 | Stage | EN | ES |
 |---|---|---|
 | 0 | Wide gold-edged wings carry open harvester mouths on either side of the spine. The cartel built the span to sweep broad fields of material. | Alas anchas con bordes dorados llevan bocas recolectoras a ambos lados de la espina. El cartel diseñó esa envergadura para barrer zonas amplias de material. |
@@ -48,7 +48,7 @@
 | 4 | A third grille row extends each wing bank. The added intake area calls for a stronger frame where the wings meet the pilot spine. | Una tercera fila de rejillas amplía cada ala. El área adicional de entrada exige un bastidor más fuerte donde las alas se unen al eje de la cabina. |
 | 5 | A reinforced crown and stepped banks frame the paired arrays of mouths. Varn rebuilds the Moth after the previous wing roots deform under full loads from both banks. | Una corona reforzada y bancadas escalonadas enmarcan las bocas recolectoras. Varn reconstruye el Moth cuando las raíces de las alas se deforman con ambas bancadas a plena carga. |
 
-## Varn Prototype
+## Indemnity Crown
 | Stage | EN | ES |
 |---|---|---|
 | 0 | Gilded fittings line paired cargo banks on this rare prototype. The cartel tests how much recovered material it can carry around a single pilot spine. | Acoples dorados recorren pares de bancadas de carga en este prototipo poco común. El cartel prueba cuánto material recuperado puede llevar alrededor de una sola cabina central. |
