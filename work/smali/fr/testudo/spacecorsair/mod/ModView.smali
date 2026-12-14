@@ -146,11 +146,35 @@
     goto :goto_41
 .end method
 
+.method static halfH()F
+    .registers 1
+
+    .prologue
+    .line 60
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModView;->refresh()V
+
+    sget v0, Lfr/testudo/spacecorsair/mod/ModView;->halfH:F
+
+    return v0
+.end method
+
+.method static halfW()F
+    .registers 1
+
+    .prologue
+    .line 59
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModView;->refresh()V
+
+    sget v0, Lfr/testudo/spacecorsair/mod/ModView;->halfW:F
+
+    return v0
+.end method
+
 .method static outside(Lfr/testudo/spacecorsair/business/Element;)Z
     .registers 3
 
     .prologue
-    .line 67
+    .line 71
     if-eqz p0, :cond_d
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -182,10 +206,10 @@
 
     const/4 v0, 0x0
 
-    .line 60
+    .line 64
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModView;->refresh()V
 
-    .line 62
+    .line 66
     :try_start_7
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -195,10 +219,10 @@
     :try_end_d
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_d} :catch_35
 
-    .line 63
+    .line 67
     if-nez v1, :cond_10
 
-    .line 64
+    .line 68
     :cond_f
     :goto_f
     return v0
@@ -249,7 +273,7 @@
 
     goto :goto_f
 
-    .line 62
+    .line 66
     :catch_35
     move-exception v1
 

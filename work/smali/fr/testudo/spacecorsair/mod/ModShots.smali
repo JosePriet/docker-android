@@ -11815,7 +11815,7 @@
 
     .line 87
     :cond_9
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModVfx;->fancy(Lfr/testudo/spacecorsair/business/Element;)F
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModVfx;->fancyLive(Lfr/testudo/spacecorsair/business/Element;)F
 
     move-result v3
 

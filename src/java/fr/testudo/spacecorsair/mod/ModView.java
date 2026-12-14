@@ -55,6 +55,10 @@ public final class ModView {
         return radius() / INSIDE;
     }
 
+    /** FX batch 0: full visible half-width / half-height in world units (1e9 while the renderer is not ready). */
+    static float halfW() { refresh(); return halfW; }
+    static float halfH() { refresh(); return halfH; }
+
     /** True when {@code p} is outside the visible screen (with the INSIDE margin, minus {@code pad} for a big hull). */
     static boolean outside(Vector2 p, float pad) {
         refresh();

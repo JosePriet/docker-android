@@ -84,7 +84,7 @@ public final class ModShots {
     static int tierOf(Element e, float[] out) {
         out[0] = 0;
         if (e == null) return 0;
-        float k = ModVfx.fancy(e);
+        float k = ModVfx.fancyLive(e);   // FX batch 0: Medium size tier while load drops the Large-only layers
         if (k > 0) { out[0] = k; return 2; }
         try {
             if (e instanceof PlayerShip) {

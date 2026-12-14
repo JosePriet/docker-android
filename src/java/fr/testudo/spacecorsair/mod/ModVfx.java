@@ -35,6 +35,10 @@ import java.util.List;
  * - Explosion pass: flash, shock ring, sparks, fireball on every ship death; big deaths add a shockwave, delayed secondary
  *   blasts, debris and a hero fireball (fx_boom_hero_sheet when the art ships), with the same fancy rule on the dying hull.
  * Everything is cosmetic, local and wrapped: an error skips the effect, never the frame.
+ * FX batch 0 (owner pick 13 B, 2026-12-14, space-corsair/proposals/visual-fx/FINAL-PLAN.md): tier rules Low = one local
+ * layer per cue (impact and death flash only), Medium = short ribbons and flipbooks (short shot streak, half-length
+ * ribbons on half the other ships, short fireball on every class), High = second layer plus a chip burst on the featured
+ * Large ship. Additive cap and load ladder: see "FX batch 0: budget" below and ModFx.queue.
  */
 public final class ModVfx {
     private ModVfx() {}
@@ -180,7 +184,7 @@ public final class ModVfx {
         budgetMuzzle = 24;
         budgetImpact = 24;
         budgetDeath = 3;   // a mass kill would otherwise evict the shared 360-particle pool
-        budgetTrail = 14;   // item 7: engine ribbons on other ships (the player's always draws)
+        budgetTrail = TRAIL_BUDGET;   // item 7: engine ribbons on other ships (the player's always draws)
         budgetMissile = 16;   // each ribbon is up to 11 sprites of the 1,000-sprite frame budget
         try {
             watch();
@@ -218,7 +222,9 @@ public final class ModVfx {
         winN++;
         if (winMs < 1000) return;
         float fps = winN * 1000.0f / winMs;
-        if (testMode == 1 && ++testLog % 5 == 0) ModDev.ev("vfx", "fps " + Math.round(fps) + " slow " + slowMs + " q " + quality);
+        if (testMode == 1 && ++testLog % 5 == 0) ModDev.ev("vfx", "fps " + Math.round(fps) + " slow " + slowMs + " q " + quality
+            + " load " + pressure + " add " + Math.round(lastScreens * 10) / 10.0f + " drops " + ModFx.capDrops + "/" + ModFx.softDrops);
+        loadStep(fps);
         if (fps < SLOW_FPS || testForce) slowMs += winMs;
         else slowMs = 0;
         winMs = 0;
@@ -228,6 +234,56 @@ public final class ModVfx {
             slowMs = 0;
             maybePrompt(fps);
         }
+    }
+
+    // ================================================================== FX batch 0: budget (owner pick 13 B, 2026-12-14)
+    // Additive layers are capped at about CAP_SCREENS screen areas a frame (ModFx.queue meter; cosmetic layers only are
+    // dropped, soft glows first past SOFT_SCREENS). Under load the Large-only layers (fancy: Battleship/Titan/Capital s4-s5)
+    // go first: when the last frame passed the soft line, or while the frame rate is down (pressure). Pressure never changes
+    // the player's setting (the slow-frame prompt above still asks before a tier drop).
+    static final float CAP_SCREENS = 3.0f, SOFT_SCREENS = 2.1f;
+    static final float CAP_LOADED = 2.0f, SOFT_LOADED = 1.4f;   // pressure 2: tighter cap
+    static final float LOAD_FPS = 45.0f;   // under this for LOAD_WIN windows: pressure 1 (Large-only layers off)
+    static final float OK_FPS = 50.0f;    // at or over this for OK_WIN windows: one pressure step back
+    static final int LOAD_WIN = 2, OK_WIN = 3;
+    static final int LARGE_HOLD = 45;      // frames (about 0.75 s) Large-only layers stay off after a frame past the soft line
+    private static int pressure, loadN, okN, largeHold;
+    private static float lastScreens;
+    private static boolean largeOff;
+
+    /** One 1 s frame-rate window: pressure 0 normal, 1 Large-only layers off, 2 also the tighter additive cap. */
+    static void loadStep(float fps) {
+        int want = fps < SLOW_FPS ? 2 : fps < LOAD_FPS ? 1 : 0;
+        if (want > pressure) {
+            okN = 0;
+            if (++loadN >= LOAD_WIN) { pressure = want; loadN = 0; ModDev.ev("vfx", "load " + pressure + " at " + Math.round(fps) + " fps"); }
+        } else if (fps >= OK_FPS && pressure > 0) {
+            loadN = 0;
+            if (++okN >= OK_WIN) { pressure--; okN = 0; ModDev.ev("vfx", "load " + pressure + " at " + Math.round(fps) + " fps"); }
+        } else {
+            loadN = 0;
+            okN = 0;
+        }
+    }
+
+    /** ModLive.frame (game thread, first draw of the frame): closes the last frame's meter and opens this one's. */
+    static void capFrame() {
+        lastScreens = ModFx.addScreens();
+        if (lastScreens > SOFT_SCREENS) largeHold = LARGE_HOLD;   // held, so the layers do not flicker frame to frame
+        else if (largeHold > 0) largeHold--;
+        largeOff = pressure >= 1 || largeHold > 0;
+        if (pressure >= 2) ModFx.capFrame(CAP_LOADED, SOFT_LOADED);
+        else ModFx.capFrame(CAP_SCREENS, SOFT_SCREENS);
+    }
+
+    static int pressure() { return pressure; }
+
+    /** Large-only layers allowed this frame (no load). */
+    static boolean largeOk() { return !largeOff; }
+
+    /** fancy(e) unless load has dropped the Large-only layers this frame (ModShots size tier). */
+    static float fancyLive(Element e) {
+        return largeOff ? 0 : fancy(e);
     }
 
     private static void maybePrompt(float fps) {
@@ -353,6 +409,7 @@ public final class ModVfx {
 
     /** Fancy strength after the quality option: High full, Medium half, Low none. */
     private static float fancyQ(Element e) {
+        if (largeOff) return 0;   // batch 0: Large-only layers are the first to go under load
         float k = fancy(e);
         if (k <= 0) return 0;
         return quality == HIGH ? k : quality == MEDIUM ? k * 0.5f : 0;
@@ -415,6 +472,16 @@ public final class ModVfx {
     /** ModTitan.bullet, before the shot's own sprite is chosen: extra layers queued under it. */
     static void shot(EnergyBullet e) {
         if (quality() == LOW || e == null || e.removed || ObjectRegistry.INSTANCE.game.mapMode) return;
+        boolean was = ModFx.cosmetic;
+        ModFx.cosmetic = true;   // batch 0: halos and tails may be dropped by the additive cap (the shot itself never)
+        try {
+            shotLayers(e);
+        } finally {
+            ModFx.cosmetic = was;
+        }
+    }
+
+    private static void shotLayers(EnergyBullet e) {
         try {
             if (budgetCheap <= 0) return;
             budgetCheap--;
@@ -435,6 +502,10 @@ public final class ModVfx {
                 String tail = TAIL[fam >= 0 && fam < TAIL.length ? fam : TAIL.length - 1];
                 if (ModArt.ready(tail) != null) ModFx.strip(tail, x, y, x - vx / v * len * 1.3f, y - vy / v * len * 1.3f, s * 0.9f, r, g, b, 0.55f * dense, true);
                 else ModFx.strip("fx_streak", x, y, x - vx / v * len, y - vy / v * len, s * 0.6f, r, g, b, 0.40f, true);
+            } else if (v > 0.01f) {
+                // batch 0 Medium: a short ribbon (the plain streak, about half the High length)
+                float len = s * 1.4f;
+                ModFx.strip("fx_streak", x, y, x - vx / v * len, y - vy / v * len, s * 0.45f, r, g, b, 0.30f, true);
             }
             if (k <= 0 || budgetFancy <= 0) return;
             budgetFancy--;
@@ -499,14 +570,19 @@ public final class ModVfx {
 
     /** ModWeapons.onImpact: sparks and flash for every family shot, impact art (bigger for fancy shooters). */
     static void impact(EnergyBullet b, Element target, int fam) {
-        if (quality() == LOW || b == null || budgetImpact <= 0) return;
+        if (b == null || budgetImpact <= 0) return;
         try {
             if (ObjectRegistry.INSTANCE.game.mapMode) return;
             float x = b.position.x, y = b.position.y;
             if (!near(x, y, 200)) return;
             budgetImpact--;
-            boolean high = quality == HIGH;
             float r = col(b.r), g = col(b.g), bl = col(b.b);
+            if (quality() == LOW) {   // batch 0 Low: one local layer per cue (a small flash)
+                ModFx.part("fx_glow", x, y, 0, 0, 100, 24, 60, r, g, bl, 0.55f, true, true);
+                return;
+            }
+            boolean high = quality == HIGH;
+            if (high) chips(target, x, y);
             int n = high ? 3 : 2;
             for (int i = 0; i < n; i++) {
                 float a = (float) (Math.random() * Math.PI * 2);
@@ -528,6 +604,46 @@ public final class ModVfx {
             }
         } catch (Throwable t) {
             // stock impact only
+        }
+    }
+
+    // batch 0 High: a small chip burst on the featured Large ship (the hit Large hull nearest the player; one at a time)
+    static final long CHIP_GAP = 140;       // ms between bursts
+    static final long FEATURE_HOLD = 1500;  // ms a featured hull keeps the spot without being hit
+    private static Element featured;
+    private static long featuredAt, chipAt;
+
+    private static void chips(Element target, float x, float y) {
+        if (target == null || target.removed || largeOff || fancy(target) <= 0) return;
+        long now = SystemClock.uptimeMillis();
+        PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
+        Element f = featured;
+        if (f != target) {
+            boolean stale = f == null || f.removed || now - featuredAt > FEATURE_HOLD;
+            boolean closer = ps != null && f != null && !stale
+                && target.position.distance(ps.position) < f.position.distance(ps.position);
+            if (!stale && !closer) return;
+            featured = target;
+        }
+        featuredAt = now;
+        if (now - chipAt < CHIP_GAP) return;
+        chipAt = now;
+        fr.testudo.spacecorsair.display.Drawable d = target.getDrawableObject();
+        float side = Math.max(300, Math.min(2400, d == null ? 600 : ModLive.sizeOf(d)));   // chips scale with the hull, like ModIronclad's
+        boolean art = ModArt.lazyTex("fx_armour_chip_01") != null;   // pack art (Ironclad armour), else sparks
+        int n = 3;
+        for (int i = 0; i < n; i++) {
+            float a = (float) (Math.random() * Math.PI * 2);
+            float sp = side * ModFx.rnd(0.25f, 0.5f);
+            if (art) {
+                int c = 1 + (int) (Math.random() * 24);
+                ModFx.part(c < 10 ? "fx_armour_chip_0" + c : "fx_armour_chip_" + c, x, y, (float) Math.cos(a) * sp, (float) Math.sin(a) * sp,
+                    600, side * 0.025f, side * 0.016f, 1, 1, 1, 1, false, true);
+            } else {
+                ModFx.part("fx_spark", x, y, (float) Math.cos(a) * sp, (float) Math.sin(a) * sp, 500, side * 0.014f, 4, 1.0f, 0.75f, 0.45f, 0.9f, true, true);
+                ModFx.lastStretch(0.03f);
+            }
+            ModFx.lastDrag(2.0f);
         }
     }
 
@@ -558,15 +674,16 @@ public final class ModVfx {
 
     /** ModWreck.onDestroyed: every ship death (aliens keep their spore dissolve; drones none). size = hull sprite size. */
     static void death(Element e, float size, int cls) {
-        if (quality() == LOW || e == null || size <= 0 || budgetDeath <= 0) return;
+        if (e == null || size <= 0 || budgetDeath <= 0) return;
         try {
             float x = e.position.x, y = e.position.y;
             if (!near(x, y, size)) return;
             budgetDeath--;
-            boolean high = quality == HIGH;
+            boolean high = quality() == HIGH;
             size = Math.min(size, 2400);
             cls = Math.max(0, Math.min(3, cls));
             ModFx.part("fx_glow", x, y, 0, 0, 160 + 30 * cls, size * 0.6f, size * FLASH_S[cls], 1.0f, 0.85f, 0.6f, FLASH_A[cls], true, true);
+            if (quality == LOW) return;   // batch 0 Low: one local layer per cue (the flash)
             String ring = cls >= 2 && ModArt.ready("fx_ring_shock") != null ? "fx_ring_shock" : "fx_ring";
             ModFx.part(ring, x, y, 0, 0, 300 + 60 * cls, size * 0.3f, size * (1.2f + 0.35f * cls), 1.0f, 0.8f, 0.5f, RING_A[cls], true, true);
             int n = high ? SPARKS_HIGH[cls] : SPARKS_MED[cls];
@@ -577,13 +694,14 @@ public final class ModVfx {
                 ModFx.lastStretch(0.04f);
                 ModFx.lastDrag(2.5f);
             }
-            // fireball: Gemini small sheet for frigates/destroyers, medium for cruisers and up (High; Medium from cruisers up)
-            if (high || cls >= 2) {
+            // fireball: Gemini small sheet for frigates/destroyers, medium for cruisers and up (batch 0: Medium plays it on
+            // every class too, as a short flipbook)
+            {
                 String sheet = cls >= 2 ? BOOM_MEDIUM : BOOM_SMALL;
                 if (ModArt.lazyTex(sheet) != null && ModArt.ready(sheet) != null) {
                     float[] sz = {1.4f, 1.6f, 1.8f, 1.7f};
                     long[] ms = {600, 750, 950, 1100};
-                    ModLive.fx(sheet, 8, 64, x, y, size * sz[cls], ms[cls], 1.0f, 0.95f, 0.9f, true);
+                    ModLive.fx(sheet, 8, 64, x, y, size * sz[cls] * (high ? 1 : 0.85f), high ? ms[cls] : ms[cls] * 3 / 4, 1.0f, 0.95f, 0.9f, true);
                     if (cls == 3 && high) ModFx.boom(x, y, size * 1.3f, 850, 1.0f, 0.8f, 0.6f);
                 } else if (high) {
                     ModFx.boom(x, y, size * (1.0f + 0.15f * cls), 550 + 70 * cls, 1.0f, 0.8f, 0.6f);   // until the sheet is on the GPU
@@ -657,6 +775,7 @@ public final class ModVfx {
     private static final java.util.WeakHashMap<Element, float[]> trails = new java.util.WeakHashMap<Element, float[]>();
     static final int TN = 10;              // points per ribbon
     static final long TRAIL_STEP = 45;     // ms between samples
+    static final int TRAIL_BUDGET = 14;    // ribbons on other ships per frame
     private static int budgetTrail, budgetMissile;
 
     /** Engine ribbon behind a ship (stern point = ship-local (0, +0.45 w)): High every ship near the screen, Medium the
@@ -665,13 +784,19 @@ public final class ModVfx {
         int q = quality();
         if (q == LOW || e == null || w <= 0 || ObjectRegistry.INSTANCE.game.mapMode) return;
         boolean player = e == ObjectRegistry.INSTANCE.playerShip;
-        if (q == MEDIUM && !player) return;
+        boolean shortTrail = q == MEDIUM && !player;   // batch 0 Medium: other ships get a short ribbon (half the points)
         if (!player && budgetTrail-- <= 0) return;
+        if (shortTrail && budgetTrail < TRAIL_BUDGET / 2) return;   // and half the ships
+        boolean was = ModFx.cosmetic;
+        ModFx.cosmetic = true;
         try {
             ModFx.local(e.position, e.spin, 0, w * 0.45f, tv);
-            ribbon(e, tv.x, tv.y, w * (player ? 0.16f : 0.12f), r, g, b, 0.18f + 0.3f * Math.max(0, Math.min(1, thrust)), "fx_beam", w * 3);
+            ribbon(e, tv.x, tv.y, w * (player ? 0.16f : 0.12f), r, g, b, 0.18f + 0.3f * Math.max(0, Math.min(1, thrust)), "fx_beam", w * 3,
+                shortTrail ? TN / 2 : TN);
         } catch (Throwable t) {
             // no trail
+        } finally {
+            ModFx.cosmetic = was;
         }
     }
 
@@ -679,6 +804,8 @@ public final class ModVfx {
     static void missile(fr.testudo.spacecorsair.business.projectiles.Missile m) {
         if (ModShots.missile(m)) return;   // v60 owner pick: exhaust flame + glowing ion trail, no smoke ribbon
         if (quality() != HIGH || m == null || m.removed || budgetMissile-- <= 0 || ObjectRegistry.INSTANCE.game.mapMode) return;
+        boolean was = ModFx.cosmetic;
+        ModFx.cosmetic = true;   // batch 0: cap may drop it
         try {
             float x = m.position.x, y = m.position.y;
             if (!near(x, y, 300)) return;
@@ -691,6 +818,8 @@ public final class ModVfx {
             ribbon(m, x, y, 22, 1.0f, 0.6f, 0.3f, 0.45f, "fx_beam", 900);
         } catch (Throwable t) {
             // stock missile only
+        } finally {
+            ModFx.cosmetic = was;
         }
     }
 
@@ -698,6 +827,11 @@ public final class ModVfx {
 
     /** Ring buffer of the last TN points of e: [head, count, lastSample(ms, low bits), x0, y0, x1, y1, ...]. */
     private static void ribbon(Element e, float x, float y, float width, float r, float g, float b, float a, String tex, float jump) {
+        ribbon(e, x, y, width, r, g, b, a, tex, jump, TN);
+    }
+
+    /** draw = how many of the stored points to draw (batch 0 Medium: TN / 2, a short ribbon). */
+    private static void ribbon(Element e, float x, float y, float width, float r, float g, float b, float a, String tex, float jump, int draw) {
         float[] h;
         synchronized (trails) {
             h = trails.get(e);
@@ -719,10 +853,11 @@ public final class ModVfx {
         }
         // newest segment from the live point, then older ones fading and thinning
         float px = x, py = y;
-        for (int i = 0; i < n; i++) {
+        int m = Math.max(1, Math.min(n, draw));
+        for (int i = 0; i < m; i++) {
             int k = (head - i + TN) % TN;
             float qx = h[3 + k * 2], qy = h[4 + k * 2];
-            float f = 1.0f - i / (float) TN;
+            float f = 1.0f - i / (float) Math.max(1, Math.min(TN, draw));
             float ddx = qx - px, ddy = qy - py;
             if (ddx * ddx + ddy * ddy > 4) ModFx.strip(tex, px, py, qx, qy, width * (0.35f + 0.65f * f), r, g, b, a * f * f, true);
             px = qx; py = qy;
@@ -746,6 +881,8 @@ public final class ModVfx {
     static void hullDecals(Element e, float w, float hp, long t) {
         int q = quality();
         if (q == LOW || hp >= 0.6f || w <= 0) return;
+        boolean was = ModFx.cosmetic;
+        ModFx.cosmetic = true;   // batch 0: the crack glow may be dropped by the cap (scorch decals are not additive)
         try {
             int n = hp < 0.2f ? 3 : hp < 0.4f ? 2 : 1;
             int seed = System.identityHashCode(e);
@@ -764,6 +901,8 @@ public final class ModVfx {
             }
         } catch (Throwable th) {
             // no decals
+        } finally {
+            ModFx.cosmetic = was;
         }
     }
 
