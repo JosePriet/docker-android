@@ -316,6 +316,7 @@ public final class ModShipFx {
     }
 
     /** Seam colour per family: heat families glow hot orange, arc cyan, acid green, kinetic (autocannon, flak) dull red. */
+    private static final float[] RGB_REAVER = {1.0f, 0.12f, 0.06f};
     private static final float[] RGB_ARC = {0.5f, 0.8f, 1.0f}, RGB_ACID = {0.55f, 1.0f, 0.35f}, RGB_KIN = {0.9f, 0.3f, 0.15f};
 
     static float[] seamRgb(int fam) {
@@ -333,7 +334,7 @@ public final class ModShipFx {
         float[] h = HIT.get(e);
         float hu = h == null ? 0.5f : h[0], hv = h == null ? 0.5f : h[1];
         int fam = h == null ? -1 : (int) h[2];
-        float[] c = seamRgb(fam);
+        float[] c = ModFactionFx.reaverHot(e) ? RGB_REAVER : seamRgb(fam);   // batch 2 #6 C: Reaver s5 red-hot seams
         long t = System.currentTimeMillis();
         float width = Math.max(4, Math.max(W, H) * 0.022f);
         boolean was = ModFx.cosmetic;

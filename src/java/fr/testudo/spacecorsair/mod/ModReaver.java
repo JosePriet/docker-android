@@ -273,7 +273,7 @@ public final class ModReaver {
             heal(r, h);
             s.healAcc += h;
         }
-        if (fx && pct > 0 && big(r)) mist(r, s, hx, hy);
+        if (fx && pct > 0 && big(r)) { mist(r, s, hx, hy); ModFactionFx.drain(r, hx, hy); }   // FX batch 2 #6 B: drain tether
     }
 
     private static void heal(Element e, float h) {

@@ -584,6 +584,12 @@ public class ModV34 {
     private static final WeakHashMap<Element, Integer> stockLvOf = new WeakHashMap<Element, Integer>();
     static final class Sh { float cap, cur, rate; long last, hit = -UNDER_FIRE_MS; }
 
+    /** FX batch 2 (read only): charge share of this ship's mod shield, -1 = none. */
+    static float shieldFrac(Element e) {
+        Sh h = e == null ? null : bigShield.get(e);
+        return h == null || h.cap <= 0 ? -1 : Math.max(0, h.cur) / h.cap;
+    }
+
     /** v43a-17 (Phoenix Lance): the mod shield of this ship still holds charge. */
     static boolean shieldUp(Element e) {
         Sh h = e == null ? null : bigShield.get(e);

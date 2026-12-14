@@ -367,6 +367,7 @@ public final class ModLive {
     static void fired(Element e) {
         float[] s = state.get(e);
         if (s != null) s[5] = (float) ((System.currentTimeMillis() + 180) % 1000000L);
+        ModFactionFx.fired(e);   // FX batch 2: Ironclad battery sequence
     }
 
     private static boolean before(float until) {
@@ -385,6 +386,7 @@ public final class ModLive {
         // stock sprites without glow masks (most original enemies) still smoke, burn, spark and puff
         if (art == null) {
             if (!e.isPlayer) damage(e, null, w, thrust);
+            ModFactionFx.over(e, d, null, w, thrust);   // FX batch 2: faction signature (pinlights, spall, ribbons)
             return;
         }
         // the Arwing / alien rat animates through 11 stock frames and only frame 0 has a remaster: no overlay (it would blink)
@@ -397,6 +399,7 @@ public final class ModLive {
         }
         damage(e, art, w, thrust);
         ModShipFx.over(e, w, nowMs != 0 ? nowMs : System.currentTimeMillis(), st(e)[4]);   // FX batch 1 #3: fault light, hot barrels
+        ModFactionFx.over(e, d, art, w, thrust);   // FX batch 2: faction signature
     }
 
     /** Derived asset names per art (built once; the draw path runs for every visible hull every frame). */
@@ -644,6 +647,7 @@ public final class ModLive {
             ModReaver.onHit(target, p, pre, out);   // owner 2026-12-02: Reaver lifesteal, combat state, plate stripping
             ModIronclad.playerHit(target, p);   // v68: the ship the player fights (police / faction ships join the sub-turrets' targets)
             onHit(target);
+            ModFactionFx.hit(target, p);   // FX batch 2: hit side for spall, ticks, pinlights, wounds
             if (target.isPlayer && p != null) {
                 PlayerShip ps = (PlayerShip) target;
                 ModLevFx.hit(ps, out);   // v43a-3: Leviathan war drum speeds up under fire
