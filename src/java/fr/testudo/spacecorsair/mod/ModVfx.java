@@ -532,6 +532,7 @@ public final class ModVfx {
                 Object o = toAdd.get(i);
                 if (!(o instanceof EnergyBullet)) continue;
                 EnergyBullet e = (EnergyBullet) o;
+                if (near(e.position.x, e.position.y, 200)) ModShipFx.shot(e.sender, e.position.x, e.position.y);   // FX batch 1 #3: barrel heat
                 if (ModShots.owns(e)) {   // v60: ModShots draws this shot's muzzle; the hull lights still flare
                     if (near(e.position.x, e.position.y, 200)) fireMark(e.sender);
                     continue;
@@ -886,13 +887,14 @@ public final class ModVfx {
         try {
             int n = hp < 0.2f ? 3 : hp < 0.4f ? 2 : 1;
             int seed = System.identityHashCode(e);
+            boolean burn = ModShipFx.burns(e);   // FX batch 1 #3 (owner note): burn marks only for heat-producing damage
             for (int k = 0; k < n; k++) {
                 int s = seed * 31 + k * 7919;
                 float lx = (((s >>> 3) & 255) / 255.0f - 0.5f) * w * 0.42f;
                 float ly = (((s >>> 11) & 255) / 255.0f - 0.5f) * w * 0.5f;
                 ModFx.local(e.position, e.spin, lx, ly, tv);
                 float ds = Math.max(26, w * (0.14f + 0.03f * k));
-                ModFx.spr("fx_scorch", tv.x, tv.y, ds, ds, e.spin + k * 67 + (s & 63), 1, 1, 1, 0.8f, false);
+                if (burn) ModFx.spr("fx_scorch", tv.x, tv.y, ds, ds, e.spin + k * 67 + (s & 63), 1, 1, 1, 0.8f, false);   // batch 1: heat only
                 if (hp < 0.3f && q == HIGH) {
                     float glow = 0.55f + 0.45f * (float) Math.sin(t / 130.0d + k + seed);
                     ModFx.spr("fx_crack", tv.x, tv.y, ds * 1.2f, ds * 1.2f, e.spin + k * 41, 1, 1, 1, 0.5f + 0.4f * glow, false);

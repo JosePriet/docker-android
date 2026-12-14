@@ -25,6 +25,7 @@ public final class ModCaps {
     }
 
     private static Profile prof;
+    private static long engineAt;   // FX batch 1: last engine() call
 
     static Profile profile(PlayerShip ps) {
         PlayerShipSpec spec = ps.shipSpec;
@@ -206,6 +207,7 @@ public final class ModCaps {
             ModEnemyGuns.onLevel();
             ModLance.onLevel();
             ModWreck.onLevel();
+            ModShipFx.onLevel();   // FX batch 1 #2: the speed ring may pop once in the new sector
             ModTitanAI.resetPlayer(ps);
             ModDerelict.onLevel(ps);
             ModSector.onLevel(ps);
@@ -392,6 +394,8 @@ public final class ModCaps {
         ModLevDoom.drawUnder(ps);   // v38: Leviathan doomsday, space dims during the charge
         ModLevFx.under(ps);   // v43a-3: Leviathan heavy wake
         if (!ModMonolith.active()) ModVfx.shipTrail(ps, sz, p.er, p.eg, p.eb, thrust);   // v59 item 7: engine ribbon
+        ModShipFx.engine(ps, sz, p.er, p.eg, p.eb, t - engineAt);   // FX batch 1 #2: once-per-sector speed ring
+        engineAt = t;
         // engine plumes (v38: none on Monolith s4/s5, whose art has no thrusters by owner decision)
         if (p.flames && !ModMonolith.active()) {
             float[] e = ModFxData.ENGINES[p.data];

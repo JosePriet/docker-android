@@ -665,6 +665,7 @@ public class ModV34 {
     static void shieldDraw(Element e, float side) {
         ModPoliceTitan.overShell(e, side);
         Sh h = bigShield.get(e);
+        if (h != null && h.cap > 0) ModShipFx.npcShield(e, side, Math.max(0, h.cur) / h.cap);   // FX batch 1 #1: ripple and break wave
         if (h == null || h.cap <= 0 || h.cur <= 0) return;
         float f = h.cur / h.cap, w = side * 1.15f;
         ModFx.spr("shield_shell", e.position.x, e.position.y, w, w, 0, 0.45f, 0.75f, 1.0f, 0.12f + 0.25f * f, true);
