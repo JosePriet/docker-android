@@ -113,8 +113,10 @@ public final class ModShipFx {
     static final float OVER = 1.08f;
     /** Non-boost speed must have been seen this long (ms of flight) before the cap is trusted. */
     static final long LEARN_MS = 1500;
+    /** After a boost the ship coasts down from boosted speed: no learning for this long (ms). */
+    static final long COAST_MS = 3000;
     private static float cap, lastV;
-    private static long learnt;
+    private static long learnt, sinceBoost = Long.MAX_VALUE / 2;
     private static Object capSpec;
     private static boolean popped;   // ring already fired in this sector
 
@@ -127,10 +129,13 @@ public final class ModShipFx {
     static boolean speedStep(float v, boolean boost, long dtMs) {
         lastV = v;
         if (!boost) {
+            sinceBoost += dtMs;
+            if (sinceBoost < COAST_MS) return false;   // still coasting down from a boost: not the cruise top speed
             if (v > cap) cap = v;
             if (v > 1) learnt += dtMs;
             return false;
         }
+        sinceBoost = 0;
         if (popped || learnt < LEARN_MS || cap <= 1) return false;
         if (v > cap * OVER) { popped = true; return true; }
         return false;
@@ -141,7 +146,7 @@ public final class ModShipFx {
     }
 
     static void resetEngine() {
-        cap = 0; lastV = 0; learnt = 0; popped = false;
+        cap = 0; lastV = 0; learnt = 0; popped = false; sinceBoost = Long.MAX_VALUE / 2;
     }
 
     /** ModCaps.drawOver, after the engine ribbon: the once-per-sector ring and the steady ring while over the cap. */
@@ -194,6 +199,8 @@ public final class ModShipFx {
         try {
             thruster(e, side * w * 0.2f, -w * 0.32f, side, len, width, k);    // bow pushes one way
             thruster(e, -side * w * 0.2f, w * 0.3f, -side, len, width, k);    // stern the other way
+        } catch (Throwable t) {
+            // cosmetic
         } finally {
             ModFx.cosmetic = was;
         }
@@ -211,10 +218,12 @@ public final class ModShipFx {
     static final float EMERGENCY = 0.25f, FAULT = 0.12f;
 
     /** Light tint under EMERGENCY (red emergency lighting, slow pulse); null = normal. Pure (tested). */
+    private static final float[] EMG = {1.0f, 0.2f, 0.15f, 0};
+
     static float[] emergency(float hp, long t, float ph) {
         if (hp >= EMERGENCY) return null;
-        float a = 0.5f + 0.35f * (float) Math.sin(t / 420.0d + ph);
-        return new float[]{1.0f, 0.2f, 0.15f, a};
+        EMG[3] = 0.5f + 0.35f * (float) Math.sin(t / 420.0d + ph);   // reused array: read it at once (draw thread only)
+        return EMG;
     }
 
     /** Families whose hits make heat (burn marks): rail, artillery, blaster, disintegrator, laser, missile, lance. */
@@ -307,11 +316,13 @@ public final class ModShipFx {
     }
 
     /** Seam colour per family: heat families glow hot orange, arc cyan, acid green, kinetic (autocannon, flak) dull red. */
+    private static final float[] RGB_ARC = {0.5f, 0.8f, 1.0f}, RGB_ACID = {0.55f, 1.0f, 0.35f}, RGB_KIN = {0.9f, 0.3f, 0.15f};
+
     static float[] seamRgb(int fam) {
-        if (fam == ModScars.ARC) return new float[]{0.5f, 0.8f, 1.0f};
-        if (fam == ModScars.SPINES) return new float[]{0.55f, 1.0f, 0.35f};
+        if (fam == ModScars.ARC) return RGB_ARC;
+        if (fam == ModScars.SPINES) return RGB_ACID;
         if (heat(fam)) return ModScars.HOT_RGB[fam];
-        return new float[]{0.9f, 0.3f, 0.15f};
+        return RGB_KIN;
     }
 
     /** ModScars.draw (Medium and High): seams over the hull. W, H = hull canvas size. */
@@ -373,10 +384,11 @@ public final class ModShipFx {
             if (dd < bd) { bd = dd; best = i; }
             if (age(m[i * 4 + 3], now) > age(m[old * 4 + 3], now)) old = i;
         }
-        int i = best >= 0 && bd < 30 * 30 ? best : free >= 0 ? free : old;
-        float dt = m[i * 4 + 3] < 0 || i != best ? 99999 : age(m[i * 4 + 3], now);
+        boolean same = best >= 0 && bd < 30 * 30;   // the same muzzle as an earlier shot
+        int i = same ? best : free >= 0 ? free : old;
+        float dt = same ? age(m[i * 4 + 3], now) : 99999;
         m[i * 4] = lx; m[i * 4 + 1] = ly;
-        m[i * 4 + 2] = heatAfter(i == best ? m[i * 4 + 2] : 0, dt);
+        m[i * 4 + 2] = heatAfter(same ? m[i * 4 + 2] : 0, dt);
         m[i * 4 + 3] = stamp(now);
     }
 

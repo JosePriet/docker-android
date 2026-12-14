@@ -329,12 +329,13 @@ public final class ModShield {
             }
             float segDeg = ps.spin + seg * 30.0f;
             float sw = W * dent(segDeg + 15.0f, now, ripAng, ripAt, ripK);
-            if (frac <= 0 && !rebooting) {
+            long f = now - fizzleAt;
+            if (f >= 0 && f < BREAK_MS + 160) {
                 // FX batch 1 #1: sequential break from the last impact point round both sides to the opposite point
-                long f = now - fizzleAt;
+                // (also while a reboot starts on the same frame: the reboot relight shows behind the wave)
                 float bt = ModShipFx.breakAt(segDeg + 15.0f, breakDeg);
                 float l = f - bt;
-                a = l < 0 ? 0.42f : 0.0f;                                   // still holding
+                a = l < 0 ? 0.42f : rebooting ? a : 0.0f;                   // still holding / broken
                 if (l >= 0 && l < 160) {                                     // flashes as it shatters
                     q(SEG_FL[seg], "shield_segment", sw * 1.02f, segDeg, 0.95f * (1 - l / 160.0f), r, g, b, 0, 0);
                     if (!shardDone[seg]) { shardDone[seg] = true; shards(ps, segDeg + 15.0f, rad, r, g, b); }
@@ -363,7 +364,7 @@ public final class ModShield {
             q(RIP[i], "shield_ripple", d * (0.32f + 0.18f * k), ripAng[i], (1 - k) * (1 - k) * 0.95f, r, g, b, ox, oy);
         }
         // sputter sparks below 25% and while the break wave runs
-        boolean fizz = frac <= 0 && !rebooting && now - fizzleAt < BREAK_MS + 160;
+        boolean fizz = now - fizzleAt >= 0 && now - fizzleAt < BREAK_MS + 160;
         if (low || fizz) {
             int n = fizz ? SPUT.length : 2;
             for (int i = 0; i < n; i++) {

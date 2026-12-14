@@ -21,6 +21,12 @@ Quality: Low = only the emergency tint; Medium = all but shards; High = all. Eve
 Not in this batch: #4 moving parts (owner has not saved picks on the per-hull parts page yet). Glow pulse on fire already existed (v59 item 7), unchanged.
 
 ## Checks
-- `MODVER_NAME=v47-test bash scripts/check.sh 54`: PASS (all JVM tests incl. VFX1 VALUES-OK, VBUD VALUES-OK). Test APK 73.41 MB (under 90), sha256 85a37dd4cd107d91004aa4c6e841246828798aad3b9a6ffda7944982e39e060d, copy space-corsair/v75-fx-batch1/space-corsair-v75-fx-batch1-test.apk (not a release).
+- `MODVER_NAME=v47-test bash scripts/check.sh 54`: PASS (all JVM tests incl. VFX1 VALUES-OK, VBUD VALUES-OK). Test APK 73.41 MB (under 90), sha256 206c3f2528869799a6e7835d75287867ae157fb18e4fefd2bb241b578fab5d53, copy space-corsair/v75-fx-batch1/space-corsair-v75-fx-batch1-test.apk (not a release).
 - Two-agent check: audits/v75-fx-batch1-two-agent-check.md.
 - Needs in-game: the look of the dent and break, whether the ring fires at the right moment on each hull, steering trail positions on big hulls, seam placement on each hull.
+
+## Verify-1 fixes (audits/v75-fx-batch1-verify-1.md)
+- Break wave now shows when a reboot starts on the same frame (the normal case); the reboot relight shows behind the wave.
+- Speed ring: no cap learning for 3 s after a boost (coasting down no longer raises the learnt cruise speed). VFx1 covers it.
+- Barrel heat: a new muzzle no longer inherits another mount's heat. Steering trails have their own catch. Emergency tint and seam colours reuse static arrays.
+- Not changed: "killing hit never sets breakDeg": ModLive.hit runs before applyDamage, so the shield is still above 0 on the killing hit and impact() records it.

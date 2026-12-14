@@ -40,6 +40,12 @@ public class VFx1 {
         ModShipFx.onLevel();
         is("again next sector", ModShipFx.speedStep(12f, true, 16));
         ModShipFx.resetEngine();
+        for (int i = 0; i < 30; i++) ModShipFx.speedStep(10, false, 100);
+        ModShipFx.speedStep(14, true, 16);                       // pop
+        for (int i = 0; i < 10; i++) ModShipFx.speedStep(13, false, 100);   // coasting down after the boost
+        ModShipFx.onLevel();
+        is("coasting does not raise the cap", ModShipFx.speedStep(11.5f, true, 16));
+        ModShipFx.resetEngine();
         ModShipFx.speedStep(10, false, 100);
         is("no pop before the cap is learnt", !ModShipFx.speedStep(15, true, 16));
 
