@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 745
+    .line 801
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,10 +34,22 @@
     .registers 3
 
     .prologue
-    .line 746
+    .line 803
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModSkill;->skipCut()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_7
+
+    .line 805
+    :goto_6
+    return-void
+
+    .line 804
+    :cond_7
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModSkill;->request:Z
 
-    return-void
+    goto :goto_6
 .end method

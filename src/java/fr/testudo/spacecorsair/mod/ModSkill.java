@@ -232,6 +232,7 @@ public final class ModSkill {
                 burst(ps, sz);
                 ModSound.play("doom_nova", 0.9f, 1.25f, 500);
             } else if (k == BARRAGE) {
+                ModVfx.particleRing("fx_ring_double", ps.position.x, ps.position.y, sz * 0.4f, sz * 2.4f, 520, factionCol(ps, COL[k]), 0.8f);   // batch 3: ring blast
                 launch(ps, sz);
                 ModSound.play("doom_charge", 0.6f, 1.8f, 300);
             } else {
@@ -494,6 +495,7 @@ public final class ModSkill {
     }
 
     private static void drawOver0(PlayerShip ps) {
+        try { factionCast(ps); } catch (Throwable t) { /* cosmetic */ }   // FX batch 3: faction skill cast sequence
         int k = owner;
         if (k == NONE || ps == null) return;
         long t = System.currentTimeMillis();
@@ -517,6 +519,7 @@ public final class ModSkill {
                     ModFx.lastStretch(0.05f);
                 }
             } else if (k == BARRAGE) {
+                chargeRing(ps, sz, f, factionCol(ps, c), t);   // FX batch 3 #12 B: common charge ring on every class skill
                 // marker sweep: each target is painted in turn, lock lines from the hull
                 int n = painted.size();
                 for (int i = 0; i < n; i++) {
@@ -533,6 +536,7 @@ public final class ModSkill {
                     else ModFx.line(ps.position.x, ps.position.y, e.position.x, e.position.y, c[0], c[1], c[2], 0.35f * lockA);
                 }
             } else {
+                chargeRing(ps, sz, f, factionCol(ps, c), t);   // FX batch 3 #12 B: common charge ring on every class skill
                 float R = Math.max(BULWARK_RADIUS, sz * 1.6f);
                 ModFx.spr(art("fx_skill_shield_dome") ? "fx_skill_shield_dome" : "fx_hex", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, (t / 30.0f) % 360, c[0], c[1], c[2], 0.25f + 0.3f * f, true);
                 ModFx.spr("fx_ring", ps.position.x, ps.position.y, R * 2 * f, R * 2 * f, 0, c[0], c[1], c[2], 0.6f, true);
@@ -621,11 +625,63 @@ public final class ModSkill {
             cutTex = t != null && t.name > 0 ? t : null;
             cutName = name.toUpperCase();
             cutSub = h != null ? ModLang.re(h.name) : "";
-            cr = col[0]; cg = col[1]; cb = col[2];
+            float[] fc = factionCol(ps, col);   // FX batch 3 #12 B: banner tinted by the hull's faction
+            cr = fc[0]; cg = fc[1]; cb = fc[2];
             cutAt = SystemClock.uptimeMillis();
         } catch (Throwable t) {
             // no banner
         }
+    }
+
+    /** FX batch 3 #12 B (skippable): jump a showing banner to its slide-out. True when there was one to skip. */
+    static boolean skipCut() {
+        long c = cutAt;
+        if (c == 0) return false;
+        long age = SystemClock.uptimeMillis() - c;
+        if (age < 0 || age >= SKIP_AT) return false;
+        cutAt = SystemClock.uptimeMillis() - SKIP_AT;   // banner() slides out from SKIP_AT
+        return true;
+    }
+
+    static final long SKIP_AT = 880;
+
+    /** The hull's faction colour (ModCapitals.FACTIONS), else the given skill colour. */
+    static float[] factionCol(PlayerShip ps, float[] dflt) {
+        try {
+            String key = ps == null ? null : ModShips.factionKey(ps);
+            if (key != null) for (ModCapitals.Faction f : ModCapitals.FACTIONS) if (key.equals(f.key)) return new float[]{f.r, f.g, f.b};
+        } catch (Throwable t) {
+            // skill colour
+        }
+        return dflt;
+    }
+
+    /** FX batch 3 #12 B: the common charge ring closing in on the hull over a telegraph (f 0 -> 1). */
+    static void chargeRing(PlayerShip ps, float sz, float f, float[] c, long t) {
+        float R = sz * 2.0f * (1 - 0.7f * f);
+        String ring = ModArt.ready("fx_ring_double") != null ? "fx_ring_double" : "fx_ring";
+        ModFx.spr(ring, ps.position.x, ps.position.y, R, R, (t / 6.0f) % 360, c[0], c[1], c[2], 0.3f + 0.45f * f, true);
+    }
+
+    // ---------------- faction skills (Kre'tari dimension shift): the same cast sequence when the player's Large hull shifts
+    private static boolean wasShift;
+    private static long fcastAt;
+    private static float[] fcastCol;
+
+    /** ModSkill.drawOver: ring converges, flash, ring blast and banner as a Large Kre'tari hull enters its shift. */
+    static void factionCast(PlayerShip ps) {
+        boolean sh = ModDimension.shifted(ps);
+        if (sh && !wasShift && ModScars.cls(ps) >= 3 && ModVfx.quality() != ModVfx.LOW) {
+            fcastAt = System.currentTimeMillis();
+            fcastCol = factionCol(ps, COL[BURST]);
+            flash(fcastCol, 0.3f);
+            cutIn(ps, ModLang.tr("DIMENSION SHIFT"), fcastCol);
+            float sz = size(ps);
+            ModVfx.particleRing("fx_ring_double", ps.position.x, ps.position.y, sz * 0.4f, sz * 2.4f, 520, fcastCol, 0.8f);
+        }
+        wasShift = sh;
+        long a = System.currentTimeMillis() - fcastAt;
+        if (fcastCol != null && a >= 0 && a < 350) chargeRing(ps, size(ps), Math.min(1, 0.5f + a / 700f), fcastCol, System.currentTimeMillis());
     }
 
     /** Full-screen additive flash on a cast (alpha decays over FLASH_MS). */
@@ -743,7 +799,10 @@ public final class ModSkill {
             final SkillButton bt = new SkillButton(act, d);
             bt.setVisibility(View.GONE);
             bt.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { request = true; }
+                public void onClick(View v) {
+                    if (skipCut()) return;   // FX batch 3: a tap while the banner shows skips it
+                    request = true;
+                }
             });
             int s = (int) (62 * d);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(s, s, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
