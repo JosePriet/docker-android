@@ -25,6 +25,12 @@ Rules: Low quality = none of this; Large items need Battleship/Titan/Capital and
 Numbers I picked (tell owner): running-light cycle 4.2 s, Reaver pulse 2.6 to 1.0 s, facet answer 380 ms, spall every 250 ms, port step 70 ms, police 0.4 s per colour, CCEF double pulse per 1.2 s, Varn range 4 hull widths.
 
 ## Checks
-- `MODVER_NAME=v47-test bash scripts/check.sh 54`: PASS (incl. VFX1, VFX2, VBUD). Test APK 73.41 MB, sha256 24cb563a76c39f2a6673fe4cc38a3400827e5537f1077c5156394546aa2e121c, copy space-corsair/v76-fx-batch2/space-corsair-v76-fx-batch2-test.apk (not a release).
+- `MODVER_NAME=v47-test bash scripts/check.sh 54`: PASS (incl. VFX1, VFX2, VBUD). Test APK 73.41 MB, sha256 3ffe0a14320e4d654dfd1c3004bd9ee0c38fd3a6b5e1d71eb4c99bf638898bc1, copy space-corsair/v76-fx-batch2/space-corsair-v76-fx-batch2-test.apk (not a release).
 - Two-agent check: audits/v76-fx-batch2-two-agent-check.md.
 - Needs in-game: each faction look, band positions on each hull's light layer, pinlight positions on police hulls.
+
+## Verify-1 fixes (audits/v76-fx-batch2-verify-1.md)
+- Every ModFactionFx entry (over, hit, fired, drain) has its own catch; the quality and map checks moved inside it; varn() checks for a null level.
+- Bone knit only on a regrowing wound (life rising under 98% within 20 s of a hit), at most every 4 s; no longer fires on passive regen or at hull centre.
+- Pooled respawns with another faction start from fresh state (no false heal flash, no stale wound light). A ship first seen already shifted or veiled no longer plays the shed / veil break.
+- hit() uses its own temporary vector; the light-layer name is cached and only built for factions that use it.
