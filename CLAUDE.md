@@ -7,25 +7,26 @@ Android game mod (Space Corsair 1.5.1). Java mod code is compiled, dexed and mer
 - `src/java/fr/testudo/spacecorsair/mod/*.java`: mod code (Java 8, against `work/game_v168.jar`).
 - `src/patch/hooks*.py`: smali patches, already applied to `work/smali` (logged in `work/HOOKS_APPLIED.txt`). A new patch = a new script, run once, logged.
 - `work/modart/`: shipped art, lossless WebP only (`scripts/losslessify.py`). Never downscale or lossily compress art.
-- APK at or under 90 MB (owner 2026-12-01; build.sh fails above it). Visual art the game does not need in the APK is a downloaded asset pack: refit stages in `work/packart_stages/modart/`, wrecks and extra effects in `work/packart/modart/` (tools/updates/README.md "Asset pack"). Code must fall back when a pack image is missing.
+- APK under 90,000,000 bytes (owner 2026-12-01; build.sh and release.sh fail at or above it). Visual art the game does not need in the APK is a downloaded asset pack: refit stages in `work/packart_stages/modart/`, wrecks and extra effects in `work/packart/modart/` (tools/updates/README.md "Asset pack"). Code must fall back when a pack image is missing.
 - `i18n/`: Spanish (`i18n/lang/build_es_json.py` rebuilds `es_full.json`). New player-facing text needs EN and ES.
 - `incoming/`: ChatGPT art and data not yet integrated. `emulator-tests/`: CI test flow (branch `emulator-tests`).
 - Signing key `work/key.p12` (not in git; owner keeps no copy; copy at `/mnt/project-files/space-corsair/keys/key.p12`; password `android`).
 - `server/rendezvous/`: internet lobby (Cloudflare Worker + Durable Object, live at sc-rendezvous.spacecs-coop.workers.dev; owner page /admin uses keys/admin.key; `python3 scripts/sc_reports.py` downloads CSVs). Tests: `node test/registry.test.mjs` (REGISTRY OK). Credentials only in `/mnt/project-files/space-corsair/keys/`.
-- `work/smali/fr/testudo/spacecorsair/mod/`: built mod smali, committed with each build.
+- `work/smali/fr/testudo/spacecorsair/mod/`: built mod smali, committed with each build (build.sh refreshes it, and `i18n/lang/es_full.json`, only after a fully verified build).
+- Release signer pin: `scripts/release-cert.sha256` (v47 certificate). `src/Sign.java` and `src/VerifyApk.java` reject any other signer, a failed verification, a wrong version or an APK at or over the size limit; each signed APK gets a `<apk>.build` record (source SHA, DEX and APK SHA-256, size, signer).
 
-## Branches and versions (updated 2026-11-17, audit I1/I5)
-- `sc-mod-workspace`: work branch; every update branches from it and merges back after the owner's OK. Released: v45 (build 52, 113d24f, 2026-11-19).
-- v45 (build 52): internet play + whole-game audit fixes + owner's fix list. Two builds: public, and private DEV (`DEV_KEY_FILE=<key> bash build.sh`; key /mnt/project-files/space-corsair/keys/dev.key).
+## Branches and versions (updated 2026-12-15)
+- `sc-mod-workspace`: work branch; every update branches from it and merges back after the owner's OK. Last release and what is merged since: `docs/RELEASES.md`.
+- Two builds: public, and private DEV (`DEV_KEY_FILE=<key> bash build.sh`; key /mnt/project-files/space-corsair/keys/dev.key). The DEV APK can never be staged.
 - `releases`: GitHub Release workflow (`.github/workflows/release.yml`), publishes on a release/VERSION change. Links: releases/download/<ver>/space-corsair-mod.apk.
 - `emulator-tests` / `emulator-results`: CI emulator flow (also the two-runner internet check, `tests/netcloud/`).
 - `claude/project-thread-qs9twg`: titan damage-test harness; not merged by design (test code only).
 - `master`: unused, 52 commits apart from `sc-mod-workspace`; nothing deleted (owner 2026-11-17).
 
 ## Commands
-- Build + checks: `MODVER_NAME=v45 bash scripts/check.sh 52` (build number, shown name). Runs `build.sh` (javac, dex, smali, JVM `-Xverify:all` tests V17 V30 V34 V35 V37W V42 V44S V49 ..., Spanish locale, version stamp, signing); prints PASS/FAIL; log `out/build-v<version>.log`; exit code preserved.
+- Build + checks: `MODVER_NAME=v48 bash scripts/check.sh 55` (build number, shown name). Runs `build.sh` in a fresh `out/.candidate.*` dir (javac, dex, smali, JVM `-Xverify:all` tests V17 V30 V34 V35 V37W V42 V44S V49 ..., economy pace check, Spanish locale, version stamp, signing, signer pin); any failed step exits nonzero and leaves no APK; prints PASS/FAIL; log `out/build-v<version>.log`; exit code preserved. About 35 s. Regression test of the build itself: `bash scripts/test-build-integrity.sh`.
 - Emulator test: APK to `tests/apks/space-corsair.apk` on branch `emulator-tests`, set the matrix tag, push; results on `emulator-results`. Free-tier minutes: batch fixes, one run per update.
-- Release: `scripts/release.sh v<version> <apk> "<notes>"` (needs a worktree of `releases`), then bump `release/VERSION`. Before it: final two-agent check (`audits/<ver>-*two-agent-check.md`) and the directive audit done on that exact APK, with its `sha256sum` in `audits/<ver>-*directive-audit.md`; the hooks refuse both steps otherwise.
+- Release: `scripts/release.sh v<version> <apk> "<notes>"` (needs a worktree of `releases`; the APK must be built with `MODVER_NAME=v<version>` and keep its `.build` record) stages the APK and record, then bump `release/VERSION`; the release workflow re-verifies both before upload. Before it: final two-agent check (`audits/<ver>-*two-agent-check.md`) and the directive audit done on that exact APK, with its `sha256sum` in `audits/<ver>-*directive-audit.md`; the hooks refuse both steps otherwise.
 
 ## Working rules
 - Start with the relevant files; grep before reading; widen only when needed or asked.
