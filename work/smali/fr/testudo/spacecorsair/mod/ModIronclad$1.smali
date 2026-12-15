@@ -45,49 +45,19 @@
     .registers 6
 
     .prologue
-    .line 442
-    :try_start_0
+    .line 440
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModIronclad$1;)V
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->run(Ljava/util/concurrent/Callable;)Ljava/lang/Object;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModIronclad$1$2;
 
-    move-result-object v0
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1;->val$a:Landroid/app/Activity;
 
-    check-cast v0, Ljava/lang/String;
-    :try_end_b
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_b} :catch_1d
+    invoke-direct {v1, p0, v2}, Lfr/testudo/spacecorsair/mod/ModIronclad$1$2;-><init>(Lfr/testudo/spacecorsair/mod/ModIronclad$1;Landroid/app/Activity;)V
 
-    .line 446
-    :goto_b
-    if-eqz v0, :cond_17
-
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1;->val$a:Landroid/app/Activity;
-
-    const/4 v2, 0x0
-
-    invoke-static {v1, v0, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 447
-    :cond_17
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1;->val$a:Landroid/app/Activity;
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUi;->refreshBar(Landroid/app/Activity;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->submit(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
 
     .line 448
     return-void
-
-    .line 443
-    :catch_1d
-    move-exception v0
-
-    .line 444
-    const/4 v0, 0x0
-
-    goto :goto_b
 .end method

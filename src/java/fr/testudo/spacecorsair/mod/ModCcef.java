@@ -518,6 +518,13 @@ public final class ModCcef {
         if (!ON) return;
         try {
             if (ps == null) return;
+            if (!awardLoaded) {
+                SharedPreferences prefs = ModQol.prefs();
+                if (prefs == null) return;
+                victory = prefs.getString(ModJournal.AWARD, null);
+                awardLoaded = true;
+            }
+            if (victory != null) { if (!ModPrologue.active) settle(ps); return; }
             if (ps.removed || ps.life <= 0) { playerDied(); return; }
             Level lvl = ObjectRegistry.INSTANCE.game.currentLevel;
             if (lvl != lastLevel) { lastLevel = lvl; onLevel(lvl == null ? null : lvl.id); }
@@ -677,23 +684,44 @@ public final class ModCcef {
         e.specificNameDecalX = -1;
     }
 
+    private static String victory;
+    private static long retryAt;
+    private static boolean awardLoaded;
+
     private static void win(PlayerShip ps) {
-        log("squad destroyed");
-        if (!achGiven) { achGiven = true; achieve(); }
-        try {
-            ModQol.addCredits(ModTune.i("ccef.reward_credits", REWARD_CREDITS, 0, 100000000), ps);
-            SharedPreferences p = ModQol.prefs();
-            if (p != null) {
-                SharedPreferences.Editor ed = p.edit().putInt("v35_core_neutral", ModV35.cores("neutral") + REWARD_NEUTRAL_CORES);
-                for (ModCapitals.Faction f : ModCapitals.FACTIONS) ed.putInt("v35_core_" + f.key, ModV35.cores(f.key) + REWARD_FACTION_CORES);
-                ed.putInt("ccef_clears", clears() + 1).commit();
-            }
-            ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.addCreditInApp(REWARD_ALIEN);
-            ModQol.post(ModLang.tr("Human Intergalactic Council: we did not know you were such a skilled hunter. Take this as the price of our mistake: 10,000,000 credits, 10 core parts, 2 cores of every faction and 20 alien credits. Know this: you will not escape next time."));
-        } catch (Throwable t) {
-            // part of the reward may be missing
+        if (victory == null) {
+            int amount = ModTune.i("ccef.reward_credits", REWARD_CREDITS, 0, 100000000);
+            victory = clears() + "," + amount + "," + REWARD_NEUTRAL_CORES + "," + REWARD_FACTION_CORES + "," + REWARD_ALIEN;
         }
-        end("squad destroyed", false);
+        settle(ps);
+    }
+
+    private static void settle(PlayerShip ps) {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now < retryAt) return;
+        retryAt = now + 1000;
+        try {
+            ModJournal j = ModJournal.current();
+            if (!j.victory(victory)) return;
+            String[] keys = new String[ModCapitals.FACTIONS.length];
+            for (int i = 0; i < keys.length; i++) keys[i] = ModCapitals.FACTIONS[i].key;
+            boolean es = ModLang.spanish();
+            String ticket = victory;
+            synchronized (ModQol.class) {
+                if (!j.grant(ticket, keys, es)) return;
+                victory = null;
+                retryAt = 0;
+                try { ModQol.loadInbox(j.prefs); } catch (RuntimeException e) { log("receipt: " + e); }
+            }
+            end("squad destroyed", false);
+            if (!achGiven) { achGiven = true; achieve(); }
+            int credits = Integer.parseInt(ticket.split(",")[1]);
+            ModNotify.push(ModNotify.AI, ModJournal.receipt(ticket, es));
+            ModQol.showCredits(credits, ps);
+            fr.testudo.spacecorsair.game.achievements.AchievementEventListener.onPlayerEarnMoney(credits);
+        } catch (Exception e) {
+            log("reward: " + e);
+        }
     }
 
     private static void end(String why, boolean notice) {

@@ -1,64 +1,120 @@
 package fr.testudo.spacecorsair.mod;
 
+import android.app.Activity;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
+import fr.testudo.spacecorsair.engine.GameThread;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
-import java.util.ArrayList;
 import java.util.concurrent.Callable;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Audit B2 (owner 2026-11-17): screen-thread actions that change the ship, credits, inventory and the save (refit
- * purchase, gift-code redeem) run on the game thread. The caller waits for the result. When the game thread is paused
- * (it cannot race then) or does not take the job within 2 s, the job runs on the caller instead.
- */
+/** One outstanding mutation. The UI never waits for or takes over a game job. */
 final class ModGameQueue {
     private ModGameQueue() {}
-
-    private static final class Job {
-        final Callable<Object> c;
-        final AtomicBoolean claimed = new AtomicBoolean();
-        final CountDownLatch done = new CountDownLatch(1);
-        Object out;
-        Throwable err;
-        Job(Callable<Object> c) { this.c = c; }
-        void run() {
-            try { out = c.call(); } catch (Throwable t) { err = t; }
-            done.countDown();
+    static abstract class Reply {
+        final Activity activity;
+        Reply(Activity activity) { this.activity = activity; }
+        abstract void done(String message);
+        void notice(boolean running) {
+            if (activity == null || activity.isFinishing()) return;
+            String text = ModLang.spanish()
+                    ? (running ? "Guardando. Espera un momento." : "Juego ocupado. Inténtalo de nuevo.")
+                    : (running ? "Saving. Please wait." : "Game busy. Try again.");
+            Toast.makeText(activity, text, Toast.LENGTH_SHORT).show();
         }
     }
 
-    private static final ArrayList<Job> jobs = new ArrayList<Job>();
-    private static volatile Thread gameThread;
+    interface Dispatch { void post(Runnable r, long ms); }
+    private static Job active;
+    static final class Job {
+        final Callable<String> work;
+        final Reply reply;
+        final Dispatch ui;
+        boolean claimed;
+        Job(Callable<String> work, Reply reply, Dispatch ui) {
+            this.work = work; this.reply = reply; this.ui = ui;
+        }
+    }
 
-    @SuppressWarnings("unchecked")
-    static <T> T run(Callable<T> c) throws Exception {
-        Job j = new Job((Callable<Object>) (Callable<?>) c);
-        boolean paused;
-        try { paused = ObjectRegistry.INSTANCE.game.gameThread.paused; } catch (Throwable t) { paused = true; }
-        if (paused || Thread.currentThread() == gameThread || gameThread == null || !gameThread.isAlive()) {
-            j.claimed.set(true);
-            j.run();
-        } else {
-            synchronized (jobs) { jobs.add(j); }
-            if (!j.done.await(2000, TimeUnit.MILLISECONDS) && j.claimed.compareAndSet(false, true)) {
-                synchronized (jobs) { jobs.remove(j); }
-                ModDev.ev("gamequeue", "game thread idle: ran on the caller");
-                j.run();
+    static void submit(Callable<String> work, Reply reply) {
+        final Handler main = new Handler(Looper.getMainLooper());
+        final Job j = enqueue(work, reply, new Dispatch() {
+            public void post(Runnable r, long delay) { main.postDelayed(r, delay); }
+        });
+        if (j == null) return;
+        // Station activities can pause ticks. The stock loop waits on this
+        // monitor in GameThread.run. Holding it also excludes resumeGame.
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    GameThread game = ObjectRegistry.INSTANCE.game.gameThread;
+                    if (game == null || !game.paused) return;
+                    java.lang.reflect.Field field = GameThread.class.getDeclaredField("mPauseLock");
+                    field.setAccessible(true);
+                    synchronized (field.get(game)) {
+                        if (game != ObjectRegistry.INSTANCE.game.gameThread || !game.paused
+                                || game.getState() != Thread.State.WAITING) return;
+                        // A paused flag alone cannot rule out a stalled in-flight tick.
+                        for (StackTraceElement frame : game.getStackTrace()) {
+                            if ("java.lang.Object".equals(frame.getClassName())) continue;
+                            if (GameThread.class.getName().equals(frame.getClassName())
+                                    && "run".equals(frame.getMethodName())) execute(j);
+                            break;
+                        }
+                    }
+                } catch (Exception unavailable) { /* normal drain or timeout */ }
             }
-            j.done.await();
-        }
-        if (j.err instanceof Exception) throw (Exception) j.err;
-        if (j.err != null) throw new RuntimeException(j.err);
-        return (T) j.out;
+        }, "station-pause").start();
     }
 
-    /** ModCaps.tick (game thread), every frame. */
+    static Job enqueue(Callable<String> work, final Reply reply, final Dispatch ui) {
+        final Job j = new Job(work, reply, ui);
+        synchronized (ModGameQueue.class) {
+            if (active != null) {
+                ui.post(new Runnable() { public void run() { reply.notice(false); } }, 0);
+                return null;
+            }
+            active = j;
+        }
+        ui.post(new Runnable() {
+            public void run() {
+                boolean started;
+                synchronized (ModGameQueue.class) {
+                    if (active != j) return;
+                    started = j.claimed;
+                    if (!started) active = null;
+                }
+                // A claimed job may already have committed. Report pending and
+                // keep the slot until the definitive result, without blocking.
+                reply.notice(started);
+            }
+        }, 2000);
+        return j;
+    }
+
     static void drain() {
-        gameThread = Thread.currentThread();
-        if (jobs.isEmpty()) return;
-        ArrayList<Job> l;
-        synchronized (jobs) { l = new ArrayList<Job>(jobs); jobs.clear(); }
-        for (Job j : l) if (j.claimed.compareAndSet(false, true)) j.run();
+        Job j;
+        synchronized (ModGameQueue.class) { j = active; }
+        if (j != null) execute(j);
+    }
+
+    private static void execute(final Job j) {
+        synchronized (ModGameQueue.class) {
+            if (active != j || j.claimed) return;
+            j.claimed = true;
+        }
+        String result;
+        try { result = j.work.call(); }
+        catch (Throwable failed) { result = null; }
+        final String message = result;
+        j.ui.post(new Runnable() {
+            public void run() {
+                synchronized (ModGameQueue.class) {
+                    if (active != j) return;
+                    active = null;
+                }
+                if (j.reply.activity == null || !j.reply.activity.isFinishing()) j.reply.done(message);
+            }
+        }, 0);
     }
 }

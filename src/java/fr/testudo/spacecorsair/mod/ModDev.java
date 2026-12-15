@@ -154,8 +154,7 @@ public final class ModDev {
             .setView(input)
             .setPositiveButton(ModLang.tr("Redeem"), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
-                    String msg = redeem(String.valueOf(input.getText()));
-                    Toast.makeText(a, msg, Toast.LENGTH_LONG).show();
+                    redeemAsync(a, String.valueOf(input.getText()));
                 }
             })
             .setNegativeButton(ModLang.tr("Cancel"), null)
@@ -173,20 +172,30 @@ public final class ModDev {
         String c = code == null ? "" : code.replace(" ", "").replace("-", "").toUpperCase();
         if (!CODE.equals(c) || !devCodeAllowed()) return false;   // offline in every build; online refusal lives in ModLobby/ModLan
         try {
-            Toast.makeText(a, redeem(code), Toast.LENGTH_LONG).show();
+            redeemAsync(a, code);
         } catch (Exception e) {
             // no toast
         }
         return true;
     }
 
+    private static void redeemAsync(final Activity a, final String code) {
+        ModGameQueue.submit(new java.util.concurrent.Callable<String>() {
+            public String call() { return redeemNow(code); }
+        }, new ModGameQueue.Reply(a) {
+            void done(String msg) {
+                if (msg == null) return;
+                if (a == null) ModQol.post(msg);
+                else Toast.makeText(a, msg, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
     public static String redeem(final String code) {
-        // audit D1 / fix list 2A: DEV registration is automatic in the private DEV build (ModLobby.autoDev); no typed key
-        try {   // audit B2 (owner): applied on the game thread
-            return ModGameQueue.run(new java.util.concurrent.Callable<String>() { public String call() { return redeemNow(code); } });
-        } catch (Exception e) {
-            return ModLang.tr("Gift code failed: ") + e.getMessage();
-        }
+        String c = code == null ? "" : code.replace(" ", "").replace("-", "").toUpperCase();
+        if (!CODE.equals(c) || !devCodeAllowed()) return ModLang.tr("Unknown gift code.");
+        redeemAsync(null, code);
+        return ModLang.spanish() ? "Procesando código." : "Processing gift code.";
     }
 
     private static String redeemNow(String code) {

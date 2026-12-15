@@ -508,13 +508,14 @@ public class ModV35 {
             String.valueOf(n >= REFIT_MAX ? 0 : partsFor(n + 1)), String.valueOf(parts()), b.toString(), coreName(coreKey(h)), String.valueOf(cores(coreKey(h)))};
     }
 
-    /** Buys the next refit level of the current ship (docked only). Returns the message to show. */
-    public static String buy() {
-        try {   // audit B2 (owner): applied on the game thread
-            return ModGameQueue.run(new java.util.concurrent.Callable<String>() { public String call() { return buyNow(); } });
-        } catch (Throwable th) {
-            return null;
-        }
+    /** Bind a delayed tap to the displayed ship and level. */
+    static void buy(final SpaceObjectType ship, final int level, ModGameQueue.Reply reply) {
+        ModGameQueue.submit(new java.util.concurrent.Callable<String>() {
+            public String call() {
+                if (currentShip() != ship || ModV35.level(ship) != level) return null;
+                return buyNow();
+            }
+        }, reply);
     }
 
     private static String buyNow() {
@@ -531,13 +532,8 @@ public class ModV35 {
             if (parts() < need) return ModLang.tr("Not enough rare parts (elites, bosses, rare salvage).");
             String core = n + 1 == REFIT_MAX ? coreKey(ModShips.hull(t)) : null;
             if (core != null && cores(core) < 1) return ModLang.tr("The last refit needs a ") + coreName(core) + ModLang.tr(" (stock bosses, renegade hunts, rival flagships).");
-            SharedPreferences p = ModQol.prefs();
-            if (p == null) return null;
-            inv.removeCredit(c);
-            SharedPreferences.Editor ed = p.edit().putInt("v35_refit_" + t.name(), n + 1).putInt("v35_parts", parts() - need);
-            if (core != null) ed.putInt("v35_core_" + core, cores(core) - 1);
-            ed.commit();
-            ps.applyGear();
+            if (ModPrologue.active || !ModJournal.current().refit(t.name(), n, c, need, core)) return null;
+            try { ps.applyGear(); } catch (Throwable refresh) { /* durable, reapplied on load */ }
             ModDev.ev("refit", t.name() + " level " + (n + 1) + " paid " + c + " cr + " + need + " parts" + (core != null ? " + core " + core : ""));
             return ModLang.tr("Refit complete: level ") + (n + 1) + " / " + REFIT_MAX + ".";
         } catch (Throwable th) {
