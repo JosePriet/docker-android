@@ -16,7 +16,7 @@ assemble(){
   sha256sum "$W/classes.dex"
 }
 tests=(V17b V17 V30 V34 V35 V37W V42 V44S
-       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI})
+       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI,VJournal})
 run(){
   rm -rf "$W/dtest"; mkdir "$W/dtest"
   TEST_CP="$W/game.jar:$PWD/tools/android-4.1.1.4.jar:$PWD/work/stubcls"
@@ -32,7 +32,7 @@ run(){
     done
   ) 2>&1 | tee "$RUN/jvm.log"
   if grep -E '^(FAIL|VERIFY) |(VALUES-FAIL|VERIFY-FAIL| FAILED |!!! )' "$RUN/jvm.log"; then exit 1; fi
-  for m in 'V30 VERIFY-OK' 'B2 AI OK' V{34,35,37W,42,44S,49,60U,SCAR,KRET,ELITE,RESO,DRONE,IRON,VENT,FX1,FX2,PARTS,BUD,DIM,REAV,HELI,CCEF}' VALUES-OK'; do grep -Fq "$m" "$RUN/jvm.log" || exit 1; done
+  for m in 'V30 VERIFY-OK' 'B2 AI OK' 'JOURNAL OK' V{34,35,37W,42,44S,49,60U,SCAR,KRET,ELITE,RESO,DRONE,IRON,VENT,FX1,FX2,PARTS,BUD,DIM,REAV,HELI,CCEF}' VALUES-OK'; do grep -Fq "$m" "$RUN/jvm.log" || exit 1; done
   echo "$1 PASS $(grep -c '^Running ' "$RUN/jvm.log")"
 }
 if [[ ${1:-} == baseline ]]; then

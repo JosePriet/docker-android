@@ -6,345 +6,315 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+        Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;,
+        Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;,
+        Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;
     }
 .end annotation
 
 
 # static fields
-.field private static volatile gameThread:Ljava/lang/Thread;
-
-.field private static final jobs:Ljava/util/ArrayList;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/ArrayList",
-            "<",
-            "Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private static active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .registers 1
-
-    .prologue
-    .line 31
-    new-instance v0, Ljava/util/ArrayList;
-
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-    sput-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
-
-    return-void
-.end method
-
 .method private constructor <init>()V
     .registers 1
 
     .prologue
-    .line 16
+    .line 13
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-.method static drain()V
-    .registers 5
+.method static synthetic access$000(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
+    .registers 1
 
     .prologue
-    .line 58
-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+    .line 12
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->execute(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
 
-    move-result-object v0
-
-    sput-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->gameThread:Ljava/lang/Thread;
-
-    .line 59
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_f
-
-    .line 63
-    :cond_e
     return-void
+.end method
 
-    .line 61
-    :cond_f
-    sget-object v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
+.method static synthetic access$100()Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+    .registers 1
+
+    .prologue
+    .line 12
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+
+    return-object v0
+.end method
+
+.method static synthetic access$102(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+    .registers 1
+
+    .prologue
+    .line 12
+    sput-object p0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+
+    return-object p0
+.end method
+
+.method static drain()V
+    .registers 2
+
+    .prologue
+    .line 97
+    const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
 
     monitor-enter v1
 
-    :try_start_12
-    new-instance v0, Ljava/util/ArrayList;
-
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
-
-    invoke-direct {v0, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-
-    sget-object v2, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
+    :try_start_3
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
     monitor-exit v1
-    :try_end_1f
-    .catchall {:try_start_12 .. :try_end_1f} :catchall_3d
+    :try_end_6
+    .catchall {:try_start_3 .. :try_end_6} :catchall_c
 
-    .line 62
-    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+    .line 98
+    if-eqz v0, :cond_b
 
-    move-result-object v1
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->execute(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
 
-    :cond_23
-    :goto_23
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    .line 99
+    :cond_b
+    return-void
 
-    move-result v0
-
-    if-eqz v0, :cond_e
-
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->claimed:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x1
-
-    invoke-virtual {v2, v3, v4}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_23
-
-    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->run()V
-
-    goto :goto_23
-
-    .line 61
-    :catchall_3d
+    .line 97
+    :catchall_c
     move-exception v0
 
-    :try_start_3e
+    :try_start_d
     monitor-exit v1
-    :try_end_3f
-    .catchall {:try_start_3e .. :try_end_3f} :catchall_3d
+    :try_end_e
+    .catchall {:try_start_d .. :try_end_e} :catchall_c
 
     throw v0
 .end method
 
-.method static run(Ljava/util/concurrent/Callable;)Ljava/lang/Object;
+.method static enqueue(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;)Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
     .registers 7
     .annotation system Ldalvik/annotation/Signature;
         value = {
-            "<T:",
-            "Ljava/lang/Object;",
-            ">(",
+            "(",
             "Ljava/util/concurrent/Callable",
-            "<TT;>;)TT;"
-        }
-    .end annotation
-
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
+            "<",
+            "Ljava/lang/String;",
+            ">;",
+            "Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;",
+            "Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;",
+            ")",
+            "Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;"
         }
     .end annotation
 
     .prologue
-    const/4 v1, 0x1
+    .line 71
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
-    .line 36
-    new-instance v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+    invoke-direct {v0, p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;-><init>(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;)V
 
-    invoke-direct {v2, p0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;-><init>(Ljava/util/concurrent/Callable;)V
-
-    .line 38
-    :try_start_6
-    sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/game/Game;->gameThread:Lfr/testudo/spacecorsair/engine/GameThread;
-
-    iget-boolean v0, v0, Lfr/testudo/spacecorsair/engine/GameThread;->paused:Z
-    :try_end_e
-    .catch Ljava/lang/Throwable; {:try_start_6 .. :try_end_e} :catch_37
-
-    .line 39
-    :goto_e
-    if-nez v0, :cond_24
-
-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
-
-    move-result-object v0
-
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModGameQueue;->gameThread:Ljava/lang/Thread;
-
-    if-eq v0, v3, :cond_24
-
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->gameThread:Ljava/lang/Thread;
-
-    if-eqz v0, :cond_24
-
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->gameThread:Ljava/lang/Thread;
-
-    invoke-virtual {v0}, Ljava/lang/Thread;->isAlive()Z
-
-    move-result v0
-
-    if-nez v0, :cond_3a
-
-    .line 40
-    :cond_24
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->claimed:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
-
-    .line 41
-    invoke-virtual {v2}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->run()V
-
-    .line 51
-    :goto_2c
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->err:Ljava/lang/Throwable;
-
-    instance-of v0, v0, Ljava/lang/Exception;
-
-    if-eqz v0, :cond_77
-
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->err:Ljava/lang/Throwable;
-
-    check-cast v0, Ljava/lang/Exception;
-
-    throw v0
-
-    .line 38
-    :catch_37
-    move-exception v0
-
-    move v0, v1
-
-    goto :goto_e
-
-    .line 43
-    :cond_3a
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
-
-    monitor-enter v3
-
-    :try_start_3d
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
-
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    monitor-exit v3
-    :try_end_43
-    .catchall {:try_start_3d .. :try_end_43} :catchall_71
-
-    .line 44
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->done:Ljava/util/concurrent/CountDownLatch;
-
-    const-wide/16 v4, 0x7d0
-
-    sget-object v3, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
-
-    invoke-virtual {v0, v4, v5, v3}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_6b
-
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->claimed:Ljava/util/concurrent/atomic/AtomicBoolean;
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, v3, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_6b
-
-    .line 45
-    sget-object v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
+    .line 72
+    const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
 
     monitor-enter v1
 
-    :try_start_5b
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->jobs:Ljava/util/ArrayList;
+    .line 73
+    :try_start_8
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
-    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+    if-eqz v2, :cond_19
+
+    .line 74
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;
+
+    invoke-direct {v0, p1}, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;-><init>(Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
+
+    const-wide/16 v2, 0x0
+
+    invoke-interface {p2, v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;->post(Ljava/lang/Runnable;J)V
+
+    .line 75
+    const/4 v0, 0x0
 
     monitor-exit v1
-    :try_end_61
-    .catchall {:try_start_5b .. :try_end_61} :catchall_74
 
-    .line 46
-    const-string v0, "gamequeue"
+    .line 92
+    :goto_18
+    return-object v0
 
-    const-string v1, "game thread idle: ran on the caller"
+    .line 77
+    :cond_19
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
+    .line 78
+    monitor-exit v1
+    :try_end_1c
+    .catchall {:try_start_8 .. :try_end_1c} :catchall_27
+
+    .line 79
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModGameQueue$4;
+
+    invoke-direct {v1, v0, p1}, Lfr/testudo/spacecorsair/mod/ModGameQueue$4;-><init>(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
+
+    const-wide/16 v2, 0x7d0
+
+    invoke-interface {p2, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;->post(Ljava/lang/Runnable;J)V
+
+    goto :goto_18
+
+    .line 78
+    :catchall_27
+    move-exception v0
+
+    :try_start_28
+    monitor-exit v1
+    :try_end_29
+    .catchall {:try_start_28 .. :try_end_29} :catchall_27
+
+    throw v0
+.end method
+
+.method private static execute(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
+    .registers 7
+
+    .prologue
+    .line 102
+    const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
+
+    monitor-enter v1
+
+    .line 103
+    :try_start_3
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+
+    if-ne v0, p0, :cond_b
+
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->claimed:Z
+
+    if-eqz v0, :cond_d
+
+    :cond_b
+    monitor-exit v1
+
+    .line 119
+    :goto_c
+    return-void
+
+    .line 104
+    :cond_d
+    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->claimed:Z
+
+    .line 105
+    monitor-exit v1
+    :try_end_11
+    .catchall {:try_start_3 .. :try_end_11} :catchall_26
+
+    .line 107
+    :try_start_11
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->work:Ljava/util/concurrent/Callable;
+
+    invoke-interface {v0}, Ljava/util/concurrent/Callable;->call()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+    :try_end_19
+    .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_19} :catch_29
+
+    .line 110
+    :goto_19
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->ui:Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;
+
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;
+
+    invoke-direct {v2, p0, v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;-><init>(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;Ljava/lang/String;)V
+
+    const-wide/16 v4, 0x0
+
+    invoke-interface {v1, v2, v4, v5}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;->post(Ljava/lang/Runnable;J)V
+
+    goto :goto_c
+
+    .line 105
+    :catchall_26
+    move-exception v0
+
+    :try_start_27
+    monitor-exit v1
+    :try_end_28
+    .catchall {:try_start_27 .. :try_end_28} :catchall_26
+
+    throw v0
+
+    .line 108
+    :catch_29
+    move-exception v0
+
+    const/4 v0, 0x0
+
+    goto :goto_19
+.end method
+
+.method static submit(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/concurrent/Callable",
+            "<",
+            "Ljava/lang/String;",
+            ">;",
+            "Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;",
+            ")V"
+        }
+    .end annotation
+
+    .prologue
+    .line 40
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    .line 41
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModGameQueue$1;
+
+    invoke-direct {v1, v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$1;-><init>(Landroid/os/Handler;)V
+
+    invoke-static {p0, p1, v1}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->enqueue(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;)Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
+
+    move-result-object v0
+
+    .line 44
+    if-nez v0, :cond_15
+
+    .line 68
+    :goto_14
+    return-void
 
     .line 47
-    invoke-virtual {v2}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->run()V
+    :cond_15
+    new-instance v1, Ljava/lang/Thread;
 
-    .line 49
-    :cond_6b
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->done:Ljava/util/concurrent/CountDownLatch;
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$2;
 
-    invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->await()V
+    invoke-direct {v2, v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$2;-><init>(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
 
-    goto :goto_2c
+    const-string v0, "station-pause"
 
-    .line 43
-    :catchall_71
-    move-exception v0
+    invoke-direct {v1, v2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    :try_start_72
-    monitor-exit v3
-    :try_end_73
-    .catchall {:try_start_72 .. :try_end_73} :catchall_71
+    .line 67
+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
-    throw v0
-
-    .line 45
-    :catchall_74
-    move-exception v0
-
-    :try_start_75
-    monitor-exit v1
-    :try_end_76
-    .catchall {:try_start_75 .. :try_end_76} :catchall_74
-
-    throw v0
-
-    .line 52
-    :cond_77
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->err:Ljava/lang/Throwable;
-
-    if-eqz v0, :cond_83
-
-    new-instance v0, Ljava/lang/RuntimeException;
-
-    iget-object v1, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->err:Ljava/lang/Throwable;
-
-    invoke-direct {v0, v1}, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V
-
-    throw v0
-
-    .line 53
-    :cond_83
-    iget-object v0, v2, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->out:Ljava/lang/Object;
-
-    return-object v0
+    goto :goto_14
 .end method

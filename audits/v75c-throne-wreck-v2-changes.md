@@ -11,5 +11,5 @@ Source: Gemini image edit of the v75 Crimson Throne base (shared project folder 
 
 Notes: v2 is now a single piece (29 other variants in the game are single-piece too). The few small loose fragments in the art fall under the packer's 0.5% speck threshold and are dropped; the debris sheet still supplies loose chunks.
 
-Checks: `MODVER_NAME=v47-test bash scripts/check.sh 54` PASS. APK 73,775,565 bytes, SHA-256 cfa508b9894e10d0f134b2d6ba994153260dd8643ebfe03268f7323a43e68da7 (test build, not released). Wrecks ship in the asset pack, not the APK: the next release must publish a new wrecks pack id or players keep the old v2.
+Checks: `MODVER_NAME=v47-test bash scripts/check.sh 54` PASS. After merging sc-mod-workspace (2026-12-15, smali conflict resolved by rebuilding; smali diff is label renumbering from 3 fewer pieces): PASS again, APK 73,812,429 bytes, SHA-256 d26366f208ca6f4f98f1a5085297a48226d515b06c0f991216a10ba3a4350ec3 (test build, not released). Wrecks ship in the asset pack, not the APK: the next release must publish a new wrecks pack id or players keep the old v2.
 Needs in-game check: Throne wreck v2 on the phone.

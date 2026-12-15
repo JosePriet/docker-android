@@ -19,6 +19,12 @@ public class ModSave {
     static boolean strictInputs = false;
 
     public static void sanitize() {
+        try {
+            ModJournal j = ModJournal.current();
+            ObjectRegistry.INSTANCE.game.playerCurrentShipInventory = j.recover();
+        } catch (Exception error) {
+            ModDev.ev("wallet", "restore pending: " + error);
+        }
         ModV34.boot();
         try {
             Inventory inv = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory;

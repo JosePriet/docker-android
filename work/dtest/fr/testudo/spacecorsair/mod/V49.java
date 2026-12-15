@@ -106,6 +106,33 @@ public class V49 {
         j.join(6000);
         is("version: refused join leaves no link", !ModLan.connected && ModLan.role == ModLan.NONE && ModLan.status.contains("mod v1"));
         hs.close(); ss.close();
+        // review p3-join: FILES now carries the host's pack key; an older host sends only the byte
+        for (int k = 0; k < 2; k++) {
+            ss = new java.net.ServerSocket(ModLan.PORT);
+            j = new Thread(new Runnable() { public void run() { ModLan.join("127.0.0.1"); } });
+            j.start();
+            hs = ss.accept();
+            ho = new DataOutputStream(hs.getOutputStream());
+            ho.writeByte(5); if (k == 0) ho.writeUTF("pack_a:0011223344556677"); ho.flush();
+            if (k == 1) hs.shutdownOutput();
+            j.join(6000);
+            is("files" + (k == 0 ? " + key" : " (older host)") + ": refused join leaves no link, readable text", !j.isAlive() && !ModLan.connected && ModLan.role == ModLan.NONE && ModLan.status.length() > 20);
+            hs.close(); ss.close();
+        }
+        is("files: unreadable hash is not an APK mismatch",
+            "?".equals(ModLan.refusalKey("?", "abc", "")) && "?".equals(ModLan.refusalKey("abc", "?", "")));
+        is("files: no misleading chain prefix", "?".equals(ModLan.refusalKey("abc", "def", new String(new char[401])))
+            && "a:b".equals(ModLan.refusalKey("abc", "def", "a:b")));
+        is("files text: older host keeps the old text", ModLan.filesText(null, "").equals(ModLan.filesText()));
+        is("files text: unreadable side keeps the old text", ModLan.filesText("?", "").equals(ModLan.filesText()) && ModLan.filesText("", "?").equals(ModLan.filesText()));
+        is("files text: same packs blames the APK", ModLan.filesText("a:01,b:02", "a:01,b:02").contains("APK files differ"));
+        is("files text: same packs on built-in blames the APK", ModLan.filesText("", "").contains("APK files differ"));
+        String ft = ModLan.filesText("a:01,b:02", "a:01");
+        is("files text: names both sides (" + ft + ")", ft.contains("Host: b.") && ft.contains("You: a."));
+        ft = ModLan.filesText("a:01", "");
+        is("files text: built-in guest named (" + ft + ")", ft.contains("Host: a.") && ft.contains("You: built-in."));
+        is("files text: same name, other files", ModLan.filesText("a:01", "a:02").contains("both show a"));
+        is("files text: pack name is cleaned and capped", ModLan.packName("x:1,\u0007evil" + new String(new char[80]).replace('\0', 'z') + ":9").length() == 40);
         // v45: the host side. Old tag and wrong version are turned away, the right one is let in, garbage ends the link without a crash
         ModLan.hostForTest();
         Thread.sleep(400);
@@ -213,6 +240,17 @@ public class V49 {
         is("flags: 249 sorted codes", ModFlagData.CODES.length == 249 && ModLanUi.flagIndex("PAN") > ModLanUi.flagIndex("ESP") && ModFlagData.EN.length == 249 && ModFlagData.ES.length == 249);
         is("clean: control characters and length", ModLan.clean("a\nb\u0007cdef", 4).equals("abcd"));
         netTests();
+        // review p2-teach: the automatic-ability names come from the hull info's bold lead words
+        is("teach: wait for drone unlock", !ModTeach.unlocked("mantis", 2) && ModTeach.unlocked("mantis", 3)
+            && !ModTeach.unlocked("verdant", 0) && ModTeach.unlocked("verdant", 1) && ModTeach.unlocked("viper", 0));
+        ModShips.Hull teachHull = ModShips.HULLS[0];
+        is("teach: sector change restarts delay", !ModTeach.due(teachHull, "a", 1) && !ModTeach.due(teachHull, "a", 3999)
+            && !ModTeach.due(teachHull, "b", 1) && !ModTeach.due(teachHull, "b", 3999)
+            && ModTeach.due(teachHull, "b", 1) && !ModTeach.due(teachHull, "b", 4000));
+        is("teach: names from hull info", ModTeach.names("x<br><b>Blood drain</b> (Reaver passive): a<br><b>Feather drones</b> (Mantis): b").equals("Blood drain, Feather drones"));
+        is("teach: none -> empty", ModTeach.names("").equals("") && ModTeach.names(null).equals("") && ModTeach.names("<b>open").equals(""));
+        is("teach: duplicates and long runs dropped", ModTeach.names("<b>A</b><b>A</b><b>" + new String(new char[50]).replace('\0', 'q') + "</b>").equals("A"));
+        is("teach: the line carries the names", ModTeach.line("Blood drain").contains("Blood drain"));
         System.out.println(bad == 0 ? "V49 VALUES-OK" : "V49 VALUES-FAIL " + bad);
         System.exit(bad == 0 ? 0 : 1);
     }

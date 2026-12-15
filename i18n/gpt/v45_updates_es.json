@@ -43,5 +43,11 @@
  "Update available": "Actualización disponible",
  "Download update": "Descargar actualización",
  "Later": "Más tarde",
- "Size": "Tamaño"
+ "Size": "Tamaño",
+ "Download": "Descarga",
+ "Free space required": "Espacio libre necesario",
+ "Content after installation": "Contenido después de instalar",
+ "Download size changed. Check the new size and try again.": "Cambió el tamaño de la descarga. Revisa el nuevo tamaño y vuelve a intentarlo.",
+ "Content verified.": "Contenido verificado.",
+ "Repair content": "Reparar contenido"
 }

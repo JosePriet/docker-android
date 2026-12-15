@@ -47,13 +47,14 @@ public final class ModRefitPanel {
             if (!max) {
                 b.setPositiveButton(ModLang.tr("REFIT"), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
-                        String msg = ModV35.buy();
-                        ModDev.ev("refitpanel", String.valueOf(msg));
-                        if (msg != null) Toast.makeText(a, msg, Toast.LENGTH_SHORT).show();
-                        try {   // v42 (owner): the station's credit counter shows the new balance at once
-                            if (a instanceof fr.testudo.spacecorsair.activity.StationActivity) ((fr.testudo.spacecorsair.activity.StationActivity) a).updateTexts();
-                        } catch (Throwable t) { /* counter refreshes on the next screen */ }
-                        show(a);   // updated level, cost and parts
+                        ModV35.buy(t, Integer.parseInt(rf[0]), new ModGameQueue.Reply(a) {
+                            void done(String msg) {
+                                Toast.makeText(a, msg != null ? msg : ModLang.tr("Refit failed."), Toast.LENGTH_SHORT).show();
+                                if (a instanceof fr.testudo.spacecorsair.activity.StationActivity)
+                                    ((fr.testudo.spacecorsair.activity.StationActivity) a).updateTexts();
+                                show(a);
+                            }
+                        });
                     }
                 });
             }

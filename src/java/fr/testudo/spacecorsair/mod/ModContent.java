@@ -244,6 +244,11 @@ public final class ModContent {
     static synchronized boolean isReady() { return ready && dir != null; }
 
     // ================================================================== overlay API (asset readers)
+    // The active index is fixed at startup. No file I/O on the render thread.
+    static boolean hasAtlas(String name) {
+        return index.containsKey("modart/" + name + ".webp");
+    }
+
     /** The pack copy of an asset path (e.g. "modart/x.webp"), or null when no active pack has it. Caller closes. */
     public static InputStream open(Context c, String path) throws IOException {
         ensure(c);
@@ -500,6 +505,7 @@ public final class ModContent {
 
     /** Test hook (V60U): load the chain from dir (no crash guard). */
     static synchronized void testLoad() throws IOException {
+        if (new File(dir, "safe").exists()) return;
         List<String[]> chain = readChain(new File(dir, "active.txt"));
         load(chain);
         chainKey = keyOf(chain);

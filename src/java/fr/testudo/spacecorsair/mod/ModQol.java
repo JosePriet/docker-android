@@ -278,6 +278,12 @@ public class ModQol {
     static void addCredits(int credits, Element e) {
         try {
             ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.addCredit(credits);
+            showCredits(credits, e);
+        } catch (Throwable ignored) { /* ordinary bounty */ }
+    }
+
+    static void showCredits(int credits, Element e) {
+        try {
             Element at = e != null && fr.testudo.spacecorsair.engine.GameThread.isElementVisible(e) ? e : ObjectRegistry.INSTANCE.playerShip;
             ObjectRegistry.INSTANCE.game.currentLevel.toAddDrawOnly.add(
                 fr.testudo.spacecorsair.business.factory.GamePools.newGoldMessage().init("+" + credits + " c", at));
@@ -618,7 +624,7 @@ public class ModQol {
         }
     }
 
-    private static synchronized void loadInbox(SharedPreferences p) {
+    static synchronized void loadInbox(SharedPreferences p) {
         inbox.clear();
         String all = saved(p, "inbox", "");
         if (all.length() > 0) {

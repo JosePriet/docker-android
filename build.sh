@@ -57,7 +57,7 @@ ln -s "$PWD/work/modart" "$W/modart"
 ln -s "$PWD/work/packart_stages" "$W/packart_stages"
 TEST_CP="$W/game.jar:$PWD/tools/android-4.1.1.4.jar:$PWD/work/stubcls"
 tests=(V17b V17 V30 V34 V35 V37W V42 V44S
-       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI})
+       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI,VJournal})
 sources=()
 for t in "${tests[@]}"; do sources+=("work/dtest/$t.java"); done
 javac -nowarn -cp "$TEST_CP" -d "$W/dtest" "${sources[@]}"
@@ -68,6 +68,7 @@ javac -nowarn -cp "$TEST_CP" -d "$W/dtest" "${sources[@]}"
         java -Xverify:all -cp ".:$TEST_CP" "${t//\//.}"
     done
 ) 2>&1 | tee "$RUN/jvm.log"
+python3 -I scripts/hull_assets.py | tee -a "$RUN/jvm.log"
 bash scripts/check.sh --markers "$RUN/jvm.log"
 python3 -I tools/sim/pace_check.py "$RUN/econ_report.md" | tee "$RUN/pace.log"
 grep -qx 'PACE-OK' "$RUN/pace.log"

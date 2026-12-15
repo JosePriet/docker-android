@@ -20,10 +20,14 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
+.field final synthetic val$rf:[Ljava/lang/String;
+
+.field final synthetic val$t:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
-    .registers 2
+.method constructor <init>(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;[Ljava/lang/String;Landroid/app/Activity;)V
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -32,7 +36,11 @@
 
     .prologue
     .line 48
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$t:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$rf:[Ljava/lang/String;
+
+    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,66 +50,30 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 6
+    .registers 7
 
     .prologue
     .line 50
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->buy()Ljava/lang/String;
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$t:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    move-result-object v0
-
-    .line 51
-    const-string v1, "refitpanel"
-
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v1, v2}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 52
-    if-eqz v0, :cond_19
-
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$rf:[Ljava/lang/String;
 
     const/4 v2, 0x0
 
-    invoke-static {v1, v0, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    aget-object v1, v1, v2
 
-    move-result-object v0
+    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    move-result v1
 
-    .line 54
-    :cond_19
-    :try_start_19
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;
 
-    instance-of v0, v0, Lfr/testudo/spacecorsair/activity/StationActivity;
+    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
 
-    if-eqz v0, :cond_26
+    invoke-direct {v2, p0, v3}, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;Landroid/app/Activity;)V
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModV35;->buy(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;ILfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
 
-    check-cast v0, Lfr/testudo/spacecorsair/activity/StationActivity;
-
-    invoke-virtual {v0}, Lfr/testudo/spacecorsair/activity/StationActivity;->updateTexts()V
-    :try_end_26
-    .catch Ljava/lang/Throwable; {:try_start_19 .. :try_end_26} :catch_2c
-
-    .line 56
-    :cond_26
-    :goto_26
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModRefitPanel;->show(Landroid/app/Activity;)V
-
-    .line 57
+    .line 58
     return-void
-
-    .line 55
-    :catch_2c
-    move-exception v0
-
-    goto :goto_26
 .end method

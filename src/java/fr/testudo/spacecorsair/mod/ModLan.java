@@ -226,6 +226,45 @@ public final class ModLan {
 
     static String filesText() { return ModLang.tr("Same version, but the game files or content updates differ. Both phones need the same APK and the same updates (menu, Updates)."); }
 
+    /** Review p3-join: the active content chain ("id:sha16,..."; "" = built-in only, also safe mode). The host sends it
+     *  after FILES so the guest can say which side differs; the same key feeds contentHash(). "?" = unreadable. */
+    static String packKey() {
+        try { return ModContent.chainKey(ObjectRegistry.INSTANCE.game.context); } catch (Throwable t) { return "?"; }
+    }
+
+    /** "id:sha16,id2:sha16" -> the newest pack's name ("built-in" when empty). */
+    static String packName(String key) {
+        if (key == null || key.length() == 0) return ModLang.tr("built-in");
+        String last = key.substring(key.lastIndexOf(',') + 1);
+        int c = last.indexOf(':');
+        return clean(c >= 0 ? last.substring(0, c) : last, 40);
+    }
+
+    /** Guest: the FILES refusal text. host = the host's packKey (null = an older host that sends none). */
+    static String filesText(String host, String mine) {
+        if (host == null || host.equals("?") || mine == null || mine.equals("?")) return filesText();
+        if (host.equals(mine)) return ModLang.tr("Same version and the same content updates, but the APK files differ. Both phones need the same APK download.");
+        String h = packName(host), m = packName(mine);
+        if (h.equals(m)) return ModLang.trf("Same version, but the content update files differ (both show %s). Reinstall updates on both phones (menu, Updates).", h);
+        return ModLang.trf("Same version, but the content updates differ. Host: %s. You: %s. Both phones need the same updates (menu, Updates).", h, m);
+    }
+
+    // An unreadable hash is not proof that two APKs differ. Never send a partial chain.
+    static String refusalKey(String mine, String peer, String key) {
+        return "?".equals(mine) || "?".equals(peer) || key.length() > 400 ? "?" : key;
+    }
+
+    /** Guest: reads the host's pack key after FILES; null when an older host sent none (link closed) or it is malformed. */
+    private static String readPackKey(java.net.Socket s, DataInputStream in) {
+        try {
+            s.setSoTimeout(3000);
+            String key = readShortUTF(in, 400);
+            return key.length() > 400 ? null : clean(key, 400);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     /** UI: computes the hash off the UI thread so the first handshake does not wait for it. */
     static void warmHash() {
         if (hashCache != null) return;
@@ -330,12 +369,13 @@ public final class ModLan {
             DataInputStream hi = new DataInputStream(s.getInputStream());
             int r = hi.readUnsignedByte();
             String hv = r == VERSION ? readShortUTF(hi, 64) : "";
+            String hp = r == FILES ? readPackKey(s, hi) : null;
             if (gen != linkGen) return false;
             if (r != OK) {
                 stop();
                 status = r == VERSION ? ModLang.tr("Different game versions. Your friend has") + " " + clean(hv, 40) + ", " + ModLang.tr("you have") + " " + myVersion() + "."
                     : r == KICKED ? ModLang.tr("The host removed you from this game.")
-                    : r == FILES ? filesText() : ModLang.tr("The host declined.");
+                    : r == FILES ? filesText(hp, packKey()) : ModLang.tr("The host declined.");
                 return false;
             }
             s.setSoTimeout(5000);
@@ -374,6 +414,7 @@ public final class ModLan {
             DataInputStream hi = new DataInputStream(s.getInputStream());
             int r = hi.readUnsignedByte();
             String hv = r == VERSION ? hi.readUTF() : "";
+            String hp = r == FILES ? readPackKey(s, hi) : null;
             s.setSoTimeout(0);
             if (gen != linkGen) { s.close(); return; }
             if (r != OK) {
@@ -382,7 +423,7 @@ public final class ModLan {
                 stop();
                 status = r == VERSION ? ModLang.tr("Different game versions. Your friend has") + " " + clean(hv, 40) + ", " + ModLang.tr("you have") + " " + myVersion() + "."
                     : r == KICKED ? ModLang.tr("The host removed you from this game.")
-                    : r == FILES ? filesText()
+                    : r == FILES ? filesText(hp, packKey())
                     : r == BADCODE ? (code.length() == 0 ? ModLang.tr("This local game is private. Type its 4-character code.") : ModLang.tr("Wrong code."))
                     : ModLang.tr("The host declined.");
                 if (r == BADCODE) needCode = ip;
@@ -630,7 +671,7 @@ public final class ModLan {
                 if (cc != OK) { out.writeByte(cc); out.flush(); ModDev.ev("lan", "room code refused " + addr); return false; }
             }
             String mine = contentHash();   // verify: after the room code (a wrong code counts toward the lockout); unreadable files never match
-            if (mine.equals("?") || !hash.equals(mine)) { out.writeByte(FILES); out.flush(); ModDev.ev("lan", "refused files " + hash); return false; }
+            if (mine.equals("?") || !hash.equals(mine)) { out.writeByte(FILES); out.writeUTF(refusalKey(mine, hash, packKey())); out.flush(); ModDev.ev("lan", "refused files " + hash); return false; }   // p3-join: the pack key after FILES; older guests read only the byte
             boolean back = (s instanceof ModNet.Link ? rejoinId.length() > 0 && rejoinId.equals(netJoinId) : addr.equals(rejoinAddr)) && System.currentTimeMillis() < rejoinUntil;   // the same phone reconnecting
             String who = ModLanUi.label(ModLanUi.safeNick(nick), ModLanUi.safeCountry(ctry));
             if (!back && !autoAccept && !askAccept(who, gen)) { out.writeByte(DECLINED); out.flush(); ModDev.ev("lan", "declined " + addr); return false; }
@@ -812,8 +853,9 @@ public final class ModLan {
             DataInputStream hi = new DataInputStream(s.getInputStream());
             int r = hi.readUnsignedByte();
             if (r != OK || linkGen != mark) {   // refused, or the player moved on: stop trying
+                String hp = r == FILES ? readPackKey(s, hi) : null;
                 s.close();
-                if (linkGen == mark) status = r == FILES ? filesText() : ModLang.tr("Co-op link lost");
+                if (linkGen == mark) status = r == FILES ? filesText(hp, packKey()) : ModLang.tr("Co-op link lost");
                 return true;
             }
             readPeerId(hi);

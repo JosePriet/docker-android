@@ -197,6 +197,7 @@ public final class ModVfx {
         long t = SystemClock.uptimeMillis();
         long dt = lastFrame == 0 ? 0 : t - lastFrame;
         lastFrame = t;
+        try { ModPerf.frame(dt, ObjectRegistry.INSTANCE.game.mapMode || prompting); } catch (Throwable x) { /* review p1-perf: test mode only */ }
         if (testMode < 0) testMode = ModDev.testFlag("corsair_nodialog") ? 1 : 0;
         if (testMode == 1 && t - testAt > 1000) {   // emulator switches, once a second (never on a phone)
             testAt = t;
