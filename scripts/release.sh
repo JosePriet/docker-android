@@ -23,6 +23,7 @@ trap 'rm -rf -- "$TEMP"' EXIT
 FILE="space-corsair-mod-signed-$VER.apk"
 cp "$APK" "$TEMP/$FILE"
 cp "$APK.build" "$TEMP/$FILE.build"
+if [[ -f "$APK.build.approval" ]]; then cp "$APK.build.approval" "$TEMP/$FILE.build.approval"; fi
 SIGNER="$HERE/tools/uber-apk-signer-1.3.0.jar"
 javac -cp "$SIGNER" -d "$TEMP" "$HERE/src/VerifyApk.java"
 java -cp "$TEMP:$SIGNER" VerifyApk "$TEMP/$FILE" "$TEMP/$FILE.build" "$HERE/scripts/release-cert.sha256" "$VER"
@@ -36,7 +37,13 @@ BRANCH=releases
 [ "$(git -C "$WT" symbolic-ref --short HEAD 2>/dev/null)" = "$BRANCH" ] \
   || { echo "$WT is not a checkout of branch $BRANCH" >&2; exit 2; }
 
+# A stale verifier in the publishing checkout would skip the second gate.
+cmp -s "$HERE/src/VerifyApk.java" "$WT/scripts/VerifyApk.java" || {
+    echo "update scripts/VerifyApk.java on releases before staging" >&2; exit 1;
+}
 mkdir -p "$WT/apk"
+cp "$TEMP/$FILE.build.approval" "$WT/apk/$FILE.build.approval"
+cmp "$TEMP/$FILE.build.approval" "$WT/apk/$FILE.build.approval"
 cp "$TEMP/$FILE.build" "$WT/apk/$FILE.build"
 cp "$TEMP/$FILE" "$WT/apk/$FILE"
 cmp "$TEMP/$FILE" "$WT/apk/$FILE"
@@ -65,8 +72,8 @@ row = '| %s | %s | %s | `%s` | %s | [%s](%s) |' % (cell(ver), date, mb, sha, cel
 open(path, 'w').write(text[:i] + '\n' + HEAD + '\n'.join([row] + rows) + '\n' + text[j:])
 PY
 
-git -C "$WT" add -- "apk/$FILE" "apk/$FILE.build" README.md
-git -C "$WT" commit -q -m "Stage $VER" -- "apk/$FILE" "apk/$FILE.build" README.md
+git -C "$WT" add -- "apk/$FILE" "apk/$FILE.build" "apk/$FILE.build.approval" README.md
+git -C "$WT" commit -q -m "Stage $VER" -- "apk/$FILE" "apk/$FILE.build" "apk/$FILE.build.approval" README.md
 
 for delay in 2 4 8 16 0; do
   if out=$(git -C "$WT" push -u origin "$BRANCH" 2>&1); then echo "$out"; break; fi

@@ -81,6 +81,19 @@ stage_reject() {
     if [[ $rc == 0 ]] || ! grep -Fq "$2" "$tmp/stage.log"; then cat "$tmp/stage.log"; exit 1; fi
     echo "staging: exit $rc, $2"
 }
+stage_reject "$MODVER_NAME" 'missing release approval'
+evidence="$file.build.approval"
+grep -E '^(version|version_code|source_sha|apk_sha256)=' "$file.build" >"$evidence"
+for gate in emulator cross_review directive_audit owner; do
+    stage_reject "$MODVER_NAME" "missing approval evidence: $gate"
+    echo "$gate=PASS disposable-local-fixture" >>"$evidence"
+done
+cp "$evidence" "$tmp/matching"
+for key in apk_sha256 source_sha version version_code; do
+    sed "s/^$key=.*/$key=stale/" "$tmp/matching" >"$evidence"
+    stage_reject "$MODVER_NAME" "approval mismatch: $key"
+done
+cp "$tmp/matching" "$evidence"
 stage_reject "$MODVER_NAME" 'not a checkout of branch releases'
 stage_reject v48 'version mismatch'
 rm "$file.build"
@@ -88,6 +101,21 @@ stage_reject "$MODVER_NAME" 'missing build record'
 sed 's/^verified=true/verified=false/' "out/$file.build" >"$file.build"
 stage_reject "$MODVER_NAME" 'build record mismatch: verified'
 cp "out/$file.build" "$file.build"
+# Invalid signature, then a correctly signed private fixture.
+cp "$file" "$tmp/input.apk"
+python3 - "$file" <<'PYZIP'
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1], 'a') as z:
+    z.writestr('assets/corsair_dev.key', b'fixture')
+PYZIP
+stage_reject "$MODVER_NAME" 'APK verification failed'
+jar=tools/uber-apk-signer-1.3.0.jar
+javac -cp "$jar" -d "$tmp" src/{Sign,VerifyApk}.java
+DEV_KEY_FILE=fixture java -cp "$tmp:$jar" Sign "$file" "$tmp/private.apk" work/key.p12 \
+    scripts/release-cert.sha256 "$MODVER_NAME" 54 "$(git rev-parse HEAD)"
+cp "$tmp/private.apk" "$file"
+stage_reject "$MODVER_NAME" 'private/test asset'
+cp "$tmp/input.apk" "$file"
 cp "$tmp/production.pin" scripts/release-cert.sha256
 stage_reject "$MODVER_NAME" 'unexpected APK signer certificate'
 # Independently exercise the signer cleanup path with a valid disposable
