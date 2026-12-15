@@ -68,5 +68,6 @@ public class VVent {
         is("missing frames not listed", !v.contains("pol_ironclad_capital_1_vent_01") && !v.contains("pol_ironclad_capital_1_ventglow"));
 
         System.out.println(bad == 0 ? "VVENT VALUES-OK" : "VVENT FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

@@ -35,4 +35,5 @@ is("flagship: neutral station never",ModStationGuns.rule(-1,F,"reaver",false,fal
 float d1=ModStationGuns.destroyerDps(1),d16=ModStationGuns.destroyerDps(16),d40=ModStationGuns.destroyerDps(40);
 System.out.println("info V44S destroyer dps L1="+d1+" L16="+d16+" L40="+d40);
 is("dps grows with level",d1>0&&d16>d1&&d40>d16,true);
-System.out.println(bad==0?"V44S VALUES-OK":"V44S VALUES-FAIL "+bad);}}
+System.out.println(bad==0?"V44S VALUES-OK":"V44S VALUES-FAIL "+bad);
+if (bad != 0) System.exit(1);}}

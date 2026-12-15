@@ -75,5 +75,6 @@ public class VDim {
         ModDimension.lanReset(-1);
         System.out.println(bad == 0 ? "VDIM VALUES-OK" : "VDIM FAILED " + bad);
         if (bad != 0) throw new AssertionError(bad);
+        if (bad != 0) System.exit(1);
     }
 }
