@@ -237,6 +237,7 @@ public class V60U {
         is("stages pack folder holds the stage art", packArt != null && packArt.length > 100);
 
         System.out.println(bad == 0 ? "V60U VALUES-OK" : "V60U FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 
     static String big(char c) { char[] x = new char[200000]; Random r = new Random(c); for (int i = 0; i < x.length; i++) x[i] = (char) ('a' + r.nextInt(26)); return new String(x); }
