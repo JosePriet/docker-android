@@ -39,5 +39,6 @@ public class VElite {
         is("weapons default", ModSound.priority("wpn_rail") == 1 && ModSound.priority("gun_heavy") == 1);
         for (String n : ModSound.NAMES) is("priority set " + n, ModSound.priority(n) >= 1 && ModSound.priority(n) < ModSound.priority("elite_siren") + 1);
         System.out.println(bad == 0 ? "VELITE VALUES-OK" : "VELITE FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

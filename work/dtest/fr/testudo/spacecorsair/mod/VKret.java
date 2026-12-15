@@ -82,5 +82,6 @@ public class VKret {
         ModTune.testSet(new java.util.HashMap<String, Float>());
 
         System.out.println(bad == 0 ? "VKRET VALUES-OK" : "VKRET FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

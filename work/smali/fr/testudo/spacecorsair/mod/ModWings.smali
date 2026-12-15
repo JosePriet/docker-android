@@ -355,15 +355,21 @@
 
     .line 50
     :cond_a
+    iget-object v2, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
-    move-result v2
+    move-result v3
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+
+    move-result v3
+
+    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModV35;->form(Ljava/lang/String;I)I
 
     move-result v2
 
@@ -379,15 +385,15 @@
     iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModWings;->artIndex(Ljava/lang/String;)I
-    :try_end_23
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_23} :catch_25
+    :try_end_29
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_29} :catch_2b
 
     move-result v0
 
     goto :goto_9
 
     .line 52
-    :catch_25
+    :catch_2b
     move-exception v1
 
     goto :goto_9

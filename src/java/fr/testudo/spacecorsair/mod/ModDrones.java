@@ -1251,6 +1251,10 @@ public final class ModDrones {
                 if (P.kind == NONE || P.owner != ps) return;
                 kind = P.kind; stage = P.stage; n = P.slots.length;
             }
+            // Draw only the slots cut out of this form. The actual carrier keeps all slots.
+            stage = ModV35.form(ARTS[kind], stage);
+            if (hullArt(ARTS[kind], stage) == null && !ModWings.useParts(ARTS[kind], stage)) return;
+            n = Math.min(n, count(kind, stage));
             ModFx.relative = true;
             try {
                 for (int k = 0; k < n; k++) {
@@ -1343,7 +1347,8 @@ public final class ModDrones {
             if (c == null || s == null || c.kind == NONE || ObjectRegistry.INSTANCE.game.mapMode) return;
             float D = c.D, x = e.position.x, y = e.position.y, rot = e.spin;
             long t = c.clock;
-            String n = part(c.kind, c.stage, s.k);
+            int visual = ModV35.form(ARTS[c.kind], c.stage);
+            String n = part(c.kind, visual, s.k);
             boolean dive = c.kind == VERDANT && s.state == OUT;
             if (dive) {   // ion trail behind the hot wing
                 String strip = ModArt.ready("fx_verdant_ion_trail_strip") != null ? "fx_verdant_ion_trail_strip" : "fx_beam";
@@ -1354,7 +1359,7 @@ public final class ModDrones {
                 if (s.trailN > 0) ModFx.strip(strip, x, y, s.trail[0], s.trail[1], D * 0.13f, 0.5f, 0.9f, 1.0f, 0.7f, true);
             }
             if (ModV35.art(n)) {
-                float[] ce = centre(c.kind, c.stage, s.k);
+                float[] ce = centre(c.kind, visual, s.k);
                 // the 1024 px part sits off-centre: draw the canvas so the part's centre lands on the drone
                 tmp.set(-ModSpriteSpace.local(ce[0], D), -ModSpriteSpace.local(ce[1], D)).applyRotatation(Math.toRadians(rot)).add(x, y);
                 float dim = s.down ? 0.6f : 1f;

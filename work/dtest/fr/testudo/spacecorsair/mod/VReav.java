@@ -96,5 +96,6 @@ public class VReav {
         is("ModTune.KEYS lists the reaver keys", keys);
 
         System.out.println(bad == 0 ? "VREAV VALUES-OK" : "VREAV FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

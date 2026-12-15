@@ -47,7 +47,7 @@ public final class ModWings {
         try {
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
             if (h == null) return -1;
-            int s = ModV35.stage(ModV35.level(ModV35.currentShip()));
+            int s = ModV35.form(h.art, ModV35.stage(ModV35.level(ModV35.currentShip())));
             return useParts(h.art, s) ? artIndex(h.art) : -1;
         } catch (Throwable t) {
             return -1;
