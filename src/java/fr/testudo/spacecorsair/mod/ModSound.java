@@ -60,6 +60,8 @@ public final class ModSound {
             File dir = new File(ctx.getCacheDir(), "modsfx");
             dir.mkdirs();
             for (String n : NAMES) {
+              // review P2 (audio): one missing or broken cue is skipped on its own; the other sounds still load
+              try {
                 File f = new File(dir, n + ".ogg");
                 File pf = new File(dir, n + "_pack.ogg");
                 InputStream pk = ModContent.open(ctx, "modsfx/" + n + ".ogg");   // v45 updates: a pack's sound wins
@@ -74,8 +76,14 @@ public final class ModSound {
                     try { android.content.res.AssetFileDescriptor fd = ctx.getAssets().openFd("modsfx/" + n + ".ogg"); try { id = sp.load(fd, 1); } finally { fd.close(); } } catch (Throwable t) { id = 0; }
                     if (id > 0) f.delete(); else copy(ctx, "modsfx/" + n + ".ogg", f);
                 }
-                ids.put(n, id > 0 ? id : sp.load(f.getAbsolutePath(), 1));
-                last.put(n, new long[1]);
+                if (id <= 0) id = sp.load(f.getAbsolutePath(), 1);
+                if (id > 0) {
+                    ids.put(n, id);
+                    last.put(n, new long[1]);
+                } else ModDev.ev("sfx", "sound " + n + " not loaded");
+              } catch (Throwable t) {
+                ModDev.ev("sfx", "sound " + n + " skipped: " + t);
+              }
             }
             initDone = true;
             pool = sp;
@@ -134,6 +142,18 @@ public final class ModSound {
         }
     }
 
+    /**
+     * SoundPool priority (review P2 audio). With all 8 streams busy, SoundPool stops the lowest-priority stream for a
+     * new sound, and drops the new sound if every playing stream outranks it. Danger cues outrank weapons; the engine
+     * rumble loop plays at 0, so it always goes first.
+     */
+    static int priority(String name) {
+        if ("hull_alarm".equals(name) || "elite_siren".equals(name)) return 3;
+        if ("shield_down".equals(name) || "hull_breach".equals(name) || "warp_in".equals(name) || "flagship_horn".equals(name)
+            || "doom_charge".equals(name) || "lev_doom_charge".equals(name) || "mission_fail".equals(name)) return 2;
+        return 1;
+    }
+
     /** Plays a sound; minGapMs throttles repeats of the same sound. Returns the stream id, -1 if throttled, 0 if unavailable. */
     public static int play(String name, float gain, float rate, long minGapMs) {
         try {
@@ -148,7 +168,7 @@ public final class ModSound {
             }
             float v = volume() * sfx * gain;
             if (v <= 0) { if (sfx <= 0 && !sfxLogged) { sfxLogged = true; ModDev.ev("sfx", "mod effect " + name + " silenced"); } return 0; }
-            return pool.play(id, v, v, 1, 0, rate);
+            return pool.play(id, v, v, priority(name), 0, rate);
         } catch (Throwable t) {
             return 0;
         }

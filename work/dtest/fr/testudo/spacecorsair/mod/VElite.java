@@ -32,6 +32,12 @@ public class VElite {
         is("slow fresh", near(ModElite.slow(1f, 0, 0.7f), 0.7f));
         is("pin stronger kept", near(ModElite.slow(0.2f, 1000, 0.7f), 0.2f));
         is("tether stronger than weak", near(ModElite.slow(0.9f, 1000, 0.7f), 0.7f));
+
+        // review P2 audio: the siren and hull alarm outrank every weapon and the rumble loop (priority 0)
+        is("siren top priority", ModSound.priority("elite_siren") == 3 && ModSound.priority("hull_alarm") == 3);
+        is("warnings above weapons", ModSound.priority("shield_down") == 2 && ModSound.priority("warp_in") == 2);
+        is("weapons default", ModSound.priority("wpn_rail") == 1 && ModSound.priority("gun_heavy") == 1);
+        for (String n : ModSound.NAMES) is("priority set " + n, ModSound.priority(n) >= 1 && ModSound.priority(n) < ModSound.priority("elite_siren") + 1);
         System.out.println(bad == 0 ? "VELITE VALUES-OK" : "VELITE FAILED " + bad);
         if (bad != 0) System.exit(1);
     }
