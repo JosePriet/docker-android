@@ -19,13 +19,13 @@ Android game mod (Space Corsair 1.5.1). Java mod code is compiled, dexed and mer
 - `sc-mod-workspace`: work branch; every update branches from it and merges back after the owner's OK. Last release and what is merged since: `docs/RELEASES.md`.
 - Two builds: public, and private DEV (`DEV_KEY_FILE=<key> bash build.sh`; key /mnt/project-files/space-corsair/keys/dev.key). The DEV APK can never be staged.
 - `releases`: GitHub Release workflow (`.github/workflows/release.yml`), publishes on a release/VERSION change. Links: releases/download/<ver>/space-corsair-mod.apk.
-- `emulator-tests` / `emulator-results`: CI emulator flow (also the two-runner internet check, `tests/netcloud/`).
+- Use the workspace workflows for REL7 and NetCloud. `emulator-tests` holds legacy scenarios and `emulator-results` holds evidence. A historical branch run cannot certify the candidate.
 - `claude/project-thread-qs9twg`: titan damage-test harness; not merged by design (test code only).
 - `master`: unused, 52 commits apart from `sc-mod-workspace`; nothing deleted (owner 2026-11-17).
 
 ## Commands
 - Build + checks: `MODVER_NAME=v48 bash scripts/check.sh 55` (build number, shown name). Runs `build.sh` in a fresh `out/.candidate.*` dir (javac, dex, smali, JVM `-Xverify:all` tests V17 V30 V34 V35 V37W V42 V44S V49 ..., economy pace check, Spanish locale, version stamp, signing, signer pin); any failed step exits nonzero and leaves no APK; prints PASS/FAIL; log `out/build-v<version>.log`; exit code preserved. About 35 s. Regression test of the build itself: `bash scripts/test-build-integrity.sh`.
-- Emulator test: APK to `tests/apks/space-corsair.apk` on branch `emulator-tests`, set the matrix tag, push; results on `emulator-results`. Free-tier minutes: batch fixes, one run per update.
+- Emulator checks require the actual APK version, exit status and scenario markers. REL7 checks the v46 to v47 upgrade. See `docs/RELEASES.md` for outstanding checks.
 - Release: `scripts/release.sh v<version> <apk> "<notes>"` (needs a worktree of `releases`; the APK must be built with `MODVER_NAME=v<version>` and keep its `.build` record) stages the APK and record, then bump `release/VERSION`; the release workflow re-verifies both before upload. Before it: final two-agent check (`audits/<ver>-*two-agent-check.md`) and the directive audit done on that exact APK, with its `sha256sum` in `audits/<ver>-*directive-audit.md`; the hooks refuse both steps otherwise.
 
 ## Working rules
