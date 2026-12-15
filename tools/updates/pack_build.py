@@ -46,7 +46,7 @@ if any(rel.startswith('modart/') for rel, _ in files):   # review p2-assets: no 
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(here, '..', '..', 'scripts'))
     import hull_assets
-    hull_assets.check_staged(files)
+    hull_assets.check_staged(files, a.build)
     if hull_assets.main([]) != 0: sys.exit('hull layers disagree (scripts/hull_assets.py): pack not built')
 if a.wreck_overlay or any(rel.startswith('modart/wreck_') for rel, _ in files):
     if not files or not any(rel.startswith('modart/') for rel, _ in files):
