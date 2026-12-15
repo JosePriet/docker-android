@@ -1,0 +1,99 @@
+# Audit E7 (owner 2026-11-17): two-player internet check on two separate GitHub runners against the real lobby service,
+# STUN servers and relay. JVM only, no emulator, no secrets. The workflow and this copy must match.
+# It does not prove the path between two home networks. If the runners block UDP, the log says "no path" / "relay refused".
+name: netcloud
+on:
+  push:
+    branches: [sc-mod-workspace]
+    paths: ['.github/workflows/netcloud.yml', 'tests/netcloud/**']
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: Full game commit SHA (defaults to the selected revision)
+        type: string
+        required: false
+permissions:
+  contents: read
+env:
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+jobs:
+  peer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [host, guest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - name: Verify candidate SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          echo "Candidate $CANDIDATE_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Compile
+        run: |
+          set -euo pipefail
+          CP=work/game_v168.jar:tools/android-4.1.1.4.jar:work/stubcls
+          mkdir -p /tmp/c
+          javac --release 8 -nowarn -cp $CP -d /tmp/c src/java/fr/testudo/spacecorsair/mod/*.java tests/netcloud/NetCloud.java
+      - name: Direct, then relay
+        run: |
+          set -euo pipefail
+          CP=/tmp/c:work/game_v168.jar:tools/android-4.1.1.4.jar
+          T=${{ github.run_id }}-${{ github.run_attempt }}
+          [ "${{ matrix.role }}" = guest ] && sleep 10
+          rc=0
+          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud ${{ matrix.role }} $T direct | tee direct.txt || rc=$?
+          sleep 15
+          [ "${{ matrix.role }}" = guest ] && sleep 10
+          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud ${{ matrix.role }} $T relay | tee relay.txt || rc=$?
+          echo "## ${{ matrix.role }}" >> $GITHUB_STEP_SUMMARY
+          grep -h NETCLOUD direct.txt relay.txt >> $GITHUB_STEP_SUMMARY
+          test "$rc" -eq 0
+          grep -q '^NETCLOUD ${{ matrix.role }} direct OK ' direct.txt
+          grep -q '^NETCLOUD ${{ matrix.role }} relay OK ' relay.txt
+  selfrelay:
+    # Fix list 1B (owner 2026-11-17): our relay client against coturn run on this runner with a test credential.
+    # SELFTURN OK = the client is fine and the Metered credential or plan is the fault.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - name: Verify candidate SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          echo "Candidate $CANDIDATE_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Compile
+        run: |
+          set -euo pipefail
+          CP=work/game_v168.jar:tools/android-4.1.1.4.jar:work/stubcls
+          mkdir -p /tmp/c
+          javac --release 8 -nowarn -cp $CP -d /tmp/c src/java/fr/testudo/spacecorsair/mod/*.java tests/netcloud/NetCloud.java
+      - name: Own relay
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq coturn >/dev/null; sudo systemctl stop coturn 2>/dev/null || true   # the package starts its own server on 3478
+          turnserver -n --listening-ip=127.0.0.1 --relay-ip=127.0.0.1 --listening-port=3479 --lt-cred-mech --user=sctest:sctestpass \
+            --realm=sc.test --no-tls --no-dtls --allow-loopback-peers --no-cli --log-file=stdout > turn.log 2>&1 &
+          sleep 3
+          set -euo pipefail
+          CP=/tmp/c:work/game_v168.jar:tools/android-4.1.1.4.jar
+          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud selfturn 127.0.0.1 3479 sctest sctestpass | tee self.txt
+          echo "## own relay" >> $GITHUB_STEP_SUMMARY
+          grep -h SELFTURN self.txt >> $GITHUB_STEP_SUMMARY
+          grep -q 'SELFTURN OK' self.txt || { tail -30 turn.log; exit 1; }
