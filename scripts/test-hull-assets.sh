@@ -1,0 +1,40 @@
+#!/bin/bash
+# Self-test for scripts/hull_assets.py: a clean tree passes; a redrawn hull with stale layers, a resized glow mask,
+# a wreck record without its file, and a ModParts key without an image each fail. Prints HULL-ASSETS TEST OK.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+mk() {   # fresh tree: art dirs linked, the APK art dir copied (it is the one mutated), sources and lock copied
+  rm -rf "$T/r"; mkdir -p "$T/r/work" "$T/r/src/java/fr/testudo/spacecorsair" "$T/r/records" "$T/r/base"
+  cp -a work/modart "$T/r/work/modart"
+  ln -s "$PWD/work/packart" "$T/r/work/packart"; ln -s "$PWD/work/packart_stages" "$T/r/work/packart_stages"
+  cp work/wreckdata.json "$T/r/work/"; cp -a src/java/fr/testudo/spacecorsair/mod "$T/r/src/java/fr/testudo/spacecorsair/mod"
+  cp records/hull-assets.lock.json "$T/r/records/"; ln -s "$PWD/base/space-corsair-mod-signed-v12.apk" "$T/r/base/"
+}
+run() { python3 -I scripts/hull_assets.py --root "$T/r" > "$T/out" 2>&1 && echo pass || echo fail; }
+expect() {   # name, pass|fail, grep pattern
+  local got; got=$(run)
+  if [ "$got" != "$2" ] || ! grep -q -- "$3" "$T/out"; then echo "FAIL $1 (got $got)"; cat "$T/out"; exit 1; fi
+  echo "ok $1"
+}
+mk; expect "clean tree" pass "HULL-ASSETS OK"
+mk; python3 -I - "$T/r/work/modart/albatros.webp" <<'PY'
+import sys
+from PIL import Image
+p = sys.argv[1]; im = Image.open(p).convert('RGBA'); im.transpose(Image.FLIP_LEFT_RIGHT).save(p, lossless=True)
+PY
+expect "redrawn hull, stale layers" fail "albatros changed but these layers did not: fxdata, glow_e, glow_l, wreck"
+mk; python3 -I - "$T/r/work/modart/albatros_glow_e.webp" <<'PY'
+import sys
+from PIL import Image
+p = sys.argv[1]; im = Image.open(p); im.resize((im.size[0] // 2, im.size[1] // 2)).save(p, lossless=True)
+PY
+expect "resized glow mask" fail "albatros_glow_e is"
+mk; python3 -I - "$T/r/work/wreckdata.json" <<'PY'
+import json, sys
+p = sys.argv[1]; d = json.load(open(p)); d['albatros']['variants'].append(d['albatros']['variants'][0]); json.dump(d, open(p, 'w'))
+PY
+expect "wreck record without its file" fail "albatros lists 4 variants but wreck_albatros_v4 is missing"
+mk; sed -i '0,/T.put("crimson_throne_stage1"/s//T.put("no_such_hull_stage1"/' "$T/r/src/java/fr/testudo/spacecorsair/mod/ModParts.java"
+expect "parts key without image" fail "ModParts key no_such_hull_stage1 has no image"
+echo "HULL-ASSETS TEST OK"

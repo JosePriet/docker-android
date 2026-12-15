@@ -1,36 +1,46 @@
 #!/bin/bash
-# Publish a signed APK to the `releases` branch of JosePriet/docker-android.
+# Stage a verified APK to the `releases` branch of JosePriet/docker-android.
 #   scripts/release.sh <version> <apk-path> "<notes>"
 #   e.g. scripts/release.sh v24 out/space-corsair-mod-signed-v24.apk "v24: full-res art restored, lossless WebP"
 # Copies the APK to apk/space-corsair-mod-signed-<version>.apk in the releases worktree, adds/updates the
-# row for <version> at the top of the README table (newest first), commits "Release <version>" and pushes
+# row for <version> at the top of the README table (newest first), commits the APK and its build record and pushes
 # (retries after 2s, 4s, 8s, 16s on network errors). Worktree: $RELEASES_WT (default: <scratchpad>/releases_wt).
 set -euo pipefail
 [ $# -eq 3 ] || { echo "usage: $0 <version> <apk-path> \"<notes>\"" >&2; exit 2; }
 VER=$1; APK=$2; NOTES=$3
 case "$VER" in [0-9]*) VER="v$VER" ;; esac
-[[ "$VER" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad version: $VER" >&2; exit 2; }
+[[ "$VER" =~ ^v[0-9][A-Za-z0-9._-]{0,63}$ ]] || { echo "bad version: $VER" >&2; exit 2; }
 [ -f "$APK" ] || { echo "no such apk: $APK" >&2; exit 2; }
-unzip -tq "$APK" >/dev/null || { echo "not a valid zip/apk: $APK" >&2; exit 2; }
+test -f "$APK.build" || { echo "missing build record: $APK.build" >&2; exit 1; }
+SIZE=$(stat -c %s "$APK")
+(( SIZE < 90000000 )) || { echo "APK must be under 90 MB" >&2; exit 1; }
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
+# Verify a snapshot before touching the releases worktree. Do not trust a
+# successful exit from a previous build or a verified flag in isolation.
+TEMP=$(mktemp -d)
+trap 'rm -rf -- "$TEMP"' EXIT
+FILE="space-corsair-mod-signed-$VER.apk"
+cp "$APK" "$TEMP/$FILE"
+cp "$APK.build" "$TEMP/$FILE.build"
+SIGNER="$HERE/tools/uber-apk-signer-1.3.0.jar"
+javac -cp "$SIGNER" -d "$TEMP" "$HERE/src/VerifyApk.java"
+java -cp "$TEMP:$SIGNER" VerifyApk "$TEMP/$FILE" "$TEMP/$FILE.build" "$HERE/scripts/release-cert.sha256" "$VER"
+unzip -tq "$TEMP/$FILE" >/dev/null
+SIZE=$(stat -c %s "$TEMP/$FILE")
+SHA=$(sha256sum "$TEMP/$FILE" | cut -d' ' -f1)
+
 WT=${RELEASES_WT:-$HERE/releases_wt}
 REPO_URL=https://github.com/JosePriet/docker-android
 BRANCH=releases
 [ "$(git -C "$WT" symbolic-ref --short HEAD 2>/dev/null)" = "$BRANCH" ] \
   || { echo "$WT is not a checkout of branch $BRANCH" >&2; exit 2; }
 
-SIZE=$(stat -c %s "$APK")
-if [ "$SIZE" -gt $((100 * 1024 * 1024)) ]; then
-  echo "ERROR: $APK is $SIZE bytes; GitHub rejects files over 100 MB" >&2; exit 1
-elif [ "$SIZE" -gt $((50 * 1024 * 1024)) ]; then
-  echo "WARNING: $APK is $SIZE bytes (> 50 MB); GitHub will warn but accept it" >&2
-fi
-
-FILE="space-corsair-mod-signed-$VER.apk"
 mkdir -p "$WT/apk"
-cp "$APK" "$WT/apk/$FILE"
-SHA=$(sha256sum "$WT/apk/$FILE" | cut -d' ' -f1)
+cp "$TEMP/$FILE.build" "$WT/apk/$FILE.build"
+cp "$TEMP/$FILE" "$WT/apk/$FILE"
+cmp "$TEMP/$FILE" "$WT/apk/$FILE"
+cmp "$TEMP/$FILE.build" "$WT/apk/$FILE.build"
 DATE=$(date -u +%F)
 URL="$REPO_URL/raw/$BRANCH/apk/$FILE"
 
@@ -55,13 +65,8 @@ row = '| %s | %s | %s | `%s` | %s | [%s](%s) |' % (cell(ver), date, mb, sha, cel
 open(path, 'w').write(text[:i] + '\n' + HEAD + '\n'.join([row] + rows) + '\n' + text[j:])
 PY
 
-git -C "$WT" add "apk/$FILE" README.md
-git -C "$WT" commit -q -F - <<EOF
-Release $VER
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01N5CSf1235ska4mkrcdzBgg
-EOF
+git -C "$WT" add -- "apk/$FILE" "apk/$FILE.build" README.md
+git -C "$WT" commit -q -m "Stage $VER" -- "apk/$FILE" "apk/$FILE.build" README.md
 
 for delay in 2 4 8 16 0; do
   if out=$(git -C "$WT" push -u origin "$BRANCH" 2>&1); then echo "$out"; break; fi
@@ -75,5 +80,5 @@ for delay in 2 4 8 16 0; do
   [ "$delay" -eq 0 ] && { echo "push failed after retries" >&2; exit 1; }
   echo "push failed; retrying in ${delay}s" >&2; sleep "$delay"
 done
-echo "released $VER: $URL"
+echo "staged $VER: $URL"
 echo "sha256 $SHA  size $SIZE"

@@ -41,6 +41,11 @@ for root, _, fs in os.walk(a.src):
         if rel.startswith('data/'): check_data(rel, p)
         if rel.startswith('music/') and not rel.endswith('.ogg'): sys.exit('music must be .ogg named like res/raw: ' + rel)
         files.append((rel, p))
+if any(rel.startswith('modart/') for rel, _ in files):   # review p2-assets: no art pack while a hull's layers disagree
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, '..', '..', 'scripts'))
+    import hull_assets
+    if hull_assets.main([]) != 0: sys.exit('hull layers disagree (scripts/hull_assets.py): pack not built')
 if a.build == 0:   # asset pack for every build (ModContent.ANY_BUILD): new art only, nothing removed
     if a.remove: sys.exit('an asset pack (--build 0) cannot remove anything')
     for rel, _ in files:

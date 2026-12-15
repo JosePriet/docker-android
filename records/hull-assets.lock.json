@@ -1,0 +1,1075 @@
+{
+"albatros": {
+"layers": {
+"fxdata": "b201b37b817b2f47",
+"glow_e": "3ea6ad5924452b84",
+"glow_l": "895c022fd088c46c",
+"stage1": "1636e26b581a9027",
+"stage2": "193d3b63d62c7b37",
+"stage3": "a84908b95292c5b4",
+"stage4": "adb9ca135b7f7e89",
+"wreck": "146f28422375f3c9"
+},
+"sha": "fd3f683fce7c7983"
+},
+"aurora": {
+"layers": {
+"fxdata": "50a331bb104fee12",
+"glow_e": "75eed47649aa14cb",
+"glow_l": "65a7f065854e1376",
+"stage1": "1bf1d15c865f2200",
+"stage2": "41c02ebc4a97ddfe",
+"stage3": "af0e63e20fd6da54",
+"stage4": "671b4864657584e1",
+"stage5": "94520c275ff1be6f",
+"wreck": "c9ef2ba5f47fba3e"
+},
+"sha": "68c2779925db9a47"
+},
+"bastille": {
+"layers": {
+"fxdata": "8ae4b2fc924e50f1",
+"glow_e": "234207ab88e80514",
+"glow_l": "ad5b10009bbc028b",
+"parts": "6a78a0c64486b272",
+"wreck": "730c225abb4438f1"
+},
+"sha": "116481561bcf76b9"
+},
+"bastion": {
+"layers": {
+"fxdata": "8663979146a09471",
+"stage1": "1f27acc732dc3989",
+"stage2": "f5e448d323251b1f",
+"stage3": "513d4a857351ae09",
+"stage4": "a89d5cae3aabd2f1",
+"stage5": "67d87ab6a577d511",
+"wreck": "3a452dced6aae0fe"
+},
+"sha": "7a363e138917efc3"
+},
+"bastion_stage1": {
+"layers": {
+"glow_e": "60715ef42fd79af9",
+"glow_l": "7b3350885488fbc8"
+},
+"sha": "1f27acc732dc3989"
+},
+"bastion_stage2": {
+"layers": {
+"glow_e": "4584bb00d3114daf",
+"glow_l": "16954f8f996cc35d"
+},
+"sha": "f5e448d323251b1f"
+},
+"bastion_stage3": {
+"layers": {
+"glow_e": "5dfac2ee6b2d30ba",
+"glow_l": "ac093e462dc6b350"
+},
+"sha": "513d4a857351ae09"
+},
+"bastion_stage4": {
+"layers": {
+"glow_e": "508fcb31d4b145f7",
+"glow_l": "74340be6723a98c1"
+},
+"sha": "a89d5cae3aabd2f1"
+},
+"bastion_stage5": {
+"layers": {
+"glow_e": "19d0561868b68f70",
+"glow_l": "5155a9387d273fee"
+},
+"sha": "67d87ab6a577d511"
+},
+"bulldog": {
+"layers": {
+"fxdata": "284627a7e04771c2",
+"stage1": "57a3a1abf1de6cb6",
+"stage2": "684cc250727b2e87",
+"stage3": "8f3183e8391f8b5f",
+"stage4": "f36d9b3c3b3b2fee",
+"stage5": "7a7d24ab494ca614",
+"wreck": "6ccc3acb94154e99"
+},
+"sha": "e117d61b58e0953e"
+},
+"bulwark": {
+"layers": {
+"fxdata": "eb474924a846316b",
+"glow_e": "97d9eb0ec02253ec",
+"glow_l": "5d998411eb9d0057",
+"wreck": "c29d64cf4966c4f4"
+},
+"sha": "108601ed4a3542fc"
+},
+"cap_helion": {
+"layers": {
+"fxdata": "34cc42c6f256e04e",
+"glow_e": "7d7cfcca382bdc7e",
+"glow_l": "404ec0c4cac5fd01",
+"parts": "6b32db06f1867d94",
+"wreck": "d8b2d8957eac6383"
+},
+"sha": "c2523891ded9c4a5"
+},
+"cap_ironclad": {
+"layers": {
+"fxdata": "3c4c5d5858b19fec",
+"glow_e": "da1efe60967b8f4e",
+"glow_l": "16d297d4c3dbeca4",
+"parts": "3f73ed17b86d49e3",
+"wreck": "5e953a58d2dae6c2"
+},
+"sha": "b7be175ad9ee1f28"
+},
+"cap_kretari": {
+"layers": {
+"fxdata": "bee4aaafcb1549e3",
+"glow_e": "4014acd139375374",
+"glow_l": "0127dfc3a66d5ef6",
+"parts": "9f58f43aaa777859",
+"wreck": "e0ffab56d505fd86"
+},
+"sha": "db79732deb68097b"
+},
+"cap_reaver": {
+"layers": {
+"fxdata": "b751d1c503affc0a",
+"glow_e": "9cb47acb88ad60c9",
+"glow_l": "3080a2c9cee297e6",
+"parts": "7877959a391af153",
+"wreck": "7a725e68b2ff0ebe"
+},
+"sha": "98b8317101181bb2"
+},
+"cap_spartan": {
+"layers": {
+"fxdata": "2ecf87345a33edf1",
+"glow_e": "f042059a49ff920b",
+"glow_l": "1e04cfa12ab582ed",
+"parts": "fa0a7e055330af83",
+"wreck": "21190514a0c965a0"
+},
+"sha": "31c2ec0af1a3ed1f"
+},
+"cap_varn": {
+"layers": {
+"fxdata": "b5c4cb3ba7fa88ce",
+"glow_e": "c09591e02b856234",
+"glow_l": "6d4672a58a6ea4b2",
+"parts": "4b1ecea39db366d4",
+"wreck": "a7ccbbce64f3a36a"
+},
+"sha": "57e96f48b62eee4c"
+},
+"cap_warden": {
+"layers": {
+"fxdata": "79e47e8ecc5a2658",
+"glow_e": "7dc616f5502c127b",
+"glow_l": "3413537dc0e06c37",
+"parts": "9178d865fd436bcf",
+"wreck": "361d61d9614c183e"
+},
+"sha": "9a9a218565f8e03f"
+},
+"cardinal": {
+"layers": {
+"fxdata": "718a55fa0aa8c640",
+"glow_e": "42744c9be331ac10",
+"glow_l": "7ad70fee1f972e92",
+"wreck": "1c86712e2ea43ff2"
+},
+"sha": "ab3a27a1ad98b0c1"
+},
+"cobalt": {
+"layers": {
+"fxdata": "b433e35c6f19c838",
+"glow_e": "ac887a8d213aa6b2",
+"glow_l": "a4e811bf48a5d142",
+"wreck": "b56f1f5ebc3be6d0"
+},
+"sha": "f4b29c3f0107f32a"
+},
+"comet": {
+"layers": {
+"fxdata": "334cd485005a4b3d",
+"stage1": "dd086bf5cc0e7798",
+"stage5": "cdea5d303a7488c8"
+},
+"sha": "878260ecc640d892"
+},
+"crimson_throne": {
+"layers": {
+"fxdata": "c621817e84ef1cc1",
+"glow_e": "41455f84325fced2",
+"glow_l": "37e8741962560b2f",
+"parts": "b5a3e349d32fbc47",
+"stage1": "1a4a9c4f096ece00",
+"stage4": "34768639a5811164",
+"stage5": "379662670bb5ce3e",
+"wreck": "2fe5216668ee0ea2"
+},
+"sha": "82267da0d5233a03"
+},
+"crimson_throne_stage1": {
+"layers": {
+"parts": "9a2f321c7b218873"
+},
+"sha": "1a4a9c4f096ece00"
+},
+"crimson_throne_stage4": {
+"layers": {
+"parts": "10980abe7a5bf3d5"
+},
+"sha": "34768639a5811164"
+},
+"crimson_throne_stage5": {
+"layers": {
+"parts": "ae6ef90d099a3c8c"
+},
+"sha": "379662670bb5ce3e"
+},
+"dev_prototype": {
+"layers": {
+"fxdata": "b6b12581e1cb02cf"
+},
+"sha": "63f81b3397af024e"
+},
+"foundry": {
+"layers": {
+"fxdata": "819c465e5eef34a2",
+"glow_e": "af0023470d0119a0",
+"glow_l": "d6c8b755fd199637",
+"wreck": "7246004c160e0513"
+},
+"sha": "02aaa418adccb16a"
+},
+"graywall": {
+"layers": {
+"fxdata": "e97dbfdacd91daac",
+"glow_e": "7560cf0a8ccd7375",
+"glow_l": "2bd281cf5a1eb56d",
+"wreck": "c5574a25edd8cd63"
+},
+"sha": "98705aaa46c748a8"
+},
+"harbinger": {
+"layers": {
+"fxdata": "b1670811e949709a",
+"glow_e": "ff80083bc688bdf4",
+"glow_l": "51110f5fc724cb88"
+},
+"sha": "d6441e3d46cbc942"
+},
+"helion_battleship_1": {
+"layers": {
+"glow_e": "ace5be0c634a6018",
+"glow_l": "487ce7fb32d1e823"
+},
+"sha": "e631d09fb87ed758"
+},
+"helion_capital_1": {
+"layers": {
+"glow_e": "c8202c8857a91462",
+"glow_l": "9873ce2e2ff26641"
+},
+"sha": "a64676797bb6c6fa"
+},
+"helion_cruiser_1": {
+"layers": {
+"glow_e": "83e48695e1cf9921",
+"glow_l": "2e733e97df6cffab"
+},
+"sha": "bc1b440415b029cc"
+},
+"helion_titan_1": {
+"layers": {
+"parts": "b930da9fa4f80afc"
+},
+"sha": "72006bab0772c920"
+},
+"hornet": {
+"layers": {
+"fxdata": "8944f43f46976142",
+"glow_e": "1cdb13d2ccf54570",
+"glow_l": "46bb174405c222cc",
+"stage2": "b28a5502f98b80a4",
+"stage3": "5270f8733abff505",
+"stage4": "8a5a53688ee02a75",
+"stage5": "a7037162c7f15941",
+"wreck": "e90714ee64a81885"
+},
+"sha": "530d3284c49bc08f"
+},
+"hornet_stage2": {
+"layers": {
+"glow_e": "93fdce598925eca1",
+"glow_l": "3be4ad0b03fda377"
+},
+"sha": "b28a5502f98b80a4"
+},
+"hornet_stage3": {
+"layers": {
+"glow_e": "0de966778eda0583",
+"glow_l": "b2c994da5935f0ea"
+},
+"sha": "5270f8733abff505"
+},
+"hornet_stage4": {
+"layers": {
+"glow_e": "ab25539df79c4e84"
+},
+"sha": "8a5a53688ee02a75"
+},
+"hornet_stage5": {
+"layers": {
+"glow_e": "887f0c49558a315a",
+"glow_l": "8a553f32daf2db9e"
+},
+"sha": "a7037162c7f15941"
+},
+"hornet_stage5_hull": {
+"layers": {
+"glow_e": "5da1c38b659fd843",
+"glow_l": "66e46997930625a6"
+},
+"sha": "518946e8b655f383"
+},
+"hornet_stage5_wFL": {
+"layers": {
+"glow_l": "bbdb94aa410ed29f"
+},
+"sha": "7845790c98ee9109"
+},
+"hornet_stage5_wFR": {
+"layers": {
+"glow_l": "a98988cffb730ce7"
+},
+"sha": "2c3f956953a6dd25"
+},
+"hornet_stage5_wRL": {
+"layers": {
+"glow_l": "f731408ac5302abe"
+},
+"sha": "e2dcc836fb7685f4"
+},
+"hornet_stage5_wRR": {
+"layers": {
+"glow_l": "a3f160dbf6463210"
+},
+"sha": "28490e78f9e38898"
+},
+"hydra": {
+"layers": {
+"fxdata": "776e39c7c7700674",
+"glow_e": "3e3c193e0a7551d7",
+"glow_l": "59cf3431ce781eed",
+"wreck": "7e5b8bd289851add"
+},
+"sha": "1f60c48635c3d8c0"
+},
+"imperator": {
+"layers": {
+"fxdata": "d77e0a76bc6116f6",
+"glow_e": "e88969abb09e99d4",
+"glow_l": "6983f2fb9ae30b57",
+"parts": "4f0a7908114e1121",
+"stage1": "64fd3e8c23d61039",
+"stage2": "fbf1a2d91f4dd237",
+"stage3": "b9cd7d4e580399c3",
+"stage4": "fd48ac21c5ed710b",
+"stage5": "6249479dbe1f89df",
+"wreck": "4bc1678d75caea62"
+},
+"sha": "00f00869de00adf8"
+},
+"ironclad_battlecruiser_1": {
+"layers": {
+"glow_e": "8656d1363b498bcf",
+"glow_l": "df592ab5e6e765b1"
+},
+"sha": "419b3dbd18850016"
+},
+"ironclad_capital_1": {
+"layers": {
+"glow_e": "1f8fe14fdb5e8531"
+},
+"sha": "c381eebd27df84af"
+},
+"ironclad_destroyer_1": {
+"layers": {
+"glow_e": "d02d6df6da17889d",
+"glow_l": "ea56e84e8da731fe"
+},
+"sha": "051a3c894242c89d"
+},
+"ironclad_frigate_1": {
+"layers": {
+"glow_e": "1d121076dfe6bf45"
+},
+"sha": "c9b1d3b843e906e3"
+},
+"ironside": {
+"layers": {
+"fxdata": "b3d78db5c97a50e2",
+"glow_e": "2084bd45e056409a",
+"glow_l": "3aba69c37c7e50f5",
+"stage1": "6dd66226e2f49e6b",
+"stage2": "cb5ef05ce94950dd",
+"stage3": "532998c78f2234bf",
+"stage4": "16dd63e40003fe8f",
+"stage5": "3579b426028953e8",
+"wreck": "cbdb9aefeb4d7082"
+},
+"sha": "c0722d644e466628"
+},
+"kite": {
+"layers": {
+"fxdata": "43fdb27408265df2",
+"stage1": "b98d927cd8f73ead",
+"stage2": "adf3d871c783853b",
+"stage3": "585fc1b99c596198",
+"stage4": "090815f7fac34c42",
+"stage5": "bae4a7582282d1d9"
+},
+"sha": "d6037ab3989a5885"
+},
+"kretari_battleship_1": {
+"layers": {
+"parts": "230591a5d51b024e"
+},
+"sha": "56ef66c4a74ae5ce"
+},
+"leviathan": {
+"layers": {
+"fxdata": "02eff9aa8f0db306",
+"glow_e": "888ae971cb210862",
+"glow_l": "b0f27346a5f76a54",
+"parts": "550557a08f904592",
+"stage1": "929f8f0f8f141416",
+"stage2": "4decde7ca95436ba",
+"stage3": "0fd88007c0735391",
+"stage4": "528cea48367d2f4f",
+"stage5": "be39f53c7c38c85e",
+"wreck": "1e8adb63b3401c8a"
+},
+"sha": "466d3ca1645e6400"
+},
+"leviathan_stage1": {
+"layers": {
+"glow_e": "f51ae209e4a441a7",
+"glow_l": "be58f47a806fccb0"
+},
+"sha": "929f8f0f8f141416"
+},
+"leviathan_stage2": {
+"layers": {
+"glow_e": "99d907d4bf5a7fd4",
+"glow_l": "78a439faeb3095af"
+},
+"sha": "4decde7ca95436ba"
+},
+"leviathan_stage3": {
+"layers": {
+"glow_e": "c098fb32508b7804",
+"glow_l": "856193894ecda82e"
+},
+"sha": "0fd88007c0735391"
+},
+"leviathan_stage4": {
+"layers": {
+"glow_e": "6dbf996b90d7da78",
+"glow_l": "3809f6702d6362d9"
+},
+"sha": "528cea48367d2f4f"
+},
+"leviathan_stage5": {
+"layers": {
+"glow_e": "f87532b7391bd49b",
+"glow_l": "dadc9321b4f08ebd"
+},
+"sha": "be39f53c7c38c85e"
+},
+"mantis": {
+"layers": {
+"fxdata": "fee40b9725513b90",
+"glow_l": "79e5f68806cadbb6",
+"stage1": "b3baf98ae7e15e39",
+"stage2": "4d5bcdab853853c8",
+"stage3": "77de8e9af1eedff4",
+"stage4": "4eff245d03b04c58",
+"stage5": "d29abb7cced8d436",
+"wreck": "81d3e45fab0f4c5c"
+},
+"sha": "8c0fd770e28fb4fa"
+},
+"mantis_stage1": {
+"layers": {
+"glow_e": "36c4f47d0b75973b",
+"glow_l": "66f95dc85499119d"
+},
+"sha": "b3baf98ae7e15e39"
+},
+"mantis_stage2": {
+"layers": {
+"glow_e": "9365f7adc891c6d1",
+"glow_l": "9e8b12a9b9a30598"
+},
+"sha": "4d5bcdab853853c8"
+},
+"mantis_stage3": {
+"layers": {
+"glow_e": "f5fb304f8f48ea96",
+"glow_l": "f79ec7c8c987ca21"
+},
+"sha": "77de8e9af1eedff4"
+},
+"mantis_stage4": {
+"layers": {
+"glow_e": "422e45606b863e0a",
+"glow_l": "c47f0a64b1c5a677"
+},
+"sha": "4eff245d03b04c58"
+},
+"mantis_stage5": {
+"layers": {
+"glow_e": "faa70046f9ea557b",
+"glow_l": "6da8a156ae3204d3"
+},
+"sha": "d29abb7cced8d436"
+},
+"mantis_stage5_d2": {
+"layers": {
+"glow_l": "4718c4ceaf065f03"
+},
+"sha": "b599371a0ba5870c"
+},
+"mantis_stage5_d3": {
+"layers": {
+"glow_l": "186fac651d8d943e"
+},
+"sha": "b1ddc6112f828eb8"
+},
+"mantis_stage5_dhull": {
+"layers": {
+"glow_e": "3dbab426bc059b54",
+"glow_l": "35d95a76bd941d53"
+},
+"sha": "9f759de6b1d3efb8"
+},
+"mantis_stage5_hull": {
+"layers": {
+"glow_e": "3dbab426bc059b54",
+"glow_l": "193418d1f84e6fdd"
+},
+"sha": "4b4b72f75b55f3b7"
+},
+"mantis_stage5_wingL": {
+"layers": {
+"glow_l": "8ee8fc0608dc89d5"
+},
+"sha": "8b0d34e25884f0e9"
+},
+"mantis_stage5_wingR": {
+"layers": {
+"glow_l": "19f987a31dd790c7"
+},
+"sha": "bc07e098f4d137d8"
+},
+"monolith": {
+"layers": {
+"fxdata": "c1e07c080b035201",
+"glow_e": "24faadab4169d5e3",
+"glow_l": "f21fa8e3b53c86d3",
+"parts": "4343708f5242b6a9",
+"stage1": "5909f0f39ec75fef",
+"stage2": "9fc23ae3394f489d",
+"stage3": "968bf200d35c7925",
+"stage4": "7900883ab87cb905",
+"stage5": "12d29b329be1009b",
+"wreck": "946efdc09dbe158f"
+},
+"sha": "9ff1ef29372026b6"
+},
+"monolith_stage1": {
+"layers": {
+"glow_e": "712afc7cd4557322",
+"glow_l": "9ba24fd74d1f8c6a"
+},
+"sha": "5909f0f39ec75fef"
+},
+"monolith_stage2": {
+"layers": {
+"glow_e": "381666068e530efa",
+"glow_l": "836abeaf31921d6d"
+},
+"sha": "9fc23ae3394f489d"
+},
+"monolith_stage3": {
+"layers": {
+"glow_e": "52ad3dcded75d5b9",
+"glow_l": "52bbbe35c04314b8"
+},
+"sha": "968bf200d35c7925"
+},
+"monolith_stage4": {
+"layers": {
+"glow_e": "88cbed1f0e66ad5e",
+"glow_l": "c1de2ffdf3115876"
+},
+"sha": "7900883ab87cb905"
+},
+"monolith_stage4_hull": {
+"layers": {
+"glow_e": "8900eb2bb66385aa",
+"glow_l": "965e5b06b5da4bba"
+},
+"sha": "56a2524a1b9e02c5"
+},
+"monolith_stage4_wingL": {
+"layers": {
+"glow_e": "a1ed7b803b8e8da0",
+"glow_l": "34d279f96c9a8f12"
+},
+"sha": "b07a4c820acbf2b1"
+},
+"monolith_stage4_wingR": {
+"layers": {
+"glow_e": "a1ed7b803b8e8da0",
+"glow_l": "04e002d7b1ceb5d4"
+},
+"sha": "93daec17ca371764"
+},
+"moth": {
+"layers": {
+"fxdata": "cfabbef62e894f69",
+"glow_e": "54a350bfabe70b34",
+"glow_l": "d338f165988aab17",
+"parts": "99006d6b48508ef1",
+"wreck": "19189a96e834e5a0"
+},
+"sha": "7203f607ef2e29aa"
+},
+"mule": {
+"layers": {
+"fxdata": "8632c6bbc7ba6458",
+"wreck": "7ffab5a17cadaa2d"
+},
+"sha": "b9f5ff849b82b9da"
+},
+"nightjar": {
+"layers": {
+"fxdata": "9296b43a5c01fa4e",
+"glow_e": "b01b1115fea64d64",
+"glow_l": "fe219c57e41e4b18"
+},
+"sha": "9690356159e7a96c"
+},
+"orig_alien_blatte": {
+"layers": {
+"glow_l": "2cf9e40767545d3c"
+},
+"sha": "63919029e7095e96"
+},
+"orig_alien_rat0": {
+"layers": {
+"glow_e": "d424a53b2abde298",
+"glow_l": "608ba5a89063112a"
+},
+"sha": "cf7c966e1773bf5f"
+},
+"orig_croiseur_gentil": {
+"layers": {
+"glow_e": "cb7e7301c16de76f",
+"glow_l": "e1fc96431057f118"
+},
+"sha": "22cebaea151752f8"
+},
+"orig_player_ship_corvette": {
+"layers": {
+"glow_e": "865114b2f8c8c4bf",
+"glow_l": "7f94dfca22f3470c"
+},
+"sha": "a5ec0c387e110eb1"
+},
+"orig_player_ship_hullbreaker": {
+"layers": {
+"glow_e": "fac9d8f16233fd45",
+"glow_l": "2343b367b681b9ab"
+},
+"sha": "70ce2964218b01b5"
+},
+"orig_police": {
+"layers": {
+"glow_e": "9fc0a51ab9e351d5",
+"glow_l": "5e313052429347c9"
+},
+"sha": "aabc197f32e6c68b"
+},
+"raptor": {
+"layers": {
+"fxdata": "be8002702140c989",
+"glow_e": "6d076b370a7173a4",
+"glow_l": "2121d236deabfd05",
+"stage1": "4bf93b9c315a347b",
+"stage3": "5ecb6683480f404f",
+"stage5": "b090bd0767addde3",
+"wreck": "1ca5c828fe72afaa"
+},
+"sha": "5a88d6f2986b7576"
+},
+"raven": {
+"layers": {
+"fxdata": "e9ac18cee3da795a",
+"glow_e": "838a052c5357f564",
+"glow_l": "64517e8a2f17c2a9",
+"stage1": "6ad8a9f9741077ed",
+"stage2": "b0230fefac25f2d8",
+"stage3": "9ca3939a80cc657d",
+"stage4": "9f8714e64321aee8",
+"stage5": "8f0c0b2c18aef966",
+"wreck": "77321efdc8fbaf79"
+},
+"sha": "c38f49f5be1ac664"
+},
+"sanctum": {
+"layers": {
+"fxdata": "517a29b5086fd29c",
+"glow_e": "3ef671751c2f58d9",
+"glow_l": "0b1535b236e74c93",
+"stage1": "e1895419b3eda2a2",
+"stage2": "6ee80dc86e77fb10",
+"stage3": "4c08f7844738bc4c",
+"stage4": "e897a45a776ff43a",
+"stage5": "9566c616cd5b470e",
+"wreck": "355690d1aa36751b"
+},
+"sha": "799d10cce2163914"
+},
+"secret_helion": {
+"layers": {
+"fxdata": "dcfdadd743061a8d",
+"glow_e": "08986d4e74c02cb3",
+"glow_l": "a823527c9bc2e653",
+"stage1": "113ccc789cfa6c9d",
+"stage5": "b887804abf97e783",
+"wreck": "0a7569748bb3b595"
+},
+"sha": "b05af1049044c3a5"
+},
+"secret_ironclad": {
+"layers": {
+"fxdata": "3024d84c54e31c1e",
+"glow_e": "fb9602d06ee0bdce",
+"glow_l": "16f93795eb30fa7f",
+"parts": "c57155d0f7d9077d",
+"wreck": "d826e721207ff82e"
+},
+"sha": "1ec3cf1fd6175931"
+},
+"secret_kretari": {
+"layers": {
+"fxdata": "dad546074a7536c6",
+"glow_e": "c77319c849da32f0",
+"glow_l": "c08d25607fa7672e",
+"stage1": "63d6744fb14dd5ce",
+"stage5": "70fb02637fc55f94"
+},
+"sha": "05d554e00ad419f2"
+},
+"secret_reaver": {
+"layers": {
+"fxdata": "fc45d853cbbe7f11",
+"glow_e": "c5cede2bd150bf94",
+"glow_l": "aad9905a6c1b7fb5",
+"parts": "f0b405247198edd5",
+"stage1": "fb132f2df328f9c5",
+"stage5": "e32dc0f76ad8edf2",
+"wreck": "918d60f47fe0f4c0"
+},
+"sha": "cdff30ec84f95fb5"
+},
+"secret_spartan": {
+"layers": {
+"fxdata": "bef8aa1945057aaa",
+"glow_e": "de38631dd8f06379",
+"glow_l": "2a8a29b19483dc37",
+"wreck": "ba3c9f21bf74e30d"
+},
+"sha": "e83717f4c81cfabe"
+},
+"secret_varn": {
+"layers": {
+"fxdata": "8bdbb57829cdd217",
+"glow_e": "19ab630a445d7028",
+"glow_l": "18d13a7163b50125",
+"wreck": "35f6ad9634f1d600"
+},
+"sha": "beaf293b00d88ea3"
+},
+"secret_warden": {
+"layers": {
+"fxdata": "45a42826f8ea7323",
+"glow_e": "04fa48c6a1db0c0f",
+"glow_l": "007369d4857e14bf",
+"wreck": "28ede04bef52ae7d"
+},
+"sha": "78b60ba509ed1b2b"
+},
+"seraph": {
+"layers": {
+"fxdata": "63fa38c808ea84ee",
+"stage2": "2e12fc59f0886755",
+"stage3": "a239b81b6cd503d9",
+"stage4": "67c8d555bf10a3fe",
+"stage5": "9b50b999253ffce2",
+"wreck": "27d435f65b0fe0d8"
+},
+"sha": "e05ee4a7f42d7a03"
+},
+"shade": {
+"layers": {
+"fxdata": "8b15430b2b886fe3",
+"stage1": "39ada08f9b731e73",
+"stage2": "08da0b8d6e0cb1ff",
+"stage3": "6f63bdf5e186d2dd",
+"stage4": "aff4b5b420f73f35",
+"stage5": "e2967feaa44c4c03"
+},
+"sha": "93097423b0a66ed7"
+},
+"sovereign": {
+"layers": {
+"fxdata": "0a3eb6d76bc94cf0",
+"glow_e": "ac5643bbc10d4e36",
+"glow_l": "59b27f4f448a7177",
+"wreck": "6c2d960acce7e6c5"
+},
+"sha": "7630076afb0271a7"
+},
+"spartan_capital_1": {
+"layers": {
+"glow_e": "8747376ab5e90389",
+"glow_l": "faf1412aa7445cbe",
+"parts": "7c1996fcd82c3fcc",
+"stage2": "bea342d8a49c53f4"
+},
+"sha": "0b46bd8052b5f1b3"
+},
+"spartan_capital_1_stage2": {
+"layers": {
+"parts": "db49c4e5d4893488"
+},
+"sha": "bea342d8a49c53f4"
+},
+"spartan_frigate_1": {
+"layers": {
+"glow_e": "f099f34b587cc4bd",
+"glow_l": "5774f316dbb0f2f0"
+},
+"sha": "db2f2c7882f78461"
+},
+"sunlance": {
+"layers": {
+"fxdata": "0254d5fba37339e6",
+"glow_e": "9b9006699aed4f68",
+"glow_l": "861018e0f4f807d2",
+"wreck": "c2a51c0662a23ee6"
+},
+"sha": "a59c52807d695b71"
+},
+"talon": {
+"layers": {
+"fxdata": "b95c3478429776f4",
+"stage1": "587fedee6379d987",
+"stage2": "ecd0e2f95b24525c",
+"stage3": "fc0e754a5f858c34",
+"stage4": "6e4614a73e262a4b",
+"stage5": "bdb826ae4793dd3d"
+},
+"sha": "51f7699e49dd7569"
+},
+"tempest": {
+"layers": {
+"fxdata": "104ca3ac903e2ec5",
+"glow_e": "2252987f430118cd",
+"glow_l": "b85530f46c65d647",
+"parts": "c8aa36b3308f73bb",
+"wreck": "c65db598c781e0f2"
+},
+"sha": "de26b1e047aacb59"
+},
+"tidewarden": {
+"layers": {
+"fxdata": "a5bca30eb14b8300",
+"wreck": "1bb8e40b34adfcd3"
+},
+"sha": "a15978ba431da27f"
+},
+"tortoise": {
+"layers": {
+"fxdata": "5e0f5503b3a805cc",
+"glow_e": "deb3a0d2495aa311",
+"glow_l": "f9e507d724e961d3",
+"wreck": "8db592289ffc4606"
+},
+"sha": "1ab121a35485b2f1"
+},
+"varn_frigate_1": {
+"layers": {
+"glow_e": "6c03183922cec878",
+"glow_l": "0ba7cea68385cf86"
+},
+"sha": "df347ab182d4e51a"
+},
+"verdant": {
+"layers": {
+"fxdata": "cc20851d05eff24d",
+"glow_e": "a5afc3f053658547",
+"glow_l": "f2494c94894c1542",
+"stage1": "52849b1285f66aa0",
+"stage2": "9d5a31026366ef08",
+"stage3": "50a9f5fbdaa5eba7",
+"stage4": "9de2b8d542c00d90",
+"stage5": "3c2b9fc24527b4ea",
+"wreck": "75ec22461e3bf386"
+},
+"sha": "69138975d99e582c"
+},
+"verdant_stage1": {
+"layers": {
+"glow_e": "d4ab7c648ced0c0d",
+"glow_l": "2f68afe086fff1ac"
+},
+"sha": "52849b1285f66aa0"
+},
+"verdant_stage2": {
+"layers": {
+"glow_e": "72ba3787250a780c",
+"glow_l": "babea822fcdc990c"
+},
+"sha": "9d5a31026366ef08"
+},
+"verdant_stage3": {
+"layers": {
+"glow_e": "8c80db2533ee25d4",
+"glow_l": "de572c4368006ced"
+},
+"sha": "50a9f5fbdaa5eba7"
+},
+"verdant_stage4": {
+"layers": {
+"glow_e": "557506ca49b5e1d8",
+"glow_l": "e5ed4e4e17bebfb6"
+},
+"sha": "9de2b8d542c00d90"
+},
+"verdant_stage4_d0": {
+"layers": {
+"glow_l": "3fc7f407d25a40ee"
+},
+"sha": "04ce8549dbd258b7"
+},
+"verdant_stage4_d1": {
+"layers": {
+"glow_l": "e2a8067107667267"
+},
+"sha": "942eb7625fcb1ec4"
+},
+"verdant_stage4_dhull": {
+"layers": {
+"glow_e": "bc71bd12270477ca",
+"glow_l": "511e2feec764b429"
+},
+"sha": "a060cc3ca1c01388"
+},
+"verdant_stage5": {
+"layers": {
+"glow_e": "c695b453e15c1b81",
+"glow_l": "a0f053414f2bd39c"
+},
+"sha": "3c2b9fc24527b4ea"
+},
+"verdant_stage5_hull": {
+"layers": {
+"glow_e": "2f952d3d99a12f94",
+"glow_l": "5875e5cf5fd68572"
+},
+"sha": "3605f3e8a0e2fb9c"
+},
+"verdant_stage5_wingL": {
+"layers": {
+"glow_l": "ebce42666d0d7b61"
+},
+"sha": "be8edd079a6e3fdd"
+},
+"verdant_stage5_wingR": {
+"layers": {
+"glow_l": "f42509427a44d7b6"
+},
+"sha": "225094385dba189f"
+},
+"viper": {
+"layers": {
+"fxdata": "21000d179deccc30",
+"stage1": "7a9816f28066638d",
+"stage2": "e16f3b3a9f1ce017",
+"stage3": "9c83680e08da93f2",
+"stage4": "bda6c576b692f98a",
+"stage5": "302019e33332d929"
+},
+"sha": "f157257917ed7876"
+},
+"warden_battlecruiser_1": {
+"layers": {
+"glow_e": "c225bf4c4f27dbb2",
+"glow_l": "1cd8752d0cde885a"
+},
+"sha": "b674c9c88770800a"
+},
+"warden_battleship_1": {
+"layers": {
+"glow_e": "94b1d42566fa3612",
+"glow_l": "449e2354c2d7af8e"
+},
+"sha": "9186e85610831185"
+},
+"warden_capital_1": {
+"layers": {
+"glow_e": "e2869762d4900766",
+"glow_l": "b00b4376e9077a88"
+},
+"sha": "f3c9773107953f7b"
+},
+"warden_titan_1": {
+"layers": {
+"parts": "8866f95d42e7539a"
+},
+"sha": "80074d3128437efe"
+},
+"warlord": {
+"layers": {
+"fxdata": "d6c64472e038c902",
+"glow_e": "aadcc5fa5461cacd",
+"glow_l": "8ec8d51009fa8787",
+"stage1": "886b98fb94a7d963",
+"stage2": "6a10c06a99d39df4",
+"stage3": "6cfaa406c065ae4e",
+"stage5": "8702ff8928ae4124",
+"wreck": "53a9648b8fa354e4"
+},
+"sha": "f41887da92b2cbff"
+},
+"wraith": {
+"layers": {
+"fxdata": "2c311201001d62e5",
+"glow_e": "776d224b671dc384",
+"glow_l": "684aaf65798478db",
+"parts": "19dae1170c1a4bd1",
+"wreck": "c5bd6d13da59c025"
+},
+"sha": "cd2337eff12bf629"
+}
+}

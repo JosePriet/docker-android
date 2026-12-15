@@ -55,6 +55,7 @@ public final class ModLive {
         ModV34.incomeTick(nowMs);   // v37: real income for the death-fee cap
         ModVfx.capFrame();   // FX batch 0: additive glow cap for this frame
         try {
+            ModFx.drawArrivals(System.nanoTime() / 1000000L);
             ModVfx.tick(nowMs);   // visual upgrade: delayed secondary blasts
             ModNebula.draw();     // v59 item 9: parallax nebula, under every ship
             ModFx.cosmetic = true;   // batch 0: timed flipbooks may be dropped by the additive cap
@@ -64,7 +65,6 @@ public final class ModLive {
             // effects never break the frame
         }
     }
-
 
     /** Smali hook (GameThread.doPhysic): queues an element with the v30 layers around it. */
     public static void draw(Element e) {
