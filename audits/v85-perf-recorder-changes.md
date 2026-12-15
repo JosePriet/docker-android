@@ -20,3 +20,10 @@ The test itself needs a phone. This change adds the measuring tool so the run pr
 
 ## Checks
 - `bash scripts/check.sh 60`: PASS. VBudget +7 cases (percentiles, the line format).
+
+## p2-switch (same PR): profile the radar-buffer and frame-index experiments
+Review card p2-switch: "profile the radar and frame-index switches before turning them on; identical replay, memory and frame time on host and guest phones".
+- `ModFx.PERF_RADAR_BUFFER` / `PERF_FRAME_INDEX` stay off for players. `ModPerf.applySwitches()` sets them only in test mode (pref `perf_switches`, bits 1/2) or from emulator files `corsair_perf_radar` / `corsair_perf_index`; logging out of test mode turns both off within 5 s.
+- Test mode gets a third button under REPLAY PROLOGUE: "PERF: OFF / RADAR / INDEX / BOTH" (cycles; test-only label, not translated).
+- Each PERF line names both switch states and the co-op role (no / host / guest), so OFF and ON runs on the two phones can be compared line by line.
+- Phone run: host and guest both in test mode, same sector, 10 min each at OFF, RADAR, INDEX, BOTH. Compare p90/p99, stalls and heap per role. Replay parity is already covered by `FrameParity` on the JVM; on phones, watch for visible desync.

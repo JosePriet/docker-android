@@ -68,7 +68,7 @@ public class VBudget {
         is("perf: p100 250", ModPerf.pct(h, 100, 1.0) == 250);
         String pl = ModPerf.line("5 min", h, 100, 10, 1, 250, 300000, 80L << 20, 120L << 20, 0, 3, 7, 10, "High");
         is("perf: line (" + pl + ")", pl.contains("p50 16 / p90 16 / p99 40 / max 250 ms") && pl.contains("over 33 ms 10.0%") && pl.contains("stalls 1")
-            && pl.contains("heap 80 MB") && pl.contains("native 120 MB") && pl.contains("FX drops 3+7") && pl.contains("CCEF clears 10") && pl.contains("5.0 min"));
+            && pl.contains("heap 80 MB") && pl.contains("native 120 MB") && pl.contains("FX drops 3+7") && pl.contains("CCEF clears 10") && pl.contains("5.0 min") && pl.contains("radar buffer off, frame index off, co-op no"));
         System.out.println(bad == 0 ? "VBUD VALUES-OK" : "VBUD FAILED " + bad);
     }
 }

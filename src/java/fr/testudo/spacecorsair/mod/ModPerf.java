@@ -32,9 +32,42 @@ final class ModPerf {
             onCheckAt = t;
             boolean was = on;
             on = ModTestMode.on || ModDev.testFlag("corsair_perf");
+            applySwitches();
             if (on && !was) reset();
         }
         return on;
+    }
+
+    // ------------------------------------------------------------------ review p2-switch: the two opt-in experiments
+    static final String SWITCH_PREF = "perf_switches";   // test profile only: bit 1 radar buffer, bit 2 frame index
+    static final String[] SWITCH_NAME = {"OFF", "RADAR", "INDEX", "BOTH"};
+
+    /** The experiments run only in test mode (or with emulator switch files); players always get the shipped paths. */
+    static void applySwitches() {
+        int v = 0;
+        if (ModTestMode.on) {
+            try { v = ModQol.prefs().getInt(SWITCH_PREF, 0) & 3; } catch (Throwable t) { v = 0; }
+        }
+        if (ModDev.testFlag("corsair_perf_radar")) v |= 1;
+        if (ModDev.testFlag("corsair_perf_index")) v |= 2;
+        ModFx.PERF_RADAR_BUFFER = (v & 1) != 0;
+        ModFx.PERF_FRAME_INDEX = (v & 2) != 0;
+    }
+
+    /** Test-mode button: OFF -> RADAR -> INDEX -> BOTH; returns the new label. */
+    static String cycleSwitches() {
+        int v = 0;
+        try {
+            v = (ModQol.prefs().getInt(SWITCH_PREF, 0) + 1) & 3;
+            ModQol.prefs().edit().putInt(SWITCH_PREF, v).apply();
+        } catch (Throwable t) { /* no prefs */ }
+        applySwitches();
+        onCheckAt = 0;
+        return SWITCH_NAME[v];
+    }
+
+    static String switchLabel() {
+        try { return SWITCH_NAME[ModQol.prefs().getInt(SWITCH_PREF, 0) & 3]; } catch (Throwable t) { return SWITCH_NAME[0]; }
     }
 
     /** ModVfx.watch, once per game frame: dt = wall time since the last frame; idle = galaxy map or a dialog. */
@@ -93,9 +126,14 @@ final class ModPerf {
     static String line(String why, int[] h, int n, int slow, int stalls, int max, long ms, long heap, long nat, int gl,
                        int capDrops, int softDrops, int clears, String q) {
         return String.format(Locale.US, "PERF %s: %.1f min, %d frames, p50 %d / p90 %d / p99 %d / max %d ms, over 33 ms %.1f%%, "
-                + "stalls %d, heap %d MB, native %d MB, GL errors %d, FX drops %d+%d, CCEF clears %d, quality %s",
+                + "stalls %d, heap %d MB, native %d MB, GL errors %d, FX drops %d+%d, CCEF clears %d, quality %s, radar buffer %s, frame index %s, co-op %s",
             why, ms / 60000.0, n, pct(h, n, 0.5), pct(h, n, 0.9), pct(h, n, 0.99), max, n == 0 ? 0 : 100.0 * slow / n,
-            stalls, heap >> 20, nat >> 20, gl, capDrops, softDrops, clears, q);
+            stalls, heap >> 20, nat >> 20, gl, capDrops, softDrops, clears, q, ModFx.PERF_RADAR_BUFFER ? "on" : "off",
+            ModFx.PERF_FRAME_INDEX ? "on" : "off", coop());
+    }
+
+    static String coop() {
+        try { return !ModLan.connected ? "no" : ModLan.role == ModLan.HOST ? "host" : "guest"; } catch (Throwable t) { return "?"; }
     }
 
     private static void report(String why) {
