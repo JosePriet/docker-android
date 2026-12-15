@@ -12,11 +12,28 @@
 
 
 # static fields
+.field static final BREATHE:F = 0.05f
+
 .field static final CLOSE_MS:F = 500.0f
 
 .field static final COVER:I = 0x3
 
+.field static final CUT:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap",
+            "<",
+            "Ljava/lang/String;",
+            "[",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field static final DILATE:I = 0x6
+
+.field static final DILATE_K:F = 0.18f
 
 .field static final DILATE_MS:J = 0x1a4L
 
@@ -55,6 +72,19 @@
 
 .field static final PLATE:I = 0x4
 
+.field private static final PLATE_ART:Ljava/util/HashMap;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/HashMap",
+            "<",
+            "Ljava/lang/String;",
+            "[",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field static final PLATE_DEG:F = 7.0f
 
 .field static final RECOIL:I = 0x0
@@ -72,11 +102,19 @@
     .end annotation
 .end field
 
+.field static final RING_FULL:F = 300.0f
+
+.field static final RING_IDLE:F = 25.0f
+
 .field static final ROW:I = 0x8
 
 .field static final SHIELD_HOLD_MS:J = 0x258L
 
 .field static final SKILL_HOLD_MS:J = 0x640L
+
+.field static final SLIDE:I = 0x9
+
+.field static final SPIN:I = 0x8
 
 .field private static final ST:Ljava/util/Map;
     .annotation system Ldalvik/annotation/Signature;
@@ -92,6 +130,16 @@
 
 .field static final STAGGER_MS:J = 0x2dL
 
+.field static final STATIC:I = 0xa
+
+.field static final SWAY:I = 0x7
+
+.field static final SWAY_BOOST_DEG:F = 4.0f
+
+.field static final SWAY_DEG:F = 3.0f
+
+.field static final SWIVEL_DEG:F = 15.0f
+
 .field static final T:Ljava/util/HashMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -103,11 +151,15 @@
     .end annotation
 .end field
 
+.field static final TILT:F = 0.06f
+
 .field static final T_BOOST:I = 0x2
 
 .field static final T_DOOM:I = 0x10
 
 .field static final T_FIRE:I = 0x1
+
+.field static final T_HARVEST:I = 0x200
 
 .field static final T_IDLE:I = 0x8
 
@@ -145,53 +197,60 @@
     .registers 8
 
     .prologue
-    const/16 v7, 0x88
-
-    const/16 v6, 0x60
+    const/16 v6, 0x40
 
     const/16 v5, 0x50
 
     const/16 v4, 0x48
 
-    const/4 v3, 0x3
+    const/4 v3, 0x0
 
-    .line 41
+    const/4 v7, 0x3
+
+    .line 50
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
-    .line 43
+    .line 52
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
-    .line 46
+    .line 54
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->CUT:Ljava/util/HashMap;
+
+    .line 57
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "monolith"
 
     new-array v2, v5, [F
 
-    fill-array-data v2, :array_118
+    fill-array-data v2, :array_2b6
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 58
+    .line 69
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "tempest"
 
     new-array v2, v5, [F
 
-    fill-array-data v2, :array_1bc
+    fill-array-data v2, :array_35a
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 70
+    .line 81
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "imperator"
@@ -200,33 +259,37 @@
 
     new-array v2, v2, [F
 
-    fill-array-data v2, :array_260
+    fill-array-data v2, :array_3fe
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 83
+    .line 94
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "wraith"
 
-    new-array v2, v6, [F
+    const/16 v2, 0x60
 
-    fill-array-data v2, :array_314
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_4b2
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 97
+    .line 108
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "bastille"
 
-    new-array v2, v6, [F
+    const/16 v2, 0x60
 
-    fill-array-data v2, :array_3d8
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_576
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 111
+    .line 122
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "secret_reaver"
@@ -235,79 +298,251 @@
 
     new-array v2, v2, [F
 
-    fill-array-data v2, :array_49c
-
-    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 128
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
-
-    const-string v1, "leviathan"
-
-    new-array v2, v4, [F
-
-    fill-array-data v2, :array_590
+    fill-array-data v2, :array_63a
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 139
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
-    const-string v1, "moth"
+    const-string v1, "leviathan"
 
-    new-array v2, v7, [F
+    new-array v2, v4, [F
 
-    fill-array-data v2, :array_624
+    fill-array-data v2, :array_72e
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 158
+    .line 150
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "moth"
+
+    const/16 v2, 0x88
+
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_7c2
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 169
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     const-string v1, "cap_spartan"
 
-    new-array v2, v7, [F
+    const/16 v2, 0x88
 
-    fill-array-data v2, :array_738
+    new-array v2, v2, [F
 
-    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 177
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
-
-    const-string v1, "spartan_capital_1"
-
-    new-array v2, v4, [F
-
-    fill-array-data v2, :array_84c
+    fill-array-data v2, :array_8d6
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 188
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
-    const-string v1, "spartan_capital_1_stage2"
+    const-string v1, "spartan_capital_1"
 
     new-array v2, v4, [F
 
-    fill-array-data v2, :array_8e0
+    fill-array-data v2, :array_9ea
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 199
-    new-array v1, v3, [F
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
-    fill-array-data v1, :array_974
+    const-string v1, "spartan_capital_1_stage2"
 
-    new-array v2, v3, [F
+    new-array v2, v4, [F
 
-    fill-array-data v2, :array_97e
+    fill-array-data v2, :array_a7e
 
-    new-array v3, v3, [F
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    fill-array-data v3, :array_988
+    .line 210
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
-    .line 200
+    const-string v1, "crimson_throne"
+
+    new-array v2, v6, [F
+
+    fill-array-data v2, :array_b12
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 220
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "crimson_throne_stage1"
+
+    const/16 v2, 0x38
+
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_b96
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 229
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "crimson_throne_stage5"
+
+    new-array v2, v6, [F
+
+    fill-array-data v2, :array_c0a
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 239
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "cap_reaver"
+
+    new-array v2, v5, [F
+
+    fill-array-data v2, :array_c8e
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 251
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "secret_ironclad"
+
+    new-array v2, v6, [F
+
+    fill-array-data v2, :array_d32
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 261
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "cap_ironclad"
+
+    new-array v2, v5, [F
+
+    fill-array-data v2, :array_db6
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 273
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "cap_kretari"
+
+    new-array v2, v4, [F
+
+    fill-array-data v2, :array_e5a
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 284
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "kretari_battleship_1"
+
+    new-array v2, v6, [F
+
+    fill-array-data v2, :array_eee
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 294
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "cap_varn"
+
+    const/16 v2, 0x68
+
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_f72
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 309
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "cap_helion"
+
+    const/16 v2, 0x78
+
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_1046
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 326
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "cap_warden"
+
+    const/16 v2, 0x90
+
+    new-array v2, v2, [F
+
+    fill-array-data v2, :array_113a
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 346
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "helion_titan_1"
+
+    new-array v2, v4, [F
+
+    fill-array-data v2, :array_125e
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 357
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v1, "warden_titan_1"
+
+    new-array v2, v5, [F
+
+    fill-array-data v2, :array_12f2
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 369
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v2, "crimson_throne_stage4"
+
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    const-string v4, "crimson_throne_stage5"
+
+    invoke-virtual {v0, v4}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [F
+
+    invoke-virtual {v1, v2, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 370
+    new-array v1, v7, [F
+
+    fill-array-data v1, :array_1396
+
+    new-array v2, v7, [F
+
+    fill-array-data v2, :array_13a0
+
+    new-array v4, v7, [F
+
+    fill-array-data v4, :array_13aa
+
+    .line 371
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
     invoke-virtual {v0}, Ljava/util/HashMap;->keySet()Ljava/util/Set;
@@ -316,71 +551,310 @@
 
     invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
 
-    move-result-object v4
+    move-result-object v5
 
-    :goto_b8
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    :goto_17b
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_ca
+    if-eqz v0, :cond_18d
 
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/lang/String;
 
-    sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+    sget-object v6, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
-    invoke-virtual {v5, v0, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v6, v0, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_b8
+    goto :goto_17b
 
-    .line 201
-    :cond_ca
+    .line 372
+    :cond_18d
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
     const-string v2, "monolith"
 
     invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 202
+    .line 373
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
     const-string v2, "leviathan"
 
     invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 203
+    .line 374
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
     const-string v2, "cap_spartan"
 
     invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 204
+    .line 375
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
-    const-string v1, "secret_reaver"
+    const-string v2, "secret_reaver"
 
-    invoke-virtual {v0, v1, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, v2, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 207
-    const/4 v0, 0x0
+    .line 376
+    new-array v0, v7, [F
 
-    new-array v0, v0, [F
+    fill-array-data v0, :array_13b4
+
+    new-array v2, v7, [F
+
+    fill-array-data v2, :array_13be
+
+    new-array v5, v7, [F
+
+    fill-array-data v5, :array_13c8
+
+    .line 377
+    sget-object v6, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v7, "cap_kretari"
+
+    invoke-virtual {v6, v7, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 378
+    sget-object v6, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v7, "kretari_battleship_1"
+
+    invoke-virtual {v6, v7, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 379
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v6, "cap_helion"
+
+    invoke-virtual {v0, v6, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 380
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v6, "helion_titan_1"
+
+    invoke-virtual {v0, v6, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 381
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "cap_reaver"
+
+    invoke-virtual {v0, v2, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 382
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "crimson_throne"
+
+    invoke-virtual {v0, v2, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 383
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "crimson_throne_stage1"
+
+    invoke-virtual {v0, v2, v4}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 384
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "crimson_throne_stage5"
+
+    invoke-virtual {v0, v2, v5}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 385
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "crimson_throne_stage4"
+
+    invoke-virtual {v0, v2, v5}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 386
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "cap_warden"
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 387
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
+
+    const-string v2, "warden_titan_1"
+
+    invoke-virtual {v0, v2, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 389
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
+
+    invoke-virtual {v0}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :cond_20f
+    :goto_20f
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_26a
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map$Entry;
+
+    .line 390
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [F
+
+    move v2, v3
+
+    move v4, v3
+
+    .line 392
+    :goto_223
+    add-int/lit8 v6, v2, 0x8
+
+    array-length v7, v1
+
+    if-gt v6, v7, :cond_234
+
+    aget v6, v1, v2
+
+    float-to-int v6, v6
+
+    const/16 v7, 0x8
+
+    if-ne v6, v7, :cond_231
+
+    add-int/lit8 v4, v4, 0x1
+
+    :cond_231
+    add-int/lit8 v2, v2, 0x8
+
+    goto :goto_223
+
+    .line 393
+    :cond_234
+    if-eqz v4, :cond_20f
+
+    .line 394
+    new-array v6, v4, [Ljava/lang/String;
+
+    move v2, v3
+
+    .line 395
+    :goto_239
+    if-ge v2, v4, :cond_25e
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-virtual {v7, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v7, "_part"
+
+    invoke-virtual {v1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    aput-object v1, v6, v2
+
+    add-int/lit8 v1, v2, 0x1
+
+    move v2, v1
+
+    goto :goto_239
+
+    .line 396
+    :cond_25e
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModParts;->CUT:Ljava/util/HashMap;
+
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    invoke-virtual {v1, v0, v6}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_20f
+
+    .line 401
+    :cond_26a
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->PLATE_ART:Ljava/util/HashMap;
+
+    .line 403
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->PLATE_ART:Ljava/util/HashMap;
+
+    const-string v1, "secret_ironclad"
+
+    const/4 v2, 0x2
+
+    new-array v2, v2, [Ljava/lang/String;
+
+    const-string v4, "secret_ironclad_armoured"
+
+    aput-object v4, v2, v3
+
+    const/4 v4, 0x1
+
+    const-string v5, "secret_ironclad_stripped"
+
+    aput-object v5, v2, v4
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 406
+    new-array v0, v3, [F
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->NONE:[F
 
-    .line 208
+    .line 407
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->RES:Ljava/util/HashMap;
 
-    .line 274
+    .line 486
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
@@ -391,12 +865,12 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->ST:Ljava/util/Map;
 
-    .line 275
+    .line 487
     const-wide/32 v0, -0x1869f
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModParts;->skillAt:J
 
-    .line 313
+    .line 525
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
@@ -417,8 +891,10 @@
 
     return-void
 
-    .line 46
-    :array_118
+    .line 57
+    nop
+
+    :array_2b6
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -502,8 +978,8 @@
         0x3f675f70    # 0.9038f
     .end array-data
 
-    .line 58
-    :array_1bc
+    .line 69
+    :array_35a
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -587,8 +1063,8 @@
         0x3f66b50b    # 0.9012f
     .end array-data
 
-    .line 70
-    :array_260
+    .line 81
+    :array_3fe
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -680,8 +1156,8 @@
         0x3f6617c2    # 0.8988f
     .end array-data
 
-    .line 83
-    :array_314
+    .line 94
+    :array_4b2
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -781,8 +1257,8 @@
         0x3f636113    # 0.8882f
     .end array-data
 
-    .line 97
-    :array_3d8
+    .line 108
+    :array_576
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -882,8 +1358,8 @@
         0x3f604ea5    # 0.8762f
     .end array-data
 
-    .line 111
-    :array_49c
+    .line 122
+    :array_63a
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -1007,8 +1483,8 @@
         0x3f6710cb    # 0.9026f
     .end array-data
 
-    .line 128
-    :array_590
+    .line 139
+    :array_72e
     .array-data 4
         0x40a00000    # 5.0f
         0x41800000    # 16.0f
@@ -1084,8 +1560,8 @@
         0x3f3d013b    # 0.7383f
     .end array-data
 
-    .line 139
-    :array_624
+    .line 150
+    :array_7c2
     .array-data 4
         0x40800000    # 4.0f
         0x40000000    # 2.0f
@@ -1225,8 +1701,8 @@
         0x3f5a1cac    # 0.852f
     .end array-data
 
-    .line 158
-    :array_738
+    .line 169
+    :array_8d6
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -1366,180 +1842,1331 @@
         0x3f5ef9db    # 0.871f
     .end array-data
 
-    .line 177
-    :array_84c
-    .array-data 4
-        0x0
-        0x3f800000    # 1.0f
-        0x3efef9db    # 0.498f
-        0x3e800000    # 0.25f
-        0x3cf5c28f    # 0.03f
-        0x3cf5c28f    # 0.03f
-        0x3efef9db    # 0.498f
-        0x3e800000    # 0.25f
-        0x0
-        0x3f800000    # 1.0f
-        0x3ec3126f    # 0.381f
-        0x3f0f5c29    # 0.56f
-        0x3cf5c28f    # 0.03f
-        0x3cf5c28f    # 0.03f
-        0x3ec3126f    # 0.381f
-        0x3f0f5c29    # 0.56f
-        0x0
-        0x3f800000    # 1.0f
-        0x3f1d70a4    # 0.615f
-        0x3f0f5c29    # 0.56f
-        0x3cf5c28f    # 0.03f
-        0x3cf5c28f    # 0.03f
-        0x3f1d70a4    # 0.615f
-        0x3f0f5c29    # 0.56f
-        0x40000000    # 2.0f
-        0x42800000    # 64.0f
-        0x3e970a3d    # 0.295f
-        0x3eeb020c    # 0.459f
-        0x3ce56042    # 0.028f
-        0x3d4ccccd    # 0.05f
-        0x3e970a3d    # 0.295f
-        0x3eeb020c    # 0.459f
-        0x40000000    # 2.0f
-        0x42800000    # 64.0f
-        0x3f347ae1    # 0.705f
-        0x3eeb020c    # 0.459f
-        0x3ce56042    # 0.028f
-        0x3d4ccccd    # 0.05f
-        0x3f347ae1    # 0.705f
-        0x3eeb020c    # 0.459f
-        0x40000000    # 2.0f
-        0x42800000    # 64.0f
-        0x3e970a3d    # 0.295f
-        0x3f251eb8    # 0.645f
-        0x3ce56042    # 0.028f
-        0x3d4ccccd    # 0.05f
-        0x3e970a3d    # 0.295f
-        0x3f251eb8    # 0.645f
-        0x40000000    # 2.0f
-        0x42800000    # 64.0f
-        0x3f347ae1    # 0.705f
-        0x3f251eb8    # 0.645f
-        0x3ce56042    # 0.028f
-        0x3d4ccccd    # 0.05f
-        0x3f347ae1    # 0.705f
-        0x3f251eb8    # 0.645f
-        0x3f800000    # 1.0f
-        0x43800000    # 256.0f
-        0x3eac8b44    # 0.337f
-        0x3f5d70a4    # 0.865f
-        0x3d75c28f    # 0.06f
-        0x3d9374bc    # 0.072f
-        0x3eac8b44    # 0.337f
-        0x3f4b020c    # 0.793f
-        0x3f800000    # 1.0f
-        0x43800000    # 256.0f
-        0x3f29ba5e    # 0.663f
-        0x3f5d70a4    # 0.865f
-        0x3d75c28f    # 0.06f
-        0x3d9374bc    # 0.072f
-        0x3f29ba5e    # 0.663f
-        0x3f4b020c    # 0.793f
-    .end array-data
-
     .line 188
-    :array_8e0
+    :array_9ea
     .array-data 4
         0x0
         0x3f800000    # 1.0f
-        0x3f000000    # 0.5f
-        0x3e851eb8    # 0.26f
+        0x3efef9db    # 0.498f
+        0x3e800000    # 0.25f
         0x3cf5c28f    # 0.03f
         0x3cf5c28f    # 0.03f
-        0x3f000000    # 0.5f
-        0x3e851eb8    # 0.26f
+        0x3efef9db    # 0.498f
+        0x3e800000    # 0.25f
         0x0
         0x3f800000    # 1.0f
-        0x3ec10625    # 0.377f
-        0x3f126e98    # 0.572f
+        0x3ec3126f    # 0.381f
+        0x3f0f5c29    # 0.56f
         0x3cf5c28f    # 0.03f
         0x3cf5c28f    # 0.03f
-        0x3ec10625    # 0.377f
-        0x3f126e98    # 0.572f
+        0x3ec3126f    # 0.381f
+        0x3f0f5c29    # 0.56f
         0x0
         0x3f800000    # 1.0f
-        0x3f1ef9db    # 0.621f
-        0x3f126e98    # 0.572f
+        0x3f1d70a4    # 0.615f
+        0x3f0f5c29    # 0.56f
         0x3cf5c28f    # 0.03f
         0x3cf5c28f    # 0.03f
-        0x3f1ef9db    # 0.621f
-        0x3f126e98    # 0.572f
+        0x3f1d70a4    # 0.615f
+        0x3f0f5c29    # 0.56f
         0x40000000    # 2.0f
         0x42800000    # 64.0f
-        0x3e8bc6a8    # 0.273f
-        0x3ef020c5    # 0.469f
+        0x3e970a3d    # 0.295f
+        0x3eeb020c    # 0.459f
         0x3ce56042    # 0.028f
         0x3d4ccccd    # 0.05f
-        0x3e8bc6a8    # 0.273f
-        0x3ef020c5    # 0.469f
+        0x3e970a3d    # 0.295f
+        0x3eeb020c    # 0.459f
         0x40000000    # 2.0f
         0x42800000    # 64.0f
-        0x3f3a1cac    # 0.727f
-        0x3ef020c5    # 0.469f
+        0x3f347ae1    # 0.705f
+        0x3eeb020c    # 0.459f
         0x3ce56042    # 0.028f
         0x3d4ccccd    # 0.05f
-        0x3f3a1cac    # 0.727f
-        0x3ef020c5    # 0.469f
+        0x3f347ae1    # 0.705f
+        0x3eeb020c    # 0.459f
         0x40000000    # 2.0f
         0x42800000    # 64.0f
-        0x3e8bc6a8    # 0.273f
-        0x3f276c8b    # 0.654f
+        0x3e970a3d    # 0.295f
+        0x3f251eb8    # 0.645f
         0x3ce56042    # 0.028f
         0x3d4ccccd    # 0.05f
-        0x3e8bc6a8    # 0.273f
-        0x3f276c8b    # 0.654f
+        0x3e970a3d    # 0.295f
+        0x3f251eb8    # 0.645f
         0x40000000    # 2.0f
         0x42800000    # 64.0f
-        0x3f3a1cac    # 0.727f
-        0x3f276c8b    # 0.654f
+        0x3f347ae1    # 0.705f
+        0x3f251eb8    # 0.645f
         0x3ce56042    # 0.028f
         0x3d4ccccd    # 0.05f
-        0x3f3a1cac    # 0.727f
-        0x3f276c8b    # 0.654f
+        0x3f347ae1    # 0.705f
+        0x3f251eb8    # 0.645f
         0x3f800000    # 1.0f
         0x43800000    # 256.0f
-        0x3eab020c    # 0.334f
-        0x3f600000    # 0.875f
+        0x3eac8b44    # 0.337f
+        0x3f5d70a4    # 0.865f
         0x3d75c28f    # 0.06f
         0x3d9374bc    # 0.072f
-        0x3eab020c    # 0.334f
-        0x3f4d9168    # 0.803f
+        0x3eac8b44    # 0.337f
+        0x3f4b020c    # 0.793f
         0x3f800000    # 1.0f
         0x43800000    # 256.0f
-        0x3f2a7efa    # 0.666f
-        0x3f600000    # 0.875f
+        0x3f29ba5e    # 0.663f
+        0x3f5d70a4    # 0.865f
         0x3d75c28f    # 0.06f
         0x3d9374bc    # 0.072f
-        0x3f2a7efa    # 0.666f
-        0x3f4d9168    # 0.803f
+        0x3f29ba5e    # 0.663f
+        0x3f4b020c    # 0.793f
     .end array-data
 
     .line 199
-    :array_974
+    :array_a7e
+    .array-data 4
+        0x0
+        0x3f800000    # 1.0f
+        0x3f000000    # 0.5f
+        0x3e851eb8    # 0.26f
+        0x3cf5c28f    # 0.03f
+        0x3cf5c28f    # 0.03f
+        0x3f000000    # 0.5f
+        0x3e851eb8    # 0.26f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec10625    # 0.377f
+        0x3f126e98    # 0.572f
+        0x3cf5c28f    # 0.03f
+        0x3cf5c28f    # 0.03f
+        0x3ec10625    # 0.377f
+        0x3f126e98    # 0.572f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1ef9db    # 0.621f
+        0x3f126e98    # 0.572f
+        0x3cf5c28f    # 0.03f
+        0x3cf5c28f    # 0.03f
+        0x3f1ef9db    # 0.621f
+        0x3f126e98    # 0.572f
+        0x40000000    # 2.0f
+        0x42800000    # 64.0f
+        0x3e8bc6a8    # 0.273f
+        0x3ef020c5    # 0.469f
+        0x3ce56042    # 0.028f
+        0x3d4ccccd    # 0.05f
+        0x3e8bc6a8    # 0.273f
+        0x3ef020c5    # 0.469f
+        0x40000000    # 2.0f
+        0x42800000    # 64.0f
+        0x3f3a1cac    # 0.727f
+        0x3ef020c5    # 0.469f
+        0x3ce56042    # 0.028f
+        0x3d4ccccd    # 0.05f
+        0x3f3a1cac    # 0.727f
+        0x3ef020c5    # 0.469f
+        0x40000000    # 2.0f
+        0x42800000    # 64.0f
+        0x3e8bc6a8    # 0.273f
+        0x3f276c8b    # 0.654f
+        0x3ce56042    # 0.028f
+        0x3d4ccccd    # 0.05f
+        0x3e8bc6a8    # 0.273f
+        0x3f276c8b    # 0.654f
+        0x40000000    # 2.0f
+        0x42800000    # 64.0f
+        0x3f3a1cac    # 0.727f
+        0x3f276c8b    # 0.654f
+        0x3ce56042    # 0.028f
+        0x3d4ccccd    # 0.05f
+        0x3f3a1cac    # 0.727f
+        0x3f276c8b    # 0.654f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3eab020c    # 0.334f
+        0x3f600000    # 0.875f
+        0x3d75c28f    # 0.06f
+        0x3d9374bc    # 0.072f
+        0x3eab020c    # 0.334f
+        0x3f4d9168    # 0.803f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3f2a7efa    # 0.666f
+        0x3f600000    # 0.875f
+        0x3d75c28f    # 0.06f
+        0x3d9374bc    # 0.072f
+        0x3f2a7efa    # 0.666f
+        0x3f4d9168    # 0.803f
+    .end array-data
+
+    .line 210
+    :array_b12
+    .array-data 4
+        0x40000000    # 2.0f
+        0x41880000    # 17.0f
+        0x3f0020c5    # 0.5005f
+        0x3df9db23    # 0.122f
+        0x3d0f5c29    # 0.035f
+        0x3ca3d70a    # 0.02f
+        0x3f0020c5    # 0.5005f
+        0x3df9db23    # 0.122f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec1cac1    # 0.3785f
+        0x3ea85879    # 0.3288f
+        0x3c9fbe77    # 0.0195f
+        0x3c9fbe77    # 0.0195f
+        0x3ec1cac1    # 0.3785f
+        0x3ea85879    # 0.3288f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1f5c29    # 0.6225f
+        0x3ea85879    # 0.3288f
+        0x3c9fbe77    # 0.0195f
+        0x3c9fbe77    # 0.0195f
+        0x3f1f5c29    # 0.6225f
+        0x3ea85879    # 0.3288f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ebc6a7f    # 0.368f
+        0x3eeee632    # 0.4666f
+        0x3c9fbe77    # 0.0195f
+        0x3c9fbe77    # 0.0195f
+        0x3ebc6a7f    # 0.368f
+        0x3eeee632    # 0.4666f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f220c4a    # 0.633f
+        0x3eeee632    # 0.4666f
+        0x3c9fbe77    # 0.0195f
+        0x3c9fbe77    # 0.0195f
+        0x3f220c4a    # 0.633f
+        0x3eeee632    # 0.4666f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ebc6a7f    # 0.368f
+        0x3f367382    # 0.7127f
+        0x3c9fbe77    # 0.0195f
+        0x3c9fbe77    # 0.0195f
+        0x3ebc6a7f    # 0.368f
+        0x3f367382    # 0.7127f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f220c4a    # 0.633f
+        0x3f367382    # 0.7127f
+        0x3c9fbe77    # 0.0195f
+        0x3c9fbe77    # 0.0195f
+        0x3f220c4a    # 0.633f
+        0x3f367382    # 0.7127f
+        0x40000000    # 2.0f
+        0x41880000    # 17.0f
+        0x3f0020c5    # 0.5005f
+        0x3f10a3d7    # 0.565f
+        0x3d4ccccd    # 0.05f
+        0x3d23d70a    # 0.04f
+        0x3f0020c5    # 0.5005f
+        0x3f10a3d7    # 0.565f
+    .end array-data
+
+    .line 220
+    :array_b96
+    .array-data 4
+        0x40000000    # 2.0f
+        0x41880000    # 17.0f
+        0x3f000000    # 0.5f
+        0x3e074539    # 0.1321f
+        0x3d0f5c29    # 0.035f
+        0x3ca3d70a    # 0.02f
+        0x3f000000    # 0.5f
+        0x3e074539    # 0.1321f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f000000    # 0.5f
+        0x3e812d77    # 0.2523f
+        0x3c89a027    # 0.0168f
+        0x3c89a027    # 0.0168f
+        0x3f000000    # 0.5f
+        0x3e812d77    # 0.2523f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec154ca    # 0.3776f
+        0x3eb089a0    # 0.3448f
+        0x3ca0902e    # 0.0196f
+        0x3ca0902e    # 0.0196f
+        0x3ec154ca    # 0.3776f
+        0x3eb089a0    # 0.3448f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1e703b    # 0.6189f
+        0x3eb089a0    # 0.3448f
+        0x3ca0902e    # 0.0196f
+        0x3ca0902e    # 0.0196f
+        0x3f1e703b    # 0.6189f
+        0x3eb089a0    # 0.3448f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec154ca    # 0.3776f
+        0x3eee147b    # 0.465f
+        0x3ca0902e    # 0.0196f
+        0x3ca0902e    # 0.0196f
+        0x3ec154ca    # 0.3776f
+        0x3eee147b    # 0.465f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1e703b    # 0.6189f
+        0x3eee147b    # 0.465f
+        0x3ca0902e    # 0.0196f
+        0x3ca0902e    # 0.0196f
+        0x3f1e703b    # 0.6189f
+        0x3eee147b    # 0.465f
+        0x40000000    # 2.0f
+        0x41880000    # 17.0f
+        0x3f000000    # 0.5f
+        0x3f1374bc    # 0.576f
+        0x3d4ccccd    # 0.05f
+        0x3d23d70a    # 0.04f
+        0x3f000000    # 0.5f
+        0x3f1374bc    # 0.576f
+    .end array-data
+
+    .line 229
+    :array_c0a
+    .array-data 4
+        0x40000000    # 2.0f
+        0x41880000    # 17.0f
+        0x3f000000    # 0.5f
+        0x3e135a86    # 0.1439f
+        0x3d0f5c29    # 0.035f
+        0x3ccccccd    # 0.025f
+        0x3f000000    # 0.5f
+        0x3e135a86    # 0.1439f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ebd566d    # 0.3698f
+        0x3eaccccd    # 0.3375f
+        0x3cd4fdf4    # 0.026f
+        0x3cd4fdf4    # 0.026f
+        0x3ebd566d    # 0.3698f
+        0x3eaccccd    # 0.3375f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f2154ca    # 0.6302f
+        0x3eaccccd    # 0.3375f
+        0x3cd4fdf4    # 0.026f
+        0x3cd4fdf4    # 0.026f
+        0x3f2154ca    # 0.6302f
+        0x3eaccccd    # 0.3375f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ebd566d    # 0.3698f
+        0x3eea3055    # 0.4574f
+        0x3cd4fdf4    # 0.026f
+        0x3cd4fdf4    # 0.026f
+        0x3ebd566d    # 0.3698f
+        0x3eea3055    # 0.4574f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f2154ca    # 0.6302f
+        0x3eea3055    # 0.4574f
+        0x3cd4fdf4    # 0.026f
+        0x3cd4fdf4    # 0.026f
+        0x3f2154ca    # 0.6302f
+        0x3eea3055    # 0.4574f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ebd566d    # 0.3698f
+        0x3f34d014    # 0.7063f
+        0x3cd4fdf4    # 0.026f
+        0x3cd4fdf4    # 0.026f
+        0x3ebd566d    # 0.3698f
+        0x3f34d014    # 0.7063f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f2154ca    # 0.6302f
+        0x3f34d014    # 0.7063f
+        0x3cd4fdf4    # 0.026f
+        0x3cd4fdf4    # 0.026f
+        0x3f2154ca    # 0.6302f
+        0x3f34d014    # 0.7063f
+        0x40000000    # 2.0f
+        0x41880000    # 17.0f
+        0x3f000000    # 0.5f
+        0x3f13c361    # 0.5772f
+        0x3d8f5c29    # 0.07f
+        0x3d4ccccd    # 0.05f
+        0x3f000000    # 0.5f
+        0x3f13c361    # 0.5772f
+    .end array-data
+
+    .line 239
+    :array_c8e
+    .array-data 4
+        0x40a00000    # 5.0f
+        0x3f800000    # 1.0f
+        0x3ed53f7d    # 0.4165f
+        0x3dd49518    # 0.1038f
+        0x3cf5c28f    # 0.03f
+        0x3d75c28f    # 0.06f
+        0x3edf7cee    # 0.4365f
+        0x3e27bb30    # 0.1638f
+        0x40a00000    # 5.0f
+        0x3f800000    # 1.0f
+        0x3f156042    # 0.5835f
+        0x3dd49518    # 0.1038f
+        0x3cf5c28f    # 0.03f
+        0x3d75c28f    # 0.06f
+        0x3f104189    # 0.5635f
+        0x3e27bb30    # 0.1638f
+        0x41100000    # 9.0f
+        0x3f800000    # 1.0f
+        0x3f000000    # 0.5f
+        0x3dc63f14    # 0.0968f
+        0x3ca3d70a    # 0.02f
+        0x3d4ccccd    # 0.05f
+        0x3f000000    # 0.5f
+        0x3d9d4952    # 0.0768f
+        0x40000000    # 2.0f
+        0x3f800000    # 1.0f
+        0x3f02d773    # 0.5111f
+        0x3ee8f5c3    # 0.455f
+        0x3d23d70a    # 0.04f
+        0x3d75c28f    # 0.06f
+        0x3f02d773    # 0.5111f
+        0x3ee8f5c3    # 0.455f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec9d495    # 0.3942f
+        0x3eb63886    # 0.3559f
+        0x3cb6ae7d    # 0.0223f
+        0x3cb6ae7d    # 0.0223f
+        0x3ec9d495    # 0.3942f
+        0x3eb63886    # 0.3559f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1c7e28    # 0.6113f
+        0x3eb63886    # 0.3559f
+        0x3cb6ae7d    # 0.0223f
+        0x3cb6ae7d    # 0.0223f
+        0x3f1c7e28    # 0.6113f
+        0x3eb63886    # 0.3559f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec9d495    # 0.3942f
+        0x3f049ba6    # 0.518f
+        0x3cb6ae7d    # 0.0223f
+        0x3cb6ae7d    # 0.0223f
+        0x3ec9d495    # 0.3942f
+        0x3f049ba6    # 0.518f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1c7e28    # 0.6113f
+        0x3f049ba6    # 0.518f
+        0x3cb6ae7d    # 0.0223f
+        0x3cb6ae7d    # 0.0223f
+        0x3f1c7e28    # 0.6113f
+        0x3f049ba6    # 0.518f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec9d495    # 0.3942f
+        0x3f350481    # 0.7071f
+        0x3cb6ae7d    # 0.0223f
+        0x3cb6ae7d    # 0.0223f
+        0x3ec9d495    # 0.3942f
+        0x3f350481    # 0.7071f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1c7e28    # 0.6113f
+        0x3f350481    # 0.7071f
+        0x3cb6ae7d    # 0.0223f
+        0x3cb6ae7d    # 0.0223f
+        0x3f1c7e28    # 0.6113f
+        0x3f350481    # 0.7071f
+    .end array-data
+
+    .line 251
+    :array_d32
+    .array-data 4
+        0x0
+        0x3f800000    # 1.0f
+        0x3e979a6b    # 0.2961f
+        0x3ecd1b71    # 0.4006f
+        0x3d051eb8    # 0.0325f
+        0x3d051eb8    # 0.0325f
+        0x3e979a6b    # 0.2961f
+        0x3ecd1b71    # 0.4006f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f356d5d    # 0.7087f
+        0x3ecd1b71    # 0.4006f
+        0x3d051eb8    # 0.0325f
+        0x3d051eb8    # 0.0325f
+        0x3f356d5d    # 0.7087f
+        0x3ecd1b71    # 0.4006f
+        0x0
+        0x3f800000    # 1.0f
+        0x3e979a6b    # 0.2961f
+        0x3f100000    # 0.5625f
+        0x3d051eb8    # 0.0325f
+        0x3d051eb8    # 0.0325f
+        0x3e979a6b    # 0.2961f
+        0x3f100000    # 0.5625f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f356d5d    # 0.7087f
+        0x3f100000    # 0.5625f
+        0x3d051eb8    # 0.0325f
+        0x3d051eb8    # 0.0325f
+        0x3f356d5d    # 0.7087f
+        0x3f100000    # 0.5625f
+        0x0
+        0x3f800000    # 1.0f
+        0x3e979a6b    # 0.2961f
+        0x3f397247    # 0.7244f
+        0x3d051eb8    # 0.0325f
+        0x3d051eb8    # 0.0325f
+        0x3e979a6b    # 0.2961f
+        0x3f397247    # 0.7244f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f356d5d    # 0.7087f
+        0x3f397247    # 0.7244f
+        0x3d051eb8    # 0.0325f
+        0x3d051eb8    # 0.0325f
+        0x3f356d5d    # 0.7087f
+        0x3f397247    # 0.7244f
+        0x40000000    # 2.0f
+        0x3f800000    # 1.0f
+        0x3eede00d    # 0.4646f
+        0x3eed4fdf    # 0.4635f
+        0x3c449ba6    # 0.012f
+        0x3ccccccd    # 0.025f
+        0x3eede00d    # 0.4646f
+        0x3eed4fdf    # 0.4635f
+        0x40000000    # 2.0f
+        0x3f800000    # 1.0f
+        0x3f0d42c4    # 0.5518f
+        0x3eed4fdf    # 0.4635f
+        0x3c449ba6    # 0.012f
+        0x3ccccccd    # 0.025f
+        0x3f0d42c4    # 0.5518f
+        0x3eed4fdf    # 0.4635f
+    .end array-data
+
+    .line 261
+    :array_db6
+    .array-data 4
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3e3c6a7f    # 0.184f
+        0x3e4bc6a8    # 0.199f
+        0x3d89374c    # 0.067f
+        0x3d89374c    # 0.067f
+        0x3f800000    # 1.0f
+        0x0
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3f50e560    # 0.816f
+        0x3e4bc6a8    # 0.199f
+        0x3d89374c    # 0.067f
+        0x3d89374c    # 0.067f
+        0x3f800000    # 1.0f
+        0x0
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3e2e147b    # 0.17f
+        0x3f451eb8    # 0.77f
+        0x3d89374c    # 0.067f
+        0x3d89374c    # 0.067f
+        0x3f800000    # 1.0f
+        0x0
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3f547ae1    # 0.83f
+        0x3f451eb8    # 0.77f
+        0x3d89374c    # 0.067f
+        0x3d89374c    # 0.067f
+        0x3f800000    # 1.0f
+        0x0
+        0x0
+        0x3f800000    # 1.0f
+        0x3e570a3d    # 0.21f
+        0x3ed6872b    # 0.419f
+        0x3d0793de    # 0.0331f
+        0x3d0793de    # 0.0331f
+        0x3e570a3d    # 0.21f
+        0x3ed6872b    # 0.419f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f49fbe7    # 0.789f
+        0x3ed6872b    # 0.419f
+        0x3d0793de    # 0.0331f
+        0x3d0793de    # 0.0331f
+        0x3f49fbe7    # 0.789f
+        0x3ed6872b    # 0.419f
+        0x0
+        0x3f800000    # 1.0f
+        0x3e570a3d    # 0.21f
+        0x3f170a3d    # 0.59f
+        0x3d0793de    # 0.0331f
+        0x3d0793de    # 0.0331f
+        0x3e570a3d    # 0.21f
+        0x3f170a3d    # 0.59f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f49fbe7    # 0.789f
+        0x3f170a3d    # 0.59f
+        0x3d0793de    # 0.0331f
+        0x3d0793de    # 0.0331f
+        0x3f49fbe7    # 0.789f
+        0x3f170a3d    # 0.59f
+        0x0
+        0x3f800000    # 1.0f
+        0x3e570a3d    # 0.21f
+        0x3f452546    # 0.7701f
+        0x3d0793de    # 0.0331f
+        0x3d0793de    # 0.0331f
+        0x3e570a3d    # 0.21f
+        0x3f452546    # 0.7701f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f49fbe7    # 0.789f
+        0x3f452546    # 0.7701f
+        0x3d0793de    # 0.0331f
+        0x3d0793de    # 0.0331f
+        0x3f49fbe7    # 0.789f
+        0x3f452546    # 0.7701f
+    .end array-data
+
+    .line 273
+    :array_e5a
+    .array-data 4
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3ec7e282    # 0.3904f
+        0x3ebad42c    # 0.3649f
+        0x3cc3c9ef    # 0.0239f
+        0x3cc3c9ef    # 0.0239f
+        0x3ec7e282    # 0.3904f
+        0x3ebad42c    # 0.3649f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3f1e978d    # 0.6195f
+        0x3ebad42c    # 0.3649f
+        0x3cc3c9ef    # 0.0239f
+        0x3cc3c9ef    # 0.0239f
+        0x3f1e978d    # 0.6195f
+        0x3ebad42c    # 0.3649f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3ebb22d1    # 0.3655f
+        0x3f024dd3    # 0.509f
+        0x3cc3c9ef    # 0.0239f
+        0x3cc3c9ef    # 0.0239f
+        0x3ebb22d1    # 0.3655f
+        0x3f024dd3    # 0.509f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3f1fdf3b    # 0.6245f
+        0x3f024dd3    # 0.509f
+        0x3cc3c9ef    # 0.0239f
+        0x3cc3c9ef    # 0.0239f
+        0x3f1fdf3b    # 0.6245f
+        0x3f024dd3    # 0.509f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3ec55326    # 0.3854f
+        0x3f1ba5e3    # 0.608f
+        0x3cc3c9ef    # 0.0239f
+        0x3cc3c9ef    # 0.0239f
+        0x3ec55326    # 0.3854f
+        0x3f1ba5e3    # 0.608f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3f1e978d    # 0.6195f
+        0x3f1ba5e3    # 0.608f
+        0x3cc3c9ef    # 0.0239f
+        0x3cc3c9ef    # 0.0239f
+        0x3f1e978d    # 0.6195f
+        0x3f1ba5e3    # 0.608f
+        0x40c00000    # 6.0f
+        0x41000000    # 8.0f
+        0x3f000000    # 0.5f
+        0x3edfbe77    # 0.437f
+        0x3d378034    # 0.0448f
+        0x3d378034    # 0.0448f
+        0x3f000000    # 0.5f
+        0x3edfbe77    # 0.437f
+        0x40a00000    # 5.0f
+        0x41000000    # 8.0f
+        0x3e9a0275    # 0.3008f
+        0x3e9f2e49    # 0.3109f
+        0x3cf5c28f    # 0.03f
+        0x3d4ccccd    # 0.05f
+        0x3ea95e9e    # 0.3308f
+        0x3eb3a92a    # 0.3509f
+        0x40a00000    # 5.0f
+        0x41000000    # 8.0f
+        0x3f32fec5    # 0.6992f
+        0x3e9f2e49    # 0.3109f
+        0x3cf5c28f    # 0.03f
+        0x3d4ccccd    # 0.05f
+        0x3f2b50b1    # 0.6692f
+        0x3eb3a92a    # 0.3509f
+    .end array-data
+
+    .line 284
+    :array_eee
+    .array-data 4
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3eda5e35    # 0.4265f
+        0x3ebcfaad    # 0.3691f
+        0x3d037b4a
+        0x3d037b4a
+        0x3eda5e35    # 0.4265f
+        0x3ebcfaad    # 0.3691f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3f0f62b7    # 0.5601f
+        0x3ebcfaad    # 0.3691f
+        0x3d037b4a
+        0x3d037b4a
+        0x3f0f62b7    # 0.5601f
+        0x3ebcfaad    # 0.3691f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3eda5e35    # 0.4265f
+        0x3f13f141    # 0.5779f
+        0x3d037b4a
+        0x3d037b4a
+        0x3eda5e35    # 0.4265f
+        0x3f13f141    # 0.5779f
+        0x40c00000    # 6.0f
+        0x3f800000    # 1.0f
+        0x3f0f62b7    # 0.5601f
+        0x3f13f141    # 0.5779f
+        0x3d037b4a
+        0x3d037b4a
+        0x3f0f62b7    # 0.5601f
+        0x3f13f141    # 0.5779f
+        0x40e00000    # 7.0f
+        0x41200000    # 10.0f
+        0x3ea710cb    # 0.3263f
+        0x3f558e22    # 0.8342f
+        0x3d75c28f    # 0.06f
+        0x3d8f5c29    # 0.07f
+        0x3ebb8bac    # 0.3663f
+        0x3f43a29c    # 0.7642f
+        0x40e00000    # 7.0f
+        0x41200000    # 10.0f
+        0x3f2c779a    # 0.6737f
+        0x3f558e22    # 0.8342f
+        0x3d75c28f    # 0.06f
+        0x3d8f5c29    # 0.07f
+        0x3f223a2a    # 0.6337f
+        0x3f43a29c    # 0.7642f
+        0x40c00000    # 6.0f
+        0x41000000    # 8.0f
+        0x3eeb7803    # 0.4599f
+        0x3f49652c    # 0.7867f
+        0x3cdab9f5    # 0.0267f
+        0x3cdab9f5    # 0.0267f
+        0x3eeb7803    # 0.4599f
+        0x3f49652c    # 0.7867f
+        0x40c00000    # 6.0f
+        0x41000000    # 8.0f
+        0x3f051eb8    # 0.52f
+        0x3f49652c    # 0.7867f
+        0x3cdab9f5    # 0.0267f
+        0x3cdab9f5    # 0.0267f
+        0x3f051eb8    # 0.52f
+        0x3f49652c    # 0.7867f
+    .end array-data
+
+    .line 294
+    :array_f72
+    .array-data 4
+        0x40000000    # 2.0f
+        0x44000000    # 512.0f
+        0x3e99999a    # 0.3f
+        0x3ee8f5c3    # 0.455f
+        0x3d75c28f    # 0.06f
+        0x3ccccccd    # 0.025f
+        0x3e99999a    # 0.3f
+        0x3ee8f5c3    # 0.455f
+        0x40000000    # 2.0f
+        0x44000000    # 512.0f
+        0x3f333333    # 0.7f
+        0x3ee8f5c3    # 0.455f
+        0x3d75c28f    # 0.06f
+        0x3ccccccd    # 0.025f
+        0x3f333333    # 0.7f
+        0x3ee8f5c3    # 0.455f
+        0x40000000    # 2.0f
+        0x44000000    # 512.0f
+        0x3e99999a    # 0.3f
+        0x3f126e98    # 0.572f
+        0x3d75c28f    # 0.06f
+        0x3ccccccd    # 0.025f
+        0x3e99999a    # 0.3f
+        0x3f126e98    # 0.572f
+        0x40000000    # 2.0f
+        0x44000000    # 512.0f
+        0x3f333333    # 0.7f
+        0x3f126e98    # 0.572f
+        0x3d75c28f    # 0.06f
+        0x3ccccccd    # 0.025f
+        0x3f333333    # 0.7f
+        0x3f126e98    # 0.572f
+        0x40000000    # 2.0f
+        0x44000000    # 512.0f
+        0x3e99999a    # 0.3f
+        0x3f2bcd36    # 0.6711f
+        0x3d75c28f    # 0.06f
+        0x3ccccccd    # 0.025f
+        0x3e99999a    # 0.3f
+        0x3f2bcd36    # 0.6711f
+        0x40000000    # 2.0f
+        0x44000000    # 512.0f
+        0x3f333333    # 0.7f
+        0x3f2bcd36    # 0.6711f
+        0x3d75c28f    # 0.06f
+        0x3ccccccd    # 0.025f
+        0x3f333333    # 0.7f
+        0x3f2bcd36    # 0.6711f
+        0x40400000    # 3.0f
+        0x43000000    # 128.0f
+        0x3f000000    # 0.5f
+        0x3ec40b78    # 0.3829f
+        0x3ca3d70a    # 0.02f
+        0x3d4ccccd    # 0.05f
+        0x3f000000    # 0.5f
+        0x3ec40b78    # 0.3829f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ec9a027    # 0.3938f
+        0x3eb19ce0    # 0.3469f
+        0x3ccccccd    # 0.025f
+        0x3ccccccd    # 0.025f
+        0x3ec9a027    # 0.3938f
+        0x3eb19ce0    # 0.3469f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1b2fec    # 0.6062f
+        0x3eb19ce0    # 0.3469f
+        0x3ccccccd    # 0.025f
+        0x3ccccccd    # 0.025f
+        0x3f1b2fec    # 0.6062f
+        0x3eb19ce0    # 0.3469f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ecccccd    # 0.4f
+        0x3efb645a    # 0.491f
+        0x3ccccccd    # 0.025f
+        0x3ccccccd    # 0.025f
+        0x3ecccccd    # 0.4f
+        0x3efb645a    # 0.491f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1b2fec    # 0.6062f
+        0x3efb645a    # 0.491f
+        0x3ccccccd    # 0.025f
+        0x3ccccccd    # 0.025f
+        0x3f1b2fec    # 0.6062f
+        0x3efb645a    # 0.491f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ecccccd    # 0.4f
+        0x3f2bcd36    # 0.6711f
+        0x3ccccccd    # 0.025f
+        0x3ccccccd    # 0.025f
+        0x3ecccccd    # 0.4f
+        0x3f2bcd36    # 0.6711f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f1b2fec    # 0.6062f
+        0x3f2bcd36    # 0.6711f
+        0x3ccccccd    # 0.025f
+        0x3ccccccd    # 0.025f
+        0x3f1b2fec    # 0.6062f
+        0x3f2bcd36    # 0.6711f
+    .end array-data
+
+    .line 309
+    :array_1046
+    .array-data 4
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3e5e4f76    # 0.2171f
+        0x3f06e979    # 0.527f
+        0x3e22680a    # 0.1586f
+        0x3e22680a    # 0.1586f
+        0x0
+        0x0
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3f4126e9    # 0.7545f
+        0x3f06e979    # 0.527f
+        0x3e22680a    # 0.1586f
+        0x3e22680a    # 0.1586f
+        0x0
+        0x0
+        0x41200000    # 10.0f
+        0x41000000    # 8.0f
+        0x3e97c1be    # 0.2964f
+        0x3f06e979    # 0.527f
+        0x3da2680a    # 0.0793f
+        0x3cb43958    # 0.022f
+        0x3e97c1be    # 0.2964f
+        0x3f06e979    # 0.527f
+        0x41200000    # 10.0f
+        0x41000000    # 8.0f
+        0x3f2cd9e8    # 0.6752f
+        0x3f06e979    # 0.527f
+        0x3da2680a    # 0.0793f
+        0x3cb43958    # 0.022f
+        0x3f2cd9e8    # 0.6752f
+        0x3f06e979    # 0.527f
+        0x40c00000    # 6.0f
+        0x41000000    # 8.0f
+        0x3efafb7f    # 0.4902f
+        0x3f049ba6    # 0.518f
+        0x3d49eecc    # 0.0493f
+        0x3d49eecc    # 0.0493f
+        0x3efafb7f    # 0.4902f
+        0x3f049ba6    # 0.518f
+        0x40800000    # 4.0f
+        0x40000000    # 2.0f
+        0x3e97c1be    # 0.2964f
+        0x3f50aa65    # 0.8151f
+        0x3cf5c28f    # 0.03f
+        0x3d4ccccd    # 0.05f
+        0x3ea71de7    # 0.3264f
+        0x3f466cf4    # 0.7751f
+        0x40800000    # 4.0f
+        0x40000000    # 2.0f
+        0x3f341f21    # 0.7036f
+        0x3f50aa65    # 0.8151f
+        0x3cf5c28f    # 0.03f
+        0x3d4ccccd    # 0.05f
+        0x3f2c710d    # 0.6736f
+        0x3f466cf4    # 0.7751f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ee08312    # 0.4385f
+        0x3eb2f1aa    # 0.3495f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3ee08312    # 0.4385f
+        0x3eb2f1aa    # 0.3495f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f0dcc64    # 0.5539f
+        0x3eb2f1aa    # 0.3495f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3f0dcc64    # 0.5539f
+        0x3eb2f1aa    # 0.3495f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ee08312    # 0.4385f
+        0x3ed35a86    # 0.4128f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3ee08312    # 0.4385f
+        0x3ed35a86    # 0.4128f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f0dcc64    # 0.5539f
+        0x3ed35a86    # 0.4128f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3f0dcc64    # 0.5539f
+        0x3ed35a86    # 0.4128f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ee08312    # 0.4385f
+        0x3f2dbf48    # 0.6787f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3ee08312    # 0.4385f
+        0x3f2dbf48    # 0.6787f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f0dcc64    # 0.5539f
+        0x3f2dbf48    # 0.6787f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3f0dcc64    # 0.5539f
+        0x3f2dbf48    # 0.6787f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ee08312    # 0.4385f
+        0x3f3f06f7    # 0.7462f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3ee08312    # 0.4385f
+        0x3f3f06f7    # 0.7462f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f0dcc64    # 0.5539f
+        0x3f3f06f7    # 0.7462f
+        0x3cd013a9    # 0.0254f
+        0x3cd013a9    # 0.0254f
+        0x3f0dcc64    # 0.5539f
+        0x3f3f06f7    # 0.7462f
+    .end array-data
+
+    .line 326
+    :array_113a
+    .array-data 4
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed126e9    # 0.4085f
+        0x3eb63886    # 0.3559f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3ed126e9    # 0.4085f
+        0x3eb63886    # 0.3559f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f176c8b    # 0.5915f
+        0x3eb63886    # 0.3559f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3f176c8b    # 0.5915f
+        0x3eb63886    # 0.3559f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed126e9    # 0.4085f
+        0x3ef22d0e    # 0.473f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3ed126e9    # 0.4085f
+        0x3ef22d0e    # 0.473f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f176c8b    # 0.5915f
+        0x3ef22d0e    # 0.473f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3f176c8b    # 0.5915f
+        0x3ef22d0e    # 0.473f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed566cf    # 0.4168f
+        0x3f170a3d    # 0.59f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3ed566cf    # 0.4168f
+        0x3f170a3d    # 0.59f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f154c98    # 0.5832f
+        0x3f170a3d    # 0.59f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3f154c98    # 0.5832f
+        0x3f170a3d    # 0.59f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed566cf    # 0.4168f
+        0x3f350481    # 0.7071f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3ed566cf    # 0.4168f
+        0x3f350481    # 0.7071f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f154c98    # 0.5832f
+        0x3f350481    # 0.7071f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3f154c98    # 0.5832f
+        0x3f350481    # 0.7071f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed566cf    # 0.4168f
+        0x3f50aa65    # 0.8151f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3ed566cf    # 0.4168f
+        0x3f50aa65    # 0.8151f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f154c98    # 0.5832f
+        0x3f50aa65    # 0.8151f
+        0x3c87fcb9    # 0.0166f
+        0x3c87fcb9    # 0.0166f
+        0x3f154c98    # 0.5832f
+        0x3f50aa65    # 0.8151f
+        0x40000000    # 2.0f
+        0x42880000    # 68.0f
+        0x3f011340    # 0.5042f
+        0x3f0b851f    # 0.545f
+        0x3ccccccd    # 0.025f
+        0x3d4ccccd    # 0.05f
+        0x3f011340    # 0.5042f
+        0x3f0b851f    # 0.545f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3eb95810    # 0.362f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3eb95810    # 0.362f
+        0x3f67ef9e    # 0.906f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3ed1eb85    # 0.41f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3ed1eb85    # 0.41f
+        0x3f67ef9e    # 0.906f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3ee978d5    # 0.456f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3ee978d5    # 0.456f
+        0x3f67ef9e    # 0.906f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3f000000    # 0.5f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3f000000    # 0.5f
+        0x3f67ef9e    # 0.906f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3f0b4396    # 0.544f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3f0b4396    # 0.544f
+        0x3f67ef9e    # 0.906f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3f174bc7    # 0.591f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3f174bc7    # 0.591f
+        0x3f67ef9e    # 0.906f
+        0x3f800000    # 1.0f
+        0x43800000    # 256.0f
+        0x3f2353f8    # 0.638f
+        0x3f6e147b    # 0.93f
+        0x3ca3d70a    # 0.02f
+        0x3cc49ba6    # 0.024f
+        0x3f2353f8    # 0.638f
+        0x3f67ef9e    # 0.906f
+    .end array-data
+
+    .line 346
+    :array_125e
+    .array-data 4
+        0x40800000    # 4.0f
+        0x40000000    # 2.0f
+        0x3e76fd22    # 0.2412f
+        0x3ed70a3d    # 0.42f
+        0x3d8f5c29    # 0.07f
+        0x3db851ec    # 0.09f
+        0x3ea47454    # 0.3212f
+        0x3ed70a3d    # 0.42f
+        0x40800000    # 4.0f
+        0x40000000    # 2.0f
+        0x3f4240b8    # 0.7588f
+        0x3ed70a3d    # 0.42f
+        0x3d8f5c29    # 0.07f
+        0x3db851ec    # 0.09f
+        0x3f2dc5d6    # 0.6788f
+        0x3ed70a3d    # 0.42f
+        0x40c00000    # 6.0f
+        0x41000000    # 8.0f
+        0x3f028f5c    # 0.51f
+        0x3e570a3d    # 0.21f
+        0x3d43c9ef    # 0.0478f
+        0x3d43c9ef    # 0.0478f
+        0x3f028f5c    # 0.51f
+        0x3e570a3d    # 0.21f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed73eab    # 0.4204f
+        0x3e9eb852    # 0.31f
+        0x3d230553    # 0.0398f
+        0x3d230553    # 0.0398f
+        0x3ed73eab    # 0.4204f
+        0x3e9eb852    # 0.31f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f16f007    # 0.5896f
+        0x3e9eb852    # 0.31f
+        0x3d230553    # 0.0398f
+        0x3d230553    # 0.0398f
+        0x3f16f007    # 0.5896f
+        0x3e9eb852    # 0.31f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed73eab    # 0.4204f
+        0x3edc28f6    # 0.43f
+        0x3d230553    # 0.0398f
+        0x3d230553    # 0.0398f
+        0x3ed73eab    # 0.4204f
+        0x3edc28f6    # 0.43f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f16f007    # 0.5896f
+        0x3edc28f6    # 0.43f
+        0x3d230553    # 0.0398f
+        0x3d230553    # 0.0398f
+        0x3f16f007    # 0.5896f
+        0x3edc28f6    # 0.43f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed73eab    # 0.4204f
+        0x3f0ccccd    # 0.55f
+        0x3d230553    # 0.0398f
+        0x3d230553    # 0.0398f
+        0x3ed73eab    # 0.4204f
+        0x3f0ccccd    # 0.55f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f16f007    # 0.5896f
+        0x3f0ccccd    # 0.55f
+        0x3d230553    # 0.0398f
+        0x3d230553    # 0.0398f
+        0x3f16f007    # 0.5896f
+        0x3f0ccccd    # 0.55f
+    .end array-data
+
+    .line 357
+    :array_12f2
+    .array-data 4
+        0x40a00000    # 5.0f
+        0x41800000    # 16.0f
+        0x3ec51eb8    # 0.385f
+        0x3e051eb8    # 0.13f
+        0x3ca3d70a    # 0.02f
+        0x3d8f5c29    # 0.07f
+        0x3ec7ae14    # 0.39f
+        0x3e4ccccd    # 0.2f
+        0x40a00000    # 5.0f
+        0x41800000    # 16.0f
+        0x3f1d70a4    # 0.615f
+        0x3e051eb8    # 0.13f
+        0x3ca3d70a    # 0.02f
+        0x3d8f5c29    # 0.07f
+        0x3f1c28f6    # 0.61f
+        0x3e4ccccd    # 0.2f
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3eafdf3b    # 0.3435f
+        0x3f5ae148    # 0.855f
+        0x3d79db23    # 0.061f
+        0x3d79db23    # 0.061f
+        0x40000000    # 2.0f
+        0x0
+        0x41000000    # 8.0f
+        0x41000000    # 8.0f
+        0x3f281062    # 0.6565f
+        0x3f5ae148    # 0.855f
+        0x3d79db23    # 0.061f
+        0x3d79db23    # 0.061f
+        0x40000000    # 2.0f
+        0x0
+        0x40000000    # 2.0f
+        0x40c00000    # 6.0f
+        0x3ec00000    # 0.375f
+        0x3f0f1aa0    # 0.559f
+        0x3cf5c28f    # 0.03f
+        0x3d75c28f    # 0.06f
+        0x3ec00000    # 0.375f
+        0x3f0f1aa0    # 0.559f
+        0x40000000    # 2.0f
+        0x40c00000    # 6.0f
+        0x3f200000    # 0.625f
+        0x3f0f1aa0    # 0.559f
+        0x3cf5c28f    # 0.03f
+        0x3d75c28f    # 0.06f
+        0x3f200000    # 0.625f
+        0x3f0f1aa0    # 0.559f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ed70a3d    # 0.42f
+        0x3f2ac711    # 0.6671f
+        0x3d03126f    # 0.032f
+        0x3d03126f    # 0.032f
+        0x3ed70a3d    # 0.42f
+        0x3f2ac711    # 0.6671f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f147ae1    # 0.58f
+        0x3f2ac711    # 0.6671f
+        0x3d03126f    # 0.032f
+        0x3d03126f    # 0.032f
+        0x3f147ae1    # 0.58f
+        0x3f2ac711    # 0.6671f
+        0x0
+        0x3f800000    # 1.0f
+        0x3ecccccd    # 0.4f
+        0x3edcc63f    # 0.4312f
+        0x3d03126f    # 0.032f
+        0x3d03126f    # 0.032f
+        0x3ecccccd    # 0.4f
+        0x3edcc63f    # 0.4312f
+        0x0
+        0x3f800000    # 1.0f
+        0x3f19999a    # 0.6f
+        0x3edcc63f    # 0.4312f
+        0x3d03126f    # 0.032f
+        0x3d03126f    # 0.032f
+        0x3f19999a    # 0.6f
+        0x3edcc63f    # 0.4312f
+    .end array-data
+
+    .line 370
+    :array_1396
     .array-data 4
         0x3f000000    # 0.5f
         0x3f59999a    # 0.85f
         0x3f800000    # 1.0f
     .end array-data
 
-    :array_97e
+    :array_13a0
     .array-data 4
         0x3f800000    # 1.0f
         0x3f333333    # 0.7f
         0x3eb33333    # 0.35f
     .end array-data
 
-    :array_988
+    :array_13aa
     .array-data 4
         0x3f800000    # 1.0f
         0x3ee66666    # 0.45f
         0x3e19999a    # 0.15f
+    .end array-data
+
+    .line 376
+    :array_13b4
+    .array-data 4
+        0x3f400000    # 0.75f
+        0x3ecccccd    # 0.4f
+        0x3f800000    # 1.0f
+    .end array-data
+
+    :array_13be
+    .array-data 4
+        0x3f800000    # 1.0f
+        0x3f51eb85    # 0.82f
+        0x3ecccccd    # 0.4f
+    .end array-data
+
+    :array_13c8
+    .array-data 4
+        0x3f800000    # 1.0f
+        0x3e4ccccd    # 0.2f
+        0x3df5c28f    # 0.12f
     .end array-data
 .end method
 
@@ -1547,7 +3174,7 @@
     .registers 1
 
     .prologue
-    .line 28
+    .line 34
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -1559,7 +3186,7 @@
     .prologue
     const/high16 v4, 0x3f000000    # 0.5f
 
-    .line 439
+    .line 690
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->c0:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModParts;->bx:F
@@ -1568,7 +3195,7 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 440
+    .line 691
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->c0:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModParts;->bsp:F
@@ -1589,7 +3216,7 @@
 
     invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 441
+    .line 692
     return-void
 .end method
 
@@ -1597,7 +3224,7 @@
     .registers 26
 
     .prologue
-    .line 445
+    .line 696
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->c0:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModParts;->bx:F
@@ -1606,7 +3233,7 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 446
+    .line 697
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->c0:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModParts;->bsp:F
@@ -1635,7 +3262,7 @@
 
     invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 447
+    .line 698
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->tv2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModParts;->bsp:F
@@ -1662,7 +3289,7 @@
 
     invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 448
+    .line 699
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1717,7 +3344,7 @@
 
     invoke-static/range {v0 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->sprTex(Lfr/testudo/spacecorsair/display/Texture;FFFFFFFFFZFFFF)V
 
-    .line 449
+    .line 700
     return-void
 .end method
 
@@ -1725,27 +3352,27 @@
     .registers 23
 
     .prologue
-    .line 458
+    .line 709
     const v0, 0x3c23d70a    # 0.01f
 
     cmpg-float v0, p7, v0
 
     if-gtz v0, :cond_8
 
-    .line 462
+    .line 713
     :goto_7
     return-void
 
-    .line 459
+    .line 710
     :cond_8
     invoke-static/range {p0 .. p1}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 460
+    .line 711
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 461
+    .line 712
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1803,7 +3430,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 306
+    .line 518
     :try_start_1
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTitan;->busy()Z
 
@@ -1822,12 +3449,12 @@
     :cond_d
     const/4 v0, 0x1
 
-    .line 308
+    .line 520
     :cond_e
     :goto_e
     return v0
 
-    .line 307
+    .line 519
     :catch_f
     move-exception v1
 
@@ -1835,29 +3462,29 @@
 .end method
 
 .method static draw(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFFFJ)V
-    .registers 42
+    .registers 44
 
     .prologue
-    .line 322
+    .line 534
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModParts;->parts(Ljava/lang/String;)[F
 
-    move-result-object v27
+    move-result-object v28
 
-    .line 323
-    if-eqz v27, :cond_8
+    .line 535
+    if-eqz v28, :cond_8
 
     if-nez p0, :cond_9
 
-    .line 435
+    .line 686
     :cond_8
     :goto_8
     return-void
 
-    .line 324
+    .line 536
     :cond_9
-    sget-boolean v28, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+    sget-boolean v29, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 326
+    .line 538
     :try_start_b
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->quality()I
 
@@ -1883,65 +3510,104 @@
 
     sget v4, Lfr/testudo/spacecorsair/mod/ModFx;->budget:I
     :try_end_22
-    .catch Ljava/lang/Throwable; {:try_start_b .. :try_end_22} :catch_53a
-    .catchall {:try_start_b .. :try_end_22} :catchall_545
+    .catch Ljava/lang/Throwable; {:try_start_b .. :try_end_22} :catch_713
+    .catchall {:try_start_b .. :try_end_22} :catchall_71e
 
     const/16 v5, 0xfa
 
     if-ge v4, v5, :cond_2f
 
-    .line 431
+    .line 682
     :cond_26
-    sput-boolean v28, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+    sput-boolean v29, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 432
+    .line 683
     const/4 v4, 0x0
 
     sput-boolean v4, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 433
+    .line 684
     const/4 v4, 0x0
 
     sput-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     goto :goto_8
 
-    .line 327
+    .line 539
     :cond_2f
     :try_start_2f
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModArt;->ready(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
 
-    move-result-object v7
+    move-result-object v5
 
-    .line 328
-    if-eqz v7, :cond_39
+    .line 540
+    if-eqz v5, :cond_39
 
-    iget v4, v7, Lfr/testudo/spacecorsair/display/Texture;->name:I
+    iget v4, v5, Lfr/testudo/spacecorsair/display/Texture;->name:I
     :try_end_37
-    .catch Ljava/lang/Throwable; {:try_start_2f .. :try_end_37} :catch_53a
-    .catchall {:try_start_2f .. :try_end_37} :catchall_545
+    .catch Ljava/lang/Throwable; {:try_start_2f .. :try_end_37} :catch_713
+    .catchall {:try_start_2f .. :try_end_37} :catchall_71e
 
     if-gtz v4, :cond_42
 
-    .line 431
+    .line 682
     :cond_39
-    sput-boolean v28, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+    sput-boolean v29, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 432
+    .line 683
     const/4 v4, 0x0
 
     sput-boolean v4, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 433
+    .line 684
     const/4 v4, 0x0
 
     sput-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     goto :goto_8
 
-    .line 329
+    .line 541
     :cond_42
     :try_start_42
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->PLATE_ART:Ljava/util/HashMap;
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v4, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, [Ljava/lang/String;
+
+    .line 542
+    if-eqz v4, :cond_736
+
+    .line 543
+    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModIronclad;->armourFrac(Lfr/testudo/spacecorsair/business/Element;)F
+
+    move-result v6
+
+    .line 544
+    const/4 v7, 0x0
+
+    cmpg-float v7, v6, v7
+
+    if-gez v7, :cond_2ef
+
+    const/4 v4, 0x0
+
+    .line 545
+    :goto_58
+    if-eqz v4, :cond_736
+
+    iget v6, v4, Lfr/testudo/spacecorsair/display/Texture;->name:I
+
+    if-lez v6, :cond_736
+
+    move-object v8, v4
+
+    .line 547
+    :goto_5f
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->ST:Ljava/util/Map;
 
     move-object/from16 v0, p0
@@ -1952,8 +3618,8 @@
 
     check-cast v4, Lfr/testudo/spacecorsair/mod/ModParts$S;
 
-    .line 330
-    if-nez v4, :cond_553
+    .line 548
+    if-nez v4, :cond_732
 
     new-instance v4, Lfr/testudo/spacecorsair/mod/ModParts$S;
 
@@ -1969,139 +3635,139 @@
 
     invoke-interface {v5, v0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-object/from16 v26, v4
+    move-object/from16 v27, v4
 
-    .line 331
-    :goto_60
-    move-object/from16 v0, v26
+    .line 549
+    :goto_7d
+    move-object/from16 v0, v27
 
     iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->last:J
 
     sub-long v4, p6, v4
 
-    const-wide/16 v8, 0xfa
+    const-wide/16 v6, 0xfa
 
-    cmp-long v4, v4, v8
+    cmp-long v4, v4, v6
 
-    if-lez v4, :cond_77
+    if-lez v4, :cond_94
 
     const/high16 v4, 0x7fc00000    # Float.NaN
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F
 
     const/4 v4, 0x0
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->turn:F
 
-    .line 332
-    :cond_77
+    .line 550
+    :cond_94
     const-wide/16 v4, 0x0
 
-    const-wide/16 v8, 0x64
+    const-wide/16 v6, 0x64
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iget-wide v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->last:J
 
     sub-long v10, p6, v10
 
-    invoke-static {v8, v9, v10, v11}, Ljava/lang/Math;->min(JJ)J
+    invoke-static {v6, v7, v10, v11}, Ljava/lang/Math;->min(JJ)J
 
-    move-result-wide v8
+    move-result-wide v6
 
-    invoke-static {v4, v5, v8, v9}, Ljava/lang/Math;->max(JJ)J
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->max(JJ)J
 
     move-result-wide v4
 
     long-to-float v0, v4
 
-    move/from16 v29, v0
+    move/from16 v30, v0
 
-    .line 333
+    .line 551
     move-wide/from16 v0, p6
 
-    move-object/from16 v2, v26
+    move-object/from16 v2, v27
 
     iput-wide v0, v2, Lfr/testudo/spacecorsair/mod/ModParts$S;->last:J
 
-    .line 335
+    .line 553
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/Element;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    if-nez v4, :cond_27d
+    if-nez v4, :cond_302
 
     const/4 v4, 0x0
 
-    move v5, v4
+    move v7, v4
 
-    .line 336
-    :goto_9a
-    move-object/from16 v0, v26
+    .line 554
+    :goto_b7
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    move/from16 v0, v29
+    move/from16 v0, v30
 
-    neg-float v6, v0
+    neg-float v5, v0
 
-    float-to-double v8, v6
+    float-to-double v10, v5
 
-    const-wide v10, 0x40dd4c0000000000L    # 30000.0
+    const-wide v12, 0x40dd4c0000000000L    # 30000.0
 
-    div-double/2addr v8, v10
+    div-double/2addr v10, v12
 
-    invoke-static {v8, v9}, Ljava/lang/Math;->exp(D)D
+    invoke-static {v10, v11}, Ljava/lang/Math;->exp(D)D
 
-    move-result-wide v8
+    move-result-wide v10
 
-    double-to-float v6, v8
+    double-to-float v5, v10
 
-    mul-float/2addr v4, v6
+    mul-float/2addr v4, v5
 
-    invoke-static {v5, v4}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v7, v4}, Ljava/lang/Math;->max(FF)F
 
     move-result v4
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    .line 337
-    move-object/from16 v0, v26
+    .line 555
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
 
-    sub-float v6, v5, v6
+    sub-float v5, v7, v5
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v6, 0x3f800000    # 1.0f
 
     const/high16 v9, 0x457a0000    # 4000.0f
 
-    div-float v9, v29, v9
+    div-float v9, v30, v9
 
-    invoke-static {v8, v9}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v6, v9}, Ljava/lang/Math;->min(FF)F
 
-    move-result v8
+    move-result v6
 
-    mul-float/2addr v6, v8
+    mul-float/2addr v5, v6
 
-    add-float/2addr v4, v6
+    add-float/2addr v4, v5
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
 
-    .line 338
-    move-object/from16 v0, v26
+    .line 556
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F
 
@@ -2109,124 +3775,124 @@
 
     move-result v4
 
-    if-nez v4, :cond_107
+    if-nez v4, :cond_124
 
     const/4 v4, 0x0
 
-    cmpl-float v4, v29, v4
+    cmpl-float v4, v30, v4
 
-    if-lez v4, :cond_107
+    if-lez v4, :cond_124
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->turn:F
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F
 
-    sub-float v6, p5, v6
+    sub-float v5, p5, v5
 
-    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModParts;->wrap(F)F
+    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModParts;->wrap(F)F
 
-    move-result v6
+    move-result v5
 
-    const/high16 v8, 0x447a0000    # 1000.0f
+    const/high16 v6, 0x447a0000    # 1000.0f
 
-    mul-float/2addr v6, v8
+    mul-float/2addr v5, v6
 
-    div-float v6, v6, v29
+    div-float v5, v5, v30
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->turn:F
+    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->turn:F
 
-    sub-float/2addr v6, v8
+    sub-float/2addr v5, v6
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v6, 0x3f800000    # 1.0f
 
     const/high16 v9, 0x43160000    # 150.0f
 
-    div-float v9, v29, v9
+    div-float v9, v30, v9
 
-    invoke-static {v8, v9}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v6, v9}, Ljava/lang/Math;->min(FF)F
 
-    move-result v8
+    move-result v6
 
-    mul-float/2addr v6, v8
+    mul-float/2addr v5, v6
 
-    add-float/2addr v4, v6
+    add-float/2addr v4, v5
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->turn:F
 
-    .line 339
-    :cond_107
+    .line 557
+    :cond_124
     move/from16 v0, p5
 
-    move-object/from16 v1, v26
+    move-object/from16 v1, v27
 
     iput v0, v1, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F
 
-    .line 340
+    .line 558
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModV34;->shieldFrac(Lfr/testudo/spacecorsair/business/Element;)F
 
     move-result v4
 
-    .line 341
+    .line 559
+    const/4 v5, 0x0
+
+    cmpl-float v5, v4, v5
+
+    if-ltz v5, :cond_154
+
+    move-object/from16 v0, v27
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shield:F
+
     const/4 v6, 0x0
 
-    cmpl-float v6, v4, v6
+    cmpl-float v5, v5, v6
 
-    if-ltz v6, :cond_137
+    if-ltz v5, :cond_154
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shield:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shield:F
 
-    const/4 v8, 0x0
+    const v6, 0x38d1b717    # 1.0E-4f
 
-    cmpl-float v6, v6, v8
+    add-float/2addr v5, v6
 
-    if-ltz v6, :cond_137
+    cmpl-float v5, v4, v5
 
-    move-object/from16 v0, v26
+    if-lez v5, :cond_154
 
-    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shield:F
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    const v8, 0x38d1b717    # 1.0E-4f
+    cmpg-float v5, v4, v5
 
-    add-float/2addr v6, v8
-
-    cmpl-float v6, v4, v6
-
-    if-lez v6, :cond_137
-
-    const/high16 v6, 0x3f800000    # 1.0f
-
-    cmpg-float v6, v4, v6
-
-    if-gez v6, :cond_137
+    if-gez v5, :cond_154
 
     move-wide/from16 v0, p6
 
-    move-object/from16 v2, v26
+    move-object/from16 v2, v27
 
     iput-wide v0, v2, Lfr/testudo/spacecorsair/mod/ModParts$S;->shieldUpAt:J
 
-    .line 342
-    :cond_137
-    move-object/from16 v0, v26
+    .line 560
+    :cond_154
+    move-object/from16 v0, v27
 
     iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shield:F
 
-    .line 343
+    .line 561
     move-object/from16 v0, p0
 
     instance-of v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    if-eqz v4, :cond_288
+    if-eqz v4, :cond_30d
 
     move-object/from16 v0, p0
 
@@ -2238,233 +3904,311 @@
 
     move v6, v4
 
-    .line 346
-    :goto_149
-    if-nez v6, :cond_195
+    .line 564
+    :goto_166
+    if-nez v6, :cond_1b2
 
     move-object/from16 v0, p0
 
     iget-boolean v4, v0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v4, :cond_16d
+    if-eqz v4, :cond_18a
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModShipFx;->overCap()Z
 
     move-result v4
 
-    if-nez v4, :cond_195
+    if-nez v4, :cond_1b2
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    cmpl-float v4, v4, v8
+    cmpl-float v4, v4, v5
 
-    if-lez v4, :cond_16d
+    if-lez v4, :cond_18a
 
     const v4, 0x3f59999a    # 0.85f
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    mul-float/2addr v4, v8
+    mul-float/2addr v4, v5
 
-    cmpl-float v4, v5, v4
+    cmpl-float v4, v7, v4
 
-    if-gtz v4, :cond_195
+    if-gtz v4, :cond_1b2
 
-    :cond_16d
+    :cond_18a
     move-object/from16 v0, p0
 
     iget-boolean v4, v0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-nez v4, :cond_2b2
+    if-nez v4, :cond_337
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    const/high16 v8, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    cmpl-float v4, v4, v8
+    cmpl-float v4, v4, v5
 
-    if-lez v4, :cond_2b2
+    if-lez v4, :cond_337
 
     const v4, 0x3f59999a    # 0.85f
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    mul-float/2addr v4, v8
+    mul-float/2addr v4, v5
 
-    cmpl-float v4, v5, v4
+    cmpl-float v4, v7, v4
 
-    if-lez v4, :cond_2b2
+    if-lez v4, :cond_337
 
     const v4, 0x3f866666    # 1.05f
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
 
-    mul-float/2addr v4, v8
+    mul-float/2addr v4, v5
 
-    cmpl-float v4, v5, v4
+    cmpl-float v4, v7, v4
 
-    if-lez v4, :cond_2b2
+    if-lez v4, :cond_337
 
-    :cond_195
+    :cond_1b2
     const/4 v4, 0x1
 
     move v5, v4
 
-    .line 348
-    :goto_197
+    .line 566
+    :goto_1b4
     const/16 v4, 0x108
 
-    .line 349
-    move-object/from16 v0, v26
+    .line 567
+    move-object/from16 v0, v27
 
-    iget-wide v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->firedAt:J
+    iget-wide v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->firedAt:J
 
-    sub-long v8, p6, v8
+    sub-long v10, p6, v10
 
-    const-wide/16 v10, 0x28a
+    const-wide/16 v12, 0x28a
 
-    cmp-long v8, v8, v10
+    cmp-long v9, v10, v12
 
-    if-gez v8, :cond_1a7
+    if-gez v9, :cond_1c4
 
     const/16 v4, 0x109
 
-    .line 350
-    :cond_1a7
-    if-eqz v6, :cond_1ab
+    .line 568
+    :cond_1c4
+    if-eqz v6, :cond_1c8
 
     or-int/lit8 v4, v4, 0x2
 
-    .line 351
-    :cond_1ab
-    if-eqz v5, :cond_1af
+    .line 569
+    :cond_1c8
+    if-eqz v5, :cond_1cc
 
     or-int/lit16 v4, v4, 0x80
 
-    .line 352
-    :cond_1af
+    .line 570
+    :cond_1cc
     move-object/from16 v0, p0
 
     iget-boolean v5, v0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v5, :cond_1c1
+    if-eqz v5, :cond_1de
 
-    sget-wide v8, Lfr/testudo/spacecorsair/mod/ModParts;->skillAt:J
+    sget-wide v10, Lfr/testudo/spacecorsair/mod/ModParts;->skillAt:J
 
-    sub-long v8, p6, v8
+    sub-long v10, p6, v10
 
-    const-wide/16 v10, 0x640
+    const-wide/16 v12, 0x640
 
-    cmp-long v5, v8, v10
+    cmp-long v5, v10, v12
 
-    if-gez v5, :cond_1c1
+    if-gez v5, :cond_1de
 
     or-int/lit8 v4, v4, 0x4
 
-    .line 353
-    :cond_1c1
+    .line 571
+    :cond_1de
     move-object/from16 v0, p0
 
     iget-boolean v5, v0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v5, :cond_1cf
+    if-eqz v5, :cond_1ec
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModParts;->doom()Z
 
     move-result v5
 
-    if-eqz v5, :cond_1cf
+    if-eqz v5, :cond_1ec
 
     or-int/lit8 v4, v4, 0x10
 
-    .line 354
-    :cond_1cf
-    move-object/from16 v0, v26
+    .line 572
+    :cond_1ec
+    move-object/from16 v0, v27
 
-    iget-wide v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shieldUpAt:J
+    iget-wide v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shieldUpAt:J
 
-    sub-long v8, p6, v8
+    sub-long v10, p6, v10
 
-    const-wide/16 v10, 0x258
+    const-wide/16 v12, 0x258
 
-    cmp-long v5, v8, v10
+    cmp-long v5, v10, v12
 
-    if-gez v5, :cond_1dd
+    if-gez v5, :cond_1fa
 
     or-int/lit8 v4, v4, 0x20
 
-    .line 355
-    :cond_1dd
-    move-object/from16 v0, v26
+    .line 573
+    :cond_1fa
+    move-object/from16 v0, v27
 
-    iget-wide v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->launchAt:J
+    iget-wide v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->launchAt:J
 
-    sub-long v8, p6, v8
+    sub-long v10, p6, v10
 
-    const-wide/16 v10, 0x708
+    const-wide/16 v12, 0x708
 
-    cmp-long v5, v8, v10
+    cmp-long v5, v10, v12
 
-    if-gez v5, :cond_54f
+    if-gez v5, :cond_208
 
     or-int/lit8 v4, v4, 0x40
 
-    move/from16 v25, v4
+    .line 574
+    :cond_208
+    move-object/from16 v0, p0
 
-    .line 356
-    :goto_1ed
+    move-wide/from16 v1, p6
+
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModFactionFx;->pulling(Lfr/testudo/spacecorsair/business/Element;J)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_72e
+
+    or-int/lit16 v4, v4, 0x200
+
+    move/from16 v26, v4
+
+    .line 575
+    :goto_216
     move-object/from16 v0, v27
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ang:F
+
+    const/high16 v4, 0x447a0000    # 1000.0f
+
+    div-float v9, v30, v4
+
+    move-object/from16 v0, v27
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    cmpl-float v4, v4, v10
+
+    if-lez v4, :cond_33b
+
+    move-object/from16 v0, v27
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
+
+    div-float v4, v7, v4
+
+    :goto_22e
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModParts;->ringRate(F)F
+
+    move-result v4
+
+    mul-float/2addr v4, v9
+
+    add-float/2addr v4, v5
+
+    const/high16 v5, 0x43b40000    # 360.0f
+
+    rem-float/2addr v4, v5
+
+    move-object/from16 v0, v27
+
+    iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ang:F
+
+    .line 576
+    move-object/from16 v0, v27
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->sway:F
+
+    if-eqz v6, :cond_33e
+
+    const/high16 v4, 0x43be0000    # 380.0f
+
+    :goto_243
+    div-float v4, v30, v4
+
+    add-float/2addr v4, v5
+
+    const v5, 0x441d1463
+
+    rem-float/2addr v4, v5
+
+    move-object/from16 v0, v27
+
+    iput v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->sway:F
+
+    .line 577
+    move-object/from16 v0, v28
 
     array-length v4, v0
 
-    div-int/lit8 v30, v4, 0x8
+    div-int/lit8 v31, v4, 0x8
 
-    .line 357
-    move-object/from16 v0, v26
+    .line 578
+    move-object/from16 v0, v27
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
 
-    if-eqz v4, :cond_201
+    if-eqz v4, :cond_262
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
 
     array-length v4, v4
 
-    move/from16 v0, v30
+    move/from16 v0, v31
 
-    if-eq v4, v0, :cond_209
+    if-eq v4, v0, :cond_26a
 
-    :cond_201
-    move/from16 v0, v30
+    :cond_262
+    move/from16 v0, v31
 
     new-array v4, v0, [F
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
     iput-object v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
 
-    .line 358
-    :cond_209
+    .line 579
+    :cond_26a
     const/4 v4, 0x1
 
     sput-boolean v4, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 359
-    sput-object v7, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
+    .line 580
+    sput-object v8, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     sput p2, Lfr/testudo/spacecorsair/mod/ModParts;->bx:F
 
@@ -2474,130 +4218,176 @@
 
     sput p5, Lfr/testudo/spacecorsair/mod/ModParts;->bsp:F
 
-    .line 360
+    .line 581
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModParts;->glowOf(Ljava/lang/String;)[F
 
-    move-result-object v31
+    move-result-object v32
 
-    .line 361
+    .line 582
+    const/16 v24, 0x0
+
     const/16 v23, 0x0
 
-    .line 362
+    .line 583
+    const-string v4, "pol_"
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v33
+
+    .line 584
     const/4 v4, 0x0
 
-    move/from16 v24, v4
+    move/from16 v25, v4
 
-    :goto_21f
-    move/from16 v0, v24
+    :goto_28a
+    move/from16 v0, v25
 
-    move/from16 v1, v30
+    move/from16 v1, v31
 
-    if-ge v0, v1, :cond_530
+    if-ge v0, v1, :cond_709
 
-    .line 363
-    mul-int/lit8 v9, v24, 0x8
+    .line 585
+    mul-int/lit8 v9, v25, 0x8
 
-    aget v4, v27, v9
+    aget v4, v28, v9
 
     float-to-int v12, v4
 
     add-int/lit8 v4, v9, 0x1
 
-    aget v4, v27, v4
+    aget v4, v28, v4
 
     float-to-int v13, v4
 
-    .line 364
+    .line 586
     add-int/lit8 v4, v9, 0x2
 
-    aget v4, v27, v4
+    aget v4, v28, v4
 
     add-int/lit8 v5, v9, 0x3
 
-    aget v5, v27, v5
+    aget v5, v28, v5
 
     add-int/lit8 v6, v9, 0x4
 
-    aget v6, v27, v6
+    aget v6, v28, v6
 
     add-int/lit8 v7, v9, 0x5
 
-    aget v7, v27, v7
+    aget v7, v28, v7
 
     add-int/lit8 v8, v9, 0x6
 
-    aget v8, v27, v8
+    aget v8, v28, v8
 
     add-int/lit8 v9, v9, 0x7
 
-    aget v9, v27, v9
+    aget v9, v28, v9
 
-    .line 365
-    move-object/from16 v0, v26
+    .line 587
+    const/4 v10, 0x7
 
-    iget-object v11, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
+    if-ne v12, v10, :cond_345
 
-    move-object/from16 v0, v26
+    and-int/lit8 v10, v26, 0x2
 
-    iget-object v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
-
-    aget v14, v10, v24
-
-    and-int v10, v13, v25
-
-    if-eqz v10, :cond_2b6
+    if-eqz v10, :cond_342
 
     const/4 v10, 0x1
 
-    :goto_256
-    move/from16 v0, v29
+    .line 588
+    :goto_2ba
+    move-object/from16 v0, v27
+
+    iget-object v11, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
+
+    move-object/from16 v0, v27
+
+    iget-object v14, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
+
+    aget v14, v14, v25
+
+    move/from16 v0, v30
 
     invoke-static {v14, v0, v10}, Lfr/testudo/spacecorsair/mod/ModParts;->step(FFZ)F
 
     move-result v10
 
-    aput v10, v11, v24
+    aput v10, v11, v25
 
-    .line 366
-    move-object/from16 v0, v26
+    .line 589
+    move-object/from16 v0, v27
 
     iget-object v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->open:[F
 
-    aget v10, v10, v24
+    aget v10, v10, v25
 
     invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModParts;->ease(F)F
 
-    move-result v32
+    move-result v34
 
-    .line 367
+    .line 590
     const/high16 v10, 0x3f000000    # 0.5f
 
     cmpg-float v10, v4, v10
 
-    if-gez v10, :cond_2b8
+    if-gez v10, :cond_34f
 
     const/high16 v10, -0x40800000    # -1.0f
 
     move v11, v10
 
-    .line 368
-    :goto_271
-    packed-switch v12, :pswitch_data_558
+    .line 591
+    :goto_2df
+    packed-switch v12, :pswitch_data_73a
 
     move/from16 v4, v23
 
-    .line 362
-    :goto_276
-    add-int/lit8 v5, v24, 0x1
+    move/from16 v5, v24
 
-    move/from16 v24, v5
+    .line 584
+    :goto_2e6
+    add-int/lit8 v6, v25, 0x1
+
+    move/from16 v25, v6
 
     move/from16 v23, v4
 
-    goto :goto_21f
+    move/from16 v24, v5
 
-    .line 335
-    :cond_27d
+    goto :goto_28a
+
+    .line 544
+    :cond_2ef
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    cmpl-float v6, v6, v7
+
+    if-lez v6, :cond_2fe
+
+    const/4 v6, 0x0
+
+    aget-object v4, v4, v6
+
+    :goto_2f8
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModArt;->ready(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
+
+    move-result-object v4
+
+    goto/16 :goto_58
+
+    :cond_2fe
+    const/4 v6, 0x1
+
+    aget-object v4, v4, v6
+
+    goto :goto_2f8
+
+    .line 553
+    :cond_302
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/Element;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2606,92 +4396,118 @@
 
     move-result v4
 
-    move v5, v4
+    move v7, v4
 
-    goto/16 :goto_9a
+    goto/16 :goto_b7
 
-    .line 344
-    :cond_288
-    move-object/from16 v0, v26
+    .line 562
+    :cond_30d
+    move-object/from16 v0, v27
 
     iget v4, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    const/high16 v6, 0x3f800000    # 1.0f
+    const/high16 v5, 0x3f800000    # 1.0f
 
-    cmpl-float v4, v4, v6
+    cmpl-float v4, v4, v5
 
-    if-lez v4, :cond_2ae
+    if-lez v4, :cond_333
 
     const v4, 0x3f8f5c29    # 1.12f
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ema:F
 
-    mul-float/2addr v4, v6
+    mul-float/2addr v4, v5
 
-    cmpl-float v4, v5, v4
+    cmpl-float v4, v7, v4
 
-    if-lez v4, :cond_2ae
+    if-lez v4, :cond_333
 
     const v4, 0x3f666666    # 0.9f
 
-    move-object/from16 v0, v26
+    move-object/from16 v0, v27
 
-    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->top:F
 
-    mul-float/2addr v4, v6
+    mul-float/2addr v4, v5
 
-    cmpl-float v4, v5, v4
+    cmpl-float v4, v7, v4
 
-    if-lez v4, :cond_2ae
+    if-lez v4, :cond_333
 
     const/4 v4, 0x1
 
     move v6, v4
 
-    goto/16 :goto_149
+    goto/16 :goto_166
 
-    :cond_2ae
+    :cond_333
     const/4 v4, 0x0
 
     move v6, v4
 
-    goto/16 :goto_149
+    goto/16 :goto_166
 
-    .line 346
-    :cond_2b2
+    .line 564
+    :cond_337
     const/4 v4, 0x0
 
     move v5, v4
 
-    goto/16 :goto_197
+    goto/16 :goto_1b4
 
-    .line 365
-    :cond_2b6
+    .line 575
+    :cond_33b
+    const/4 v4, 0x0
+
+    goto/16 :goto_22e
+
+    .line 576
+    :cond_33e
+    const/high16 v4, 0x44160000    # 600.0f
+
+    goto/16 :goto_243
+
+    .line 587
+    :cond_342
     const/4 v10, 0x0
 
-    goto :goto_256
+    goto/16 :goto_2ba
 
-    .line 367
-    :cond_2b8
+    :cond_345
+    and-int v10, v13, v26
+
+    if-eqz v10, :cond_34c
+
+    const/4 v10, 0x1
+
+    goto/16 :goto_2ba
+
+    :cond_34c
+    const/4 v10, 0x0
+
+    goto/16 :goto_2ba
+
+    .line 590
+    :cond_34f
     const/high16 v10, 0x3f800000    # 1.0f
 
     move v11, v10
 
-    goto :goto_271
+    goto :goto_2df
 
-    .line 370
-    :pswitch_2bc
-    move-object/from16 v0, v26
+    .line 593
+    :pswitch_353
+    move-object/from16 v0, v27
 
     iget-wide v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->firedAt:J
 
     sub-long v8, p6, v8
 
-    add-int/lit8 v15, v23, 0x1
+    add-int/lit8 v15, v24, 0x1
 
-    rem-int/lit8 v10, v23, 0x4
+    rem-int/lit8 v10, v24, 0x4
 
     int-to-long v10, v10
 
@@ -2705,19 +4521,21 @@
 
     move-result v16
 
-    .line 371
+    .line 594
     const v8, 0x3c23d70a    # 0.01f
 
     cmpg-float v8, v16, v8
 
-    if-gtz v8, :cond_2d8
+    if-gtz v8, :cond_372
 
-    move v4, v15
+    move/from16 v4, v23
 
-    goto :goto_276
+    move v5, v15
 
-    .line 372
-    :cond_2d8
+    goto/16 :goto_2e6
+
+    .line 595
+    :cond_372
     const/4 v10, 0x0
 
     const/4 v11, 0x0
@@ -2746,12 +4564,12 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModParts;->copy(FFFFFFFFFFF)V
 
-    .line 373
+    .line 596
     sub-float/2addr v5, v7
 
     invoke-static {v4, v5}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 374
+    .line 597
     const-string v4, "fx_glow"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2792,14 +4610,16 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    move v4, v15
+    move/from16 v4, v23
 
-    .line 375
-    goto/16 :goto_276
+    move v5, v15
 
-    .line 378
-    :pswitch_323
-    move-object/from16 v0, v26
+    .line 598
+    goto/16 :goto_2e6
+
+    .line 601
+    :pswitch_3bf
+    move-object/from16 v0, v27
 
     iget v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->turn:F
 
@@ -2807,7 +4627,7 @@
 
     move-result v10
 
-    .line 379
+    .line 602
     invoke-static {v10}, Ljava/lang/Math;->abs(F)F
 
     move-result v11
@@ -2816,14 +4636,16 @@
 
     cmpg-float v11, v11, v12
 
-    if-gez v11, :cond_33a
+    if-gez v11, :cond_3d8
 
     move/from16 v4, v23
 
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 380
-    :cond_33a
+    goto/16 :goto_2e6
+
+    .line 603
+    :cond_3d8
     const/4 v11, 0x0
 
     const/4 v12, 0x0
@@ -2836,23 +4658,27 @@
 
     move/from16 v4, v23
 
-    .line 381
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 384
-    :pswitch_347
+    .line 604
+    goto/16 :goto_2e6
+
+    .line 607
+    :pswitch_3e7
     const v8, 0x3c23d70a    # 0.01f
 
-    cmpg-float v8, v32, v8
+    cmpg-float v8, v34, v8
 
-    if-gtz v8, :cond_352
+    if-gtz v8, :cond_3f4
 
     move/from16 v4, v23
 
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 385
-    :cond_352
+    goto/16 :goto_2e6
+
+    .line 608
+    :cond_3f4
     const v8, 0x3cf5c28f    # 0.03f
 
     const v9, 0x3cf5c28f    # 0.03f
@@ -2863,10 +4689,10 @@
 
     invoke-static/range {v4 .. v11}, Lfr/testudo/spacecorsair/mod/ModParts;->dark(FFFFFFFF)V
 
-    .line 386
+    .line 609
     invoke-static {v4, v5}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 387
+    .line 610
     const-string v8, "fx_glow"
 
     sget-object v9, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2885,7 +4711,7 @@
 
     const v12, 0x3ecccccd    # 0.4f
 
-    add-float v12, v12, v32
+    add-float v12, v12, v34
 
     mul-float/2addr v11, v12
 
@@ -2901,19 +4727,19 @@
 
     const/4 v13, 0x0
 
-    aget v14, v31, v13
+    aget v14, v32, v13
 
     const/4 v13, 0x1
 
-    aget v15, v31, v13
+    aget v15, v32, v13
 
     const/4 v13, 0x2
 
-    aget v16, v31, v13
+    aget v16, v32, v13
 
     const v13, 0x3f0ccccd    # 0.55f
 
-    mul-float v17, v13, v32
+    mul-float v17, v13, v34
 
     const/16 v18, 0x1
 
@@ -2921,8 +4747,8 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 388
-    mul-float v8, v32, v6
+    .line 611
+    mul-float v8, v34, v6
 
     const v9, 0x3f666666    # 0.9f
 
@@ -2930,7 +4756,7 @@
 
     mul-float v8, v8, p4
 
-    .line 389
+    .line 612
     const/high16 v9, 0x40000000    # 2.0f
 
     div-float v9, v6, v9
@@ -2945,7 +4771,7 @@
 
     invoke-static {v9, v5, v10, v7, v11}, Lfr/testudo/spacecorsair/mod/ModParts;->half(FFFFF)V
 
-    .line 390
+    .line 613
     const/high16 v9, 0x40000000    # 2.0f
 
     div-float v9, v6, v9
@@ -2960,23 +4786,27 @@
 
     move/from16 v4, v23
 
-    .line 391
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 394
-    :pswitch_3bc
+    .line 614
+    goto/16 :goto_2e6
+
+    .line 617
+    :pswitch_460
     const v8, 0x3c23d70a    # 0.01f
 
-    cmpg-float v8, v32, v8
+    cmpg-float v8, v34, v8
 
-    if-gtz v8, :cond_3c7
+    if-gtz v8, :cond_46d
 
     move/from16 v4, v23
 
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 395
-    :cond_3c7
+    goto/16 :goto_2e6
+
+    .line 618
+    :cond_46d
     sub-float v20, v5, v7
 
     sub-float/2addr v5, v7
@@ -2985,16 +4815,16 @@
 
     mul-float/2addr v8, v7
 
-    mul-float v8, v8, v32
+    mul-float v8, v8, v34
 
     add-float v22, v5, v8
 
-    .line 396
+    .line 619
     const/4 v5, 0x1
 
     sput-boolean v5, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 397
+    .line 620
     add-float v5, v20, v22
 
     const/high16 v8, 0x40000000    # 2.0f
@@ -3003,7 +4833,7 @@
 
     invoke-static {v4, v5}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 398
+    .line 621
     sget-object v8, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -3042,28 +4872,28 @@
 
     invoke-static/range {v8 .. v22}, Lfr/testudo/spacecorsair/mod/ModFx;->sprTex(Lfr/testudo/spacecorsair/display/Texture;FFFFFFFFFZFFFF)V
 
-    .line 399
+    .line 622
     sub-float v5, v4, v6
 
     move/from16 v0, v22
 
     invoke-static {v5, v0}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 400
+    .line 623
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tv2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget-object v8, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {v5, v8}, Lfr/testudo/spacecorsair/engine/Vector2;->set(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 401
+    .line 624
     add-float/2addr v4, v6
 
     move/from16 v0, v22
 
     invoke-static {v4, v0}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 402
+    .line 625
     const-string v4, "fx_beam"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tv2:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -3102,7 +4932,7 @@
 
     const/high16 v7, 0x3f000000    # 0.5f
 
-    mul-float v13, v7, v32
+    mul-float v13, v7, v34
 
     const/4 v14, 0x1
 
@@ -3112,14 +4942,16 @@
 
     move/from16 v4, v23
 
-    .line 403
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 407
-    :pswitch_44d
+    .line 626
+    goto/16 :goto_2e6
+
+    .line 630
+    :pswitch_4f5
     and-int/lit8 v10, v13, 0x8
 
-    if-eqz v10, :cond_4a9
+    if-eqz v10, :cond_553
 
     const/high16 v10, 0x40400000    # 3.0f
 
@@ -3131,7 +4963,7 @@
 
     div-double v14, v14, v16
 
-    move/from16 v0, v24
+    move/from16 v0, v25
 
     int-to-double v0, v0
 
@@ -3157,11 +4989,11 @@
 
     move/from16 v18, v10
 
-    .line 412
-    :goto_475
+    .line 635
+    :goto_51d
     const/4 v10, 0x4
 
-    if-ne v12, v10, :cond_49a
+    if-ne v12, v10, :cond_542
 
     const v14, 0x3d23d70a    # 0.04f
 
@@ -3197,8 +5029,8 @@
 
     invoke-static/range {v10 .. v17}, Lfr/testudo/spacecorsair/mod/ModParts;->dark(FFFFFFFF)V
 
-    .line 413
-    :cond_49a
+    .line 636
+    :cond_542
     const/4 v11, 0x0
 
     const/4 v12, 0x0
@@ -3213,31 +5045,35 @@
 
     move/from16 v4, v23
 
-    .line 414
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 409
-    :cond_4a9
+    .line 637
+    goto/16 :goto_2e6
+
+    .line 632
+    :cond_553
     const v10, 0x3c23d70a    # 0.01f
 
-    cmpg-float v10, v32, v10
+    cmpg-float v10, v34, v10
 
-    if-gtz v10, :cond_4b4
+    if-gtz v10, :cond_560
 
     move/from16 v4, v23
 
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 410
-    :cond_4b4
+    goto/16 :goto_2e6
+
+    .line 633
+    :cond_560
     const/4 v10, 0x4
 
-    if-ne v12, v10, :cond_4c0
+    if-ne v12, v10, :cond_56c
 
     const/high16 v10, 0x40e00000    # 7.0f
 
-    :goto_4b9
-    mul-float v10, v10, v32
+    :goto_565
+    mul-float v10, v10, v34
 
     neg-float v11, v11
 
@@ -3245,16 +5081,86 @@
 
     move/from16 v18, v10
 
-    goto :goto_475
+    goto :goto_51d
 
-    :cond_4c0
+    :cond_56c
     const/high16 v10, 0x41100000    # 9.0f
 
-    goto :goto_4b9
+    goto :goto_565
 
-    .line 417
-    :pswitch_4c3
-    move-object/from16 v0, v26
+    .line 640
+    :pswitch_56f
+    and-int/lit8 v8, v13, 0x8
+
+    if-eqz v8, :cond_5a4
+
+    const/4 v8, 0x1
+
+    move/from16 v16, v8
+
+    .line 641
+    :goto_576
+    if-eqz v16, :cond_5a8
+
+    const/high16 v8, 0x3f000000    # 0.5f
+
+    const/high16 v9, 0x3f000000    # 0.5f
+
+    move-wide/from16 v0, p6
+
+    long-to-double v10, v0
+
+    const-wide v12, 0x408c200000000000L    # 900.0
+
+    div-double/2addr v10, v12
+
+    move/from16 v0, v25
+
+    int-to-double v12, v0
+
+    const-wide v14, 0x3ff199999999999aL    # 1.1
+
+    mul-double/2addr v12, v14
+
+    add-double/2addr v10, v12
+
+    invoke-static {v10, v11}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v10
+
+    double-to-float v10, v10
+
+    mul-float/2addr v9, v10
+
+    add-float/2addr v8, v9
+
+    move v15, v8
+
+    .line 642
+    :goto_597
+    const v8, 0x3c23d70a    # 0.01f
+
+    cmpg-float v8, v15, v8
+
+    if-gtz v8, :cond_5b4
+
+    move/from16 v4, v23
+
+    move/from16 v5, v24
+
+    goto/16 :goto_2e6
+
+    .line 640
+    :cond_5a4
+    const/4 v8, 0x0
+
+    move/from16 v16, v8
+
+    goto :goto_576
+
+    .line 641
+    :cond_5a8
+    move-object/from16 v0, v27
 
     iget-wide v8, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->firedAt:J
 
@@ -3262,41 +5168,53 @@
 
     invoke-static {v8, v9}, Lfr/testudo/spacecorsair/mod/ModParts;->pulse(J)F
 
-    move-result v15
+    move-result v8
 
-    .line 418
-    const v7, 0x3c23d70a    # 0.01f
+    move v15, v8
 
-    cmpg-float v7, v15, v7
+    goto :goto_597
 
-    if-gtz v7, :cond_4d8
+    .line 643
+    :cond_5b4
+    const/high16 v9, 0x3f800000    # 1.0f
 
-    move/from16 v4, v23
+    if-eqz v16, :cond_5f9
 
-    goto/16 :goto_276
+    const v8, 0x3d4ccccd    # 0.05f
 
-    .line 419
-    :cond_4d8
+    :goto_5bb
+    mul-float/2addr v8, v15
+
+    add-float v13, v9, v8
+
+    .line 644
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    move v8, v4
+
+    move v9, v5
+
+    invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModParts;->copy(FFFFFFFFFFF)V
+
+    .line 645
     invoke-static {v4, v5}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
 
-    .line 420
+    .line 646
     mul-float v4, v6, p4
 
-    const v5, 0x3f99999a    # 1.2f
+    const v5, 0x4019999a    # 2.4f
 
-    const v6, 0x3fa66666    # 1.3f
+    mul-float/2addr v4, v5
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    mul-float v7, v4, v13
 
-    sub-float/2addr v7, v15
-
-    mul-float/2addr v6, v7
-
-    add-float/2addr v5, v6
-
-    mul-float v16, v4, v5
-
-    .line 421
+    .line 647
     const-string v4, "fx_glow"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -3307,145 +5225,470 @@
 
     iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
 
-    const/high16 v7, 0x40000000    # 2.0f
-
-    mul-float v7, v7, v16
-
-    const/high16 v8, 0x40000000    # 2.0f
-
-    mul-float v8, v8, v16
-
     const/4 v9, 0x0
 
-    const/high16 v10, 0x3f800000    # 1.0f
+    const/4 v8, 0x0
 
-    const v11, 0x3f0ccccd    # 0.55f
+    aget v10, v32, v8
 
-    const v12, 0x3e19999a    # 0.15f
+    const/4 v8, 0x1
 
-    const v13, 0x3f4ccccd    # 0.8f
+    aget v11, v32, v8
 
-    mul-float/2addr v13, v15
+    const/4 v8, 0x2
+
+    aget v12, v32, v8
+
+    if-eqz v16, :cond_5fd
+
+    const v8, 0x3e99999a    # 0.3f
+
+    :goto_5ec
+    mul-float v13, v8, v15
 
     const/4 v14, 0x1
 
+    move v8, v7
+
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 422
-    const-string v4, "fx_glow"
+    move/from16 v4, v23
 
-    sget-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
+    move/from16 v5, v24
 
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+    .line 648
+    goto/16 :goto_2e6
 
-    sget-object v6, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
+    .line 643
+    :cond_5f9
+    const v8, 0x3e3851ec    # 0.18f
 
-    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+    goto :goto_5bb
+
+    .line 647
+    :cond_5fd
+    const v8, 0x3f333333    # 0.7f
+
+    goto :goto_5ec
+
+    .line 651
+    :pswitch_601
+    move-object/from16 v0, v27
+
+    iget v10, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->sway:F
+
+    float-to-double v12, v10
+
+    move/from16 v0, v25
+
+    int-to-double v14, v0
+
+    const-wide v16, 0x3ffb333333333333L    # 1.7
+
+    mul-double v14, v14, v16
+
+    add-double/2addr v12, v14
+
+    .line 652
+    const/high16 v10, 0x40400000    # 3.0f
+
+    const/high16 v14, 0x40800000    # 4.0f
+
+    mul-float v14, v14, v34
+
+    add-float/2addr v10, v14
+
+    invoke-static {v12, v13}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v12
+
+    double-to-float v12, v12
+
+    mul-float/2addr v10, v12
+
+    neg-float v11, v11
+
+    mul-float/2addr v10, v11
+
+    .line 653
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModParts;->copy(FFFFFFFFFFF)V
+
+    move/from16 v4, v23
+
+    move/from16 v5, v24
+
+    .line 654
+    goto/16 :goto_2e6
+
+    .line 657
+    :pswitch_62f
+    add-int/lit8 v19, v23, 0x1
+
+    .line 658
+    if-eqz v33, :cond_64c
 
     const/4 v9, 0x0
 
-    const/high16 v10, 0x3f800000    # 1.0f
+    .line 659
+    :goto_634
+    if-eqz v9, :cond_63b
 
-    const v11, 0x3f59999a    # 0.85f
+    array-length v10, v9
+
+    move/from16 v0, v23
+
+    if-lt v0, v10, :cond_657
+
+    :cond_63b
+    const/4 v9, 0x0
+
+    move-object/from16 v20, v9
+
+    .line 660
+    :goto_63e
+    if-eqz v20, :cond_728
+
+    move-object/from16 v0, v20
+
+    iget v9, v0, Lfr/testudo/spacecorsair/display/Texture;->name:I
+
+    if-gtz v9, :cond_660
+
+    move/from16 v4, v19
+
+    move/from16 v5, v24
+
+    goto/16 :goto_2e6
+
+    .line 658
+    :cond_64c
+    sget-object v9, Lfr/testudo/spacecorsair/mod/ModParts;->CUT:Ljava/util/HashMap;
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v9, v0}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, [Ljava/lang/String;
+
+    goto :goto_634
+
+    .line 659
+    :cond_657
+    aget-object v9, v9, v23
+
+    invoke-static {v9}, Lfr/testudo/spacecorsair/mod/ModArt;->ready(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
+
+    move-result-object v9
+
+    move-object/from16 v20, v9
+
+    goto :goto_63e
+
+    .line 661
+    :cond_660
+    float-to-int v8, v8
+
+    .line 662
+    move-object/from16 v0, v27
+
+    iget v9, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->ang:F
+
+    move-wide/from16 v0, p6
+
+    move/from16 v2, v23
+
+    invoke-static {v8, v0, v1, v2, v9}, Lfr/testudo/spacecorsair/mod/ModParts;->spinAngle(IJIF)F
+
+    move-result v9
+
+    .line 663
+    if-nez v8, :cond_6cc
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    const v10, 0x3d75c28f    # 0.06f
+
+    const/high16 v11, 0x3f000000    # 0.5f
 
     const/high16 v12, 0x3f000000    # 0.5f
 
-    const v7, 0x3f19999a    # 0.6f
+    move-wide/from16 v0, p6
 
-    mul-float v13, v7, v15
+    long-to-double v14, v0
 
-    const/4 v14, 0x1
+    const-wide v16, 0x40a3880000000000L    # 2500.0
 
-    move/from16 v7, v16
+    div-double v14, v14, v16
 
-    move/from16 v8, v16
+    move/from16 v0, v23
 
-    invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
-    :try_end_52c
-    .catch Ljava/lang/Throwable; {:try_start_42 .. :try_end_52c} :catch_53a
-    .catchall {:try_start_42 .. :try_end_52c} :catchall_545
+    int-to-double v0, v0
+
+    move-wide/from16 v16, v0
+
+    add-double v14, v14, v16
+
+    invoke-static {v14, v15}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v14
+
+    double-to-float v13, v14
+
+    mul-float/2addr v12, v13
+
+    add-float/2addr v11, v12
+
+    mul-float/2addr v10, v11
+
+    sub-float/2addr v8, v10
+
+    .line 664
+    :goto_692
+    invoke-static {v4, v5}, Lfr/testudo/spacecorsair/mod/ModParts;->at(FF)V
+
+    .line 665
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->tv:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v0, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    move/from16 v21, v0
+
+    const/high16 v4, 0x40000000    # 2.0f
+
+    mul-float/2addr v4, v6
+
+    mul-float v4, v4, p4
+
+    mul-float v22, v4, v8
+
+    const/high16 v4, 0x40000000    # 2.0f
+
+    mul-float/2addr v4, v7
+
+    mul-float v8, v4, p4
+
+    add-float v9, v9, p5
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    const/high16 v11, 0x3f800000    # 1.0f
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    const/4 v14, 0x0
+
+    const/4 v15, 0x0
+
+    const/16 v16, 0x0
+
+    const/high16 v17, 0x3f800000    # 1.0f
+
+    const/high16 v18, 0x3f800000    # 1.0f
+
+    move-object/from16 v4, v20
+
+    move/from16 v6, v21
+
+    move/from16 v7, v22
+
+    invoke-static/range {v4 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->sprTex(Lfr/testudo/spacecorsair/display/Texture;FFFFFFFFFZFFFF)V
+
+    move/from16 v4, v19
+
+    move/from16 v5, v24
+
+    .line 666
+    goto/16 :goto_2e6
+
+    .line 663
+    :cond_6cc
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    goto :goto_692
+
+    .line 669
+    :pswitch_6cf
+    const v10, 0x3c23d70a    # 0.01f
+
+    cmpg-float v10, v34, v10
+
+    if-gtz v10, :cond_6dc
 
     move/from16 v4, v23
 
-    .line 423
-    goto/16 :goto_276
+    move/from16 v5, v24
 
-    .line 431
-    :cond_530
-    sput-boolean v28, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+    goto/16 :goto_2e6
 
-    .line 432
+    .line 670
+    :cond_6dc
+    const/4 v10, 0x0
+
+    sub-float/2addr v8, v4
+
+    mul-float v8, v8, p4
+
+    mul-float v11, v8, v34
+
+    sub-float v8, v9, v5
+
+    mul-float v8, v8, p4
+
+    mul-float v12, v8, v34
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    move v8, v4
+
+    move v9, v5
+
+    invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModParts;->copy(FFFFFFFFFFF)V
+
+    move/from16 v4, v23
+
+    move/from16 v5, v24
+
+    .line 671
+    goto/16 :goto_2e6
+
+    .line 674
+    :pswitch_6f7
+    const/4 v10, 0x0
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    const/high16 v14, 0x3f800000    # 1.0f
+
+    move v8, v4
+
+    move v9, v5
+
+    invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModParts;->copy(FFFFFFFFFFF)V
+    :try_end_703
+    .catch Ljava/lang/Throwable; {:try_start_42 .. :try_end_703} :catch_713
+    .catchall {:try_start_42 .. :try_end_703} :catchall_71e
+
+    move/from16 v4, v23
+
+    move/from16 v5, v24
+
+    .line 675
+    goto/16 :goto_2e6
+
+    .line 682
+    :cond_709
+    sput-boolean v29, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+
+    .line 683
     const/4 v4, 0x0
 
     sput-boolean v4, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 433
+    .line 684
     const/4 v4, 0x0
 
     sput-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     goto/16 :goto_8
 
-    .line 428
-    :catch_53a
+    .line 679
+    :catch_713
     move-exception v4
 
-    .line 431
-    sput-boolean v28, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+    .line 682
+    sput-boolean v29, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 432
+    .line 683
     const/4 v4, 0x0
 
     sput-boolean v4, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 433
+    .line 684
     const/4 v4, 0x0
 
     sput-object v4, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
     goto/16 :goto_8
 
-    .line 431
-    :catchall_545
+    .line 682
+    :catchall_71e
     move-exception v4
 
-    sput-boolean v28, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
+    sput-boolean v29, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 432
+    .line 683
     const/4 v5, 0x0
 
     sput-boolean v5, Lfr/testudo/spacecorsair/mod/ModFx;->flatNext:Z
 
-    .line 433
+    .line 684
     const/4 v5, 0x0
 
     sput-object v5, Lfr/testudo/spacecorsair/mod/ModParts;->tx:Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 434
+    .line 685
     throw v4
 
-    :cond_54f
-    move/from16 v25, v4
+    :cond_728
+    move/from16 v4, v19
 
-    goto/16 :goto_1ed
+    move/from16 v5, v24
 
-    :cond_553
-    move-object/from16 v26, v4
+    goto/16 :goto_2e6
 
-    goto/16 :goto_60
+    :cond_72e
+    move/from16 v26, v4
 
-    .line 368
+    goto/16 :goto_216
+
+    :cond_732
+    move-object/from16 v27, v4
+
+    goto/16 :goto_7d
+
+    :cond_736
+    move-object v8, v5
+
+    goto/16 :goto_5f
+
+    .line 591
     nop
 
-    :pswitch_data_558
+    :pswitch_data_73a
     .packed-switch 0x0
-        :pswitch_2bc
-        :pswitch_323
-        :pswitch_347
-        :pswitch_3bc
-        :pswitch_44d
-        :pswitch_44d
-        :pswitch_4c3
+        :pswitch_353
+        :pswitch_3bf
+        :pswitch_3e7
+        :pswitch_460
+        :pswitch_4f5
+        :pswitch_4f5
+        :pswitch_56f
+        :pswitch_601
+        :pswitch_62f
+        :pswitch_6cf
+        :pswitch_6f7
     .end packed-switch
 .end method
 
@@ -3453,7 +5696,7 @@
     .registers 4
 
     .prologue
-    .line 246
+    .line 445
     mul-float v0, p0, p0
 
     const/high16 v1, 0x40400000    # 3.0f
@@ -3473,15 +5716,15 @@
     .registers 5
 
     .prologue
-    .line 280
+    .line 492
     if-nez p0, :cond_3
 
-    .line 287
+    .line 499
     :cond_2
     :goto_2
     return-void
 
-    .line 281
+    .line 493
     :cond_3
     :try_start_3
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->ST:Ljava/util/Map;
@@ -3492,10 +5735,10 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModParts$S;
 
-    .line 282
+    .line 494
     if-eqz v0, :cond_2
 
-    .line 283
+    .line 495
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
@@ -3506,7 +5749,7 @@
 
     goto :goto_2
 
-    .line 284
+    .line 496
     :catch_14
     move-exception v0
 
@@ -3521,14 +5764,14 @@
 
     const/high16 v1, -0x3f000000    # -8.0f
 
-    .line 251
+    .line 450
     neg-float v2, p0
 
     const v3, 0x3da3d70a    # 0.08f
 
     mul-float/2addr v2, v3
 
-    .line 252
+    .line 451
     cmpl-float v3, v2, v0
 
     if-lez v3, :cond_e
@@ -3555,7 +5798,7 @@
     .registers 3
 
     .prologue
-    .line 224
+    .line 423
     const-string v0, "pol_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -3574,7 +5817,7 @@
 
     move-result-object p0
 
-    .line 225
+    .line 424
     :cond_12
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
 
@@ -3584,7 +5827,7 @@
 
     check-cast v0, [F
 
-    .line 226
+    .line 425
     if-nez v0, :cond_26
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->GLOW:Ljava/util/HashMap;
@@ -3609,7 +5852,7 @@
 
     const/4 v6, 0x0
 
-    .line 453
+    .line 704
     move v0, p0
 
     move v1, p1
@@ -3630,7 +5873,7 @@
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModParts;->copy(FFFFFFFFFFF)V
 
-    .line 454
+    .line 705
     return-void
 .end method
 
@@ -3638,12 +5881,12 @@
     .registers 5
 
     .prologue
-    .line 292
+    .line 504
     if-nez p0, :cond_c
 
     const/4 v0, 0x0
 
-    .line 293
+    .line 505
     :goto_3
     if-eqz v0, :cond_b
 
@@ -3654,12 +5897,12 @@
 
     iput-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModParts$S;->launchAt:J
 
-    .line 297
+    .line 509
     :cond_b
     :goto_b
     return-void
 
-    .line 292
+    .line 504
     :cond_c
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->ST:Ljava/util/Map;
 
@@ -3673,7 +5916,7 @@
 
     goto :goto_3
 
-    .line 294
+    .line 506
     :catch_15
     move-exception v0
 
@@ -3686,14 +5929,14 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 212
+    .line 411
     if-nez p0, :cond_4
 
-    .line 220
+    .line 419
     :goto_3
     return-object v1
 
-    .line 213
+    .line 412
     :cond_4
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->RES:Ljava/util/HashMap;
 
@@ -3703,10 +5946,10 @@
 
     check-cast v0, [F
 
-    .line 214
+    .line 413
     if-nez v0, :cond_31
 
-    .line 215
+    .line 414
     const-string v0, "pol_"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -3725,7 +5968,7 @@
 
     move-result-object v0
 
-    .line 216
+    .line 415
     :goto_20
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModParts;->T:Ljava/util/HashMap;
 
@@ -3735,18 +5978,18 @@
 
     check-cast v0, [F
 
-    .line 217
+    .line 416
     if-nez v0, :cond_2c
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModParts;->NONE:[F
 
-    .line 218
+    .line 417
     :cond_2c
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModParts;->RES:Ljava/util/HashMap;
 
     invoke-virtual {v2, p0, v0}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 220
+    .line 419
     :cond_31
     array-length v2, v0
 
@@ -3762,7 +6005,7 @@
     :cond_37
     move-object v0, p0
 
-    .line 215
+    .line 414
     goto :goto_20
 .end method
 
@@ -3770,7 +6013,7 @@
     .registers 6
 
     .prologue
-    .line 264
+    .line 476
     const-wide/16 v0, 0x0
 
     cmp-long v0, p0, v0
@@ -3809,7 +6052,7 @@
     .prologue
     const v2, 0x3e4ccccd    # 0.2f
 
-    .line 232
+    .line 431
     const-wide/16 v0, 0x0
 
     cmp-long v0, p0, v0
@@ -3825,11 +6068,11 @@
     :cond_f
     const/4 v0, 0x0
 
-    .line 234
+    .line 433
     :goto_10
     return v0
 
-    .line 233
+    .line 432
     :cond_11
     long-to-float v0, p0
 
@@ -3837,7 +6080,7 @@
 
     div-float/2addr v0, v1
 
-    .line 234
+    .line 433
     cmpg-float v1, v0, v2
 
     if-gez v1, :cond_1b
@@ -3858,19 +6101,136 @@
     goto :goto_10
 .end method
 
+.method static ringRate(F)F
+    .registers 4
+
+    .prologue
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    const/4 v0, 0x0
+
+    .line 470
+    cmpg-float v2, p0, v0
+
+    if-gez v2, :cond_f
+
+    move p0, v0
+
+    .line 471
+    :cond_8
+    :goto_8
+    const/high16 v0, 0x41c80000    # 25.0f
+
+    const/high16 v1, 0x43960000    # 300.0f
+
+    mul-float/2addr v1, p0
+
+    add-float/2addr v0, v1
+
+    return v0
+
+    .line 470
+    :cond_f
+    cmpl-float v0, p0, v1
+
+    if-lez v0, :cond_8
+
+    move p0, v1
+
+    goto :goto_8
+.end method
+
 .method static skill()V
     .registers 2
 
     .prologue
-    .line 301
+    .line 513
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModParts;->skillAt:J
 
-    .line 302
+    .line 514
     return-void
+.end method
+
+.method static spinAngle(IJIF)F
+    .registers 14
+
+    .prologue
+    const/4 v0, 0x1
+
+    .line 463
+    if-ne p0, v0, :cond_1b
+
+    const/high16 v0, 0x41700000    # 15.0f
+
+    long-to-double v2, p1
+
+    const-wide v4, 0x40a7700000000000L    # 3000.0
+
+    div-double/2addr v2, v4
+
+    int-to-double v4, p3
+
+    const-wide v6, 0x3ffe666666666666L    # 1.9
+
+    mul-double/2addr v4, v6
+
+    add-double/2addr v2, v4
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v2
+
+    double-to-float v1, v2
+
+    mul-float/2addr v0, v1
+
+    .line 465
+    :goto_1a
+    return v0
+
+    .line 464
+    :cond_1b
+    const/4 v1, 0x2
+
+    if-ne p0, v1, :cond_23
+
+    const/high16 v0, 0x43b40000    # 360.0f
+
+    rem-float v0, p4, v0
+
+    goto :goto_1a
+
+    .line 465
+    :cond_23
+    const-wide/16 v2, 0x7530
+
+    rem-long v2, p1, v2
+
+    long-to-float v1, v2
+
+    const v2, 0x3c449ba6    # 0.012f
+
+    mul-float/2addr v1, v2
+
+    rem-int/lit8 v2, p3, 0x2
+
+    if-nez v2, :cond_33
+
+    :goto_30
+    int-to-float v0, v0
+
+    mul-float/2addr v0, v1
+
+    goto :goto_1a
+
+    :cond_33
+    const/4 v0, -0x1
+
+    goto :goto_30
 .end method
 
 .method static step(FFZ)F
@@ -3883,16 +6243,16 @@
 
     const/4 v0, 0x0
 
-    .line 239
+    .line 438
     cmpg-float v3, p1, v0
 
     if-gtz v3, :cond_a
 
-    .line 242
+    .line 441
     :goto_9
     return p0
 
-    .line 240
+    .line 439
     :cond_a
     cmpl-float v3, p1, v2
 
@@ -3900,7 +6260,7 @@
 
     move p1, v2
 
-    .line 241
+    .line 440
     :cond_f
     if-eqz p2, :cond_1c
 
@@ -3911,7 +6271,7 @@
     :goto_15
     add-float/2addr v2, p0
 
-    .line 242
+    .line 441
     cmpg-float v3, v2, v0
 
     if-gez v3, :cond_21
@@ -3921,7 +6281,7 @@
 
     goto :goto_9
 
-    .line 241
+    .line 440
     :cond_1c
     neg-float v2, p1
 
@@ -3931,7 +6291,7 @@
 
     goto :goto_15
 
-    .line 242
+    .line 441
     :cond_21
     cmpl-float v0, v2, v1
 
@@ -3953,10 +6313,10 @@
     .prologue
     const/high16 v2, 0x43b40000    # 360.0f
 
-    .line 256
+    .line 455
     rem-float v0, p0, v2
 
-    .line 257
+    .line 456
     const/high16 v1, 0x43340000    # 180.0f
 
     cmpl-float v1, v0, v1
@@ -3965,7 +6325,7 @@
 
     sub-float/2addr v0, v2
 
-    .line 258
+    .line 457
     :cond_b
     const/high16 v1, -0x3ccc0000    # -180.0f
 
@@ -3975,7 +6335,7 @@
 
     add-float/2addr v0, v2
 
-    .line 259
+    .line 458
     :cond_12
     return v0
 .end method
