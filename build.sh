@@ -126,4 +126,9 @@ cp "out/$FILE.build" "$FILE.build"
 mv "$RUN/$FILE" "out/$FILE"
 cp "out/$FILE" "$RUN/root-copy"
 mv "$RUN/root-copy" "$FILE"
+# Refresh the committed snapshots (CLAUDE.md: built mod smali and the ES dictionary are
+# committed with each build). Only a fully verified run reaches this point.
+rm -rf "work/smali/$MOD"
+cp -a "$W/modsmali/$MOD" "work/smali/$MOD"
+cp "$ES" i18n/lang/es_full.json
 echo BUILD-OK
