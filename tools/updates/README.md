@@ -135,3 +135,22 @@ The join check hashes the APK plus the active pack chain, so both players need t
 ModFxData hotspots, ModParts rows, wreck record/atlas files and stage forms are tied to it in
 `records/hull-assets.lock.json`. After a deliberate redraw, regenerate the layers (or look and accept), then
 `python3 -I scripts/hull_assets.py --write` and commit the lock with the art. Self-test: `bash scripts/test-hull-assets.sh`.
+
+### Revisioned wrecks after v47
+
+Keep existing v47 channel entries for legacy clients, including wrecks-54-1.
+Append a fresh common pack with tagged names and a build-specific Crimson Throne
+overlay. Substitute the actual target build and unique IDs for this local example.
+
+```sh
+python3 -I scripts/wreck_revisions.py
+python3 -I tools/updates/pack_build.py work/packart out/art-N.zip --id art-N --build 0
+python3 -I tools/updates/pack_build.py work/packart out/wrecks-60-1.zip --id wrecks-60-1 --build 60 --wreck-overlay
+```
+
+The common archive includes the current Albatros and Monolith layouts. The
+overlay carries only the three Throne variants and debris. The APK asks for
+exact names derived from the layout and encoded WebP. Missing names use generic
+breakup. Never rename a tagged file to the bare legacy name. After a deliberate
+redraw run wreck_pack.py on the matching source, inspect the generated table
+and refresh the hull lock. Run scripts/test-wreck-packs.sh before publishing.
