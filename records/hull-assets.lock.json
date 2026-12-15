@@ -10,7 +10,8 @@
 "stage4": "adb9ca135b7f7e89",
 "wreck": "146f28422375f3c9"
 },
-"sha": "fd3f683fce7c7983"
+"sha": "fd3f683fce7c7983",
+"source": "work/modart/albatros.webp"
 },
 "aurora": {
 "layers": {
@@ -24,7 +25,8 @@
 "stage5": "94520c275ff1be6f",
 "wreck": "c9ef2ba5f47fba3e"
 },
-"sha": "68c2779925db9a47"
+"sha": "68c2779925db9a47",
+"source": "work/modart/aurora.webp"
 },
 "bastille": {
 "layers": {
@@ -34,7 +36,8 @@
 "parts": "6a78a0c64486b272",
 "wreck": "730c225abb4438f1"
 },
-"sha": "116481561bcf76b9"
+"sha": "116481561bcf76b9",
+"source": "work/modart/bastille.webp"
 },
 "bastion": {
 "layers": {
@@ -46,42 +49,48 @@
 "stage5": "67d87ab6a577d511",
 "wreck": "3a452dced6aae0fe"
 },
-"sha": "7a363e138917efc3"
+"sha": "7a363e138917efc3",
+"source": "work/modart/bastion.webp"
 },
 "bastion_stage1": {
 "layers": {
 "glow_e": "60715ef42fd79af9",
 "glow_l": "7b3350885488fbc8"
 },
-"sha": "1f27acc732dc3989"
+"sha": "1f27acc732dc3989",
+"source": "work/packart_stages/modart/bastion_stage1.webp"
 },
 "bastion_stage2": {
 "layers": {
 "glow_e": "4584bb00d3114daf",
 "glow_l": "16954f8f996cc35d"
 },
-"sha": "f5e448d323251b1f"
+"sha": "f5e448d323251b1f",
+"source": "work/packart_stages/modart/bastion_stage2.webp"
 },
 "bastion_stage3": {
 "layers": {
 "glow_e": "5dfac2ee6b2d30ba",
 "glow_l": "ac093e462dc6b350"
 },
-"sha": "513d4a857351ae09"
+"sha": "513d4a857351ae09",
+"source": "work/packart_stages/modart/bastion_stage3.webp"
 },
 "bastion_stage4": {
 "layers": {
 "glow_e": "508fcb31d4b145f7",
 "glow_l": "74340be6723a98c1"
 },
-"sha": "a89d5cae3aabd2f1"
+"sha": "a89d5cae3aabd2f1",
+"source": "work/packart_stages/modart/bastion_stage4.webp"
 },
 "bastion_stage5": {
 "layers": {
 "glow_e": "19d0561868b68f70",
 "glow_l": "5155a9387d273fee"
 },
-"sha": "67d87ab6a577d511"
+"sha": "67d87ab6a577d511",
+"source": "work/packart_stages/modart/bastion_stage5.webp"
 },
 "bulldog": {
 "layers": {
@@ -93,7 +102,8 @@
 "stage5": "7a7d24ab494ca614",
 "wreck": "6ccc3acb94154e99"
 },
-"sha": "e117d61b58e0953e"
+"sha": "e117d61b58e0953e",
+"source": "work/modart/bulldog.webp"
 },
 "bulwark": {
 "layers": {
@@ -102,7 +112,8 @@
 "glow_l": "5d998411eb9d0057",
 "wreck": "c29d64cf4966c4f4"
 },
-"sha": "108601ed4a3542fc"
+"sha": "108601ed4a3542fc",
+"source": "work/modart/bulwark.webp"
 },
 "cap_helion": {
 "layers": {
@@ -112,7 +123,8 @@
 "parts": "6b32db06f1867d94",
 "wreck": "d8b2d8957eac6383"
 },
-"sha": "c2523891ded9c4a5"
+"sha": "c2523891ded9c4a5",
+"source": "work/modart/cap_helion.webp"
 },
 "cap_ironclad": {
 "layers": {
@@ -122,7 +134,8 @@
 "parts": "3f73ed17b86d49e3",
 "wreck": "5e953a58d2dae6c2"
 },
-"sha": "b7be175ad9ee1f28"
+"sha": "b7be175ad9ee1f28",
+"source": "work/modart/cap_ironclad.webp"
 },
 "cap_kretari": {
 "layers": {
@@ -132,7 +145,8 @@
 "parts": "9f58f43aaa777859",
 "wreck": "e0ffab56d505fd86"
 },
-"sha": "db79732deb68097b"
+"sha": "db79732deb68097b",
+"source": "work/modart/cap_kretari.webp"
 },
 "cap_reaver": {
 "layers": {
@@ -142,7 +156,8 @@
 "parts": "7877959a391af153",
 "wreck": "7a725e68b2ff0ebe"
 },
-"sha": "98b8317101181bb2"
+"sha": "98b8317101181bb2",
+"source": "work/modart/cap_reaver.webp"
 },
 "cap_spartan": {
 "layers": {
@@ -152,7 +167,8 @@
 "parts": "fa0a7e055330af83",
 "wreck": "21190514a0c965a0"
 },
-"sha": "31c2ec0af1a3ed1f"
+"sha": "31c2ec0af1a3ed1f",
+"source": "work/modart/cap_spartan.webp"
 },
 "cap_varn": {
 "layers": {
@@ -162,7 +178,8 @@
 "parts": "4b1ecea39db366d4",
 "wreck": "a7ccbbce64f3a36a"
 },
-"sha": "57e96f48b62eee4c"
+"sha": "57e96f48b62eee4c",
+"source": "work/modart/cap_varn.webp"
 },
 "cap_warden": {
 "layers": {
@@ -172,7 +189,8 @@
 "parts": "9178d865fd436bcf",
 "wreck": "361d61d9614c183e"
 },
-"sha": "9a9a218565f8e03f"
+"sha": "9a9a218565f8e03f",
+"source": "work/modart/cap_warden.webp"
 },
 "cardinal": {
 "layers": {
@@ -181,7 +199,8 @@
 "glow_l": "7ad70fee1f972e92",
 "wreck": "1c86712e2ea43ff2"
 },
-"sha": "ab3a27a1ad98b0c1"
+"sha": "ab3a27a1ad98b0c1",
+"source": "work/modart/cardinal.webp"
 },
 "cobalt": {
 "layers": {
@@ -190,7 +209,8 @@
 "glow_l": "a4e811bf48a5d142",
 "wreck": "b56f1f5ebc3be6d0"
 },
-"sha": "f4b29c3f0107f32a"
+"sha": "f4b29c3f0107f32a",
+"source": "work/modart/cobalt.webp"
 },
 "comet": {
 "layers": {
@@ -198,7 +218,8 @@
 "stage1": "dd086bf5cc0e7798",
 "stage5": "cdea5d303a7488c8"
 },
-"sha": "878260ecc640d892"
+"sha": "878260ecc640d892",
+"source": "work/modart/comet.webp"
 },
 "crimson_throne": {
 "layers": {
@@ -209,33 +230,38 @@
 "stage1": "1a4a9c4f096ece00",
 "stage4": "34768639a5811164",
 "stage5": "379662670bb5ce3e",
-"wreck": "2fe5216668ee0ea2"
+"wreck": "de38333dd169e751"
 },
-"sha": "82267da0d5233a03"
+"sha": "82267da0d5233a03",
+"source": "work/modart/crimson_throne.webp"
 },
 "crimson_throne_stage1": {
 "layers": {
 "parts": "9a2f321c7b218873"
 },
-"sha": "1a4a9c4f096ece00"
+"sha": "1a4a9c4f096ece00",
+"source": "work/packart_stages/modart/crimson_throne_stage1.webp"
 },
 "crimson_throne_stage4": {
 "layers": {
 "parts": "10980abe7a5bf3d5"
 },
-"sha": "34768639a5811164"
+"sha": "34768639a5811164",
+"source": "work/packart_stages/modart/crimson_throne_stage4.webp"
 },
 "crimson_throne_stage5": {
 "layers": {
 "parts": "ae6ef90d099a3c8c"
 },
-"sha": "379662670bb5ce3e"
+"sha": "379662670bb5ce3e",
+"source": "work/packart_stages/modart/crimson_throne_stage5.webp"
 },
 "dev_prototype": {
 "layers": {
 "fxdata": "b6b12581e1cb02cf"
 },
-"sha": "63f81b3397af024e"
+"sha": "63f81b3397af024e",
+"source": "work/modart/dev_prototype.webp"
 },
 "foundry": {
 "layers": {
@@ -244,7 +270,8 @@
 "glow_l": "d6c8b755fd199637",
 "wreck": "7246004c160e0513"
 },
-"sha": "02aaa418adccb16a"
+"sha": "02aaa418adccb16a",
+"source": "work/modart/foundry.webp"
 },
 "graywall": {
 "layers": {
@@ -253,7 +280,8 @@
 "glow_l": "2bd281cf5a1eb56d",
 "wreck": "c5574a25edd8cd63"
 },
-"sha": "98705aaa46c748a8"
+"sha": "98705aaa46c748a8",
+"source": "work/modart/graywall.webp"
 },
 "harbinger": {
 "layers": {
@@ -261,34 +289,39 @@
 "glow_e": "ff80083bc688bdf4",
 "glow_l": "51110f5fc724cb88"
 },
-"sha": "d6441e3d46cbc942"
+"sha": "d6441e3d46cbc942",
+"source": "work/modart/harbinger.webp"
 },
 "helion_battleship_1": {
 "layers": {
 "glow_e": "ace5be0c634a6018",
 "glow_l": "487ce7fb32d1e823"
 },
-"sha": "e631d09fb87ed758"
+"sha": "e631d09fb87ed758",
+"source": "work/modart/helion_battleship_1.webp"
 },
 "helion_capital_1": {
 "layers": {
 "glow_e": "c8202c8857a91462",
 "glow_l": "9873ce2e2ff26641"
 },
-"sha": "a64676797bb6c6fa"
+"sha": "a64676797bb6c6fa",
+"source": "work/modart/helion_capital_1.webp"
 },
 "helion_cruiser_1": {
 "layers": {
 "glow_e": "83e48695e1cf9921",
 "glow_l": "2e733e97df6cffab"
 },
-"sha": "bc1b440415b029cc"
+"sha": "bc1b440415b029cc",
+"source": "work/modart/helion_cruiser_1.webp"
 },
 "helion_titan_1": {
 "layers": {
 "parts": "b930da9fa4f80afc"
 },
-"sha": "72006bab0772c920"
+"sha": "72006bab0772c920",
+"source": "work/modart/helion_titan_1.webp"
 },
 "hornet": {
 "layers": {
@@ -301,65 +334,75 @@
 "stage5": "a7037162c7f15941",
 "wreck": "e90714ee64a81885"
 },
-"sha": "530d3284c49bc08f"
+"sha": "530d3284c49bc08f",
+"source": "work/modart/hornet.webp"
 },
 "hornet_stage2": {
 "layers": {
 "glow_e": "93fdce598925eca1",
 "glow_l": "3be4ad0b03fda377"
 },
-"sha": "b28a5502f98b80a4"
+"sha": "b28a5502f98b80a4",
+"source": "work/packart_stages/modart/hornet_stage2.webp"
 },
 "hornet_stage3": {
 "layers": {
 "glow_e": "0de966778eda0583",
 "glow_l": "b2c994da5935f0ea"
 },
-"sha": "5270f8733abff505"
+"sha": "5270f8733abff505",
+"source": "work/packart_stages/modart/hornet_stage3.webp"
 },
 "hornet_stage4": {
 "layers": {
 "glow_e": "67cdda2f07b6a970"
 },
-"sha": "8a5a53688ee02a75"
+"sha": "8a5a53688ee02a75",
+"source": "work/packart_stages/modart/hornet_stage4.webp"
 },
 "hornet_stage5": {
 "layers": {
 "glow_e": "887f0c49558a315a",
 "glow_l": "8a553f32daf2db9e"
 },
-"sha": "a7037162c7f15941"
+"sha": "a7037162c7f15941",
+"source": "work/packart_stages/modart/hornet_stage5.webp"
 },
 "hornet_stage5_hull": {
 "layers": {
 "glow_e": "5da1c38b659fd843",
 "glow_l": "66e46997930625a6"
 },
-"sha": "518946e8b655f383"
+"sha": "518946e8b655f383",
+"source": "work/packart_stages/modart/hornet_stage5_hull.webp"
 },
 "hornet_stage5_wFL": {
 "layers": {
 "glow_l": "bbdb94aa410ed29f"
 },
-"sha": "7845790c98ee9109"
+"sha": "7845790c98ee9109",
+"source": "work/packart_stages/modart/hornet_stage5_wFL.webp"
 },
 "hornet_stage5_wFR": {
 "layers": {
 "glow_l": "a98988cffb730ce7"
 },
-"sha": "2c3f956953a6dd25"
+"sha": "2c3f956953a6dd25",
+"source": "work/packart_stages/modart/hornet_stage5_wFR.webp"
 },
 "hornet_stage5_wRL": {
 "layers": {
 "glow_l": "f731408ac5302abe"
 },
-"sha": "e2dcc836fb7685f4"
+"sha": "e2dcc836fb7685f4",
+"source": "work/packart_stages/modart/hornet_stage5_wRL.webp"
 },
 "hornet_stage5_wRR": {
 "layers": {
 "glow_l": "a3f160dbf6463210"
 },
-"sha": "28490e78f9e38898"
+"sha": "28490e78f9e38898",
+"source": "work/packart_stages/modart/hornet_stage5_wRR.webp"
 },
 "hydra": {
 "layers": {
@@ -368,7 +411,8 @@
 "glow_l": "59cf3431ce781eed",
 "wreck": "7e5b8bd289851add"
 },
-"sha": "1f60c48635c3d8c0"
+"sha": "1f60c48635c3d8c0",
+"source": "work/modart/hydra.webp"
 },
 "imperator": {
 "layers": {
@@ -383,33 +427,38 @@
 "stage5": "6249479dbe1f89df",
 "wreck": "4bc1678d75caea62"
 },
-"sha": "00f00869de00adf8"
+"sha": "00f00869de00adf8",
+"source": "work/modart/imperator.webp"
 },
 "ironclad_battlecruiser_1": {
 "layers": {
 "glow_e": "8656d1363b498bcf",
 "glow_l": "df592ab5e6e765b1"
 },
-"sha": "419b3dbd18850016"
+"sha": "419b3dbd18850016",
+"source": "work/modart/ironclad_battlecruiser_1.webp"
 },
 "ironclad_capital_1": {
 "layers": {
 "glow_e": "e3944619eb7adc5b"
 },
-"sha": "c381eebd27df84af"
+"sha": "c381eebd27df84af",
+"source": "work/modart/ironclad_capital_1.webp"
 },
 "ironclad_destroyer_1": {
 "layers": {
 "glow_e": "d02d6df6da17889d",
 "glow_l": "ea56e84e8da731fe"
 },
-"sha": "051a3c894242c89d"
+"sha": "051a3c894242c89d",
+"source": "work/modart/ironclad_destroyer_1.webp"
 },
 "ironclad_frigate_1": {
 "layers": {
 "glow_e": "4129f08fa8cfaba8"
 },
-"sha": "c9b1d3b843e906e3"
+"sha": "c9b1d3b843e906e3",
+"source": "work/modart/ironclad_frigate_1.webp"
 },
 "ironside": {
 "layers": {
@@ -423,7 +472,8 @@
 "stage5": "3579b426028953e8",
 "wreck": "cbdb9aefeb4d7082"
 },
-"sha": "c0722d644e466628"
+"sha": "c0722d644e466628",
+"source": "work/modart/ironside.webp"
 },
 "kite": {
 "layers": {
@@ -434,13 +484,15 @@
 "stage4": "090815f7fac34c42",
 "stage5": "bae4a7582282d1d9"
 },
-"sha": "d6037ab3989a5885"
+"sha": "d6037ab3989a5885",
+"source": "work/modart/kite.webp"
 },
 "kretari_battleship_1": {
 "layers": {
 "parts": "230591a5d51b024e"
 },
-"sha": "56ef66c4a74ae5ce"
+"sha": "56ef66c4a74ae5ce",
+"source": "work/modart/kretari_battleship_1.webp"
 },
 "leviathan": {
 "layers": {
@@ -455,42 +507,48 @@
 "stage5": "be39f53c7c38c85e",
 "wreck": "1e8adb63b3401c8a"
 },
-"sha": "466d3ca1645e6400"
+"sha": "466d3ca1645e6400",
+"source": "work/modart/leviathan.webp"
 },
 "leviathan_stage1": {
 "layers": {
 "glow_e": "f51ae209e4a441a7",
 "glow_l": "be58f47a806fccb0"
 },
-"sha": "929f8f0f8f141416"
+"sha": "929f8f0f8f141416",
+"source": "work/packart_stages/modart/leviathan_stage1.webp"
 },
 "leviathan_stage2": {
 "layers": {
 "glow_e": "99d907d4bf5a7fd4",
 "glow_l": "78a439faeb3095af"
 },
-"sha": "4decde7ca95436ba"
+"sha": "4decde7ca95436ba",
+"source": "work/packart_stages/modart/leviathan_stage2.webp"
 },
 "leviathan_stage3": {
 "layers": {
 "glow_e": "c098fb32508b7804",
 "glow_l": "856193894ecda82e"
 },
-"sha": "0fd88007c0735391"
+"sha": "0fd88007c0735391",
+"source": "work/packart_stages/modart/leviathan_stage3.webp"
 },
 "leviathan_stage4": {
 "layers": {
 "glow_e": "6dbf996b90d7da78",
 "glow_l": "3809f6702d6362d9"
 },
-"sha": "528cea48367d2f4f"
+"sha": "528cea48367d2f4f",
+"source": "work/packart_stages/modart/leviathan_stage4.webp"
 },
 "leviathan_stage5": {
 "layers": {
 "glow_e": "f87532b7391bd49b",
 "glow_l": "dadc9321b4f08ebd"
 },
-"sha": "be39f53c7c38c85e"
+"sha": "be39f53c7c38c85e",
+"source": "work/packart_stages/modart/leviathan_stage5.webp"
 },
 "mantis": {
 "layers": {
@@ -503,80 +561,92 @@
 "stage5": "d29abb7cced8d436",
 "wreck": "81d3e45fab0f4c5c"
 },
-"sha": "8c0fd770e28fb4fa"
+"sha": "8c0fd770e28fb4fa",
+"source": "work/modart/mantis.webp"
 },
 "mantis_stage1": {
 "layers": {
 "glow_e": "36c4f47d0b75973b",
 "glow_l": "66f95dc85499119d"
 },
-"sha": "b3baf98ae7e15e39"
+"sha": "b3baf98ae7e15e39",
+"source": "work/packart_stages/modart/mantis_stage1.webp"
 },
 "mantis_stage2": {
 "layers": {
 "glow_e": "9365f7adc891c6d1",
 "glow_l": "9e8b12a9b9a30598"
 },
-"sha": "4d5bcdab853853c8"
+"sha": "4d5bcdab853853c8",
+"source": "work/packart_stages/modart/mantis_stage2.webp"
 },
 "mantis_stage3": {
 "layers": {
 "glow_e": "f5fb304f8f48ea96",
 "glow_l": "f79ec7c8c987ca21"
 },
-"sha": "77de8e9af1eedff4"
+"sha": "77de8e9af1eedff4",
+"source": "work/packart_stages/modart/mantis_stage3.webp"
 },
 "mantis_stage4": {
 "layers": {
 "glow_e": "422e45606b863e0a",
 "glow_l": "c47f0a64b1c5a677"
 },
-"sha": "4eff245d03b04c58"
+"sha": "4eff245d03b04c58",
+"source": "work/packart_stages/modart/mantis_stage4.webp"
 },
 "mantis_stage5": {
 "layers": {
 "glow_e": "faa70046f9ea557b",
 "glow_l": "6da8a156ae3204d3"
 },
-"sha": "d29abb7cced8d436"
+"sha": "d29abb7cced8d436",
+"source": "work/packart_stages/modart/mantis_stage5.webp"
 },
 "mantis_stage5_d2": {
 "layers": {
 "glow_l": "4718c4ceaf065f03"
 },
-"sha": "b599371a0ba5870c"
+"sha": "b599371a0ba5870c",
+"source": "work/packart_stages/modart/mantis_stage5_d2.webp"
 },
 "mantis_stage5_d3": {
 "layers": {
 "glow_l": "186fac651d8d943e"
 },
-"sha": "b1ddc6112f828eb8"
+"sha": "b1ddc6112f828eb8",
+"source": "work/packart_stages/modart/mantis_stage5_d3.webp"
 },
 "mantis_stage5_dhull": {
 "layers": {
 "glow_e": "3dbab426bc059b54",
 "glow_l": "35d95a76bd941d53"
 },
-"sha": "9f759de6b1d3efb8"
+"sha": "9f759de6b1d3efb8",
+"source": "work/packart_stages/modart/mantis_stage5_dhull.webp"
 },
 "mantis_stage5_hull": {
 "layers": {
 "glow_e": "3dbab426bc059b54",
 "glow_l": "193418d1f84e6fdd"
 },
-"sha": "4b4b72f75b55f3b7"
+"sha": "4b4b72f75b55f3b7",
+"source": "work/packart_stages/modart/mantis_stage5_hull.webp"
 },
 "mantis_stage5_wingL": {
 "layers": {
 "glow_l": "8ee8fc0608dc89d5"
 },
-"sha": "8b0d34e25884f0e9"
+"sha": "8b0d34e25884f0e9",
+"source": "work/packart_stages/modart/mantis_stage5_wingL.webp"
 },
 "mantis_stage5_wingR": {
 "layers": {
 "glow_l": "19f987a31dd790c7"
 },
-"sha": "bc07e098f4d137d8"
+"sha": "bc07e098f4d137d8",
+"source": "work/packart_stages/modart/mantis_stage5_wingR.webp"
 },
 "monolith": {
 "layers": {
@@ -591,56 +661,64 @@
 "stage5": "12d29b329be1009b",
 "wreck": "946efdc09dbe158f"
 },
-"sha": "9ff1ef29372026b6"
+"sha": "9ff1ef29372026b6",
+"source": "work/modart/monolith.webp"
 },
 "monolith_stage1": {
 "layers": {
 "glow_e": "712afc7cd4557322",
 "glow_l": "9ba24fd74d1f8c6a"
 },
-"sha": "5909f0f39ec75fef"
+"sha": "5909f0f39ec75fef",
+"source": "work/packart_stages/modart/monolith_stage1.webp"
 },
 "monolith_stage2": {
 "layers": {
 "glow_e": "381666068e530efa",
 "glow_l": "836abeaf31921d6d"
 },
-"sha": "9fc23ae3394f489d"
+"sha": "9fc23ae3394f489d",
+"source": "work/packart_stages/modart/monolith_stage2.webp"
 },
 "monolith_stage3": {
 "layers": {
 "glow_e": "52ad3dcded75d5b9",
 "glow_l": "52bbbe35c04314b8"
 },
-"sha": "968bf200d35c7925"
+"sha": "968bf200d35c7925",
+"source": "work/packart_stages/modart/monolith_stage3.webp"
 },
 "monolith_stage4": {
 "layers": {
 "glow_e": "88cbed1f0e66ad5e",
 "glow_l": "c1de2ffdf3115876"
 },
-"sha": "7900883ab87cb905"
+"sha": "7900883ab87cb905",
+"source": "work/packart_stages/modart/monolith_stage4.webp"
 },
 "monolith_stage4_hull": {
 "layers": {
 "glow_e": "8900eb2bb66385aa",
 "glow_l": "965e5b06b5da4bba"
 },
-"sha": "56a2524a1b9e02c5"
+"sha": "56a2524a1b9e02c5",
+"source": "work/packart_stages/modart/monolith_stage4_hull.webp"
 },
 "monolith_stage4_wingL": {
 "layers": {
 "glow_e": "a1ed7b803b8e8da0",
 "glow_l": "34d279f96c9a8f12"
 },
-"sha": "b07a4c820acbf2b1"
+"sha": "b07a4c820acbf2b1",
+"source": "work/packart_stages/modart/monolith_stage4_wingL.webp"
 },
 "monolith_stage4_wingR": {
 "layers": {
 "glow_e": "a1ed7b803b8e8da0",
 "glow_l": "04e002d7b1ceb5d4"
 },
-"sha": "93daec17ca371764"
+"sha": "93daec17ca371764",
+"source": "work/packart_stages/modart/monolith_stage4_wingR.webp"
 },
 "moth": {
 "layers": {
@@ -650,14 +728,16 @@
 "parts": "99006d6b48508ef1",
 "wreck": "19189a96e834e5a0"
 },
-"sha": "7203f607ef2e29aa"
+"sha": "7203f607ef2e29aa",
+"source": "work/modart/moth.webp"
 },
 "mule": {
 "layers": {
 "fxdata": "8632c6bbc7ba6458",
 "wreck": "7ffab5a17cadaa2d"
 },
-"sha": "b9f5ff849b82b9da"
+"sha": "b9f5ff849b82b9da",
+"source": "work/modart/mule.webp"
 },
 "nightjar": {
 "layers": {
@@ -665,48 +745,55 @@
 "glow_e": "b01b1115fea64d64",
 "glow_l": "fe219c57e41e4b18"
 },
-"sha": "9690356159e7a96c"
+"sha": "9690356159e7a96c",
+"source": "work/modart/nightjar.webp"
 },
 "orig_alien_blatte": {
 "layers": {
 "glow_l": "2cf9e40767545d3c"
 },
-"sha": "63919029e7095e96"
+"sha": "63919029e7095e96",
+"source": "work/modart/orig_alien_blatte.webp"
 },
 "orig_alien_rat0": {
 "layers": {
 "glow_e": "d424a53b2abde298",
 "glow_l": "608ba5a89063112a"
 },
-"sha": "cf7c966e1773bf5f"
+"sha": "cf7c966e1773bf5f",
+"source": "work/modart/orig_alien_rat0.webp"
 },
 "orig_croiseur_gentil": {
 "layers": {
 "glow_e": "cb7e7301c16de76f",
 "glow_l": "e1fc96431057f118"
 },
-"sha": "22cebaea151752f8"
+"sha": "22cebaea151752f8",
+"source": "work/modart/orig_croiseur_gentil.webp"
 },
 "orig_player_ship_corvette": {
 "layers": {
 "glow_e": "865114b2f8c8c4bf",
 "glow_l": "7f94dfca22f3470c"
 },
-"sha": "a5ec0c387e110eb1"
+"sha": "a5ec0c387e110eb1",
+"source": "work/modart/orig_player_ship_corvette.webp"
 },
 "orig_player_ship_hullbreaker": {
 "layers": {
 "glow_e": "fac9d8f16233fd45",
 "glow_l": "2343b367b681b9ab"
 },
-"sha": "70ce2964218b01b5"
+"sha": "70ce2964218b01b5",
+"source": "work/modart/orig_player_ship_hullbreaker.webp"
 },
 "orig_police": {
 "layers": {
 "glow_e": "9fc0a51ab9e351d5",
 "glow_l": "5e313052429347c9"
 },
-"sha": "aabc197f32e6c68b"
+"sha": "aabc197f32e6c68b",
+"source": "work/modart/orig_police.webp"
 },
 "raptor": {
 "layers": {
@@ -718,7 +805,8 @@
 "stage5": "b090bd0767addde3",
 "wreck": "1ca5c828fe72afaa"
 },
-"sha": "5a88d6f2986b7576"
+"sha": "5a88d6f2986b7576",
+"source": "work/modart/raptor.webp"
 },
 "raven": {
 "layers": {
@@ -732,7 +820,8 @@
 "stage5": "8f0c0b2c18aef966",
 "wreck": "77321efdc8fbaf79"
 },
-"sha": "c38f49f5be1ac664"
+"sha": "c38f49f5be1ac664",
+"source": "work/modart/raven.webp"
 },
 "sanctum": {
 "layers": {
@@ -746,7 +835,8 @@
 "stage5": "9566c616cd5b470e",
 "wreck": "355690d1aa36751b"
 },
-"sha": "799d10cce2163914"
+"sha": "799d10cce2163914",
+"source": "work/modart/sanctum.webp"
 },
 "secret_helion": {
 "layers": {
@@ -757,7 +847,8 @@
 "stage5": "b887804abf97e783",
 "wreck": "0a7569748bb3b595"
 },
-"sha": "b05af1049044c3a5"
+"sha": "b05af1049044c3a5",
+"source": "work/modart/secret_helion.webp"
 },
 "secret_ironclad": {
 "layers": {
@@ -767,7 +858,8 @@
 "parts": "c57155d0f7d9077d",
 "wreck": "d826e721207ff82e"
 },
-"sha": "1ec3cf1fd6175931"
+"sha": "1ec3cf1fd6175931",
+"source": "work/modart/secret_ironclad.webp"
 },
 "secret_kretari": {
 "layers": {
@@ -777,7 +869,8 @@
 "stage1": "63d6744fb14dd5ce",
 "stage5": "70fb02637fc55f94"
 },
-"sha": "05d554e00ad419f2"
+"sha": "05d554e00ad419f2",
+"source": "work/modart/secret_kretari.webp"
 },
 "secret_reaver": {
 "layers": {
@@ -789,7 +882,8 @@
 "stage5": "e32dc0f76ad8edf2",
 "wreck": "918d60f47fe0f4c0"
 },
-"sha": "cdff30ec84f95fb5"
+"sha": "cdff30ec84f95fb5",
+"source": "work/modart/secret_reaver.webp"
 },
 "secret_spartan": {
 "layers": {
@@ -798,7 +892,8 @@
 "glow_l": "2a8a29b19483dc37",
 "wreck": "ba3c9f21bf74e30d"
 },
-"sha": "e83717f4c81cfabe"
+"sha": "e83717f4c81cfabe",
+"source": "work/modart/secret_spartan.webp"
 },
 "secret_varn": {
 "layers": {
@@ -807,7 +902,8 @@
 "glow_l": "18d13a7163b50125",
 "wreck": "35f6ad9634f1d600"
 },
-"sha": "beaf293b00d88ea3"
+"sha": "beaf293b00d88ea3",
+"source": "work/modart/secret_varn.webp"
 },
 "secret_warden": {
 "layers": {
@@ -816,7 +912,8 @@
 "glow_l": "007369d4857e14bf",
 "wreck": "28ede04bef52ae7d"
 },
-"sha": "78b60ba509ed1b2b"
+"sha": "78b60ba509ed1b2b",
+"source": "work/modart/secret_warden.webp"
 },
 "seraph": {
 "layers": {
@@ -827,7 +924,8 @@
 "stage5": "9b50b999253ffce2",
 "wreck": "27d435f65b0fe0d8"
 },
-"sha": "e05ee4a7f42d7a03"
+"sha": "e05ee4a7f42d7a03",
+"source": "work/modart/seraph.webp"
 },
 "shade": {
 "layers": {
@@ -838,7 +936,8 @@
 "stage4": "aff4b5b420f73f35",
 "stage5": "e2967feaa44c4c03"
 },
-"sha": "93097423b0a66ed7"
+"sha": "93097423b0a66ed7",
+"source": "work/modart/shade.webp"
 },
 "sovereign": {
 "layers": {
@@ -847,7 +946,8 @@
 "glow_l": "59b27f4f448a7177",
 "wreck": "6c2d960acce7e6c5"
 },
-"sha": "7630076afb0271a7"
+"sha": "7630076afb0271a7",
+"source": "work/modart/sovereign.webp"
 },
 "spartan_capital_1": {
 "layers": {
@@ -856,20 +956,23 @@
 "parts": "7c1996fcd82c3fcc",
 "stage2": "bea342d8a49c53f4"
 },
-"sha": "0b46bd8052b5f1b3"
+"sha": "0b46bd8052b5f1b3",
+"source": "work/modart/spartan_capital_1.webp"
 },
 "spartan_capital_1_stage2": {
 "layers": {
 "parts": "db49c4e5d4893488"
 },
-"sha": "bea342d8a49c53f4"
+"sha": "bea342d8a49c53f4",
+"source": "work/packart_stages/modart/spartan_capital_1_stage2.webp"
 },
 "spartan_frigate_1": {
 "layers": {
 "glow_e": "f099f34b587cc4bd",
 "glow_l": "5774f316dbb0f2f0"
 },
-"sha": "db2f2c7882f78461"
+"sha": "db2f2c7882f78461",
+"source": "work/modart/spartan_frigate_1.webp"
 },
 "sunlance": {
 "layers": {
@@ -878,7 +981,8 @@
 "glow_l": "861018e0f4f807d2",
 "wreck": "c2a51c0662a23ee6"
 },
-"sha": "a59c52807d695b71"
+"sha": "a59c52807d695b71",
+"source": "work/modart/sunlance.webp"
 },
 "talon": {
 "layers": {
@@ -889,7 +993,8 @@
 "stage4": "6e4614a73e262a4b",
 "stage5": "bdb826ae4793dd3d"
 },
-"sha": "51f7699e49dd7569"
+"sha": "51f7699e49dd7569",
+"source": "work/modart/talon.webp"
 },
 "tempest": {
 "layers": {
@@ -899,14 +1004,16 @@
 "parts": "c8aa36b3308f73bb",
 "wreck": "c65db598c781e0f2"
 },
-"sha": "de26b1e047aacb59"
+"sha": "de26b1e047aacb59",
+"source": "work/modart/tempest.webp"
 },
 "tidewarden": {
 "layers": {
 "fxdata": "a5bca30eb14b8300",
 "wreck": "1bb8e40b34adfcd3"
 },
-"sha": "a15978ba431da27f"
+"sha": "a15978ba431da27f",
+"source": "work/modart/tidewarden.webp"
 },
 "tortoise": {
 "layers": {
@@ -915,14 +1022,16 @@
 "glow_l": "f9e507d724e961d3",
 "wreck": "8db592289ffc4606"
 },
-"sha": "1ab121a35485b2f1"
+"sha": "1ab121a35485b2f1",
+"source": "work/modart/tortoise.webp"
 },
 "varn_frigate_1": {
 "layers": {
 "glow_e": "6c03183922cec878",
 "glow_l": "0ba7cea68385cf86"
 },
-"sha": "df347ab182d4e51a"
+"sha": "df347ab182d4e51a",
+"source": "work/modart/varn_frigate_1.webp"
 },
 "verdant": {
 "layers": {
@@ -936,80 +1045,92 @@
 "stage5": "3c2b9fc24527b4ea",
 "wreck": "75ec22461e3bf386"
 },
-"sha": "69138975d99e582c"
+"sha": "69138975d99e582c",
+"source": "work/modart/verdant.webp"
 },
 "verdant_stage1": {
 "layers": {
 "glow_e": "d4ab7c648ced0c0d",
 "glow_l": "2f68afe086fff1ac"
 },
-"sha": "52849b1285f66aa0"
+"sha": "52849b1285f66aa0",
+"source": "work/packart_stages/modart/verdant_stage1.webp"
 },
 "verdant_stage2": {
 "layers": {
 "glow_e": "72ba3787250a780c",
 "glow_l": "babea822fcdc990c"
 },
-"sha": "9d5a31026366ef08"
+"sha": "9d5a31026366ef08",
+"source": "work/packart_stages/modart/verdant_stage2.webp"
 },
 "verdant_stage3": {
 "layers": {
 "glow_e": "8c80db2533ee25d4",
 "glow_l": "de572c4368006ced"
 },
-"sha": "50a9f5fbdaa5eba7"
+"sha": "50a9f5fbdaa5eba7",
+"source": "work/packart_stages/modart/verdant_stage3.webp"
 },
 "verdant_stage4": {
 "layers": {
 "glow_e": "557506ca49b5e1d8",
 "glow_l": "e5ed4e4e17bebfb6"
 },
-"sha": "9de2b8d542c00d90"
+"sha": "9de2b8d542c00d90",
+"source": "work/packart_stages/modart/verdant_stage4.webp"
 },
 "verdant_stage4_d0": {
 "layers": {
 "glow_l": "3fc7f407d25a40ee"
 },
-"sha": "04ce8549dbd258b7"
+"sha": "04ce8549dbd258b7",
+"source": "work/packart_stages/modart/verdant_stage4_d0.webp"
 },
 "verdant_stage4_d1": {
 "layers": {
 "glow_l": "e2a8067107667267"
 },
-"sha": "942eb7625fcb1ec4"
+"sha": "942eb7625fcb1ec4",
+"source": "work/packart_stages/modart/verdant_stage4_d1.webp"
 },
 "verdant_stage4_dhull": {
 "layers": {
 "glow_e": "bc71bd12270477ca",
 "glow_l": "511e2feec764b429"
 },
-"sha": "a060cc3ca1c01388"
+"sha": "a060cc3ca1c01388",
+"source": "work/packart_stages/modart/verdant_stage4_dhull.webp"
 },
 "verdant_stage5": {
 "layers": {
 "glow_e": "c695b453e15c1b81",
 "glow_l": "a0f053414f2bd39c"
 },
-"sha": "3c2b9fc24527b4ea"
+"sha": "3c2b9fc24527b4ea",
+"source": "work/packart_stages/modart/verdant_stage5.webp"
 },
 "verdant_stage5_hull": {
 "layers": {
 "glow_e": "2f952d3d99a12f94",
 "glow_l": "5875e5cf5fd68572"
 },
-"sha": "3605f3e8a0e2fb9c"
+"sha": "3605f3e8a0e2fb9c",
+"source": "work/packart_stages/modart/verdant_stage5_hull.webp"
 },
 "verdant_stage5_wingL": {
 "layers": {
 "glow_l": "ebce42666d0d7b61"
 },
-"sha": "be8edd079a6e3fdd"
+"sha": "be8edd079a6e3fdd",
+"source": "work/packart_stages/modart/verdant_stage5_wingL.webp"
 },
 "verdant_stage5_wingR": {
 "layers": {
 "glow_l": "f42509427a44d7b6"
 },
-"sha": "225094385dba189f"
+"sha": "225094385dba189f",
+"source": "work/packart_stages/modart/verdant_stage5_wingR.webp"
 },
 "viper": {
 "layers": {
@@ -1020,34 +1141,39 @@
 "stage4": "bda6c576b692f98a",
 "stage5": "302019e33332d929"
 },
-"sha": "f157257917ed7876"
+"sha": "f157257917ed7876",
+"source": "work/modart/viper.webp"
 },
 "warden_battlecruiser_1": {
 "layers": {
 "glow_e": "c225bf4c4f27dbb2",
 "glow_l": "1cd8752d0cde885a"
 },
-"sha": "b674c9c88770800a"
+"sha": "b674c9c88770800a",
+"source": "work/modart/warden_battlecruiser_1.webp"
 },
 "warden_battleship_1": {
 "layers": {
 "glow_e": "94b1d42566fa3612",
 "glow_l": "449e2354c2d7af8e"
 },
-"sha": "9186e85610831185"
+"sha": "9186e85610831185",
+"source": "work/modart/warden_battleship_1.webp"
 },
 "warden_capital_1": {
 "layers": {
 "glow_e": "e2869762d4900766",
 "glow_l": "b00b4376e9077a88"
 },
-"sha": "f3c9773107953f7b"
+"sha": "f3c9773107953f7b",
+"source": "work/modart/warden_capital_1.webp"
 },
 "warden_titan_1": {
 "layers": {
 "parts": "8866f95d42e7539a"
 },
-"sha": "80074d3128437efe"
+"sha": "80074d3128437efe",
+"source": "work/modart/warden_titan_1.webp"
 },
 "warlord": {
 "layers": {
@@ -1060,7 +1186,8 @@
 "stage5": "8702ff8928ae4124",
 "wreck": "53a9648b8fa354e4"
 },
-"sha": "f41887da92b2cbff"
+"sha": "f41887da92b2cbff",
+"source": "work/modart/warlord.webp"
 },
 "wraith": {
 "layers": {
@@ -1070,6 +1197,7 @@
 "parts": "19dae1170c1a4bd1",
 "wreck": "c5bd6d13da59c025"
 },
-"sha": "cd2337eff12bf629"
+"sha": "cd2337eff12bf629",
+"source": "work/modart/wraith.webp"
 }
 }
