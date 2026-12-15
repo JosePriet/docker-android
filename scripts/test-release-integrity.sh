@@ -26,10 +26,6 @@ signer_sha256=19f4639fe35f87c1f6a717a585330f796b9caeba51b066a923d958fcee6eb620
 verified=true
 RECORD
 cp good.build "$f.build"
-bash scripts/verify-release.sh "$jar"
-cmp "$original" space-corsair-mod.apk
-sha256sum -c SHA256SUMS
-grep -qx VERSION=v47 "$GITHUB_ENV"
 reject() {
     local rc=0
     : >"$GITHUB_ENV"
@@ -39,6 +35,28 @@ reject() {
     test ! -s "$GITHUB_ENV"
     echo "exit $rc, rejected $1"
 }
+# Synthetic references exist only in the fixture. Never stage them.
+evidence="$f.build.approval"
+reject 'missing release approval'
+grep -E '^(version|version_code|source_sha|apk_sha256)=' good.build >"$evidence"
+for gate in emulator cross_review directive_audit owner; do
+    reject "missing approval evidence: $gate"
+    echo "$gate=PASS disposable-local-fixture" >>"$evidence"
+done
+cp "$evidence" matching
+for key in apk_sha256 source_sha version version_code; do
+    sed "s/^$key=.*/$key=stale/" matching >"$evidence"
+    reject "approval mismatch: $key"
+done
+sed 's/^owner=.*/owner=FAIL fixture/' matching >"$evidence"
+reject 'missing approval evidence: owner'
+sed 's/^owner=.*/owner=PASS/' matching >"$evidence"
+reject 'missing approval evidence: owner'
+cp matching "$evidence"
+bash scripts/verify-release.sh "$jar"
+cmp "$original" space-corsair-mod.apk
+sha256sum -c SHA256SUMS
+grep -qx VERSION=v47 "$GITHUB_ENV"
 rm "$f.build"
 reject 'missing build record'
 for field in apk_sha256 dex_sha256 verified version_code size; do

@@ -107,6 +107,16 @@ public final class VerifyApk {
         Properties actual = inspect(new File(args[0]), Paths.get(args[2]), args[3], false);
         for (String k : actual.stringPropertyNames())
             require(actual.getProperty(k).equals(expected.getProperty(k)), "build record mismatch: " + k);
+        // Both staging and release CI supply the original record path, even
+        // when the candidate is copied or renamed for publication.
+        Path evidence = Paths.get(args[1] + ".approval");
+        require(Files.isRegularFile(evidence), "missing release approval");
+        Properties approval = new Properties();
+        try (InputStream in = Files.newInputStream(evidence)) { approval.load(in); }
+        for (String k : new String[]{"apk_sha256", "source_sha", "version", "version_code"})
+            require(expected.getProperty(k).equals(approval.getProperty(k)), "approval mismatch: " + k);
+        for (String k : new String[]{"emulator", "cross_review", "directive_audit", "owner"})
+            require(approval.getProperty(k, "").matches("PASS [^\\s].*"), "missing approval evidence: " + k);
         System.out.println("VERIFIED " + args[3] + " " + actual.getProperty("apk_sha256"));
     }
 }
