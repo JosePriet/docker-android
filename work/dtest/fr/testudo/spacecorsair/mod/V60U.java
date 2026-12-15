@@ -398,11 +398,26 @@ public class V60U {
             sent[0] += good.length - start;
             ex.close();
         });
+        final java.util.concurrent.atomic.AtomicInteger oversized = new java.util.concurrent.atomic.AtomicInteger();
+        server.createContext("/oversized", ex -> {
+            oversized.incrementAndGet();
+            ex.sendResponseHeaders(200, ex.getRequestURI().getQuery() == null ? 5 : 0);
+            try { ex.getResponseBody().write(new byte[5]); } finally { ex.close(); }
+        });
         server.start();
         try {
             ModUpdate.Pack p = new ModUpdate.Pack();
             p.api = 1; p.build = 52; p.id = "fixture"; p.sha = sha; p.size = f.length();
             p.url = new java.net.URL("http", server.getAddress().getHostString(), server.getAddress().getPort(), "/pack").toString();
+            for (String suffix : new String[]{"", "?chunked"}) {
+                File bad = new File(packs, "oversized.zip");
+                int before = oversized.get();
+                boolean refused = false;
+                try { ModUpdate.download(p.url.replace("/pack", "/oversized") + suffix, bad, 4, sha, null); }
+                catch (IOException expected) { refused = true; }
+                is("oversized response stopped once " + suffix, refused && oversized.get() == before + 1
+                    && !bad.exists() && !ModUpdate.partial(bad, sha).exists());
+            }
             m.packs.add(p);
             is("healthy pack skipped", !new ModUpdate.Plan(root, base, 52, m, false).content.changed);
             java.nio.file.Files.write(f.toPath(), new byte[good.length]);
