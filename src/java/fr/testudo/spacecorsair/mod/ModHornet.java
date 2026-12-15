@@ -108,7 +108,7 @@ public final class ModHornet {
             cachedOn = false;
             if (ps == null || ps.removed || ps.shipSpec == null) return false;
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
-            cachedOn = h != null && useParts(h.art, ModV35.stage(ModV35.level(ModV35.currentShip())));
+            cachedOn = h != null && useParts(h.art, ModV35.form(h.art, ModV35.stage(ModV35.level(ModV35.currentShip()))));
             return cachedOn;
         } catch (Throwable t) {
             return false;
