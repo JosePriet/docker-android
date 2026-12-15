@@ -67,7 +67,7 @@ bash scripts/check.sh 54
 cmp "$file" "out/$file"
 cmp "$file.build" "out/$file.build"
 grep -E '^(size|apk_sha256|dex_sha256|version_code)=' "$file.build"
-test "$(grep -c '^Running ' out/build-v54.log)" -eq 26
+test "$(grep -c '^Running ' out/build-v54.log)" -eq 27
 grep -qx PACE-OK out/build-v54.log
 grep -qx "source_sha=$(git rev-parse HEAD)" "$file.build"
 grep -v 'V42 VALUES-OK' out/build-v54.log >"$tmp/no-v42"

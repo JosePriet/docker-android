@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 if [[ ${1:-} == --markers ]]; then
     log=$2
     if grep -E '^(FAIL|VERIFY) |(VALUES-FAIL|VERIFY-FAIL| FAILED |!!! )' "$log"; then exit 1; fi
-    for marker in 'V30 VERIFY-OK' 'V42 VALUES-OK' 'B2 AI OK' \
+    for marker in 'V30 VERIFY-OK' 'V42 VALUES-OK' 'B2 AI OK' 'JOURNAL OK' \
         V{34,35,37W,44S,49,60U,SCAR,KRET,ELITE,RESO,DRONE,IRON,VENT,FX1,FX2,PARTS,BUD,DIM,REAV,HELI,CCEF}' VALUES-OK'; do
         grep -Eq "^$marker( |$)" "$log" || { echo "missing $marker" >&2; exit 1; }
     done

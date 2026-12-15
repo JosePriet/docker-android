@@ -437,14 +437,14 @@ public final class ModIronclad {
                 .setMessage(ModLang.fmt("Armour at {0}%. Refit the missing plates for {1} credits?", pct, ModFaction.credits(pr)))
                 .setPositiveButton(ModLang.tr("Repair"), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
-                        String msg;
-                        try {
-                            msg = ModGameQueue.run(new java.util.concurrent.Callable<String>() { public String call() { return repairNow(); } });
-                        } catch (Throwable t) {
-                            msg = null;
-                        }
-                        if (msg != null) android.widget.Toast.makeText(a, msg, android.widget.Toast.LENGTH_SHORT).show();
-                        ModUi.refreshBar(a);
+                        ModGameQueue.submit(new java.util.concurrent.Callable<String>() {
+                            public String call() { return repairNow(); }
+                        }, new ModGameQueue.Reply(a) {
+                            void done(String msg) {
+                                if (msg != null) android.widget.Toast.makeText(a, msg, android.widget.Toast.LENGTH_SHORT).show();
+                                ModUi.refreshBar(a);
+                            }
+                        });
                     }
                 })
                 .setNegativeButton(ModLang.tr("Not now"), null).show();
