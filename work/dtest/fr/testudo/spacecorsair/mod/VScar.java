@@ -1,5 +1,9 @@
 package fr.testudo.spacecorsair.mod;
 
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Damage states JVM checks (owner 2026-11-28/30): interior grid depth, mark snapping (never off the hull, shrunk to fit),
  * repair taking marks off, wreck variant choice by killing family, hand-drawn variant data (piece order, solid masks),
@@ -9,7 +13,52 @@ public class VScar {
     static int bad = 0;
     static void is(String n, boolean ok) { if (!ok) bad++; System.out.println((ok ? "ok VScar " : "FAIL VScar ") + n); }
 
+    static void wreckPacks() throws Exception {
+        File d = java.nio.file.Files.createTempDirectory("wreck-chain").toFile();
+        File packs = new File(d, "packs");
+        packs.mkdirs();
+        String art = "crimson_throne", key = "wreck_" + art + "_v1";
+        String tagged = ModWreckData.ATLASES.get(key);
+        ModContent.testReset(d);
+        try {
+            ModContent.testLoad();
+            is("no pack -> generic", ModWreck.variantTex(art, 0) == null);
+            File old = V60U.zip(new File(packs, "old.zip"), new String[][] {
+                {"pack.txt", "id=old\nbuild=0\napi=1\n"}, {"modart/" + key + ".webp", "old"},
+                {"modart/" + key + "_rdeadbeef.webp", "wrong revision"}});
+            List<String[]> chain = new ArrayList<String[]>();
+            chain.add(new String[] {"old", ModContent.sha256(old)});
+            ModContent.setChain(null, chain);
+            ModContent.testReset(d); ModContent.testLoad();
+            is("untagged and stale cache -> generic", ModWreck.variantTex(art, 0) == null);
+            File overlay = V60U.zip(new File(packs, "overlay.zip"), new String[][] {
+                {"pack.txt", "id=overlay\nbuild=60\napi=1\n"}, {"modart/" + tagged + ".webp", "new"}});
+            is("v47 rejects new overlay", ModContent.validate(overlay, "overlay", 54, 1) != null);
+            is("target accepts overlay", ModContent.validate(overlay, "overlay", 60, 1) == null);
+            chain.add(new String[] {"overlay", ModContent.sha256(overlay)});
+            ModContent.setChain(null, chain);
+            ModContent.testReset(d); ModContent.testLoad();
+            is("legacy lookup cannot see new pixels", "old".equals(V60U.read(ModContent.open(null, "modart/" + key + ".webp"))));
+            is("matching revision", tagged.equals(ModWreck.variantTex(art, 0)));
+            is("absent sibling and debris", ModWreck.variantTex(art, 1) == null && ModWreck.atlas("wreck_" + art + "_debris") == null);
+            ModContent.setSafeMode(null, true);
+            ModContent.testReset(d); ModContent.testLoad();
+            is("safe mode -> generic", ModWreck.variantTex(art, 0) == null);
+            ModContent.setSafeMode(null, false);
+            is("undo", ModContent.undo(null));
+            ModContent.testReset(d); ModContent.testLoad();
+            is("undo to old cache -> generic", ModWreck.variantTex(art, 0) == null);
+        } finally {
+            ModContent.testReset(null);
+            for (File f : packs.listFiles()) f.delete();
+            packs.delete();
+            for (File f : d.listFiles()) f.delete();
+            d.delete();
+        }
+    }
+
     public static void main(String[] a) throws Exception {
+        wreckPacks();
         int g = ModArt.GRID;
         // ---- interior grid: a solid 12 x 24 cell block (x 10..21, y 4..27), the rest empty; one half-covered cell
         int[] n = new int[g * g], in = new int[g * g];

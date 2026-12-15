@@ -603,7 +603,13 @@ public final class ModWreck extends Element {
     // ------------------------------------------------------------------ damage states: hand-drawn wreck variants (W2)
     /** Name of variant vi's atlas for a hull art. */
     static String variantTex(String art, int vi) {
-        return "wreck_" + art + "_v" + (vi + 1);
+        return atlas("wreck_" + art + "_v" + (vi + 1));
+    }
+
+    // No unversioned fallback. Old builds ask only for bare names and cannot see new layouts.
+    static String atlas(String key) {
+        String name = ModWreckData.ATLASES.get(key);
+        return name != null && ModContent.hasAtlas(name) ? name : null;
     }
 
     /** Low quality shows one fixed variant per hull (v2). Review p3-art: the Crimson Throne's v2 is three straight
@@ -640,7 +646,7 @@ public final class ModWreck extends Element {
         ModWreckData.Piece[] ps = hull.variants[vi];
         if (ps.length == 0) return null;
         String tex = variantTex(art, vi);
-        if (ModArt.lazyTex(tex) == null) return null;   // wreck asset pack (build=0, downloaded in Updates) not installed: generic break-up
+        if (tex == null || ModArt.lazyTex(tex) == null) return null;   // generic break-up
         ModArt.ready(tex);   // decode now if the prefetch missed: the pieces show once it is on the GPU (under the explosion)
         float s = Math.max(W, H);
         int cls = e instanceof PlayerShip ? playerClass((PlayerShip) e) : sizeClass(e);
@@ -672,7 +678,8 @@ public final class ModWreck extends Element {
             add(w);
         }
         if (hull.debris && !visualOnly && ModVfx.quality() != ModVfx.LOW) {
-            String dt = "wreck_" + art + "_debris";
+            String dt = atlas("wreck_" + art + "_debris");
+            if (dt == null) return out;
             for (int k = 0, nk = debrisN(8); k < nk; k++) {   // the sheet's 8 chunks (4 x 2), flung out slowly, gone after a minute
                 double ang = Math.random() * Math.PI * 2;
                 float sp = 15 + (float) Math.random() * 35;
@@ -693,7 +700,8 @@ public final class ModWreck extends Element {
         int vi = quality == ModVfx.LOW ? lowVariant(art, hull.variants.length)   // Low always breaks into the same variant (breakUpVariant)
             : fam == ModScars.RAIL || fam == ModScars.LASER || fam == ModScars.LANCE ? 0
             : fam == ModScars.MISSILE || fam == ModScars.ARTY ? last : Math.min(1, last);
-        ModArt.ready(variantTex(art, vi));
+        String tex = variantTex(art, vi);
+        if (tex != null) ModArt.ready(tex);
     }
 
     /** Damage states: Medium quality throws half the debris (proposal section 5); High and Low (the look before) all of it. */
