@@ -368,17 +368,33 @@ public final class ModShipFx {
     static final long CONT_MS = 450;
     static final float HEAT_STEP = 0.12f, HEAT_TAU = 1200, HEAT_SHOW = 0.28f;
     static final int MOUNTS = 4;
-    // per shooter: MOUNTS x {lx, ly, heat, last shot (ms low bits)}
-    private static final Map<Element, float[]> HEAT = Collections.synchronizedMap(new WeakHashMap<Element, float[]>());
+    // nanoTime has an arbitrary origin, so negative timestamps are valid too.
+    static final class Heat {
+        final float[] x = new float[MOUNTS], y = new float[MOUNTS], value = new float[MOUNTS];
+        final long[] at = new long[MOUNTS];
+        int used;
 
-    private static float stamp(long now) {
-        return (float) (now % 1000000L);
+        float visible(int i, long now) {
+            return value[i] * (float) Math.exp(-Math.max(0L, now - at[i]) / HEAT_TAU);
+        }
+
+        void record(float lx, float ly, long now) {
+            int best = -1, oldest = 0;
+            float distance = 30 * 30;   // same muzzle within 30 world units
+            for (int i = 0; i < used; i++) {
+                float dx = x[i] - lx, dy = y[i] - ly, dd = dx * dx + dy * dy;
+                if (dd < distance) { distance = dd; best = i; }
+                if (at[i] < at[oldest]) oldest = i;
+            }
+            int i = best >= 0 ? best : used < MOUNTS ? used++ : oldest;
+            value[i] = best >= 0 ? heatAfter(value[i], now - at[i]) : 0;
+            x[i] = lx;
+            y[i] = ly;
+            at[i] = now;
+        }
     }
 
-    private static float age(float at, long now) {
-        float a = stamp(now) - at;
-        return a < 0 ? a + 1000000f : a;
-    }
+    private static final Map<Element, Heat> HEAT = Collections.synchronizedMap(new WeakHashMap<Element, Heat>());
 
     /** Heat after a shot dt ms after the previous one on the same mount. Pure (tested). */
     static float heatAfter(float heat, float dt) {
@@ -390,25 +406,10 @@ public final class ModShipFx {
     /** ModVfx.spawned: a new shot from sender at (x, y). */
     static void shot(Element sender, float x, float y) {
         if (sender == null || sender.position == null) return;
-        float[] m = HEAT.get(sender);
-        if (m == null) { m = new float[MOUNTS * 4]; for (int i = 0; i < MOUNTS; i++) m[i * 4 + 3] = -1; HEAT.put(sender, m); }
+        Heat m = HEAT.get(sender);
+        if (m == null) { m = new Heat(); HEAT.put(sender, m); }
         tv.set(x - sender.position.x, y - sender.position.y).applyRotatation(-Math.toRadians(sender.spin));
-        float lx = tv.x, ly = tv.y;
-        long now = System.currentTimeMillis();
-        int best = -1, free = -1, old = 0;
-        float bd = Float.MAX_VALUE;
-        for (int i = 0; i < MOUNTS; i++) {
-            if (m[i * 4 + 3] < 0) { if (free < 0) free = i; continue; }
-            float dx = m[i * 4] - lx, dy = m[i * 4 + 1] - ly, dd = dx * dx + dy * dy;
-            if (dd < bd) { bd = dd; best = i; }
-            if (age(m[i * 4 + 3], now) > age(m[old * 4 + 3], now)) old = i;
-        }
-        boolean same = best >= 0 && bd < 30 * 30;   // the same muzzle as an earlier shot
-        int i = same ? best : free >= 0 ? free : old;
-        float dt = same ? age(m[i * 4 + 3], now) : 99999;
-        m[i * 4] = lx; m[i * 4 + 1] = ly;
-        m[i * 4 + 2] = heatAfter(same ? m[i * 4 + 2] : 0, dt);
-        m[i * 4 + 3] = stamp(now);
+        m.record(tv.x, tv.y, System.nanoTime() / 1000000L);
     }
 
     /** ModLive.living (every hull): fault light and hot barrels. */
@@ -425,14 +426,14 @@ public final class ModShipFx {
                 boolean blink = (t / 260) % 2 == 0;
                 if (blink) ModFx.spr("fx_glow", tv.x, tv.y, w * 0.12f, w * 0.12f, 0, 1.0f, 0.35f, 0.1f, 0.85f, true);
             }
-            float[] m = HEAT.get(e);
+            Heat m = HEAT.get(e);
             if (m == null) return;
-            for (int i = 0; i < MOUNTS; i++) {
-                if (m[i * 4 + 3] < 0) continue;
-                float h = m[i * 4 + 2] * (float) Math.exp(-age(m[i * 4 + 3], t) / HEAT_TAU);
+            long now = System.nanoTime() / 1000000L;
+            for (int i = 0; i < m.used; i++) {
+                float h = m.visible(i, now);
                 if (h < HEAT_SHOW) continue;
                 float k = (h - HEAT_SHOW) / (1 - HEAT_SHOW);
-                ModFx.local(e.position, e.spin, m[i * 4], m[i * 4 + 1], tv);
+                ModFx.local(e.position, e.spin, m.x[i], m.y[i], tv);
                 float s = Math.max(14, w * 0.05f) * (0.8f + 0.5f * k);
                 ModFx.spr("fx_glow", tv.x, tv.y, s, s, 0, 1.0f, 0.3f + 0.5f * k, 0.1f + 0.5f * k * k, 0.35f + 0.5f * k, true);
             }
