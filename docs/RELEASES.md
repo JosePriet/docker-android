@@ -20,12 +20,25 @@ Update channel `channel-stable`, sequence 3. Pack chain: art-1, wrecks-2 (build 
 |---|---|---|
 | #40 | Crucible stern vents | `audits/v73-crucible-vents-changes.md` |
 | #41 | FX quality tiers and additive cap | `audits/v74-fx-budget-changes.md` |
-| #42-#44 | FX batches 1-3 (shield break, faction signatures, skill cast) | `audits/v75/v76/v77-fx-batch*-changes.md` |
+| #42-#44 | FX batches 1-3 (shield break, faction signatures, skill cast) | `audits/v75-fx-batch1-changes.md`, `audits/v76-fx-batch2-changes.md`, `audits/v77-fx-batch3-changes.md` |
 | #45 | Crimson Throne new base hull | `audits/v75-throne-base-changes.md` |
 | #46 | Crimson Throne wrecks redrawn (needs a new wrecks pack) | `audits/v75b-throne-wrecks-changes.md` |
 | #47, #48 | Moving parts (23 hulls) | `audits/v78-moving-parts-changes.md`, `audits/v78b-moving-parts-changes.md` |
+| #49 | Build integrity and signer pin | `audits/v79-build-integrity-changes.md` |
+| #51 | Guest shift credit | `audits/v80-guest-changes.md` |
+| #52 | Shield timers and FX budget | `audits/v80-fx-changes.md` |
+| #53 | Spanish commander hails | `audits/v80-es-changes.md` |
+| #54 | Sparse forms and police cache | `audits/v80-stages-changes.md` |
+| #55 | Alarm priority and sound loading | `audits/v81-audio-changes.md` |
+| #56 | Release index and build instructions | This index |
+| #57 | Co-op content diagnostics | `audits/v81-join-changes.md` |
+| #58 | Prologue and ability hints | `audits/v82-teach-changes.md` |
+| #59 | Hull layer checks | `audits/v83-hull-assets-changes.md` |
+| #60 | Stage history | `audits/v84-stage-lore-changes.md` |
+| #61 | Test recorder and switches | `audits/v85-perf-recorder-changes.md` |
+| #62 | Throne Low wreck selection and engine glows | `audits/v86-art-check-changes.md` |
 
-Game review fixes (GPT-6.3 Astra review 2026-12-15, `gpt-results/30-game-review/REVIEW.md` on branch `claude/project-thread-pshhji`) land as PRs #49 and up; add each here when it merges.
+The upload verification workflow (#50) merged separately into the releases branch.
 
 ## Before the next release
 

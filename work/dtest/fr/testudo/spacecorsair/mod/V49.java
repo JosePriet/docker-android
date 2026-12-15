@@ -119,6 +119,10 @@ public class V49 {
             is("files" + (k == 0 ? " + key" : " (older host)") + ": refused join leaves no link, readable text", !j.isAlive() && !ModLan.connected && ModLan.role == ModLan.NONE && ModLan.status.length() > 20);
             hs.close(); ss.close();
         }
+        is("files: unreadable hash is not an APK mismatch",
+            "?".equals(ModLan.refusalKey("?", "abc", "")) && "?".equals(ModLan.refusalKey("abc", "?", "")));
+        is("files: no misleading chain prefix", "?".equals(ModLan.refusalKey("abc", "def", new String(new char[401])))
+            && "a:b".equals(ModLan.refusalKey("abc", "def", "a:b")));
         is("files text: older host keeps the old text", ModLan.filesText(null, "").equals(ModLan.filesText()));
         is("files text: unreadable side keeps the old text", ModLan.filesText("?", "").equals(ModLan.filesText()) && ModLan.filesText("", "?").equals(ModLan.filesText()));
         is("files text: same packs blames the APK", ModLan.filesText("a:01,b:02", "a:01,b:02").contains("APK files differ"));
@@ -237,6 +241,12 @@ public class V49 {
         is("clean: control characters and length", ModLan.clean("a\nb\u0007cdef", 4).equals("abcd"));
         netTests();
         // review p2-teach: the automatic-ability names come from the hull info's bold lead words
+        is("teach: wait for drone unlock", !ModTeach.unlocked("mantis", 2) && ModTeach.unlocked("mantis", 3)
+            && !ModTeach.unlocked("verdant", 0) && ModTeach.unlocked("verdant", 1) && ModTeach.unlocked("viper", 0));
+        ModShips.Hull teachHull = ModShips.HULLS[0];
+        is("teach: sector change restarts delay", !ModTeach.due(teachHull, "a", 1) && !ModTeach.due(teachHull, "a", 3999)
+            && !ModTeach.due(teachHull, "b", 1) && !ModTeach.due(teachHull, "b", 3999)
+            && ModTeach.due(teachHull, "b", 1) && !ModTeach.due(teachHull, "b", 4000));
         is("teach: names from hull info", ModTeach.names("x<br><b>Blood drain</b> (Reaver passive): a<br><b>Feather drones</b> (Mantis): b").equals("Blood drain, Feather drones"));
         is("teach: none -> empty", ModTeach.names("").equals("") && ModTeach.names(null).equals("") && ModTeach.names("<b>open").equals(""));
         is("teach: duplicates and long runs dropped", ModTeach.names("<b>A</b><b>A</b><b>" + new String(new char[50]).replace('\0', 'q') + "</b>").equals("A"));

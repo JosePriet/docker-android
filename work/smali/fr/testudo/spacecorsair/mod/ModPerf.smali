@@ -36,7 +36,7 @@
 
 .field private static on:Z
 
-.field private static onCheckAt:J
+.field private static volatile onCheckAt:J
 
 .field private static peakHeap:J
 
@@ -61,7 +61,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPerf;->hist:[I
 
-    .line 43
+    .line 44
     const/4 v0, 0x4
 
     new-array v0, v0, [Ljava/lang/String;
@@ -106,120 +106,78 @@
 .end method
 
 .method static applySwitches()V
-    .registers 5
+    .registers 4
 
     .prologue
-    const/4 v2, 0x1
-
-    const/4 v1, 0x0
-
-    .line 48
-    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
-
-    if-eqz v0, :cond_3f
+    const/4 v0, 0x0
 
     .line 49
-    :try_start_6
+    sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
+
+    if-eqz v1, :cond_12
+
+    .line 50
+    :try_start_5
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
-    move-result-object v0
+    move-result-object v1
 
-    const-string v3, "perf_switches"
+    const-string v2, "perf_switches"
 
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    invoke-interface {v0, v3, v4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-    :try_end_10
-    .catch Ljava/lang/Throwable; {:try_start_6 .. :try_end_10} :catch_36
+    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    :try_end_f
+    .catch Ljava/lang/Throwable; {:try_start_5 .. :try_end_f} :catch_2a
 
     move-result v0
 
     and-int/lit8 v0, v0, 0x3
 
-    .line 51
-    :goto_13
-    const-string v3, "corsair_perf_radar"
+    .line 52
+    :cond_12
+    :goto_12
+    const-string v1, "corsair_perf_radar"
 
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
 
-    move-result v3
+    move-result v1
 
-    if-eqz v3, :cond_1d
+    if-eqz v1, :cond_1c
 
     or-int/lit8 v0, v0, 0x1
 
-    .line 52
-    :cond_1d
-    const-string v3, "corsair_perf_index"
+    .line 53
+    :cond_1c
+    const-string v1, "corsair_perf_index"
 
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
 
-    move-result v3
+    move-result v1
 
-    if-eqz v3, :cond_3d
+    if-eqz v1, :cond_26
 
     or-int/lit8 v0, v0, 0x2
 
-    move v3, v0
-
-    .line 53
-    :goto_28
-    and-int/lit8 v0, v3, 0x1
-
-    if-eqz v0, :cond_39
-
-    move v0, v2
-
-    :goto_2d
-    sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_RADAR_BUFFER:Z
-
     .line 54
-    and-int/lit8 v0, v3, 0x2
-
-    if-eqz v0, :cond_3b
-
-    :goto_33
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_FRAME_INDEX:Z
+    :cond_26
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPerf;->setSwitches(I)V
 
     .line 55
     return-void
 
-    .line 49
-    :catch_36
-    move-exception v0
+    .line 50
+    :catch_2a
+    move-exception v1
 
-    move v0, v1
-
-    goto :goto_13
-
-    :cond_39
-    move v0, v1
-
-    .line 53
-    goto :goto_2d
-
-    :cond_3b
-    move v2, v1
-
-    .line 54
-    goto :goto_33
-
-    :cond_3d
-    move v3, v0
-
-    goto :goto_28
-
-    :cond_3f
-    move v0, v1
-
-    goto :goto_13
+    goto :goto_12
 .end method
 
 .method static coop()Ljava/lang/String;
     .registers 2
 
     .prologue
-    .line 136
+    .line 145
     :try_start_0
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModLan;->connected:Z
 
@@ -262,7 +220,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 61
+    .line 70
     :try_start_1
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
@@ -280,7 +238,7 @@
 
     and-int/lit8 v0, v0, 0x3
 
-    .line 62
+    .line 71
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v1
@@ -297,26 +255,23 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
     :try_end_21
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_21} :catch_2d
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_21} :catch_2a
 
-    .line 64
+    .line 74
     :goto_21
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->applySwitches()V
-
-    .line 65
     const-wide/16 v2, 0x0
 
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModPerf;->onCheckAt:J
 
-    .line 66
+    .line 75
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPerf;->SWITCH_NAME:[Ljava/lang/String;
 
     aget-object v0, v1, v0
 
     return-object v0
 
-    .line 63
-    :catch_2d
+    .line 72
+    :catch_2a
     move-exception v1
 
     goto :goto_21
@@ -328,7 +283,7 @@
     .prologue
     const-wide/16 v4, 0x3e8
 
-    .line 75
+    .line 84
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->on()Z
 
     move-result v0
@@ -341,25 +296,25 @@
 
     if-gtz v0, :cond_f
 
-    .line 96
+    .line 105
     :cond_e
     :goto_e
     return-void
 
-    .line 76
+    .line 85
     :cond_f
     cmp-long v0, p0, v4
 
     if-lez v0, :cond_48
 
-    .line 77
+    .line 86
     sget v0, Lfr/testudo/spacecorsair/mod/ModPerf;->gaps:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPerf;->gaps:I
 
-    .line 78
+    .line 87
     sget v0, Lfr/testudo/spacecorsair/mod/ModPerf;->frames:I
 
     if-lez v0, :cond_e
@@ -406,11 +361,11 @@
 
     goto :goto_e
 
-    .line 81
+    .line 90
     :cond_48
     if-nez p2, :cond_e
 
-    .line 82
+    .line 91
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPerf;->hist:[I
 
     long-to-int v1, p0
@@ -421,21 +376,21 @@
 
     aput v2, v0, v1
 
-    .line 83
+    .line 92
     sget v0, Lfr/testudo/spacecorsair/mod/ModPerf;->frames:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPerf;->frames:I
 
-    .line 84
+    .line 93
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->flightMs:J
 
     add-long/2addr v0, p0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->flightMs:J
 
-    .line 85
+    .line 94
     const-wide/16 v0, 0x21
 
     cmp-long v0, p0, v0
@@ -448,7 +403,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPerf;->slow:I
 
-    .line 86
+    .line 95
     :cond_6a
     const-wide/16 v0, 0x64
 
@@ -462,7 +417,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPerf;->stalls:I
 
-    .line 87
+    .line 96
     :cond_76
     sget v0, Lfr/testudo/spacecorsair/mod/ModPerf;->maxDt:I
 
@@ -476,13 +431,13 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPerf;->maxDt:I
 
-    .line 88
+    .line 97
     :cond_80
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 89
+    .line 98
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModPerf;->lastSample:J
 
     sub-long v2, v0, v2
@@ -491,15 +446,15 @@
 
     if-ltz v2, :cond_b0
 
-    .line 90
+    .line 99
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->lastSample:J
 
-    .line 91
+    .line 100
     invoke-static {}, Ljava/lang/Runtime;->getRuntime()Ljava/lang/Runtime;
 
     move-result-object v0
 
-    .line 92
+    .line 101
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModPerf;->peakHeap:J
 
     invoke-virtual {v0}, Ljava/lang/Runtime;->totalMemory()J
@@ -518,7 +473,7 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->peakHeap:J
 
-    .line 93
+    .line 102
     :try_start_a4
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->peakNative:J
 
@@ -534,7 +489,7 @@
     :try_end_b0
     .catch Ljava/lang/Throwable; {:try_start_a4 .. :try_end_b0} :catch_c0
 
-    .line 95
+    .line 104
     :cond_b0
     :goto_b0
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->flightMs:J
@@ -551,7 +506,7 @@
 
     goto/16 :goto_e
 
-    .line 93
+    .line 102
     :catch_c0
     move-exception v0
 
@@ -562,25 +517,25 @@
     .registers 7
 
     .prologue
-    .line 101
+    .line 110
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPerf;->on:Z
 
     if-eqz v0, :cond_6
 
     if-nez p0, :cond_7
 
-    .line 113
+    .line 122
     :cond_6
     :goto_6
     return-void
 
-    .line 102
+    .line 111
     :cond_7
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 103
+    .line 112
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModPerf;->glAt:J
 
     sub-long v2, v0, v2
@@ -591,10 +546,10 @@
 
     if-ltz v2, :cond_6
 
-    .line 104
+    .line 113
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->glAt:J
 
-    .line 106
+    .line 115
     const/4 v0, 0x0
 
     :goto_18
@@ -609,14 +564,14 @@
 
     if-eqz v1, :cond_6
 
-    .line 107
+    .line 116
     sget v2, Lfr/testudo/spacecorsair/mod/ModPerf;->glErrors:I
 
     add-int/lit8 v2, v2, 0x1
 
     sput v2, Lfr/testudo/spacecorsair/mod/ModPerf;->glErrors:I
 
-    .line 108
+    .line 117
     sget v2, Lfr/testudo/spacecorsair/mod/ModPerf;->glErrors:I
 
     const/4 v3, 0x5
@@ -651,13 +606,13 @@
     :try_end_49
     .catch Ljava/lang/Throwable; {:try_start_1c .. :try_end_49} :catch_4c
 
-    .line 106
+    .line 115
     :cond_49
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_18
 
-    .line 110
+    .line 119
     :catch_4c
     move-exception v0
 
@@ -668,7 +623,7 @@
     .registers 29
 
     .prologue
-    .line 128
+    .line 137
     sget-object v4, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     const-string v5, "PERF %s: %.1f min, %d frames, p50 %d / p90 %d / p99 %d / max %d ms, over 33 ms %.1f%%, stalls %d, heap %d MB, native %d MB, GL errors %d, FX drops %d+%d, CCEF clears %d, quality %s, radar buffer %s, frame index %s, co-op %s"
@@ -691,7 +646,7 @@
 
     div-double/2addr v8, v10
 
-    .line 130
+    .line 139
     invoke-static {v8, v9}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 
     move-result-object v3
@@ -771,7 +726,7 @@
 
     const/16 v2, 0x8
 
-    .line 131
+    .line 140
     invoke-static/range {p4 .. p4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v3
@@ -851,7 +806,7 @@
 
     const/16 v3, 0x11
 
-    .line 132
+    .line 141
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_FRAME_INDEX:Z
 
     if-eqz v2, :cond_d0
@@ -869,14 +824,14 @@
 
     aput-object v3, v6, v2
 
-    .line 128
+    .line 137
     invoke-static {v4, v5, v6}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
     return-object v2
 
-    .line 130
+    .line 139
     :cond_c6
     const-wide/high16 v2, 0x4059000000000000L    # 100.0
 
@@ -890,13 +845,13 @@
 
     goto :goto_5b
 
-    .line 131
+    .line 140
     :cond_cd
     const-string v2, "off"
 
     goto :goto_ad
 
-    .line 132
+    .line 141
     :cond_d0
     const-string v2, "off"
 
@@ -907,12 +862,12 @@
     .registers 6
 
     .prologue
-    .line 30
+    .line 31
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 31
+    .line 32
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModPerf;->onCheckAt:J
 
     sub-long v2, v0, v2
@@ -923,13 +878,13 @@
 
     if-lez v2, :cond_2d
 
-    .line 32
+    .line 33
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->onCheckAt:J
 
-    .line 33
+    .line 34
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModPerf;->on:Z
 
-    .line 34
+    .line 35
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-nez v0, :cond_1e
@@ -948,10 +903,10 @@
     :goto_1f
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModPerf;->on:Z
 
-    .line 35
+    .line 36
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->applySwitches()V
 
-    .line 36
+    .line 37
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPerf;->on:Z
 
     if-eqz v0, :cond_2d
@@ -960,13 +915,13 @@
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->reset()V
 
-    .line 38
+    .line 39
     :cond_2d
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPerf;->on:Z
 
     return v0
 
-    .line 34
+    .line 35
     :cond_30
     const/4 v0, 0x0
 
@@ -979,15 +934,15 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 117
+    .line 126
     if-gtz p1, :cond_4
 
-    .line 123
+    .line 132
     :cond_3
     :goto_3
     return v0
 
-    .line 118
+    .line 127
     :cond_4
     const-wide/16 v2, 0x1
 
@@ -1007,30 +962,30 @@
 
     const-wide/16 v2, 0x0
 
-    .line 119
+    .line 128
     :goto_13
     array-length v1, p0
 
     if-ge v0, v1, :cond_21
 
-    .line 120
+    .line 129
     aget v1, p0, v0
 
     int-to-long v6, v1
 
     add-long/2addr v2, v6
 
-    .line 121
+    .line 130
     cmp-long v1, v2, v4
 
     if-gez v1, :cond_3
 
-    .line 119
+    .line 128
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_13
 
-    .line 123
+    .line 132
     :cond_21
     array-length v0, p0
 
@@ -1043,7 +998,7 @@
     .registers 18
 
     .prologue
-    .line 141
+    .line 150
     :try_start_0
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->quality()I
 
@@ -1053,7 +1008,7 @@
 
     const-string v16, "Low"
 
-    .line 142
+    .line 151
     :goto_8
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModPerf;->hist:[I
 
@@ -1089,29 +1044,29 @@
 
     sub-int v14, v0, v14
 
-    .line 143
+    .line 152
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModCcef;->clears()I
 
     move-result v15
 
     move-object/from16 v0, p0
 
-    .line 142
+    .line 151
     invoke-static/range {v0 .. v16}, Lfr/testudo/spacecorsair/mod/ModPerf;->line(Ljava/lang/String;[IIIIIJJJIIIILjava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 144
+    .line 153
     const-string v1, "ModPerf"
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 145
+    .line 154
     const-string v1, "perf"
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 146
+    .line 155
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v1, :cond_43
@@ -1120,15 +1075,15 @@
     :try_end_43
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_43} :catch_54
 
-    .line 150
+    .line 159
     :cond_43
     :goto_43
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->reset()V
 
-    .line 151
+    .line 160
     return-void
 
-    .line 141
+    .line 150
     :cond_47
     :try_start_47
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->quality()I
@@ -1150,7 +1105,7 @@
 
     goto :goto_8
 
-    .line 147
+    .line 156
     :catch_54
     move-exception v0
 
@@ -1163,12 +1118,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 154
+    .line 163
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPerf;->hist:[I
 
     invoke-static {v0, v1}, Ljava/util/Arrays;->fill([II)V
 
-    .line 155
+    .line 164
     sput v1, Lfr/testudo/spacecorsair/mod/ModPerf;->glErrors:I
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModPerf;->maxDt:I
@@ -1179,7 +1134,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModPerf;->frames:I
 
-    .line 156
+    .line 165
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->peakNative:J
@@ -1188,22 +1143,119 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->flightMs:J
 
-    .line 157
+    .line 166
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->capDrops:I
 
     int-to-long v0, v0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->dropBase:J
 
-    .line 158
+    .line 167
     sget v0, Lfr/testudo/spacecorsair/mod/ModFx;->softDrops:I
 
     int-to-long v0, v0
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPerf;->softBase:J
 
-    .line 159
+    .line 168
     return-void
+.end method
+
+.method static setSwitches(I)V
+    .registers 5
+
+    .prologue
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    .line 58
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_RADAR_BUFFER:Z
+
+    if-eqz v0, :cond_10
+
+    move v0, v1
+
+    :goto_7
+    sget-boolean v3, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_FRAME_INDEX:Z
+
+    if-eqz v3, :cond_12
+
+    const/4 v3, 0x2
+
+    :goto_c
+    or-int/2addr v0, v3
+
+    .line 59
+    if-ne v0, p0, :cond_14
+
+    .line 64
+    :goto_f
+    return-void
+
+    :cond_10
+    move v0, v2
+
+    .line 58
+    goto :goto_7
+
+    :cond_12
+    move v3, v2
+
+    goto :goto_c
+
+    .line 60
+    :cond_14
+    sget v0, Lfr/testudo/spacecorsair/mod/ModPerf;->frames:I
+
+    if-lez v0, :cond_2f
+
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPerf;->on:Z
+
+    if-eqz v0, :cond_2f
+
+    const-string v0, "before switch"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPerf;->report(Ljava/lang/String;)V
+
+    .line 62
+    :goto_21
+    and-int/lit8 v0, p0, 0x1
+
+    if-eqz v0, :cond_33
+
+    move v0, v1
+
+    :goto_26
+    sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_RADAR_BUFFER:Z
+
+    .line 63
+    and-int/lit8 v0, p0, 0x2
+
+    if-eqz v0, :cond_35
+
+    :goto_2c
+    sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModFx;->PERF_FRAME_INDEX:Z
+
+    goto :goto_f
+
+    .line 61
+    :cond_2f
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->reset()V
+
+    goto :goto_21
+
+    :cond_33
+    move v0, v2
+
+    .line 62
+    goto :goto_26
+
+    :cond_35
+    move v1, v2
+
+    .line 63
+    goto :goto_2c
 .end method
 
 .method static switchLabel()Ljava/lang/String;
@@ -1212,7 +1264,7 @@
     .prologue
     const/4 v4, 0x0
 
-    .line 70
+    .line 79
     :try_start_1
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPerf;->SWITCH_NAME:[Ljava/lang/String;
 

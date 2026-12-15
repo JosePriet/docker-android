@@ -249,11 +249,17 @@ public final class ModLan {
         return ModLang.trf("Same version, but the content updates differ. Host: %s. You: %s. Both phones need the same updates (menu, Updates).", h, m);
     }
 
+    // An unreadable hash is not proof that two APKs differ. Never send a partial chain.
+    static String refusalKey(String mine, String peer, String key) {
+        return "?".equals(mine) || "?".equals(peer) || key.length() > 400 ? "?" : key;
+    }
+
     /** Guest: reads the host's pack key after FILES; null when an older host sent none (link closed) or it is malformed. */
     private static String readPackKey(java.net.Socket s, DataInputStream in) {
         try {
             s.setSoTimeout(3000);
-            return clean(readShortUTF(in, 400), 400);
+            String key = readShortUTF(in, 400);
+            return key.length() > 400 ? null : clean(key, 400);
         } catch (Throwable t) {
             return null;
         }
@@ -665,7 +671,7 @@ public final class ModLan {
                 if (cc != OK) { out.writeByte(cc); out.flush(); ModDev.ev("lan", "room code refused " + addr); return false; }
             }
             String mine = contentHash();   // verify: after the room code (a wrong code counts toward the lockout); unreadable files never match
-            if (mine.equals("?") || !hash.equals(mine)) { out.writeByte(FILES); out.writeUTF(packKey()); out.flush(); ModDev.ev("lan", "refused files " + hash); return false; }   // p3-join: the pack key after FILES; older guests read only the byte
+            if (mine.equals("?") || !hash.equals(mine)) { out.writeByte(FILES); out.writeUTF(refusalKey(mine, hash, packKey())); out.flush(); ModDev.ev("lan", "refused files " + hash); return false; }   // p3-join: the pack key after FILES; older guests read only the byte
             boolean back = (s instanceof ModNet.Link ? rejoinId.length() > 0 && rejoinId.equals(netJoinId) : addr.equals(rejoinAddr)) && System.currentTimeMillis() < rejoinUntil;   // the same phone reconnecting
             String who = ModLanUi.label(ModLanUi.safeNick(nick), ModLanUi.safeCountry(ctry));
             if (!back && !autoAccept && !askAccept(who, gen)) { out.writeByte(DECLINED); out.flush(); ModDev.ev("lan", "declined " + addr); return false; }

@@ -23,7 +23,8 @@ final class ModPerf {
 
     private static final int[] hist = new int[MAX_MS + 1];
     private static int frames, stalls, slow, maxDt, glErrors, gaps;
-    private static long flightMs, peakHeap, peakNative, lastSample, onCheckAt, dropBase, softBase;
+    private static long flightMs, peakHeap, peakNative, lastSample, dropBase, softBase;
+    private static volatile long onCheckAt;
     private static boolean on;
 
     static boolean on() {
@@ -50,6 +51,14 @@ final class ModPerf {
         }
         if (ModDev.testFlag("corsair_perf_radar")) v |= 1;
         if (ModDev.testFlag("corsair_perf_index")) v |= 2;
+        setSwitches(v);
+    }
+
+    static void setSwitches(int v) {
+        int old = (ModFx.PERF_RADAR_BUFFER ? 1 : 0) | (ModFx.PERF_FRAME_INDEX ? 2 : 0);
+        if (old == v) return;
+        if (frames > 0 && on) report("before switch");
+        else reset();
         ModFx.PERF_RADAR_BUFFER = (v & 1) != 0;
         ModFx.PERF_FRAME_INDEX = (v & 2) != 0;
     }
@@ -61,7 +70,7 @@ final class ModPerf {
             v = (ModQol.prefs().getInt(SWITCH_PREF, 0) + 1) & 3;
             ModQol.prefs().edit().putInt(SWITCH_PREF, v).apply();
         } catch (Throwable t) { /* no prefs */ }
-        applySwitches();
+        // Apply on the game thread so the previous window is closed under its own labels.
         onCheckAt = 0;
         return SWITCH_NAME[v];
     }
