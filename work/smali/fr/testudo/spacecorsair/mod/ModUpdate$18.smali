@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 642
+    .line 745
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;->val$c:Landroid/content/Context;
 
     iput-boolean p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;->val$safe:Z
@@ -51,7 +51,7 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 644
+    .line 747
     :try_start_1
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$18;->val$c:Landroid/content/Context;
 
@@ -65,7 +65,7 @@
     const/4 v0, 0x1
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->restartNeeded:Z
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1202(Z)Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1302(Z)Z
 
     const-string v0, "Restart the game to apply it."
 
@@ -74,19 +74,19 @@
     move-result-object v0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$802(Ljava/lang/String;)Ljava/lang/String;
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_17} :catch_1d
 
-    .line 645
+    .line 748
     :goto_17
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$900()V
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1000()V
 
-    .line 646
+    .line 749
     return-void
 
-    .line 644
+    .line 747
     :cond_1b
     const/4 v0, 0x0
 
@@ -100,7 +100,7 @@
     move-result-object v0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$802(Ljava/lang/String;)Ljava/lang/String;
 
     goto :goto_17
 .end method

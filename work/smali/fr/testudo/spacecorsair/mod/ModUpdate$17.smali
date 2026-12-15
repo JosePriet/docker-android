@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 635
+    .line 738
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$17;->val$c:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 4
 
     .prologue
-    .line 637
+    .line 740
     :try_start_0
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$17;->val$c:Landroid/content/Context;
 
@@ -63,27 +63,27 @@
 
     :goto_e
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$802(Ljava/lang/String;)Ljava/lang/String;
 
     if-eqz v1, :cond_17
 
     const/4 v0, 0x1
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->restartNeeded:Z
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1202(Z)Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1302(Z)Z
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_17} :catch_22
 
-    .line 638
+    .line 741
     :cond_17
     :goto_17
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$900()V
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1000()V
 
-    .line 639
+    .line 742
     return-void
 
-    .line 637
+    .line 740
     :cond_1b
     :try_start_1b
     const-string v0, "Nothing to undo."
@@ -104,7 +104,7 @@
     move-result-object v0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$802(Ljava/lang/String;)Ljava/lang/String;
 
     goto :goto_17
 .end method

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 628
+    .line 729
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -45,16 +45,19 @@
     .end annotation
 
     .prologue
-    .line 628
+    .line 729
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$14;->val$c:Landroid/content/Context;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$14;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
+    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$14;->val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->runGame(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
+    const/4 v2, 0x1
+
+    # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->execute(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;Z)V
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$300(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;Z)V
 
     return-void
 .end method

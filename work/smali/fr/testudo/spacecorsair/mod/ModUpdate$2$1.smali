@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 300
+    .line 384
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -37,7 +37,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -45,36 +45,21 @@
     .end annotation
 
     .prologue
-    .line 300
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
-
-    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$game:Z
-
-    if-eqz v0, :cond_12
-
+    .line 384
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$c:Landroid/content/Context;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
+    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->runGame(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
 
-    :goto_11
+    iget-boolean v2, v2, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$game:Z
+
+    # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->execute(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;Z)V
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$300(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;Z)V
+
     return-void
-
-    :cond_12
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$c:Landroid/content/Context;
-
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$2;
-
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$2;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
-
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->runContent(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
-
-    goto :goto_11
 .end method

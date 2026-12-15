@@ -176,7 +176,7 @@ public final class ModUpdate {
     }
 
     // ------------------------------------------------------------------ state
-    private static volatile Manifest last;
+    private static volatile Plan last;
     private static volatile String status = "";
     private static volatile boolean busy;
     private static volatile boolean restartNeeded;
@@ -201,28 +201,114 @@ public final class ModUpdate {
         return t != null && t.length() > 0 ? (t.endsWith("/") ? t : t + "/") : BASE;
     }
 
-    /** Packs the manifest wants for this build that are not installed in that order yet. */
-    static List<Pack> missing(Context c, Manifest m) {
-        List<Pack> want = chainFor(m, myBuild(c));
-        List<String[]> have = ModContent.installedChain(c);
-        List<Pack> out = new ArrayList<Pack>();
-        boolean same = want.size() == have.size();
-        for (int i = 0; same && i < want.size(); i++) same = want.get(i).id.equals(have.get(i)[0]) && want.get(i).sha.equals(have.get(i)[1]);
-        for (Pack p : want) {
-            File f = ModContent.packFile(c, p.id);
-            if (!f.isFile() || f.length() != p.size) out.add(p);
-        }
-        if (out.isEmpty() && !same) out.add(null);   // only the order / revoked list changed: rewrite the chain
-        return out;
+    // All hashing runs on update-check/update-job, never in a UI callback. Publish the complete snapshot at once.
+    static final long MARGIN = 20L << 20;
+
+    static boolean complete(File f, long size, String sha) throws Exception {
+        return f.isFile() && f.length() == size && sha.equals(ModContent.sha256(f));
     }
 
-    static boolean gameUpdate(Context c, Manifest m) { return m != null && m.apkBuild > myBuild(c) && m.apkUrl.length() > 0; }
+    static long remaining(File f, long size, String sha) throws Exception {
+        if (size <= 0 || size > Integer.MAX_VALUE) throw new IOException("Invalid update size");
+        if (complete(f, size, sha)) return 0;
+        return partialRemaining(f, size, sha);
+    }
 
-    static boolean anything(Context c, Manifest m) { return m != null && (gameUpdate(c, m) || !missing(c, m).isEmpty()); }
+    // The patch and APK filenames are reused by later builds. Never resume another target's bytes.
+    static File partial(File dest, String sha) {
+        String name = dest.getName();
+        String suffix = (name.equals("new.apk") || name.equals("update.scp")) && sha.matches("[a-f0-9]+") ? "." + sha : "";
+        return new File(dest.getPath() + suffix + ".part");
+    }
+
+    static long partialRemaining(File f, long size, String sha) throws Exception {
+        File part = partial(f, sha);
+        long have = part.isFile() ? part.length() : 0;
+        return have < size ? size - have : complete(part, size, sha) ? 0 : size;
+    }
+
+    static final class Packs {
+        final List<Pack> want, missing = new ArrayList<Pack>();
+        boolean changed;
+        long bytes, space;
+        Packs(File root, Manifest m, int build, java.util.Map<Pack, Long> checked) throws Exception {
+            want = chainFor(m, build);
+            List<String[]> have = ModContent.readChain(new File(root, "active.txt"));
+            changed = want.size() != have.size();
+            int i = 0;
+            for (Pack p : want) {
+                if (!changed && (!p.id.equals(have.get(i)[0]) || !p.sha.equals(have.get(i)[1]))) changed = true;
+                i++;
+                Long left = checked.get(p);
+                if (left == null) {
+                    File f = new File(new File(root, "packs"), p.id + ".zip");
+                    if (p.size <= 0 || p.size > Integer.MAX_VALUE) throw new IOException("Invalid pack size");
+                    left = complete(f, p.size, p.sha) ? -1L : partialRemaining(f, p.size, p.sha);
+                    checked.put(p, left);
+                }
+                if (left < 0) continue;
+                changed = true;
+                missing.add(p);
+                bytes += left;
+                space += left + p.size;   // retain the full rollback allowance even on a partial transfer
+            }
+            if (changed) space += MARGIN;
+        }
+    }
+
+    static Patch patchFor(Manifest m, String hash) {
+        Patch best = null;
+        for (Patch p : m.patches)
+            if (p.from.equals(hash) && p.size > 0 && (best == null || p.size < best.size)) best = p;
+        return best;
+    }
+
+    static final class Plan {
+        final Manifest manifest;
+        final Packs content, afterInstall;
+        final File installed, apk, delta;
+        final boolean game, browser;
+        final Patch patch;
+        final long bytes, space;
+        Plan(File root, File current, int build, Manifest m, boolean browserOnly) throws Exception {
+            manifest = m;
+            installed = current;
+            File d = new File(root, "apk");
+            apk = new File(d, "new.apk");
+            delta = new File(d, "update.scp");
+            game = m.apkBuild > build && !m.apkUrl.isEmpty();
+            browser = game && browserOnly;
+            java.util.Map<Pack, Long> checked = new java.util.HashMap<Pack, Long>();
+            content = new Packs(root, m, build, checked);
+            afterInstall = game ? new Packs(root, m, m.apkBuild, checked) : content;
+            if (!game) { patch = null; bytes = space = 0; return; }
+            if (m.apkSize <= 0 || m.apkSize > Integer.MAX_VALUE) throw new IOException("Invalid APK size");
+            boolean ready = !browser && remaining(apk, m.apkSize, m.apkSha) == 0;
+            patch = ready || browser ? null : patchFor(m, ModContent.sha256(current));
+            bytes = browser ? m.apkSize : ready ? 0 : patch == null ? partialRemaining(apk, m.apkSize, m.apkSha)
+                : remaining(delta, patch.size, patch.sha);
+            // Patch is removed before installer staging. A completed APK needs only the installer copy.
+            space = MARGIN + m.apkSize + (patch == null ? bytes : Math.max(m.apkSize, bytes));
+        }
+        boolean available() { return game || content.changed; }
+    }
+
+    private static Plan plan(Context c, Manifest m) throws Exception {
+        return new Plan(ModContent.dir(c), new File(c.getPackageCodePath()), myBuild(c), m, Build.VERSION.SDK_INT < 21);
+    }
+
+    static String quote(long bytes, long space) {
+        return tr("Download") + " " + mb(bytes) + " · " + tr("Free space required") + " " + mb(space);
+    }
 
     // ------------------------------------------------------------------ check
     /** Fetches and verifies the manifest (background thread). Returns null and sets status on failure. */
-    static Manifest fetch(Context c) {
+    private static final Object checkLock = new Object();
+    static Plan fetch(Context c) {
+        synchronized (checkLock) { return fetchLocked(c); }
+    }
+
+    private static Plan fetchLocked(Context c) {
         try {
             byte[] text = get(base() + "manifest.txt", 1 << 20);
             byte[] sig = get(base() + "manifest.sig", 4096);
@@ -232,10 +318,10 @@ public final class ModUpdate {
             int seen = prefs(c).getInt("seq", -1);
             if (m.seq < seen) { status = tr("No new updates."); return last; }   // an older (cached) list: keep what we had
             prefs(c).edit().putInt("seq", m.seq).putLong("checked", System.currentTimeMillis()).commit();
-            last = m;
-            status = anything(c, m) ? tr("Updates are available.") : tr("Your game is up to date.");
+            last = plan(c, m);
+            status = last.available() ? tr("Updates are available.") : tr("Your game is up to date.");
             ModDev.ev("update", "manifest seq " + m.seq + " apk " + m.apkVersion + "/" + m.apkBuild + " packs " + m.packs.size());
-            return m;
+            return last;
         } catch (Throwable t) {
             status = tr("Update check failed: no connection.");
             ModDev.ev("update", "check failed " + t);
@@ -258,8 +344,8 @@ public final class ModUpdate {
             if (!online(app)) return;
             new Thread(new Runnable() {
                 public void run() {
-                    final Manifest m = fetch(app);
-                    if (anything(app, m)) post(new Runnable() { public void run() { refreshLabel(); prompt(m); } });
+                    final Plan m = fetch(app);
+                    if (m != null && m.available()) post(new Runnable() { public void run() { refreshLabel(); prompt(m); } });
                 }
             }, "update-check").start();
         } catch (Throwable t) { /* never block a screen */ }
@@ -270,34 +356,32 @@ public final class ModUpdate {
 
     static void front(Activity a) { if (a != null) front = new java.lang.ref.WeakReference<Activity>(a); }
 
-    /** Boot prompt: "Download update" starts the download (game update first: a new build carries all content). */
-    private static void prompt(final Manifest m) {
+    /** Boot prompt: the installer runs first. Packs for its build are a separate download after restart. */
+    private static void prompt(final Plan plan) {
+        final Manifest m = plan.manifest;
         final Activity a = front != null ? front.get() : null;
         if (a == null || a.isFinishing() || busy || restartNeeded) { toast(tr("A game update is ready. Open the menu, then Updates.")); return; }
         try {
             final Context c = a.getApplicationContext();
-            final boolean game = gameUpdate(c, m);
-            long sz = 0;
+            final boolean game = plan.game;
             StringBuilder s = new StringBuilder();
             boolean es = ModLang.spanish();
             if (game) {
-                sz = m.apkSize;
-                for (Patch p : m.patches) sz = Math.min(sz, p.size);
                 s.append(tr("New game version")).append(": ").append(m.apkVersion);
             } else {
-                for (Pack p : missing(c, m)) {
-                    if (p == null) continue;
-                    sz += p.size;
+                for (Pack p : plan.content.missing) {
                     String n = es && p.es.length() > 0 ? p.es : p.en;
                     s.append(s.length() > 0 ? "\n" : "").append("• ").append(n.length() > 0 ? n : p.id);
                 }
             }
-            s.append("\n\n").append(tr("Size")).append(": ").append(sz > 0 && sz < m.apkSize ? "~" : "").append(mb(sz));
+            s.append("\n\n").append(game ? quote(plan.bytes, plan.space) : quote(plan.content.bytes, plan.content.space));
+            if (game && !plan.afterInstall.missing.isEmpty()) s.append("\n").append(tr("Content after installation")).append("\n")
+                .append(quote(plan.afterInstall.bytes, plan.afterInstall.space));
             new AlertDialog.Builder(a).setTitle(tr("Update available")).setMessage(s.toString())
                 .setPositiveButton(tr("Download update"), new android.content.DialogInterface.OnClickListener() {
                     public void onClick(android.content.DialogInterface d, int w) {
                         show(a);
-                        work(a, new Job() { public void run() throws Exception { if (game) runGame(c, m); else runContent(c, m); } });
+                        work(a, new Job() { public void run() throws Exception { execute(c, plan, game); } });
                     }
                 })
                 .setNegativeButton(tr("Later"), null).show();
@@ -334,6 +418,7 @@ public final class ModUpdate {
             c.setConnectTimeout(15000);
             c.setReadTimeout(30000);
             c.setRequestProperty("User-Agent", "SpaceCorsairMod");
+            c.setRequestProperty("Accept-Encoding", "identity");
             c.setUseCaches(false);
             if (from > 0) c.setRequestProperty("Range", "bytes=" + from + "-");
             int code = c.getResponseCode();
@@ -354,10 +439,12 @@ public final class ModUpdate {
 
     /** Downloads to dest via dest.part, resuming after a dropped connection (up to 6 tries), then checks size and sha-256. */
     static void download(String url, File dest, long size, String sha, Progress p) throws Exception {
+        if (complete(dest, size, sha)) return;
         for (int attempt = 1; ; attempt++) {
             try { download1(url, dest, size, sha, p); return; }
             catch (IOException e) {
-                File part = new File(dest.getPath() + ".part");
+                File part = partial(dest, sha);
+                if ("resume unavailable".equals(e.getMessage())) throw new IOException(tr("Download size changed. Check the new size and try again."));
                 boolean resumable = part.isFile() && part.length() > 0 && part.length() < size;
                 ModDev.ev("update", "download try " + attempt + " stopped at " + part.length() + ": " + e);
                 if (e.getMessage() != null && e.getMessage().startsWith("download damaged")) {   // the bad file is deleted: a new tap starts over
@@ -370,12 +457,20 @@ public final class ModUpdate {
     }
 
     private static void download1(String url, File dest, long size, String sha, Progress p) throws Exception {
-        File part = new File(dest.getPath() + ".part");
+        File part = partial(dest, sha);
         long have = part.isFile() ? part.length() : 0;
+        if (have == size && complete(part, size, sha)) {
+            if (!part.renameTo(dest)) throw new IOException("could not save the download");
+            return;
+        }
         if (have >= size) { part.delete(); have = 0; }
         HttpURLConnection c = open(url, have);
         boolean append = c.getResponseCode() == 206 && have > 0;
-        if (!append) have = 0;
+        if (have > 0 && (!append || !("bytes " + have + "-" + (size - 1) + "/" + size).equals(c.getHeaderField("Content-Range")))) {
+            c.disconnect();
+            part.delete();   // don't silently charge for a full transfer when the server refused a resume
+            throw new IOException("resume unavailable");
+        }
         InputStream in = c.getInputStream();
         OutputStream o = new FileOutputStream(part, append);
         try {
@@ -389,28 +484,37 @@ public final class ModUpdate {
         } finally { o.close(); in.close(); c.disconnect(); }
         if (part.length() != size) throw new IOException("download incomplete");
         if (!ModContent.sha256(part).equals(sha)) { part.delete(); throw new IOException("download damaged (checksum)"); }
-        dest.delete();
         if (!part.renameTo(dest)) throw new IOException("could not save the download");
     }
 
-    private static boolean enoughSpace(File d, long need) {
-        try { return d.getUsableSpace() > need + (20L << 20); } catch (Throwable t) { return true; }
+    // Check again before a transfer and after interruptions. Never exceed the player's quote silently.
+    private static void execute(Context c, Plan shown, boolean game) throws Exception {
+        if (shown != last) throw new IOException(tr("Download size changed. Check the new size and try again."));
+        Plan now = plan(c, shown.manifest);
+        last = now;
+        if (game ? now.bytes > shown.bytes || now.space > shown.space
+                 : now.content.bytes > shown.content.bytes || now.content.space > shown.content.space)
+            throw new IOException(tr("Download size changed. Check the new size and try again."));
+        if (ModContent.dir(c).getUsableSpace() < (game ? now.space : now.content.space))
+            throw new IOException(tr("Not enough free space on the phone."));
+        try {
+            if (game) runGame(c, now);
+            else if (now.content.changed) runContent(c, now.content, myBuild(c));
+            else status = tr("Content verified.");
+        } finally {
+            if (last == now) last = plan(c, now.manifest);
+        }
     }
 
-    /** Downloads every missing pack, validates each, then writes the new chain (applied at the next start). */
-    static void runContent(final Context c, Manifest m) throws Exception {
-        List<Pack> want = chainFor(m, myBuild(c));
-        long need = 0;
-        for (Pack p : missing(c, m)) if (p != null) need += p.size * 2;
-        if (!enoughSpace(ModContent.dir(c), need)) throw new IOException(tr("Not enough free space on the phone."));
+    static void runContent(final Context c, Packs packs, int build) throws Exception {
         List<String[]> chain = new ArrayList<String[]>();
-        for (final Pack p : want) {
+        for (final Pack p : packs.want) {
             File f = ModContent.packFile(c, p.id);
-            if (!f.isFile() || f.length() != p.size || !ModContent.sha256(f).equals(p.sha)) {
+            if (packs.missing.contains(p))
                 download(p.url, f, p.size, p.sha, new Progress() { public void at(long d, long t) { setStatus(tr("Downloading content") + " " + p.id + ": " + mb(d) + " / " + mb(t)); } });
-            }
-            String bad = ModContent.validate(f, p.id, myBuild(c), ModContent.API);
-            if (bad != null) { f.delete(); throw new IOException(tr("Update refused") + " (" + p.id + "): " + bad); }
+            if (!complete(f, p.size, p.sha)) throw new IOException(tr("Update refused") + " " + p.id);
+            String bad = ModContent.validate(f, p.id, build, ModContent.API);
+            if (bad != null) throw new IOException(tr("Update refused") + " (" + p.id + "): " + bad);
             chain.add(new String[] {p.id, p.sha});
         }
         ModContent.setChain(c, chain);
@@ -419,25 +523,20 @@ public final class ModUpdate {
         ModDev.ev("update", "chain set " + ModContent.keyOf(chain));
     }
 
-    /** Game-code update: delta patch when one matches the installed APK, else the full APK; then the installer. */
-    static void runGame(final Context c, final Manifest m) throws Exception {
-        File d = new File(ModContent.dir(c), "apk");
+    static void runGame(final Context c, final Plan plan) throws Exception {
+        Manifest m = plan.manifest;
+        if (plan.browser) { openLink(c, m.apkUrl); return; }
+        File apk = plan.apk, d = apk.getParentFile();
         d.mkdirs();
-        File apk = new File(d, "new.apk");
-        ModContent.writeText(new File(d, "build.txt"), m.apkBuild + "\n");   // phase 2: ModContent.prune deletes apk/ once this build runs
-        File installed = new File(c.getPackageCodePath());
-        setStatus(tr("Checking the installed game..."));
-        String mine = ModContent.sha256(installed);
-        Patch use = null;
-        for (Patch p : m.patches) if (p.from.equals(mine)) use = p;
-        if (!enoughSpace(d, m.apkSize + (use != null ? use.size : 0))) throw new IOException(tr("Not enough free space on the phone."));
-        if (!(apk.isFile() && apk.length() == m.apkSize && ModContent.sha256(apk).equals(m.apkSha))) {
+        ModContent.writeText(new File(d, "build.txt"), m.apkBuild + "\n");
+        Patch use = plan.patch;
+        if (!complete(apk, m.apkSize, m.apkSha)) {
             if (use != null) {
-                File pf = new File(d, "update.scp");
+                File pf = plan.delta;
                 download(use.url, pf, use.size, use.sha, new Progress() { public void at(long x, long t) { setStatus(tr("Downloading game update") + ": " + mb(x) + " / " + mb(t)); } });
                 setStatus(tr("Building the new game version..."));
                 InputStream in = new FileInputStream(pf);
-                try { applyPatch(installed, in, apk); } finally { in.close(); pf.delete(); }
+                try { applyPatch(plan.installed, in, apk); } finally { in.close(); pf.delete(); }
             } else {
                 download(m.apkUrl, apk, m.apkSize, m.apkSha, new Progress() { public void at(long x, long t) { setStatus(tr("Downloading the full game") + ": " + mb(x) + " / " + mb(t)); } });
             }
@@ -536,7 +635,7 @@ public final class ModUpdate {
             TextView t = menuLabel;
             if (t == null) return;
             Context c = t.getContext();
-            boolean dot = restartNeeded || anything(c, last);
+            boolean dot = restartNeeded || (last != null && last.available());
             t.setText(tr("Updates") + (dot ? " •" : ""));
         } catch (Throwable x) { /* ignore */ }
     }
@@ -595,7 +694,8 @@ public final class ModUpdate {
     private static void fill(final Activity a, LinearLayout box, AlertDialog dlg) {
         box.removeAllViews();
         final Context c = a.getApplicationContext();
-        final Manifest m = last;
+        final Plan plan = last;
+        final Manifest m = plan == null ? null : plan.manifest;
         StringBuilder s = new StringBuilder();
         s.append(tr("Game version")).append(": ").append(myVersion(c)).append('\n');
         s.append(tr("Content")).append(": ").append(ModContent.label(c)).append('\n');
@@ -609,25 +709,28 @@ public final class ModUpdate {
                 String n = es && p.es.length() > 0 ? p.es : p.en;
                 if (n.length() > 0) s.append("\n• ").append(p.id).append(": ").append(n);
             }
-            if (gameUpdate(c, m)) s.append("\n• ").append(tr("New game version")).append(": ").append(m.apkVersion);
+            if (plan.game) {
+                s.append("\n• ").append(tr("New game version")).append(": ").append(m.apkVersion).append("\n").append(quote(plan.bytes, plan.space));
+                if (!plan.afterInstall.missing.isEmpty()) s.append("\n").append(tr("Content after installation")).append("\n")
+                    .append(quote(plan.afterInstall.bytes, plan.afterInstall.space));
+            }
+            if (plan.content.changed) s.append("\n").append(tr("Content")).append("\n").append(quote(plan.content.bytes, plan.content.space));
         }
         box.addView(text(a, s.toString()));
         if (busy) { box.addView(text(a, tr("Working..."))); return; }
         if (restartNeeded) box.addView(button(a, tr("Restart the game now"), new View.OnClickListener() { public void onClick(View v) { restart(a); } }));
-        if (m != null && !restartNeeded && !missing(c, m).isEmpty()) {
-            long sz = 0;
-            for (Pack p : missing(c, m)) if (p != null) sz += p.size;
-            box.addView(button(a, tr("Download content") + (sz > 0 ? " (" + mb(sz) + ")" : ""), new View.OnClickListener() {
-                public void onClick(View v) { work(a, new Job() { public void run() throws Exception { runContent(c, m); } }); }
+        if (plan != null && !restartNeeded && plan.content.changed) {
+            box.addView(button(a, tr("Download content") + " (" + mb(plan.content.bytes) + ")", new View.OnClickListener() {
+                public void onClick(View v) { work(a, new Job() { public void run() throws Exception { execute(c, plan, false); } }); }
             }));
         }
-        if (m != null && gameUpdate(c, m)) {
-            long sz = m.apkSize;
-            for (Patch p : m.patches) sz = Math.min(sz, p.size);   // the patch fits only if it matches; the size shown is the best case
-            box.addView(button(a, tr("Update the game") + " (" + (sz < m.apkSize ? "~" : "") + mb(sz) + ")", new View.OnClickListener() {
-                public void onClick(View v) { work(a, new Job() { public void run() throws Exception { runGame(c, m); } }); }
+        if (plan != null && plan.game) {
+            box.addView(button(a, tr("Update the game") + " (" + mb(plan.bytes) + ")", new View.OnClickListener() {
+                public void onClick(View v) { work(a, new Job() { public void run() throws Exception { execute(c, plan, true); } }); }
             }));
-            box.addView(button(a, tr("Download the full game in the browser"), new View.OnClickListener() { public void onClick(View v) { openLink(c, m.apkUrl); } }));
+            if (!plan.browser) box.addView(button(a, tr("Download the full game in the browser") + "\n" + quote(m.apkSize, 2 * m.apkSize + MARGIN), new View.OnClickListener() {
+                public void onClick(View v) { openLink(c, m.apkUrl); }
+            }));
         }
         box.addView(button(a, tr("Check now"), new View.OnClickListener() {
             public void onClick(View v) { work(a, new Job() { public void run() { fetch(c); } }); }
@@ -644,6 +747,9 @@ public final class ModUpdate {
                 try { ModContent.setSafeMode(c, !safe); restartNeeded = true; status = tr("Restart the game to apply it."); } catch (Throwable t) { status = String.valueOf(t); }
                 refreshPanel();
             }
+        }));
+        if (plan != null && !restartNeeded) box.addView(button(a, tr("Repair content"), new View.OnClickListener() {
+            public void onClick(View v) { work(a, new Job() { public void run() throws Exception { execute(c, plan, false); } }); }
         }));
     }
 
@@ -693,7 +799,7 @@ public final class ModUpdate {
     // ------------------------------------------------------------------ small helpers
     static String tr(String s) { try { return ModLang.tr(s); } catch (Throwable t) { return s; } }
 
-    static String mb(long b) { return String.format(java.util.Locale.US, "%.1f MB", b / 1048576.0); }
+    static String mb(long b) { return String.format(java.util.Locale.US, "%.2f MB", Math.ceil(b / 10000.0) / 100.0); }
 
     static long parseLong(String s) { try { return Long.parseLong(s.trim()); } catch (Throwable t) { return -1; } }
 
