@@ -94,5 +94,6 @@ public class VFx1 {
 
         System.out.println(bad == 0 ? "VFX1 VALUES-OK" : "VFX1 FAILED " + bad);
         if (bad != 0) throw new AssertionError(bad);
+        if (bad != 0) System.exit(1);
     }
 }

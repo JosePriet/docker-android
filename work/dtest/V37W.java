@@ -23,4 +23,5 @@ eq("piece beside the line",(Float)sh.invoke(null,0f,0f,1000f,0f,500f,150f,100f),
 eq("piece behind the target",(Float)sh.invoke(null,0f,0f,1000f,0f,1300f,0f,100f),-1,0);
 eq("piece behind the shooter",(Float)sh.invoke(null,0f,0f,1000f,0f,-300f,0f,100f),-1,0);
 eq("shooter inside a piece",(Float)sh.invoke(null,0f,0f,1000f,0f,30f,0f,100f),0,0);
-System.out.println(bad==0?"V37W VALUES-OK":"V37W FAILED "+bad);}}
+System.out.println(bad==0?"V37W VALUES-OK":"V37W FAILED "+bad);
+if (bad != 0) System.exit(1);}}

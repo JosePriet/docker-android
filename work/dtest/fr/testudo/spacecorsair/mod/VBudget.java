@@ -96,5 +96,6 @@ public class VBudget {
         arrivals();
         System.out.println(bad == 0 ? "VBUD VALUES-OK" : "VBUD FAILED " + bad);
         if (bad != 0) throw new AssertionError(bad);
+        if (bad != 0) System.exit(1);
     }
 }
