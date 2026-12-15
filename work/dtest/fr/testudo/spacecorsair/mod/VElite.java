@@ -33,5 +33,6 @@ public class VElite {
         is("pin stronger kept", near(ModElite.slow(0.2f, 1000, 0.7f), 0.2f));
         is("tether stronger than weak", near(ModElite.slow(0.9f, 1000, 0.7f), 0.7f));
         System.out.println(bad == 0 ? "VELITE VALUES-OK" : "VELITE FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

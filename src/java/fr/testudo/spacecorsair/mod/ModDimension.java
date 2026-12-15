@@ -133,8 +133,8 @@ public final class ModDimension {
     private static long guestHitAt = Long.MIN_VALUE / 4;
     private static long guestSendAt, stateSendAt;
     private static boolean stateSent;
-    static volatile int inHits = -1;
-    private static int seenHits = -1;
+    private static long link = -1;
+    private static int inHits, seenHits;
 
     private static St st(Element e, boolean npc) {
         synchronized (state) { return st0(e, npc); }
@@ -213,7 +213,7 @@ public final class ModDimension {
             if (s != null && s != target && ship) {
                 if (ModLan.isProxy(s)) {
                     if (shifted(s)) out *= 1f + dmg();
-                    if (clock - guestHitAt >= HIT_GAP_MS) { guestHits++; guestHitAt = clock; }   // host: the guest's own energy, sent back to it
+                    guestHit();   // host: the guest's own energy, sent back to it
                 } else if (isKre(s)) {
                     St ss = st(s, !(s instanceof PlayerShip));
                     ss.last = clock;
@@ -348,14 +348,33 @@ public final class ModDimension {
         }
     }
 
-    /** ModLan reader: host receives the guest's shift, the guest receives its landed-hit total. */
-    static void lanIn(boolean host, boolean on, int v) {
-        if (host) { guestShift = on; guestAt = System.currentTimeMillis(); }
-        else inHits = v;
+    private static synchronized void guestHit() {
+        if (link >= 0 && clock - guestHitAt >= HIT_GAP_MS) { guestHits++; guestHitAt = clock; }
     }
 
-    static void lanReset() {
-        guestShift = false; guestHits = 0; guestHitsSent = 0; inHits = -1; seenHits = -1; stateSent = false;
+    /** MSG_DIM is reliable and ordered. Apply a restart here, even if the next total arrives before the game tick. */
+    static synchronized void lanIn(long gen, boolean host, boolean on, int v) {
+        if (gen != link || link < 0) return;
+        if (host) { guestShift = on; guestAt = System.currentTimeMillis(); }
+        else if (v >= 0) {
+            if (v < inHits) seenHits = 0;
+            inHits = v;
+        }
+    }
+
+    static synchronized void lanReset(long gen) {
+        link = gen;
+        guestShift = stateSent = false;
+        guestAt = guestSendAt = stateSendAt = 0;
+        guestHitAt = Long.MIN_VALUE / 4;
+        guestHits = inHits = seenHits = 0;
+        guestHitsSent = -1;   // send an explicit zero before any positive total, even after a reset between ticks
+    }
+
+    static synchronized void creditHits(St s) {
+        int delta = inHits - seenHits;
+        seenHits = inHits;
+        if (delta > 0 && s != null) { s.hits += delta; s.hitsLog += delta; s.last = clock; }
     }
 
     // ------------------------------------------------------------------ per frame
@@ -469,8 +488,8 @@ public final class ModDimension {
     }
 
     /** Co-op bookkeeping each frame: the guest reports its shift and gains energy from the hits the host says it landed. */
-    private static void lan(PlayerShip ps) {
-        if (!ModLan.connected) { if (seenHits >= 0 || guestHits > 0 || guestShift) lanReset(); return; }
+    private static synchronized void lan(PlayerShip ps) {
+        if (!ModLan.connected || link < 0) return;
         long now = System.currentTimeMillis();
         if (ModLan.role == ModLan.GUEST) {
             St s = ps == null ? null : state.get(ps);
@@ -480,14 +499,13 @@ public final class ModDimension {
                 stateSent = on;
                 ModLan.sendDim(1, on, 0);
             }
-            int in = inHits;
-            if (in >= 0) {
-                if (seenHits < 0 || in < seenHits) seenHits = in;   // first value, or the host started over
-                int d = in - seenHits;
-                seenHits = in;
-                if (d > 0 && s != null) { s.hits += d; s.hitsLog += d; s.last = clock; }
-            }
+            creditHits(s);
         } else if (ModLan.role == ModLan.HOST && guestHits != guestHitsSent && now - guestSendAt >= 200) {
+            if (guestHitsSent < 0) {
+                ModLan.sendDim(2, false, 0);
+                guestHitsSent = 0;
+                if (guestHits == 0) return;
+            }
             guestSendAt = now;
             guestHitsSent = guestHits;
             ModLan.sendDim(2, false, guestHits);
