@@ -9,6 +9,10 @@ if [[ ${1:-} == --markers ]]; then
         V{34,35,37W,44S,49,60U,SCAR,KRET,ELITE,RESO,DRONE,IRON,VENT,FX1,FX2,PARTS,BUD,DIM,REAV,HELI,CCEF}' VALUES-OK'; do
         grep -Eq "^$marker( |$)" "$log" || { echo "missing $marker" >&2; exit 1; }
     done
+    grep -Eq '^HULL-ASSETS OK: [1-9][0-9]* images with layers$' "$log" || {
+        echo "missing HULL-ASSETS OK" >&2
+        exit 1
+    }
     exit 0
 fi
 V=${1:-33}
