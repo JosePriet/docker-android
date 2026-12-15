@@ -213,6 +213,11 @@ public class V49 {
         is("flags: 249 sorted codes", ModFlagData.CODES.length == 249 && ModLanUi.flagIndex("PAN") > ModLanUi.flagIndex("ESP") && ModFlagData.EN.length == 249 && ModFlagData.ES.length == 249);
         is("clean: control characters and length", ModLan.clean("a\nb\u0007cdef", 4).equals("abcd"));
         netTests();
+        // review p2-teach: the automatic-ability names come from the hull info's bold lead words
+        is("teach: names from hull info", ModTeach.names("x<br><b>Blood drain</b> (Reaver passive): a<br><b>Feather drones</b> (Mantis): b").equals("Blood drain, Feather drones"));
+        is("teach: none -> empty", ModTeach.names("").equals("") && ModTeach.names(null).equals("") && ModTeach.names("<b>open").equals(""));
+        is("teach: duplicates and long runs dropped", ModTeach.names("<b>A</b><b>A</b><b>" + new String(new char[50]).replace('\0', 'q') + "</b>").equals("A"));
+        is("teach: the line carries the names", ModTeach.line("Blood drain").contains("Blood drain"));
         System.out.println(bad == 0 ? "V49 VALUES-OK" : "V49 VALUES-FAIL " + bad);
         System.exit(0);
     }
