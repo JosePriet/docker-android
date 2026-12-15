@@ -69,6 +69,7 @@ public final class ModAegisDrones {
                         w.drones.add(e);
                         shotOf.put(e, batteryShot * RAIL_SHARE);
                     }
+                    ModParts.launch(g);   // FX item 4: bay doors open (no launch animation)
                 }
             } else w.next = respawnMs();
             for (int i = 0; i < w.drones.size(); i++) {

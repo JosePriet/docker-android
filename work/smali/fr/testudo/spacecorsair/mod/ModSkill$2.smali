@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 817
+    .line 818
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$2;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$2;->val$bt:Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;
@@ -57,7 +57,7 @@
 
     const/4 v0, 0x0
 
-    .line 819
+    .line 820
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$2;->val$act:Landroid/app/Activity;
 
     invoke-virtual {v2}, Landroid/app/Activity;->isFinishing()Z
@@ -86,12 +86,12 @@
 
     if-eq v2, v3, :cond_1d
 
-    .line 828
+    .line 829
     :cond_1c
     :goto_1c
     return-void
 
-    .line 821
+    .line 822
     :cond_1d
     :try_start_1d
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModSkill;->show:Z
@@ -120,7 +120,7 @@
 
     move v2, v1
 
-    .line 822
+    .line 823
     :goto_35
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSkill$2;->val$bt:Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;
 
@@ -140,7 +140,7 @@
     :goto_43
     invoke-virtual {v1, v0}, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->setVisibility(I)V
 
-    .line 823
+    .line 824
     :cond_46
     if-eqz v2, :cond_55
 
@@ -158,7 +158,7 @@
     :try_end_55
     .catch Ljava/lang/Throwable; {:try_start_1d .. :try_end_55} :catch_64
 
-    .line 827
+    .line 828
     :cond_55
     :goto_55
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$2;->val$h:Landroid/os/Handler;
@@ -172,13 +172,13 @@
     :cond_5d
     move v2, v0
 
-    .line 821
+    .line 822
     goto :goto_35
 
     :cond_5f
     move v1, v0
 
-    .line 822
+    .line 823
     goto :goto_3d
 
     :cond_61
@@ -186,7 +186,7 @@
 
     goto :goto_43
 
-    .line 824
+    .line 825
     :catch_64
     move-exception v0
 
