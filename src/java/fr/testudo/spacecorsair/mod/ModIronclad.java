@@ -463,10 +463,11 @@ public final class ModIronclad {
             if (pr < 0) return null;
             fr.testudo.spacecorsair.business.player.Inventory inv = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory;
             if (inv.getCredit() < pr) return ModLang.tr("Not enough credits for the armour repair.");
-            inv.removeCredit(pr);
+            if (ModPrologue.active || !ModJournal.current().repair(curKey, pr)) return null;
             float was = P.frac;
             P.frac = 1f; P.bands = 0; P.pending.set(0);
-            save(true);
+            savedFrac = P.frac;
+            saveAt = clock;
             ModDev.ev("ironclad", "armour repaired " + Math.round(was * 100) + "% -> 100% for " + pr + " cr");
             return ModLang.tr("Armour repaired.");
         } catch (Throwable t) {
