@@ -1,5 +1,8 @@
 package fr.testudo.spacecorsair.mod;
 
+import static fr.testudo.spacecorsair.mod.ModLanCodec.*;
+import static fr.testudo.spacecorsair.mod.ModLanRender.*;
+
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -18,14 +21,10 @@ import fr.testudo.spacecorsair.business.world.Asteroid;
 import fr.testudo.spacecorsair.business.world.Mine;
 import fr.testudo.spacecorsair.business.world.civil.CivilShip;
 import fr.testudo.spacecorsair.display.Drawable;
-import fr.testudo.spacecorsair.display.hud.InfoBar;
-import fr.testudo.spacecorsair.display.hud.InfoBarEnnemis;
 import fr.testudo.spacecorsair.display.hud.Radar;
 import fr.testudo.spacecorsair.business.mission.Mission;
 import fr.testudo.spacecorsair.business.mission.engine.AlreadyCompletedEngine;
 import fr.testudo.spacecorsair.business.world.RadarDrawType;
-import fr.testudo.spacecorsair.display.RenderElement;
-import fr.testudo.spacecorsair.display.RenderElementType;
 import fr.testudo.spacecorsair.display.Texture;
 import fr.testudo.spacecorsair.engine.GameThread;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
@@ -33,7 +32,6 @@ import fr.testudo.spacecorsair.engine.RenderQueue;
 import fr.testudo.spacecorsair.engine.Vector2;
 import fr.testudo.spacecorsair.game.levels.Level;
 import fr.testudo.spacecorsair.game.levels.LevelId;
-import fr.testudo.spacecorsair.textengine.TextSize;
 
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
@@ -103,12 +101,12 @@ public final class ModLan {
     private static final String HELLO = "SCLAN2";   // v45: + version, nickname, country, and a host reply byte
     static final int MAX_MSG = 256 * 1024;
     private static final int OK = 0, DECLINED = 1, VERSION = 2, KICKED = 3, BADCODE = 4, FILES = 5;   // FILES (owner 2026-11-18, spec item 6): same version, different game files   // owner 2026-11-18: BADCODE = a private local room, code missing or wrong
-    private static final int MSG_DEF = 1, MSG_FRAME = 2, MSG_STATE = 3, MSG_SHOT = 4, MSG_BYE = 5, MSG_Z = 6, MSG_CHAT = 7, MSG_KILL = 8, MSG_PING = 9, MSG_LFRAME = 10, MSG_LSTATE = 11, MSG_STYLE = 12, MSG_DECL = 13,
+    static final int MSG_DEF = 1, MSG_FRAME = 2, MSG_STATE = 3, MSG_SHOT = 4, MSG_BYE = 5, MSG_Z = 6, MSG_CHAT = 7, MSG_KILL = 8, MSG_PING = 9, MSG_LFRAME = 10, MSG_LSTATE = 11, MSG_STYLE = 12, MSG_DECL = 13,
         MSG_DRONE = 14, MSG_DOOM = 15, MSG_REAVER = 16,
         MSG_DRONES = 17,   // v65: Spartan drone boats (ModDrones; host flies the guest's drones)
         MSG_HELION = 18, MSG_DIM = 19;   // v66 Helion cloak: guest -> host {kind, hidden} (ModHelion; 20 kept for v68); v67 Kre'tari dimension shift (ModDimension)   // owner 2026-12-03: Reaver blood drain for the co-op guest (ModReaver)   // GPT check BH04 prototype (switch ModLan.extra, off): guest drone launch, guest doomsday ticks   // v45: 6 = a deflated FRAME / STATE (type byte first)
-    private static final int R_SPRITE = 0, R_FX = 1, R_TEXT = 2, R_POINT = 3, R_BAR = 4;
-    private static final int MAX_REMOTE = 2200;   // render queue holds 2500 per frame
+    static final int R_SPRITE = 0, R_FX = 1, R_TEXT = 2, R_POINT = 3, R_BAR = 4;
+    static final int MAX_REMOTE = 2200;   // render queue holds 2500 per frame
 
     // ------------------------------------------------------------------ link
     private static ServerSocket server;
@@ -203,19 +201,20 @@ public final class ModLan {
                 for (int i = 0; i < 8; i++) b.append(String.format("%02x", d[i] & 0xff));
                 out = b.toString();
             } catch (Throwable t) {
+                ModFault.log("ModLan.contentHash", t);
                 out = "?";
             } finally {
-                try { if (in != null) in.close(); } catch (Throwable t) { /* closed */ }
+                try { if (in != null) in.close(); } catch (Throwable t) { ModFault.log("ModLan.contentHash.2", t); /* closed */ }
             }
             if (!out.equals("?")) {
                 // v45 in-game updates: the active content packs are part of "the same game files"
                 String ck = "";
-                try { ck = ModContent.chainKey(ObjectRegistry.INSTANCE.game.context); } catch (Throwable t) { ck = ModContent.chainKey(null); }
+                try { ck = ModContent.chainKey(ObjectRegistry.INSTANCE.game.context); } catch (Throwable t) { ModFault.log("ModLan.contentHash.3", t); ck = ModContent.chainKey(null); }
                 if (ck.length() > 0) {
                     try {
                         byte[] d2 = java.security.MessageDigest.getInstance("SHA-256").digest((out + "|" + ModContent.API + "|" + ck).getBytes("UTF-8"));
                         out = ModContent.hex(d2).substring(0, 16);
-                    } catch (Throwable t) { out = "?"; }
+                    } catch (Throwable t) { ModFault.log("ModLan.contentHash.4", t); out = "?"; }
                 }
             }
             if (!out.equals("?")) hashCache = out;   // verify: a failed read is tried again next time
@@ -229,7 +228,7 @@ public final class ModLan {
     /** Review p3-join: the active content chain ("id:sha16,..."; "" = built-in only, also safe mode). The host sends it
      *  after FILES so the guest can say which side differs; the same key feeds contentHash(). "?" = unreadable. */
     static String packKey() {
-        try { return ModContent.chainKey(ObjectRegistry.INSTANCE.game.context); } catch (Throwable t) { return "?"; }
+        try { return ModContent.chainKey(ObjectRegistry.INSTANCE.game.context); } catch (Throwable t) { ModFault.log("ModLan.packKey", t); return "?"; }
     }
 
     /** "id:sha16,id2:sha16" -> the newest pack's name ("built-in" when empty). */
@@ -261,6 +260,7 @@ public final class ModLan {
             String key = readShortUTF(in, 400);
             return key.length() > 400 ? null : clean(key, 400);
         } catch (Throwable t) {
+            ModFault.log("ModLan.readPackKey", t);
             return null;
         }
     }
@@ -291,13 +291,14 @@ public final class ModLan {
                     while (gen == linkGen) {
                         Socket s = ss.accept();
                         if (gen != linkGen) { s.close(); return; }
-                        if (!hello(s, gen)) { try { s.close(); } catch (Throwable t) { /* closed */ } continue; }   // not a guest, wrong version, declined: keep waiting
+                        if (!hello(s, gen)) { try { s.close(); } catch (Throwable t) { ModFault.log("ModLan.reject.close", t); /* closed */ } continue; }   // not a guest, wrong version, declined: keep waiting
                         if (gen != linkGen) { s.close(); return; }   // hosting ended while the question was open
-                        try { ss.close(); } catch (Throwable t) { /* one guest */ }
+                        try { ss.close(); } catch (Throwable t) { ModFault.log("ModLan.accept.close", t); /* one guest */ }
                         begin(s, gen);
                         return;
                     }
                 } catch (Throwable t) {
+                    ModFault.log("ModLan.accept", t);
                     if (gen == linkGen) fail(t);
                 }
             }
@@ -313,14 +314,15 @@ public final class ModLan {
                     beacon = ds;
                     while (gen == linkGen && !connected) {
                         String name = "Corsair";
-                        try { name = ObjectRegistry.INSTANCE.game.currentLevel.id.levelName; } catch (Throwable t) { /* unnamed */ }
+                        try { name = ObjectRegistry.INSTANCE.game.currentLevel.id.levelName; } catch (Throwable t) { ModFault.log("ModLan.beacon.level", t); /* unnamed */ }
                         byte[] b = (HELLO + "|" + myVersion() + "|" + myNick() + "|" + myCountry() + "|" + name + "|" + (pvpRoom ? 1 : 0) + "|" + (lanPub ? 1 : 0)).getBytes("UTF-8");
                         for (InetAddress a : broadcasts()) {
-                            try { ds.send(new DatagramPacket(b, b.length, a, PORT)); } catch (Throwable t) { /* next address */ }
+                            try { ds.send(new DatagramPacket(b, b.length, a, PORT)); } catch (Throwable t) { ModFault.log("ModLan.beacon.send", t); /* next address */ }
                         }
                         Thread.sleep(1000);
                     }
                 } catch (Throwable t) {
+                    ModFault.log("ModLan.beacon", t);
                     // discovery is optional: the guest can type the address
                 } finally {
                     if (ds != null) ds.close();   // its own socket, never a newer session's
@@ -351,6 +353,7 @@ public final class ModLan {
             begin(s, gen);
             return true;
         } catch (Throwable t) {
+            ModFault.log("ModLan.acceptNet", t);
             return false;
         }
     }
@@ -384,6 +387,7 @@ public final class ModLan {
             begin(s, gen);
             return true;
         } catch (Throwable t) {
+            ModFault.log("ModLan.joinNet", t);
             if (gen == linkGen) { stop(); status = ModLang.tr("The host did not answer."); }
             return false;
         }
@@ -437,6 +441,7 @@ public final class ModLan {
             lastCode = code;
             begin(s, gen);
         } catch (Throwable t) {
+            ModFault.log("ModLan.join", t);
             if (gen == linkGen) fail(t);   // a join the player already left must not end what came after it
         }
     }
@@ -452,6 +457,7 @@ public final class ModLan {
             android.content.pm.PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
             verCache = pi.versionName + " #" + pi.versionCode;   // name and build: two builds under one release name do not mix
         } catch (Throwable t) {
+            ModFault.log("ModLan.myVersion", t);
             return "?";
         }
         return verCache;
@@ -483,6 +489,7 @@ public final class ModLan {
             sendReliable(MSG_CHAT, bo);
             return true;
         } catch (IOException e) {
+            ModFault.log("ModLan.sendChat", e);
             return false;
         }
     }
@@ -523,6 +530,7 @@ public final class ModLan {
             final Activity fa = a;
             if (fa != null && !fa.isFinishing()) fa.runOnUiThread(new Runnable() { public void run() { acceptDialog(fa, who, ask); } });
         } catch (Throwable t) {
+            ModFault.log("ModLan.askAccept", t);
             // the menu still offers it
         }
         joinAsk = true;
@@ -530,6 +538,7 @@ public final class ModLan {
         try {
             while (decision == 0 && gen == linkGen && System.currentTimeMillis() < end) Thread.sleep(100);
         } catch (InterruptedException e) {
+            ModFault.log("ModLan.askAccept.2", e);
             // declined
         }
         pendingWho = null;
@@ -546,6 +555,7 @@ public final class ModLan {
                 .setNegativeButton(ModLang.tr("Decline"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { if (decision == 0 && ask == askId) decision = 2; } })
                 .show();
         } catch (Throwable t) {
+            ModFault.log("ModLan.acceptDialog", t);
             // no dialog on this screen
         }
     }
@@ -596,6 +606,7 @@ public final class ModLan {
                 if (!out.contains(line)) out.add(line);
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.scan", t);
             // nothing found
         } finally {
             if (ds != null) ds.close();
@@ -618,9 +629,10 @@ public final class ModLan {
                 }
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.broadcasts", t);
             // fall back to the global broadcast
         }
-        try { out.add(InetAddress.getByName("255.255.255.255")); } catch (Throwable t) { /* none */ }
+        try { out.add(InetAddress.getByName("255.255.255.255")); } catch (Throwable t) { ModFault.log("ModLan.broadcasts.2", t); /* none */ }
         return out;
     }
 
@@ -641,6 +653,7 @@ public final class ModLan {
                 }
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.myAddresses", t);
             // unknown
         }
         return sb.length() == 0 ? "?" : sb.toString();
@@ -683,6 +696,7 @@ public final class ModLan {
             peerCtry = ModLanUi.safeCountry(ctry);
             return true;
         } catch (Throwable t) {
+            ModFault.log("ModLan.hello", t);
             return false;
         }
     }
@@ -749,6 +763,7 @@ public final class ModLan {
                         }
                     }
                 } catch (Throwable t) {
+                    ModFault.log("ModLan.reader", t);
                     if (gen == linkGen) fail(t);
                 }
             }
@@ -782,6 +797,7 @@ public final class ModLan {
                         }
                     }
                 } catch (Throwable t) {
+                    ModFault.log("ModLan.writer", t);
                     if (gen == linkGen) fail(t);
                 }
             }
@@ -833,6 +849,7 @@ public final class ModLan {
                             if (tryRejoin(back, mark)) return;
                         }
                     } catch (Throwable e) {
+                        ModFault.log("ModLan.rejoin", e);
                         // gave up
                     }
                     if (linkGen == mark) status = ModLang.tr("Co-op link lost");
@@ -867,7 +884,8 @@ public final class ModLan {
             ModDev.ev("lan", "reconnected");
             return true;
         } catch (Throwable t) {
-            try { if (s != null) s.close(); } catch (Throwable e) { /* closed */ }
+            ModFault.log("ModLan.tryRejoin", t);
+            try { if (s != null) s.close(); } catch (Throwable e) { ModFault.log("ModLan.tryRejoin.2", e); /* closed */ }
             return false;
         }
     }
@@ -899,16 +917,17 @@ public final class ModLan {
                         got = bye && wlOld != null && wlOld.tryLock(1, java.util.concurrent.TimeUnit.SECONDS);
                         if (got) { old.getOutputStream().write(new byte[]{MSG_BYE, 0, 0, 0, 0}); old.getOutputStream().flush(); }
                     } catch (Throwable t) {
+                        ModFault.log("ModLan.goodbye", t);
                         // closing anyway
                     } finally {
                         if (got) wlOld.unlock();
                     }
-                    try { old.close(); } catch (Throwable t) { /* closed */ }
+                    try { old.close(); } catch (Throwable t) { ModFault.log("ModLan.goodbye.close", t); /* closed */ }
                 }
             }, "lan-bye").start();
         }
-        try { if (server != null) server.close(); } catch (Throwable t) { /* closed */ }
-        try { if (beacon != null) beacon.close(); } catch (Throwable t) { /* closed */ }
+        try { if (server != null) server.close(); } catch (Throwable t) { ModFault.log("ModLan.server.close", t); /* closed */ }
+        try { if (beacon != null) beacon.close(); } catch (Throwable t) { ModFault.log("ModLan.beacon.close", t); /* closed */ }
         sock = null;
         server = null;
         synchronized (outLock) { reliable.clear(); latest = null; outLock.notifyAll(); }
@@ -941,67 +960,7 @@ public final class ModLan {
 
     // v45 stream diet: frames go out deflated (the render list repeats itself a lot), at most SEND_HZ times a second
     static final int SEND_HZ = 30;
-    private static final java.util.zip.Deflater zOut = new java.util.zip.Deflater(1);
-    private static byte[] zBuf = new byte[65536];
     static volatile long rawOut;
-
-    /** Sender thread of frames (one at a time): [MSG_Z][len][type][raw length][deflated body], or the plain message when that is smaller. */
-    private static byte[] packed(int type, byte[] raw) {
-        rawOut += raw.length + 5;
-        if (raw.length >= 256) {
-            synchronized (zOut) {
-                zOut.reset();
-                zOut.setInput(raw);
-                zOut.finish();
-                if (zBuf.length < raw.length) zBuf = new byte[raw.length + 1024];
-                int n = zOut.deflate(zBuf, 0, raw.length - 16);   // only worth it when smaller
-                if (zOut.finished()) {
-                    byte[] m = new byte[10 + n];
-                    int len = 5 + n;
-                    m[0] = (byte) MSG_Z;
-                    m[1] = (byte) (len >>> 24); m[2] = (byte) (len >>> 16); m[3] = (byte) (len >>> 8); m[4] = (byte) len;
-                    m[5] = (byte) type;
-                    m[6] = (byte) (raw.length >>> 24); m[7] = (byte) (raw.length >>> 16); m[8] = (byte) (raw.length >>> 8); m[9] = (byte) raw.length;
-                    System.arraycopy(zBuf, 0, m, 10, n);
-                    return m;
-                }
-            }
-        }
-        byte[] m = new byte[5 + raw.length];
-        m[0] = (byte) type;
-        m[1] = (byte) (raw.length >>> 24); m[2] = (byte) (raw.length >>> 16); m[3] = (byte) (raw.length >>> 8); m[4] = (byte) raw.length;
-        System.arraycopy(raw, 0, m, 5, raw.length);
-        return m;
-    }
-
-    /** Reader thread: the message inside a MSG_Z body. The stated size is bounded before anything is allocated. */
-    private static void unpack(byte[] b) throws IOException {
-        if (b.length < 5) throw new IOException("short packed message");
-        int type = b[0] & 255;
-        int n = ((b[1] & 255) << 24) | ((b[2] & 255) << 16) | ((b[3] & 255) << 8) | (b[4] & 255);
-        if ((type != MSG_FRAME && type != MSG_STATE && type != MSG_LFRAME && type != MSG_LSTATE) || n < 0 || n > MAX_MSG) throw new IOException("bad packed message");
-        byte[] raw = new byte[n];
-        java.util.zip.Inflater z = new java.util.zip.Inflater();
-        try {
-            z.setInput(b, 5, b.length - 5);
-            int got = z.inflate(raw);
-            if (got != n || !z.finished()) throw new IOException("bad packed size");
-        } catch (java.util.zip.DataFormatException e) {
-            throw new IOException("bad packed data");
-        } finally {
-            z.end();
-        }
-        receive(type, raw);
-    }
-
-    private static byte[] frameBytes(int type, ByteArrayOutputStream body) {
-        int n = body.size();
-        byte[] m = new byte[5 + n];
-        m[0] = (byte) type;
-        m[1] = (byte) (n >>> 24); m[2] = (byte) (n >>> 16); m[3] = (byte) (n >>> 8); m[4] = (byte) n;
-        System.arraycopy(body.toByteArray(), 0, m, 5, n);
-        return m;
-    }
 
     // ------------------------------------------------------------------ texture definitions (both directions)
     private static final HashMap<String, Integer> defOut = new HashMap<String, Integer>();
@@ -1040,7 +999,7 @@ public final class ModLan {
     }
 
     /** Game thread: the id for a texture, queueing its definition first when new; -1 = not streamable. */
-    private static int defId(Texture t) {
+    static int defId(Texture t) {
         String k = texKey(t);
         if (k == null) return -1;
         synchronized (defOut) {
@@ -1056,6 +1015,7 @@ public final class ModLan {
                 o.writeUTF(k);
                 sendReliable(MSG_DEF, bo);
             } catch (IOException e) {
+                ModFault.log("ModLan.defId", e);
                 return -1;
             }
             return id;
@@ -1066,7 +1026,7 @@ public final class ModLan {
     private static Method texByRes;
 
     /** Game thread: the local texture for a received id, or null while unknown or not loaded. */
-    private static Texture texFor(int id) {
+    static Texture texFor(int id) {
         synchronized (defIn) {
             Texture t = texIn.get(id);
             if (t != null) return t;
@@ -1087,6 +1047,7 @@ public final class ModLan {
                     t = (Texture) texByRes.invoke(texLib, Integer.parseInt(v));
                 }
             } catch (Throwable e) {
+                ModFault.log("ModLan.texFor", e);
                 t = null;
             }
             if (t != null) texIn.put(id, t);
@@ -1094,145 +1055,8 @@ public final class ModLan {
         }
     }
 
-    // ------------------------------------------------------------------ render-list capture (sender side)
-    private static Field fType, fPos, fSpin, fA, fR, fG, fB, fZoom, fBack, fText, fTSize, fPSize, fQSize, fQIdx, fInfo;
-    private static boolean reflOk;
+    static int queueSize() { return ModLanRender.queueSize(); }
 
-    private static boolean refl() {
-        if (reflOk) return true;
-        try {
-            Class<?> c = RenderElement.class;
-            fType = acc(c, "renderType"); fPos = acc(c, "position"); fSpin = acc(c, "spin");
-            fA = acc(c, "a"); fR = acc(c, "r"); fG = acc(c, "g"); fB = acc(c, "b");
-            fZoom = acc(c, "zoomInsensitive"); fBack = acc(c, "backgroundMode"); fText = acc(c, "text");
-            fTSize = acc(c, "textSize"); fPSize = acc(c, "pointSize"); fInfo = acc(c, "infoBar");
-            fQSize = acc(RenderQueue.class, "queueSize"); fQIdx = acc(RenderQueue.class, "waitingQueueIndex");
-            reflOk = true;
-        } catch (Throwable t) {
-            reflOk = false;
-        }
-        return reflOk;
-    }
-
-    private static Field acc(Class<?> c, String n) throws NoSuchFieldException {
-        Field f = c.getDeclaredField(n);
-        f.setAccessible(true);
-        return f;
-    }
-
-    static int queueSize() {
-        try {
-            RenderQueue q = ObjectRegistry.INSTANCE.renderQueue;
-            return refl() ? fQSize.getInt(q) : -1;
-        } catch (Throwable t) {
-            return -1;
-        }
-    }
-
-    private static int b255(float v) {
-        if (!(v > 0)) return 0;
-        return v >= 1 ? 255 : (int) (v * 255.0f + 0.5f);
-    }
-
-    /**
-     * Writes queue entries [from, to) of the waiting queue, minus [skipFrom, skipTo), as records; positions relative to
-     * (ox, oy). Returns the number written.
-     */
-    private static int capture(RenderQueue q, int from, int to, int skipFrom, int skipTo, float ox, float oy, DataOutputStream o, int max) throws Exception {
-        RenderElement[] arr = q.objectQueue[fQIdx.getInt(q)];
-        int n = 0;
-        for (int i = from; i < to && n < max; i++) {
-            if (i >= skipFrom && i < skipTo) continue;
-            if (skipN > 0 && role == HOST && skipped(i)) continue;
-            RenderElement re = arr[i];
-            if (re == null || re.cameraRelative || fBack.getBoolean(re)) continue;
-            Object type = fType.get(re);
-            Vector2 p = (Vector2) fPos.get(re);
-            if (p == null) continue;
-            float a = fA.getFloat(re) * ModHelion.peerAlpha(i), r = fR.getFloat(re), g = fG.getFloat(re), b = fB.getFloat(re);   // v66: my veiled hull as the other player sees it
-            boolean zoom = fZoom.getBoolean(re);
-            if (type == RenderElementType.SPRITE) {
-                Drawable d = re.drawable;
-                if (d == null || d == ModFx.EMPTY || d == ModFx.PUMP) continue;
-                if (d instanceof ModPoliceData.Tinted) {
-                    r *= ModPoliceData.TINT_R; g *= ModPoliceData.TINT_G; b *= ModPoliceData.TINT_B;
-                    d = ((ModPoliceData.Tinted) d).base;
-                }
-                int id = defId(d.myTexture);
-                if (id < 0) continue;
-                boolean fx = d instanceof ModFx.Sprite;
-                if (ModLanSync.on) {
-                    ModFx.Sprite s = fx ? (ModFx.Sprite) d : null;
-                    // data saver: small glow effects far from the other player are left out (ships, shots and big beams stay)
-                    if (fx && ModLanSync.saver && role == HOST && s.additive && s.w < FAR_FX_SIZE && s.h < FAR_FX_SIZE) {
-                        InState gs = inState;
-                        if (gs != null) { float gx = p.x - gs.x, gy = p.y - gs.y; if (gx * gx + gy * gy > FAR_FX * FAR_FX) { fxDropped++; continue; } }
-                    }
-                    int fl = fx ? (zoom ? 1 : 0) | (s.additive ? 2 : 0) | (s.flat ? 4 : 0) | (s.repeatT ? 8 : 0) | (s.edgeA != null ? 16 : 0) | ((s.blend & 3) << 5) : (zoom ? 1 : 0);   // v67: blend in bits 5-6
-                    if (ModLanSync.sprite(o, fx, id, p.x - ox, p.y - oy, fSpin.getFloat(re), b255(a), b255(r), b255(g), b255(b), fl,
-                        fx ? s.w : d.dimensions.x, fx ? s.h : d.dimensions.y, fx ? s.u0 : 0, fx ? s.v0 : 0, fx ? s.u1 : 1, fx ? s.v1 : 1,
-                        fx && s.edgeA != null, fx && s.edgeA != null ? s.edgeA[0] : 0, fx && s.edgeA != null ? s.edgeA[1] : 0)) n++;
-                    continue;
-                }
-                o.writeByte(fx ? R_FX : R_SPRITE);
-                o.writeShort(id);
-                o.writeFloat(p.x - ox); o.writeFloat(p.y - oy); o.writeFloat(fSpin.getFloat(re));
-                o.writeByte(b255(a)); o.writeByte(b255(r)); o.writeByte(b255(g)); o.writeByte(b255(b));
-                if (fx) {
-                    ModFx.Sprite s = (ModFx.Sprite) d;
-                    int fl = (zoom ? 1 : 0) | (s.additive ? 2 : 0) | (s.flat ? 4 : 0) | (s.repeatT ? 8 : 0) | (s.edgeA != null ? 16 : 0) | ((s.blend & 3) << 5);   // v67: blend
-                    o.writeByte(fl);
-                    o.writeFloat(s.w); o.writeFloat(s.h);
-                    o.writeFloat(s.u0); o.writeFloat(s.v0); o.writeFloat(s.u1); o.writeFloat(s.v1);
-                    if (s.edgeA != null) { o.writeFloat(s.edgeA[0]); o.writeFloat(s.edgeA[1]); }
-                } else {
-                    o.writeByte(zoom ? 1 : 0);
-                    o.writeFloat(d.dimensions.x); o.writeFloat(d.dimensions.y);
-                }
-                n++;
-            } else if (type == RenderElementType.TEXT) {
-                String txt = (String) fText.get(re);
-                TextSize ts = (TextSize) fTSize.get(re);
-                if (txt == null || ts == null || txt.length() > 200) continue;
-                if (ModLanSync.on) { if (ModLanSync.text(o, p.x - ox, p.y - oy, b255(a), b255(r), b255(g), b255(b), zoom ? 1 : 0, ts.ordinal(), ModLang.forWire(txt))) n++; continue; }
-                o.writeByte(R_TEXT);
-                o.writeFloat(p.x - ox); o.writeFloat(p.y - oy);
-                o.writeByte(b255(a)); o.writeByte(b255(r)); o.writeByte(b255(g)); o.writeByte(b255(b));
-                o.writeByte(zoom ? 1 : 0);
-                o.writeByte(ts.ordinal());
-                o.writeUTF(ModLang.forWire(txt));   // audit C8
-                n++;
-            } else if (type == RenderElementType.POINT) {
-                if (ModLanSync.on) { if (ModLanSync.point(o, p.x - ox, p.y - oy, b255(a), b255(r), b255(g), b255(b), fPSize.getFloat(re))) n++; continue; }
-                o.writeByte(R_POINT);
-                o.writeFloat(p.x - ox); o.writeFloat(p.y - oy);
-                o.writeByte(b255(a)); o.writeByte(b255(r)); o.writeByte(b255(g)); o.writeByte(b255(b));
-                o.writeFloat(fPSize.getFloat(re));
-                n++;
-            } else if (type == RenderElementType.INFOBAR) {   // v44: enemy life / shield bars
-                Object ib = fInfo.get(re);
-                if (!(ib instanceof InfoBarEnnemis)) continue;   // HUD bars stay local
-                InfoBar bar = (InfoBar) ib;
-                if (ModLanSync.on) {
-                    int[] c = barCol;
-                    c[0] = b255(bar.fillA); c[1] = b255(bar.fillR); c[2] = b255(bar.fillG); c[3] = b255(bar.fillB);
-                    c[4] = b255(bar.extA); c[5] = b255(bar.extR); c[6] = b255(bar.extG); c[7] = b255(bar.extB);
-                    if (ModLanSync.bar(o, p.x - ox, p.y - oy, bar.centerPosition.x, bar.centerPosition.y, bar.witdh, bar.height, bar.pourcentageValue, c)) n++;
-                    continue;
-                }
-                o.writeByte(R_BAR);
-                o.writeFloat(p.x - ox); o.writeFloat(p.y - oy);
-                o.writeFloat(bar.centerPosition.x); o.writeFloat(bar.centerPosition.y);
-                o.writeFloat(bar.witdh); o.writeFloat(bar.height); o.writeFloat(bar.pourcentageValue);
-                o.writeByte(b255(bar.fillA)); o.writeByte(b255(bar.fillR)); o.writeByte(b255(bar.fillG)); o.writeByte(b255(bar.fillB));
-                o.writeByte(b255(bar.extA)); o.writeByte(b255(bar.extR)); o.writeByte(b255(bar.extG)); o.writeByte(b255(bar.extB));
-                n++;
-            }
-        }
-        return n;
-    }
-
-    private static final int[] barCol = new int[8];
     // small-format stream state. Sender: when the slow values and the marks last went out. Receiver: the last ones seen.
     private static long slowAt, marksAt;
     private static byte[] slowLast;
@@ -1292,7 +1116,7 @@ public final class ModLan {
 
     private static final Object inLock = new Object();
     private static InFrame inFrame;
-    private static volatile InState inState;
+    static volatile InState inState;
     private static final ArrayList<byte[]> inShots = new ArrayList<byte[]>();
     private static final ArrayList<byte[]> inDrones = new ArrayList<byte[]>(), inDooms = new ArrayList<byte[]>();   // BH04 prototype
 
@@ -1317,6 +1141,7 @@ public final class ModLan {
             sendReliable(MSG_KILL, bo);
             killsOut++;
         } catch (Throwable t) {
+            ModFault.log("ModLan.killed", t);
             // this kill is not rolled on the guest
         }
     }
@@ -1335,6 +1160,7 @@ public final class ModLan {
                 }
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.enemyMaker", t);
             found = null;
         }
         if (enemyMakers.size() < 256) enemyMakers.put(cn, found);
@@ -1362,7 +1188,7 @@ public final class ModLan {
 
     // host: queue ranges left out of the stream this frame (its own loot)
     private static final int[] skips = new int[128];
-    private static int skipN;
+    static int skipN;
 
     static boolean hostHides(Element e) {
         return role == HOST && e instanceof LootElement;
@@ -1372,7 +1198,7 @@ public final class ModLan {
         if (to > from && skipN + 2 <= skips.length) { skips[skipN++] = from; skips[skipN++] = to; }
     }
 
-    private static boolean skipped(int i) {
+    static boolean skipped(int i) {
         for (int k = 0; k < skipN; k += 2) if (i >= skips[k] && i < skips[k + 1]) return true;
         return false;
     }
@@ -1390,7 +1216,7 @@ public final class ModLan {
         if (keep) { underMenu = true; ModDev.ev("lan", "menu open: game keeps running"); }
         return keep;
     }
-    private static void receive(int type, byte[] b) throws IOException { receive(type, b, linkGen); }
+    static void receive(int type, byte[] b) throws IOException { receive(type, b, linkGen); }
     private static void receive(int type, byte[] b, long gen) throws IOException {
         DataInputStream in = new DataInputStream(new java.io.ByteArrayInputStream(b));
         if (type == MSG_Z) {
@@ -1558,150 +1384,7 @@ public final class ModLan {
     private static final int STRIKES = 20;
     static volatile long bytesIn, bytesOut;
 
-    private static float fin(float v) throws IOException {
-        if (Float.isNaN(v) || Float.isInfinite(v)) throw new IOException("not a number");
-        return v;
-    }
-
-    /** A texture key this game can resolve: R<stock drawable id>, or L/M<mod art name>. */
-    static boolean defOk(String k) {
-        if (k == null || k.length() < 2 || k.length() > 96) return false;
-        char c = k.charAt(0);
-        if (c == 'R') {
-            try {
-                int id = Integer.parseInt(k.substring(1));
-                return (id >>> 16) == 0x7f02 || (id >>> 16) == 0x7f03;   // drawable / raw packages of the stock APK
-            } catch (NumberFormatException e) {
-                return false;
-            }
-        }
-        if (c != 'L' && c != 'M') return false;
-        for (int i = 1; i < k.length(); i++) {
-            char ch = k.charAt(i);
-            if (!(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == '_' || ch == '-' || ch == '.' || ch == '/')) return false;
-        }
-        return k.indexOf("..") < 0;
-    }
-
-    private static Rec[] readRecs(DataInputStream in, int n) throws IOException {
-        Rec[] out = new Rec[n];
-        for (int i = 0; i < n; i++) {
-            Rec r = new Rec();
-            r.kind = in.readUnsignedByte();
-            if (r.kind == R_SPRITE || r.kind == R_FX) {
-                r.id = in.readUnsignedShort();
-                r.x = fin(in.readFloat()); r.y = fin(in.readFloat()); r.spin = fin(in.readFloat());
-                r.a = in.readUnsignedByte() / 255.0f; r.r = in.readUnsignedByte() / 255.0f; r.g = in.readUnsignedByte() / 255.0f; r.b = in.readUnsignedByte() / 255.0f;
-                r.flags = in.readUnsignedByte();
-                r.w = Math.max(-20000f, Math.min(20000f, fin(in.readFloat()))); r.h = Math.max(-20000f, Math.min(20000f, fin(in.readFloat())));
-                if (r.kind == R_FX) {
-                    r.u0 = fin(in.readFloat()); r.v0 = fin(in.readFloat()); r.u1 = fin(in.readFloat()); r.v1 = fin(in.readFloat());
-                    if ((r.flags & 16) != 0) { r.e0 = fin(in.readFloat()); r.e1 = fin(in.readFloat()); }
-                } else {
-                    r.u0 = 0; r.v0 = 0; r.u1 = 1; r.v1 = 1;
-                }
-            } else if (r.kind == R_TEXT) {
-                r.x = fin(in.readFloat()); r.y = fin(in.readFloat());
-                r.a = in.readUnsignedByte() / 255.0f; r.r = in.readUnsignedByte() / 255.0f; r.g = in.readUnsignedByte() / 255.0f; r.b = in.readUnsignedByte() / 255.0f;
-                r.flags = in.readUnsignedByte();
-                r.tsize = in.readUnsignedByte();
-                r.text = ModLang.fromWire(clean(in.readUTF(), 200));   // v45: printable, bounded; audit C8: guest translates
-            } else if (r.kind == R_POINT) {
-                r.x = fin(in.readFloat()); r.y = fin(in.readFloat());
-                r.a = in.readUnsignedByte() / 255.0f; r.r = in.readUnsignedByte() / 255.0f; r.g = in.readUnsignedByte() / 255.0f; r.b = in.readUnsignedByte() / 255.0f;
-                r.psize = Math.max(0f, Math.min(512f, fin(in.readFloat())));
-            } else if (r.kind == R_BAR) {
-                r.x = fin(in.readFloat()); r.y = fin(in.readFloat());
-                r.u0 = fin(in.readFloat()); r.v0 = fin(in.readFloat());
-                r.w = Math.max(1f, Math.min(512f, fin(in.readFloat()))); r.h = Math.max(1f, Math.min(512f, fin(in.readFloat()))); r.psize = fin(in.readFloat());
-                r.a = in.readUnsignedByte() / 255.0f; r.r = in.readUnsignedByte() / 255.0f; r.g = in.readUnsignedByte() / 255.0f; r.b = in.readUnsignedByte() / 255.0f;
-                r.xa = in.readUnsignedByte() / 255.0f; r.xr = in.readUnsignedByte() / 255.0f; r.xg = in.readUnsignedByte() / 255.0f; r.xb = in.readUnsignedByte() / 255.0f;
-            } else {
-                throw new IOException("bad record " + r.kind);
-            }
-            out[i] = r;
-        }
-        return out;
-    }
-
-    // ------------------------------------------------------------------ replay of received records (receiver side)
-    private static final ModFx.Sprite[][] pools = new ModFx.Sprite[3][];
-    private static int poolFrame;
-    private static final Vector2[][] vpools = new Vector2[3][];
-    private static final TextSize[] SIZES = TextSize.values();
-
-    /** Queues the records at (ox, oy) + their offsets into the waiting queue. */
-    private static void replay(Rec[] recs, int n, float ox, float oy) {
-        try {
-            if (recs == null || !refl()) return;
-            RenderQueue q = ObjectRegistry.INSTANCE.renderQueue;
-            RenderElement[] arr = q.objectQueue[fQIdx.getInt(q)];
-            int size = fQSize.getInt(q);
-            int slot = poolFrame % 3;
-            if (pools[slot] == null) { pools[slot] = new ModFx.Sprite[MAX_REMOTE]; vpools[slot] = new Vector2[MAX_REMOTE]; }
-            ModFx.Sprite[] sp = pools[slot];
-            Vector2[] vp = vpools[slot];
-            int used = 0;
-            int bars = 0;
-            for (int i = 0; i < n && size < arr.length - 300 && used < MAX_REMOTE; i++) {
-                Rec r = recs[i];
-                RenderElement re = arr[size];
-                if (re == null) break;
-                Vector2 at = vp[used];
-                if (at == null) at = vp[used] = new Vector2();
-                at.set(ox + r.x, oy + r.y);
-                boolean zoom = (r.flags & 1) != 0;
-                if (r.kind == R_SPRITE || r.kind == R_FX) {
-                    Texture t = texFor(r.id);
-                    if (t == null) continue;
-                    ModFx.Sprite s = sp[used];
-                    if (s == null) s = sp[used] = new ModFx.Sprite();
-                    s.myTexture = t;
-                    s.w = r.w; s.h = r.h;
-                    s.u0 = r.u0; s.v0 = r.v0; s.u1 = r.u1; s.v1 = r.v1;
-                    s.additive = (r.flags & 2) != 0;
-                    s.flat = (r.flags & 4) != 0;
-                    s.blend = (r.flags >> 5) & 3;   // v67 dimension shift: invert / multiply
-                    s.repeatT = (r.flags & 8) != 0;
-                    if ((r.flags & 16) != 0) {
-                        if (s.edgeA == null) s.edgeA = new float[2];
-                        s.edgeA[0] = r.e0; s.edgeA[1] = r.e1;
-                    } else s.edgeA = null;
-                    re.set(s, at, false, r.spin, r.a, r.r, r.g, r.b, zoom, false);
-                } else if (r.kind == R_TEXT) {
-                    if (r.tsize >= SIZES.length) continue;
-                    re.setAsText(at, r.text, false, r.r, r.g, r.b, r.a, SIZES[r.tsize]);
-                } else if (r.kind == R_POINT) {
-                    re.setAsPoint(at, false, r.r, r.g, r.b, r.a, r.psize);
-                } else if (r.kind == R_BAR) {
-                    InfoBarEnnemis bar = barFor(slot, bars++, r);
-                    if (bar == null) continue;
-                    re.set(at, bar);
-                } else continue;
-                size++;
-                used++;
-            }
-            fQSize.setInt(q, size);
-        } catch (Throwable t) {
-            // a broken remote frame is skipped
-        }
-    }
-
-    private static final int MAX_BARS = 96;
-    private static final InfoBarEnnemis[][] barPool = new InfoBarEnnemis[3][MAX_BARS];
-
-    /** A pooled enemy bar shaped like the host's (rebuilt only when its size or offset changes). */
-    private static InfoBarEnnemis barFor(int slot, int k, Rec r) {
-        if (k >= MAX_BARS) return null;
-        InfoBarEnnemis b = barPool[slot][k];
-        if (b == null || b.witdh != (int) r.w || b.height != (int) r.h || b.centerPosition.x != r.u0 || b.centerPosition.y != r.v0) {
-            b = barPool[slot][k] = new InfoBarEnnemis(new Vector2(r.u0, r.v0), (int) r.w, (int) r.h);
-        }
-        b.fillA = r.a; b.fillR = r.r; b.fillG = r.g; b.fillB = r.b;
-        b.extA = r.xa; b.extR = r.xr; b.extG = r.xg; b.extB = r.xb;
-        if (b.pourcentageValue != r.psize) b.setValue(r.psize);
-        return b;
-    }
+    static boolean defOk(String key) { return ModLanCodec.defOk(key); }
 
     // ------------------------------------------------------------------ v44: radar markers and shared missions
     private static final int MK_POINT = 1, MK_MISSION = 2, MK_SKULL = 4, MAX_MARKS = 300;
@@ -1738,7 +1421,7 @@ public final class ModLan {
                 if (!mission && !(e.drawOnRadar && (e instanceof Ennemis || e instanceof CivilShip || e instanceof Asteroid || e instanceof Mine))) continue;   // v45: no loot marks (each player has its own loot)
                 if (e.position.distance(ps.position) > 20000) continue;
                 int fl = (e.radarDrawType.isPoint ? MK_POINT : 0) | (mission ? MK_MISSION : 0);
-                try { if (!mission && e.radarDrawType.isPoint && ModLive.outlevels(e)) fl |= MK_SKULL; } catch (Throwable t) { /* no skull */ }
+                try { if (!mission && e.radarDrawType.isPoint && ModLive.outlevels(e)) fl |= MK_SKULL; } catch (Throwable t) { ModFault.log("ModLan.hostMarks", t); /* no skull */ }
                 o.writeFloat(e.position.x); o.writeFloat(e.position.y); o.writeByte(fl); o.writeByte(e.radarDrawType.ordinal());
                 if (mission) { o.writeByte(b255(e.missionObjectiveColor.a)); o.writeByte(b255(e.missionObjectiveColor.r)); o.writeByte(b255(e.missionObjectiveColor.g)); o.writeByte(b255(e.missionObjectiveColor.b)); }
                 else { o.writeByte(255); o.writeByte(b255(e.radarColorR)); o.writeByte(b255(e.radarColorG)); o.writeByte(b255(e.radarColorB)); }
@@ -1757,6 +1440,7 @@ public final class ModLan {
             all[0] = (byte) (n >> 8); all[1] = (byte) n;
             marksOut = all;   // one volatile write: count and bytes stay paired
         } catch (Throwable t) {
+            ModFault.log("ModLan.hostMarks.2", t);
             marksOut = null;
         }
     }
@@ -1797,6 +1481,7 @@ public final class ModLan {
                 }
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.guestMarks", t);
             // radar markers skipped this frame
         }
     }
@@ -1806,6 +1491,7 @@ public final class ModLan {
             Mission m = ObjectRegistry.INSTANCE.currentMission;
             return m != null && m.missionId != null ? m.missionId : "";
         } catch (Throwable t) {
+            ModFault.log("ModLan.missionId", t);
             return "";
         }
     }
@@ -1815,6 +1501,7 @@ public final class ModLan {
             Mission m = ObjectRegistry.INSTANCE.currentMission;
             return m != null && m.missionEngine != null && m.missionEngine.isCompleted();
         } catch (Throwable t) {
+            ModFault.log("ModLan.missionDone", t);
             return false;
         }
     }
@@ -1826,10 +1513,11 @@ public final class ModLan {
             Mission m = ObjectRegistry.INSTANCE.currentMission;
             if (m == null || !f.mission.equals(m.missionId) || m.missionEngine == null || m.missionEngine.isCompleted()) return;
             m.missionEngine = new AlreadyCompletedEngine();
-            try { persistId = m.missionId; persistSeen = true; ModQol.prefs().edit().putString("lan_done", m.missionId).commit(); /* audit E8: in the save */ } catch (Throwable t) { /* memory only */ }
+            try { persistId = m.missionId; persistSeen = true; ModQol.prefs().edit().putString("lan_done", m.missionId).commit(); /* audit E8: in the save */ } catch (Throwable t) { ModFault.log("ModLan.guestMission", t); /* memory only */ }
             Mod.floatText(ps, ModLang.tr("CO-OP MISSION COMPLETE"), 0.3f, 1.0f, 0.5f);
             ModDev.ev("lan", "shared mission completed " + m.missionId);
         } catch (Throwable t) {
+            ModFault.log("ModLan.guestMission.2", t);
             // mission left as it was
         }
     }
@@ -1942,6 +1630,7 @@ public final class ModLan {
                 ModQol.prefs().edit().remove("lan_done").commit();
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.persistedMission", t);
             // checked again in 2 s
         }
     }
@@ -2003,6 +1692,7 @@ public final class ModLan {
             if (role == HOST) hostFrame(ps, dt);
             else if (role == GUEST) guestFrame(ps);
         } catch (Throwable t) {
+            ModFault.log("ModLan.frame", t);
             // the link never breaks the frame
         }
     }
@@ -2195,6 +1885,7 @@ public final class ModLan {
             bo.write(b, 0, b.length);
             sendReliable(MSG_DECL, bo);
         } catch (Throwable t) {
+            ModFault.log("ModLan.declare", t);
             // declared at the next change
         }
     }
@@ -2220,6 +1911,7 @@ public final class ModLan {
             c = Class.forName(cn, false, ModLan.class.getClassLoader());
             if (!Projectile.class.isAssignableFrom(c) || LaserBeam.class.isAssignableFrom(c) || Modifier.isAbstract(c.getModifiers())) c = null;
         } catch (Throwable t) {
+            ModFault.log("ModLan.shotClass", t);
             c = null;
         }
         if (shotClasses.size() < 256) shotClasses.put(cn, c);
@@ -2266,6 +1958,7 @@ public final class ModLan {
             proxy = d;
             ModDev.ev("lan", "proxy spawned at " + (int) s.x + "," + (int) s.y);
         } catch (Throwable t) {
+            ModFault.log("ModLan.spawnProxy", t);
             proxy = null;
         }
     }
@@ -2389,6 +2082,7 @@ public final class ModLan {
             sendReliable(MSG_DRONE, bo);
             return true;
         } catch (Throwable t) {
+            ModFault.log("ModLan.askDrones", t);
             return false;
         }
     }
@@ -2491,6 +2185,7 @@ public final class ModLan {
             int n = ModTitan.guestDoomTick(from, Math.max(1, Math.min(999, d.level)), k, ax, ay, spin, half, nova, seq, shot);
             if (n < 0) flags++;
         } catch (Throwable t) {
+            ModFault.log("ModLan.guestDoom", t);
             flags++;
         }
     }
@@ -2505,6 +2200,7 @@ public final class ModLan {
             o.writeBoolean(seq); o.writeInt(shot);
             sendReliable(MSG_DOOM, bo);
         } catch (Throwable t) {
+            ModFault.log("ModLan.sendDoom", t);
             // one tick not mirrored
         }
     }
@@ -2512,7 +2208,7 @@ public final class ModLan {
     /** ModDrones (MSG_DRONES): guest -> host its drone boat and gun, host -> guest the slot states. */
     static void sendDrones(ByteArrayOutputStream bo) {
         if (!connected || bo == null) return;
-        try { sendReliable(MSG_DRONES, bo); } catch (Throwable t) { /* sent again with the next change */ }
+        try { sendReliable(MSG_DRONES, bo); } catch (Throwable t) { ModFault.log("ModLan.sendDrones", t); /* sent again with the next change */ }
     }
 
     /** ModDrones: the guest's declared build limits (null until declared). */
@@ -2542,6 +2238,7 @@ public final class ModLan {
             o.writeBoolean(reaver); o.writeFloat(v);
             sendReliable(MSG_REAVER, bo);
         } catch (Throwable t) {
+            ModFault.log("ModLan.sendReaver", t);
             // sent again with the next change
         }
     }
@@ -2555,6 +2252,7 @@ public final class ModLan {
             o.writeByte(kind); o.writeBoolean(hidden);
             sendReliable(MSG_HELION, bo);
         } catch (Throwable t) {
+            ModFault.log("ModLan.sendHelion", t);
             // sent again with the next change
         }
     }
@@ -2568,6 +2266,7 @@ public final class ModLan {
             o.writeByte(kind); o.writeBoolean(on); o.writeInt(v);
             sendReliable(MSG_DIM, bo);
         } catch (Throwable t) {
+            ModFault.log("ModLan.sendDim", t);
             // sent again with the next change
         }
     }
@@ -2644,6 +2343,7 @@ public final class ModLan {
                     else if (to != null) lv.requestChangeLevel(to.levelName, to.jumpPortalName);
                     ModDev.ev("lan", "guest pulled to " + f.level + " found=" + (to != null));
                 } catch (Throwable t) {
+                    ModFault.log("ModLan.guestFrame", t);
                     // retried on the next host frame
                 }
             }
@@ -2677,12 +2377,12 @@ public final class ModLan {
         try {
             float bar = Math.max(1000f, ObjectRegistry.INSTANCE.game.playerInfo.nextLevelXp);
             xpRoom = Math.min(bar, xpRoom + bar * capS / 60.0f);
-        } catch (Throwable t) { /* no room added */ }
+        } catch (Throwable t) { ModFault.log("ModLan.guestFrame.2", t); /* no room added */ }
         if (x > 0) {
             xpSeen += x;
             if (x > (long) xpRoom) { x = (long) Math.max(0, xpRoom); flags++; }
             xpRoom -= x;
-            try { if (x > 0) ObjectRegistry.INSTANCE.game.playerInfo.addXp((int) Math.min(Integer.MAX_VALUE, x)); } catch (Throwable t) { /* no xp */ }
+            try { if (x > 0) ObjectRegistry.INSTANCE.game.playerInfo.addXp((int) Math.min(Integer.MAX_VALUE, x)); } catch (Throwable t) { ModFault.log("ModLan.guestFrame.3", t); /* no xp */ }
         }
         guestMission(ps, f);
         float lx = f.hx, ly = f.hy;
@@ -2710,6 +2410,7 @@ public final class ModLan {
             b.level = ps.level;
             ps.applyDamage(dmg, dummySender, b);
         } catch (Throwable t) {
+            ModFault.log("ModLan.hurt", t);
             ps.life -= dmg;
         }
     }
@@ -2754,6 +2455,7 @@ public final class ModLan {
                 shotsOut++;
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.added", t);
             // a shot not mirrored
         }
     }
@@ -2788,43 +2490,6 @@ public final class ModLan {
         return fs;
     }
 
-    private static void writeField(DataOutputStream o, Field f, Object p) throws Exception {
-        Class<?> t = f.getType();
-        if (t == float.class) o.writeFloat(f.getFloat(p));
-        else if (t == int.class) o.writeInt(f.getInt(p));
-        else if (t == long.class) o.writeLong(f.getLong(p));
-        else if (t == boolean.class) o.writeBoolean(f.getBoolean(p));
-        else if (t == double.class) o.writeDouble(f.getDouble(p));
-        else if (t == short.class) o.writeShort(f.getShort(p));
-        else if (t == byte.class) o.writeByte(f.getByte(p));
-        else if (t == char.class) o.writeChar(f.getChar(p));
-        else if (t == Vector2.class) {
-            Vector2 v = (Vector2) f.get(p);
-            o.writeBoolean(v != null);
-            if (v != null) { o.writeFloat(v.x); o.writeFloat(v.y); }
-        }
-    }
-
-    private static void readField(DataInputStream in, Field f, Object p) throws Exception {
-        Class<?> t = f.getType();
-        if (t == float.class) f.setFloat(p, in.readFloat());
-        else if (t == int.class) f.setInt(p, in.readInt());
-        else if (t == long.class) f.setLong(p, in.readLong());
-        else if (t == boolean.class) f.setBoolean(p, in.readBoolean());
-        else if (t == double.class) f.setDouble(p, in.readDouble());
-        else if (t == short.class) f.setShort(p, in.readShort());
-        else if (t == byte.class) f.setByte(p, in.readByte());
-        else if (t == char.class) f.setChar(p, in.readChar());
-        else if (t == Vector2.class) {
-            if (in.readBoolean()) {
-                float x = in.readFloat(), y = in.readFloat();
-                Vector2 v = (Vector2) f.get(p);
-                if (v == null) { v = new Vector2(); f.set(p, v); }
-                v.set(x, y);
-            }
-        }
-    }
-
     // ---------------------------------------------------------------- outgoing frames (RenderQueue.swapQueues)
     private static float viewHalfW() { return extent("xDelta"); }
 
@@ -2837,6 +2502,7 @@ public final class ModLan {
             if (fx == null) { fx = acc(GameThread.class, "xDelta"); fy = acc(GameThread.class, "yDelta"); }
             return (n.equals("xDelta") ? fx : fy).getFloat(null) / 2.0f;
         } catch (Throwable t) {
+            ModFault.log("ModLan.extent", t);
             return 1500;
         }
     }
@@ -2849,7 +2515,7 @@ public final class ModLan {
             if (nowMs - lastSendMs < 1000 / ModLanSync.hz() - 3) return;   // v45: at most SEND_HZ frames a second (15 or 10 on internet links), whatever the game's frame rate
             lastSendMs = nowMs;
             if (!refl()) return;
-            int size = fQSize.getInt(q);
+            int size = ModLanRender.size(q);
             if (ObjectRegistry.INSTANCE.game == null || ObjectRegistry.INSTANCE.game.currentLevel == null) return;
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             if (ps == null) return;
@@ -2916,6 +2582,7 @@ public final class ModLan {
                 sentFrames++;
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.beforeSwap", t);
             // frame not sent
         }
     }
@@ -2957,6 +2624,7 @@ public final class ModLan {
             ps.updateSapCoords();
             ModDev.ev("lan", "guest position restored in " + lv.id.levelName);
         } catch (Throwable t) {
+            ModFault.log("ModLan.guestPos", t);
             // not recorded this time
         }
     }
@@ -2973,6 +2641,7 @@ public final class ModLan {
             if (bad(x) || bad(y) || Math.abs(x) > 1.0e6f || Math.abs(y) > 1.0e6f || now - at > 7L * 24 * 3600 * 1000 || at > now + 60000) return null;
             return new float[]{x, y};
         } catch (Throwable t) {
+            ModFault.log("ModLan.posOf", t);
             return null;
         }
     }
@@ -3074,6 +2743,7 @@ public final class ModLan {
             Level lv = ObjectRegistry.INSTANCE.game.currentLevel;
             return lv != null && lv.id == LevelId.FFA_THE_PLAYER_PAY;
         } catch (Throwable t) {
+            ModFault.log("ModLan.inBay", t);
             return false;
         }
     }
@@ -3156,6 +2826,7 @@ public final class ModLan {
                 ModDev.ev("lan", "leaving the duel bay for " + home);
             }
         } catch (Throwable t) {
+            ModFault.log("ModLan.leaveBay", t);
             // stays in the bay; the galaxy map still jumps
         }
     }
@@ -3201,6 +2872,7 @@ public final class ModLan {
             ModFx.boom(x, y, 480, 900, 1.0f, 0.8f, 0.6f);
             ObjectRegistry.INSTANCE.soundManager.playRandomExplode();
         } catch (Throwable t) {
+            ModFault.log("ModLan.explode", t);
             // no effect
         }
     }
@@ -3228,7 +2900,7 @@ public final class ModLan {
     static float duelFloor(PlayerShip ps, float amount) {
         if (!pvp || !connected || ps == null || amount <= 0 || !inBay()) return amount;
         float sh = 0;
-        try { if (ps.shield != null) sh = Math.max(0f, ps.shield.currentValue); } catch (Throwable t) { sh = 0; }
+        try { if (ps.shield != null) sh = Math.max(0f, ps.shield.currentValue); } catch (Throwable t) { ModFault.log("ModLan.duelFloor", t); sh = 0; }
         float room = ps.life - 1.0f + sh;   // second check S6: what the shield would absorb does not lose the round
         if (amount >= room) {
             lostRound = true;
@@ -3256,7 +2928,7 @@ public final class ModLan {
     }
 
     // ------------------------------------------------------------------ JVM test access (work/dtest V49)
-    static int queueSizeOf(RenderQueue q) throws Exception { refl(); return fQSize.getInt(q); }
+    static int queueSizeOf(RenderQueue q) throws Exception { refl(); return ModLanRender.size(q); }
 
     static void hostForTest() { host(); autoAccept = true; }
 

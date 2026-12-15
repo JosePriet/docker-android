@@ -62,7 +62,7 @@ final class ModGameQueue {
                             break;
                         }
                     }
-                } catch (Exception unavailable) { /* normal drain or timeout */ }
+                } catch (Exception unavailable) { ModFault.log("ModGameQueue.run", unavailable); /* normal drain or timeout */ }
             }
         }, "station-pause").start();
     }
@@ -105,7 +105,7 @@ final class ModGameQueue {
         }
         String result;
         try { result = j.work.call(); }
-        catch (Throwable failed) { result = null; }
+        catch (Throwable failed) { ModFault.log("ModGameQueue.execute", failed); result = null; }
         final String message = result;
         j.ui.post(new Runnable() {
             public void run() {

@@ -84,7 +84,7 @@ final class ModJournal {
         SharedPreferences.Editor ed = prefs.edit();
         for (String key : patch.keySet()) put(ed, key, patch.get(key));
         try { if (ed.commit()) return true; }
-        catch (RuntimeException failed) { /* compensate below */ }
+        catch (RuntimeException failed) { ModFault.log("ModJournal.commit", failed); /* compensate below */ }
         SharedPreferences.Editor undo = prefs.edit();
         for (String key : patch.keySet()) put(undo, key, before.get(key));
         if (!undo.commit()) ModDev.ev("wallet", "rollback pending, retain image for restore");

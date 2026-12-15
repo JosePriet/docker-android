@@ -149,7 +149,7 @@
     .registers 1
 
     .prologue
-    .line 141
+    .line 144
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModSaveSig;->install:Ljava/lang/String;
 
     return-void
@@ -159,7 +159,7 @@
     .registers 1
 
     .prologue
-    .line 144
+    .line 147
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSaveSig;->install:Ljava/lang/String;
 
     return-object v0
@@ -169,7 +169,7 @@
     .registers 6
 
     .prologue
-    .line 139
+    .line 142
     const-wide/16 v0, 0x0
 
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModSaveSig;->lockedUntil:J
@@ -217,7 +217,7 @@
     .registers 4
 
     .prologue
-    .line 137
+    .line 140
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -243,12 +243,12 @@
     .registers 6
 
     .prologue
-    .line 76
+    .line 77
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 77
+    .line 78
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModSaveSig;->signAt:J
 
     sub-long v2, v0, v2
@@ -259,15 +259,15 @@
 
     if-gez v2, :cond_f
 
-    .line 96
+    .line 98
     :goto_e
     return-void
 
-    .line 78
+    .line 79
     :cond_f
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModSaveSig;->signAt:J
 
-    .line 79
+    .line 80
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModSaveSig$2;
@@ -278,12 +278,12 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 94
+    .line 96
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 95
+    .line 97
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     goto :goto_e
@@ -298,14 +298,14 @@
     .end annotation
 
     .prologue
-    .line 130
+    .line 133
     const-string v0, "HmacSHA256"
 
     invoke-static {v0}, Ljavax/crypto/Mac;->getInstance(Ljava/lang/String;)Ljavax/crypto/Mac;
 
     move-result-object v0
 
-    .line 131
+    .line 134
     new-instance v1, Ljavax/crypto/spec/SecretKeySpec;
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSaveSig;->KEY:[B
@@ -316,12 +316,12 @@
 
     invoke-virtual {v0, v1}, Ljavax/crypto/Mac;->init(Ljava/security/Key;)V
 
-    .line 132
+    .line 135
     invoke-virtual {v0, p0}, Ljavax/crypto/Mac;->doFinal([B)[B
 
     move-result-object v0
 
-    .line 133
+    .line 136
     const/4 v1, 0x0
 
     array-length v2, v0
@@ -339,7 +339,7 @@
     .prologue
     const/4 v2, 0x0
 
-    .line 101
+    .line 103
     :try_start_1
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSaveSig;->ctx:Landroid/content/Context;
 
@@ -351,7 +351,7 @@
 
     move-result-object v3
 
-    .line 102
+    .line 104
     if-eqz v3, :cond_10
 
     array-length v0, v3
@@ -361,22 +361,22 @@
     :cond_10
     const-string v0, ""
 
-    .line 125
+    .line 128
     :goto_12
     return-object v0
 
-    .line 103
+    .line 105
     :cond_13
     invoke-static {v3}, Ljava/util/Arrays;->sort([Ljava/lang/Object;)V
 
-    .line 104
+    .line 106
     const-string v0, "HmacSHA256"
 
     invoke-static {v0}, Ljavax/crypto/Mac;->getInstance(Ljava/lang/String;)Ljavax/crypto/Mac;
 
     move-result-object v4
 
-    .line 105
+    .line 107
     new-instance v0, Ljavax/crypto/spec/SecretKeySpec;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSaveSig;->KEY:[B
@@ -387,12 +387,12 @@
 
     invoke-virtual {v4, v0}, Ljavax/crypto/Mac;->init(Ljava/security/Key;)V
 
-    .line 106
+    .line 108
     const/high16 v0, 0x10000
 
     new-array v5, v0, [B
 
-    .line 108
+    .line 110
     array-length v6, v3
 
     move v1, v2
@@ -400,11 +400,11 @@
     move v0, v2
 
     :goto_2f
-    if-ge v1, v6, :cond_77
+    if-ge v1, v6, :cond_7c
 
     aget-object v2, v3, v1
 
-    .line 109
+    .line 111
     invoke-virtual {v2}, Ljava/io/File;->isFile()Z
 
     move-result v7
@@ -421,14 +421,14 @@
 
     if-lez v7, :cond_47
 
-    .line 108
+    .line 110
     :cond_44
     :goto_44
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2f
 
-    .line 110
+    .line 112
     :cond_47
     invoke-virtual {v2}, Ljava/io/File;->getName()Ljava/lang/String;
 
@@ -442,26 +442,26 @@
 
     invoke-virtual {v4, v7}, Ljavax/crypto/Mac;->update([B)V
 
-    .line 111
+    .line 113
     const/4 v7, 0x0
 
     invoke-virtual {v4, v7}, Ljavax/crypto/Mac;->update(B)V
 
-    .line 112
+    .line 114
     new-instance v7, Ljava/io/FileInputStream;
 
     invoke-direct {v7, v2}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
     :try_end_5d
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_5d} :catch_6d
 
-    .line 115
+    .line 117
     :goto_5d
     :try_start_5d
     invoke-virtual {v7, v5}, Ljava/io/FileInputStream;->read([B)I
 
     move-result v2
 
-    if-lez v2, :cond_71
+    if-lez v2, :cond_76
 
     const/4 v8, 0x0
 
@@ -471,59 +471,64 @@
 
     goto :goto_5d
 
-    .line 117
+    .line 119
     :catchall_68
     move-exception v0
 
     :try_start_69
     invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
 
-    .line 118
+    .line 120
     throw v0
     :try_end_6d
     .catch Ljava/lang/Throwable; {:try_start_69 .. :try_end_6d} :catch_6d
 
-    .line 124
+    .line 126
     :catch_6d
     move-exception v0
 
-    .line 125
+    .line 127
+    const-string v1, "ModSaveSig.signAll"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 128
     const-string v0, ""
 
     goto :goto_12
 
-    .line 117
-    :cond_71
-    :try_start_71
+    .line 119
+    :cond_76
+    :try_start_76
     invoke-virtual {v7}, Ljava/io/FileInputStream;->close()V
 
-    .line 119
+    .line 121
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_44
 
-    .line 121
-    :cond_77
-    if-nez v0, :cond_7c
+    .line 123
+    :cond_7c
+    if-nez v0, :cond_81
 
     const-string v0, ""
 
     goto :goto_12
 
-    .line 122
-    :cond_7c
+    .line 124
+    :cond_81
     invoke-virtual {v4}, Ljavax/crypto/Mac;->doFinal()[B
 
     move-result-object v0
 
-    .line 123
+    .line 125
     const/4 v1, 0x0
 
     array-length v2, v0
 
     invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModNet;->hex([BII)Ljava/lang/String;
-    :try_end_85
-    .catch Ljava/lang/Throwable; {:try_start_71 .. :try_end_85} :catch_6d
+    :try_end_8a
+    .catch Ljava/lang/Throwable; {:try_start_76 .. :try_end_8a} :catch_6d
 
     move-result-object v0
 
@@ -541,7 +546,7 @@
 
     if-nez p0, :cond_7
 
-    .line 72
+    .line 73
     :cond_6
     :goto_6
     return-void
@@ -756,6 +761,11 @@
     .line 69
     :catch_c1
     move-exception v0
+
+    .line 70
+    const-string v1, "ModSaveSig.start.2"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto/16 :goto_6
 .end method

@@ -110,7 +110,7 @@
 
     sget-object v3, Ljava/lang/Thread$State;->WAITING:Ljava/lang/Thread$State;
 
-    if-eq v2, v3, :cond_39
+    if-eq v2, v3, :cond_3e
 
     :cond_32
     monitor-exit v1
@@ -134,11 +134,15 @@
     :catch_37
     move-exception v0
 
+    const-string v1, "ModGameQueue.run"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     goto :goto_c
 
     .line 58
-    :cond_39
-    :try_start_39
+    :cond_3e
+    :try_start_3e
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/engine/GameThread;->getStackTrace()[Ljava/lang/StackTraceElement;
 
     move-result-object v2
@@ -147,8 +151,8 @@
 
     const/4 v0, 0x0
 
-    :goto_3f
-    if-ge v0, v3, :cond_73
+    :goto_44
+    if-ge v0, v3, :cond_78
 
     aget-object v4, v2, v0
 
@@ -163,15 +167,15 @@
 
     move-result v5
 
-    if-eqz v5, :cond_52
+    if-eqz v5, :cond_57
 
     .line 58
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_3f
+    goto :goto_44
 
     .line 60
-    :cond_52
+    :cond_57
     const-class v0, Lfr/testudo/spacecorsair/engine/GameThread;
 
     invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
@@ -186,7 +190,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_78
 
     const-string v0, "run"
 
@@ -199,7 +203,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_73
+    if-eqz v0, :cond_78
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$2;->val$j:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
@@ -207,10 +211,10 @@
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->access$000(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
 
     .line 64
-    :cond_73
+    :cond_78
     monitor-exit v1
-    :try_end_74
-    .catchall {:try_start_39 .. :try_end_74} :catchall_34
+    :try_end_79
+    .catchall {:try_start_3e .. :try_end_79} :catchall_34
 
     goto :goto_c
 .end method

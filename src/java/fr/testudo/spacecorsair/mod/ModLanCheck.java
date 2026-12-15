@@ -77,6 +77,7 @@ final class ModLanCheck {
             fr.testudo.spacecorsair.business.player.PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             if (ps != null) { d.maxHull = ps.maxLife; d.maxShield = ps.shield != null ? ps.shield.capacity : 0; }
         } catch (Throwable t) {
+            ModFault.log("ModLanCheck.mine", t);
             // an empty declaration: the host uses the level's tables
         }
         return d;
@@ -143,12 +144,13 @@ final class ModLanCheck {
             if (n == null || n.length() == 0 || n.length() > MAX_NAME) return null;
             return SpaceObjectType.valueOf(n).getGearSpec();
         } catch (Throwable t) {
+            ModFault.log("ModLanCheck.spec", t);
             return null;
         }
     }
 
     static float laserDps(LaserSpec l) {
-        try { float v = l.getDps(); return v > 0 && !Float.isNaN(v) && !Float.isInfinite(v) ? v : 0; } catch (Throwable t) { return 0; }
+        try { float v = l.getDps(); return v > 0 && !Float.isNaN(v) && !Float.isInfinite(v) ? v : 0; } catch (Throwable t) { ModFault.log("ModLanCheck.laserDps", t); return 0; }
     }
 
     static float missileDps(MissileSpec m) {
@@ -164,7 +166,7 @@ final class ModLanCheck {
         b = new float[n][6];
         for (SpaceObjectType t : SpaceObjectType.values()) {
             GearSpec g;
-            try { g = t.getGearSpec(); } catch (Throwable e) { continue; }
+            try { g = t.getGearSpec(); } catch (Throwable e) { ModFault.log("ModLanCheck.best", e); continue; }
             if (g == null) continue;
             String tn = t.name().toLowerCase(java.util.Locale.US);
             if (tn.contains("debug") || tn.contains("godmode") || tn.contains("cheat")) continue;   // developer items are not the level's best stock item
@@ -218,7 +220,7 @@ final class ModLanCheck {
                 try {
                     ModShips.Hull h = ModShips.hullFor(ps);
                     if (h != null) { hullDmg = Math.max(1f, h.dmg); hullShield = Math.max(1f, h.shieldCap); doomsday = h.doomsday; hullRate = 1f / Math.max(0.5f, Math.min(1f, h.reload)); misRate = 1f / Math.max(0.25f, Math.min(1f, h.missileReload)); }
-                } catch (Throwable t) { /* a stock hull */ }
+                } catch (Throwable t) { ModFault.log("ModLanCheck.limits", t); /* a stock hull */ }
             }
             refit = Math.max(0, Math.min(ModV35.REFIT_MAX, d.refit));
             ramp = !okLaser || ModWeapons.family((LaserSpec) laser) == ModWeapons.DISINT;

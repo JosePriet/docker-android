@@ -256,6 +256,10 @@
     :catch_29
     move-exception v0
 
+    const-string v1, "ModGameQueue.execute"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     const/4 v0, 0x0
 
     goto :goto_19

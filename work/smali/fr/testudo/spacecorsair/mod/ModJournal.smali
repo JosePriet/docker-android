@@ -180,7 +180,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_31
+    if-eqz v0, :cond_36
 
     const/4 v0, 0x1
 
@@ -192,8 +192,12 @@
     :catch_30
     move-exception v0
 
+    const-string v2, "ModJournal.commit"
+
+    invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     .line 88
-    :cond_31
+    :cond_36
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModJournal;->prefs:Landroid/content/SharedPreferences;
 
     invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -209,12 +213,12 @@
 
     move-result-object v3
 
-    :goto_3f
+    :goto_44
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_53
+    if-eqz v0, :cond_58
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -228,15 +232,15 @@
 
     invoke-static {v2, v0, v4}, Lfr/testudo/spacecorsair/mod/ModJournal;->put(Landroid/content/SharedPreferences$Editor;Ljava/lang/String;Ljava/lang/Object;)V
 
-    goto :goto_3f
+    goto :goto_44
 
     .line 90
-    :cond_53
+    :cond_58
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
     move-result v0
 
-    if-nez v0, :cond_60
+    if-nez v0, :cond_65
 
     const-string v0, "wallet"
 
@@ -245,7 +249,7 @@
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 91
-    :cond_60
+    :cond_65
     const/4 v0, 0x0
 
     goto :goto_2f

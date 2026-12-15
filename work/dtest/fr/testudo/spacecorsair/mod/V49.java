@@ -16,6 +16,15 @@ public class V49 {
     static void is(String n, boolean ok) { if (!ok) bad++; System.out.println((ok ? "ok V49 " : "FAIL V49 ") + n); }
 
     public static void main(String[] a) throws Exception {
+        IOException failure = new IOException("fixture");
+        long first = 5000000000L;
+        is("failure log once per site per ten seconds",
+            ModFault.logAt("test.one", failure, first)
+            && !ModFault.logAt("test.one", failure, first)
+            && ModFault.logAt("test.two", failure, first)
+            && !ModFault.logAt("test.one", failure, first + 9999999999L)
+            && ModFault.logAt("test.one", failure, first + 10000000000L)
+            && !ModFault.logAt("test.one", failure, first + 10000000001L));
         RenderQueue src = new RenderQueue(), dst = new RenderQueue();
         Texture t = new Texture(); t.resource = 0x7f020001;
         Drawable d = new Drawable(new Vector2(64, 64), t);
