@@ -56,7 +56,7 @@ public final class ModFactionFx {
         int fac = -1;
         long facAt;
         long hitAt = -99999, firedAt = -99999, healAt = -99999, shiftAt = -99999, unveilAt = -99999, drainAt = -99999;
-        long sweepAt = -99999, nextEmber, nextPull, nextFacet, spallAt = -99999;
+        long sweepAt = -99999, nextEmber, nextPull, nextFacet, spallAt = -99999, pullAt = -99999;
         float hx, hy;          // last hit, ship-local
         float dx, dy;          // drain source, world
         float life = -1, shield = -1, thrust;
@@ -137,6 +137,12 @@ public final class ModFactionFx {
         } catch (Throwable t) {
             // cosmetic
         }
+    }
+
+    /** FX item 4 (read only): a Large Varn ship is pulling wrecks or loot (its cargo bays open). */
+    static boolean pulling(Element e, long t) {
+        S s = e == null ? null : ST.get(e);
+        return s != null && t - s.pullAt < 600;
     }
 
     // ================================================================== drawing
@@ -470,6 +476,7 @@ public final class ModFactionFx {
             float dx = o.position.x - tv2.x, dy = o.position.y - tv2.y;
             if (dx * dx + dy * dy > r2) continue;
             n++;
+            s.pullAt = t;
             float ft = 0.7f;
             ModFx.part("fx_core", o.position.x, o.position.y, -dx / ft, -dy / ft, ft * 1000, w * 0.035f, w * 0.015f, 1.0f, 0.8f, 0.3f, 0.85f, true, true);
             ModFx.lastStretch(1.5f);

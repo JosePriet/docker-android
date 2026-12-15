@@ -49,6 +49,8 @@
 
 .field nextPull:J
 
+.field pullAt:J
+
 .field seen:Z
 
 .field shield:F
@@ -102,6 +104,8 @@
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModFactionFx$S;->sweepAt:J
 
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModFactionFx$S;->spallAt:J
+
+    iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModFactionFx$S;->pullAt:J
 
     .line 62
     iput v1, p0, Lfr/testudo/spacecorsair/mod/ModFactionFx$S;->life:F

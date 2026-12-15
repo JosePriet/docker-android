@@ -7,7 +7,9 @@ public class VParts {
 
     public static void main(String[] a) {
         String[] hulls = {"monolith", "tempest", "imperator", "wraith", "bastille", "secret_reaver", "leviathan", "moth",
-            "cap_spartan", "spartan_capital_1", "spartan_capital_1_stage2"};
+            "cap_spartan", "spartan_capital_1", "spartan_capital_1_stage2", "crimson_throne", "crimson_throne_stage1",
+            "crimson_throne_stage4", "crimson_throne_stage5", "cap_reaver", "secret_ironclad", "cap_ironclad", "cap_kretari",
+            "kretari_battleship_1", "cap_varn", "cap_helion", "cap_warden", "helion_titan_1", "warden_titan_1"};
         boolean all = true, inside = true, rows = true;
         for (String h : hulls) {
             float[] p = ModParts.parts(h);
@@ -15,17 +17,25 @@ public class VParts {
             if (p.length % ModParts.ROW != 0) rows = false;
             for (int o = 0; o + ModParts.ROW <= p.length; o += ModParts.ROW) {
                 int ty = (int) p[o];
-                if (ty < ModParts.RECOIL || ty > ModParts.DILATE || (int) p[o + 1] == 0) rows = false;
-                for (int k = 2; k < 8; k++) if (p[o + k] < 0 || p[o + k] > 1) inside = false;
+                if (ty < ModParts.RECOIL || ty > ModParts.STATIC || (int) p[o + 1] == 0) rows = false;
+                for (int k = 2; k < (ty == ModParts.SPIN ? 6 : 8); k++) if (p[o + k] < 0 || p[o + k] > 1) inside = false;   // SPIN: pu = mode
                 if (p[o + 2] - p[o + 4] < 0 || p[o + 2] + p[o + 4] > 1 || p[o + 3] - p[o + 5] < 0 || p[o + 3] + p[o + 5] > 1) inside = false;
             }
         }
-        is("10 picked hulls (Citadel form I + s2) have parts", all);
+        is("all 23 reviewed hulls have parts", all);
         is("rows well formed", rows);
         is("part rectangles inside the canvas", inside);
         is("police copy shares the parts", ModParts.parts("pol_monolith") == ModParts.parts("monolith"));
-        is("unpicked hulls and refit stages have none", ModParts.parts("crimson_throne") == null && ModParts.parts("monolith_stage2") == null
-            && ModParts.parts("cap_reaver") == null && ModParts.parts(null) == null);
+        is("other refit stages have none", ModParts.parts("monolith_stage2") == null && ModParts.parts("crimson_throne_stage2") == null
+            && ModParts.parts(null) == null);
+        is("one cutout name per SPIN row", ModParts.CUT.get("cap_ironclad").length == 4 && ModParts.CUT.get("cap_helion").length == 2
+            && ModParts.CUT.get("warden_titan_1").length == 2 && "cap_helion_part1".equals(ModParts.CUT.get("cap_helion")[1])
+            && ModParts.CUT.get("monolith") == null);
+        is("towers sweep within the limit", Math.abs(ModParts.spinAngle(1, 12345, 2, 0)) <= ModParts.SWIVEL_DEG);
+        is("discs turn slowly (12 degrees/s) and counter-rotate", Math.abs(ModParts.spinAngle(0, 1000, 0, 0) - 12) < 1e-3f
+            && Math.abs(ModParts.spinAngle(0, 1000, 1, 0) + 12) < 1e-3f);
+        is("rings spin up with speed", ModParts.ringRate(1) > ModParts.ringRate(0.2f) && ModParts.ringRate(5) == ModParts.ringRate(1)
+            && ModParts.ringRate(0) == ModParts.RING_IDLE);
         // no gameplay: moving parts never touch the hull's numbers (table holds only canvas geometry and triggers)
         is("recoil zero at rest", ModParts.recoil(-1) == 0 && ModParts.recoil(ModParts.RECOIL_MS) == 0);
         is("recoil peaks early then returns", ModParts.recoil(34) > 0.95f && ModParts.recoil(120) < ModParts.recoil(60));

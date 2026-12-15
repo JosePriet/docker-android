@@ -15,6 +15,8 @@
 
 
 # instance fields
+.field ang:F
+
 .field ema:F
 
 .field firedAt:J
@@ -31,6 +33,8 @@
 
 .field spin:F
 
+.field sway:F
+
 .field top:F
 
 .field turn:F
@@ -43,17 +47,17 @@
     .prologue
     const-wide/32 v0, -0x1869f
 
-    .line 268
+    .line 480
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 269
+    .line 481
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->firedAt:J
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->launchAt:J
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shieldUpAt:J
 
-    .line 270
+    .line 482
     const/high16 v0, 0x7fc00000    # Float.NaN
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F
