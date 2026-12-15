@@ -368,6 +368,7 @@ public final class ModLive {
         float[] s = state.get(e);
         if (s != null) s[5] = (float) ((System.currentTimeMillis() + 180) % 1000000L);
         ModFactionFx.fired(e);   // FX batch 2: Ironclad battery sequence
+        ModParts.fired(e);   // FX item 4: turret recoil, hatches, claws
     }
 
     private static boolean before(float until) {
@@ -447,6 +448,7 @@ public final class ModLive {
         if (!enemy && e.isPlayer) la *= ModLevDoom.lightMul();   // v38: Leviathan doomsday power-down / reboot
         float[] em = alien ? null : ModShipFx.emergency(hp, t, ph);   // FX batch 1 #3: red emergency lighting under 25%
         if (em != null) { lr = em[0]; lg = em[1]; lb = em[2]; la = Math.min(la, em[3]); }
+        ModParts.draw(e, art, x, y, w, sp, t);   // FX item 4: moving parts (under the light layer)
         ModFx.sprR(nm[0], x, y, w, w, sp, lr, lg, lb, la, true);
         if (ModVents.has(art)) ModVents.draw(e, art, x, y, w, sp, thrust, enemy, rel, t, ph);   // v73: Crucible stern vents
         // engines follow thrust; enemies burn red-shifted

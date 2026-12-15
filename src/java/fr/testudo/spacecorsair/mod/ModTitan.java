@@ -314,6 +314,11 @@ public final class ModTitan {
     private static final int[] TICK_MS = {0, 200, 250, 200};
     private static final float[] REACH = {0, 2800, 1400, 2600};
 
+    /** FX item 4 (read only): the Leviathan overcharge phase. */
+    static boolean overcharged() {
+        return state == OVER;
+    }
+
     public static boolean busy() {
         return state == CHARGE || state == FIRE;
     }

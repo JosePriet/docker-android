@@ -41,10 +41,10 @@
     .prologue
     const/4 v2, -0x1
 
-    .line 846
+    .line 847
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 838
+    .line 839
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x3
@@ -53,14 +53,14 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
-    .line 839
+    .line 840
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
-    .line 840
+    .line 841
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSkill;->ICON:[Ljava/lang/String;
 
     array-length v0, v0
@@ -69,7 +69,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->icons:[Landroid/graphics/Bitmap;
 
-    .line 841
+    .line 842
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModSkill;->ICON:[Ljava/lang/String;
 
     array-length v0, v0
@@ -78,22 +78,22 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->tried:[Z
 
-    .line 842
+    .line 843
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->skill:I
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->st:I
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->sec:I
 
-    .line 843
+    .line 844
     const/high16 v0, -0x40800000    # -1.0f
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->frac:F
 
-    .line 847
+    .line 848
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->d:F
 
-    .line 848
+    .line 849
     const-string v0, "Skill"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -102,7 +102,7 @@
 
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 849
+    .line 850
     return-void
 .end method
 
@@ -112,7 +112,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 858
+    .line 859
     if-ltz p1, :cond_8
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSkill;->ICON:[Ljava/lang/String;
@@ -121,12 +121,12 @@
 
     if-lt p1, v1, :cond_9
 
-    .line 871
+    .line 872
     :cond_8
     :goto_8
     return-object v0
 
-    .line 859
+    .line 860
     :cond_9
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->tried:[Z
 
@@ -134,14 +134,14 @@
 
     if-nez v1, :cond_2d
 
-    .line 860
+    .line 861
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->tried:[Z
 
     const/4 v2, 0x1
 
     aput-boolean v2, v1, p1
 
-    .line 863
+    .line 864
     :try_start_14
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->getContext()Landroid/content/Context;
 
@@ -155,7 +155,7 @@
 
     move-result-object v0
 
-    .line 864
+    .line 865
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->icons:[Landroid/graphics/Bitmap;
 
     invoke-static {v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
@@ -167,7 +167,7 @@
     .catch Ljava/lang/Throwable; {:try_start_14 .. :try_end_28} :catch_32
     .catchall {:try_start_14 .. :try_end_28} :catchall_40
 
-    .line 868
+    .line 869
     if-eqz v0, :cond_2d
 
     :try_start_2a
@@ -175,7 +175,7 @@
     :try_end_2d
     .catch Ljava/lang/Throwable; {:try_start_2a .. :try_end_2d} :catch_47
 
-    .line 871
+    .line 872
     :cond_2d
     :goto_2d
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->icons:[Landroid/graphics/Bitmap;
@@ -184,11 +184,11 @@
 
     goto :goto_8
 
-    .line 865
+    .line 866
     :catch_32
     move-exception v1
 
-    .line 866
+    .line 867
     :try_start_33
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->icons:[Landroid/graphics/Bitmap;
 
@@ -198,7 +198,7 @@
     :try_end_38
     .catchall {:try_start_33 .. :try_end_38} :catchall_40
 
-    .line 868
+    .line 869
     if-eqz v0, :cond_2d
 
     :try_start_3a
@@ -223,12 +223,12 @@
     :try_end_46
     .catch Ljava/lang/Throwable; {:try_start_43 .. :try_end_46} :catch_49
 
-    .line 869
+    .line 870
     :cond_46
     :goto_46
     throw v1
 
-    .line 868
+    .line 869
     :catch_47
     move-exception v0
 
@@ -256,16 +256,16 @@
 
     const/high16 v13, 0x40400000    # 3.0f
 
-    .line 876
+    .line 877
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->skill:I
 
     if-gez v0, :cond_d
 
-    .line 918
+    .line 919
     :goto_c
     return-void
 
-    .line 877
+    .line 878
     :cond_d
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->getWidth()I
 
@@ -283,14 +283,14 @@
 
     mul-float/2addr v0, v13
 
-    .line 878
+    .line 879
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModSkill;->COL:[[F
 
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->skill:I
 
     aget-object v1, v1, v2
 
-    .line 879
+    .line 880
     aget v2, v1, v9
 
     mul-float/2addr v2, v6
@@ -315,7 +315,7 @@
 
     move-result v6
 
-    .line 880
+    .line 881
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     sub-float v2, v11, v0
@@ -324,46 +324,46 @@
 
     invoke-virtual {v1, v0, v0, v2, v3}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 881
+    .line 882
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 882
+    .line 883
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     const v1, -0x4fefe7e0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 883
+    .line 884
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 884
+    .line 885
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->skill:I
 
     invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->icon(I)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
-    .line 885
+    .line 886
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->st:I
 
     if-nez v0, :cond_136
 
     move v1, v4
 
-    .line 886
+    .line 887
     :goto_5b
     if-eqz v2, :cond_88
 
-    .line 887
+    .line 888
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     if-nez v1, :cond_66
@@ -380,14 +380,14 @@
     :goto_68
     invoke-virtual {v3, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 888
+    .line 889
     new-instance v0, Landroid/graphics/RectF;
 
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     invoke-direct {v0, v3}, Landroid/graphics/RectF;-><init>(Landroid/graphics/RectF;)V
 
-    .line 889
+    .line 890
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->d:F
 
     mul-float/2addr v3, v13
@@ -398,21 +398,21 @@
 
     invoke-virtual {v0, v3, v5}, Landroid/graphics/RectF;->inset(FF)V
 
-    .line 890
+    .line 891
     const/4 v3, 0x0
 
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v2, v3, v0, v5}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 891
+    .line 892
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     const/16 v2, 0xff
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 893
+    .line 894
     :cond_88
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
@@ -420,28 +420,28 @@
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 894
+    .line 895
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->st:I
 
     const/4 v2, 0x3
 
     if-ne v0, v2, :cond_13d
 
-    .line 896
+    .line 897
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 897
+    .line 898
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     const/high16 v1, -0x67000000
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 898
+    .line 899
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     const/high16 v0, -0x3d4c0000    # -90.0f
@@ -466,14 +466,14 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 899
+    .line 900
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 900
+    .line 901
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->d:F
@@ -482,26 +482,26 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 901
+    .line 902
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     const v1, -0xb5aaa0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 902
+    .line 903
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawOval(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 903
+    .line 904
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 904
+    .line 905
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     const/high16 v7, -0x3d4c0000    # -90.0f
@@ -516,28 +516,28 @@
 
     invoke-virtual/range {v5 .. v10}, Landroid/graphics/Canvas;->drawArc(Landroid/graphics/RectF;FFZLandroid/graphics/Paint;)V
 
-    .line 905
+    .line 906
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 906
+    .line 907
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 907
+    .line 908
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 908
+    .line 909
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41700000    # 15.0f
@@ -548,12 +548,12 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 909
+    .line 910
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setFakeBoldText(Z)V
 
-    .line 910
+    .line 911
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->d:F
@@ -568,7 +568,7 @@
 
     invoke-virtual {v0, v1, v2, v3, v4}, Landroid/graphics/Paint;->setShadowLayer(FFFI)V
 
-    .line 911
+    .line 912
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->sec:I
 
     invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -595,7 +595,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 912
+    .line 913
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0}, Landroid/graphics/Paint;->clearShadowLayer()V
@@ -605,16 +605,16 @@
     :cond_136
     move v1, v9
 
-    .line 885
+    .line 886
     goto/16 :goto_5b
 
-    .line 887
+    .line 888
     :cond_139
     const/16 v0, 0x8c
 
     goto/16 :goto_68
 
-    .line 914
+    .line 915
     :cond_13d
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
@@ -629,12 +629,12 @@
 
     invoke-virtual {v2, v0}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 915
+    .line 916
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v6}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 916
+    .line 917
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->r:Landroid/graphics/RectF;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->p:Landroid/graphics/Paint;
@@ -643,7 +643,7 @@
 
     goto/16 :goto_c
 
-    .line 914
+    .line 915
     :cond_157
     const/high16 v0, 0x40a00000    # 5.0f
 
@@ -654,7 +654,7 @@
     .registers 7
 
     .prologue
-    .line 852
+    .line 853
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->skill:I
 
     if-ne p1, v0, :cond_1c
@@ -681,11 +681,11 @@
 
     if-ne p4, v0, :cond_1c
 
-    .line 855
+    .line 856
     :goto_1b
     return-void
 
-    .line 853
+    .line 854
     :cond_1c
     iput p1, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->skill:I
 
@@ -695,7 +695,7 @@
 
     iput p4, p0, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->sec:I
 
-    .line 854
+    .line 855
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSkill$SkillButton;->invalidate()V
 
     goto :goto_1b

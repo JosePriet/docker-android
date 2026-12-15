@@ -219,6 +219,7 @@ public final class ModSkill {
         if (k == BURST) { state = COOL; timer = COOL_MS[k]; coolTotal = timer; }
         else { state = ACTIVE; activeMs = k == BARRAGE ? 1800 : BULWARK_MS; }
         ModDev.ev("skill", "cast " + NAME[k]);
+        ModParts.skill();   // FX item 4: hatches / panels that open on a skill
         float sz = size(ps);
         try {
             ModQol.addShake(SHAKE_CAST[k]);
