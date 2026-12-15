@@ -174,17 +174,25 @@ public final class ModRefitScreen {
 
         void refit() {
             if (animating() || rf == null || rf[2].length() == 0) return;
-            int before = level();
+            final int before = Integer.parseInt(rf[0]);
             int sBefore = form;
             Bitmap was = cur;
             String wasArt = curArt;
-            String msg = ModV35.buy();
+            ModV35.buy(ship, before, new ModGameQueue.Reply(act) {
+                void done(String message) {
+                    if (dlg.isShowing()) finishRefit(before, sBefore, was, wasArt, message);
+                }
+            });
+        }
+
+        void finishRefit(int before, int sBefore, Bitmap was, String wasArt, String msg) {
             ModDev.ev("refitscreen", String.valueOf(msg));
             try {   // the station's credit counter shows the new balance at once
                 if (act instanceof fr.testudo.spacecorsair.activity.StationActivity) ((fr.testudo.spacecorsair.activity.StationActivity) act).updateTexts();
             } catch (Throwable t) { /* refreshes on the next screen */ }
             int after = level();
-            if (after <= before) {
+            if (msg == null || after <= before) {
+                reload();
                 status = msg != null ? msg : ModLang.tr("Refit failed.");
                 statusUntil = System.currentTimeMillis() + 3500;
                 return;

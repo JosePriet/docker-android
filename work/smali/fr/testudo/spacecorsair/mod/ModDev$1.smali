@@ -24,7 +24,7 @@
 
 
 # direct methods
-.method constructor <init>(Landroid/widget/EditText;Landroid/app/Activity;)V
+.method constructor <init>(Landroid/app/Activity;Landroid/widget/EditText;)V
     .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,9 +34,9 @@
 
     .prologue
     .line 155
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$input:Landroid/widget/EditText;
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$a:Landroid/app/Activity;
 
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$a:Landroid/app/Activity;
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$input:Landroid/widget/EditText;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,35 +46,25 @@
 
 # virtual methods
 .method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 6
+    .registers 5
 
     .prologue
     .line 157
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$input:Landroid/widget/EditText;
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$a:Landroid/app/Activity;
 
-    invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$input:Landroid/widget/EditText;
 
-    move-result-object v0
+    invoke-virtual {v1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v0
+    invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->redeem(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v0
+    # invokes: Lfr/testudo/spacecorsair/mod/ModDev;->redeemAsync(Landroid/app/Activity;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->access$000(Landroid/app/Activity;Ljava/lang/String;)V
 
     .line 158
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModDev$1;->val$a:Landroid/app/Activity;
-
-    const/4 v2, 0x1
-
-    invoke-static {v1, v0, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-
-    .line 159
     return-void
 .end method
