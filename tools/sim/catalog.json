@@ -1,0 +1,614 @@
+{
+  "bounty": [
+    355.5,
+    816.7245,
+    1328.572,
+    1876.3403,
+    2452.4695,
+    3052.257,
+    3672.4614,
+    4310.6978,
+    4965.13,
+    5634.2954,
+    6316.999,
+    7012.245,
+    7719.1885,
+    8437.102,
+    9165.351,
+    9903.384,
+    10650.704,
+    11406.874,
+    12171.495,
+    12944.212,
+    13724.697,
+    14512.653,
+    15307.808,
+    16109.909,
+    16918.725,
+    17734.037,
+    18555.648,
+    19383.37,
+    20217.023,
+    21056.447,
+    21901.488,
+    22752.0,
+    23607.846,
+    24468.893,
+    25335.02,
+    26206.113,
+    27082.059,
+    27962.752,
+    28848.096,
+    29737.988,
+    30632.344
+  ],
+  "ccef": 10000000,
+  "coreChance": 0.4,
+  "parts": 15,
+  "pool_helion": 2,
+  "pool_ironclad": 3,
+  "pool_kretari": 2,
+  "pool_reaver": 2,
+  "pool_spartan": 3,
+  "pool_varn": 2,
+  "pool_warden": 3,
+  "rareK": [
+    12.5,
+    2.0,
+    0.5
+  ],
+  "rareP": [
+    0.04,
+    0.25,
+    1.0
+  ],
+  "ships": {
+    "alienBlatte": {
+      "cls": "Capital",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 28,
+      "price": 1300000,
+      "refit": 1430000,
+      "tech": 3
+    },
+    "alienRat": {
+      "cls": "Frigate",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 10,
+      "price": 30000,
+      "refit": 33000,
+      "tech": 3
+    },
+    "alienUfo": {
+      "cls": "Destroyer",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 19,
+      "price": 250000,
+      "refit": 275000,
+      "tech": 3
+    },
+    "condorPlayerShip": {
+      "cls": "Frigate",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 7,
+      "price": 45000,
+      "refit": 49500,
+      "tech": 2
+    },
+    "corvette": {
+      "cls": "Battlecruiser",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 27,
+      "price": 480000,
+      "refit": 528000,
+      "tech": 1
+    },
+    "defaultPlayerShip": {
+      "cls": "Frigate",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 0,
+      "price": 5000,
+      "refit": 5500,
+      "tech": 1
+    },
+    "hullAlbatros": {
+      "cls": "Cruiser",
+      "core": "reaver",
+      "gate": "license",
+      "level": 16,
+      "price": 150000,
+      "refit": 165000,
+      "tech": 1
+    },
+    "hullAurora": {
+      "cls": "Destroyer",
+      "core": "helion",
+      "gate": "license",
+      "level": 13,
+      "price": 95000,
+      "refit": 104500,
+      "tech": 2
+    },
+    "hullBastille": {
+      "cls": "Battleship",
+      "core": "varn",
+      "gate": "license",
+      "level": 31,
+      "price": 1800000,
+      "refit": 1980000,
+      "tech": 2
+    },
+    "hullBastion": {
+      "cls": "Destroyer",
+      "core": "spartan",
+      "gate": "license",
+      "level": 4,
+      "price": 40000,
+      "refit": 44000,
+      "tech": 1
+    },
+    "hullBreaker": {
+      "cls": "Destroyer",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 16,
+      "price": 110000,
+      "refit": 121000,
+      "tech": 2
+    },
+    "hullBulldog": {
+      "cls": "Destroyer",
+      "core": "reaver",
+      "gate": "license",
+      "level": 7,
+      "price": 48000,
+      "refit": 52800,
+      "tech": 1
+    },
+    "hullBulwark": {
+      "cls": "Industrial",
+      "core": "warden",
+      "gate": "retired",
+      "level": 19,
+      "price": 200000,
+      "refit": 220000,
+      "tech": 2
+    },
+    "hullCardinal": {
+      "cls": "Cruiser",
+      "core": "varn",
+      "gate": "license",
+      "level": 25,
+      "price": 320000,
+      "refit": 352000,
+      "tech": 2
+    },
+    "hullCobalt": {
+      "cls": "Destroyer",
+      "core": "varn",
+      "gate": "license",
+      "level": 13,
+      "price": 100000,
+      "refit": 110000,
+      "tech": 2
+    },
+    "hullComet": {
+      "cls": "Frigate",
+      "core": "helion",
+      "gate": "license",
+      "level": 2,
+      "price": 20000,
+      "refit": 22000,
+      "tech": 1
+    },
+    "hullDev": {
+      "cls": "Titan",
+      "core": "neutral",
+      "gate": "dev",
+      "level": 1,
+      "price": 999999999,
+      "refit": 1099999976,
+      "tech": 3
+    },
+    "hullFoundry": {
+      "cls": "Industrial",
+      "core": "ironclad",
+      "gate": "retired",
+      "level": 22,
+      "price": 240000,
+      "refit": 264000,
+      "tech": 2
+    },
+    "hullGraywall": {
+      "cls": "Industrial",
+      "core": "varn",
+      "gate": "retired",
+      "level": 27,
+      "price": 400000,
+      "refit": 440000,
+      "tech": 2
+    },
+    "hullHarbinger": {
+      "cls": "Battlecruiser",
+      "core": "kretari",
+      "gate": "license",
+      "level": 27,
+      "price": 520000,
+      "refit": 572000,
+      "tech": 2
+    },
+    "hullHornet": {
+      "cls": "Destroyer",
+      "core": "spartan",
+      "gate": "license",
+      "level": 10,
+      "price": 80000,
+      "refit": 88000,
+      "tech": 2
+    },
+    "hullHydra": {
+      "cls": "Cruiser",
+      "core": "varn",
+      "gate": "license",
+      "level": 22,
+      "price": 270000,
+      "refit": 297000,
+      "tech": 2
+    },
+    "hullImperator": {
+      "cls": "Battleship",
+      "core": "ironclad",
+      "gate": "license",
+      "level": 30,
+      "price": 1200000,
+      "refit": 1320000,
+      "tech": 1
+    },
+    "hullIronside": {
+      "cls": "Cruiser",
+      "core": "ironclad",
+      "gate": "license",
+      "level": 19,
+      "price": 180000,
+      "refit": 198000,
+      "tech": 1
+    },
+    "hullKite": {
+      "cls": "Frigate",
+      "core": "warden",
+      "gate": "license",
+      "level": 1,
+      "price": 12000,
+      "refit": 13200,
+      "tech": 1
+    },
+    "hullLeviathan": {
+      "cls": "Titan",
+      "core": "spartan",
+      "gate": "license",
+      "level": 32,
+      "price": 4000000,
+      "refit": 4400000,
+      "tech": 3
+    },
+    "hullMantis": {
+      "cls": "Cruiser",
+      "core": "spartan",
+      "gate": "license",
+      "level": 16,
+      "price": 160000,
+      "refit": 176000,
+      "tech": 1
+    },
+    "hullMonolith": {
+      "cls": "Battleship",
+      "core": "spartan",
+      "gate": "license",
+      "level": 30,
+      "price": 1100000,
+      "refit": 1210000,
+      "tech": 1
+    },
+    "hullMoth": {
+      "cls": "Capital",
+      "core": "varn",
+      "gate": "license",
+      "level": 32,
+      "price": 3500000,
+      "refit": 3850000,
+      "tech": 2
+    },
+    "hullMule": {
+      "cls": "Industrial",
+      "core": "warden",
+      "gate": "retired",
+      "level": 4,
+      "price": 35000,
+      "refit": 38500,
+      "tech": 1
+    },
+    "hullNightjar": {
+      "cls": "Frigate",
+      "core": "helion",
+      "gate": "license",
+      "level": 10,
+      "price": 65000,
+      "refit": 71500,
+      "tech": 2
+    },
+    "hullRaptor": {
+      "cls": "Cruiser",
+      "core": "reaver",
+      "gate": "license",
+      "level": 22,
+      "price": 280000,
+      "refit": 308000,
+      "tech": 2
+    },
+    "hullRaven": {
+      "cls": "Destroyer",
+      "core": "helion",
+      "gate": "license",
+      "level": 16,
+      "price": 120000,
+      "refit": 132000,
+      "tech": 2
+    },
+    "hullSanctum": {
+      "cls": "Cruiser",
+      "core": "ironclad",
+      "gate": "license",
+      "level": 22,
+      "price": 260000,
+      "refit": 286000,
+      "tech": 2
+    },
+    "hullSecretHelion": {
+      "cls": "Battlecruiser",
+      "core": "helion",
+      "gate": "honored-helion",
+      "level": 29,
+      "price": 1600000,
+      "refit": 1760000,
+      "tech": 3
+    },
+    "hullSecretIronclad": {
+      "cls": "Battleship",
+      "core": "ironclad",
+      "gate": "honored-ironclad",
+      "level": 31,
+      "price": 3000000,
+      "refit": 3300000,
+      "tech": 3
+    },
+    "hullSecretKretari": {
+      "cls": "Cruiser",
+      "core": "kretari",
+      "gate": "honored-kretari",
+      "level": 27,
+      "price": 900000,
+      "refit": 990000,
+      "tech": 3
+    },
+    "hullSecretReaver": {
+      "cls": "Battleship",
+      "core": "reaver",
+      "gate": "honored-reaver",
+      "level": 31,
+      "price": 2500000,
+      "refit": 2750000,
+      "tech": 3
+    },
+    "hullSecretSpartan": {
+      "cls": "Battlecruiser",
+      "core": "spartan",
+      "gate": "honored-spartan",
+      "level": 29,
+      "price": 1600000,
+      "refit": 1760000,
+      "tech": 3
+    },
+    "hullSecretVarn": {
+      "cls": "Battlecruiser",
+      "core": "varn",
+      "gate": "honored-varn",
+      "level": 29,
+      "price": 1600000,
+      "refit": 1760000,
+      "tech": 3
+    },
+    "hullSecretWarden": {
+      "cls": "Cruiser",
+      "core": "warden",
+      "gate": "honored-warden",
+      "level": 27,
+      "price": 900000,
+      "refit": 990000,
+      "tech": 3
+    },
+    "hullSeraph": {
+      "cls": "Destroyer",
+      "core": "warden",
+      "gate": "license",
+      "level": 7,
+      "price": 52000,
+      "refit": 57200,
+      "tech": 1
+    },
+    "hullShade": {
+      "cls": "Frigate",
+      "core": "warden",
+      "gate": "license",
+      "level": 3,
+      "price": 30000,
+      "refit": 33000,
+      "tech": 2
+    },
+    "hullSovereign": {
+      "cls": "Battlecruiser",
+      "core": "varn",
+      "gate": "license",
+      "level": 28,
+      "price": 600000,
+      "refit": 660000,
+      "tech": 2
+    },
+    "hullSunlance": {
+      "cls": "Battlecruiser",
+      "core": "varn",
+      "gate": "license",
+      "level": 28,
+      "price": 640000,
+      "refit": 704000,
+      "tech": 2
+    },
+    "hullTalon": {
+      "cls": "Frigate",
+      "core": "helion",
+      "gate": "license",
+      "level": 7,
+      "price": 50000,
+      "refit": 55000,
+      "tech": 2
+    },
+    "hullTempest": {
+      "cls": "Battleship",
+      "core": "ironclad",
+      "gate": "license",
+      "level": 32,
+      "price": 1900000,
+      "refit": 2090000,
+      "tech": 2
+    },
+    "hullThrone": {
+      "cls": "Titan",
+      "core": "reaver",
+      "gate": "license",
+      "level": 32,
+      "price": 4000000,
+      "refit": 4400000,
+      "tech": 3
+    },
+    "hullTidewarden": {
+      "cls": "Destroyer",
+      "core": "warden",
+      "gate": "license",
+      "level": 4,
+      "price": 38000,
+      "refit": 41800,
+      "tech": 1
+    },
+    "hullTortoise": {
+      "cls": "Industrial",
+      "core": "ironclad",
+      "gate": "retired",
+      "level": 13,
+      "price": 110000,
+      "refit": 121000,
+      "tech": 2
+    },
+    "hullVerdant": {
+      "cls": "Battlecruiser",
+      "core": "spartan",
+      "gate": "license",
+      "level": 25,
+      "price": 420000,
+      "refit": 462000,
+      "tech": 1
+    },
+    "hullViper": {
+      "cls": "Frigate",
+      "core": "reaver",
+      "gate": "license",
+      "level": 1,
+      "price": 10000,
+      "refit": 11000,
+      "tech": 1
+    },
+    "hullWarlord": {
+      "cls": "Battlecruiser",
+      "core": "reaver",
+      "gate": "license",
+      "level": 27,
+      "price": 500000,
+      "refit": 550000,
+      "tech": 2
+    },
+    "hullWraith": {
+      "cls": "Battleship",
+      "core": "varn",
+      "gate": "license",
+      "level": 32,
+      "price": 2000000,
+      "refit": 2200000,
+      "tech": 2
+    },
+    "megatronShip": {
+      "cls": "Battleship",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 20,
+      "price": 500000,
+      "refit": 550000,
+      "tech": 3
+    },
+    "policeShip": {
+      "cls": "Cruiser",
+      "core": "neutral",
+      "gate": "stock",
+      "level": 12,
+      "price": 140000,
+      "refit": 154000,
+      "tech": 3
+    }
+  },
+  "xp": [
+    1200,
+    1300,
+    1600,
+    2800,
+    3000,
+    3100,
+    3300,
+    3400,
+    3600,
+    3700,
+    3900,
+    4200,
+    4500,
+    6500,
+    6900,
+    7300,
+    9400,
+    10500,
+    11900,
+    13000,
+    14600,
+    15600,
+    17200,
+    18400,
+    19700,
+    21900,
+    23400,
+    25000,
+    27300,
+    29200,
+    31300,
+    35700,
+    38200,
+    40900,
+    47500,
+    50900,
+    54400,
+    64700,
+    69200,
+    74000,
+    80000
+  ]
+}

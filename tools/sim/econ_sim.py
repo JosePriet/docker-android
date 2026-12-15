@@ -1,151 +1,122 @@
-#!/usr/bin/env python3
-"""Space Corsair v34 economy/XP simulation (standalone, no game edits).
-Usage: python3 econ_sim.py [report_path]. Stdlib only. All assumptions are PARAMETERS below."""
-import itertools, sys, os
+"""Expected per-pilot outcomes. No fitting of income parameters to target times."""
+import json
+from pathlib import Path
+import sys
 
-# ---- stock facts (verified in ModQol.java: bounty 18*(lv+1)^2, elite x2, boss x8, missions x3, sell 0.25)
-XP_STOCK = [1200,1300,1600,2800,4500,5000,8000,12000,15000,16000,18000,20000,22000,25000,29000,34000,37000]
-CAP = 40
-GROWTH = 0.08                 # owner A2: +8%/level above L17
-# ---- player model parameters (assumptions)
-P = dict(
-    kills_h=40, elites_h=4, bosses_h=0.3,      # per hour at matched level
-    xp_k=7.0, xp_p=1.5,                        # ASSUMED xp per normal kill = xp_k*(lv+1)^xp_p (not found in mod code)
-    elite_xp=2.0, boss_xp=8.0,                 # xp multipliers vs normal kill (assumed = bounty multipliers)
-    deaths_h=3, death_cap=0.15,                # B3
-    missions_h=1.5, mission_base=3.0,          # stock mission reward = mission_base * bounty(lv) per mission
-    gear_frac=0.5,                             # full gear fit cost = gear_frac * hull price (per class)
-    resale=0.5,                                # previous hull resold at resale*price
-    rare_p=(0.04, 0.25, 1.0),                  # G3 rare salvage odds per kill: normal, elite, boss (owner OK 2026-10-30)
-)
+CATALOG = Path(__file__).with_name('catalog.json')
+TARGETS = {'Cruiser': 2, 'Battleship': 8, 'Titan': 20}
+# Scenario assumptions. A co-op host sees more kills, not the guest's wallet.
+KILLS = (40, 4, 0.3)
+WEIGHTS = (1, 2, 8)
+COOP_RATE = 1.5
+CLEAR_LEVEL = 20
+STEP = .02
+GEAR = .50
 
-def rare(T):
-    """v37: rare salvage is the sim's loot term. Each kill class pays loot_share x its own bounty on average, so the
-    salvage amount (in kill credits) is loot_share / odds. ModV34.RARE_P / RARE_K must equal these (pace_check.py)."""
-    return [(p, T["loot"]/p) for p in P["rare_p"]]
-# ship price targets (cheapest of class, from owner/task list) and ladder
-SHIPS = [("cruiser",150e3),("battleship",1.1e6),("titan",6e6)]
-TARGET_H = {"cruiser":2,"battleship":8,"titan":20}
-# ---- tunables (the proposal)
-TUNE_STOCK = dict(kb=1.0, bp=2.0, loot=0.0, mf=3.0)   # stock: 18*(lv+1)^2, no loot share, missions x3
 
-def xp_table():
-    t = list(XP_STOCK)
-    for _ in range(18, CAP+1): t.append(t[-1]*(1+GROWTH))
-    return t                                    # t[i] = XP to go from level i+1 to i+2 (len 40 -> L1..L40 entries)
+def route(data):
+    """Cheapest standard line. Stock ships have no class licence. Keep owned hulls."""
+    owned = {'Frigate'}
+    result = []
+    ships = data['ships']
+    for cls in TARGETS:
+        candidates = []
+        for name, h in ships.items():
+            if h['cls'] != cls or h['gate'] not in ('stock', 'license'):
+                continue
+            if h['gate'] == 'license':
+                prerequisite = {'Cruiser': 'Destroyer', 'Battleship': 'Battlecruiser', 'Titan': 'Battleship'}[cls]
+                if prerequisite not in owned or (cls != 'Titan' and h['tech'] == 2):
+                    continue
+            candidates.append((h['price'], h['level'], name))
+        _, _, name = min(candidates)
+        result.append(dict(ships[name], name=name))
+        owned.add(cls)
+    return result
 
-def bounty(lv, T):  return 18*T["kb"]*(lv+1)**T["bp"]
-def xp_kill(lv):    return P["xp_k"]*(lv+1)**P["xp_p"]
 
-def income(lv, T):
-    b = bounty(lv, T)
-    kills = P["kills_h"]*b + P["elites_h"]*b*2 + P["bosses_h"]*b*8
-    loot = T["loot"]*kills
-    miss = P["missions_h"]*T["mf"]*b*P["mission_base"]/3.0*1.0
-    return kills, loot, miss
+def rates(data, coop):
+    kills = [n * (COOP_RATE if coop else 1) for n in KILLS]
+    units = sum(n * w for n, w in zip(kills, WEIGHTS))
+    drops = sum(n * p for n, p in zip(kills, data['rareP']))
+    salvage = sum(n*w*p*k for n, w, p, k in zip(kills, WEIGHTS, data['rareP'], data['rareK']))
+    gross = units + salvage + 1.5 * 3
+    return dict(kills=units, salvage=salvage, drops=drops, bosses=kills[2],
+                parts=drops + .15*kills[1] + 2*kills[2], gross=gross,
+                net=gross - 3 * min(2, .05*gross))
 
-def death_cost(lv, T):
-    gross = sum(income(lv, T))
-    raw = 2*bounty(lv, T)                       # v37: the game's fee, 2 same-level bounties (ModV34.deathFee)
-    cap = P["death_cap"]*gross/P["deaths_h"]
-    return min(raw, cap), raw, cap, P["deaths_h"]*min(raw, cap)/gross
 
-def xp_rate(lv):
-    return xp_kill(lv)*(P["kills_h"]+P["elites_h"]*P["elite_xp"]+P["bosses_h"]*P["boss_xp"])
+def simulate(data, coop=False, clear=False):
+    """A separate save fork for each first full refit. No later purchases on that fork."""
+    r = rates(data, coop)
+    rows = route(data)
+    lv = index = 0
+    xp = earned = spent = 0.
+    paid = False
+    for step in range(int(600 / STEP)):
+        t = step * STEP
+        if clear and not paid and lv >= CLEAR_LEVEL:
+            earned += data['ccef']
+            paid = True
+        for i, h in enumerate(rows):
+            if lv >= h['level']:
+                h.setdefault('unlock', t)
+            if index == i:
+                if earned - spent >= h['price']:
+                    h.setdefault('cash', t)
+                cost = h['price'] * (1 + GEAR)
+                if earned - spent >= cost:
+                    h.setdefault('fitted', t)
+                    if 'unlock' in h:
+                        spent += cost
+                        index += 1
+                        h.update(buy=t, refit_goal=spent+h['refit'])
+            if 'buy' in h and 'full' not in h:
+                pool = data.get('pool_' + h['core'], 1)
+                cores = t * r['bosses'] * data['coreChance'] / pool
+                if earned >= h['refit_goal'] and t * r['parts'] >= data['parts'] and (paid or cores >= 1):
+                    h['full'] = t
+        if all('full' in h for h in rows):
+            return rows
+        earned += STEP * data['bounty'][lv] * r['net']
+        xp += STEP * 7 * (lv+1)**1.5 * r['kills']
+        while lv < len(data['xp'])-1 and xp >= data['xp'][lv]:
+            xp -= data['xp'][lv]
+            lv += 1
+    raise ValueError('unreachable milestone')
 
-def simulate(T, dt=0.02, tmax=600, full=False):
-    xt = xp_table(); lv, xp, t, cash = 1, 0.0, 0.0, 0.0
-    lvl_h = {}; owned = 0.0; res = {}; i = 0
-    while t < tmax and (i < len(SHIPS) or (full and lv < CAP)):
-        if lv < CAP: 
-            xp += xp_rate(lv)*dt
-            while lv < CAP and xp >= xt[lv-1]:
-                xp -= xt[lv-1]; lv += 1; lvl_h[lv] = t
-        inc = sum(income(lv, T)) - P["deaths_h"]*death_cost(lv, T)[0]
-        cash += inc*dt; t += dt
-        if i >= len(SHIPS): continue
-        name, price = SHIPS[i]
-        cost = price*(1+P["gear_frac"]) - owned
-        if cash >= cost:
-            cash -= cost; owned = price*P["resale"]; res[name] = (t, lv); i += 1
-    return res, lvl_h
 
-def err(T):
-    res, _ = simulate(T, dt=0.05)
-    e = 0
-    for n,_p in SHIPS:
-        h = res.get(n, (400,0))[0]
-        e += (h/TARGET_H[n]-1)**2
-    return e
+def report(data, path):
+    lines = ['# Space Corsair catalog pace', '',
+             'Hours from L0, zero cash and the starter frigate. The cheapest eligible route retains its ships.',
+             'Cash covers the bare hull. Fitted includes 50% for gear. Buy requires fitting, level and licence.',
+             'Full is a separate save fork at each purchase, diverting subsequent income to that ship alone.',
+             'It requires all ten refits, %d parts and one matching core. Materials accrue from the start.' % data['parts'],
+             '', '| Run | Hull | Price | Level | Cash h | Fitted h | Unlock h | Buy h | Full h | Target h |',
+             '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    scenarios = {}
+    for coop in (False, True):
+        for clear in (False, True):
+            label = ('Co-op host' if coop else 'Solo') + (' + CCEF' if clear else '')
+            scenarios[label] = rows = simulate(data, coop, clear)
+            for h in rows:
+                times = ' | '.join('%.2f' % h[k] for k in ('cash', 'fitted', 'unlock', 'buy', 'full'))
+                lines.append(f"| {label} | {h['cls']} ({h['name']}) | {h['price']:,} | {h['level']} | {times} | {TARGETS[h['cls']]} |")
+    lines += ['', '## Assumptions and limits', '',
+              '- Each 0.02 h step uses the game XP table and bounty. Assume 40 normal, 4 elite and 0.3 boss kills/h, matched XP of 7 × (level + 1)^1.5 and 1/2/8 reward weights.',
+              '- Assume 1.5 average missions/h worth three bounties each, three deaths/h costing two bounties each capped at 15% combined, no resale or other spending.',
+              '- Co-op models a host at 1.5× kill throughput, shared XP and personal loot. No wallet pooling. This is a sensitivity estimate.',
+              f"- CCEF means one successful clear at L{CLEAR_LEVEL} for {data['ccef']:,} credits and cores. Its timing is assumed. No repeat, hunt time or alien-credit conversion.",
+              '- Expected materials include rare salvage, 15% elite parts, two parts per boss and targeted stock boss pools. One expected core is a planning threshold, not a guaranteed drop. No renegade hunts.',
+              '- No reputation, premium, retired or dev hulls. Stock purchases bypass mod licences. Both standard titans tie on price and level. The ID breaks ties.',
+              '', '## Standard ship catalog', '',
+              '| ID | Class | Gate | Level | Price | Refit credits | Core |', '|---|---|---|---:|---:|---:|---|']
+    for name, h in sorted(data['ships'].items()):
+        if h['gate'] in ('stock', 'license'):
+            lines.append(f"| {name} | {h['cls']} | {h['gate']} | {h['level']} | {h['price']:,} | {h['refit']:,} | {h['core']} |")
+    Path(path).write_text('\n'.join(lines) + '\n')
+    return scenarios
 
-def tune():
-    best = None
-    for kb in [x/4 for x in range(2,81)]:
-        for bp in (0.8,1.0,1.2,1.4,1.6,1.8,2.0,2.2):
-            for loot in (0.3,0.5):
-                for mf in (1.0,2.0,3.0):
-                    T = dict(kb=kb,bp=bp,loot=loot,mf=mf)
-                    k,l,m = income(15,T)
-                    if not (k>l>m): continue          # G3 ordering kills > loot > missions
-                    e = err(T)
-                    if best is None or e < best[0]: best = (e,T)
-    return best[1]
 
-def fmt(n): return f"{n:,.0f}"
-
-def main():
-    out = sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),"econ_report.md")
-    T = tune(); S = TUNE_STOCK
-    xt = xp_table()
-    L = []
-    tot = sum(xt[:CAP-1])
-    L.append("# Space Corsair v34 economy sim (generated by econ_sim.py)")
-    L.append(f"XP L1-17 stock sum {fmt(sum(XP_STOCK[:16]))} (+L17 {XP_STOCK[16]:,}); L18-40 at +8%/lvl; total XP to L40 = {fmt(tot)} (owner est ~1.4M).")
-    L.append("L18-40 XP per level: " + ", ".join(f"L{i+1}:{xt[i]/1000:.1f}k" for i in range(17,CAP-1)))
-    L.append("")
-    L.append("## Assumptions (parameters in econ_sim.py)")
-    L.append(f"- {P['kills_h']} kills/h, {P['elites_h']} elites/h, {P['bosses_h']} bosses/h at matched level; {P['deaths_h']} deaths/h; penalty 2 bounties capped at {int(P['death_cap']*100)}% of hourly income.")
-    L.append(f"- XP per normal kill ASSUMED = {P['xp_k']}*(lv+1)^{P['xp_p']} (real value not in mod code); elite x{P['elite_xp']}, boss x{P['boss_xp']}.")
-    L.append(f"- Missions {P['missions_h']}/h, each worth {P['mission_base']:.0f} kill-bounties before the mission factor; loot income = share of kill income (sold at 25%).")
-    L.append(f"- Gear fit = {P['gear_frac']:.0%} of hull price per class; previous hull resold at {P['resale']:.0%}; cash accumulates across the ladder cruiser > battleship > titan (cheapest of class: 150k / 1.1M / 6M).")
-    L.append("")
-    for label, TT in (("STOCK-curve (18*(lv+1)^2, missions x3, loot share 0)", S), ("PROPOSED tuned", T)):
-        res, lh = simulate(TT)
-        L.append(f"## Result: {label}")
-        L.append("| Milestone | Target h | Sim h | Level then |"); L.append("|---|---|---|---|")
-        for n,_p in SHIPS:
-            r = res.get(n)
-            L.append(f"| first {n} (+gear) | {TARGET_H[n]} | {r[0]:.1f} | L{r[1]} |" if r else f"| first {n} | {TARGET_H[n]} | >400 | - |")
-        L.append("")
-    res, lh = simulate(T, full=True)
-    L.append("## Per-level table, proposed curve")
-    L.append("| Lv | hours to reach | kill c/h | loot c/h | mission c/h | total c/h | death fee | 3 deaths % income |")
-    L.append("|---|---|---|---|---|---|---|---|")
-    for lv in (2,5,8,10,13,15,17,20,25,30,35,40):
-        k,l,m = income(lv,T); d,raw,cap,pct = death_cost(lv,T)
-        L.append(f"| {lv} | {lh.get(lv,float('nan')):.1f} | {fmt(k)} | {fmt(l)} | {fmt(m)} | {fmt(k+l+m)} | {fmt(d)}{' (capped)' if cap<raw else ''} | {pct*100:.1f}% |")
-    worst = max(death_cost(lv,T)[3] for lv in range(1,CAP+1))
-    L.append(f"\nDeath-penalty check (3 deaths <= 15% of income): worst level = {worst*100:.1f}% -> {'PASS' if worst<=0.1501 else 'FAIL'}. "
-             f"Uncapped draft formula would exceed 15% at levels: " +
-             (", ".join(str(lv) for lv in range(1,CAP+1) if death_cost(lv,T)[1]*3 > 0.15*sum(income(lv,T))) or "none") + ".")
-    R = rare(T); per_h = P["kills_h"]*R[0][0] + P["elites_h"]*R[1][0] + P["bosses_h"]*R[2][0]
-    ev = (P["kills_h"]*R[0][0]*R[0][1] + P["elites_h"]*2*R[1][0]*R[1][1] + P["bosses_h"]*8*R[2][0]*R[2][1]) / (P["kills_h"] + P["elites_h"]*2 + P["bosses_h"]*8)
-    g3 = per_h >= 1 and R[0][0] < R[1][0] <= R[2][0] and abs(ev - T["loot"]) < 1e-6
-    L.append(f"Rare salvage (loot term): odds {R[0][0]:g}/{R[1][0]:g}/{R[2][0]:g}, amount x{R[0][1]:g}/x{R[1][1]:g}/x{R[2][1]:g} kill credits; "
-             f"{per_h:.1f} drops/h at matched play; mean value {ev:g} x kill income: {'PASS' if g3 else 'FAIL'} (G3: seen every hour, more often from elites/bosses, value = loot share).")
-    k,l,m = income(15,T); L.append(f"Ordering check at L15: kills {fmt(k)} > loot {fmt(l)} > missions {fmt(m)}: {'PASS' if k>l>m else 'FAIL'}.")
-    L.append("")
-    L.append("## Proposed constants")
-    L.append("```")
-    L.append(f"BOUNTY_COEF   = {18*T['kb']:.2f}      # was 18   -> bounty = coef*(lv+1)^exp, elite x2, boss x8 unchanged")
-    L.append(f"BOUNTY_EXP    = {T['bp']}       # was 2.0")
-    L.append(f"LOOT_SHARE    = {T['loot']}       # loot sale value ~ share of kill income (ordering kills>loot>missions)")
-    L.append(f"MISSION_MULT  = {T['mf']}       # was x3 (ModQol.missionCredits)")
-    L.append("DEATH_PENALTY = min(2*bounty(lv), 0.15*hourly_income/3)   # game: hourly_income = the player's real last hour of play (v37)")
-    L.append("RARE_P        = " + ", ".join(f"{p:g}" for p,_ in rare(T)) + "       # rare salvage odds: normal, elite, boss")
-    L.append("RARE_K        = " + ", ".join(f"{k:g}" for _,k in rare(T)) + "       # rare salvage amount x kill credits")
-    L.append("```")
-    L.append("Caveat: XP/kill and loot/mission volumes are assumed; re-fit after one emulator/phone measurement of kills/h and credits/h.")
-    open(out,"w").write("\n".join(L)+"\n")
-    print("\n".join(L[:0]) or f"wrote {out}"); print(T)
-main()
+if __name__ == '__main__':
+    report(json.loads(CATALOG.read_text()), sys.argv[1] if len(sys.argv) > 1 else CATALOG.with_name('econ_report.md'))
