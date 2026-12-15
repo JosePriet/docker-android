@@ -1,0 +1,9 @@
+Ignore any other images or project files; use ONLY the attached image.
+Attached: monolith_stage4_for_gpt.png (approved Monolith stage 4). This is for an animation: the two side wing sections will be separate sprites that swing open slightly while the ship moves.
+
+Make image 1 of 2: the HULL ONLY, with the two side wing sections removed.
+- Same canvas size, same position, same scale, same lighting: the hull must line up pixel for pixel with the attached image.
+- Remove: the two big outer side wing sections left and right (white/gold armour from the outer pad rings down to the gold wing tips).
+- Where those parts covered the hull, paint finished flank armour in the same style (navy recessed panels, gold trim, small blue lights), so the hull looks complete when they open.
+- KEEP on the hull: the forked prow, the 3 turret pads (the 2 side pads become round hinge mounts on the hull shoulders), the shoulder fins, the spine light, the centre armour, the 5 tail feathers. All turret pads stay exactly where they are, empty.
+- Real transparent background (alpha channel), no fringe, no text, no shadow, no glow halo. Reply with one PNG named monolith_stage4_hull.png.

@@ -1,0 +1,9 @@
+Ignore any other images or project files; use ONLY the attached image.
+Attached: mantis_stage5_for_gpt.png (approved Mantis stage 5). This is for an animation: the two rear outer blade clusters will be separate sprites that swing open slightly while the ship moves.
+
+Make image 1 of 2: the HULL ONLY, with the two rear outer blade clusters removed.
+- Same canvas size, same position, same scale, same lighting: the hull must line up pixel for pixel with the attached image.
+- Remove: the two rear outer blade clusters left and right (the layered white/gold blades outside the side turret pads, from the side pads down to the stern blade tips).
+- Where those parts covered the hull, paint finished flank armour in the same style (navy recessed panels, gold trim, small blue lights), so the hull looks complete when they open.
+- KEEP on the hull: the nose prongs, the front blades, the 3 turret pads, the central blue spine, the centre armour and the stern vents. All turret pads stay exactly where they are, empty.
+- Real transparent background (alpha channel), no fringe, no text, no shadow, no glow halo. Reply with one PNG named mantis_stage5_hull.png.
