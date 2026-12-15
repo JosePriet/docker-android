@@ -571,7 +571,7 @@ final class ModWreckData {
         ATLASES.put("wreck_cobalt_v2", "wreck_cobalt_v2_r60871b5d768856a657e0a4dd");
         ATLASES.put("wreck_crimson_throne_debris", "wreck_crimson_throne_debris_r301075fa56f1b01f2c7fa859");
         ATLASES.put("wreck_crimson_throne_v1", "wreck_crimson_throne_v1_r2b8aa01c740e51c412a5e9a6");
-        ATLASES.put("wreck_crimson_throne_v2", "wreck_crimson_throne_v2_rc877a21f84229cf68832f4ed");
+        ATLASES.put("wreck_crimson_throne_v2", "wreck_crimson_throne_v2_r62780737bbe8610848d8792c");
         ATLASES.put("wreck_crimson_throne_v3", "wreck_crimson_throne_v3_r77a1fd8c37c02cc41475e18e");
         ATLASES.put("wreck_foundry_v1", "wreck_foundry_v1_r9e8bcfc65b577122d4d5d698");
         ATLASES.put("wreck_foundry_v2", "wreck_foundry_v2_rb964b5f9b1a94ebbf9b42510");

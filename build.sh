@@ -68,6 +68,7 @@ javac -nowarn -cp "$TEST_CP" -d "$W/dtest" "${sources[@]}"
         java -Xverify:all -cp ".:$TEST_CP" "${t//\//.}"
     done
 ) 2>&1 | tee "$RUN/jvm.log"
+python3 -I scripts/wreck_revisions.py
 python3 -I scripts/hull_assets.py | tee -a "$RUN/jvm.log"
 bash scripts/check.sh --markers "$RUN/jvm.log"
 python3 -I tools/sim/pace_check.py "$RUN/econ_report.md" | tee "$RUN/pace.log"
