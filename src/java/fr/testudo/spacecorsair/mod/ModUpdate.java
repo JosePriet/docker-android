@@ -437,14 +437,18 @@ public final class ModUpdate {
 
     interface Progress { void at(long done, long total); }
 
+    private static final class SizeChanged extends IOException {
+        SizeChanged() { super(tr("Download size changed. Check the new size and try again.")); }
+    }
+
     /** Downloads to dest via dest.part, resuming after a dropped connection (up to 6 tries), then checks size and sha-256. */
     static void download(String url, File dest, long size, String sha, Progress p) throws Exception {
         if (complete(dest, size, sha)) return;
         for (int attempt = 1; ; attempt++) {
             try { download1(url, dest, size, sha, p); return; }
+            catch (SizeChanged e) { throw e; }
             catch (IOException e) {
                 File part = partial(dest, sha);
-                if ("resume unavailable".equals(e.getMessage())) throw new IOException(tr("Download size changed. Check the new size and try again."));
                 boolean resumable = part.isFile() && part.length() > 0 && part.length() < size;
                 ModDev.ev("update", "download try " + attempt + " stopped at " + part.length() + ": " + e);
                 if (e.getMessage() != null && e.getMessage().startsWith("download damaged")) {   // the bad file is deleted: a new tap starts over
@@ -469,16 +473,24 @@ public final class ModUpdate {
         if (have > 0 && (!append || !("bytes " + have + "-" + (size - 1) + "/" + size).equals(c.getHeaderField("Content-Range")))) {
             c.disconnect();
             part.delete();   // don't silently charge for a full transfer when the server refused a resume
-            throw new IOException("resume unavailable");
+            throw new SizeChanged();
+        }
+        // A changed release asset must not consume another full transfer on each retry.
+        if (parseLong(c.getHeaderField("Content-Length")) > size - have) {
+            c.disconnect();
+            throw new SizeChanged();
         }
         InputStream in = c.getInputStream();
         OutputStream o = new FileOutputStream(part, append);
         try {
             byte[] buf = new byte[1 << 16];
             long n = have, shown = 0;
-            for (int r; (r = in.read(buf)) > 0; ) {
+            // Chunked responses have no length. Stop at the signed byte count
+            // and verify the digest below without staging any surplus.
+            while (n < size) {
+                int r = in.read(buf, 0, (int) Math.min(size - n, buf.length));
+                if (r <= 0) break;
                 o.write(buf, 0, r); n += r;
-                if (n > size) throw new IOException("download larger than expected");
                 if (p != null && n - shown > (256 << 10)) { p.at(n, size); shown = n; }
             }
         } finally { o.close(); in.close(); c.disconnect(); }
