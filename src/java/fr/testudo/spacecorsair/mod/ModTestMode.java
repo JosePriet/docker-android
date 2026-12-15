@@ -554,6 +554,25 @@ public final class ModTestMode {
                 public void onClick(View v) { ModPrologue.replay(); a.finish(); }
             });
             content.addView(q, ql);
+            if (on) {   // review p2-switch: cycle the radar-buffer / frame-index experiments for a profiling run (test profile only)
+                final Button sw = new Button(a);
+                sw.setTag(TAG + "perf");
+                sw.setText("PERF: " + ModPerf.switchLabel());
+                sw.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+                sw.setTextColor(Color.WHITE);
+                sw.setBackgroundColor(0xCC3A5A3A);
+                sw.setPadding((int) (10 * dp), (int) (4 * dp), (int) (10 * dp), (int) (4 * dp));
+                sw.setMinHeight(0);
+                sw.setMinimumHeight(0);
+                sw.setMinWidth(0);
+                sw.setMinimumWidth(0);
+                FrameLayout.LayoutParams sl = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT);
+                sl.setMargins(0, (int) (74 * dp), (int) (6 * dp), 0);
+                sw.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { sw.setText("PERF: " + ModPerf.cycleSwitches()); }
+                });
+                content.addView(sw, sl);
+            }
             ModDev.ev("v40test", "button shown " + (on ? "logout" : "login"));
         } catch (Throwable t) {
             android.util.Log.w("ModTestMode", "button " + t);
