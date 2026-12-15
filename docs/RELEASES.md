@@ -12,7 +12,11 @@ Download: `https://github.com/JosePriet/docker-android/releases/download/v47/spa
 
 Update channel `channel-stable`, sequence 3. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only: redrawn Albatros/Monolith wrecks), art-2, stages-2, stages-3. Patches v45/v46 to v47.
 
-**Next release must re-ship the 7 `wrecks-54-1` files** (build-specific packs are pruned after a game update) in a build-0 pack or a new per-build pack, publish as sequence 4, and keep every zip under 100 MiB.
+Keep the seven-file `wrecks-54-1` entry for build 54. Use the revisioned
+common pack for newer readers, a build-specific Throne overlay and a refreshed
+stages pack for Hornet. Follow the revisioned wreck recipe in
+`tools/updates/README.md`. Keep each archive below 100 MiB and increase the
+sequence from the actual live manifest. Verify assets before switching the list.
 
 ## Merged since v47 (not released, phone test pending)
 
@@ -37,12 +41,40 @@ Update channel `channel-stable`, sequence 3. Pack chain: art-1, wrecks-2 (build 
 | #60 | Stage history | `audits/v84-stage-lore-changes.md` |
 | #61 | Test recorder and switches | `audits/v85-perf-recorder-changes.md` |
 | #62 | Throne Low wreck selection and engine glows | `audits/v86-art-check-changes.md` |
+| #63 | One-piece Throne wreck v2 | `audits/v75c-throne-wreck-v2-changes.md` |
+| #64 | Wallet, award and queue | `audits/v87-journal-changes.md` |
+| #65 | CI verdicts and hull checks | `audits/v88-ci-changes.md` |
+| #66 | Update quotes, repair and resume | `audits/v81-update-changes.md` |
+| #67 | Revisioned wrecks | `audits/v81-wreck-changes.md` |
+| #68 | Catalog simulation | `audits/v81-econ-changes.md` |
+| #69 | Barrel heat timestamps | `audits/v81-heat-changes.md` |
+| #70 | Follow-up checks | `audits/v81-review-fixes-changes.md` |
 
 The upload verification workflow (#50) merged separately into the releases branch.
+
+## Candidate snapshot on 2026-12-15
+
+Base `ead3528b` includes the rows above. It needs the Throne table correction
+before packaging. The following PR heads were still open at this snapshot.
+
+| PR | Commit | Change |
+|---|---|---|
+| #71 | `44a248ae` | Throne v2 key `r62780737bbe8610848d8792c` and pre-sign revision check |
+| #72 | `b42a0a91` | Combined direct and relay verdict |
+| #73 | `189cc585` | LAN helpers and bounded diagnostics |
+| #74 | `bf3fc1fa` | Enforced download byte ceiling |
+| #75 | `df50117b` | Recovery, repair, CCEF and Activity fixes |
+
+After integration, run `bash scripts/test-jvm-paths.sh` and
+`bash scripts/test-jvm-paths.sh baseline` on the regenerated tree. Run
+`bash scripts/test-wreck-packs.sh` before preparing the packs.
+Phone evidence remains outstanding for sustained combat and resume at
+0, 10 and 20 clears, radar and frame-index comparisons on both peers,
+small-screen EN/ES at large fonts, alarm audibility and combat-scale art.
 
 ## Before the next release
 
 1. `MODVER_NAME=v<ver> bash scripts/check.sh <build>` with the production key: PASS and a `.apk.build` record.
-2. Emulator run on that exact APK (branch `emulator-tests`).
+2. Emulator run on that exact APK with version and scenario evidence. REL7 covers v46 to v47 only.
 3. Final two-agent check and directive audit naming the APK SHA-256 (`audits/<ver>-*`).
 4. Owner's word, then `scripts/release.sh`, `release/VERSION`, channel sequence bump and packs.
