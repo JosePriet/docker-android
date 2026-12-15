@@ -5062,6 +5062,71 @@
     throw v0
 .end method
 
+.method private static differentPack(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .registers 8
+
+    .prologue
+    .line 3552
+    const-string v0, ","
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v0, ","
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 3553
+    array-length v0, v2
+
+    add-int/lit8 v1, v0, -0x1
+
+    array-length v0, v3
+
+    add-int/lit8 v0, v0, -0x1
+
+    .line 3554
+    :goto_12
+    if-ltz v1, :cond_25
+
+    if-ltz v0, :cond_25
+
+    aget-object v4, v2, v1
+
+    aget-object v5, v3, v0
+
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_25
+
+    add-int/lit8 v1, v1, -0x1
+
+    add-int/lit8 v0, v0, -0x1
+
+    goto :goto_12
+
+    .line 3555
+    :cond_25
+    if-gez v1, :cond_2c
+
+    :goto_27
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLan;->packName(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_2c
+    aget-object p0, v2, v1
+
+    goto :goto_27
+.end method
+
 .method static drawProxy(Lfr/testudo/spacecorsair/business/Element;)Z
     .registers 5
 
@@ -6334,11 +6399,11 @@
 
     .line 246
     :cond_28
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLan;->packName(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModLan;->differentPack(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModLan;->packName(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, p0}, Lfr/testudo/spacecorsair/mod/ModLan;->differentPack(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 

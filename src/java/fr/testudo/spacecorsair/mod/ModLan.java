@@ -243,7 +243,7 @@ public final class ModLan {
     static String filesText(String host, String mine) {
         if (host == null || host.equals("?") || mine == null || mine.equals("?")) return filesText();
         if (host.equals(mine)) return ModLang.tr("Same version and the same content updates, but the APK files differ. Both phones need the same APK download.");
-        String h = packName(host), m = packName(mine);
+        String h = differentPack(host, mine), m = differentPack(mine, host);
         if (h.equals(m)) return ModLang.trf("Same version, but the content update files differ (both show %s). Reinstall updates on both phones (menu, Updates).", h);
         return ModLang.trf("Same version, but the content updates differ. Host: %s. You: %s. Both phones need the same updates (menu, Updates).", h, m);
     }
@@ -3216,5 +3216,14 @@ public final class ModLan {
                 a.runOnUiThread(new Runnable() { public void run() { showMenu(a); } });
             }
         }, "lan-join").start();
+    }
+
+    // Ignore identical trailing id:digest entries. If one side runs out,
+    // keep its actual newest label instead of claiming it has no packs.
+    private static String differentPack(String own, String other) {
+        String[] a = own.split(","), b = other.split(",");
+        int i = a.length - 1, j = b.length - 1;
+        while (i >= 0 && j >= 0 && a[i].equals(b[j])) { i--; j--; }
+        return packName(i < 0 ? own : a[i]);
     }
 }
