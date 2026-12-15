@@ -3830,7 +3830,7 @@
 
     move-result-object v7
 
-    const-string v8, "0000007c003e007e01fe03fe03fe01fe01fe03fc0ffc0ff80ff82ff00fc00000"
+    const-string v8, "00002ffc7ffe7ffe0f3c3e3c7c7e7dfe7ffe7ffe3ffe2ffc3ff81ff808180000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -3859,7 +3859,7 @@
 
     move-result-object v7
 
-    const-string v8, "04801ff80ff83ffe7ffe1ff81c387c387fe07ff07fe01fe007e007f00db00000"
+    const-string v8, "00001ff83ffc3ffc7ffe7ffe7ffe7ffe7ffe7ffe7e7e7c1a7020300020000000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -3892,7 +3892,7 @@
 
     move-result-object v7
 
-    const-string v8, "00001f801fc01ff03fe03fe03ffc3ff03fe03fe03fe07ff06738673027200000"
+    const-string v8, "00000e007fbe7ffe3ffe3ffc3ffc7ffc7ffc37dc339831181c38183008200000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -3921,7 +3921,7 @@
 
     move-result-object v7
 
-    const-string v8, "00000f003fe03ff07fc07fc07fd03ff03ffe1ffc1ff81ff80ff007f001f80000"
+    const-string v8, "00001e003fc07ffe7ffe7ffe7fce7fc63fec3ffe7ffe7ffe7ffe33fc00fc0000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -3950,7 +3950,7 @@
 
     move-result-object v7
 
-    const-string v8, "0000003800fc03fc07fe03fe03fe07fe0ffe0ffc0ff83ff80ff003e003000000"
+    const-string v8, "0000000823fc3df879fe79fe7bfc7ffc7ffe7ff83ff83ff833fc21fc00fc0000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -3979,7 +3979,7 @@
 
     move-result-object v7
 
-    const-string v8, "000003f007f80ff00ff80ffc7ffe7ffe7ffe7ffe3ffe0ff80ff007f003200000"
+    const-string v8, "00001ff83ffc7ffe7ffe7ffe7ffe3ffe3ffe1ffa1ffa7ff27cf4780838000000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -4014,7 +4014,7 @@
 
     move-result-object v7
 
-    const-string v8, "0000000004c007c007c007f00ff03ffc3ffc7ffe738e718e600e300c10180000"
+    const-string v8, "000000c003c04ff07ff07ffe7ffe7ffa7ff83ffc3bdc311c1808180000200000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -4043,7 +4043,7 @@
 
     move-result-object v7
 
-    const-string v8, "000038007c007f007fc47ff87ff87ff07fc03ff03ff83ff01fc01fe007c00000"
+    const-string v8, "0000010007c007f807f80ffc0ffc0bfe07fc17f81ff07ff07ff81ff000f00000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -4072,7 +4072,7 @@
 
     move-result-object v7
 
-    const-string v8, "00000010007c00fe01fe07fe1ffe01fe01fe01fc07fc07f81ff81fe00fc00400"
+    const-string v8, "000000c003f01ff811fe00fe21fc77fc7ffc7ffc7c7c78787c707fe03e800400"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -4101,7 +4101,7 @@
 
     move-result-object v7
 
-    const-string v8, "000000e000e003f00ff00ff80ff81ffc0ffe1ffe3ffe07fc07fc03f807c00000"
+    const-string v8, "0000001804f00fc01fc03fc83fe03ffc7ffc7ffe7ffe3ffe0ffc03f801c00000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -4130,7 +4130,7 @@
 
     move-result-object v7
 
-    const-string v8, "000007fc0ffe0ffe0ffe0ffe0ffc3ffc3ff07e607e207e007e00780038000000"
+    const-string v8, "00003ff87ffc7ffc7ffc3ffe1ffe1fe61fc21fe41ff807f803f803f000300000"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModWreckData;->m(Ljava/lang/String;)[J
 
@@ -12303,189 +12303,189 @@
     .line 212
     :array_356c
     .array-data 4
-        0x3e7cffeb    # 0.24707f
-        0x3e5e00d2    # 0.2168f
-        0x3eca8049
-        0x3f08c005
+        0x3ea00000    # 0.3125f
+        0x0
+        0x3f2f3ffb
+        0x3f5c801f
     .end array-data
 
     .line 214
     :array_3578
     .array-data 4
-        0x3eae7ff6
         0x0
-        0x3efa8049
-        0x3ea27fa2
+        0x0
+        0x3ebe7ff6
+        0x3f5c801f
     .end array-data
 
     :array_3584
     .array-data 4
-        0x3ea9003f    # 0.33008f
-        0x0
-        0x3f2b404f
-        0x3f7f8034
+        0x3eb2007e    # 0.34766f
+        0x3f513fd1
+        0x3f23ffac    # 0.64062f
+        0x3f7effc1    # 0.99609f
     .end array-data
 
     .line 215
     :array_3590
     .array-data 4
+        0x3ebf7f8d
         0x0
-        0x0
-        0x3ead805e
-        0x3f7f8034
+        0x3f2abfdb
+        0x3e36ffc1    # 0.17871f
     .end array-data
 
     :array_359c
     .array-data 4
-        0x3eb800a8    # 0.35938f
-        0x0
-        0x3f19003f    # 0.59766f
-        0x3f024010
+        0x3eab7fe1
+        0x3b801f75    # 0.00391f
+        0x3f267ff6
+        0x3e91800a
     .end array-data
 
     .line 217
     :array_35a8
     .array-data 4
-        0x0
-        0x0
-        0x3e73ffac    # 0.23828f
-        0x3f024010
+        0x3ec97f63    # 0.39355f
+        0x3e96002a    # 0.29297f
+        0x3f357fb7
+        0x3f12bfdb
     .end array-data
 
     :array_35b4
     .array-data 4
-        0x3f1c3fe6
-        0x3e59ffd6    # 0.21289f
-        0x3f41c044    # 0.75684f
-        0x3f0abfdb
+        0x3e987fcc
+        0x3e86809d    # 0.2627f
+        0x3f307fcc
+        0x3f11003f    # 0.56641f
     .end array-data
 
     .line 218
     :array_35c0
     .array-data 4
-        0x3f3a8049
         0x0
-        0x3f600000    # 0.875f
-        0x3ea87fcc    # 0.3291f
+        0x0
+        0x3ec87fcc    # 0.3916f
+        0x3e9b7fe1
     .end array-data
 
     :array_35cc
     .array-data 4
-        0x3e5cffeb    # 0.21582f
-        0x3e938088    # 0.28809f
-        0x3eb87fcc
-        0x3f21c044    # 0.63184f
+        0x3e96809d    # 0.29395f
+        0x3f093fd1
+        0x3f2e7ff6
+        0x3f53c01a
     .end array-data
 
     .line 219
     :array_35d8
     .array-data 4
-        0x3f14ffeb    # 0.58203f
+        0x3ec97f63    # 0.39355f
         0x0
-        0x3f39ffd6    # 0.72656f
-        0x3eb00000    # 0.34375f
+        0x3f480000    # 0.78125f
+        0x3e950093    # 0.29102f
     .end array-data
 
     :array_35e4
     .array-data 4
-        0x3ea87fcc    # 0.3291f
-        0x3f03ffac    # 0.51562f
-        0x3f2b404f
-        0x3f7ec02f
+        0x3eb27fa2
+        0x3f4abfdb
+        0x3f23ffac    # 0.64062f
+        0x3f7dbff0
     .end array-data
 
     .line 220
     :array_35f0
     .array-data 4
-        0x3e75feda    # 0.24023f
         0x0
-        0x3f14801f
-        0x3ef57fb7
+        0x3e9c7f78    # 0.30566f
+        0x3e957fb7
+        0x3f013fd1
     .end array-data
 
     :array_35fc
     .array-data 4
-        0x3ed800a8    # 0.42188f
-        0x3bffeb07    # 0.00781f
-        0x3f137fe1
-        0x3e72007e    # 0.23633f
+        0x3eb57fb7
+        0x3aff9724    # 0.00195f
+        0x3f24ffeb    # 0.64453f
+        0x3eac7f78    # 0.33691f
     .end array-data
 
     .line 222
     :array_3608
     .array-data 4
-        0x3f47bfc6
-        0x3ea4801f
-        0x3f6f3ffb
-        0x3f0cbfb1    # 0.5498f
+        0x3f01800a
+        0x0
+        0x3f4bc01a    # 0.7959f
+        0x3eab7fe1
     .end array-data
 
     :array_3614
     .array-data 4
-        0x3f08c005
-        0x3e36ffc1    # 0.17871f
-        0x3f3d4025
-        0x3f130015    # 0.57422f
+        0x3e997f63    # 0.2998f
+        0x3e8d805e
+        0x3ee0ff97    # 0.43945f
+        0x3f16c02f
     .end array-data
 
     .line 223
     :array_3620
     .array-data 4
-        0x3e5cffeb    # 0.21582f
+        0x3f4c3fe6
         0x0
-        0x3ed78034    # 0.4209f
-        0x3eca8049
+        0x3f700000    # 0.9375f
+        0x3ea00000    # 0.3125f
     .end array-data
 
     :array_362c
     .array-data 4
-        0x3e52007e    # 0.20508f
-        0x3e3cffeb    # 0.18457f
-        0x3ed6809d    # 0.41895f
-        0x3f1e7ff6
+        0x3ed87fcc
+        0x3e94801f
+        0x3f2bc01a    # 0.6709f
+        0x3f2b404f
     .end array-data
 
     .line 224
     :array_3638
     .array-data 4
+        0x3e830015    # 0.25586f
         0x0
-        0x0
-        0x3e5b00bd    # 0.21387f
-        0x3ede7ff6
+        0x3f01003f    # 0.50391f
+        0x3ec2007e    # 0.37891f
     .end array-data
 
     :array_3644
     .array-data 4
-        0x3e39ffd6    # 0.18164f
-        0x3f24ffeb    # 0.64453f
-        0x3e978034    # 0.2959f
-        0x3f76c02f
+        0x3f0e3fbc    # 0.55566f
+        0x3f1e002a    # 0.61719f
+        0x3f2f8034
+        0x3f59003f    # 0.84766f
     .end array-data
 
     .line 225
     :array_3650
     .array-data 4
-        0x3f47bfc6
-        0x0
-        0x3f64ffeb    # 0.89453f
-        0x3ea38088    # 0.31934f
+        0x3f4c3fe6
+        0x3ea0ff97    # 0.31445f
+        0x3f6d7fb7
+        0x3f0b7fe1
     .end array-data
 
     :array_365c
     .array-data 4
-        0x3ee00000    # 0.4375f
-        0x3f1b0015    # 0.60547f
-        0x3f4b0015    # 0.79297f
-        0x3f7d7fb7
+        0x3ea6002a    # 0.32422f
+        0x3f17bfc6
+        0x3f13ffac    # 0.57812f
+        0x3f7ec02f
     .end array-data
 
     .line 226
     :array_3668
     .array-data 4
-        0x3ed87fcc
         0x0
-        0x3f473ffb
-        0x3ec50093    # 0.38477f
+        0x0
+        0x3e82007e    # 0.25391f
+        0x3ecdff82    # 0.40234f
     .end array-data
 
     .line 227
