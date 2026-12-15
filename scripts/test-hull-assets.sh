@@ -37,4 +37,31 @@ PY
 expect "wreck record without its file" fail "albatros lists 4 variants but wreck_albatros_v4 is missing"
 mk; sed -i '0,/T.put("crimson_throne_stage1"/s//T.put("no_such_hull_stage1"/' "$T/r/src/java/fr/testudo/spacecorsair/mod/ModParts.java"
 expect "parts key without image" fail "ModParts key no_such_hull_stage1 has no image"
+mk; cp "$T/r/work/modart/albatros.webp" "$T/r/work/modart/wreck_albatros_v99.webp"
+expect "orphan after gap" fail "wreck_albatros_v99 is not listed"
+mk; rm "$T/r/work/modart/albatros_glow_e.webp"
+expect "single removed layer" fail "albatros lost layers: glow_e"
+mk; python3 -I - "$T/r/work/wreckdata.json" <<'PYTEST'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+piece = d['albatros']['variants'][0][0]
+piece.pop('canvas')
+piece['atlas'][2] = piece['atlas'][0]
+json.dump(d, open(p, 'w'))
+PYTEST
+expect "empty atlas rect" fail "albatros atlas rect out of range"
+expect "missing canvas rect" fail "albatros canvas rect out of range"
+mkdir -p "$T/staged/modart"
+pack() { python3 -I tools/updates/pack_build.py "$T/staged" "$T/partial.zip" --id test --build 0 > "$T/pack.log" 2>&1; }
+cp work/modart/albatros_glow_e.webp "$T/staged/modart/"
+pack
+python3 -I - "$T/staged/modart/albatros_glow_e.webp" <<'PYTEST'
+from PIL import Image
+import sys
+Image.new('RGBA', (1, 1)).save(sys.argv[1], lossless=True)
+PYTEST
+if pack; then echo "FAIL accepted invalid staged mask"; exit 1; fi
+grep -q "staged hull layers disagree: albatros_glow_e is 1x1" "$T/pack.log"
+echo "ok staged partial pack and mismatched mask"
 echo "HULL-ASSETS TEST OK"

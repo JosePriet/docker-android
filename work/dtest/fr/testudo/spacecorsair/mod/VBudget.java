@@ -93,6 +93,15 @@ public class VBudget {
         ModFx.viewArea = scr;
         is("meter reads screens", near(ModFx.addScreens(), ModVfx.SOFT_SCREENS * 1.1f));
 
+        java.lang.reflect.Field samples = ModPerf.class.getDeclaredField("frames");
+        samples.setAccessible(true);
+        samples.setInt(null, 19);
+        ModPerf.setSwitches(0);
+        is("perf: unchanged mode keeps samples", samples.getInt(null) == 19);
+        ModPerf.setSwitches(2);
+        is("perf: mode change starts a fresh histogram", samples.getInt(null) == 0 &&
+            !ModFx.PERF_RADAR_BUFFER && ModFx.PERF_FRAME_INDEX);
+        ModPerf.setSwitches(0);
         // review p1-perf: frame-time percentiles from the 1-ms histogram
         int[] h = new int[ModPerf.MAX_MS + 1];
         is("perf: empty histogram -> 0", ModPerf.pct(h, 0, 0.5) == 0);

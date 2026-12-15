@@ -8969,6 +8969,8 @@
     .registers 8
 
     .prologue
+    const/4 v4, 0x0
+
     .line 803
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
@@ -8977,23 +8979,23 @@
     move-result-object v1
 
     .line 804
-    if-eqz v1, :cond_1e
+    if-eqz v1, :cond_1f
 
     iget-boolean v0, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->dev:Z
 
-    if-eqz v0, :cond_1e
+    if-eqz v0, :cond_1f
 
     const/4 v0, 0x1
 
-    :goto_d
+    :goto_e
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModArt;->devActive:Z
 
     .line 805
-    if-eqz v1, :cond_1d
+    if-eqz v1, :cond_1e
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
 
-    if-nez v0, :cond_1d
+    if-nez v0, :cond_1e
 
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -9001,29 +9003,27 @@
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/game/Game;->mapMode:Z
 
-    if-eqz v0, :cond_20
+    if-eqz v0, :cond_21
 
     .line 813
-    :cond_1d
-    :goto_1d
+    :cond_1e
+    :goto_1e
     return-void
 
     .line 804
-    :cond_1e
+    :cond_1f
     const/4 v0, 0x0
 
-    goto :goto_d
+    goto :goto_e
 
     .line 806
-    :cond_20
+    :cond_21
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModV35;->repair(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)F
 
     move-result v0
 
     .line 807
-    const/4 v2, 0x0
-
-    cmpl-float v2, v0, v2
+    cmpl-float v2, v0, v4
 
     if-lez v2, :cond_3c
 
@@ -9060,9 +9060,19 @@
 
     .line 811
     :cond_43
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
+
+    if-nez v0, :cond_1e
+
+    iget v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->life:F
+
+    cmpl-float v0, v0, v4
+
+    if-lez v0, :cond_1e
+
     invoke-static {v1, p1, p2}, Lfr/testudo/spacecorsair/mod/ModTeach;->tick(Lfr/testudo/spacecorsair/mod/ModShips$Hull;J)V
 
-    goto :goto_1d
+    goto :goto_1e
 .end method
 
 .method private static turret(Lfr/testudo/spacecorsair/mod/ModShips$Hull;FFFFILfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec$LaserType;[FF)Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;

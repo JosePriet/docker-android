@@ -808,7 +808,7 @@ public class ModShips {
             ps.addLife(ps.maxLife * rep * j / 1000.0f);
         }
         if (h.dev) ModDev.tick(ps, j);
-        ModTeach.tick(h, j);   // review p2-teach: name the hull's automatic abilities once
+        if (!ps.isDocked && ps.life > 0) ModTeach.tick(h, j);   // review p2-teach: name the hull's automatic abilities once
         // v17: the doomsday is manual and EVE-style (ModTitan.tick)
     }
 

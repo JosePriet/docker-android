@@ -75,9 +75,16 @@ def parts_rows(src):
     return {k: '\n'.join(v) for k, v in rows.items()}
 
 
-def analyse(root):
+def analyse(root, staged=None):
     """-> (problems, record). record[image] = {"sha": ..., "layers": {name: sha}}."""
     img = images(root)
+    # A pack may be assembled from a temporary partial tree. Validate those bytes
+    # over the canonical set too, without requiring a complete pack for a delta.
+    if staged:
+        for rel, path in staged:
+            stem, ext = os.path.splitext(rel)
+            if os.path.dirname(stem) == 'modart' and ext in ('.webp', '.png'):
+                img[os.path.basename(stem)] = path
     probs = []
     stock = None
     size = {}
@@ -119,25 +126,31 @@ def analyse(root):
     for a, rec in sorted(wd.items()):
         if a not in img: probs.append('wreckdata.json: %s has no hull image' % a)
         nv = len(rec.get('variants', []))
+        if not nv or not all(rec['variants']): probs.append('wreckdata.json: %s has an empty variant list or variant' % a)
         hs = [json.dumps(rec, sort_keys=True)]
         for i in range(1, nv + 1):
             w = 'wreck_%s_v%d' % (a, i)
             if w not in img: probs.append('wreckdata.json: %s lists %d variants but %s is missing' % (a, nv, w))
             else: hs.append(raw[w])
-        if 'wreck_%s_v%d' % (a, nv + 1) in img: probs.append('wreck_%s_v%d exists but wreckdata.json lists %d variants' % (a, nv + 1, nv))
         d = 'wreck_%s_debris' % a
         if bool(rec.get('debris')) != (d in img): probs.append('wreckdata.json: %s debris=%s but %s %s' % (a, rec.get('debris'), d, 'exists' if d in img else 'is missing'))
         if d in img: hs.append(raw[d])
         for v in rec.get('variants', []):
             for piece in v:
                 for k in ('atlas', 'canvas'):
-                    r = piece.get(k, [0, 0, 1, 1])
-                    if len(r) != 4 or not all(0 <= x <= 1 for x in r) or r[0] > r[2] or r[1] > r[3]:
+                    r = piece.get(k)
+                    if (not isinstance(r, list) or len(r) != 4 or
+                            not all(type(x) in (float, int) and 0 <= x <= 1 for x in r) or
+                            r[0] >= r[2] or r[1] >= r[3]):
                         probs.append('wreckdata.json: %s %s rect out of range %s' % (a, k, r))
         if a in img: layer(a, 'wreck', sha('\n'.join(hs).encode()))
     for n in img:
         m = re.match(r'wreck_(.+)_(v\d+|debris)$', n)
-        if m and m.group(1) not in wd: probs.append('%s has no wreckdata.json record' % n)
+        if not m: continue
+        a, suffix = m.groups()
+        if a not in wd: probs.append('%s has no wreckdata.json record' % n)
+        elif suffix != 'debris' and suffix not in {'v%d' % i for i in range(1, len(wd[a]['variants']) + 1)}:
+            probs.append('%s is not listed in wreckdata.json' % n)
 
     # 4. hotspots (ModFxData, from src/genfxdata.py) and moving parts (ModParts): keys must name an image
     keys, fx = fxdata_rows(open(os.path.join(root, MOD, 'ModFxData.java'), encoding='utf-8').read())
@@ -165,10 +178,21 @@ def stale(record, lock):
         if cur is None:
             out.append('%s: in the lock but its image or every layer is gone (run --write if intended)' % n)
             continue
+        missing = sorted(set(old['layers']) - set(cur['layers']))
+        if missing: out.append('%s lost layers: %s (run --write if intended)' % (n, ', '.join(missing)))
         if cur['sha'] == old['sha']: continue
         same = [l for l, h in sorted(old['layers'].items()) if cur['layers'].get(l) == h and not l.startswith('stage')]
         if same: out.append('%s changed but these layers did not: %s (regenerate them, or --write after a look)' % (n, ', '.join(same)))
     return out
+
+
+def check_staged(files):
+    probs, record, _ = analyse(ROOT, files)
+    lock = os.path.join(ROOT, LOCK)
+    if os.path.isfile(lock):
+        probs += stale(record, json.load(open(lock)))
+    if probs:
+        sys.exit('staged hull layers disagree: ' + '\n'.join(probs))
 
 
 def main(argv):

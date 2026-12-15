@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 300
+    .line 306
     iput-wide p1, p0, Lfr/testudo/spacecorsair/mod/ModLan$3;->val$gen:J
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -49,10 +49,10 @@
 
     const/4 v2, 0x1
 
-    .line 302
+    .line 308
     const/4 v0, 0x0
 
-    .line 304
+    .line 310
     :try_start_3
     new-instance v1, Ljava/net/DatagramSocket;
 
@@ -61,13 +61,13 @@
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_8} :catch_e5
     .catchall {:try_start_3 .. :try_end_8} :catchall_d8
 
-    .line 305
+    .line 311
     const/4 v0, 0x1
 
     :try_start_9
     invoke-virtual {v1, v0}, Ljava/net/DatagramSocket;->setBroadcast(Z)V
 
-    .line 306
+    .line 312
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModLan$3;->val$gen:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
@@ -82,23 +82,23 @@
 
     if-eqz v0, :cond_1c
 
-    .line 320
+    .line 326
     if-eqz v1, :cond_1b
 
     invoke-virtual {v1}, Ljava/net/DatagramSocket;->close()V
 
-    .line 322
+    .line 328
     :cond_1b
     :goto_1b
     return-void
 
-    .line 307
+    .line 313
     :cond_1c
     :try_start_1c
     # setter for: Lfr/testudo/spacecorsair/mod/ModLan;->beacon:Ljava/net/DatagramSocket;
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLan;->access$502(Ljava/net/DatagramSocket;)Ljava/net/DatagramSocket;
 
-    .line 308
+    .line 314
     :goto_1f
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModLan$3;->val$gen:J
 
@@ -115,13 +115,13 @@
 
     if-nez v0, :cond_d1
 
-    .line 309
+    .line 315
     const-string v0, "Corsair"
     :try_end_2f
     .catch Ljava/lang/Throwable; {:try_start_1c .. :try_end_2f} :catch_c8
     .catchall {:try_start_1c .. :try_end_2f} :catchall_e1
 
-    .line 310
+    .line 316
     :try_start_2f
     sget-object v4, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -136,7 +136,7 @@
     .catch Ljava/lang/Throwable; {:try_start_2f .. :try_end_39} :catch_e7
     .catchall {:try_start_2f .. :try_end_39} :catchall_e1
 
-    .line 311
+    .line 317
     :goto_39
     :try_start_39
     new-instance v4, Ljava/lang/StringBuilder;
@@ -239,7 +239,7 @@
 
     move-result-object v4
 
-    .line 312
+    .line 318
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->broadcasts()Ljava/util/List;
 
     move-result-object v0
@@ -264,7 +264,7 @@
     .catch Ljava/lang/Throwable; {:try_start_39 .. :try_end_ae} :catch_c8
     .catchall {:try_start_39 .. :try_end_ae} :catchall_e1
 
-    .line 313
+    .line 319
     :try_start_ae
     new-instance v6, Ljava/net/DatagramPacket;
 
@@ -289,7 +289,7 @@
     :cond_bd
     move v0, v3
 
-    .line 311
+    .line 317
     goto :goto_7d
 
     :cond_bf
@@ -297,7 +297,7 @@
 
     goto :goto_8c
 
-    .line 315
+    .line 321
     :cond_c1
     const-wide/16 v4, 0x3e8
 
@@ -309,13 +309,13 @@
 
     goto/16 :goto_1f
 
-    .line 317
+    .line 323
     :catch_c8
     move-exception v0
 
     move-object v0, v1
 
-    .line 320
+    .line 326
     :goto_ca
     if-eqz v0, :cond_1b
 
@@ -342,11 +342,11 @@
 
     invoke-virtual {v3}, Ljava/net/DatagramSocket;->close()V
 
-    .line 321
+    .line 327
     :cond_e0
     throw v2
 
-    .line 320
+    .line 326
     :catchall_e1
     move-exception v0
 
@@ -356,13 +356,13 @@
 
     goto :goto_db
 
-    .line 317
+    .line 323
     :catch_e5
     move-exception v1
 
     goto :goto_ca
 
-    .line 310
+    .line 316
     :catch_e7
     move-exception v4
 

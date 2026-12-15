@@ -17,16 +17,37 @@ final class ModTeach {
     static final String PREF = "teach_auto_";
 
     private static ModShips.Hull last;
+    private static Object lastSector;
     private static int settle;
+
+    static boolean unlocked(String art, int stage) {
+        int kind = ModDrones.kindOf(art);
+        return kind == ModDrones.NONE || ModDrones.count(kind, stage) > 0;
+    }
+
+    static boolean due(ModShips.Hull h, Object sector, long elapsed) {
+        if (h != last || sector != lastSector) {
+            last = h;
+            lastSector = sector;
+            settle = SETTLE_MS;
+            return false;
+        }
+        if (settle <= 0) return false;
+        settle -= (int) elapsed;
+        return settle <= 0;
+    }
 
     /** ModShips.tick, game thread, in flight. */
     static void tick(ModShips.Hull h, long j) {
         if (h == null || ModPrologue.active) return;
-        if (h != last) { last = h; settle = SETTLE_MS; return; }
-        if (settle <= 0) return;
-        settle -= (int) j;
-        if (settle > 0) return;
         try {
+            Object sector = fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE.game.currentLevel.id;
+            if (!due(h, sector, j)) return;
+            // Hull info describes future drone stages as well. Keep the one-shot tip for first use.
+            if (!unlocked(h.art, ModV35.stage(ModV35.level(ModV35.currentShip())))) {
+                settle = SETTLE_MS;
+                return;
+            }
             String names = names(h.passiveText());
             if (names.length() == 0) return;
             SharedPreferences p = ModQol.prefs();
