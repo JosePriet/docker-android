@@ -90,6 +90,21 @@ public class VFx1 {
         for (int i = 0; i < 10; i++) h = ModShipFx.heatAfter(h, 200);    // continuous fire
         is("continuous fire heats", h > ModShipFx.HEAT_SHOW);
         is("heat capped", ModShipFx.heatAfter(1, 10) <= 1);
+        ModShipFx.Heat barrel = new ModShipFx.Heat();
+        long edge = 9000000000000L;
+        for (int i = 0; i < 10; i++) barrel.record(10, 20, edge - 1900 + i * 200);
+        is("barrel visible across former wrap", barrel.visible(0, edge + 50) > ModShipFx.HEAT_SHOW);
+        barrel.record(10, 20, edge + 100);
+        is("continuous across boundary", barrel.value[0] > ModShipFx.HEAT_SHOW);
+        is("idle one full cycle", barrel.visible(0, edge + 1000100) == 0);
+        barrel.record(10, 20, edge + 5000100);
+        is("idle burst starts cold", barrel.value[0] == 0);
+        for (int i = 1; i <= ModShipFx.MOUNTS; i++) barrel.record(10 + 60 * i, 20, edge + 5000100 + i);
+        is("oldest mount recycled", barrel.used == ModShipFx.MOUNTS && barrel.x[0] == 250 && barrel.value[0] == 0);
+        ModShipFx.Heat prior = new ModShipFx.Heat();
+        prior.record(1, 2, -500);
+        prior.record(1, 2, -300);
+        is("negative monotonic origin", prior.value[0] == ModShipFx.HEAT_STEP);
         is("emergency light only under 25%", ModShipFx.emergency(0.3f, 0, 0) == null && ModShipFx.emergency(0.2f, 0, 0) != null);
 
         System.out.println(bad == 0 ? "VFX1 VALUES-OK" : "VFX1 FAILED " + bad);
