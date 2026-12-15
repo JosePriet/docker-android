@@ -53,5 +53,6 @@ public class VDrone {
         float[] f = ModDrones.checkInfo(fast, -1, 0, 0, 0, 0);
         is("co-op ranges clamped", f != null && near(f[3], 3000) && near(f[5], 60) && near(f[6], 100) && near(f[7], 10) && near(f[9], 1) && near(f[10], 0) && (int) f[12] == -1);
         System.out.println(bad == 0 ? "VDRONE VALUES-OK" : "VDRONE FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }
