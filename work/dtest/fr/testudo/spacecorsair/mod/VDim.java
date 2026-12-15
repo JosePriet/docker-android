@@ -41,6 +41,38 @@ public class VDim {
         is("brood enrage at 50%", ModDimension.broodEnrage(500f, 1000f, 0.5f) && ModDimension.broodEnrage(10f, 1000f, 0.5f));
         is("brood not above 50%", !ModDimension.broodEnrage(501f, 1000f, 0.5f));
         is("brood dead does not shift", !ModDimension.broodEnrage(0f, 1000f, 0.5f));
+        ModDimension.St guest = new ModDimension.St();
+        ModDimension.lanReset(10);
+        for (int total : new int[]{1, 2, 2, 4}) {
+            ModDimension.lanIn(10, false, false, total);
+            ModDimension.creditHits(guest);
+            is("guest cumulative " + total, guest.hits == total && guest.hitsLog == total);
+        }
+        ModDimension.creditHits(guest);
+        is("no new report", guest.hits == 4);
+        ModDimension.lanIn(10, false, false, 7);
+        ModDimension.lanReset(-1);
+        ModDimension.lanReset(11);
+        ModDimension.lanIn(10, false, false, 9);
+        ModDimension.creditHits(guest);
+        is("reconnect discards pending and late old reports", guest.hits == 4);
+        ModDimension.lanIn(11, false, false, 4);
+        ModDimension.creditHits(guest);
+        is("same total on new link counts from zero", guest.hits == 8);
+        ModDimension.lanIn(11, false, false, 0);
+        ModDimension.lanIn(11, false, false, 4);
+        ModDimension.creditHits(guest);
+        is("host zero and same total between ticks", guest.hits == 12);
+        ModDimension.lanIn(11, false, false, 2);
+        ModDimension.creditHits(guest);
+        ModDimension.lanIn(11, false, false, 2);
+        ModDimension.creditHits(guest);
+        is("host restarted lower, then repeated", guest.hits == 14);
+        ModDimension.lanIn(11, false, false, 6);
+        ModDimension.creditHits(null);
+        ModDimension.creditHits(guest);
+        is("no catch-up while ineligible", guest.hits == 14);
+        ModDimension.lanReset(-1);
         System.out.println(bad == 0 ? "VDIM VALUES-OK" : "VDIM FAILED " + bad);
         if (bad != 0) System.exit(1);
     }

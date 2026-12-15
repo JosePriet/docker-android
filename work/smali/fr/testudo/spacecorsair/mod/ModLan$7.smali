@@ -248,24 +248,26 @@
     .line 703
     :cond_8b
     :try_start_8b
-    # invokes: Lfr/testudo/spacecorsair/mod/ModLan;->receive(I[B)V
-    invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1000(I[B)V
-    :try_end_8e
-    .catch Ljava/io/IOException; {:try_start_8b .. :try_end_8e} :catch_90
-    .catch Ljava/lang/Throwable; {:try_start_8b .. :try_end_8e} :catch_92
+    iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$gen:J
+
+    # invokes: Lfr/testudo/spacecorsair/mod/ModLan;->receive(I[BJ)V
+    invoke-static {v2, v0, v4, v5}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1000(I[BJ)V
+    :try_end_90
+    .catch Ljava/io/IOException; {:try_start_8b .. :try_end_90} :catch_92
+    .catch Ljava/lang/Throwable; {:try_start_8b .. :try_end_90} :catch_94
 
     goto/16 :goto_3
 
     .line 704
-    :catch_90
+    :catch_92
     move-exception v0
 
     .line 705
-    :try_start_91
+    :try_start_93
     throw v0
 
     .line 706
-    :catch_92
+    :catch_94
     move-exception v0
 
     .line 707
@@ -302,6 +304,6 @@
     invoke-direct {v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v1
-    :try_end_b6
-    .catch Ljava/lang/Throwable; {:try_start_91 .. :try_end_b6} :catch_3d
+    :try_end_b8
+    .catch Ljava/lang/Throwable; {:try_start_93 .. :try_end_b8} :catch_3d
 .end method
