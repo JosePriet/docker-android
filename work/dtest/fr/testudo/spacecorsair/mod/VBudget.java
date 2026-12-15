@@ -1,5 +1,10 @@
 package fr.testudo.spacecorsair.mod;
 
+import fr.testudo.spacecorsair.display.Texture;
+import fr.testudo.spacecorsair.engine.ObjectRegistry;
+import fr.testudo.spacecorsair.engine.RenderQueue;
+import fr.testudo.spacecorsair.engine.Vector2;
+
 /**
  * FX batch 0 (owner pick 13 B, 2026-12-14) JVM checks: on-screen additive area, the cap rule (cosmetic layers only, soft
  * glows first) and the frame-rate load ladder. Ends with VBUD VALUES-OK.
@@ -9,16 +14,49 @@ public class VBudget {
     static void is(String n, boolean ok) { if (!ok) bad++; System.out.println((ok ? "ok VBudget " : "FAIL VBudget ") + n); }
     static boolean near(float a, float b) { return Math.abs(a - b) < 1e-2f; }
 
-    public static void main(String[] a) {
+    @SuppressWarnings("unchecked")
+    static void arrivals() throws Exception {
+        java.lang.reflect.Field textures = ModArt.class.getDeclaredField("textures");
+        textures.setAccessible(true);
+        ((java.util.Map<String, Texture>) textures.get(null)).put("fx_shock", new Texture());
+        RenderQueue q = new RenderQueue();
+        ObjectRegistry.INSTANCE.renderQueue = q;
+        ModFx.budget = 1000;
+        ModFx.addCap = ModFx.addSoft = ModFx.addArea = ModFx.viewArea;
+        ModFx.cosmetic = true;
+        int drops = ModFx.capDrops;
+        ModFx.spr("fx_shock", 1160, 50, 100, 100, 45, 1, 1, 1, 1, true);
+        is("queue meters actual rotation and drops cosmetic", ModFx.capDrops == drops + 1 && ModLan.queueSizeOf(q) == 0);
+        ModFx.arrival(new Vector2(0, 0), 100, 1, 1, 1);
+        ModFx.arrival(new Vector2(200, 50), 200, 1, 1, 1);
+        for (int i = 0; i < 128; i++) ModLive.fx("fx_shock", 1, 1, 0, 0, 200, 800, 1, 1, 1, true);
+        long now = System.nanoTime() / 1000000L;
+        ModFx.drawArrivals(now);
+        is("both arrivals queued above cap after flipbook overflow", ModLan.queueSizeOf(q) == 2);
+        is("rings metered and cosmetic flag restored", ModFx.addArea == ModFx.viewArea + 50000 && ModFx.cosmetic);
+        ModFx.drawArrivals(now + ModFx.ARRIVAL_MS);
+        is("arrival rings expire", ModLan.queueSizeOf(q) == 2);
+        ModFx.cosmetic = false;
+    }
+
+    public static void main(String[] a) throws Exception {
         // view 2000 x 1000 world units centred on (100, 50)
         ModFx.viewCx = 100; ModFx.viewCy = 50; ModFx.viewHw = 1000; ModFx.viewHh = 500; ModFx.viewArea = 4 * 1000 * 500;
-        is("inside sprite = its area", near(ModFx.visibleArea(100, 50, 200, 100, false), 20000));
-        is("off-screen sprite costs nothing", ModFx.visibleArea(5000, 50, 200, 200, false) == 0);
-        is("half off the right edge", near(ModFx.visibleArea(1100, 50, 200, 200, false), 100 * 200));
-        is("huge sprite clipped to the screen", near(ModFx.visibleArea(100, 50, 1e6f, 1e6f, false), 2000 * 1000));
-        is("relative coords centre on 0,0", near(ModFx.visibleArea(0, 0, 200, 200, true), 40000));
+        is("inside sprite = its area", near(ModFx.visibleArea(100, 50, 200, 100, 0, false), 20000));
+        is("off-screen sprite costs nothing", ModFx.visibleArea(5000, 50, 200, 200, 0, false) == 0);
+        is("half off the right edge", near(ModFx.visibleArea(1100, 50, 200, 200, 0, false), 100 * 200));
+        is("huge sprite clipped to the screen", near(ModFx.visibleArea(100, 50, 1e6f, 1e6f, 0, false), 2000 * 1000));
+        is("relative coords centre on 0,0", near(ModFx.visibleArea(0, 0, 200, 200, 0, true), 40000));
+        is("unrotated beyond right edge", ModFx.visibleArea(1160, 50, 100, 100, 0, false) == 0);
+        float edge = ModFx.visibleArea(1160, 50, 100, 100, 45, false);
+        is("45 degree corner reaches 10.71 inside", edge > 1514 && edge < 1516);
+        is("oblique upper right corner", ModFx.visibleArea(1160, 555, 100, 100, -45, false) > 0);
+        is("oblique lower left relative corner", ModFx.visibleArea(-1060, -505, 100, 100, 45, true) > 0);
+        is("rotated beyond corner", ModFx.visibleArea(1172, 555, 100, 100, 45, false) == 0);
+        is("quarter turn swaps strip extents", near(ModFx.visibleArea(1140, 50, 10, 100, 90, false), 100));
+        is("rotated fully inside capped at sprite area", near(ModFx.visibleArea(100, 50, 20, -100, 35, false), 2000));
         ModFx.viewArea = 0;
-        is("unknown view: no meter", ModFx.visibleArea(0, 0, 200, 200, false) == 0);
+        is("unknown view: no meter", ModFx.visibleArea(0, 0, 200, 200, 0, false) == 0);
         ModFx.viewArea = 4 * 1000 * 500;
 
         float scr = 4 * 1000 * 500, cap = scr * ModVfx.CAP_SCREENS, soft = scr * ModVfx.SOFT_SCREENS;
@@ -55,6 +93,7 @@ public class VBudget {
         ModFx.viewArea = scr;
         is("meter reads screens", near(ModFx.addScreens(), ModVfx.SOFT_SCREENS * 1.1f));
 
+        arrivals();
         System.out.println(bad == 0 ? "VBUD VALUES-OK" : "VBUD FAILED " + bad);
         if (bad != 0) System.exit(1);
     }
