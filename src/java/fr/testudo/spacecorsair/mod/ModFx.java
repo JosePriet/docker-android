@@ -324,15 +324,26 @@ public final class ModFx {
         return viewArea > 0 ? addArea / viewArea : 0;
     }
 
-    /** On-screen area of an additive sprite: its bounding square clipped to the view (rotation ignored: an upper bound). */
-    static float visibleArea(float x, float y, float w, float h, boolean rel) {
+    /** Upper bound from the clipped rotated rectangle, capped at the sprite's own area. */
+    static float visibleArea(float x, float y, float w, float h, float rot, boolean rel) {
         if (viewArea <= 0) return 0;
-        float half = Math.max(Math.abs(w), Math.abs(h)) * 0.5f;
-        float cx = rel ? 0 : viewCx, cy = rel ? 0 : viewCy;
-        float ox = Math.min(x + half, cx + viewHw) - Math.max(x - half, cx - viewHw);
-        float oy = Math.min(y + half, cy + viewHh) - Math.max(y - half, cy - viewHh);
-        if (ox <= 0 || oy <= 0) return 0;
-        return Math.min(ox * oy, Math.abs(w * h));
+        float dx = Math.abs(rel ? x : x - viewCx), dy = Math.abs(rel ? y : y - viewCy);
+        float hw = Math.abs(w) * 0.5f, hh = Math.abs(h) * 0.5f;
+        float area = Math.abs(w * h);
+        if (rot != 0) {
+            // Cheap conservative bounds keep trig out of the common fully inside/outside cases.
+            float reach = hw + hh;
+            if (dx + reach <= viewHw && dy + reach <= viewHh) return area;
+            if (dx >= viewHw + reach || dy >= viewHh + reach) return 0;
+            double rad = Math.toRadians(rot);
+            float c = (float) Math.abs(Math.cos(rad)), s = (float) Math.abs(Math.sin(rad));
+            float rx = c * hw + s * hh;
+            hh = s * hw + c * hh;
+            hw = rx;
+        }
+        float ox = Math.min(dx + hw, viewHw) - Math.max(dx - hw, -viewHw);
+        float oy = Math.min(dy + hh, viewHh) - Math.max(dy - hh, -viewHh);
+        return ox <= 0 || oy <= 0 ? 0 : Math.min(ox * oy, area);
     }
 
     static final int DRAW = 0, CAP_DROP = 1, SOFT_DROP = 2;
@@ -349,7 +360,7 @@ public final class ModFx {
         boolean glow = glowNext;
         glowNext = false;
         if (add) {
-            float cost = visibleArea(x, y, w, h, relative);
+            float cost = visibleArea(x, y, w, h, rot, relative);
             int v = capVerdict(addArea, cost, addCap, addSoft, cosmetic, glow);
             if (v == CAP_DROP) { capDrops++; return; }
             if (v == SOFT_DROP) { softDrops++; return; }
@@ -570,5 +581,42 @@ public final class ModFx {
 
     static float rnd(float a, float b) {
         return a + (float) Math.random() * (b - a);
+    }
+
+    // One essential ring per landing group. Cosmetic flipbooks and particles cannot evict these slots.
+    private static final class Arrival {
+        float x, y, size, r, g, b;
+        long start;
+    }
+    private static final Arrival[] arrivals = new Arrival[8];
+    private static int nextArrival;
+    static final long ARRIVAL_MS = 1200;
+
+    static void arrival(Vector2 at, float size, float r, float g, float b) {
+        int i = nextArrival;
+        nextArrival = (i + 1) % arrivals.length;
+        Arrival a = arrivals[i];
+        if (a == null) arrivals[i] = a = new Arrival();
+        a.x = at.x; a.y = at.y; a.size = size;
+        a.r = r; a.g = g; a.b = b;
+        a.start = System.nanoTime() / 1000000L;
+    }
+
+    /** First draw after the frame budget resets. fx_shock is in the eager APK texture set. */
+    static void drawArrivals(long now) {
+        boolean was = cosmetic, rel = relative;
+        cosmetic = relative = false;
+        try {
+            for (Arrival a : arrivals) {
+                if (a == null || a.size <= 0) continue;
+                long age = now - a.start;
+                if (age >= ARRIVAL_MS) { a.size = 0; continue; }
+                float alpha = Math.min(1f, (ARRIVAL_MS - age) / (ARRIVAL_MS * 0.3f));
+                spr("fx_shock", a.x, a.y, a.size, a.size, 0, a.r, a.g, a.b, alpha, true);
+            }
+        } finally {
+            cosmetic = was;
+            relative = rel;
+        }
     }
 }

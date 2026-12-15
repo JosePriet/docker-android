@@ -50,5 +50,6 @@ public class VParts {
         is("wrap", Math.abs(ModParts.wrap(350) + 10) < 1e-4f && Math.abs(ModParts.wrap(-350) - 10) < 1e-4f);
         is("dilate pulse fades", ModParts.pulse(0) == 1 && ModParts.pulse(ModParts.DILATE_MS) == 0);
         System.out.println(bad == 0 ? "VPARTS VALUES-OK" : "VPARTS FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

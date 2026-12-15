@@ -54,5 +54,6 @@ public class VReso {
         is("police cap clips", near(ModResolute.capped(300, 250, 1000, 0.4f), 150));
         is("police cap spent", near(ModResolute.capped(300, 400, 1000, 0.4f), 0));
         System.out.println(bad == 0 ? "VRESO VALUES-OK" : "VRESO FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

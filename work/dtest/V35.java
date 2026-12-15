@@ -48,4 +48,5 @@ eq("reaver flagship -> 2 rival cores",ModV35.rivalCores("reaver").length,2,0);eq
 // v34 req 13: missions pay 3 same-level bounties x size (kills > loot > missions)
 eq("mission 10k at L10 = 3 bounties",ModV35.missionCredits(10000,10),Math.round(3*ModV34.bounty(10)),1);eq("mission size cap x3",ModV35.missionCredits(80000,10),Math.round(9*ModV34.bounty(10)),1);
 eq("mission no credits stays 0",ModV35.missionCredits(0,10),0,0);eq("contract standing +8",ModV35.missionStanding(true,0),8,0);eq("story finale +20",ModV35.missionStanding(false,3),20,0);eq("last final mission +20",ModV35.missionStanding(false,6),20,0);eq("final mission 1 +15",ModV35.missionStanding(false,4),15,0);
-System.out.println(bad==0?"V35 VALUES-OK":"V35 VALUES-FAIL "+bad);}}
+System.out.println(bad==0?"V35 VALUES-OK":"V35 VALUES-FAIL "+bad);
+if (bad != 0) System.exit(1);}}

@@ -43,4 +43,5 @@ for(LevelId l:lawful)eq("lawful "+l,ModSector.lawless(l)?1:0,0,0);
 eq("lawless null",ModSector.lawless(null)?1:0,0,0);
 eq("haven trader roll hit",ModSector.traderTarget(true,0,0.1),1,0);eq("haven trader roll miss",ModSector.traderTarget(true,6,0.9),0,0);eq("lawful traders unchanged",ModSector.traderTarget(false,0,0.1),3,0);
 eq("stray 6% of hull ignored",ModPolice.pastTolerance(60f,1000f)?1:0,0,0);eq("stray 6.67% of hull ignored",ModPolice.pastTolerance(66f,1000f)?1:0,0,0);eq("7% of hull counts",ModPolice.pastTolerance(70f,1000f)?1:0,1,0);
-System.out.println(bad==0?"V42 VALUES-OK":"V42 VALUES-FAIL "+bad);}}
+System.out.println(bad==0?"V42 VALUES-OK":"V42 VALUES-FAIL "+bad);
+if (bad != 0) System.exit(1);}}
