@@ -93,6 +93,20 @@ public class VBudget {
         ModFx.viewArea = scr;
         is("meter reads screens", near(ModFx.addScreens(), ModVfx.SOFT_SCREENS * 1.1f));
 
+        // review p1-perf: frame-time percentiles from the 1-ms histogram
+        int[] h = new int[ModPerf.MAX_MS + 1];
+        is("perf: empty histogram -> 0", ModPerf.pct(h, 0, 0.5) == 0);
+        for (int i = 0; i < 90; i++) h[16]++;
+        for (int i = 0; i < 9; i++) h[40]++;
+        h[250]++;
+        is("perf: p50 16", ModPerf.pct(h, 100, 0.5) == 16);
+        is("perf: p90 16 (90th frame)", ModPerf.pct(h, 100, 0.9) == 16);
+        is("perf: p91 40", ModPerf.pct(h, 100, 0.91) == 40);
+        is("perf: p99 40", ModPerf.pct(h, 100, 0.99) == 40);
+        is("perf: p100 250", ModPerf.pct(h, 100, 1.0) == 250);
+        String pl = ModPerf.line("5 min", h, 100, 10, 1, 250, 300000, 80L << 20, 120L << 20, 0, 3, 7, 10, "High");
+        is("perf: line (" + pl + ")", pl.contains("p50 16 / p90 16 / p99 40 / max 250 ms") && pl.contains("over 33 ms 10.0%") && pl.contains("stalls 1")
+            && pl.contains("heap 80 MB") && pl.contains("native 120 MB") && pl.contains("FX drops 3+7") && pl.contains("CCEF clears 10") && pl.contains("5.0 min") && pl.contains("radar buffer off, frame index off, co-op no"));
         arrivals();
         System.out.println(bad == 0 ? "VBUD VALUES-OK" : "VBUD FAILED " + bad);
         if (bad != 0) throw new AssertionError(bad);
