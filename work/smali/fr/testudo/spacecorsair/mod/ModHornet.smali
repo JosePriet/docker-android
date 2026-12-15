@@ -337,48 +337,54 @@
     move-result-object v1
 
     .line 111
-    if-eqz v1, :cond_49
+    if-eqz v1, :cond_4f
+
+    iget-object v2, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    move-result-object v2
+    move-result-object v3
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
-    move-result v2
+    move-result v3
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
 
-    move-result v2
+    move-result v3
 
-    invoke-static {v1, v2}, Lfr/testudo/spacecorsair/mod/ModHornet;->useParts(Ljava/lang/String;I)Z
+    invoke-static {v1, v3}, Lfr/testudo/spacecorsair/mod/ModV35;->form(Ljava/lang/String;I)I
 
     move-result v1
 
-    if-eqz v1, :cond_49
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModHornet;->useParts(Ljava/lang/String;I)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4f
 
     const/4 v1, 0x1
 
-    :goto_44
+    :goto_4a
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModHornet;->cachedOn:Z
 
     .line 112
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModHornet;->cachedOn:Z
-    :try_end_48
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_48} :catch_4b
+    :try_end_4e
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_4e} :catch_51
 
     goto :goto_15
 
-    :cond_49
+    :cond_4f
     move v1, v0
 
     .line 111
-    goto :goto_44
+    goto :goto_4a
 
     .line 113
-    :catch_4b
+    :catch_51
     move-exception v1
 
     goto :goto_15
