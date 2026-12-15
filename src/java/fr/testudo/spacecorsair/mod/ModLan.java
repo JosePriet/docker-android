@@ -1126,63 +1126,18 @@ public final class ModLan {
     private static long killSec;
     private static int killCount;
     static volatile int killsOut, killsIn, lootMine;
-    private static final java.util.Map<Element, Boolean> myLoot = new WeakHashMap<Element, Boolean>();
-    private static final HashMap<String, Method> enemyMakers = new HashMap<String, Method>();
 
     /** ModLoot.onEnemyKilled on the host (a kill credited to the players): the guest rolls its own drops for it. */
     static void killed(Ennemis e) {
         try {
             if (role != HOST || !connected || e == null || e == proxy || proxy == null || pvp) return;   // guest not in this sector: no roll
-            if (ModBoss.isBoss(e) || ModPolice.isPolice(e)) return;   // same exclusions as the host's own mod roll
-            ByteArrayOutputStream bo = new ByteArrayOutputStream();
-            DataOutputStream o = new DataOutputStream(bo);
-            o.writeUTF(e.getClass().getName()); o.writeInt(e.getLevel()); o.writeBoolean(e.elite);
-            o.writeFloat(e.position.x); o.writeFloat(e.position.y);
+            ByteArrayOutputStream bo = ModLanLoot.encode(e);
+            if (bo == null) return;
             sendReliable(MSG_KILL, bo);
             killsOut++;
         } catch (Throwable t) {
             ModFault.log("ModLan.killed", t);
             // this kill is not rolled on the guest
-        }
-    }
-
-    /** The EnnemisFactory method that builds the named stock enemy class; null = not one (no roll). Loaded without running it. */
-    private static Method enemyMaker(String cn) {
-        if (cn == null || cn.length() > 120 || !cn.startsWith("fr.testudo.spacecorsair.business.ennemis.")) return null;
-        if (enemyMakers.containsKey(cn)) return enemyMakers.get(cn);
-        Method found = null;
-        try {
-            Class<?> c = Class.forName(cn, false, ModLan.class.getClassLoader());
-            if (Ennemis.class.isAssignableFrom(c)) {
-                for (Method m : EnnemisFactory.class.getMethods()) {
-                    Class<?>[] ps = m.getParameterTypes();
-                    if (Modifier.isStatic(m.getModifiers()) && m.getReturnType() == c && ps.length == 2 && ps[0] == int.class && ps[1] == int.class) { found = m; break; }
-                }
-            }
-        } catch (Throwable t) {
-            ModFault.log("ModLan.enemyMaker", t);
-            found = null;
-        }
-        if (enemyMakers.size() < 256) enemyMakers.put(cn, found);
-        return found;
-    }
-
-    /** Guest, game thread: the stock loot roll and the mod's roll for one of the pair's kills, at the kill's position. */
-    private static void rollLoot(Kill k) {
-        try {
-            Method m = enemyMaker(k.cls);
-            if (m == null) return;
-            int lvl = Math.max(1, Math.min(fr.testudo.spacecorsair.business.player.XpBuilder.LEVEL_MAX, k.level));
-            Ennemis ph = (Ennemis) m.invoke(null, lvl, lvl);
-            if (ph == null) return;
-            if (k.elite) ph.setElite(true);
-            ph.position.set(k.x, k.y);
-            if (fr.testudo.spacecorsair.business.player.XpBuilder.canLootFromEnnemisWithLevel(ph.getLevel()))
-                fr.testudo.spacecorsair.business.loot.LootFactory.GenerateLoots(ph.getLootConfig(), ph);
-            ModLoot.drops(ph);
-            killsIn++;
-        } catch (Throwable t) {
-            ModDev.ev("lan", "loot roll failed " + t);
         }
     }
 
@@ -1587,7 +1542,7 @@ public final class ModLan {
             fr.testudo.spacecorsair.game.levels.builders.LevelBuilder.jumpToLevel(lv.name, p.portalName);
             ModDev.ev("lan", "solo: sector reloaded at " + p.portalName);
         } catch (Throwable t) {
-            ModDev.ev("lan", "solo reload failed " + t);
+            ModFault.log("ModLan.preFrame", t);
         }
     }
 
@@ -1609,7 +1564,7 @@ public final class ModLan {
             ModDev.ev("lan", "guest exit: sector reloaded at " + p.portalName);
         } catch (Throwable t) {
             exitReload = false;
-            ModDev.ev("lan", "exit reload failed " + t);
+            ModFault.log("ModLan.exitFrame", t);
         }
     }
 
@@ -2049,7 +2004,7 @@ public final class ModLan {
             p.updateSapCoords();
             ObjectRegistry.INSTANCE.queueElementToBeAddToLevel(p);
         } catch (Throwable t) {
-            ModDev.ev("lan", "shot failed " + t);   // one lost shot
+            ModFault.log("ModLan.fireShot", t);   // one lost shot
         }
     }
 
@@ -2123,7 +2078,7 @@ public final class ModLan {
             if (any) { droneLaunchAt = now; ModDev.ev("lan", "guest drones launched tier " + tier); }
         } catch (Throwable t) {
             flags++;
-            ModDev.ev("lan", "guest drones failed " + t);
+            ModFault.log("ModLan.guestDrones", t);
         }
     }
 
@@ -2318,13 +2273,15 @@ public final class ModLan {
         // the guest's own sector stays empty: the host's world is what it sees and fights
         for (Element e : lv.elements) {
             if (e == ps || e.removed || Mod.isDrone(e)) continue;   // own drones stay
-            if (e instanceof LootElement && myLoot.containsKey(e)) continue;   // v45: loot this player rolled
+            if (e instanceof LootElement && ModLanLoot.owns(e)) continue;   // v45: loot this player rolled
             if (e instanceof Ennemis || e instanceof CivilShip || e instanceof Asteroid || e instanceof LootElement || e instanceof Mine
                 || (e instanceof Projectile && ((Projectile) e).sender != ps)) e.remove();
         }
         ArrayList<Kill> kills = null;
         synchronized (inLock) { if (!inKills.isEmpty()) { kills = new ArrayList<Kill>(inKills); inKills.clear(); } }
-        if (kills != null && f != null && lv.id != null && lv.id.levelName.equals(f.level)) for (Kill k : kills) rollLoot(k);   // only in the host's sector
+        if (kills != null && f != null && lv.id != null && lv.id.levelName.equals(f.level)) {   // only in the host's sector
+            for (Kill k : kills) if (ModLanLoot.rollLoot(k)) killsIn++;
+        }
         if (f == null) return;
         guestDuel(ps, f);
         // follow the host between sectors
@@ -2419,7 +2376,7 @@ public final class ModLan {
     static boolean guestDraw(Element e) {
         PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
         shipNow = e == ps;
-        if (e instanceof LootElement && myLoot.containsKey(e)) return true;   // v45: own loot is drawn locally
+        if (e instanceof LootElement && ModLanLoot.owns(e)) return true;   // v45: own loot is drawn locally
         if (e != ps) return false;
         InFrame f;
         synchronized (inLock) { f = inFrame; }
@@ -2443,7 +2400,7 @@ public final class ModLan {
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             for (Object o : toAdd) {
-                if (o instanceof LootElement) { myLoot.put((Element) o, Boolean.TRUE); lootMine++; continue; }   // v45: only this player's rolls add loot here
+                if (o instanceof LootElement) { ModLanLoot.remember((Element) o); lootMine++; continue; }   // v45: only this player's rolls add loot here
                 if (!(o instanceof Projectile) || o instanceof LaserBeam) continue;
                 Projectile p = (Projectile) o;
                 if (p.sender != ps) continue;
@@ -2922,7 +2879,7 @@ public final class ModLan {
             ModDev.ev("lan", "duel bay built, elements " + els.size());
             return l;
         } catch (Throwable t) {
-            ModDev.ev("lan", "duel bay failed " + t);
+            ModFault.log("ModLan.arenaLevel", t);
             return null;
         }
     }
