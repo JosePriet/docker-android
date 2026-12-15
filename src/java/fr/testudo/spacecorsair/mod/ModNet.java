@@ -6,16 +6,12 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
-import java.net.Inet4Address;
-import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
-import java.net.NetworkInterface;
 import java.net.Socket;
 import java.net.SocketAddress;
 import java.net.SocketTimeoutException;
 import java.util.ArrayList;
-import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -65,6 +61,7 @@ final class ModNet {
             try {
                 s = new DatagramSocket(new InetSocketAddress("::", port));   // dual stack where the phone has IPv6
             } catch (Throwable t) {
+                ModFault.log("ModNet.Wire", t);
                 s = new DatagramSocket(port);
             }
             sock = s;
@@ -78,9 +75,9 @@ final class ModNet {
         void close() {
             Turn t = turn;
             if (t != null) t.close();
-            if (delayMs > 0) try { Thread.sleep(delayMs + 20); } catch (InterruptedException e) { /* closing */ }   // tests: let the delayed packets leave
+            if (delayMs > 0) try { Thread.sleep(delayMs + 20); } catch (InterruptedException e) { ModFault.log("ModNet.close", e); /* closing */ }   // tests: let the delayed packets leave
             closed = true;
-            try { sock.close(); } catch (Throwable e) { /* closed */ }
+            try { sock.close(); } catch (Throwable e) { ModFault.log("ModNet.close.2", e); /* closed */ }
             if (delayT != null) delayT.cancel();
             synchronized (waiting) { waiting.notifyAll(); }
         }
@@ -94,7 +91,7 @@ final class ModNet {
                 synchronized (this) { if (delayT == null) delayT = new java.util.Timer("net-delay", true); }
                 try {
                     delayT.schedule(new java.util.TimerTask() { public void run() { raw(to, c); } }, delayMs);
-                } catch (Throwable t) { /* closing */ }
+                } catch (Throwable t) { ModFault.log("ModNet.send", t); /* closing */ }
             } else raw(to, c);
         }
 
@@ -103,6 +100,7 @@ final class ModNet {
                 sock.send(new DatagramPacket(c, c.length, to));
                 sentBytes += c.length;
             } catch (Throwable t) {
+                ModFault.log("ModNet.raw", t);
                 // unreachable candidate or a closing socket: the caller's timers deal with silence
             }
         }
@@ -139,8 +137,9 @@ final class ModNet {
                         t.onChannel(buf, n);
                     }
                 } catch (Throwable e) {
+                    ModFault.log("ModNet.loop", e);
                     if (closed) return;
-                    try { Thread.sleep(5); } catch (InterruptedException ie) { return; }
+                    try { Thread.sleep(5); } catch (InterruptedException ie) { ModFault.log("ModNet.loop.2", ie); return; }
                 }
             }
         }
@@ -157,7 +156,7 @@ final class ModNet {
                         while (waiting.get(tx) == NONE && !closed) {
                             long left = end - System.currentTimeMillis();
                             if (left <= 0) break;
-                            try { waiting.wait(left); } catch (InterruptedException e) { return null; }
+                            try { waiting.wait(left); } catch (InterruptedException e) { ModFault.log("ModNet.transact", e); return null; }
                         }
                         byte[] r = waiting.get(tx);
                         if (r != NONE) return r;
@@ -170,22 +169,11 @@ final class ModNet {
         }
     }
 
-    static boolean sameHost(InetSocketAddress a, InetSocketAddress b) {
-        return a != null && b != null && a.getPort() == b.getPort() && plain(a.getAddress()).equals(plain(b.getAddress()));
-    }
-
-    /** An IPv4 address that arrived as ::ffff:a.b.c.d on a dual-stack socket, as IPv4. */
-    static InetAddress plain(InetAddress a) {
-        try {
-            byte[] b = a.getAddress();
-            if (b.length == 16) {
-                boolean mapped = (b[10] & 255) == 0xFF && (b[11] & 255) == 0xFF;
-                for (int i = 0; i < 10 && mapped; i++) if (b[i] != 0) mapped = false;
-                if (mapped) return InetAddress.getByAddress(new byte[]{b[12], b[13], b[14], b[15]});
-            }
-        } catch (Throwable t) { /* as it is */ }
-        return a;
-    }
+    static boolean sameHost(InetSocketAddress a, InetSocketAddress b) { return ModNetAddress.sameHost(a, b); }
+    static InetAddress plain(InetAddress a) { return ModNetAddress.plain(a); }
+    static List<InetSocketAddress> localCandidates(int port) { return ModNetAddress.localCandidates(port); }
+    static String show(InetSocketAddress a) { return ModNetAddress.show(a); }
+    static InetSocketAddress parse(String s) { return ModNetAddress.parse(s); }
 
     static String hex(byte[] b, int off, int n) {
         StringBuilder s = new StringBuilder(n * 2);
@@ -193,208 +181,20 @@ final class ModNet {
         return s.toString();
     }
 
-    // ================================================================== STUN message format
     private static final Random txRnd = new java.security.SecureRandom();
 
     static byte[] txid() { byte[] t = new byte[12]; txRnd.nextBytes(t); return t; }
-
-    static byte[] attr(int type, byte[] v) {
-        int pad = (4 - v.length % 4) % 4;
-        byte[] a = new byte[4 + v.length + pad];
-        a[0] = (byte) (type >> 8); a[1] = (byte) type; a[2] = (byte) (v.length >> 8); a[3] = (byte) v.length;
-        System.arraycopy(v, 0, a, 4, v.length);
-        return a;
-    }
-
-    static byte[] stunMsg(int type, byte[] tx, byte[]... attrs) {
-        int len = 0;
-        for (byte[] a : attrs) len += a.length;
-        byte[] m = new byte[20 + len];
-        m[0] = (byte) (type >> 8); m[1] = (byte) type; m[2] = (byte) (len >> 8); m[3] = (byte) len;
-        m[4] = 0x21; m[5] = 0x12; m[6] = (byte) 0xA4; m[7] = 0x42;
-        System.arraycopy(tx, 0, m, 8, 12);
-        int at = 20;
-        for (byte[] a : attrs) { System.arraycopy(a, 0, m, at, a.length); at += a.length; }
-        return m;
-    }
-
-    /** First value of each attribute. Bounds are checked; a malformed message gives what was readable. */
-    static HashMap<Integer, byte[]> attrs(byte[] m, int n) {
-        HashMap<Integer, byte[]> out = new HashMap<Integer, byte[]>();
-        if (m == null || n < 20 || m.length < 20) return out;   // GPT check J1: a short message has no attributes
-        int end = Math.min(Math.min(n, m.length), 20 + (((m[2] & 255) << 8) | (m[3] & 255)));
-        int at = 20;
-        while (at + 4 <= end) {
-            int type = ((m[at] & 255) << 8) | (m[at + 1] & 255), len = ((m[at + 2] & 255) << 8) | (m[at + 3] & 255);
-            if (at + 4 + len > end) break;
-            if (!out.containsKey(type)) { byte[] v = new byte[len]; System.arraycopy(m, at + 4, v, 0, len); out.put(type, v); }
-            at += 4 + len + (4 - len % 4) % 4;
-        }
-        return out;
-    }
-
-    static byte[] xorAddr(InetSocketAddress a, byte[] tx) {
-        byte[] ip = plain(a.getAddress()).getAddress();
-        byte[] v = new byte[4 + ip.length];
-        v[1] = (byte) (ip.length == 4 ? 1 : 2);
-        int port = a.getPort() ^ 0x2112;
-        v[2] = (byte) (port >> 8); v[3] = (byte) port;
-        byte[] mask = mask(tx);
-        for (int i = 0; i < ip.length; i++) v[4 + i] = (byte) (ip[i] ^ mask[i]);
-        return v;
-    }
-
-    private static byte[] mask(byte[] tx) {
-        byte[] k = new byte[16];
-        k[0] = 0x21; k[1] = 0x12; k[2] = (byte) 0xA4; k[3] = 0x42;
-        System.arraycopy(tx, 0, k, 4, 12);
-        return k;
-    }
-
-    static InetSocketAddress addrOf(byte[] v, byte[] tx, boolean xor) {
-        try {
-            if (v == null || v.length < 8) return null;
-            int fam = v[1] & 255, n = fam == 1 ? 4 : fam == 2 ? 16 : 0;
-            if (n == 0 || v.length < 4 + n) return null;
-            int port = ((v[2] & 255) << 8) | (v[3] & 255);
-            byte[] ip = new byte[n];
-            System.arraycopy(v, 4, ip, 0, n);
-            if (xor) {
-                port ^= 0x2112;
-                byte[] mask = mask(tx);
-                for (int i = 0; i < n; i++) ip[i] ^= mask[i];
-            }
-            return new InetSocketAddress(InetAddress.getByAddress(ip), port);
-        } catch (Throwable t) {
-            return null;
-        }
-    }
-
-    private static byte[] txOf(byte[] m) { byte[] t = new byte[12]; System.arraycopy(m, 8, t, 0, 12); return t; }
-
-    /** This socket's public address as a STUN server sees it. Null = no answer. Never on the UI thread. */
-    static InetSocketAddress stun(Wire w, String host, int port, int waitMs) {
-        try {
-            InetSocketAddress to = new InetSocketAddress(InetAddress.getByName(host), port);
-            byte[] req = stunMsg(0x0001, txid());
-            byte[] r = w.transact(to, req, 2, waitMs);
-            if (r == null || (((r[0] & 255) << 8) | (r[1] & 255)) != 0x0101) return null;
-            HashMap<Integer, byte[]> a = attrs(r, r.length);
-            InetSocketAddress x = addrOf(a.get(0x0020), txOf(r), true);
-            if (x == null) x = addrOf(a.get(0x0001), txOf(r), false);
-            return x == null ? null : new InetSocketAddress(plain(x.getAddress()), x.getPort());
-        } catch (Throwable t) {
-            return null;
-        }
-    }
-
-    /** This phone's own addresses another phone could reach: Wi-Fi / hotspot IPv4, global IPv6, VPN (100.x). */
-    static List<InetSocketAddress> localCandidates(int port) {
-        ArrayList<InetSocketAddress> out = new ArrayList<InetSocketAddress>();
-        try {
-            Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces();
-            while (en != null && en.hasMoreElements()) {
-                NetworkInterface ni = en.nextElement();
-                try { if (!ni.isUp() || ni.isLoopback()) continue; } catch (Throwable t) { continue; }
-                Enumeration<InetAddress> ads = ni.getInetAddresses();
-                while (ads.hasMoreElements()) {
-                    InetAddress a = ads.nextElement();
-                    if (a.isLoopbackAddress() || a.isLinkLocalAddress() || a.isMulticastAddress() || a.isAnyLocalAddress()) continue;
-                    if (a instanceof Inet6Address) {
-                        byte[] b = a.getAddress();
-                        if ((b[0] & 0xE0) != 0x20) continue;   // global unicast only (2000::/3)
-                        out.add(new InetSocketAddress(InetAddress.getByAddress(b), port));   // no scope id
-                    } else if (a instanceof Inet4Address) out.add(new InetSocketAddress(a, port));
-                    if (out.size() >= 6) return out;
-                }
-            }
-        } catch (Throwable t) {
-            // none
-        }
-        return out;
-    }
-
-    /** "1.2.3.4:5" or "[2001:db8::1]:5". */
-    static String show(InetSocketAddress a) {
-        InetAddress ip = plain(a.getAddress());
-        String h = ip.getHostAddress();
-        int pc = h.indexOf('%');
-        if (pc >= 0) h = h.substring(0, pc);
-        return (ip instanceof Inet6Address ? "[" + h + "]" : h) + ":" + a.getPort();
-    }
+    static byte[] attr(int type, byte[] v) { return ModStun.attr(type, v); }
+    static byte[] stunMsg(int type, byte[] tx, byte[]... attrs) { return ModStun.stunMsg(type, tx, attrs); }
+    static HashMap<Integer, byte[]> attrs(byte[] m, int n) { return ModStun.attrs(m, n); }
+    static byte[] xorAddr(InetSocketAddress a, byte[] tx) { return ModStun.xorAddr(a, tx); }
+    static InetSocketAddress addrOf(byte[] v, byte[] tx, boolean xor) { return ModStun.addrOf(v, tx, xor); }
+    private static byte[] txOf(byte[] m) { return ModStun.txOf(m); }
+    static InetSocketAddress stun(Wire w, String host, int port, int waitMs) { return ModStun.stun(w, host, port, waitMs); }
+    static byte[] withIntegrity(byte[] m, byte[] key) throws IOException { return ModStun.withIntegrity(m, key); }
 
     /** Tests on one machine: loopback addresses are accepted. Never set in the game. */
     static volatile boolean testLoopback;
-
-    /**
-     * Parses {@link #show}. Only literal addresses, checked by this code before any library call, so a stranger's string
-     * never causes a name lookup. Refused: loopback, "any", broadcast, multicast, link-local, and ports below 1024
-     * (so a stranger's list cannot aim this phone's packets at a local service). Null = not a usable address.
-     */
-    static InetSocketAddress parse(String s) {
-        try {
-            if (s == null || s.length() > 64) return null;
-            int c = s.lastIndexOf(':');
-            if (c <= 0 || c == s.length() - 1 || s.length() - c > 6) return null;
-            for (int i = c + 1; i < s.length(); i++) if (s.charAt(i) < '0' || s.charAt(i) > '9') return null;
-            String h = s.substring(0, c);
-            int port = Integer.parseInt(s.substring(c + 1));
-            if (port < 1024 || port > 65535) return null;
-            byte[] b;
-            if (h.startsWith("[") && h.endsWith("]")) b = v6(h.substring(1, h.length() - 1));
-            else b = v4(h);
-            if (b == null) return null;
-            InetAddress a = InetAddress.getByAddress(b);   // from bytes: no lookup
-            boolean loop = a.isLoopbackAddress();
-            if (loop && !testLoopback) return null;
-            if (a.isMulticastAddress() || a.isAnyLocalAddress() || a.isLinkLocalAddress()) return null;
-            byte[] r = a.getAddress();   // the address as the library sees it (an IPv4-mapped IPv6 literal is IPv4 here)
-            if (r.length == 4 && ((r[0] & 255) == 0 || (r[0] & 255) >= 224 || (r[0] & 255) == 127 && !loop)) return null;
-            return new InetSocketAddress(a, port);
-        } catch (Throwable t) {
-            return null;
-        }
-    }
-
-    private static byte[] v4(String h) {
-        String[] p = h.split("\\.", -1);
-        if (p.length != 4) return null;
-        byte[] b = new byte[4];
-        for (int i = 0; i < 4; i++) {
-            if (p[i].length() < 1 || p[i].length() > 3) return null;
-            for (int k = 0; k < p[i].length(); k++) if (p[i].charAt(k) < '0' || p[i].charAt(k) > '9') return null;
-            int v = Integer.parseInt(p[i]);
-            if (v > 255) return null;
-            b[i] = (byte) v;
-        }
-        return b;
-    }
-
-    /** Hex groups and at most one "::"; no dots, no zone. */
-    private static byte[] v6(String h) {
-        if (h.length() < 2 || h.length() > 39) return null;
-        int dd = h.indexOf("::");
-        if (dd >= 0 && h.indexOf("::", dd + 1) >= 0) return null;
-        String[] head = dd < 0 ? h.split(":", -1) : (dd == 0 ? new String[0] : h.substring(0, dd).split(":", -1));
-        String[] tail = dd < 0 || dd + 2 >= h.length() ? new String[0] : h.substring(dd + 2).split(":", -1);
-        int n = head.length + tail.length;
-        if (dd < 0 ? n != 8 : n > 7) return null;
-        byte[] b = new byte[16];
-        for (int i = 0; i < n; i++) {
-            String g = i < head.length ? head[i] : tail[i - head.length];
-            if (g.length() < 1 || g.length() > 4) return null;
-            int v = 0;
-            for (int k = 0; k < g.length(); k++) {
-                int d = Character.digit(g.charAt(k), 16);
-                if (d < 0 || g.charAt(k) > 'f') return null;
-                v = v * 16 + d;
-            }
-            int at = i < head.length ? i : 8 - n + i;
-            b[at * 2] = (byte) (v >> 8);
-            b[at * 2 + 1] = (byte) v;
-        }
-        return b;
-    }
 
     // ================================================================== TURN client
     static final class Turn {
@@ -509,6 +309,7 @@ final class ModNet {
                         for (int i = 0; i < chans.length; i++)
                             requestTx(0x0009, null, 0x0012, peers[i], attr(0x000C, new byte[]{(byte) (chans[i] >> 8), (byte) (int) chans[i], 0, 0}));
                     } catch (Throwable t) {
+                        ModFault.log("ModNet.turn.refresh", t);
                         dead = true;
                     }
                 }
@@ -536,6 +337,7 @@ final class ModNet {
                 // the address attribute is IPv4: the XOR uses the magic cookie only, so any transaction id decodes it
                 w.send(server, m, m.length);
             } catch (Throwable t) {
+                ModFault.log("ModNet.send.2", t);
                 // one lost packet
             }
         }
@@ -567,7 +369,7 @@ final class ModNet {
             synchronized (this) { start = !chanOf.containsKey(show(peer)) && binding.size() < 8 && binding.add(show(peer)); }
             if (start) new Thread(new Runnable() {   // the first packet from this peer: give it a channel
                 public void run() {
-                    try { bind(peer); } catch (Throwable t) { /* stays on send indications */ }
+                    try { bind(peer); } catch (Throwable t) { ModFault.log("ModNet.turn.bind", t); /* stays on send indications */ }
                     finally { synchronized (Turn.this) { binding.remove(show(peer)); } }   // the cap is on binds in progress
                 }
             }, "net-turn-bind").start();
@@ -582,26 +384,7 @@ final class ModNet {
                     attr(0x0014, realm.getBytes("UTF-8")), attr(0x0015, nonce.getBytes("UTF-8")));
                 if (key != null) m = withIntegrity(m, key);
                 w.send(server, m, m.length);
-            } catch (Throwable t) { /* expires by itself */ }
-        }
-    }
-
-    /** Appends MESSAGE-INTEGRITY (HMAC-SHA1 over the message with the length already counting the attribute). */
-    static byte[] withIntegrity(byte[] m, byte[] key) throws IOException {
-        try {
-            byte[] out = new byte[m.length + 24];
-            System.arraycopy(m, 0, out, 0, m.length);
-            int len = out.length - 20;
-            out[2] = (byte) (len >> 8); out[3] = (byte) len;
-            javax.crypto.Mac mac = javax.crypto.Mac.getInstance("HmacSHA1");
-            mac.init(new javax.crypto.spec.SecretKeySpec(key, "HmacSHA1"));
-            mac.update(out, 0, m.length);
-            byte[] h = mac.doFinal();
-            out[m.length] = 0; out[m.length + 1] = 8; out[m.length + 2] = 0; out[m.length + 3] = 20;
-            System.arraycopy(h, 0, out, m.length + 4, 20);
-            return out;
-        } catch (java.security.GeneralSecurityException e) {
-            throw new IOException("no HMAC");
+            } catch (Throwable t) { ModFault.log("ModNet.close.3", t); /* expires by itself */ }
         }
     }
 
@@ -715,10 +498,10 @@ final class ModNet {
                 for (InetSocketAddress x : extra) if (x.equals(a)) { have = true; break; }
                 if (have) continue;
                 extra.add(a);
-                if (t != null && t.relayed != null) try { t.permit(a.getAddress()); } catch (Throwable e) { /* not through the relay */ }
+                if (t != null && t.relayed != null) try { t.permit(a.getAddress()); } catch (Throwable e) { ModFault.log("ModNet.addTargets", e); /* not through the relay */ }
             }
             if (relay != null && !relay.equals(extraRelay)) {
-                if (t != null && t.relayed != null) try { t.permit(relay.getAddress()); } catch (Throwable e) { /* not through the relay */ }
+                if (t != null && t.relayed != null) try { t.permit(relay.getAddress()); } catch (Throwable e) { ModFault.log("ModNet.addTargets.2", e); /* not through the relay */ }
                 extraRelay = relay;
             }
         }
@@ -735,7 +518,7 @@ final class ModNet {
                 if (peerRelay != null) all.add(peerRelay);
                 for (InetSocketAddress a : all) {
                     if (!seen.add(plain(a.getAddress()).getHostAddress())) continue;
-                    try { t.permit(a.getAddress()); } catch (Throwable e) { /* not reachable through the relay (IPv6, or refused) */ }
+                    try { t.permit(a.getAddress()); } catch (Throwable e) { ModFault.log("ModNet.connect", e); /* not reachable through the relay (IPv6, or refused) */ }
                 }
             }
             boolean relayNow = hide || direct.isEmpty();
@@ -754,7 +537,7 @@ final class ModNet {
                     for (InetSocketAddress c : direct) t.send(c, p, p.length);
                     if (peerRelay != null) t.send(peerRelay, p, p.length);
                 }
-                try { Thread.sleep(150); } catch (InterruptedException e) { return false; }
+                try { Thread.sleep(150); } catch (InterruptedException e) { ModFault.log("ModNet.connect.2", e); return false; }
             }
             if (acked == null) return false;
             synchronized (this) {
@@ -996,7 +779,7 @@ final class ModNet {
         // ---- timers
         private void tick() {
             while (!closed) {
-                try { Thread.sleep(20); } catch (InterruptedException e) { return; }
+                try { Thread.sleep(20); } catch (InterruptedException e) { ModFault.log("ModNet.tick", e); return; }
                 long now = System.currentTimeMillis();
                 boolean ping = false;
                 synchronized (this) {

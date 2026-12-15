@@ -61,12 +61,13 @@ final class ModSaveSig {
                 android.os.FileObserver.CLOSE_WRITE | android.os.FileObserver.MOVED_TO | android.os.FileObserver.DELETE | android.os.FileObserver.CREATE) {
                 @Override public void onEvent(int event, String path) {
                     // signed at once on this thread (the hash is cheap), so an app closed right after a save leaves a current signature
-                    try { synchronized (signLock) { String s = signAll(); if (s.length() > 0) prefs().edit().putString("sig", s).commit(); } } catch (Throwable e) { /* the delayed pass below */ }
+                    try { synchronized (signLock) { String s = signAll(); if (s.length() > 0) prefs().edit().putString("sig", s).commit(); } } catch (Throwable e) { ModFault.log("ModSaveSig.start", e); /* the delayed pass below */ }
                     resignSoon();
                 }
             };
             keep.startWatching();
         } catch (Throwable t) {
+            ModFault.log("ModSaveSig.start.2", t);
             // no checksum on this phone: nothing is locked
         }
     }
@@ -87,6 +88,7 @@ final class ModSaveSig {
                         }
                     }
                 } catch (Throwable e) {
+                    ModFault.log("ModSaveSig.run", e);
                     // signed at the next write
                 }
             }
@@ -122,6 +124,7 @@ final class ModSaveSig {
             byte[] h = mac.doFinal();
             return ModNet.hex(h, 0, h.length);
         } catch (Throwable t) {
+            ModFault.log("ModSaveSig.signAll", t);
             return "";
         }
     }

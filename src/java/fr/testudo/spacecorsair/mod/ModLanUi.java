@@ -158,26 +158,26 @@ final class ModLanUi {
 
     static String nick() {
         if (nickCache == null) {
-            try { nickCache = safeNick(prefs().getString("nick", "")); } catch (Throwable t) { return ""; }
+            try { nickCache = safeNick(prefs().getString("nick", "")); } catch (Throwable t) { ModFault.log("ModLanUi.nick", t); return ""; }
         }
         return nickCache;
     }
 
     static String country() {
         if (ctryCache == null) {
-            try { ctryCache = safeCountry(prefs().getString("country", "")); } catch (Throwable t) { return ""; }
+            try { ctryCache = safeCountry(prefs().getString("country", "")); } catch (Throwable t) { ModFault.log("ModLanUi.country", t); return ""; }
         }
         return ctryCache;
     }
 
     static boolean hasProfile() {
-        try { return prefs().getString("nick", "").length() > 0; } catch (Throwable t) { return true; }
+        try { return prefs().getString("nick", "").length() > 0; } catch (Throwable t) { ModFault.log("ModLanUi.hasProfile", t); return true; }
     }
 
     private static void save(String n, String c) {
         nickCache = safeNick(n);
         ctryCache = safeCountry(c);
-        try { prefs().edit().putString("nick", nickCache).putString("country", ctryCache).commit(); } catch (Throwable t) { /* memory only */ }
+        try { prefs().edit().putString("nick", nickCache).putString("country", ctryCache).commit(); } catch (Throwable t) { ModFault.log("ModLanUi.save", t); /* memory only */ }
     }
 
     // words not shown in a nickname or a chat line (English and Spanish)
@@ -709,7 +709,7 @@ final class ModLanUi {
                     new Thread(new Runnable() {
                         public void run() {
                             List<String[]> g0;
-                            try { ModLobby.status = ""; g0 = ModLobby.list(); } catch (Throwable e) { g0 = new ArrayList<String[]>(); }   // the result is always posted, so the next refresh runs
+                            try { ModLobby.status = ""; g0 = ModLobby.list(); } catch (Throwable e) { ModFault.log("ModLanUi.run", e); g0 = new ArrayList<String[]>(); }   // the result is always posted, so the next refresh runs
                             final List<String[]> got = g0;
                             final String st = ModLobby.status;
                             h.post(new Runnable() {

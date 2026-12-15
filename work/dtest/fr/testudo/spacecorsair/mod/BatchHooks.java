@@ -42,14 +42,19 @@ public class BatchHooks {
         c.near("Hornet independent art",ModWings.artIndex("hornet"),-1);
         c.check("pre-stage split hulls",!ModWings.useParts("mantis",4) && !ModMonolith.useParts("monolith",3)
                 && !ModHornet.useParts("hornet",0));
-        c.near("game job returns result",ModGameQueue.run(() -> 17),17);
-        Exception sentinel = new Exception("test exception");
-        try {
-            ModGameQueue.run(() -> { throw sentinel; });
-            throw new AssertionError("lost job failure");
-        } catch (Exception actual) {
-            c.check("game job propagates same exception", actual == sentinel);
-        }
+        // The journal switched station work to one asynchronous completion.
+        java.util.List<String> replies = new java.util.ArrayList<>();
+        ModGameQueue.Reply reply = new ModGameQueue.Reply(null) {
+            void done(String message) { replies.add(message); }
+        };
+        ModGameQueue.Dispatch ui = (work, delay) -> { if (delay == 0) work.run(); };
+        ModGameQueue.enqueue(() -> "17", reply, ui);
+        c.check("no inline job result", replies.isEmpty());
+        ModGameQueue.drain();
+        c.check("game job returns result", replies.size() == 1 && "17".equals(replies.get(0)));
+        ModGameQueue.enqueue(() -> { throw new Exception("test exception"); }, reply, ui);
+        ModGameQueue.drain();
+        c.check("failed job delivers one failure", replies.size() == 2 && replies.get(1) == null);
         c.finish();
     }
 }

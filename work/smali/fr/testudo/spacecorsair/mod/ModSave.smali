@@ -51,7 +51,7 @@
 
     iput-object v1, v2, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
     :try_end_e
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_e} :catch_65
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_e} :catch_6a
 
     .line 28
     :goto_e
@@ -66,7 +66,7 @@
     iget-object v1, v1, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
 
     .line 31
-    if-eqz v1, :cond_5c
+    if-eqz v1, :cond_61
 
     .line 32
     const-class v2, Lfr/testudo/spacecorsair/business/player/Inventory;
@@ -90,7 +90,7 @@
     check-cast v1, Ljava/util/Map;
 
     .line 35
-    if-eqz v1, :cond_5c
+    if-eqz v1, :cond_61
 
     .line 36
     invoke-interface {v1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
@@ -108,7 +108,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_5c
+    if-eqz v1, :cond_61
 
     .line 38
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
@@ -155,27 +155,32 @@
     :catch_5b
     move-exception v1
 
-    .line 50
-    :cond_5c
-    :try_start_5c
+    .line 47
+    const-string v2, "ModSave.sanitize"
+
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 51
+    :cond_61
+    :try_start_61
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/game/Game;->playerInfo:Lfr/testudo/spacecorsair/business/player/PlayerInfo;
-    :try_end_62
-    .catch Ljava/lang/Exception; {:try_start_5c .. :try_end_62} :catch_e9
+    :try_end_67
+    .catch Ljava/lang/Exception; {:try_start_61 .. :try_end_67} :catch_ee
 
-    .line 51
-    if-nez v1, :cond_7f
+    .line 52
+    if-nez v1, :cond_84
 
-    .line 77
-    :cond_64
-    :goto_64
+    .line 79
+    :cond_69
+    :goto_69
     return-void
 
     .line 25
-    :catch_65
+    :catch_6a
     move-exception v1
 
     .line 26
@@ -203,81 +208,81 @@
 
     goto :goto_e
 
-    .line 52
-    :cond_7f
-    :try_start_7f
+    .line 53
+    :cond_84
+    :try_start_84
     iget-object v2, v1, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->playerGear:Lfr/testudo/spacecorsair/business/player/PlayerGear;
 
-    .line 53
-    if-eqz v2, :cond_b3
-
     .line 54
+    if-eqz v2, :cond_b8
+
+    .line 55
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->shield:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    if-nez v3, :cond_8b
+    if-nez v3, :cond_90
 
     sget-object v3, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->basicShieldLevel0:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->shield:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 55
-    :cond_8b
+    .line 56
+    :cond_90
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->laser:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    if-nez v3, :cond_93
+    if-nez v3, :cond_98
 
     sget-object v3, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->standardLaserLevel0:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->laser:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 56
-    :cond_93
+    .line 57
+    :cond_98
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->missile:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    if-nez v3, :cond_9b
+    if-nez v3, :cond_a0
 
     sget-object v3, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->noMissileMod:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->missile:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 57
-    :cond_9b
+    .line 58
+    :cond_a0
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->booster:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    if-nez v3, :cond_a3
+    if-nez v3, :cond_a8
 
     sget-object v3, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->nopBooster:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->booster:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 58
-    :cond_a3
+    .line 59
+    :cond_a8
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->hyperdriveEngine:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    if-nez v3, :cond_ab
+    if-nez v3, :cond_b0
 
     sget-object v3, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->nopHyperdriveEngine:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->hyperdriveEngine:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 59
-    :cond_ab
+    .line 60
+    :cond_b0
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->playerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    if-nez v3, :cond_b3
+    if-nez v3, :cond_b8
 
     sget-object v3, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->defaultPlayerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v3, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->playerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 61
-    :cond_b3
+    .line 62
+    :cond_b8
     iget-object v3, v1, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->availShips:Ljava/util/List;
 
-    if-eqz v3, :cond_64
+    if-eqz v3, :cond_69
 
-    .line 62
-    :cond_b7
+    .line 63
+    :cond_bc
     iget-object v3, v1, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->availShips:Ljava/util/List;
 
     const/4 v4, 0x0
@@ -286,9 +291,9 @@
 
     move-result v3
 
-    if-nez v3, :cond_b7
+    if-nez v3, :cond_bc
 
-    .line 65
+    .line 66
     iget-object v3, v1, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->availShips:Ljava/util/List;
 
     sget-object v4, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->defaultPlayerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
@@ -297,24 +302,24 @@
 
     move-result v3
 
-    if-nez v3, :cond_d1
+    if-nez v3, :cond_d6
 
-    .line 66
+    .line 67
     iget-object v3, v1, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->availShips:Ljava/util/List;
 
     sget-object v4, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->defaultPlayerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     invoke-interface {v3, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 68
-    :cond_d1
+    .line 69
+    :cond_d6
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModV34;->refundIndustrials(Lfr/testudo/spacecorsair/business/player/PlayerInfo;)V
 
-    .line 69
+    .line 70
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModV34;->relevel(Lfr/testudo/spacecorsair/business/player/PlayerInfo;)V
 
-    .line 70
-    if-eqz v2, :cond_64
+    .line 71
+    if-eqz v2, :cond_69
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->availShips:Ljava/util/List;
 
@@ -324,20 +329,25 @@
 
     move-result v1
 
-    if-nez v1, :cond_64
+    if-nez v1, :cond_69
 
-    .line 71
+    .line 72
     sget-object v1, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->defaultPlayerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object v1, v2, Lfr/testudo/spacecorsair/business/player/PlayerGear;->playerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
-    :try_end_e7
-    .catch Ljava/lang/Exception; {:try_start_7f .. :try_end_e7} :catch_e9
+    :try_end_ec
+    .catch Ljava/lang/Exception; {:try_start_84 .. :try_end_ec} :catch_ee
 
-    goto/16 :goto_64
+    goto/16 :goto_69
 
-    .line 74
-    :catch_e9
+    .line 75
+    :catch_ee
     move-exception v1
 
-    goto/16 :goto_64
+    .line 76
+    const-string v2, "ModSave.sanitize.2"
+
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto/16 :goto_69
 .end method

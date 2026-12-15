@@ -44,6 +44,7 @@ public class ModSave {
                 }
             }
         } catch (Exception e) {
+            ModFault.log("ModSave.sanitize", e);
             // keep going
         }
         try {
@@ -72,6 +73,7 @@ public class ModSave {
                 }
             }
         } catch (Exception e) {
+            ModFault.log("ModSave.sanitize.2", e);
             // keep going
         }
     }

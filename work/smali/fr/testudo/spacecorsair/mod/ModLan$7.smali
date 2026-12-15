@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 722
+    .line 736
     iput-wide p1, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$gen:J
 
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
@@ -57,7 +57,7 @@
 
     const/4 v8, 0x5
 
-    .line 725
+    .line 739
     :goto_3
     :try_start_3
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$gen:J
@@ -69,16 +69,16 @@
 
     cmp-long v0, v0, v2
 
-    if-nez v0, :cond_4b
+    if-nez v0, :cond_50
 
-    .line 728
+    .line 742
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
     :try_end_f
     .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_f} :catch_3d
 
-    if-eqz v0, :cond_5a
+    if-eqz v0, :cond_5f
 
-    .line 730
+    .line 744
     :try_start_11
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
 
@@ -86,12 +86,12 @@
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->next(I)[B
     :try_end_18
-    .catch Ljava/io/IOException; {:try_start_11 .. :try_end_18} :catch_4c
+    .catch Ljava/io/IOException; {:try_start_11 .. :try_end_18} :catch_51
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_18} :catch_3d
 
     move-result-object v0
 
-    .line 731
+    .line 745
     const/4 v1, 0x0
 
     :try_start_1a
@@ -99,12 +99,12 @@
 
     and-int/lit16 v2, v1, 0xff
 
-    .line 732
+    .line 746
     array-length v1, v0
 
     add-int/lit8 v1, v1, -0x5
 
-    .line 733
+    .line 747
     const/4 v3, 0x5
 
     array-length v4, v0
@@ -113,7 +113,7 @@
 
     move-result-object v0
 
-    .line 741
+    .line 755
     :goto_27
     sget-wide v4, Lfr/testudo/spacecorsair/mod/ModLan;->bytesIn:J
 
@@ -125,8 +125,8 @@
 
     sput-wide v4, Lfr/testudo/spacecorsair/mod/ModLan;->bytesIn:J
 
-    .line 742
-    if-ne v2, v8, :cond_8b
+    .line 756
+    if-ne v2, v8, :cond_90
 
     const/4 v0, 0x1
 
@@ -143,11 +143,16 @@
     :try_end_3d
     .catch Ljava/lang/Throwable; {:try_start_1a .. :try_end_3d} :catch_3d
 
-    .line 751
+    .line 765
     :catch_3d
     move-exception v0
 
-    .line 752
+    .line 766
+    const-string v1, "ModLan.reader"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 767
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$gen:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
@@ -157,57 +162,57 @@
 
     cmp-long v1, v2, v4
 
-    if-nez v1, :cond_4b
+    if-nez v1, :cond_50
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModLan;->fail(Ljava/lang/Throwable;)V
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLan;->access$400(Ljava/lang/Throwable;)V
 
-    .line 754
-    :cond_4b
+    .line 769
+    :cond_50
     return-void
 
-    .line 730
-    :catch_4c
+    .line 744
+    :catch_51
     move-exception v0
 
-    :try_start_4d
+    :try_start_52
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
 
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->finSeen()Z
 
     move-result v1
 
-    if-eqz v1, :cond_59
+    if-eqz v1, :cond_5e
 
     const/4 v1, 0x1
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModLan;->byeSeen:Z
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLan;->access$902(Z)Z
 
-    :cond_59
+    :cond_5e
     throw v0
 
-    .line 735
-    :cond_5a
+    .line 749
+    :cond_5f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$in:Ljava/io/DataInputStream;
 
     invoke-virtual {v0}, Ljava/io/DataInputStream;->readUnsignedByte()I
 
     move-result v2
 
-    .line 736
+    .line 750
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$in:Ljava/io/DataInputStream;
 
     invoke-virtual {v0}, Ljava/io/DataInputStream;->readInt()I
 
     move-result v1
 
-    .line 737
-    if-ltz v1, :cond_6a
+    .line 751
+    if-ltz v1, :cond_6f
 
-    if-le v1, v9, :cond_83
+    if-le v1, v9, :cond_88
 
-    :cond_6a
+    :cond_6f
     new-instance v0, Ljava/io/IOException;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -232,45 +237,45 @@
 
     throw v0
 
-    .line 738
-    :cond_83
+    .line 752
+    :cond_88
     new-array v0, v1, [B
 
-    .line 739
+    .line 753
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$in:Ljava/io/DataInputStream;
 
     invoke-virtual {v3, v0}, Ljava/io/DataInputStream;->readFully([B)V
-    :try_end_8a
-    .catch Ljava/lang/Throwable; {:try_start_4d .. :try_end_8a} :catch_3d
+    :try_end_8f
+    .catch Ljava/lang/Throwable; {:try_start_52 .. :try_end_8f} :catch_3d
 
     goto :goto_27
 
-    .line 744
-    :cond_8b
-    :try_start_8b
+    .line 758
+    :cond_90
+    :try_start_90
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModLan$7;->val$gen:J
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModLan;->receive(I[BJ)V
     invoke-static {v2, v0, v4, v5}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1000(I[BJ)V
-    :try_end_90
-    .catch Ljava/io/IOException; {:try_start_8b .. :try_end_90} :catch_92
-    .catch Ljava/lang/Throwable; {:try_start_8b .. :try_end_90} :catch_94
+    :try_end_95
+    .catch Ljava/io/IOException; {:try_start_90 .. :try_end_95} :catch_97
+    .catch Ljava/lang/Throwable; {:try_start_90 .. :try_end_95} :catch_99
 
     goto/16 :goto_3
 
-    .line 745
-    :catch_92
+    .line 759
+    :catch_97
     move-exception v0
 
-    .line 746
-    :try_start_93
+    .line 760
+    :try_start_98
     throw v0
 
-    .line 747
-    :catch_94
+    .line 761
+    :catch_99
     move-exception v0
 
-    .line 748
+    .line 762
     new-instance v1, Ljava/io/IOException;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -304,6 +309,6 @@
     invoke-direct {v1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v1
-    :try_end_b8
-    .catch Ljava/lang/Throwable; {:try_start_93 .. :try_end_b8} :catch_3d
+    :try_end_bd
+    .catch Ljava/lang/Throwable; {:try_start_98 .. :try_end_bd} :catch_3d
 .end method

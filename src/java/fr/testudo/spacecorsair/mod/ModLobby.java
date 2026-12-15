@@ -78,7 +78,7 @@ final class ModLobby {
                 if (b.length() > 0) b.append('&');
                 b.append(kv[i]).append('=').append(URLEncoder.encode(kv[i + 1], "UTF-8"));
             }
-        } catch (java.io.UnsupportedEncodingException e) { /* UTF-8 exists */ }
+        } catch (java.io.UnsupportedEncodingException e) { ModFault.log("ModLobby.form", e); /* UTF-8 exists */ }
         return b.toString();
     }
 
@@ -106,6 +106,7 @@ final class ModLobby {
             InputStream in = st >= 400 ? c.getErrorStream() : c.getInputStream();
             return readReply(in, st);
         } catch (Throwable t) {
+            ModFault.log("ModLobby.call", t);
             return new Reply();
         } finally {
             if (c != null) c.disconnect();
@@ -133,7 +134,7 @@ final class ModLobby {
 
     /** True once the lobby service confirmed this install as the owner's registered DEV install (D1). Only the private
      *  DEV build counts (fix list 2A): a public APK installed over it is not DEV. */
-    static boolean selfDev() { try { return devBuild() && prefs().getBoolean("dev_ok", false); } catch (Throwable t) { return false; } }
+    static boolean selfDev() { try { return devBuild() && prefs().getBoolean("dev_ok", false); } catch (Throwable t) { ModFault.log("ModLobby.selfDev", t); return false; } }
 
     /** Fix list 2A (owner 2026-11-17): the private DEV build carries assets/corsair_dev.key, added by build.sh from
      *  DEV_KEY_FILE at build time (never in git or in the public APK). The public build has no key: no DEV anything. */
@@ -148,6 +149,7 @@ final class ModLobby {
             try { k = new java.io.BufferedReader(new java.io.InputStreamReader(in, "UTF-8")).readLine(); } finally { in.close(); }
             k = k == null ? null : k.trim();
         } catch (Throwable t) {
+            ModFault.log("ModLobby.devKey", t);
             k = null;
         }
         devKeyCache = k != null && k.length() >= 16 ? k : null;
@@ -166,12 +168,13 @@ final class ModLobby {
             devAutoSent = true;
             registerDev(devKey());
         } catch (Throwable t) {
+            ModFault.log("ModLobby.autoDev", t);
             // tried again next run
         }
     }
 
     private static void setSelfDev(Reply r) {
-        try { if (r != null && r.ok() && r.get("dev").length() > 0) prefs().edit().putBoolean("dev_ok", "1".equals(r.get("dev"))).commit(); } catch (Throwable t) { /* kept */ }
+        try { if (r != null && r.ok() && r.get("dev").length() > 0) prefs().edit().putBoolean("dev_ok", "1".equals(r.get("dev"))).commit(); } catch (Throwable t) { ModFault.log("ModLobby.setSelfDev", t); /* kept */ }
     }
 
     /** Audit D3, owner 2026-11-17 (fix list 3B): no 24 h lock. A test switch file seen in this run turns internet games off
@@ -197,6 +200,7 @@ final class ModLobby {
             fr.testudo.spacecorsair.business.player.PlayerGear g = ObjectRegistry.INSTANCE.game.playerInfo.playerGear;
             return ModDev.isDev(g.playerShip) || ModDev.isDev(g.laser) || ModDev.isDev(g.missile) || ModDev.isDev(g.shield);
         } catch (Throwable t) {
+            ModFault.log("ModLobby.devGear", t);
             return false;
         }
     }
@@ -235,13 +239,13 @@ final class ModLobby {
         return ObjectRegistry.INSTANCE.game.context.getSharedPreferences("corsair_net", 0);
     }
 
-    static boolean hideIp() { try { return prefs().getBoolean("hide", false); } catch (Throwable t) { return false; } }
+    static boolean hideIp() { try { return prefs().getBoolean("hide", false); } catch (Throwable t) { ModFault.log("ModLobby.hideIp", t); return false; } }
 
-    static void setHideIp(boolean on) { try { prefs().edit().putBoolean("hide", on).commit(); } catch (Throwable t) { /* not saved */ } }
+    static void setHideIp(boolean on) { try { prefs().edit().putBoolean("hide", on).commit(); } catch (Throwable t) { ModFault.log("ModLobby.setHideIp", t); /* not saved */ } }
 
-    static boolean saverPref() { try { return prefs().getBoolean("saver", false); } catch (Throwable t) { return false; } }
+    static boolean saverPref() { try { return prefs().getBoolean("saver", false); } catch (Throwable t) { ModFault.log("ModLobby.saverPref", t); return false; } }
 
-    static void setSaver(boolean on) { try { prefs().edit().putBoolean("saver", on).commit(); } catch (Throwable t) { /* not saved */ } applySaver(); }
+    static void setSaver(boolean on) { try { prefs().edit().putBoolean("saver", on).commit(); } catch (Throwable t) { ModFault.log("ModLobby.setSaver", t); /* not saved */ } applySaver(); }
 
     /** Data saver is on when the player set it, on mobile data, or while relayed. */
     static void applySaver() {
@@ -266,6 +270,7 @@ final class ModLobby {
             }
             return other && !wifi;
         } catch (Throwable t) {
+            ModFault.log("ModLobby.onMobileData", t);
             return false;
         }
     }
@@ -352,9 +357,10 @@ final class ModLobby {
             if (ip == null) return null;
             ModNet.Turn t = new ModNet.Turn(w, new InetSocketAddress(ip, port), r.get("user"), r.get("pass"));
             for (int i = 0; i < 3; i++) {
-                try { t.allocate(); return t; } catch (IOException e) { Thread.sleep(1500); }   // a new credential can take a moment to work
+                try { t.allocate(); return t; } catch (IOException e) { ModFault.log("ModLobby.relay", e); Thread.sleep(1500); }   // a new credential can take a moment to work
             }
         } catch (Throwable t) {
+            ModFault.log("ModLobby.relay.2", t);
             // no relay
         }
         return null;
@@ -368,11 +374,11 @@ final class ModLobby {
     private static volatile long budgetBase;
 
     private static String sector() {
-        try { return ObjectRegistry.INSTANCE.game.currentLevel.id.levelName; } catch (Throwable t) { return ""; }
+        try { return ObjectRegistry.INSTANCE.game.currentLevel.id.levelName; } catch (Throwable t) { ModFault.log("ModLobby.sector", t); return ""; }
     }
 
     private static String level() {
-        try { return "" + ObjectRegistry.INSTANCE.game.playerInfo.level; } catch (Throwable t) { return "1"; }
+        try { return "" + ObjectRegistry.INSTANCE.game.playerInfo.level; } catch (Throwable t) { ModFault.log("ModLobby.level", t); return "1"; }
     }
 
     // ------------------------------------------------------------------ hosting
@@ -397,7 +403,7 @@ final class ModLobby {
     private static boolean stillHost(long g) {
         if (g != gen) return false;
         if (ModLan.internet && ModLan.role == ModLan.HOST) return true;
-        try { Thread.sleep(400); } catch (InterruptedException e) { return false; }   // a link that just dropped re-arms hosting in a moment
+        try { Thread.sleep(400); } catch (InterruptedException e) { ModFault.log("ModLobby.stillHost", e); return false; }   // a link that just dropped re-arms hosting in a moment
         return g == gen && ModLan.internet && ModLan.role == ModLan.HOST;
     }
 
@@ -529,6 +535,7 @@ final class ModLobby {
             } else if (!l.relayed() && w.turn != null && !hide) { w.turn.close(); w.turn = null; }
             if (g == gen && !ModLan.connected) status = ModLang.tr("Waiting for a player to join...");
         } catch (Throwable t) {
+            ModFault.log("ModLobby.accept", t);
             if (l != null) l.abandon();
         }
     }
@@ -615,6 +622,7 @@ final class ModLobby {
             startGuestWatch(g, jc);
             return true;
         } catch (Throwable t) {
+            ModFault.log("ModLobby.join", t);
             status = ModLang.tr("The lobby service did not answer. Check your internet connection.");
             return false;
         } finally {
@@ -644,7 +652,7 @@ final class ModLobby {
                         Reply ra = call("POST", "/lobby/" + jc + "/join", again);
                         if (ra.ok()) fl.addTargets(addrs(ra.get("cands")), ModNet.parse(ra.get("relay")));   // the host's addresses may have changed
                     }
-                } catch (Throwable e) { /* done */ }
+                } catch (Throwable e) { ModFault.log("ModLobby.join.refresh", e); /* done */ }
             }
         }, "lobby-rejoin");
         rep.setDaemon(true);
@@ -661,7 +669,7 @@ final class ModLobby {
                         applySaver();
                         reportRelay();
                     }
-                } catch (Throwable e) { /* ends */ }
+                } catch (Throwable e) { ModFault.log("ModLobby.relay.refresh", e); /* ends */ }
             }
         }, "lobby-guest");
         t.setDaemon(true);
@@ -675,7 +683,7 @@ final class ModLobby {
         final long g = gen;   // GPT check BH01: leaving, hosting or joining meanwhile cancels this reconnect
         Thread t = new Thread(new Runnable() {
             public void run() {
-                try { Thread.sleep(3000); } catch (InterruptedException e) { return; }
+                try { Thread.sleep(3000); } catch (InterruptedException e) { ModFault.log("ModLobby.sample.delay", e); return; }
                 if (g != gen || !jc.equals(joinedCode)) return;
                 if (ModLan.role != ModLan.NONE || busy) return;   // the player hosted or joined something else meanwhile
                 if (!join(jc)) ModLan.status = ModLang.tr("Co-op link lost");

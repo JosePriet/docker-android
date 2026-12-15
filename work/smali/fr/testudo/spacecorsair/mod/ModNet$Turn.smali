@@ -91,10 +91,10 @@
     .registers 6
 
     .prologue
-    .line 416
+    .line 216
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 404
+    .line 204
     const-string v0, ""
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->realm:Ljava/lang/String;
@@ -103,40 +103,40 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->nonce:Ljava/lang/String;
 
-    .line 409
+    .line 209
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->chanOf:Ljava/util/HashMap;
 
-    .line 410
+    .line 210
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->peerOf:Ljava/util/HashMap;
 
-    .line 411
+    .line 211
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->perms:Ljava/util/HashSet;
 
-    .line 412
+    .line 212
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->binding:Ljava/util/HashSet;
 
-    .line 414
+    .line 214
     const/16 v0, 0x4000
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->nextChan:I
 
-    .line 417
+    .line 217
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->server:Ljava/net/InetSocketAddress;
@@ -145,7 +145,7 @@
 
     iput-object p4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->pass:Ljava/lang/String;
 
-    .line 418
+    .line 218
     return-void
 .end method
 
@@ -158,7 +158,7 @@
     .end annotation
 
     .prologue
-    .line 400
+    .line 200
     invoke-direct {p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->request(I[[B)[B
 
     move-result-object v0
@@ -170,7 +170,7 @@
     .registers 2
 
     .prologue
-    .line 400
+    .line 200
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->perms:Ljava/util/HashSet;
 
     return-object v0
@@ -180,7 +180,7 @@
     .registers 2
 
     .prologue
-    .line 400
+    .line 200
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->peerOf:Ljava/util/HashMap;
 
     return-object v0
@@ -195,7 +195,7 @@
     .end annotation
 
     .prologue
-    .line 400
+    .line 200
     invoke-direct/range {p0 .. p5}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->requestTx(I[BILjava/net/InetSocketAddress;[[B)[B
 
     move-result-object v0
@@ -207,7 +207,7 @@
     .registers 2
 
     .prologue
-    .line 400
+    .line 200
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->binding:Ljava/util/HashSet;
 
     return-object v0
@@ -232,23 +232,23 @@
 
     const/4 v1, 0x0
 
-    .line 421
+    .line 221
     move v2, v1
 
     :goto_8
     if-ge v2, v7, :cond_16e
 
-    .line 422
+    .line 222
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNet;->txid()[B
 
     move-result-object v3
 
-    .line 423
+    .line 223
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 424
+    .line 224
     array-length v5, p2
 
     move v0, v1
@@ -264,13 +264,13 @@
 
     goto :goto_15
 
-    .line 426
+    .line 226
     :cond_1f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->key:[B
 
     if-eqz v0, :cond_7b
 
-    .line 427
+    .line 227
     const/4 v0, 0x6
 
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->user:Ljava/lang/String;
@@ -287,7 +287,7 @@
 
     invoke-virtual {v4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 428
+    .line 228
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->realm:Ljava/lang/String;
 
     const-string v5, "UTF-8"
@@ -302,7 +302,7 @@
 
     invoke-virtual {v4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 429
+    .line 229
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->nonce:Ljava/lang/String;
 
     const-string v5, "UTF-8"
@@ -317,7 +317,7 @@
 
     invoke-virtual {v4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 430
+    .line 230
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
 
     move-result v0
@@ -340,7 +340,7 @@
 
     move-result-object v0
 
-    .line 432
+    .line 232
     :goto_67
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
@@ -352,7 +352,7 @@
 
     move-result-object v0
 
-    .line 433
+    .line 233
     if-nez v0, :cond_8c
 
     new-instance v0, Ljava/io/IOException;
@@ -363,7 +363,7 @@
 
     throw v0
 
-    .line 431
+    .line 231
     :cond_7b
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
 
@@ -383,7 +383,7 @@
 
     goto :goto_67
 
-    .line 434
+    .line 234
     :cond_8c
     aget-byte v3, v0, v1
 
@@ -399,7 +399,7 @@
 
     or-int/2addr v3, v4
 
-    .line 435
+    .line 235
     and-int/lit16 v3, v3, 0x110
 
     const/16 v4, 0x100
@@ -408,7 +408,7 @@
 
     return-object v0
 
-    .line 436
+    .line 236
     :cond_9f
     array-length v3, v0
 
@@ -416,7 +416,7 @@
 
     move-result-object v3
 
-    .line 437
+    .line 237
     const/16 v0, 0x9
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -429,7 +429,7 @@
 
     check-cast v0, [B
 
-    .line 438
+    .line 238
     if-eqz v0, :cond_143
 
     array-length v4, v0
@@ -450,7 +450,7 @@
 
     add-int/2addr v0, v4
 
-    .line 439
+    .line 239
     :goto_c1
     const/16 v4, 0x191
 
@@ -483,7 +483,7 @@
 
     if-ge v2, v10, :cond_14f
 
-    .line 440
+    .line 240
     new-instance v4, Ljava/lang/String;
 
     invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -502,7 +502,7 @@
 
     iput-object v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->realm:Ljava/lang/String;
 
-    .line 441
+    .line 241
     new-instance v4, Ljava/lang/String;
 
     invoke-static {v9}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -521,7 +521,7 @@
 
     iput-object v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->nonce:Ljava/lang/String;
 
-    .line 443
+    .line 243
     :try_start_105
     const-string v0, "MD5"
 
@@ -581,7 +581,7 @@
     :try_end_13e
     .catch Ljava/security/NoSuchAlgorithmException; {:try_start_105 .. :try_end_13e} :catch_146
 
-    .line 421
+    .line 221
     add-int/lit8 v0, v2, 0x1
 
     move v2, v0
@@ -591,14 +591,14 @@
     :cond_143
     move v0, v1
 
-    .line 438
+    .line 238
     goto/16 :goto_c1
 
-    .line 444
+    .line 244
     :catch_146
     move-exception v0
 
-    .line 445
+    .line 245
     new-instance v0, Ljava/io/IOException;
 
     const-string v1, "no MD5"
@@ -607,7 +607,7 @@
 
     throw v0
 
-    .line 449
+    .line 249
     :cond_14f
     new-instance v1, Ljava/io/IOException;
 
@@ -639,7 +639,7 @@
 
     throw v1
 
-    .line 451
+    .line 251
     :cond_16e
     new-instance v0, Ljava/io/IOException;
 
@@ -661,7 +661,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 473
+    .line 273
     invoke-virtual {p4}, Ljava/net/InetSocketAddress;->getAddress()Ljava/net/InetAddress;
 
     move-result-object v0
@@ -674,7 +674,7 @@
 
     move-result-object v0
 
-    .line 474
+    .line 274
     array-length v0, v0
 
     const/4 v1, 0x4
@@ -689,7 +689,7 @@
 
     throw v0
 
-    .line 475
+    .line 275
     :cond_19
     array-length v0, p5
 
@@ -697,7 +697,7 @@
 
     new-array v0, v0, [[B
 
-    .line 476
+    .line 276
     const/16 v1, 0xc
 
     new-array v1, v1, [B
@@ -712,14 +712,14 @@
 
     aput-object v1, v0, v3
 
-    .line 477
+    .line 277
     const/4 v1, 0x1
 
     array-length v2, p5
 
     invoke-static {p5, v3, v0, v1, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 478
+    .line 278
     invoke-direct {p0, p1, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->request(I[[B)[B
 
     move-result-object v0
@@ -740,7 +740,7 @@
     .prologue
     const/4 v5, 0x1
 
-    .line 456
+    .line 256
     const/4 v0, 0x3
 
     new-array v1, v5, [[B
@@ -765,7 +765,7 @@
 
     move-result-object v1
 
-    .line 457
+    .line 257
     array-length v0, v1
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModNet;->attrs([BI)Ljava/util/HashMap;
@@ -793,7 +793,7 @@
 
     move-result-object v0
 
-    .line 458
+    .line 258
     if-nez v0, :cond_3a
 
     new-instance v0, Ljava/io/IOException;
@@ -804,26 +804,26 @@
 
     throw v0
 
-    .line 459
+    .line 259
     :cond_3a
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->relayed:Ljava/net/InetSocketAddress;
 
-    .line 460
+    .line 260
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->refreshAt:J
 
-    .line 461
+    .line 261
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iput-object p0, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->turn:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
-    .line 462
+    .line 262
     return-void
 
-    .line 456
+    .line 256
     nop
 
     :array_48
@@ -848,10 +848,10 @@
 
     const/4 v8, 0x0
 
-    .line 484
+    .line 284
     monitor-enter p0
 
-    .line 485
+    .line 285
     :try_start_3
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->chanOf:Ljava/util/HashMap;
 
@@ -874,11 +874,11 @@
     :cond_15
     monitor-exit p0
 
-    .line 490
+    .line 290
     :goto_16
     return-void
 
-    .line 486
+    .line 286
     :cond_17
     iget v6, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->nextChan:I
 
@@ -886,12 +886,12 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->nextChan:I
 
-    .line 487
+    .line 287
     monitor-exit p0
     :try_end_1e
     .catchall {:try_start_3 .. :try_end_1e} :catchall_70
 
-    .line 488
+    .line 288
     const/16 v1, 0x9
 
     const/4 v2, 0x0
@@ -936,7 +936,7 @@
 
     invoke-direct/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->requestTx(I[BILjava/net/InetSocketAddress;[[B)[B
 
-    .line 489
+    .line 289
     monitor-enter p0
 
     :try_start_44
@@ -989,7 +989,7 @@
 
     throw v0
 
-    .line 487
+    .line 287
     :catchall_70
     move-exception v0
 
@@ -1007,7 +1007,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 577
+    .line 379
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->relayed:Ljava/net/InetSocketAddress;
 
     if-eqz v0, :cond_9
@@ -1016,16 +1016,16 @@
 
     if-eqz v0, :cond_a
 
-    .line 586
+    .line 388
     :cond_9
     :goto_9
     return-void
 
-    .line 578
+    .line 380
     :cond_a
     iput-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->dead:Z
 
-    .line 581
+    .line 383
     const/4 v0, 0x4
 
     :try_start_d
@@ -1045,7 +1045,7 @@
 
     new-array v5, v5, [B
 
-    fill-array-data v5, :array_6e
+    fill-array-data v5, :array_74
 
     invoke-static {v4, v5}, Lfr/testudo/spacecorsair/mod/ModNet;->attr(I[B)[B
 
@@ -1079,7 +1079,7 @@
 
     const-string v6, "UTF-8"
 
-    .line 582
+    .line 384
     invoke-virtual {v5, v6}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v5
@@ -1108,12 +1108,12 @@
 
     aput-object v4, v2, v3
 
-    .line 581
+    .line 383
     invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModNet;->stunMsg(I[B[[B)[B
 
     move-result-object v0
 
-    .line 583
+    .line 385
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->key:[B
 
     if-eqz v1, :cond_63
@@ -1124,7 +1124,7 @@
 
     move-result-object v0
 
-    .line 584
+    .line 386
     :cond_63
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
@@ -1138,14 +1138,20 @@
 
     goto :goto_9
 
-    .line 585
+    .line 387
     :catch_6c
     move-exception v0
 
+    const-string v1, "ModNet.close.3"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     goto :goto_9
 
-    .line 581
-    :array_6e
+    .line 383
+    nop
+
+    :array_74
     .array-data 1
         0x0t
         0x0t
@@ -1158,12 +1164,12 @@
     .registers 7
 
     .prologue
-    .line 494
+    .line 294
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    .line 495
+    .line 295
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->dead:Z
 
     if-nez v2, :cond_17
@@ -1182,16 +1188,16 @@
 
     if-gez v2, :cond_18
 
-    .line 516
+    .line 317
     :cond_17
     :goto_17
     return-void
 
-    .line 496
+    .line 296
     :cond_18
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->refreshAt:J
 
-    .line 497
+    .line 297
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModNet$Turn$1;
@@ -1202,7 +1208,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 515
+    .line 316
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     goto :goto_17
@@ -1220,7 +1226,7 @@
 
     const/4 v8, 0x0
 
-    .line 544
+    .line 346
     if-eqz p1, :cond_b
 
     if-lt p2, v9, :cond_b
@@ -1229,12 +1235,12 @@
 
     if-ge v0, v9, :cond_c
 
-    .line 555
+    .line 357
     :cond_b
     :goto_b
     return-void
 
-    .line 545
+    .line 347
     :cond_c
     aget-byte v0, p1, v8
 
@@ -1262,12 +1268,12 @@
 
     or-int/2addr v1, v2
 
-    .line 546
+    .line 348
     add-int/lit8 v2, p2, -0x4
 
     if-gt v1, v2, :cond_b
 
-    .line 548
+    .line 350
     monitor-enter p0
 
     :try_start_28
@@ -1287,19 +1293,19 @@
     :try_end_35
     .catchall {:try_start_28 .. :try_end_35} :catchall_56
 
-    .line 549
+    .line 351
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->handler:Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;
 
-    .line 550
+    .line 352
     if-eqz v0, :cond_b
 
     if-eqz v2, :cond_b
 
     if-lt v1, v3, :cond_b
 
-    .line 551
+    .line 353
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bytes:J
 
     int-to-long v6, v1
@@ -1308,13 +1314,13 @@
 
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bytes:J
 
-    .line 552
+    .line 354
     new-array v3, v1, [B
 
-    .line 553
+    .line 355
     invoke-static {p1, v9, v3, v8, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 554
+    .line 356
     aget-byte v4, v3, v8
 
     and-int/lit16 v4, v4, 0xff
@@ -1327,7 +1333,7 @@
 
     goto :goto_b
 
-    .line 548
+    .line 350
     :catchall_56
     move-exception v0
 
@@ -1349,7 +1355,7 @@
 
     const/4 v2, 0x1
 
-    .line 558
+    .line 360
     if-eqz p1, :cond_b
 
     if-lt p2, v1, :cond_b
@@ -1358,18 +1364,18 @@
 
     if-ge v0, v1, :cond_c
 
-    .line 574
+    .line 376
     :cond_b
     :goto_b
     return-void
 
-    .line 559
+    .line 361
     :cond_c
     invoke-static {p1, p2}, Lfr/testudo/spacecorsair/mod/ModNet;->attrs([BI)Ljava/util/HashMap;
 
     move-result-object v1
 
-    .line 560
+    .line 362
     const/16 v0, 0x13
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1382,7 +1388,7 @@
 
     check-cast v0, [B
 
-    .line 561
+    .line 363
     const/16 v4, 0x12
 
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1404,12 +1410,12 @@
 
     move-result-object v1
 
-    .line 562
+    .line 364
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v4, v4, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->handler:Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;
 
-    .line 563
+    .line 365
     if-eqz v0, :cond_b
 
     if-eqz v1, :cond_b
@@ -1430,7 +1436,7 @@
 
     if-ne v5, v6, :cond_b
 
-    .line 564
+    .line 366
     iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bytes:J
 
     array-length v5, v0
@@ -1441,7 +1447,7 @@
 
     iput-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bytes:J
 
-    .line 565
+    .line 367
     array-length v5, v0
 
     invoke-interface {v4, v1, v0, v5, v2}, Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;->onPeer(Ljava/net/InetSocketAddress;[BIZ)Z
@@ -1450,7 +1456,7 @@
 
     if-eqz v0, :cond_b
 
-    .line 567
+    .line 369
     monitor-enter p0
 
     :try_start_55
@@ -1495,7 +1501,7 @@
     :try_end_79
     .catchall {:try_start_55 .. :try_end_79} :catchall_8d
 
-    .line 568
+    .line 370
     if-eqz v0, :cond_b
 
     new-instance v0, Ljava/lang/Thread;
@@ -1508,7 +1514,7 @@
 
     invoke-direct {v0, v2, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 573
+    .line 375
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     goto :goto_b
@@ -1516,7 +1522,7 @@
     :cond_8b
     move v0, v3
 
-    .line 567
+    .line 369
     goto :goto_78
 
     :catchall_8d
@@ -1539,7 +1545,7 @@
     .end annotation
 
     .prologue
-    .line 466
+    .line 266
     const/16 v1, 0x8
 
     const/4 v2, 0x0
@@ -1564,7 +1570,7 @@
 
     invoke-direct/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->requestTx(I[BILjava/net/InetSocketAddress;[[B)[B
 
-    .line 467
+    .line 267
     monitor-enter p0
 
     :try_start_17
@@ -1582,10 +1588,10 @@
 
     monitor-exit p0
 
-    .line 468
+    .line 268
     return-void
 
-    .line 467
+    .line 267
     :catchall_26
     move-exception v0
 
@@ -1606,7 +1612,7 @@
 
     const/4 v6, 0x0
 
-    .line 519
+    .line 320
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->dead:Z
 
     if-nez v0, :cond_b
@@ -1615,12 +1621,12 @@
 
     if-nez v0, :cond_c
 
-    .line 541
+    .line 343
     :cond_b
     :goto_b
     return-void
 
-    .line 522
+    .line 323
     :cond_c
     monitor-enter p0
 
@@ -1659,7 +1665,7 @@
     :try_end_2c
     .catchall {:try_start_d .. :try_end_2c} :catchall_5e
 
-    .line 523
+    .line 324
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bytes:J
 
     int-to-long v4, p3
@@ -1668,15 +1674,15 @@
 
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bytes:J
 
-    .line 524
+    .line 325
     if-eqz v0, :cond_61
 
-    .line 525
+    .line 326
     add-int/lit8 v1, p3, 0x4
 
     new-array v1, v1, [B
 
-    .line 526
+    .line 327
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
     move-result v2
@@ -1707,12 +1713,12 @@
 
     aput-byte v2, v1, v0
 
-    .line 527
+    .line 328
     const/4 v0, 0x4
 
     invoke-static {p2, v6, v1, v0, p3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 528
+    .line 329
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->server:Ljava/net/InetSocketAddress;
@@ -1723,7 +1729,7 @@
 
     goto :goto_b
 
-    .line 522
+    .line 323
     :catchall_5e
     move-exception v0
 
@@ -1734,22 +1740,22 @@
 
     throw v0
 
-    .line 531
+    .line 332
     :cond_61
     if-eqz v1, :cond_b
 
-    .line 533
+    .line 334
     :try_start_63
     new-array v0, p3, [B
 
-    .line 534
+    .line 335
     const/4 v1, 0x0
 
     const/4 v2, 0x0
 
     invoke-static {p2, v1, v0, v2, p3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 535
+    .line 336
     const/16 v1, 0x16
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNet;->txid()[B
@@ -1792,7 +1798,7 @@
 
     move-result-object v0
 
-    .line 537
+    .line 338
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->server:Ljava/net/InetSocketAddress;
@@ -1805,9 +1811,14 @@
 
     goto/16 :goto_b
 
-    .line 538
+    .line 339
     :catch_9b
     move-exception v0
+
+    .line 340
+    const-string v1, "ModNet.send.2"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto/16 :goto_b
 .end method
