@@ -144,19 +144,18 @@ public class V49 {
         is("files text: pack name is cleaned and capped", ModLan.packName("x:1,\u0007evil" + new String(new char[80]).replace('\0', 'z') + ":9").length() == 40);
         // v45: the host side. Old tag and wrong version are turned away, the right one is let in, garbage ends the link without a crash
         ModLan.hostForTest();
-        Thread.sleep(400);
-        java.net.Socket g = new java.net.Socket("127.0.0.1", ModLan.PORT);
+        java.net.Socket g = connectHost();
         g.getOutputStream().write("SCLAN1".getBytes("UTF-8")); g.getOutputStream().flush();
         g.setSoTimeout(3000);
         is("host: v44 tag is dropped", g.getInputStream().read() == -1);
         g.close();
-        g = new java.net.Socket("127.0.0.1", ModLan.PORT);
+        g = connectHost();
         DataOutputStream go = new DataOutputStream(g.getOutputStream());
         go.write("SCLAN2".getBytes("UTF-8")); go.writeUTF("other"); go.writeUTF("x"); go.writeUTF(""); go.flush();
         g.setSoTimeout(3000);
         is("host: other version refused", g.getInputStream().read() == 2);
         g.close();
-        g = new java.net.Socket("127.0.0.1", ModLan.PORT);
+        g = connectHost();
         go = new DataOutputStream(g.getOutputStream());
         go.write("SCLAN2".getBytes("UTF-8")); go.writeUTF(ModLan.myVersion()); go.writeUTF("Ana"); go.writeUTF("ESP"); go.writeUTF(""); go.writeUTF(ModLan.contentHash()); go.flush();
         g.setSoTimeout(3000);
@@ -171,11 +170,10 @@ public class V49 {
         // owner 2026-11-18: a private local room needs its code; public rooms do not
         ModLan.lanPub = false; ModLan.lanCode = "AB3K";
         ModLan.hostForTest();
-        Thread.sleep(400);
         int[] codeAns = new int[4];
         String[] tries = {"", "ZZZZ", "ab3k"};
         for (int i = 0; i < tries.length; i++) {
-            g = new java.net.Socket("127.0.0.1", ModLan.PORT);
+            g = connectHost();
             go = new DataOutputStream(g.getOutputStream());
             go.write("SCLAN2".getBytes("UTF-8")); go.writeUTF(ModLan.myVersion()); go.writeUTF("Ana"); go.writeUTF("ESP"); go.writeUTF(tries[i]); go.writeUTF(ModLan.contentHash()); go.flush();
             g.setSoTimeout(3000);
@@ -190,10 +188,9 @@ public class V49 {
         ModLan.stop();
         ModLan.lanPub = false; ModLan.lanCode = "AB3K";
         ModLan.hostForTest();
-        Thread.sleep(400);
         int last = -1;
         for (int i = 0; i < 6; i++) {
-            g = new java.net.Socket("127.0.0.1", ModLan.PORT);
+            g = connectHost();
             go = new DataOutputStream(g.getOutputStream());
             go.write("SCLAN2".getBytes("UTF-8")); go.writeUTF(ModLan.myVersion()); go.writeUTF("Ana"); go.writeUTF("ESP"); go.writeUTF(i < 5 ? "QQQQ" : "AB3K"); go.writeUTF(ModLan.contentHash()); go.flush();
             g.setSoTimeout(3000);
@@ -204,8 +201,7 @@ public class V49 {
         ModLan.stop();
         ModLan.lanPub = true; ModLan.lanCode = "";
         ModLan.hostForTest();
-        Thread.sleep(400);
-        g = new java.net.Socket("127.0.0.1", ModLan.PORT);
+        g = connectHost();
         go = new DataOutputStream(g.getOutputStream());
         go.write("SCLAN2".getBytes("UTF-8")); go.writeUTF(ModLan.myVersion()); go.writeUTF("Ana"); go.writeUTF("ESP"); go.writeUTF(""); go.writeUTF("0123456789abcdef"); go.flush();
         g.setSoTimeout(3000);
@@ -421,6 +417,19 @@ public class V49 {
                 && ModLan.posOf(ModLan.posLine("Vector 3", 1, 2, now), "Vector 3", now + 8L * 24 * 3600 * 1000) == null
                 && ModLan.posOf("Vector 3|NaN|2|" + now, "Vector 3", now) == null && ModLan.posOf("x", "x", now) == null);
             is("text: English stays English when the phone is not Spanish", "CO-OP".equals(ModLang.en("CO-OP")));
+        }
+    }
+
+    // The host binds on lan-accept. Only retry a refused initial connect,
+    // never an accepted connection, failed handshake or protocol assertion.
+    private static java.net.Socket connectHost() throws Exception {
+        long start = System.nanoTime();
+        while (true) {
+            try { return new java.net.Socket(java.net.InetAddress.getByName("127.0.0.1"), ModLan.PORT); }
+            catch (java.net.ConnectException notBound) {
+                if (System.nanoTime() - start >= 3000000000L) throw notBound;
+                Thread.sleep(20);
+            }
         }
     }
 }
