@@ -13,6 +13,8 @@ import java.util.zip.*;
  */
 public class V60U {
     static int bad = 0;
+    static boolean isSorted(String[] a) { for (int i = 1; i < a.length; i++) if (a[i - 1].compareTo(a[i]) >= 0) return false; return a.length > 0; }
+    static boolean rows6(String[][] t) { for (String[] r : t) if (r.length != 6) return false; return true; }
     static void is(String n, boolean ok) { if (!ok) bad++; System.out.println((ok ? "ok V60U " : "FAIL V60U ") + n); }
 
     static File zip(File f, String[][] entries) throws IOException {
@@ -252,6 +254,14 @@ public class V60U {
         is("stages pack folder holds the stage art", packArt != null && packArt.length > 100);
 
         forms(packArt);
+        // review p3-lore: refit-bay stage history table
+        is("lore: sorted for binary search", isSorted(ModStageLore.ART));
+        is("lore: one EN and one ES row per hull, six forms each", ModStageLore.EN.length == ModStageLore.ART.length && ModStageLore.ES.length == ModStageLore.ART.length && rows6(ModStageLore.EN) && rows6(ModStageLore.ES));
+        is("lore: albatros form 0 EN", ModStageLore.line("albatros", 0, false).startsWith("A forked prow"));
+        is("lore: albatros form 0 ES", ModStageLore.line("albatros", 0, true).startsWith("Una proa"));
+        is("lore: Resolute blank forms give no line", ModStageLore.line("secret_spartan", 2, false).length() == 0 && ModStageLore.line("secret_spartan", 5, false).length() > 0);
+        is("lore: unknown hull / bad form give no line", ModStageLore.line("no_such", 1, false).length() == 0 && ModStageLore.line("albatros", 6, false).length() == 0 && ModStageLore.line(null, 0, true).length() == 0);
+        is("lore: has", ModStageLore.has("albatros") && !ModStageLore.has("no_such") && !ModStageLore.has(null));
         System.out.println(bad == 0 ? "V60U VALUES-OK" : "V60U FAILED " + bad);
         if (bad != 0) System.exit(1);
     }
