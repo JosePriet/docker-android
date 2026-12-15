@@ -29,6 +29,10 @@ public class VFx2 {
         is("CCEF double pulse", ModFactionFx.pin(50, true, 1, -1, 1) > 0.5f && ModFactionFx.pin(150, true, 1, -1, 1) < 0.5f && ModFactionFx.pin(250, true, 1, -1, 1) > 0.5f);
         is("hit side double-pulses", ModFactionFx.pin(600, false, 1, 40, 1) > 0.5f && ModFactionFx.pin(600, false, 1, 120, 1) < 0.5f && ModFactionFx.pin(600, false, 1, 200, 1) > 0.5f);
         is("other side unaffected by the hit", ModFactionFx.pin(100, false, -1, 120, 1) > 0.5f);
+        // review p3-art: Low quality wreck variant (Throne v2 is straight slabs, so Low shows its v1)
+        is("wreck low: throne v1", ModWreck.lowVariant("crimson_throne", 3) == 0);
+        is("wreck low: others v2", ModWreck.lowVariant("albatros", 3) == 1 && ModWreck.lowVariant("warlord", 2) == 1);
+        is("wreck low: single variant", ModWreck.lowVariant("crimson_throne", 1) == 0 && ModWreck.lowVariant("albatros", 1) == 0);
         System.out.println(bad == 0 ? "VFX2 VALUES-OK" : "VFX2 FAILED " + bad);
         if (bad != 0) System.exit(1);
     }

@@ -42,5 +42,11 @@ for k, v in json.load(open(S + '/i18n/gpt/v65_drones_es.json', encoding='utf-8')
 for k, v in json.load(open(S + '/i18n/gpt/v66_helion_es.json', encoding='utf-8')).items(): d[k] = v   # v66 Helion veil / cloak hull lines (Claude ES 2026-12-07)
 for k, v in json.load(open(S + '/i18n/gpt/v68_ironclad_es.json', encoding='utf-8')).items(): d[k] = v   # v68 Ironclad armour (Claude ES 2026-12-07)
 for k, v in json.load(open(S + '/i18n/gpt/v69_hulls_es.json', encoding='utf-8')).items(): d[k] = v   # v69 held-back hulls (Claude ES 2026-12-08)
+for k, v in json.load(open(S + '/i18n/gpt/v84_lore_es.json', encoding='utf-8')).items(): d[k] = v   # review p3-lore: refit-bay stage history labels (Claude ES 2026-12-15)
+for k, v in json.load(open(S + '/i18n/gpt/v82_teach_es.json', encoding='utf-8')).items(): d[k] = v   # review p2-teach: prologue floor line + automatic abilities notice (Claude ES 2026-12-15)
+for k, v in json.load(open(S + '/i18n/gpt/v81_join_es.json', encoding='utf-8')).items(): d[k] = v   # review p3-join: co-op join pack mismatch text (Claude ES 2026-12-15)
+# v80: standard HAIL biographies come from factions.md via ModFactionData, skipped by extract_mod.py.
+with open(S + '/i18n/gpt/v80_hails_es.json', encoding='utf-8') as hails:
+    d.update(json.load(hails))
 json.dump(d, open(S + '/i18n/lang/es_full.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 print('entries', len(d))

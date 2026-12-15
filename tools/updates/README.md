@@ -129,3 +129,9 @@ Workflow: copy `tools/updates/channel-workflow.yml` to `.github/workflows/channe
 
 ## Multiplayer
 The join check hashes the APK plus the active pack chain, so both players need the same APK and the same packs.
+
+## Hull layer check (review p2-assets, 2026-12-15)
+`pack_build.py` refuses any pack with `modart/` while `scripts/hull_assets.py` fails: every hull image's glow masks,
+ModFxData hotspots, ModParts rows, wreck record/atlas files and stage forms are tied to it in
+`records/hull-assets.lock.json`. After a deliberate redraw, regenerate the layers (or look and accept), then
+`python3 -I scripts/hull_assets.py --write` and commit the lock with the art. Self-test: `bash scripts/test-hull-assets.sh`.

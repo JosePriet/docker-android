@@ -75,7 +75,7 @@ public final class ModPrologue {
     private static long preXp;
     private static String flashText;
     private static int flashMs;
-    private static String sBrief1, sBrief2, sTimer, sBossName, sFloor, sOut, sDown, sSalvage1, sSalvage2, sRestart;
+    private static String sBrief1, sBrief2, sTimer, sBossName, sFloor, sHold, sOut, sDown, sSalvage1, sSalvage2, sRestart;
 
     // ------------------------------------------------------------------ triggers
 
@@ -413,6 +413,10 @@ public final class ModPrologue {
             if (g != null && !g.removed && bossMax > 0) {
                 int pc = Math.max(0, Math.round(100f * g.life / bossMax));
                 center(gl, sBossName + "   " + pc + "%", mx, my * 2 - 130, TextSize.NORMAL, 1.0f, 0.5f, 0.4f, 0.95f);
+                if (floorSaid) {   // review p2-teach: from the floor on, say plainly that the hull is locked and the goal is the clock
+                    float p = 0.7f + 0.3f * (float) Math.abs(Math.sin(SystemClock.uptimeMillis() / 420.0));
+                    center(gl, sHold, mx, my * 2 - 180, TextSize.NORMAL, 1.0f, 0.82f, 0.45f, p);
+                }
             }
             if (briefMs > 0) {
                 float a = Math.min(1f, briefMs / 900f);
@@ -459,6 +463,7 @@ public final class ModPrologue {
         sTimer = ModLang.tr("REAVER REINFORCEMENTS IN");
         sBossName = ModLang.tr("Crimson Reavers flagship: Bloodforge");
         sFloor = ModLang.tr("Its armour is holding. Nothing you carry can cut through that hull.");
+        sHold = ModLang.tr("ARMOUR LOCKED - SURVIVE UNTIL THE CLOCK RUNS OUT");
         sOut = ModLang.tr("Reaver wing on approach. The Bloodforge turns its ram on you.");
         sDown = ModLang.tr("HULL BREACH - THE CORSAIR IS LOST");
         sSalvage1 = ModLang.tr("THE CORSAIR IS LOST");

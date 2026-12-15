@@ -45,6 +45,12 @@
 
 .field emblem:Landroid/graphics/Bitmap;
 
+.field form:I
+
+.field history:Z
+
+.field final historyBtn:Landroid/graphics/RectF;
+
 .field hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
 .field lastFrame:J
@@ -56,6 +62,8 @@
 .field nextArt:Ljava/lang/String;
 
 .field nextAt:I
+
+.field nextForm:I
 
 .field old:Landroid/graphics/Bitmap;
 
@@ -109,7 +117,7 @@
 
     const/4 v2, 0x3
 
-    .line 86
+    .line 90
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
     .line 58
@@ -148,7 +156,14 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->closeBtn:Landroid/graphics/RectF;
 
-    .line 77
+    .line 76
+    new-instance v0, Landroid/graphics/RectF;
+
+    invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
+
+    iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->historyBtn:Landroid/graphics/RectF;
+
+    .line 81
     const/16 v0, 0x30
 
     filled-new-array {v0, v3}, [I
@@ -165,7 +180,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weld:[[F
 
-    .line 79
+    .line 83
     filled-new-array {v2, v3}, [I
 
     move-result-object v0
@@ -180,7 +195,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->edge:[[F
 
-    .line 81
+    .line 85
     const/16 v0, 0xa0
 
     const/4 v1, 0x6
@@ -199,34 +214,34 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->spark:[[F
 
-    .line 83
+    .line 87
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->born:J
 
-    .line 817
+    .line 871
     new-instance v0, Landroid/graphics/Paint;
 
     invoke-direct {v0, v2}, Landroid/graphics/Paint;-><init>(I)V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->bp:Landroid/graphics/Paint;
 
-    .line 818
+    .line 872
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->resCache:Ljava/util/HashMap;
 
-    .line 87
+    .line 91
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->act:Landroid/app/Activity;
 
-    .line 88
+    .line 92
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dlg:Landroid/app/Dialog;
 
-    .line 89
+    .line 93
     invoke-virtual {p1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -239,22 +254,22 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
 
-    .line 90
+    .line 94
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     sget-object v1, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 91
+    .line 95
     const v0, -0xfaf4ea
 
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->setBackgroundColor(I)V
 
-    .line 92
+    .line 96
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->reload()V
 
-    .line 93
+    .line 97
     return-void
 .end method
 
@@ -268,7 +283,7 @@
 
     const/4 v1, 0x0
 
-    .line 875
+    .line 929
     const/4 v0, 0x5
 
     new-array v4, v0, [Ljava/lang/String;
@@ -299,12 +314,12 @@
 
     aput-object v2, v4, v0
 
-    .line 876
+    .line 930
     long-to-double v2, p0
 
     move v0, v1
 
-    .line 878
+    .line 932
     :goto_23
     invoke-static {v2, v3}, Ljava/lang/Math;->abs(D)D
 
@@ -326,7 +341,7 @@
 
     goto :goto_23
 
-    .line 879
+    .line 933
     :cond_34
     if-nez v0, :cond_3b
 
@@ -334,7 +349,7 @@
 
     move-result-object v0
 
-    .line 880
+    .line 934
     :goto_3a
     return-object v0
 
@@ -412,7 +427,7 @@
 
     const/high16 v2, 0x3f800000    # 1.0f
 
-    .line 429
+    .line 441
     invoke-virtual {p0}, Landroid/graphics/RectF;->width()F
 
     move-result v0
@@ -433,7 +448,7 @@
 
     div-float/2addr v1, v3
 
-    .line 430
+    .line 442
     new-instance v2, Landroid/graphics/RectF;
 
     iget v3, p0, Landroid/graphics/RectF;->left:F
@@ -465,7 +480,7 @@
     .prologue
     const/high16 v6, 0x437f0000    # 255.0f
 
-    .line 465
+    .line 477
     :try_start_2
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
@@ -473,7 +488,7 @@
 
     move-result-object v1
 
-    .line 466
+    .line 478
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     array-length v3, v2
@@ -517,21 +532,21 @@
 
     move-result v0
 
-    .line 468
+    .line 480
     :goto_28
     return v0
 
-    .line 466
+    .line 478
     :cond_29
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_c
 
-    .line 467
+    .line 479
     :catch_2c
     move-exception v0
 
-    .line 468
+    .line 480
     :cond_2d
     const v0, -0x952f01
 
@@ -542,7 +557,7 @@
     .registers 5
 
     .prologue
-    .line 164
+    .line 172
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animStart:J
 
     const-wide/16 v2, 0x0
@@ -580,7 +595,7 @@
     .registers 4
 
     .prologue
-    .line 131
+    .line 139
     if-nez p1, :cond_4
 
     const/4 v0, 0x0
@@ -606,19 +621,19 @@
     .registers 10
 
     .prologue
-    .line 933
+    .line 987
     const/high16 v0, 0x41200000    # 10.0f
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
 
     mul-float/2addr v0, v1
 
-    .line 934
+    .line 988
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 935
+    .line 989
     iget v2, p2, Landroid/graphics/RectF;->left:F
 
     add-float/2addr v2, v0
@@ -649,17 +664,17 @@
 
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 936
+    .line 990
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 937
+    .line 991
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 938
+    .line 992
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     const/high16 v1, 0x41400000    # 12.0f
@@ -670,12 +685,12 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 939
+    .line 993
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v0, p5}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 940
+    .line 994
     invoke-virtual {p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v0
@@ -708,7 +723,7 @@
 
     invoke-virtual {p1, p3, v0, v1, v2}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 941
+    .line 995
     return-void
 .end method
 
@@ -720,7 +735,7 @@
 
     const/high16 v9, 0x40c00000    # 6.0f
 
-    .line 473
+    .line 485
     const/high16 v0, 0x41200000    # 10.0f
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -733,12 +748,12 @@
 
     mul-float v7, v0, v1
 
-    .line 474
+    .line 486
     new-instance v8, Landroid/graphics/Path;
 
     invoke-direct {v8}, Landroid/graphics/Path;-><init>()V
 
-    .line 475
+    .line 487
     iget v0, p2, Landroid/graphics/RectF;->left:F
 
     add-float/2addr v0, v6
@@ -775,39 +790,39 @@
 
     invoke-virtual {v8}, Landroid/graphics/Path;->close()V
 
-    .line 476
+    .line 488
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 477
+    .line 489
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0x1ff4e5d2
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 478
+    .line 490
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v8, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 479
+    .line 491
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 480
+    .line 492
     invoke-virtual {p1, v8}, Landroid/graphics/Canvas;->clipPath(Landroid/graphics/Path;)Z
 
-    .line 481
+    .line 493
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0xefdcc6
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 482
+    .line 494
     iget v1, p2, Landroid/graphics/RectF;->left:F
 
     iget v2, p2, Landroid/graphics/RectF;->top:F
@@ -824,21 +839,21 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 483
+    .line 495
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, 0x146ad0ff
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 484
+    .line 496
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x3f800000    # 1.0f
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 485
+    .line 497
     iget v0, p2, Landroid/graphics/RectF;->right:F
 
     const/high16 v1, 0x428c0000    # 70.0f
@@ -878,18 +893,18 @@
 
     goto :goto_87
 
-    .line 486
+    .line 498
     :cond_a0
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 487
+    .line 499
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 488
+    .line 500
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, 0x3f99999a    # 1.2f
@@ -900,31 +915,31 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 489
+    .line 501
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0xdbc7b1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 490
+    .line 502
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v8, v0}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 491
+    .line 503
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 492
+    .line 504
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 493
+    .line 505
     iget v0, p2, Landroid/graphics/RectF;->left:F
 
     add-float/2addr v0, v6
@@ -971,7 +986,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 494
+    .line 506
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     const/high16 v1, 0x41180000    # 9.5f
@@ -982,12 +997,12 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 495
+    .line 507
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v0, p4}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 496
+    .line 508
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {p2}, Landroid/graphics/RectF;->width()F
@@ -1042,7 +1057,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 497
+    .line 509
     iget v0, p2, Landroid/graphics/RectF;->top:F
 
     add-float/2addr v0, v7
@@ -1062,7 +1077,7 @@
     .prologue
     const v3, 0x3e19999a    # 0.15f
 
-    .line 804
+    .line 858
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, 0xffffff
@@ -1075,17 +1090,17 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 805
+    .line 859
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, p3, p4, v0}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 806
+    .line 860
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 807
+    .line 861
     const v0, 0x3f0ccccd    # 0.55f
 
     mul-float/2addr v0, p4
@@ -1094,14 +1109,14 @@
 
     invoke-virtual {p1, p2, p3, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 808
+    .line 862
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 809
+    .line 863
     mul-float v0, p4, v3
 
     sub-float v0, p2, v0
@@ -1118,14 +1133,14 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 810
+    .line 864
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 811
+    .line 865
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, 0x3f99999a    # 1.2f
@@ -1136,12 +1151,12 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 812
+    .line 866
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 813
+    .line 867
     const v0, 0x3f59999a    # 0.85f
 
     mul-float/2addr v0, p4
@@ -1150,14 +1165,14 @@
 
     invoke-virtual {p1, p2, p3, v0, v1}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 814
+    .line 868
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 815
+    .line 869
     return-void
 .end method
 
@@ -1165,14 +1180,14 @@
     .registers 17
 
     .prologue
-    .line 327
+    .line 339
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 328
+    .line 340
     const/4 v0, -0x1
 
     move v8, v0
@@ -1182,7 +1197,7 @@
 
     if-gt v8, v0, :cond_117
 
-    .line 329
+    .line 341
     const/4 v0, 0x0
 
     move v7, v0
@@ -1192,7 +1207,7 @@
 
     if-ge v7, v0, :cond_112
 
-    .line 330
+    .line 342
     iget v0, p3, Landroid/graphics/RectF;->top:F
 
     invoke-virtual {p3}, Landroid/graphics/RectF;->height()F
@@ -1213,7 +1228,7 @@
 
     add-float v9, v0, v1
 
-    .line 331
+    .line 343
     if-gez v8, :cond_f0
 
     iget v0, p2, Landroid/graphics/RectF;->left:F
@@ -1228,7 +1243,7 @@
 
     move v6, v0
 
-    .line 332
+    .line 344
     :goto_2c
     if-gez v8, :cond_fb
 
@@ -1258,7 +1273,7 @@
 
     sub-float/2addr v0, v1
 
-    .line 333
+    .line 345
     :goto_43
     sub-float/2addr v0, v6
 
@@ -1266,21 +1281,21 @@
 
     add-float v10, v6, v0
 
-    .line 334
+    .line 346
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0xe4d5c4
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 335
+    .line 347
     const/high16 v0, 0x40e00000    # 7.0f
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
 
     mul-float v11, v0, v1
 
-    .line 336
+    .line 348
     invoke-static {v6, v10}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
@@ -1307,14 +1322,14 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 337
+    .line 349
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0xc5af98
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 338
+    .line 350
     invoke-static {v6, v10}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
@@ -1349,14 +1364,14 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 340
+    .line 352
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0xd5c3ae
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 341
+    .line 353
     const/high16 v0, 0x40c00000    # 6.0f
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -1395,21 +1410,21 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 342
+    .line 354
     const v0, 0x3f733333    # 0.95f
 
     cmpl-float v0, p4, v0
 
     if-lez v0, :cond_eb
 
-    .line 343
+    .line 355
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/16 v1, -0x1960
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 344
+    .line 356
     mul-int/lit8 v0, v8, -0x7
 
     int-to-float v0, v0
@@ -1442,7 +1457,7 @@
 
     invoke-virtual {p1, v0, v9, v1, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 329
+    .line 341
     :cond_eb
     add-int/lit8 v0, v7, 0x1
 
@@ -1450,7 +1465,7 @@
 
     goto/16 :goto_e
 
-    .line 331
+    .line 343
     :cond_f0
     iget v0, p2, Landroid/graphics/RectF;->right:F
 
@@ -1466,7 +1481,7 @@
 
     goto/16 :goto_2c
 
-    .line 332
+    .line 344
     :cond_fb
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
@@ -1496,7 +1511,7 @@
 
     goto/16 :goto_43
 
-    .line 328
+    .line 340
     :cond_112
     add-int/lit8 v0, v8, 0x2
 
@@ -1504,7 +1519,7 @@
 
     goto/16 :goto_9
 
-    .line 348
+    .line 360
     :cond_117
     return-void
 .end method
@@ -1513,7 +1528,7 @@
     .registers 23
 
     .prologue
-    .line 222
+    .line 234
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1522,7 +1537,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 223
+    .line 235
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1531,7 +1546,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 224
+    .line 236
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1540,7 +1555,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 225
+    .line 237
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1549,7 +1564,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 226
+    .line 238
     const/high16 v4, 0x42000000    # 32.0f
 
     move-object/from16 v0, p0
@@ -1572,7 +1587,7 @@
 
     rem-float v11, v4, v10
 
-    .line 227
+    .line 239
     move-object/from16 v0, p2
 
     iget v5, v0, Landroid/graphics/RectF;->left:F
@@ -1608,7 +1623,7 @@
 
     goto :goto_3c
 
-    .line 228
+    .line 240
     :cond_58
     move-object/from16 v0, p2
 
@@ -1649,7 +1664,7 @@
 
     goto :goto_5f
 
-    .line 229
+    .line 241
     :cond_7b
     move-object/from16 v0, p0
 
@@ -1659,7 +1674,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 230
+    .line 242
     move-object/from16 v0, p0
 
     iget-object v11, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1698,7 +1713,7 @@
 
     invoke-virtual {v11, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 231
+    .line 243
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1709,7 +1724,7 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 232
+    .line 244
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1718,7 +1733,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 234
+    .line 246
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1727,7 +1742,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 235
+    .line 247
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1742,7 +1757,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 236
+    .line 248
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -1751,7 +1766,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 237
+    .line 249
     const/high16 v4, 0x41400000    # 12.0f
 
     move-object/from16 v0, p0
@@ -1768,7 +1783,7 @@
 
     mul-float v11, v4, v5
 
-    .line 238
+    .line 250
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->left:F
@@ -1837,7 +1852,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 239
+    .line 251
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->right:F
@@ -1906,7 +1921,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 240
+    .line 252
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->left:F
@@ -1975,7 +1990,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 241
+    .line 253
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->right:F
@@ -2044,7 +2059,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 242
+    .line 254
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2053,7 +2068,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 244
+    .line 256
     const/high16 v4, 0x3f000000    # 0.5f
 
     const/high16 v5, 0x3f000000    # 0.5f
@@ -2080,14 +2095,14 @@
 
     add-float v11, v4, v5
 
-    .line 245
+    .line 257
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->crest:Landroid/graphics/Bitmap;
 
     if-eqz v4, :cond_28e
 
-    .line 246
+    .line 258
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->height()F
 
     move-result v4
@@ -2096,7 +2111,7 @@
 
     mul-float/2addr v4, v5
 
-    .line 247
+    .line 259
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2113,7 +2128,7 @@
 
     invoke-virtual {v5, v6}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 248
+    .line 260
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->crest:Landroid/graphics/Bitmap;
@@ -2192,7 +2207,7 @@
 
     invoke-virtual {v0, v5, v6, v7, v4}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 249
+    .line 261
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2201,7 +2216,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 251
+    .line 263
     :cond_28e
     move-object/from16 v0, p0
 
@@ -2209,7 +2224,7 @@
 
     if-eqz v4, :cond_3ae
 
-    .line 252
+    .line 264
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->width()F
 
     move-result v4
@@ -2226,7 +2241,7 @@
 
     mul-float v12, v4, v5
 
-    .line 253
+    .line 265
     new-instance v13, Landroid/graphics/RectF;
 
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->centerX()F
@@ -2271,10 +2286,10 @@
 
     invoke-direct {v13, v4, v5, v6, v7}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 254
+    .line 266
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 255
+    .line 267
     move-object/from16 v0, p0
 
     iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->born:J
@@ -2303,7 +2318,7 @@
 
     invoke-virtual {v0, v4, v5, v6}, Landroid/graphics/Canvas;->rotate(FFF)V
 
-    .line 256
+    .line 268
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2312,7 +2327,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 257
+    .line 269
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2327,7 +2342,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 258
+    .line 270
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2336,7 +2351,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 259
+    .line 271
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v4
@@ -2357,7 +2372,7 @@
 
     invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 260
+    .line 272
     const/4 v4, 0x0
 
     move v10, v4
@@ -2367,7 +2382,7 @@
 
     if-ge v10, v4, :cond_37d
 
-    .line 261
+    .line 273
     int-to-double v4, v10
 
     const-wide v6, 0x400921fb54442d18L    # Math.PI
@@ -2378,7 +2393,7 @@
 
     div-double v8, v4, v6
 
-    .line 262
+    .line 274
     const v4, 0x3f0f5c29    # 0.56f
 
     mul-float v6, v12, v4
@@ -2392,7 +2407,7 @@
     :goto_33e
     mul-float/2addr v4, v12
 
-    .line 263
+    .line 275
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v5
@@ -2457,20 +2472,20 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 260
+    .line 272
     add-int/lit8 v4, v10, 0x1
 
     move v10, v4
 
     goto :goto_323
 
-    .line 262
+    .line 274
     :cond_379
     const v4, 0x3f147ae1    # 0.58f
 
     goto :goto_33e
 
-    .line 265
+    .line 277
     :cond_37d
     move-object/from16 v0, p0
 
@@ -2480,10 +2495,10 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 266
+    .line 278
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 267
+    .line 279
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2500,7 +2515,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 268
+    .line 280
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->emblem:Landroid/graphics/Bitmap;
@@ -2515,7 +2530,7 @@
 
     invoke-virtual {v0, v4, v5, v13, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 269
+    .line 281
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2524,7 +2539,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 271
+    .line 283
     :cond_3ae
     move-object/from16 v0, p0
 
@@ -2532,16 +2547,16 @@
 
     if-nez v4, :cond_3b5
 
-    .line 324
+    .line 336
     :cond_3b4
     :goto_3b4
     return-void
 
-    .line 272
+    .line 284
     :cond_3b5
     invoke-virtual/range {p0 .. p4}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hexPad(Landroid/graphics/Canvas;Landroid/graphics/RectF;J)V
 
-    .line 274
+    .line 286
     invoke-virtual/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animating()Z
 
     move-result v4
@@ -2566,7 +2581,7 @@
 
     move v10, v4
 
-    .line 275
+    .line 287
     :goto_3cc
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->width()F
 
@@ -2612,7 +2627,7 @@
 
     move-result v4
 
-    .line 276
+    .line 288
     move-object/from16 v0, p0
 
     iget-wide v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->born:J
@@ -2641,7 +2656,7 @@
 
     mul-float/2addr v5, v6
 
-    .line 277
+    .line 289
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
@@ -2666,7 +2681,7 @@
 
     mul-float/2addr v4, v7
 
-    .line 278
+    .line 290
     new-instance v11, Landroid/graphics/RectF;
 
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->centerX()F
@@ -2715,7 +2730,7 @@
 
     invoke-direct {v11, v7, v8, v6, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 281
+    .line 293
     const/4 v4, 0x0
 
     cmpg-float v4, v10, v4
@@ -2724,7 +2739,7 @@
 
     const/4 v4, 0x0
 
-    .line 282
+    .line 294
     :goto_451
     mul-float v5, v4, v4
 
@@ -2738,7 +2753,7 @@
 
     mul-float/2addr v4, v5
 
-    .line 283
+    .line 295
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -2747,7 +2762,7 @@
 
     invoke-virtual {v0, v1, v2, v11, v4}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawArms(Landroid/graphics/Canvas;Landroid/graphics/RectF;Landroid/graphics/RectF;F)V
 
-    .line 286
+    .line 298
     const/high16 v4, 0x3f000000    # 0.5f
 
     const/high16 v5, 0x3f000000    # 0.5f
@@ -2774,7 +2789,7 @@
 
     add-float/2addr v4, v5
 
-    .line 287
+    .line 299
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
@@ -2803,7 +2818,7 @@
 
     invoke-virtual/range {v4 .. v9}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 289
+    .line 301
     const/4 v4, 0x0
 
     cmpl-float v4, v10, v4
@@ -2822,7 +2837,7 @@
 
     if-eqz v4, :cond_52b
 
-    .line 290
+    .line 302
     move-object/from16 v0, p0
 
     move-object/from16 v1, p1
@@ -2831,7 +2846,7 @@
 
     invoke-virtual {v0, v1, v11, v2, v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawStageMorph(Landroid/graphics/Canvas;Landroid/graphics/RectF;Landroid/graphics/RectF;F)V
 
-    .line 300
+    .line 312
     :goto_4b2
     const/4 v4, 0x0
 
@@ -2851,7 +2866,7 @@
 
     if-lez v4, :cond_566
 
-    .line 301
+    .line 313
     move-object/from16 v0, p0
 
     iget-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stageAnim:Z
@@ -2860,14 +2875,14 @@
 
     const/4 v4, 0x6
 
-    .line 302
+    .line 314
     :goto_4cb
     const/4 v5, 0x0
 
     :goto_4cc
     if-ge v5, v4, :cond_566
 
-    .line 303
+    .line 315
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weld:[[F
@@ -2886,7 +2901,7 @@
 
     aget-object v6, v6, v7
 
-    .line 304
+    .line 316
     iget v7, v11, Landroid/graphics/RectF;->left:F
 
     const/4 v8, 0x0
@@ -2921,12 +2936,12 @@
 
     invoke-virtual {v0, v7, v6, v8}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->emit(FFI)V
 
-    .line 302
+    .line 314
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_4cc
 
-    .line 274
+    .line 286
     :cond_4ff
     const/high16 v4, -0x40800000    # -1.0f
 
@@ -2934,7 +2949,7 @@
 
     goto/16 :goto_3cc
 
-    .line 281
+    .line 293
     :cond_504
     const v4, 0x3e19999a    # 0.15f
 
@@ -2976,7 +2991,7 @@
 
     goto/16 :goto_451
 
-    .line 292
+    .line 304
     :cond_52b
     move-object/from16 v0, p0
 
@@ -2986,7 +3001,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 293
+    .line 305
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -2995,7 +3010,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 294
+    .line 306
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
@@ -3010,7 +3025,7 @@
 
     invoke-virtual {v0, v4, v5, v11, v6}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 295
+    .line 307
     const/4 v4, 0x0
 
     cmpl-float v4, v10, v4
@@ -3025,7 +3040,7 @@
 
     goto/16 :goto_4b2
 
-    .line 296
+    .line 308
     :cond_558
     move-object/from16 v0, p0
 
@@ -3037,13 +3052,13 @@
 
     goto/16 :goto_4b2
 
-    .line 301
+    .line 313
     :cond_563
     const/4 v4, 0x4
 
     goto/16 :goto_4cb
 
-    .line 307
+    .line 319
     :cond_566
     move-object/from16 v0, p0
 
@@ -3053,14 +3068,14 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawSparks(Landroid/graphics/Canvas;F)V
 
-    .line 310
+    .line 322
     const/4 v4, 0x0
 
     cmpl-float v4, v10, v4
 
     if-ltz v4, :cond_3b4
 
-    .line 311
+    .line 323
     move-object/from16 v0, p0
 
     iget-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stageAnim:Z
@@ -3075,7 +3090,7 @@
 
     div-float/2addr v4, v5
 
-    .line 312
+    .line 324
     :goto_583
     const/4 v5, 0x0
 
@@ -3083,7 +3098,7 @@
 
     if-lez v5, :cond_3b4
 
-    .line 313
+    .line 325
     const v5, 0x3e4ccccd    # 0.2f
 
     cmpg-float v5, v4, v5
@@ -3094,7 +3109,7 @@
 
     div-float/2addr v4, v5
 
-    .line 314
+    .line 326
     :goto_593
     move-object/from16 v0, p0
 
@@ -3138,7 +3153,7 @@
 
     move-result-object v5
 
-    .line 315
+    .line 327
     :goto_5bd
     move-object/from16 v0, p0
 
@@ -3161,7 +3176,7 @@
     :goto_5ce
     invoke-virtual {v7, v6}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 316
+    .line 328
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -3177,7 +3192,7 @@
     :goto_5de
     invoke-virtual {v7, v6}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 317
+    .line 329
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -3202,7 +3217,7 @@
 
     invoke-virtual {v6, v4}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    .line 318
+    .line 330
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -3230,7 +3245,7 @@
     :goto_60c
     invoke-virtual {v6, v7, v8, v9, v4}, Landroid/text/TextPaint;->setShadowLayer(FFFI)V
 
-    .line 319
+    .line 331
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -3239,7 +3254,7 @@
 
     move-result v4
 
-    .line 320
+    .line 332
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v6
@@ -3272,7 +3287,7 @@
 
     invoke-virtual {v0, v5, v4, v6, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 321
+    .line 333
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -3289,7 +3304,7 @@
 
     goto/16 :goto_3b4
 
-    .line 311
+    .line 323
     :cond_642
     const v4, 0x3ee66666    # 0.45f
 
@@ -3301,7 +3316,7 @@
 
     goto/16 :goto_583
 
-    .line 313
+    .line 325
     :cond_64d
     const v5, 0x3f4ccccd    # 0.8f
 
@@ -3324,7 +3339,7 @@
 
     goto/16 :goto_593
 
-    .line 314
+    .line 326
     :cond_662
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -3354,7 +3369,7 @@
 
     goto/16 :goto_5bd
 
-    .line 315
+    .line 327
     :cond_67f
     const/high16 v6, 0x41a00000    # 20.0f
 
@@ -3366,17 +3381,707 @@
 
     goto/16 :goto_5ce
 
-    .line 316
+    .line 328
     :cond_688
     const v6, -0x952f01
 
     goto/16 :goto_5de
 
-    .line 318
+    .line 330
     :cond_68d
     const v4, -0xd56501
 
     goto/16 :goto_60c
+.end method
+
+.method drawHistory(Landroid/graphics/Canvas;Landroid/graphics/RectF;)V
+    .registers 20
+
+    .prologue
+    .line 711
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    if-nez v1, :cond_7
+
+    .line 742
+    :goto_6
+    return-void
+
+    .line 712
+    :cond_7
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
+
+    move-result v11
+
+    .line 713
+    new-instance v12, Landroid/graphics/RectF;
+
+    move-object/from16 v0, p2
+
+    iget v1, v0, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x41400000    # 12.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    add-float/2addr v1, v2
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Landroid/graphics/RectF;->top:F
+
+    const/high16 v3, 0x41400000    # 12.0f
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v3, v4
+
+    add-float/2addr v2, v3
+
+    move-object/from16 v0, p2
+
+    iget v3, v0, Landroid/graphics/RectF;->right:F
+
+    const/high16 v4, 0x41400000    # 12.0f
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v4, v5
+
+    sub-float/2addr v3, v4
+
+    move-object/from16 v0, p2
+
+    iget v4, v0, Landroid/graphics/RectF;->bottom:F
+
+    const/high16 v5, 0x41400000    # 12.0f
+
+    move-object/from16 v0, p0
+
+    iget v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v5, v6
+
+    sub-float/2addr v4, v5
+
+    invoke-direct {v12, v1, v2, v3, v4}, Landroid/graphics/RectF;-><init>(FFFF)V
+
+    .line 714
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    sget-object v2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    .line 715
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    const v2, -0xdfaf4ea
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 716
+    const/high16 v1, 0x41000000    # 8.0f
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v1, v2
+
+    const/high16 v2, 0x41000000    # 8.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v12, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 717
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    sget-object v2, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    .line 718
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    const v2, 0x3f99999a    # 1.2f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStrokeWidth(F)V
+
+    .line 719
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    const v2, -0x952f01
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 720
+    const/high16 v1, 0x41000000    # 8.0f
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v1, v2
+
+    const/high16 v2, 0x41000000    # 8.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    move-object/from16 v0, p0
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v12, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
+
+    .line 721
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+
+    sget-object v2, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
+
+    .line 722
+    iget v1, v12, Landroid/graphics/RectF;->left:F
+
+    const/high16 v2, 0x41600000    # 14.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    add-float v4, v1, v2
+
+    invoke-virtual {v12}, Landroid/graphics/RectF;->width()F
+
+    move-result v1
+
+    const/high16 v2, 0x41e00000    # 28.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    sub-float v13, v1, v2
+
+    iget v1, v12, Landroid/graphics/RectF;->top:F
+
+    const/high16 v2, 0x41d00000    # 26.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    add-float v5, v1, v2
+
+    .line 723
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "STAGE HISTORY"
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "  \u00b7  "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
+
+    if-eqz v1, :cond_194
+
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
+
+    :goto_ee
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const/16 v6, 0xb
+
+    const v7, -0x1747b6
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p1
+
+    invoke-virtual/range {v1 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
+
+    .line 724
+    const/high16 v1, 0x41600000    # 14.0f
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v1, v2
+
+    add-float v3, v5, v1
+
+    .line 725
+    const/4 v2, -0x1
+
+    .line 726
+    move-object/from16 v0, p0
+
+    iget v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    add-int/lit8 v1, v1, -0x1
+
+    :goto_112
+    if-ltz v1, :cond_24c
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    if-lez v5, :cond_24c
+
+    if-eqz v1, :cond_128
+
+    move-object/from16 v0, p0
+
+    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    iget-object v5, v5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-static {v5, v1}, Lfr/testudo/spacecorsair/mod/ModV35;->form(Ljava/lang/String;I)I
+
+    move-result v5
+
+    if-ne v5, v1, :cond_198
+
+    .line 727
+    :cond_128
+    :goto_128
+    const/4 v2, 0x3
+
+    new-array v14, v2, [I
+
+    const/4 v2, 0x0
+
+    aput v1, v14, v2
+
+    const/4 v1, 0x1
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    aput v2, v14, v1
+
+    const/4 v2, 0x2
+
+    move-object/from16 v0, p0
+
+    iget v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextForm:I
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    if-le v1, v5, :cond_19c
+
+    move-object/from16 v0, p0
+
+    iget v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextForm:I
+
+    :goto_144
+    aput v1, v14, v2
+
+    .line 728
+    const/4 v1, 0x3
+
+    new-array v15, v1, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "earlier"
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    aput-object v2, v15, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "now"
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    aput-object v2, v15, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, "next"
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    aput-object v2, v15, v1
+
+    .line 729
+    const/4 v1, 0x3
+
+    new-array v0, v1, [I
+
+    move-object/from16 v16, v0
+
+    fill-array-data v16, :array_250
+
+    .line 730
+    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
+
+    .line 731
+    iget v1, v12, Landroid/graphics/RectF;->left:F
+
+    iget v2, v12, Landroid/graphics/RectF;->top:F
+
+    iget v5, v12, Landroid/graphics/RectF;->right:F
+
+    iget v6, v12, Landroid/graphics/RectF;->bottom:F
+
+    const/high16 v7, 0x41c00000    # 24.0f
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v7, v8
+
+    sub-float/2addr v6, v7
+
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v1, v2, v5, v6}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
+
+    .line 732
+    const/4 v1, 0x0
+
+    move v10, v1
+
+    move v2, v3
+
+    :goto_187
+    const/4 v1, 0x3
+
+    if-ge v10, v1, :cond_227
+
+    .line 733
+    aget v1, v14, v10
+
+    if-gez v1, :cond_19e
+
+    move v1, v2
+
+    .line 732
+    :goto_18f
+    add-int/lit8 v3, v10, 0x1
+
+    move v10, v3
+
+    move v2, v1
+
+    goto :goto_187
+
+    .line 723
+    :cond_194
+    const-string v1, ""
+
+    goto/16 :goto_ee
+
+    .line 726
+    :cond_198
+    add-int/lit8 v1, v1, -0x1
+
+    goto/16 :goto_112
+
+    .line 727
+    :cond_19c
+    const/4 v1, -0x1
+
+    goto :goto_144
+
+    .line 734
+    :cond_19e
+    move-object/from16 v0, p0
+
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    aget v3, v14, v10
+
+    invoke-static {v1, v3, v11}, Lfr/testudo/spacecorsair/mod/ModStageLore;->line(Ljava/lang/String;IZ)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 735
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    if-nez v3, :cond_249
+
+    const-string v1, "No record for this form yet."
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    move-object v9, v1
+
+    .line 736
+    :goto_1b7
+    const/high16 v1, 0x41200000    # 10.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v1, v3
+
+    add-float v5, v2, v1
+
+    .line 737
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Form"
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModRefitScreen;->ROMAN:[Ljava/lang/String;
+
+    aget v3, v14, v10
+
+    aget-object v2, v2, v3
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "  ("
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    aget-object v2, v15, v10
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ")"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    const/16 v6, 0x9
+
+    const/4 v1, 0x1
+
+    if-ne v10, v1, :cond_224
+
+    const v7, -0x1747b6
+
+    :goto_1fd
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p1
+
+    invoke-virtual/range {v1 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
+
+    .line 738
+    const/high16 v1, 0x41600000    # 14.0f
+
+    move-object/from16 v0, p0
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v1, v2
+
+    add-float/2addr v5, v1
+
+    const/16 v7, 0xa
+
+    aget v8, v16, v10
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p1
+
+    move-object v3, v9
+
+    move v6, v13
+
+    invoke-virtual/range {v1 .. v8}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->para(Landroid/graphics/Canvas;Ljava/lang/String;FFFII)F
+
+    move-result v1
+
+    const/high16 v2, 0x40000000    # 2.0f
+
+    move-object/from16 v0, p0
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v3
+
+    add-float/2addr v1, v2
+
+    goto/16 :goto_18f
+
+    .line 737
+    :cond_224
+    aget v7, v16, v10
+
+    goto :goto_1fd
+
+    .line 740
+    :cond_227
+    invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
+
+    .line 741
+    const-string v1, "Tap to close"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    iget v1, v12, Landroid/graphics/RectF;->bottom:F
+
+    const/high16 v2, 0x41200000    # 10.0f
+
+    move-object/from16 v0, p0
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v2, v5
+
+    sub-float v5, v1, v2
+
+    const/16 v6, 0x8
+
+    const v7, -0x807160
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p1
+
+    invoke-virtual/range {v1 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
+
+    goto/16 :goto_6
+
+    :cond_249
+    move-object v9, v1
+
+    goto/16 :goto_1b7
+
+    :cond_24c
+    move v1, v2
+
+    goto/16 :goto_128
+
+    .line 729
+    nop
+
+    :array_250
+    .array-data 4
+        -0x807160
+        -0x1
+        -0x952f01
+    .end array-data
 .end method
 
 .method drawIdleScan(Landroid/graphics/Canvas;Landroid/graphics/RectF;J)V
@@ -3387,7 +4092,7 @@
 
     const/4 v1, 0x0
 
-    .line 351
+    .line 363
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->born:J
 
     sub-long v2, p3, v2
@@ -3402,7 +4107,7 @@
 
     div-float/2addr v0, v2
 
-    .line 352
+    .line 364
     iget v2, p2, Landroid/graphics/RectF;->top:F
 
     invoke-virtual {p2}, Landroid/graphics/RectF;->height()F
@@ -3413,7 +4118,7 @@
 
     add-float v4, v2, v0
 
-    .line 353
+    .line 365
     iget-object v8, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/LinearGradient;
@@ -3436,7 +4141,7 @@
 
     invoke-virtual {v8, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 354
+    .line 366
     iget v1, p2, Landroid/graphics/RectF;->left:F
 
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -3453,14 +4158,14 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 355
+    .line 367
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 356
+    .line 368
     return-void
 .end method
 
@@ -3468,7 +4173,7 @@
     .registers 42
 
     .prologue
-    .line 501
+    .line 513
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3477,7 +4182,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 502
+    .line 514
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3486,7 +4191,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 503
+    .line 515
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3497,7 +4202,7 @@
 
     invoke-virtual {v0, v1, v4}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 505
+    .line 517
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3506,7 +4211,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 506
+    .line 518
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3515,7 +4220,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 507
+    .line 519
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3524,7 +4229,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 508
+    .line 520
     const/high16 v4, 0x41b00000    # 22.0f
 
     move-object/from16 v0, p0
@@ -3533,7 +4238,7 @@
 
     mul-float v6, v4, v5
 
-    .line 509
+    .line 521
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->top:F
@@ -3549,7 +4254,7 @@
 
     if-gez v5, :cond_84
 
-    .line 510
+    .line 522
     move-object/from16 v0, p2
 
     iget v5, v0, Landroid/graphics/RectF;->top:F
@@ -3564,7 +4269,7 @@
 
     float-to-int v5, v5
 
-    .line 511
+    .line 523
     move-object/from16 v0, p2
 
     iget v7, v0, Landroid/graphics/RectF;->left:F
@@ -3608,7 +4313,7 @@
 
     goto :goto_66
 
-    .line 509
+    .line 521
     :cond_7e
     const v5, 0x3f5db22d    # 0.866f
 
@@ -3618,7 +4323,7 @@
 
     goto :goto_45
 
-    .line 513
+    .line 525
     :cond_84
     move-object/from16 v0, p0
 
@@ -3628,7 +4333,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 514
+    .line 526
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3637,7 +4342,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 515
+    .line 527
     move-object/from16 v0, p2
 
     iget v5, v0, Landroid/graphics/RectF;->left:F
@@ -3672,37 +4377,37 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 516
+    .line 528
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
 
     if-nez v4, :cond_bf
 
-    .line 688
+    .line 707
     :goto_be
     return-void
 
-    .line 517
+    .line 529
     :cond_bf
     invoke-virtual/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->accent()I
 
     move-result v16
 
-    .line 518
+    .line 530
     const/high16 v4, 0x41600000    # 14.0f
 
     move-object/from16 v0, p0
 
     iget v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
 
-    mul-float v36, v4, v5
+    mul-float v35, v4, v5
 
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->left:F
 
-    add-float v21, v4, v36
+    add-float v21, v4, v35
 
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/RectF;->width()F
 
@@ -3710,7 +4415,7 @@
 
     const/high16 v5, 0x40000000    # 2.0f
 
-    mul-float v5, v5, v36
+    mul-float v5, v5, v35
 
     sub-float v23, v4, v5
 
@@ -3718,9 +4423,9 @@
 
     iget v4, v0, Landroid/graphics/RectF;->top:F
 
-    add-float v4, v4, v36
+    add-float v4, v4, v35
 
-    .line 519
+    .line 531
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
@@ -3743,9 +4448,9 @@
 
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen;->num(Ljava/lang/String;)I
 
-    move-result v35
+    move-result v12
 
-    .line 520
+    .line 532
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
@@ -3758,13 +4463,13 @@
 
     move-result v5
 
-    if-nez v5, :cond_304
+    if-nez v5, :cond_305
 
     const/16 v18, 0x1
 
-    .line 523
+    .line 535
     :goto_106
-    new-instance v12, Landroid/graphics/RectF;
+    new-instance v13, Landroid/graphics/RectF;
 
     add-float v5, v21, v23
 
@@ -3780,20 +4485,20 @@
 
     move/from16 v0, v21
 
-    invoke-direct {v12, v0, v4, v5, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v13, v0, v4, v5, v6}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 524
+    .line 536
     move-object/from16 v0, p0
 
-    iget-object v13, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
+    iget-object v14, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     new-instance v4, Landroid/graphics/LinearGradient;
 
-    iget v5, v12, Landroid/graphics/RectF;->left:F
+    iget v5, v13, Landroid/graphics/RectF;->left:F
 
     const/4 v6, 0x0
 
-    iget v7, v12, Landroid/graphics/RectF;->right:F
+    iget v7, v13, Landroid/graphics/RectF;->right:F
 
     const/4 v8, 0x0
 
@@ -3811,18 +4516,18 @@
 
     invoke-direct/range {v4 .. v11}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v13, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+    invoke-virtual {v14, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 525
+    .line 537
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     move-object/from16 v0, p1
 
-    invoke-virtual {v0, v12, v4}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+    invoke-virtual {v0, v13, v4}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 526
+    .line 538
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3831,7 +4536,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 527
+    .line 539
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -3840,12 +4545,12 @@
 
     invoke-virtual {v4, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 528
-    iget v5, v12, Landroid/graphics/RectF;->left:F
+    .line 540
+    iget v5, v13, Landroid/graphics/RectF;->left:F
 
-    iget v6, v12, Landroid/graphics/RectF;->top:F
+    iget v6, v13, Landroid/graphics/RectF;->top:F
 
-    iget v4, v12, Landroid/graphics/RectF;->left:F
+    iget v4, v13, Landroid/graphics/RectF;->left:F
 
     const/high16 v7, 0x40400000    # 3.0f
 
@@ -3857,7 +4562,7 @@
 
     add-float/2addr v7, v4
 
-    iget v8, v12, Landroid/graphics/RectF;->bottom:F
+    iget v8, v13, Landroid/graphics/RectF;->bottom:F
 
     move-object/from16 v0, p0
 
@@ -3867,8 +4572,8 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 529
-    iget v4, v12, Landroid/graphics/RectF;->left:F
+    .line 541
+    iget v4, v13, Landroid/graphics/RectF;->left:F
 
     const/high16 v5, 0x41200000    # 10.0f
 
@@ -3880,14 +4585,14 @@
 
     add-float v7, v4, v5
 
-    .line 530
+    .line 542
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->emblem:Landroid/graphics/Bitmap;
 
     if-eqz v4, :cond_1b1
 
-    .line 531
+    .line 543
     const/high16 v4, 0x42180000    # 38.0f
 
     move-object/from16 v0, p0
@@ -3896,7 +4601,7 @@
 
     mul-float/2addr v4, v5
 
-    .line 532
+    .line 544
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->emblem:Landroid/graphics/Bitmap;
@@ -3905,7 +4610,7 @@
 
     new-instance v8, Landroid/graphics/RectF;
 
-    invoke-virtual {v12}, Landroid/graphics/RectF;->centerY()F
+    invoke-virtual {v13}, Landroid/graphics/RectF;->centerY()F
 
     move-result v9
 
@@ -3917,15 +4622,15 @@
 
     add-float v10, v7, v4
 
-    invoke-virtual {v12}, Landroid/graphics/RectF;->centerY()F
+    invoke-virtual {v13}, Landroid/graphics/RectF;->centerY()F
 
     move-result v11
 
-    const/high16 v13, 0x40000000    # 2.0f
+    const/high16 v14, 0x40000000    # 2.0f
 
-    div-float v13, v4, v13
+    div-float v14, v4, v14
 
-    add-float/2addr v11, v13
+    add-float/2addr v11, v14
 
     invoke-direct {v8, v7, v9, v10, v11}, Landroid/graphics/RectF;-><init>(FFFF)V
 
@@ -3937,7 +4642,7 @@
 
     invoke-virtual {v0, v5, v6, v8, v9}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 533
+    .line 545
     const/high16 v5, 0x41000000    # 8.0f
 
     move-object/from16 v0, p0
@@ -3950,7 +4655,7 @@
 
     add-float/2addr v7, v4
 
-    .line 535
+    .line 547
     :cond_1b1
     const-string v4, "RETROFIT BAY"
 
@@ -3958,7 +4663,7 @@
 
     move-result-object v6
 
-    iget v4, v12, Landroid/graphics/RectF;->top:F
+    iget v4, v13, Landroid/graphics/RectF;->top:F
 
     const/high16 v5, 0x41800000    # 16.0f
 
@@ -3980,17 +4685,17 @@
 
     invoke-virtual/range {v4 .. v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 536
+    .line 548
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
 
-    if-nez v4, :cond_308
+    if-nez v4, :cond_309
 
     const-string v6, ""
 
     :goto_1d5
-    iget v4, v12, Landroid/graphics/RectF;->top:F
+    iget v4, v13, Landroid/graphics/RectF;->top:F
 
     const/high16 v5, 0x42140000    # 37.0f
 
@@ -4012,8 +4717,8 @@
 
     invoke-virtual/range {v4 .. v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 537
-    iget v4, v12, Landroid/graphics/RectF;->bottom:F
+    .line 549
+    iget v4, v13, Landroid/graphics/RectF;->bottom:F
 
     const/high16 v5, 0x41200000    # 10.0f
 
@@ -4025,7 +4730,7 @@
 
     add-float v11, v4, v5
 
-    .line 540
+    .line 552
     const-string v4, "PROGRESS TO ELITE"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4054,7 +4759,7 @@
 
     invoke-virtual/range {v4 .. v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 541
+    .line 553
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -4081,7 +4786,7 @@
 
     move-result-object v4
 
-    .line 542
+    .line 554
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -4096,7 +4801,7 @@
 
     invoke-virtual {v5, v6}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 543
+    .line 555
     add-float v5, v21, v23
 
     const/high16 v6, 0x42680000    # 58.0f
@@ -4137,7 +4842,7 @@
 
     invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 544
+    .line 556
     const/high16 v4, 0x41800000    # 16.0f
 
     move-object/from16 v0, p0
@@ -4146,18 +4851,18 @@
 
     mul-float/2addr v4, v5
 
-    add-float v12, v11, v4
+    add-float v13, v11, v4
 
-    .line 545
+    .line 557
     const/high16 v4, 0x42500000    # 52.0f
 
     move-object/from16 v0, p0
 
     iget v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
 
-    mul-float v13, v4, v5
+    mul-float v14, v4, v5
 
-    sub-float v4, v23, v13
+    sub-float v4, v23, v14
 
     const/high16 v5, 0x40c00000    # 6.0f
 
@@ -4175,14 +4880,14 @@
 
     iget v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
 
-    mul-float v14, v5, v6
+    mul-float v15, v5, v6
 
-    .line 546
+    .line 558
     const/high16 v5, 0x41200000    # 10.0f
 
-    div-float v15, v4, v5
+    div-float v19, v4, v5
 
-    .line 547
+    .line 559
     const/4 v4, 0x0
 
     move v6, v4
@@ -4190,24 +4895,24 @@
     :goto_288
     const/16 v4, 0xa
 
-    if-ge v6, v4, :cond_32e
+    if-ge v6, v4, :cond_32f
 
-    .line 548
+    .line 560
     int-to-float v4, v6
 
-    mul-float/2addr v4, v15
+    mul-float v4, v4, v19
 
     add-float v4, v4, v21
 
-    .line 549
+    .line 561
     new-instance v7, Landroid/graphics/Path;
 
     invoke-direct {v7}, Landroid/graphics/Path;-><init>()V
 
-    .line 550
-    invoke-virtual {v7, v4, v12}, Landroid/graphics/Path;->moveTo(FF)V
+    .line 562
+    invoke-virtual {v7, v4, v13}, Landroid/graphics/Path;->moveTo(FF)V
 
-    add-float v5, v4, v15
+    add-float v5, v4, v19
 
     const/high16 v8, 0x40400000    # 3.0f
 
@@ -4219,9 +4924,9 @@
 
     sub-float/2addr v5, v8
 
-    invoke-virtual {v7, v5, v12}, Landroid/graphics/Path;->lineTo(FF)V
+    invoke-virtual {v7, v5, v13}, Landroid/graphics/Path;->lineTo(FF)V
 
-    add-float v5, v4, v15
+    add-float v5, v4, v19
 
     const/high16 v8, 0x40000000    # 2.0f
 
@@ -4235,13 +4940,13 @@
 
     const/high16 v8, 0x40000000    # 2.0f
 
-    div-float v8, v14, v8
+    div-float v8, v15, v8
 
-    add-float/2addr v8, v12
+    add-float/2addr v8, v13
 
     invoke-virtual {v7, v5, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    add-float v5, v4, v15
+    add-float v5, v4, v19
 
     const/high16 v8, 0x40400000    # 3.0f
 
@@ -4253,12 +4958,12 @@
 
     sub-float/2addr v5, v8
 
-    add-float v8, v12, v14
+    add-float v8, v13, v15
 
     invoke-virtual {v7, v5, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 551
-    add-float v5, v12, v14
+    .line 563
+    add-float v5, v13, v15
 
     invoke-virtual {v7, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
@@ -4274,46 +4979,46 @@
 
     const/high16 v5, 0x40000000    # 2.0f
 
-    div-float v5, v14, v5
+    div-float v5, v15, v5
 
-    add-float/2addr v5, v12
+    add-float/2addr v5, v13
 
     invoke-virtual {v7, v4, v5}, Landroid/graphics/Path;->lineTo(FF)V
 
     invoke-virtual {v7}, Landroid/graphics/Path;->close()V
 
-    .line 552
+    .line 564
     move/from16 v0, v17
 
-    if-ge v6, v0, :cond_312
+    if-ge v6, v0, :cond_313
 
     const/4 v4, 0x1
 
     move v5, v4
 
-    :goto_2e4
+    :goto_2e5
     move/from16 v0, v17
 
-    if-ne v6, v0, :cond_315
+    if-ne v6, v0, :cond_316
 
-    if-nez v18, :cond_315
+    if-nez v18, :cond_316
 
     const/4 v4, 0x1
 
-    .line 553
-    :goto_2eb
+    .line 565
+    :goto_2ec
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    if-eqz v5, :cond_317
+    if-eqz v5, :cond_318
 
     const v4, -0x1747b6
 
-    :goto_2f4
+    :goto_2f5
     invoke-virtual {v8, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 554
+    .line 566
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4322,21 +5027,21 @@
 
     invoke-virtual {v0, v7, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 547
+    .line 559
     add-int/lit8 v4, v6, 0x1
 
     move v6, v4
 
     goto :goto_288
 
-    .line 520
-    :cond_304
+    .line 532
+    :cond_305
     const/16 v18, 0x0
 
     goto/16 :goto_106
 
-    .line 536
-    :cond_308
+    .line 548
+    :cond_309
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
@@ -4347,22 +5052,22 @@
 
     goto/16 :goto_1d5
 
-    .line 552
-    :cond_312
+    .line 564
+    :cond_313
     const/4 v4, 0x0
 
     move v5, v4
 
-    goto :goto_2e4
+    goto :goto_2e5
 
-    :cond_315
+    :cond_316
     const/4 v4, 0x0
 
-    goto :goto_2eb
+    goto :goto_2ec
 
-    .line 553
-    :cond_317
-    if-eqz v4, :cond_32a
+    .line 565
+    :cond_318
+    if-eqz v4, :cond_32b
 
     const-wide/16 v4, 0x1c2
 
@@ -4376,29 +5081,29 @@
 
     cmp-long v4, v4, v10
 
-    if-nez v4, :cond_32a
+    if-nez v4, :cond_32b
 
     const v4, -0x5f952f01
 
-    goto :goto_2f4
+    goto :goto_2f5
 
-    :cond_32a
+    :cond_32b
     const v4, -0xe4d5c4
 
-    goto :goto_2f4
+    goto :goto_2f5
 
-    .line 556
-    :cond_32e
-    if-lez v17, :cond_39e
+    .line 568
+    :cond_32f
+    if-lez v17, :cond_3a0
 
-    .line 557
+    .line 569
     move/from16 v0, v17
 
     int-to-float v4, v0
 
-    mul-float/2addr v4, v15
+    mul-float v4, v4, v19
 
-    add-float v19, v21, v4
+    add-float v20, v21, v4
 
     move-object/from16 v0, p0
 
@@ -4416,33 +5121,33 @@
 
     div-float/2addr v4, v5
 
-    .line 558
-    sub-float v5, v19, v21
+    .line 570
+    sub-float v5, v20, v21
 
     mul-float/2addr v4, v5
 
     add-float v7, v21, v4
 
-    .line 559
+    .line 571
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 560
-    add-float v4, v12, v14
+    .line 572
+    add-float v4, v13, v15
 
     move-object/from16 v0, p1
 
     move/from16 v1, v21
 
-    move/from16 v2, v19
+    move/from16 v2, v20
 
-    invoke-virtual {v0, v1, v12, v2, v4}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
+    invoke-virtual {v0, v1, v13, v2, v4}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 561
+    .line 573
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    move-object/from16 v20, v0
+    move-object/from16 v22, v0
 
     new-instance v4, Landroid/graphics/LinearGradient;
 
@@ -4474,7 +5179,7 @@
 
     new-array v9, v9, [I
 
-    fill-array-data v9, :array_d2e
+    fill-array-data v9, :array_dd4
 
     const/4 v10, 0x0
 
@@ -4482,12 +5187,12 @@
 
     invoke-direct/range {v4 .. v11}, Landroid/graphics/LinearGradient;-><init>(FFFF[I[FLandroid/graphics/Shader$TileMode;)V
 
-    move-object/from16 v0, v20
+    move-object/from16 v0, v22
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 562
-    add-float v8, v12, v14
+    .line 574
+    add-float v8, v13, v15
 
     move-object/from16 v0, p0
 
@@ -4497,13 +5202,13 @@
 
     move/from16 v5, v21
 
-    move v6, v12
+    move v6, v13
 
-    move/from16 v7, v19
+    move/from16 v7, v20
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 563
+    .line 575
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4512,36 +5217,36 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 564
+    .line 576
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 566
-    :cond_39e
+    .line 578
+    :cond_3a0
     const/4 v4, 0x1
 
     move v10, v4
 
-    :goto_3a0
+    :goto_3a2
     const/4 v4, 0x5
 
-    if-gt v10, v4, :cond_486
+    if-gt v10, v4, :cond_483
 
-    .line 567
+    .line 579
     mul-int/lit8 v4, v10, 0x2
 
     int-to-float v4, v4
 
-    mul-float/2addr v4, v15
+    mul-float v4, v4, v19
 
     add-float v4, v4, v21
 
     const/high16 v5, 0x40000000    # 2.0f
 
-    div-float v5, v15, v5
+    div-float v5, v19, v5
 
     sub-float v11, v4, v5
 
-    add-float v4, v12, v14
+    add-float v4, v13, v15
 
     const/high16 v5, 0x41400000    # 12.0f
 
@@ -4551,35 +5256,33 @@
 
     mul-float/2addr v5, v6
 
-    add-float v19, v4, v5
+    add-float v20, v4, v5
 
-    .line 568
+    .line 580
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 569
+    .line 581
     const/high16 v4, 0x42340000    # 45.0f
 
     move-object/from16 v0, p1
 
-    move/from16 v1, v19
+    move/from16 v1, v20
 
     invoke-virtual {v0, v4, v11, v1}, Landroid/graphics/Canvas;->rotate(FFF)V
 
-    .line 570
+    .line 582
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    move/from16 v0, v35
-
-    if-gt v10, v0, :cond_470
+    if-gt v10, v12, :cond_46d
 
     sget-object v4, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
-    :goto_3d0
+    :goto_3d1
     invoke-virtual {v5, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 571
+    .line 583
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4594,21 +5297,19 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 572
+    .line 584
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    move/from16 v0, v35
-
-    if-gt v10, v0, :cond_474
+    if-gt v10, v12, :cond_471
 
     const v4, -0x1747b6
 
-    :goto_3ec
+    :goto_3eb
     invoke-virtual {v5, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 573
+    .line 585
     const/high16 v4, 0x40e00000    # 7.0f
 
     move-object/from16 v0, p0
@@ -4627,7 +5328,7 @@
 
     mul-float/2addr v4, v6
 
-    sub-float v6, v19, v4
+    sub-float v6, v20, v4
 
     const/high16 v4, 0x40e00000    # 7.0f
 
@@ -4647,7 +5348,7 @@
 
     mul-float/2addr v4, v8
 
-    add-float v8, v19, v4
+    add-float v8, v20, v4
 
     move-object/from16 v0, p0
 
@@ -4657,10 +5358,10 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 574
+    .line 586
     invoke-virtual/range {p1 .. p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 575
+    .line 587
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4669,7 +5370,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 576
+    .line 588
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -4684,21 +5385,19 @@
 
     invoke-virtual {v4, v5}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 577
+    .line 589
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
-    move/from16 v0, v35
-
-    if-gt v10, v0, :cond_482
+    if-gt v10, v12, :cond_47f
 
     const v4, -0xfaf4ea
 
-    :goto_441
+    :goto_43e
     invoke-virtual {v5, v4}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 578
+    .line 590
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModRefitScreen;->ROMAN:[Ljava/lang/String;
 
     aget-object v4, v4, v10
@@ -4729,7 +5428,7 @@
 
     mul-float/2addr v6, v7
 
-    add-float v6, v6, v19
+    add-float v6, v6, v20
 
     move-object/from16 v0, p0
 
@@ -4739,47 +5438,47 @@
 
     invoke-virtual {v0, v4, v5, v6, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 566
+    .line 578
     add-int/lit8 v4, v10, 0x1
 
     move v10, v4
 
-    goto/16 :goto_3a0
+    goto/16 :goto_3a2
 
-    .line 570
-    :cond_470
+    .line 582
+    :cond_46d
     sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
-    goto/16 :goto_3d0
+    goto/16 :goto_3d1
 
-    .line 572
-    :cond_474
-    add-int/lit8 v4, v35, 0x1
+    .line 584
+    :cond_471
+    add-int/lit8 v4, v12, 0x1
 
-    if-ne v10, v4, :cond_47d
+    if-ne v10, v4, :cond_47a
 
     const v4, -0x952f01
 
-    goto/16 :goto_3ec
+    goto/16 :goto_3eb
 
-    :cond_47d
+    :cond_47a
     const v4, -0xdbc7b1
 
-    goto/16 :goto_3ec
+    goto/16 :goto_3eb
 
-    .line 577
-    :cond_482
+    .line 589
+    :cond_47f
     const v4, -0x4f3b26
 
-    goto :goto_441
+    goto :goto_43e
 
-    .line 580
-    :cond_486
+    .line 592
+    :cond_483
     new-instance v5, Landroid/graphics/RectF;
 
     add-float v4, v21, v23
 
-    sub-float/2addr v4, v13
+    sub-float/2addr v4, v14
 
     const/high16 v6, 0x40800000    # 4.0f
 
@@ -4789,11 +5488,11 @@
 
     mul-float/2addr v6, v7
 
-    sub-float v6, v12, v6
+    sub-float v6, v13, v6
 
     add-float v7, v21, v23
 
-    add-float v8, v12, v14
+    add-float v8, v13, v15
 
     const/high16 v9, 0x40800000    # 4.0f
 
@@ -4807,8 +5506,8 @@
 
     invoke-direct {v5, v4, v6, v7, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 581
-    if-eqz v18, :cond_733
+    .line 593
+    if-eqz v18, :cond_73e
 
     const v4, 0x3f19999a    # 0.6f
 
@@ -4836,11 +5535,11 @@
 
     add-float/2addr v4, v6
 
-    .line 582
-    :goto_4bc
-    if-eqz v18, :cond_4f9
+    .line 594
+    :goto_4b9
+    if-eqz v18, :cond_4f6
 
-    .line 583
+    .line 595
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4849,7 +5548,7 @@
 
     invoke-virtual {v6, v7}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 584
+    .line 596
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4862,7 +5561,7 @@
 
     invoke-virtual {v6, v4}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 585
+    .line 597
     const/high16 v4, 0x3fa00000    # 1.25f
 
     invoke-static {v5, v4}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->grow(Landroid/graphics/RectF;F)Landroid/graphics/RectF;
@@ -4893,7 +5592,7 @@
 
     invoke-virtual {v0, v4, v6, v7, v8}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 586
+    .line 598
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4902,20 +5601,20 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 588
-    :cond_4f9
+    .line 600
+    :cond_4f6
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    if-eqz v18, :cond_736
+    if-eqz v18, :cond_741
 
     const v4, -0x1747b6
 
-    :goto_502
+    :goto_4ff
     invoke-virtual {v6, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 589
+    .line 601
     const/high16 v4, 0x40800000    # 4.0f
 
     move-object/from16 v0, p0
@@ -4940,7 +5639,7 @@
 
     invoke-virtual {v0, v5, v4, v6, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 590
+    .line 602
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4949,19 +5648,19 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 591
+    .line 603
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    if-eqz v18, :cond_73b
+    if-eqz v18, :cond_746
 
     const/4 v4, -0x1
 
-    :goto_52c
+    :goto_529
     invoke-virtual {v6, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 592
+    .line 604
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -4976,7 +5675,7 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 593
+    .line 605
     const/high16 v4, 0x40800000    # 4.0f
 
     move-object/from16 v0, p0
@@ -5001,7 +5700,7 @@
 
     invoke-virtual {v0, v5, v4, v6, v7}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 594
+    .line 606
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -5010,7 +5709,7 @@
 
     invoke-virtual {v4, v6}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 595
+    .line 607
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -5025,26 +5724,26 @@
 
     invoke-virtual {v4, v6}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 596
+    .line 608
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
-    if-eqz v18, :cond_740
+    if-eqz v18, :cond_74b
 
     const v4, -0xfaf4ea
 
-    :goto_575
+    :goto_572
     invoke-virtual {v6, v4}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 597
+    .line 609
     const-string v4, "ELITE"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 598
+    .line 610
     invoke-virtual {v5}, Landroid/graphics/RectF;->centerX()F
 
     move-result v6
@@ -5085,7 +5784,7 @@
 
     invoke-virtual {v0, v4, v6, v5, v7}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 599
+    .line 611
     const/high16 v4, 0x41f00000    # 30.0f
 
     move-object/from16 v0, p0
@@ -5094,11 +5793,11 @@
 
     mul-float/2addr v4, v5
 
-    add-float/2addr v4, v14
+    add-float/2addr v4, v15
 
-    add-float v5, v12, v4
+    add-float v5, v13, v4
 
-    .line 603
+    .line 615
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
@@ -5107,14 +5806,12 @@
 
     move-result-object v29
 
-    .line 604
-    if-eqz v29, :cond_745
+    .line 616
+    if-eqz v29, :cond_750
 
     const/4 v4, 0x5
 
-    move/from16 v0, v35
-
-    invoke-static {v4, v0}, Ljava/lang/Math;->min(II)I
+    invoke-static {v4, v12}, Ljava/lang/Math;->min(II)I
 
     move-result v4
 
@@ -5122,17 +5819,17 @@
 
     move/from16 v25, v4
 
-    .line 605
-    :goto_5c2
-    if-eqz v18, :cond_74d
+    .line 617
+    :goto_5bd
+    if-eqz v18, :cond_758
 
-    move/from16 v24, v35
+    move/from16 v24, v12
 
-    .line 606
-    :goto_5c6
-    if-eqz v29, :cond_757
+    .line 618
+    :goto_5c1
+    if-eqz v29, :cond_762
 
-    if-nez v18, :cond_757
+    if-nez v18, :cond_762
 
     const/4 v4, 0x5
 
@@ -5146,27 +5843,25 @@
 
     move/from16 v0, v25
 
-    if-le v4, v0, :cond_757
+    if-le v4, v0, :cond_762
 
     const/4 v4, 0x1
 
     move/from16 v22, v4
 
-    .line 607
-    :goto_5da
-    if-nez v18, :cond_75c
+    .line 619
+    :goto_5d5
+    if-nez v18, :cond_767
 
     move/from16 v0, v24
 
-    move/from16 v1, v35
-
-    if-le v0, v1, :cond_75c
+    if-le v0, v12, :cond_767
 
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    if-eqz v4, :cond_75c
+    if-eqz v4, :cond_767
 
     move-object/from16 v0, p0
 
@@ -5174,15 +5869,21 @@
 
     add-int/lit8 v6, v17, 0x1
 
-    if-ne v4, v6, :cond_75c
+    if-ne v4, v6, :cond_767
 
     const/4 v4, 0x1
 
     move/from16 v34, v4
 
-    .line 610
-    :goto_5f3
-    if-eqz v18, :cond_761
+    .line 622
+    :goto_5ec
+    if-eqz v18, :cond_76c
+
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    if-lez v4, :cond_76c
 
     const-string v4, "This hull has reached ELITE: every refit and form is unlocked."
 
@@ -5190,8 +5891,8 @@
 
     move-result-object v6
 
-    .line 614
-    :goto_5fb
+    .line 626
+    :goto_5fa
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rowsFor:[Ljava/lang/String;
@@ -5200,15 +5901,15 @@
 
     iget-object v7, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
 
-    if-ne v4, v7, :cond_60b
+    if-ne v4, v7, :cond_60a
 
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rowsCache:[[F
 
-    if-nez v4, :cond_61b
+    if-nez v4, :cond_61a
 
-    :cond_60b
+    :cond_60a
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->preview()[[F
 
     move-result-object v4
@@ -5225,13 +5926,13 @@
 
     iput-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rowsFor:[Ljava/lang/String;
 
-    .line 615
-    :cond_61b
+    .line 627
+    :cond_61a
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rowsCache:[[F
 
-    if-eqz v4, :cond_769
+    if-eqz v4, :cond_770
 
     move-object/from16 v0, p0
 
@@ -5239,35 +5940,41 @@
 
     move-object/from16 v19, v4
 
-    .line 616
-    :goto_627
+    .line 628
+    :goto_626
     move-object/from16 v0, v19
 
     array-length v7, v0
 
-    if-eqz v22, :cond_770
+    if-eqz v22, :cond_777
 
     const/4 v4, 0x1
 
-    :goto_62d
+    :goto_62c
     add-int v13, v7, v4
 
-    .line 617
+    .line 629
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
-    if-eqz v4, :cond_773
+    if-eqz v4, :cond_77a
 
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    if-nez v4, :cond_63d
+    if-nez v4, :cond_642
 
-    if-eqz v18, :cond_773
+    if-eqz v18, :cond_77a
 
-    :cond_63d
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    if-lez v4, :cond_77a
+
+    :cond_642
     const/high16 v4, 0x42300000    # 44.0f
 
     move-object/from16 v0, p0
@@ -5278,13 +5985,13 @@
 
     move v12, v4
 
-    .line 618
-    :goto_645
+    .line 630
+    :goto_64a
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->bottom:F
 
-    sub-float v4, v4, v36
+    sub-float v4, v4, v35
 
     const/high16 v7, 0x42180000    # 38.0f
 
@@ -5306,7 +6013,13 @@
 
     sub-float v14, v4, v7
 
-    .line 619
+    .line 631
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v4
+
+    if-nez v4, :cond_dd1
+
     const/high16 v4, 0x42080000    # 34.0f
 
     move-object/from16 v0, p0
@@ -5333,7 +6046,7 @@
 
     cmpg-float v4, v4, v14
 
-    if-gtz v4, :cond_d2a
+    if-gtz v4, :cond_dd1
 
     const/high16 v4, 0x40000000    # 2.0f
 
@@ -5371,8 +6084,8 @@
 
     add-float/2addr v4, v5
 
-    .line 621
-    :goto_694
+    .line 633
+    :goto_69f
     const/high16 v5, 0x41e00000    # 28.0f
 
     move-object/from16 v0, p0
@@ -5419,7 +6132,7 @@
 
     mul-float v10, v5, v6
 
-    .line 622
+    .line 634
     move-object/from16 v0, v19
 
     array-length v0, v0
@@ -5432,16 +6145,16 @@
 
     move v7, v4
 
-    :goto_6c5
+    :goto_6d0
     move/from16 v0, v20
 
     move/from16 v1, v26
 
-    if-ge v0, v1, :cond_7c6
+    if-ge v0, v1, :cond_7cd
 
     aget-object v5, v19, v20
 
-    .line 623
+    .line 635
     const/4 v4, 0x0
 
     aget v4, v5, v4
@@ -5454,10 +6167,10 @@
 
     float-to-int v6, v4
 
-    .line 624
+    .line 636
     const/4 v4, 0x1
 
-    if-ne v6, v4, :cond_777
+    if-ne v6, v4, :cond_77e
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -5511,8 +6224,8 @@
 
     move-result-object v4
 
-    .line 626
-    :goto_70a
+    .line 638
+    :goto_715
     const/4 v8, 0x1
 
     aget v5, v5, v8
@@ -5531,11 +6244,11 @@
 
     move-result-object v13
 
-    if-eqz v18, :cond_7c3
+    if-eqz v18, :cond_7ca
 
     const-string v14, ""
 
-    :goto_71f
+    :goto_72a
     const v15, -0x830074
 
     move-object/from16 v4, p0
@@ -5548,52 +6261,52 @@
 
     invoke-virtual/range {v4 .. v18}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->statRow(Landroid/graphics/Canvas;FFFFFILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZ)V
 
-    .line 627
+    .line 639
     add-float/2addr v7, v9
 
-    .line 622
+    .line 634
     add-int/lit8 v4, v20, 0x1
 
     move/from16 v20, v4
 
-    goto :goto_6c5
+    goto :goto_6d0
 
-    .line 581
-    :cond_733
+    .line 593
+    :cond_73e
     const/4 v4, 0x0
 
-    goto/16 :goto_4bc
+    goto/16 :goto_4b9
 
-    .line 588
-    :cond_736
+    .line 600
+    :cond_741
     const v4, -0xe4d5c4
 
-    goto/16 :goto_502
+    goto/16 :goto_4ff
 
-    .line 591
-    :cond_73b
+    .line 603
+    :cond_746
     const v4, -0x1747b6
 
-    goto/16 :goto_52c
+    goto/16 :goto_529
 
-    .line 596
-    :cond_740
+    .line 608
+    :cond_74b
     const v4, -0x1747b6
 
-    goto/16 :goto_575
+    goto/16 :goto_572
 
-    .line 604
-    :cond_745
+    .line 616
+    :cond_750
     invoke-virtual/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->guns()I
 
     move-result v4
 
     move/from16 v25, v4
 
-    goto/16 :goto_5c2
+    goto/16 :goto_5bd
 
-    .line 605
-    :cond_74d
+    .line 617
+    :cond_758
     add-int/lit8 v4, v17, 0x1
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
@@ -5602,63 +6315,59 @@
 
     move/from16 v24, v4
 
-    goto/16 :goto_5c6
+    goto/16 :goto_5c1
 
-    .line 606
-    :cond_757
+    .line 618
+    :cond_762
     const/4 v4, 0x0
 
     move/from16 v22, v4
 
-    goto/16 :goto_5da
+    goto/16 :goto_5d5
 
-    .line 607
-    :cond_75c
+    .line 619
+    :cond_767
     const/4 v4, 0x0
 
     move/from16 v34, v4
 
-    goto/16 :goto_5f3
+    goto/16 :goto_5ec
 
-    .line 611
-    :cond_761
-    const-string v4, "Each refit strengthens this hull. Every second refit evolves it into a new form."
+    .line 623
+    :cond_76c
+    const-string v6, ""
 
-    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+    goto/16 :goto_5fa
 
-    move-result-object v6
-
-    goto/16 :goto_5fb
-
-    .line 615
-    :cond_769
+    .line 627
+    :cond_770
     const/4 v4, 0x0
 
     new-array v4, v4, [[F
 
     move-object/from16 v19, v4
 
-    goto/16 :goto_627
+    goto/16 :goto_626
 
-    .line 616
-    :cond_770
+    .line 628
+    :cond_777
     const/4 v4, 0x0
 
-    goto/16 :goto_62d
+    goto/16 :goto_62c
 
-    .line 617
-    :cond_773
+    .line 629
+    :cond_77a
     const/4 v4, 0x0
 
     move v12, v4
 
-    goto/16 :goto_645
+    goto/16 :goto_64a
 
-    .line 625
-    :cond_777
+    .line 637
+    :cond_77e
     const/4 v4, 0x2
 
-    if-ne v6, v4, :cond_7a0
+    if-ne v6, v4, :cond_7a7
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -5698,9 +6407,9 @@
 
     move-result-object v4
 
-    goto/16 :goto_70a
+    goto/16 :goto_715
 
-    :cond_7a0
+    :cond_7a7
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -5737,19 +6446,19 @@
 
     move-result-object v4
 
-    goto/16 :goto_70a
+    goto/16 :goto_715
 
-    :cond_7c3
+    :cond_7ca
     move-object v14, v4
 
-    .line 626
-    goto/16 :goto_71f
+    .line 638
+    goto/16 :goto_72a
 
-    .line 629
-    :cond_7c6
-    if-eqz v22, :cond_d27
+    .line 641
+    :cond_7cd
+    if-eqz v22, :cond_dce
 
-    .line 630
+    .line 642
     const v4, 0x3f19999a    # 0.6f
 
     const v5, 0x3ecccccd    # 0.4f
@@ -5776,7 +6485,7 @@
 
     add-float/2addr v4, v5
 
-    .line 631
+    .line 643
     const/high16 v5, 0x437f0000    # 255.0f
 
     mul-float/2addr v4, v5
@@ -5805,7 +6514,7 @@
 
     move-result v30
 
-    .line 632
+    .line 644
     const/16 v26, -0x1
 
     invoke-static/range {v25 .. v25}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
@@ -5882,29 +6591,35 @@
 
     invoke-virtual/range {v19 .. v33}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->statRow(Landroid/graphics/Canvas;FFFFFILjava/lang/String;Ljava/lang/String;Ljava/lang/String;IIIZ)V
 
-    .line 633
+    .line 645
     add-float/2addr v7, v9
 
     move v13, v7
 
-    .line 635
-    :goto_84f
+    .line 647
+    :goto_856
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
-    if-eqz v4, :cond_c96
+    if-eqz v4, :cond_d3d
 
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    if-nez v4, :cond_85d
+    if-nez v4, :cond_86a
 
-    if-eqz v18, :cond_c96
+    if-eqz v18, :cond_d3d
 
-    .line 636
-    :cond_85d
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    if-lez v4, :cond_d3d
+
+    .line 648
+    :cond_86a
     const/high16 v4, 0x42300000    # 44.0f
 
     move-object/from16 v0, p0
@@ -5923,7 +6638,7 @@
 
     sub-float v5, v14, v4
 
-    .line 637
+    .line 649
     sub-float v4, v14, v10
 
     const/high16 v6, 0x40000000    # 2.0f
@@ -5934,11 +6649,11 @@
 
     const/4 v11, -0x2
 
-    if-eqz v34, :cond_c32
+    if-eqz v34, :cond_cd9
 
     const v12, -0x1747b6
 
-    :goto_87b
+    :goto_888
     move-object/from16 v6, p0
 
     move-object/from16 v7, p1
@@ -5947,7 +6662,7 @@
 
     invoke-virtual/range {v6 .. v12}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->statIcon(Landroid/graphics/Canvas;FFFII)V
 
-    .line 638
+    .line 650
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -5968,13 +6683,21 @@
 
     move-result-object v6
 
-    if-lez v35, :cond_c36
+    move-object/from16 v0, p0
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    if-lez v4, :cond_cdd
 
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModRefitScreen;->ROMAN:[Ljava/lang/String;
 
-    aget-object v4, v4, v35
+    move-object/from16 v0, p0
 
-    :goto_89f
+    iget v7, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
+
+    aget-object v4, v4, v7
+
+    :goto_8b4
     invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -5983,6 +6706,7 @@
 
     move-result-object v26
 
+    .line 651
     add-float v4, v21, v10
 
     const/high16 v6, 0x41000000    # 8.0f
@@ -6021,14 +6745,14 @@
 
     invoke-virtual/range {v24 .. v30}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 639
+    .line 652
     add-float v6, v21, v23
 
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    if-eqz v4, :cond_c3a
+    if-eqz v4, :cond_ce1
 
     const/high16 v4, 0x40000000    # 2.0f
 
@@ -6044,10 +6768,166 @@
 
     add-float/2addr v4, v7
 
-    :goto_8de
+    :goto_8f3
     sub-float/2addr v6, v4
 
-    .line 640
+    .line 653
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    if-eqz v4, :cond_986
+
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    iget-object v4, v4, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModStageLore;->has(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_986
+
+    .line 654
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
+
+    const/high16 v7, 0x41400000    # 12.0f
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v7, v8
+
+    invoke-virtual {v4, v7}, Landroid/text/TextPaint;->setTextSize(F)V
+
+    .line 655
+    add-float v4, v21, v10
+
+    const/high16 v7, 0x41000000    # 8.0f
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v7, v8
+
+    add-float/2addr v4, v7
+
+    move-object/from16 v0, p0
+
+    iget-object v7, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
+
+    move-object/from16 v0, v26
+
+    invoke-virtual {v7, v0}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v7
+
+    add-float/2addr v4, v7
+
+    const/high16 v7, 0x41200000    # 10.0f
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v7, v8
+
+    add-float v27, v4, v7
+
+    .line 656
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v7, "HISTORY"
+
+    invoke-static {v7}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, " \u203a"
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v26
+
+    const/high16 v4, 0x40000000    # 2.0f
+
+    div-float v4, v14, v4
+
+    add-float/2addr v4, v13
+
+    const/high16 v7, 0x40800000    # 4.0f
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v7, v8
+
+    add-float v28, v4, v7
+
+    const/16 v29, 0x9
+
+    const v30, -0x952f01
+
+    move-object/from16 v24, p0
+
+    move-object/from16 v25, p1
+
+    invoke-virtual/range {v24 .. v30}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
+
+    .line 657
+    move-object/from16 v0, p0
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->historyBtn:Landroid/graphics/RectF;
+
+    const/high16 v7, 0x42200000    # 40.0f
+
+    move-object/from16 v0, p0
+
+    iget v8, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v7, v8
+
+    add-float v7, v7, v27
+
+    const/high16 v8, 0x40800000    # 4.0f
+
+    move-object/from16 v0, p0
+
+    iget v9, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
+
+    mul-float/2addr v8, v9
+
+    sub-float v8, v6, v8
+
+    invoke-static {v7, v8}, Ljava/lang/Math;->max(FF)F
+
+    move-result v7
+
+    add-float v8, v13, v14
+
+    move/from16 v0, v21
+
+    invoke-virtual {v4, v0, v13, v7, v8}, Landroid/graphics/RectF;->set(FFFF)V
+
+    .line 659
+    :cond_986
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
@@ -6096,14 +6976,14 @@
 
     invoke-virtual/range {v25 .. v32}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->holo(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;IJZ)V
 
-    .line 641
+    .line 660
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    if-eqz v4, :cond_c69
+    if-eqz v4, :cond_d10
 
-    .line 642
+    .line 661
     add-float v4, v6, v5
 
     const/high16 v7, 0x41000000    # 8.0f
@@ -6132,12 +7012,12 @@
 
     add-float/2addr v7, v8
 
-    .line 643
+    .line 662
     new-instance v8, Landroid/graphics/Path;
 
     invoke-direct {v8}, Landroid/graphics/Path;-><init>()V
 
-    .line 644
+    .line 663
     const/high16 v9, 0x40800000    # 4.0f
 
     move-object/from16 v0, p0
@@ -6196,19 +7076,19 @@
 
     invoke-virtual {v8}, Landroid/graphics/Path;->close()V
 
-    .line 645
+    .line 664
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
-    if-eqz v34, :cond_c3d
+    if-eqz v34, :cond_ce4
 
     const v4, -0x1747b6
 
-    :goto_96e
+    :goto_a15
     invoke-virtual {v7, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 646
+    .line 665
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -6217,7 +7097,7 @@
 
     invoke-virtual {v0, v8, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 647
+    .line 666
     move-object/from16 v0, p0
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
@@ -6280,11 +7160,11 @@
 
     invoke-direct {v0, v4, v7, v6, v5}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    if-eqz v34, :cond_c42
+    if-eqz v34, :cond_ce9
 
     const v29, -0x1747b6
 
-    :goto_9b3
+    :goto_a5a
     const/16 v32, 0x1
 
     move-object/from16 v25, p0
@@ -6295,8 +7175,8 @@
 
     invoke-virtual/range {v25 .. v32}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->holo(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;IJZ)V
 
-    .line 648
-    if-eqz v34, :cond_c47
+    .line 667
+    if-eqz v34, :cond_cee
 
     const-string v4, "Evolves at the next refit"
 
@@ -6304,8 +7184,8 @@
 
     move-result-object v6
 
-    .line 649
-    :goto_9c6
+    .line 668
+    :goto_a6d
     add-float v4, v21, v10
 
     const/high16 v5, 0x41000000    # 8.0f
@@ -6336,24 +7216,24 @@
 
     const/16 v9, 0x8
 
-    if-eqz v34, :cond_c64
+    if-eqz v34, :cond_d0b
 
     const v10, -0x1747b6
 
-    :goto_9e6
+    :goto_a8d
     move-object/from16 v4, p0
 
     move-object/from16 v5, p1
 
     invoke-virtual/range {v4 .. v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 653
-    :goto_9ed
+    .line 672
+    :goto_a94
     add-float v4, v13, v14
 
-    .line 659
-    :cond_9ef
-    :goto_9ef
+    .line 678
+    :cond_a96
+    :goto_a96
     const/high16 v4, 0x42180000    # 38.0f
 
     move-object/from16 v0, p0
@@ -6368,16 +7248,16 @@
 
     sub-float/2addr v4, v15
 
-    sub-float v19, v4, v36
+    sub-float v19, v4, v35
 
-    .line 660
-    if-nez v18, :cond_b15
+    .line 679
+    if-nez v18, :cond_bbc
 
-    .line 661
+    .line 680
     const-wide/16 v4, 0x0
 
-    .line 662
-    :try_start_a02
+    .line 681
+    :try_start_aa9
     sget-object v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v6, v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -6385,15 +7265,15 @@
     iget-object v6, v6, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
 
     invoke-virtual {v6}, Lfr/testudo/spacecorsair/business/player/Inventory;->getCredit()J
-    :try_end_a0b
-    .catch Ljava/lang/Throwable; {:try_start_a02 .. :try_end_a0b} :catch_cc7
+    :try_end_ab2
+    .catch Ljava/lang/Throwable; {:try_start_aa9 .. :try_end_ab2} :catch_d6e
 
     move-result-wide v4
 
     move-wide v12, v4
 
-    .line 663
-    :goto_a0d
+    .line 682
+    :goto_ab4
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
@@ -6406,7 +7286,7 @@
 
     move-result-wide v24
 
-    .line 664
+    .line 683
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
@@ -6435,13 +7315,13 @@
 
     const/16 v5, 0xa
 
-    if-ne v4, v5, :cond_ccb
+    if-ne v4, v5, :cond_d72
 
     const/4 v4, 0x1
 
     move v14, v4
 
-    :goto_a36
+    :goto_add
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
@@ -6454,7 +7334,7 @@
 
     move-result v17
 
-    .line 665
+    .line 684
     const/high16 v4, 0x41400000    # 12.0f
 
     move-object/from16 v0, p0
@@ -6465,7 +7345,7 @@
 
     sub-float v8, v19, v4
 
-    .line 666
+    .line 685
     const-string v4, "REQUIRED"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -6484,7 +7364,7 @@
 
     invoke-virtual/range {v4 .. v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 667
+    .line 686
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -6499,7 +7379,7 @@
 
     invoke-virtual {v4, v5}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 668
+    .line 687
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -6526,7 +7406,7 @@
 
     add-float v7, v21, v4
 
-    .line 669
+    .line 688
     const/4 v9, 0x0
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -6561,11 +7441,11 @@
 
     cmp-long v4, v12, v24
 
-    if-ltz v4, :cond_ccf
+    if-ltz v4, :cond_d76
 
     const/4 v11, 0x1
 
-    :goto_aa9
+    :goto_b50
     const v12, -0x1747b6
 
     move-object/from16 v5, p0
@@ -6576,8 +7456,8 @@
 
     move-result v7
 
-    .line 670
-    if-lez v20, :cond_ae4
+    .line 689
+    if-lez v20, :cond_b8b
 
     const/4 v9, 0x1
 
@@ -6611,11 +7491,11 @@
 
     move/from16 v1, v20
 
-    if-lt v0, v1, :cond_cd2
+    if-lt v0, v1, :cond_d79
 
     const/4 v11, 0x1
 
-    :goto_ad9
+    :goto_b80
     const v12, -0x952f01
 
     move-object/from16 v5, p0
@@ -6626,9 +7506,9 @@
 
     move-result v7
 
-    .line 671
-    :cond_ae4
-    if-lez v14, :cond_b15
+    .line 690
+    :cond_b8b
+    if-lez v14, :cond_bbc
 
     const/4 v9, 0x2
 
@@ -6666,11 +7546,11 @@
 
     move/from16 v0, v17
 
-    if-lt v0, v14, :cond_cd5
+    if-lt v0, v14, :cond_d7c
 
     const/4 v11, 0x1
 
-    :goto_b0c
+    :goto_bb3
     move-object/from16 v5, p0
 
     move-object/from16 v6, p1
@@ -6679,13 +7559,13 @@
 
     invoke-virtual/range {v5 .. v12}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->need(Landroid/graphics/Canvas;FFILjava/lang/String;ZI)F
 
-    .line 673
-    :cond_b15
+    .line 692
+    :cond_bbc
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->status:Ljava/lang/String;
 
-    if-eqz v4, :cond_b40
+    if-eqz v4, :cond_be7
 
     move-object/from16 v0, p0
 
@@ -6693,7 +7573,7 @@
 
     cmp-long v4, p3, v4
 
-    if-gez v4, :cond_b40
+    if-gez v4, :cond_be7
 
     move-object/from16 v0, p0
 
@@ -6723,13 +7603,13 @@
 
     invoke-virtual/range {v4 .. v11}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->para(Landroid/graphics/Canvas;Ljava/lang/String;FFFII)F
 
-    .line 674
-    :cond_b40
+    .line 693
+    :cond_be7
     const v4, 0x3f333333    # 0.7f
 
     mul-float v4, v4, v23
 
-    .line 675
+    .line 694
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->refitBtn:Landroid/graphics/RectF;
@@ -6756,24 +7636,24 @@
 
     invoke-virtual {v5, v6, v0, v4, v7}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 676
-    if-nez v18, :cond_cd8
+    .line 695
+    if-nez v18, :cond_d7f
 
     invoke-virtual/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animating()Z
 
     move-result v4
 
-    if-nez v4, :cond_cd8
+    if-nez v4, :cond_d7f
 
     const/4 v4, 0x1
 
-    .line 677
-    :goto_b67
+    .line 696
+    :goto_c0e
     move-object/from16 v0, p0
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->refitBtn:Landroid/graphics/RectF;
 
-    if-eqz v18, :cond_cdb
+    if-eqz v18, :cond_d82
 
     const-string v5, "ELITE"
 
@@ -6781,24 +7661,24 @@
 
     move-result-object v7
 
-    :goto_b73
-    if-eqz v4, :cond_d1d
+    :goto_c1a
+    if-eqz v4, :cond_dc4
 
     const v8, -0x1747b6
 
-    :goto_b78
-    if-eqz v4, :cond_d22
+    :goto_c1f
+    if-eqz v4, :cond_dc9
 
     const v9, -0xfaf4ea
 
-    :goto_b7d
+    :goto_c24
     move-object/from16 v4, p0
 
     move-object/from16 v5, p1
 
     invoke-virtual/range {v4 .. v9}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->button(Landroid/graphics/Canvas;Landroid/graphics/RectF;Ljava/lang/String;II)V
 
-    .line 679
+    .line 698
     const/high16 v4, 0x41d00000    # 26.0f
 
     move-object/from16 v0, p0
@@ -6807,7 +7687,7 @@
 
     mul-float/2addr v4, v5
 
-    .line 680
+    .line 699
     move-object/from16 v0, p0
 
     iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->closeBtn:Landroid/graphics/RectF;
@@ -6816,7 +7696,7 @@
 
     iget v6, v0, Landroid/graphics/RectF;->right:F
 
-    sub-float v6, v6, v36
+    sub-float v6, v6, v35
 
     sub-float/2addr v6, v4
 
@@ -6824,25 +7704,25 @@
 
     iget v7, v0, Landroid/graphics/RectF;->top:F
 
-    add-float v7, v7, v36
+    add-float v7, v7, v35
 
     move-object/from16 v0, p2
 
     iget v8, v0, Landroid/graphics/RectF;->right:F
 
-    sub-float v8, v8, v36
+    sub-float v8, v8, v35
 
     move-object/from16 v0, p2
 
     iget v9, v0, Landroid/graphics/RectF;->top:F
 
-    add-float v9, v9, v36
+    add-float v9, v9, v35
 
     add-float/2addr v4, v9
 
     invoke-virtual {v5, v6, v7, v8, v4}, Landroid/graphics/RectF;->set(FFFF)V
 
-    .line 681
+    .line 700
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -6851,7 +7731,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 682
+    .line 701
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -6866,7 +7746,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 683
+    .line 702
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -6875,7 +7755,7 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 684
+    .line 703
     const/high16 v4, 0x41000000    # 8.0f
 
     move-object/from16 v0, p0
@@ -6884,7 +7764,7 @@
 
     mul-float v10, v4, v5
 
-    .line 685
+    .line 704
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->closeBtn:Landroid/graphics/RectF;
@@ -6925,7 +7805,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 686
+    .line 705
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->closeBtn:Landroid/graphics/RectF;
@@ -6966,7 +7846,7 @@
 
     invoke-virtual/range {v4 .. v9}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 687
+    .line 706
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
@@ -6977,38 +7857,38 @@
 
     goto/16 :goto_be
 
-    :cond_c32
+    :cond_cd9
     move/from16 v12, v16
 
-    .line 637
-    goto/16 :goto_87b
+    .line 649
+    goto/16 :goto_888
 
-    .line 638
-    :cond_c36
+    .line 650
+    :cond_cdd
     const-string v4, "0"
 
-    goto/16 :goto_89f
+    goto/16 :goto_8b4
 
-    :cond_c3a
+    :cond_ce1
     move v4, v5
 
-    .line 639
-    goto/16 :goto_8de
+    .line 652
+    goto/16 :goto_8f3
 
-    .line 645
-    :cond_c3d
+    .line 664
+    :cond_ce4
     const v4, -0x952f01
 
-    goto/16 :goto_96e
+    goto/16 :goto_a15
 
-    .line 647
-    :cond_c42
+    .line 666
+    :cond_ce9
     const v29, -0x952f01
 
-    goto/16 :goto_9b3
+    goto/16 :goto_a5a
 
-    .line 648
-    :cond_c47
+    .line 667
+    :cond_cee
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -7035,16 +7915,16 @@
 
     move-result-object v6
 
-    goto/16 :goto_9c6
+    goto/16 :goto_a6d
 
-    .line 649
-    :cond_c64
+    .line 668
+    :cond_d0b
     const v10, -0x952f01
 
-    goto/16 :goto_9e6
+    goto/16 :goto_a8d
 
-    .line 651
-    :cond_c69
+    .line 670
+    :cond_d10
     const-string v4, "Final form reached"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -7089,10 +7969,10 @@
 
     invoke-virtual/range {v4 .. v10}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    goto/16 :goto_9ed
+    goto/16 :goto_a94
 
-    .line 654
-    :cond_c96
+    .line 673
+    :cond_d3d
     move-object/from16 v0, p2
 
     iget v4, v0, Landroid/graphics/RectF;->bottom:F
@@ -7109,9 +7989,9 @@
 
     cmpg-float v4, v13, v4
 
-    if-gez v4, :cond_9ef
+    if-gez v4, :cond_a96
 
-    .line 655
+    .line 674
     const-string v4, "This hull keeps its shape (no new form art yet)"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -7142,55 +8022,55 @@
 
     invoke-virtual/range {v4 .. v11}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->para(Landroid/graphics/Canvas;Ljava/lang/String;FFFII)F
 
-    goto/16 :goto_9ef
+    goto/16 :goto_a96
 
-    .line 662
-    :catch_cc7
+    .line 681
+    :catch_d6e
     move-exception v6
 
     move-wide v12, v4
 
-    goto/16 :goto_a0d
+    goto/16 :goto_ab4
 
-    .line 664
-    :cond_ccb
+    .line 683
+    :cond_d72
     const/4 v4, 0x0
 
     move v14, v4
 
-    goto/16 :goto_a36
+    goto/16 :goto_add
 
-    .line 669
-    :cond_ccf
+    .line 688
+    :cond_d76
     const/4 v11, 0x0
 
-    goto/16 :goto_aa9
+    goto/16 :goto_b50
 
-    .line 670
-    :cond_cd2
+    .line 689
+    :cond_d79
     const/4 v11, 0x0
 
-    goto/16 :goto_ad9
+    goto/16 :goto_b80
 
-    .line 671
-    :cond_cd5
+    .line 690
+    :cond_d7c
     const/4 v11, 0x0
 
-    goto/16 :goto_b0c
+    goto/16 :goto_bb3
 
-    .line 676
-    :cond_cd8
+    .line 695
+    :cond_d7f
     const/4 v4, 0x0
 
-    goto/16 :goto_b67
+    goto/16 :goto_c0e
 
-    .line 677
-    :cond_cdb
+    .line 696
+    :cond_d82
     invoke-virtual/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animating()Z
 
     move-result v5
 
-    if-eqz v5, :cond_ce9
+    if-eqz v5, :cond_d90
 
     const-string v5, "Refitting..."
 
@@ -7198,9 +8078,9 @@
 
     move-result-object v7
 
-    goto/16 :goto_b73
+    goto/16 :goto_c1a
 
-    :cond_ce9
+    :cond_d90
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -7251,32 +8131,30 @@
 
     move-result-object v7
 
-    goto/16 :goto_b73
+    goto/16 :goto_c1a
 
-    :cond_d1d
+    :cond_dc4
     const v8, -0xc5b9aa
 
-    goto/16 :goto_b78
+    goto/16 :goto_c1f
 
-    :cond_d22
+    :cond_dc9
     const v9, -0x807160
 
-    goto/16 :goto_b7d
+    goto/16 :goto_c24
 
-    :cond_d27
+    :cond_dce
     move v13, v7
 
-    goto/16 :goto_84f
+    goto/16 :goto_856
 
-    :cond_d2a
+    :cond_dd1
     move v4, v5
 
-    goto/16 :goto_694
+    goto/16 :goto_69f
 
-    .line 561
-    nop
-
-    :array_d2e
+    .line 573
+    :array_dd4
     .array-data 4
         0xffffff
         -0x6f000001
@@ -7294,7 +8172,7 @@
 
     const/high16 v6, 0x3f800000    # 1.0f
 
-    .line 360
+    .line 372
     const/high16 v0, 0x3f400000    # 0.75f
 
     div-float v0, p3, v0
@@ -7303,7 +8181,7 @@
 
     move-result v0
 
-    .line 361
+    .line 373
     iget v1, p2, Landroid/graphics/RectF;->bottom:F
 
     invoke-virtual {p2}, Landroid/graphics/RectF;->height()F
@@ -7314,10 +8192,10 @@
 
     sub-float/2addr v1, v2
 
-    .line 362
+    .line 374
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 363
+    .line 375
     iget v2, p2, Landroid/graphics/RectF;->left:F
 
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -7336,7 +8214,7 @@
 
     invoke-virtual {p1, v2, v3, v4, v1}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 364
+    .line 376
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
     const v4, -0x952f01
@@ -7365,10 +8243,10 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 365
+    .line 377
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 366
+    .line 378
     cmpl-float v0, p3, v7
 
     if-lez v0, :cond_67
@@ -7405,7 +8283,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 367
+    .line 379
     :cond_67
     return-void
 .end method
@@ -7414,7 +8292,7 @@
     .registers 12
 
     .prologue
-    .line 446
+    .line 458
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, 0x3fcccccd    # 1.6f
@@ -7425,7 +8303,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 447
+    .line 459
     iget-object v7, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->spark:[[F
 
     array-length v8, v7
@@ -7439,7 +8317,7 @@
 
     aget-object v4, v7, v6
 
-    .line 448
+    .line 460
     const/4 v0, 0x4
 
     aget v0, v4, v0
@@ -7450,7 +8328,7 @@
 
     if-gtz v0, :cond_20
 
-    .line 447
+    .line 459
     :goto_1c
     add-int/lit8 v0, v6, 0x1
 
@@ -7458,7 +8336,7 @@
 
     goto :goto_10
 
-    .line 449
+    .line 461
     :cond_20
     const/4 v0, 0x4
 
@@ -7468,7 +8346,7 @@
 
     aput v1, v4, v0
 
-    .line 450
+    .line 462
     const/4 v0, 0x3
 
     aget v1, v4, v0
@@ -7485,7 +8363,7 @@
 
     aput v1, v4, v0
 
-    .line 451
+    .line 463
     const/4 v0, 0x0
 
     aget v1, v4, v0
@@ -7494,7 +8372,7 @@
 
     aget v2, v4, v0
 
-    .line 452
+    .line 464
     const/4 v0, 0x0
 
     aget v3, v4, v0
@@ -7509,7 +8387,7 @@
 
     aput v3, v4, v0
 
-    .line 453
+    .line 465
     const/4 v0, 0x1
 
     aget v3, v4, v0
@@ -7524,7 +8402,7 @@
 
     aput v3, v4, v0
 
-    .line 454
+    .line 466
     const/4 v0, 0x0
 
     const/4 v3, 0x4
@@ -7541,7 +8419,7 @@
 
     move-result v3
 
-    .line 455
+    .line 467
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v0, 0x3f19999a    # 0.6f
@@ -7555,7 +8433,7 @@
     :goto_63
     invoke-virtual {v5, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 456
+    .line 468
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v5, 0x437f0000    # 255.0f
@@ -7566,7 +8444,7 @@
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 457
+    .line 469
     const/4 v0, 0x0
 
     aget v3, v4, v0
@@ -7583,13 +8461,13 @@
 
     goto :goto_1c
 
-    .line 455
+    .line 467
     :cond_7c
     const/16 v0, -0x4fc0
 
     goto :goto_63
 
-    .line 459
+    .line 471
     :cond_7f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
@@ -7597,7 +8475,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 460
+    .line 472
     return-void
 .end method
 
@@ -7605,21 +8483,21 @@
     .registers 15
 
     .prologue
-    .line 370
+    .line 382
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 371
+    .line 383
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/16 v1, 0xff
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 372
+    .line 384
     invoke-virtual {p3}, Landroid/graphics/RectF;->width()F
 
     move-result v0
@@ -7660,7 +8538,7 @@
 
     move-result v0
 
-    .line 373
+    .line 385
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->old:Landroid/graphics/Bitmap;
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->getWidth()I
@@ -7681,7 +8559,7 @@
 
     mul-float/2addr v0, v2
 
-    .line 374
+    .line 386
     new-instance v3, Landroid/graphics/RectF;
 
     invoke-virtual {p2}, Landroid/graphics/RectF;->centerX()F
@@ -7726,14 +8604,14 @@
 
     invoke-direct {v3, v2, v4, v1, v0}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 375
+    .line 387
     const v0, 0x3e3851ec    # 0.18f
 
     cmpg-float v0, p4, v0
 
     if-gez v0, :cond_8a
 
-    .line 376
+    .line 388
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->old:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
@@ -7742,7 +8620,7 @@
 
     invoke-virtual {p1, v0, v1, v3, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 377
+    .line 389
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->old:Landroid/graphics/Bitmap;
 
     const v4, -0x952f01
@@ -7763,12 +8641,12 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 417
+    .line 429
     :cond_89
     :goto_89
     return-void
 
-    .line 380
+    .line 392
     :cond_8a
     const v0, 0x3f3851ec    # 0.72f
 
@@ -7776,7 +8654,7 @@
 
     if-gez v0, :cond_197
 
-    .line 382
+    .line 394
     const v0, 0x3e3851ec    # 0.18f
 
     sub-float v0, p4, v0
@@ -7785,7 +8663,7 @@
 
     div-float/2addr v0, v1
 
-    .line 383
+    .line 395
     iget v1, p2, Landroid/graphics/RectF;->top:F
 
     iget v2, v3, Landroid/graphics/RectF;->top:F
@@ -7802,17 +8680,17 @@
 
     move-result v2
 
-    .line 384
+    .line 396
     sub-float/2addr v2, v1
 
     mul-float/2addr v0, v2
 
     add-float v8, v1, v0
 
-    .line 385
+    .line 397
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 386
+    .line 398
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     iget v1, p3, Landroid/graphics/RectF;->right:F
@@ -7821,7 +8699,7 @@
 
     invoke-virtual {p1, v0, v8, v1, v2}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 387
+    .line 399
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->old:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
@@ -7830,7 +8708,7 @@
 
     invoke-virtual {p1, v0, v1, v3, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 388
+    .line 400
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->old:Landroid/graphics/Bitmap;
 
     const v4, -0x952f01
@@ -7843,13 +8721,13 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 389
+    .line 401
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 390
+    .line 402
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 391
+    .line 403
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     iget v1, p3, Landroid/graphics/RectF;->top:F
@@ -7858,7 +8736,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v8}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 392
+    .line 404
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
     const/4 v1, 0x0
@@ -7867,13 +8745,13 @@
 
     invoke-virtual {p1, v0, v1, p2, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 393
+    .line 405
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 394
+    .line 406
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 395
+    .line 407
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     const/high16 v1, 0x42200000    # 40.0f
@@ -7896,7 +8774,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 396
+    .line 408
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
     const/4 v4, -0x1
@@ -7911,10 +8789,10 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 397
+    .line 409
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 398
+    .line 410
     iget-object v9, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/LinearGradient;
@@ -7949,7 +8827,7 @@
 
     invoke-virtual {v9, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 399
+    .line 411
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     const/high16 v1, 0x41a00000    # 20.0f
@@ -7992,21 +8870,21 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 400
+    .line 412
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 401
+    .line 413
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/4 v1, -0x1
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 402
+    .line 414
     iget v0, p3, Landroid/graphics/RectF;->left:F
 
     const/high16 v1, 0x41a00000    # 20.0f
@@ -8043,7 +8921,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 403
+    .line 415
     const/4 v0, 0x0
 
     :goto_17f
@@ -8075,7 +8953,7 @@
 
     goto :goto_17f
 
-    .line 407
+    .line 419
     :cond_197
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
@@ -8085,7 +8963,7 @@
 
     invoke-virtual {p1, v0, v1, p2, v2}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 408
+    .line 420
     const v0, 0x3f3851ec    # 0.72f
 
     sub-float v0, p4, v0
@@ -8094,7 +8972,7 @@
 
     div-float v6, v0, v1
 
-    .line 409
+    .line 421
     const/high16 v0, 0x3f000000    # 0.5f
 
     cmpg-float v0, v6, v0
@@ -8127,7 +9005,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 410
+    .line 422
     :cond_1c3
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
@@ -8135,7 +9013,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 411
+    .line 423
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x41200000    # 10.0f
@@ -8152,14 +9030,14 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 412
+    .line 424
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, -0x1747b6
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 413
+    .line 425
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v1, 0x43480000    # 200.0f
@@ -8174,7 +9052,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 414
+    .line 426
     invoke-virtual {p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v0
@@ -8209,14 +9087,14 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 415
+    .line 427
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 416
+    .line 428
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/16 v1, 0xff
@@ -8234,17 +9112,17 @@
 
     const/16 v3, 0xff
 
-    .line 420
+    .line 432
     if-eqz p2, :cond_7
 
     if-gtz p5, :cond_8
 
-    .line 426
+    .line 438
     :cond_7
     :goto_7
     return-void
 
-    .line 421
+    .line 433
     :cond_8
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
@@ -8256,7 +9134,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 422
+    .line 434
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-static {v3, p5}, Ljava/lang/Math;->min(II)I
@@ -8265,17 +9143,17 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 423
+    .line 435
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, p2, v4, p3, v0}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 424
+    .line 436
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;
 
-    .line 425
+    .line 437
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -8293,7 +9171,7 @@
 
     const/high16 v10, 0x42200000    # 40.0f
 
-    .line 434
+    .line 446
     move v0, v1
 
     :goto_5
@@ -8305,12 +9183,12 @@
 
     if-lez p3, :cond_66
 
-    .line 435
+    .line 447
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->spark:[[F
 
     aget-object v2, v2, v0
 
-    .line 436
+    .line 448
     aget v3, v2, v11
 
     const/4 v4, 0x0
@@ -8319,13 +9197,13 @@
 
     if-lez v3, :cond_1a
 
-    .line 434
+    .line 446
     :goto_17
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5
 
-    .line 437
+    .line 449
     :cond_1a
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rnd:Ljava/util/Random;
 
@@ -8341,7 +9219,7 @@
 
     mul-double/2addr v4, v6
 
-    .line 438
+    .line 450
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rnd:Ljava/util/Random;
 
     invoke-virtual {v3}, Ljava/util/Random;->nextFloat()F
@@ -8358,7 +9236,7 @@
 
     mul-float/2addr v3, v6
 
-    .line 439
+    .line 451
     aput p1, v2, v1
 
     const/4 v6, 0x1
@@ -8395,7 +9273,7 @@
 
     aput v3, v2, v6
 
-    .line 440
+    .line 452
     const/4 v3, 0x5
 
     const v4, 0x3e99999a    # 0.3f
@@ -8416,12 +9294,12 @@
 
     aput v4, v2, v3
 
-    .line 441
+    .line 453
     add-int/lit8 p3, p3, -0x1
 
     goto :goto_17
 
-    .line 443
+    .line 455
     :cond_66
     return-void
 .end method
@@ -8430,7 +9308,7 @@
     .registers 7
 
     .prologue
-    .line 885
+    .line 939
     invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
 
     move-result-object v0
@@ -8443,7 +9321,7 @@
 
     move-result-object v0
 
-    .line 886
+    .line 940
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v1, v0}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
@@ -8471,7 +9349,7 @@
     .prologue
     const/4 v0, 0x2
 
-    .line 867
+    .line 921
     :try_start_1
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
@@ -8491,12 +9369,12 @@
     :try_end_11
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_11} :catch_12
 
-    .line 869
+    .line 923
     :cond_11
     :goto_11
     return v0
 
-    .line 868
+    .line 922
     :catch_12
     move-exception v1
 
@@ -8507,12 +9385,12 @@
     .registers 12
 
     .prologue
-    .line 731
+    .line 785
     new-instance v1, Landroid/graphics/Path;
 
     invoke-direct {v1}, Landroid/graphics/Path;-><init>()V
 
-    .line 732
+    .line 786
     const/4 v0, 0x0
 
     :goto_6
@@ -8520,7 +9398,7 @@
 
     if-ge v0, v2, :cond_33
 
-    .line 733
+    .line 787
     const-wide v2, 0x3fe0c152382d7365L    # 0.5235987755982988
 
     int-to-double v4, v0
@@ -8535,7 +9413,7 @@
 
     add-double/2addr v2, v4
 
-    .line 734
+    .line 788
     invoke-static {v2, v3}, Ljava/lang/Math;->cos(D)D
 
     move-result-wide v4
@@ -8556,28 +9434,28 @@
 
     add-float/2addr v2, p2
 
-    .line 735
+    .line 789
     if-nez v0, :cond_2f
 
     invoke-virtual {v1, v4, v2}, Landroid/graphics/Path;->moveTo(FF)V
 
-    .line 732
+    .line 786
     :goto_2c
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_6
 
-    .line 735
+    .line 789
     :cond_2f
     invoke-virtual {v1, v4, v2}, Landroid/graphics/Path;->lineTo(FF)V
 
     goto :goto_2c
 
-    .line 737
+    .line 791
     :cond_33
     invoke-virtual {v1}, Landroid/graphics/Path;->close()V
 
-    .line 738
+    .line 792
     return-object v1
 .end method
 
@@ -8589,12 +9467,12 @@
 
     const v10, 0xffffff
 
-    .line 714
+    .line 768
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->accent()I
 
     move-result v7
 
-    .line 715
+    .line 769
     invoke-virtual {p2}, Landroid/graphics/RectF;->centerX()F
 
     move-result v1
@@ -8619,7 +9497,7 @@
 
     mul-float/2addr v3, v0
 
-    .line 716
+    .line 770
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->born:J
 
     sub-long v4, p3, v4
@@ -8640,7 +9518,7 @@
 
     add-float v8, v6, v0
 
-    .line 717
+    .line 771
     iget-object v9, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     new-instance v0, Landroid/graphics/RadialGradient;
@@ -8659,7 +9537,7 @@
 
     invoke-virtual {v9, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 718
+    .line 772
     invoke-virtual {p0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hex(FFF)Landroid/graphics/Path;
 
     move-result-object v0
@@ -8668,21 +9546,21 @@
 
     invoke-virtual {p1, v0, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 719
+    .line 773
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/4 v4, 0x0
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 720
+    .line 774
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v4, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 721
+    .line 775
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v4, 0x40400000    # 3.0f
@@ -8693,7 +9571,7 @@
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 722
+    .line 776
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     and-int v4, v7, v10
@@ -8714,7 +9592,7 @@
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 723
+    .line 777
     invoke-virtual {p0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hex(FFF)Landroid/graphics/Path;
 
     move-result-object v0
@@ -8723,7 +9601,7 @@
 
     invoke-virtual {p1, v0, v4}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 724
+    .line 778
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v4, 0x3fc00000    # 1.5f
@@ -8734,7 +9612,7 @@
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 725
+    .line 779
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     and-int v4, v7, v10
@@ -8745,7 +9623,7 @@
 
     invoke-virtual {v0, v4}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 726
+    .line 780
     const v0, 0x3f51eb85    # 0.82f
 
     mul-float/2addr v0, v3
@@ -8758,14 +9636,14 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 727
+    .line 781
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v1, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 728
+    .line 782
     return-void
 .end method
 
@@ -8773,14 +9651,14 @@
     .registers 23
 
     .prologue
-    .line 849
+    .line 903
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v3, -0xf8efe4
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 850
+    .line 904
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     move-object/from16 v0, p1
@@ -8789,14 +9667,14 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 851
+    .line 905
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v3, 0x206ad0ff
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 852
+    .line 906
     move-object/from16 v0, p3
 
     iget v4, v0, Landroid/graphics/RectF;->top:F
@@ -8838,7 +9716,7 @@
 
     goto :goto_1d
 
-    .line 853
+    .line 907
     :cond_3f
     invoke-virtual/range {p3 .. p3}, Landroid/graphics/RectF;->width()F
 
@@ -8876,7 +9754,7 @@
 
     move-result v2
 
-    .line 854
+    .line 908
     invoke-virtual/range {p2 .. p2}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v3
@@ -8893,7 +9771,7 @@
 
     mul-float/2addr v2, v4
 
-    .line 855
+    .line 909
     new-instance v8, Landroid/graphics/RectF;
 
     invoke-virtual/range {p3 .. p3}, Landroid/graphics/RectF;->centerX()F
@@ -8938,7 +9816,7 @@
 
     invoke-direct {v8, v4, v5, v3, v2}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 856
+    .line 910
     const v2, 0x3f87ae14    # 1.06f
 
     invoke-static {v8, v2}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->grow(Landroid/graphics/RectF;F)Landroid/graphics/RectF;
@@ -8980,7 +9858,7 @@
 
     invoke-virtual/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 857
+    .line 911
     const v6, -0xebcdb6
 
     const/16 v7, 0xff
@@ -8995,28 +9873,28 @@
 
     invoke-virtual/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawTinted(Landroid/graphics/Canvas;Landroid/graphics/Bitmap;Landroid/graphics/RectF;II)V
 
-    .line 858
+    .line 912
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->STROKE:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 859
+    .line 913
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v3, 0x3f800000    # 1.0f
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 860
+    .line 914
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v3, -0xdbc7b1
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 861
+    .line 915
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     move-object/from16 v0, p1
@@ -9025,17 +9903,17 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 862
+    .line 916
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     sget-object v3, Landroid/graphics/Paint$Style;->FILL:Landroid/graphics/Paint$Style;
 
     invoke-virtual {v2, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint$Style;)V
 
-    .line 863
+    .line 917
     return-void
 
-    .line 856
+    .line 910
     :cond_f1
     const/16 v7, 0x50
 
@@ -9046,7 +9924,7 @@
     .registers 16
 
     .prologue
-    .line 786
+    .line 840
     const v0, 0x3e3851ec    # 0.18f
 
     mul-float/2addr v0, p4
@@ -9067,12 +9945,12 @@
 
     sub-float v8, v2, v0
 
-    .line 787
+    .line 841
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
-    .line 788
+    .line 842
     add-float v2, v1, v6
 
     invoke-virtual {v0, v2, v7}, Landroid/graphics/Path;->moveTo(FF)V
@@ -9093,7 +9971,7 @@
 
     invoke-virtual {v0, v2, v8}, Landroid/graphics/Path;->lineTo(FF)V
 
-    .line 789
+    .line 843
     add-float v2, v1, v6
 
     invoke-virtual {v0, v2, v8}, Landroid/graphics/Path;->lineTo(FF)V
@@ -9108,31 +9986,31 @@
 
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
-    .line 790
+    .line 844
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {v2, p5}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 791
+    .line 845
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v2}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 792
+    .line 846
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const/high16 v2, 0x66000000
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 793
+    .line 847
     add-float v0, v7, v8
 
     const/high16 v2, 0x40000000    # 2.0f
 
     div-float/2addr v0, v2
 
-    .line 794
+    .line 848
     const v2, 0x3f19999a    # 0.6f
 
     iget v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -9155,7 +10033,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 795
+    .line 849
     const v0, 0x3d4ccccd    # 0.05f
 
     mul-float/2addr v0, p4
@@ -9164,7 +10042,7 @@
 
     mul-float/2addr v2, v6
 
-    .line 796
+    .line 850
     add-float v4, v1, v2
 
     add-float v5, v7, v2
@@ -9181,7 +10059,7 @@
 
     invoke-virtual {p1, v4, v5, v0, v9}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 797
+    .line 851
     add-float v4, v1, v2
 
     sub-float v5, v8, v2
@@ -9198,14 +10076,14 @@
 
     invoke-virtual {p1, v4, v2, v0, v5}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 798
+    .line 852
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v2, 0x55ffffff    # 3.518437E13f
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 799
+    .line 853
     add-float/2addr v1, v6
 
     const/high16 v0, 0x3f800000    # 1.0f
@@ -9232,7 +10110,7 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 800
+    .line 854
     return-void
 .end method
 
@@ -9240,7 +10118,7 @@
     .registers 2
 
     .prologue
-    .line 127
+    .line 135
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->ship:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
@@ -9254,7 +10132,7 @@
     .registers 24
 
     .prologue
-    .line 891
+    .line 945
     const-string v12, ""
 
     move-object v1, p0
@@ -9286,7 +10164,7 @@
     .registers 21
 
     .prologue
-    .line 895
+    .line 949
     const/high16 v2, 0x41200000    # 10.0f
 
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -9305,19 +10183,19 @@
 
     sub-float v4, v2, v4
 
-    .line 896
+    .line 950
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v2, v3}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 897
+    .line 951
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     move/from16 v0, p10
 
     invoke-virtual {v2, v0}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 898
+    .line 952
     iget v2, p2, Landroid/graphics/RectF;->left:F
 
     const/high16 v5, 0x41000000    # 8.0f
@@ -9340,17 +10218,17 @@
 
     invoke-virtual {p1, p4, v2, v5, v6}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 899
+    .line 953
     const/4 v2, 0x0
 
-    .line 900
+    .line 954
     const-wide/16 v6, 0x0
 
     cmp-long v5, p7, v6
 
     if-ltz v5, :cond_92
 
-    .line 901
+    .line 955
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     const/high16 v5, 0x41100000    # 9.0f
@@ -9361,7 +10239,7 @@
 
     invoke-virtual {v2, v5}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 902
+    .line 956
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -9390,7 +10268,7 @@
 
     move-result-object v5
 
-    .line 903
+    .line 957
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     if-eqz p9, :cond_e5
@@ -9400,7 +10278,7 @@
     :goto_64
     invoke-virtual {v6, v2}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 904
+    .line 958
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v2, v5}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
@@ -9415,7 +10293,7 @@
 
     add-float/2addr v2, v6
 
-    .line 905
+    .line 959
     iget v6, p2, Landroid/graphics/RectF;->right:F
 
     const/high16 v7, 0x41000000    # 8.0f
@@ -9446,12 +10324,12 @@
 
     invoke-virtual {p1, v5, v6, v7, v8}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 906
+    .line 960
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v5, v3}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 908
+    .line 962
     :cond_92
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
@@ -9459,14 +10337,14 @@
 
     invoke-virtual {v3, v5}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 909
+    .line 963
     sub-float v3, v4, v2
 
     invoke-virtual {p0, p5, p6, v3}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->fit(JF)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 910
+    .line 964
     invoke-virtual/range {p11 .. p11}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -9511,7 +10389,7 @@
 
     move-result-object v2
 
-    .line 911
+    .line 965
     :goto_cb
     iget v3, p2, Landroid/graphics/RectF;->left:F
 
@@ -9535,7 +10413,7 @@
 
     invoke-virtual {p1, v2, v3, v4, v5}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 912
+    .line 966
     const/high16 v2, 0x41800000    # 16.0f
 
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -9546,7 +10424,7 @@
 
     return v2
 
-    .line 903
+    .line 957
     :cond_e5
     const v2, -0x9495
 
@@ -9562,7 +10440,7 @@
     .registers 16
 
     .prologue
-    .line 833
+    .line 887
     const/high16 v0, 0x41500000    # 13.0f
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -9575,7 +10453,7 @@
 
     sub-float v3, p3, v0
 
-    .line 834
+    .line 888
     if-nez p4, :cond_5a
 
     const-string v0, "ic_credits"
@@ -9586,7 +10464,7 @@
 
     move-object v1, v0
 
-    .line 835
+    .line 889
     :goto_15
     const/4 v0, 0x2
 
@@ -9616,7 +10494,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->coreIcon(Landroid/graphics/Canvas;FFFI)V
 
-    .line 841
+    .line 895
     :goto_2d
     add-float v0, p2, v7
 
@@ -9628,7 +10506,7 @@
 
     add-float v3, v0, v1
 
-    .line 842
+    .line 896
     const/16 v5, 0x9
 
     if-eqz p6, :cond_b1
@@ -9646,7 +10524,7 @@
 
     invoke-virtual/range {v0 .. v6}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 843
+    .line 897
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     const/high16 v1, 0x41100000    # 9.0f
@@ -9657,7 +10535,7 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 844
+    .line 898
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v0, p5}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
@@ -9676,7 +10554,7 @@
 
     return v0
 
-    .line 834
+    .line 888
     :cond_5a
     const/4 v0, 0x1
 
@@ -9699,11 +10577,11 @@
 
     goto :goto_15
 
-    .line 836
+    .line 890
     :cond_68
     if-eqz v1, :cond_9f
 
-    .line 838
+    .line 892
     const/4 v0, 0x1
 
     if-ne p4, v0, :cond_9d
@@ -9740,7 +10618,7 @@
 
     invoke-direct {v0, v2, v4, v5, v6}, Landroid/graphics/Rect;-><init>(IIII)V
 
-    .line 839
+    .line 893
     :goto_8e
     new-instance v2, Landroid/graphics/RectF;
 
@@ -9756,13 +10634,13 @@
 
     goto :goto_2d
 
-    .line 838
+    .line 892
     :cond_9d
     const/4 v0, 0x0
 
     goto :goto_8e
 
-    .line 840
+    .line 894
     :cond_9f
     if-nez p4, :cond_ae
 
@@ -9790,7 +10668,7 @@
 
     goto :goto_a3
 
-    .line 842
+    .line 896
     :cond_b1
     const v6, -0x9495
 
@@ -9807,27 +10685,27 @@
 
     const/4 v9, 0x0
 
-    .line 208
+    .line 218
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
 
-    .line 209
+    .line 219
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->lastFrame:J
 
     const-wide/16 v2, 0x0
 
     cmp-long v0, v0, v2
 
-    if-nez v0, :cond_45
+    if-nez v0, :cond_51
 
     const v6, 0x3c83126f    # 0.016f
 
-    .line 210
+    .line 220
     :goto_15
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->lastFrame:J
 
-    .line 211
+    .line 221
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->getWidth()I
 
     move-result v1
@@ -9836,14 +10714,14 @@
 
     move-result v2
 
-    .line 212
-    if-le v1, v2, :cond_55
+    .line 222
+    if-le v1, v2, :cond_61
 
     const/4 v0, 0x1
 
-    .line 213
+    .line 223
     :goto_22
-    if-eqz v0, :cond_57
+    if-eqz v0, :cond_63
 
     new-instance v3, Landroid/graphics/RectF;
 
@@ -9855,9 +10733,9 @@
 
     invoke-direct {v3, v9, v9, v7, v8}, Landroid/graphics/RectF;-><init>(FFFF)V
 
-    .line 214
+    .line 224
     :goto_2c
-    if-eqz v0, :cond_60
+    if-eqz v0, :cond_6c
 
     new-instance v0, Landroid/graphics/RectF;
 
@@ -9876,22 +10754,35 @@
 
     move-object v2, p1
 
-    .line 215
+    .line 225
     invoke-virtual/range {v1 .. v6}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawBay(Landroid/graphics/Canvas;Landroid/graphics/RectF;JF)V
 
-    .line 216
+    .line 226
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->historyBtn:Landroid/graphics/RectF;
+
+    invoke-virtual {v1}, Landroid/graphics/RectF;->setEmpty()V
+
+    .line 227
     invoke-virtual {p0, p1, v0, v4, v5}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawInfo(Landroid/graphics/Canvas;Landroid/graphics/RectF;J)V
 
-    .line 217
+    .line 228
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->history:Z
+
+    if-eqz v0, :cond_4b
+
+    invoke-virtual {p0, p1, v3}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->drawHistory(Landroid/graphics/Canvas;Landroid/graphics/RectF;)V
+
+    .line 229
+    :cond_4b
     const-wide/16 v0, 0x10
 
     invoke-virtual {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->postInvalidateDelayed(J)V
 
-    .line 218
+    .line 230
     return-void
 
-    .line 209
-    :cond_45
+    .line 219
+    :cond_51
     const v0, 0x3d4ccccd    # 0.05f
 
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->lastFrame:J
@@ -9910,14 +10801,14 @@
 
     goto :goto_15
 
-    .line 212
-    :cond_55
+    .line 222
+    :cond_61
     const/4 v0, 0x0
 
     goto :goto_22
 
-    .line 213
-    :cond_57
+    .line 223
+    :cond_63
     new-instance v3, Landroid/graphics/RectF;
 
     int-to-float v7, v1
@@ -9930,8 +10821,8 @@
 
     goto :goto_2c
 
-    .line 214
-    :cond_60
+    .line 224
+    :cond_6c
     new-instance v0, Landroid/graphics/RectF;
 
     int-to-float v7, v2
@@ -9953,14 +10844,14 @@
     .prologue
     const/4 v3, 0x1
 
-    .line 197
+    .line 205
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getAction()I
 
     move-result v0
 
     if-ne v0, v3, :cond_1c
 
-    .line 198
+    .line 206
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -9969,7 +10860,7 @@
 
     move-result v1
 
-    .line 199
+    .line 207
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->closeBtn:Landroid/graphics/RectF;
 
     invoke-virtual {v2, v0, v1}, Landroid/graphics/RectF;->contains(FF)Z
@@ -9982,14 +10873,40 @@
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 202
+    .line 212
     :cond_1c
     :goto_1c
     return v3
 
-    .line 200
+    .line 208
     :cond_1d
+    iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->history:Z
+
+    if-eqz v2, :cond_25
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->history:Z
+
+    goto :goto_1c
+
+    .line 209
+    :cond_25
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->refitBtn:Landroid/graphics/RectF;
+
+    invoke-virtual {v2, v0, v1}, Landroid/graphics/RectF;->contains(FF)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_31
+
+    invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->refit()V
+
+    goto :goto_1c
+
+    .line 210
+    :cond_31
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->historyBtn:Landroid/graphics/RectF;
 
     invoke-virtual {v2, v0, v1}, Landroid/graphics/RectF;->contains(FF)Z
 
@@ -9997,7 +10914,21 @@
 
     if-eqz v0, :cond_1c
 
-    invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->refit()V
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    if-eqz v0, :cond_1c
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModStageLore;->has(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1c
+
+    iput-boolean v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->history:Z
 
     goto :goto_1c
 .end method
@@ -10006,7 +10937,7 @@
     .registers 16
 
     .prologue
-    .line 922
+    .line 976
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     int-to-float v1, p6
@@ -10017,12 +10948,12 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 923
+    .line 977
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v0, p7}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 924
+    .line 978
     new-instance v0, Landroid/text/StaticLayout;
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -10047,10 +10978,10 @@
 
     invoke-direct/range {v0 .. v7}, Landroid/text/StaticLayout;-><init>(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFZ)V
 
-    .line 925
+    .line 979
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 926
+    .line 980
     int-to-float v1, p6
 
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -10061,13 +10992,13 @@
 
     invoke-virtual {p1, p3, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 927
+    .line 981
     invoke-virtual {v0, p1}, Landroid/text/StaticLayout;->draw(Landroid/graphics/Canvas;)V
 
-    .line 928
+    .line 982
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 929
+    .line 983
     invoke-virtual {v0}, Landroid/text/StaticLayout;->getHeight()I
 
     move-result v0
@@ -10087,7 +11018,7 @@
 
     const v4, 0x3f4ccccd    # 0.8f
 
-    .line 168
+    .line 176
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animating()Z
 
     move-result v0
@@ -10110,34 +11041,32 @@
 
     if-nez v0, :cond_1a
 
-    .line 193
+    .line 201
     :cond_19
     :goto_19
     return-void
 
-    .line 169
+    .line 177
     :cond_1a
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->level()I
 
     move-result v5
 
-    .line 170
-    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+    .line 178
+    iget v6, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
 
-    move-result v6
-
-    .line 171
+    .line 179
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
-    .line 172
+    .line 180
     iget-object v7, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->curArt:Ljava/lang/String;
 
-    .line 173
+    .line 181
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->buy()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 174
+    .line 182
     const-string v0, "refitscreen"
 
     invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -10146,41 +11075,41 @@
 
     invoke-static {v0, v8}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 176
-    :try_start_33
+    .line 184
+    :try_start_31
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->act:Landroid/app/Activity;
 
     instance-of v0, v0, Lfr/testudo/spacecorsair/activity/StationActivity;
 
-    if-eqz v0, :cond_40
+    if-eqz v0, :cond_3e
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->act:Landroid/app/Activity;
 
     check-cast v0, Lfr/testudo/spacecorsair/activity/StationActivity;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/activity/StationActivity;->updateTexts()V
-    :try_end_40
-    .catch Ljava/lang/Throwable; {:try_start_33 .. :try_end_40} :catch_b2
+    :try_end_3e
+    .catch Ljava/lang/Throwable; {:try_start_31 .. :try_end_3e} :catch_b2
 
-    .line 178
-    :cond_40
-    :goto_40
+    .line 186
+    :cond_3e
+    :goto_3e
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->level()I
 
     move-result v0
 
-    .line 179
-    if-gt v0, v5, :cond_5c
+    .line 187
+    if-gt v0, v5, :cond_5a
 
-    .line 180
-    if-eqz v1, :cond_55
+    .line 188
+    if-eqz v1, :cond_53
 
     move-object v0, v1
 
-    :goto_49
+    :goto_47
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->status:Ljava/lang/String;
 
-    .line 181
+    .line 189
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -10193,31 +11122,29 @@
 
     goto :goto_19
 
-    .line 180
-    :cond_55
+    .line 188
+    :cond_53
     const-string v0, "Refit failed."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_49
+    goto :goto_47
 
-    .line 184
-    :cond_5c
+    .line 192
+    :cond_5a
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->reload()V
 
-    .line 185
+    .line 193
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animLevel:I
 
-    .line 186
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
-
-    move-result v0
+    .line 194
+    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animStage:I
 
-    .line 187
+    .line 195
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animStage:I
 
     if-le v0, v6, :cond_a5
@@ -10236,12 +11163,16 @@
 
     if-eqz v2, :cond_a5
 
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
+
+    if-eqz v0, :cond_a5
+
     const/4 v0, 0x1
 
     :goto_7a
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stageAnim:Z
 
-    .line 188
+    .line 196
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stageAnim:Z
 
     if-eqz v0, :cond_a7
@@ -10251,7 +11182,7 @@
     :goto_81
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->old:Landroid/graphics/Bitmap;
 
-    .line 189
+    .line 197
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stageAnim:Z
 
     if-eqz v0, :cond_a9
@@ -10261,14 +11192,14 @@
     :goto_89
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animMs:J
 
-    .line 190
+    .line 198
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->animStart:J
 
-    .line 191
+    .line 199
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stageAnim:Z
 
     if-eqz v0, :cond_ac
@@ -10287,12 +11218,12 @@
 
     invoke-static {v0, v4, v1, v6, v7}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 192
+    .line 200
     iput-object v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->status:Ljava/lang/String;
 
     goto/16 :goto_19
 
-    .line 187
+    .line 195
     :cond_a5
     const/4 v0, 0x0
 
@@ -10301,16 +11232,16 @@
     :cond_a7
     move-object v0, v3
 
-    .line 188
+    .line 196
     goto :goto_81
 
-    .line 189
+    .line 197
     :cond_a9
     const-wide/16 v0, 0x960
 
     goto :goto_89
 
-    .line 191
+    .line 199
     :cond_ac
     const-string v0, "repair"
 
@@ -10321,34 +11252,36 @@
 
     goto :goto_9c
 
-    .line 177
+    .line 185
     :catch_b2
     move-exception v0
 
-    goto :goto_40
+    goto :goto_3e
 .end method
 
 .method reload()V
-    .registers 6
+    .registers 7
 
     .prologue
     const/4 v2, 0x0
 
-    .line 96
+    const/4 v1, 0x0
+
+    .line 100
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->summary()[Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rf:[Ljava/lang/String;
 
-    .line 97
+    .line 101
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->ship:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 98
+    .line 102
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->ship:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModShips;->hull(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Lfr/testudo/spacecorsair/mod/ModShips$Hull;
@@ -10357,7 +11290,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    .line 99
+    .line 103
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->ship:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModShips;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
@@ -10366,12 +11299,12 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
 
-    .line 100
+    .line 104
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
 
-    if-nez v0, :cond_29
+    if-nez v0, :cond_2a
 
-    :try_start_21
+    :try_start_22
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->ship:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getLocalizedLabel()Ljava/lang/String;
@@ -10379,46 +11312,46 @@
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
-    :try_end_29
-    .catch Ljava/lang/Throwable; {:try_start_21 .. :try_end_29} :catch_f1
+    :try_end_2a
+    .catch Ljava/lang/Throwable; {:try_start_22 .. :try_end_2a} :catch_f5
 
-    .line 101
-    :cond_29
-    :goto_29
+    .line 105
+    :cond_2a
+    :goto_2a
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->level()I
 
     move-result v3
 
-    .line 102
+    .line 106
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->emblem:Landroid/graphics/Bitmap;
 
-    if-nez v0, :cond_94
+    if-nez v0, :cond_95
 
-    .line 103
+    .line 107
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 104
+    .line 108
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
-    move-result v1
+    move-result v4
 
-    if-lez v1, :cond_f8
+    if-lez v4, :cond_fc
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    new-instance v4, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v4, "emblem_"
+    const-string v5, "emblem_"
 
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    move-result-object v4
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -10426,33 +11359,33 @@
 
     move-result-object v0
 
-    :goto_50
+    :goto_51
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->bitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->emblem:Landroid/graphics/Bitmap;
 
-    .line 105
+    .line 109
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    if-eqz v0, :cond_94
+    if-eqz v0, :cond_95
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "crest_"
+    const-string v4, "crest_"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+    iget-object v4, v4, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -10464,23 +11397,23 @@
 
     move-result v0
 
-    if-eqz v0, :cond_94
+    if-eqz v0, :cond_95
 
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "crest_"
+    const-string v4, "crest_"
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+    iget-object v4, v4, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -10494,41 +11427,51 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->crest:Landroid/graphics/Bitmap;
 
-    .line 107
-    :cond_94
+    .line 111
+    :cond_95
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    if-nez v0, :cond_fc
+    if-nez v0, :cond_100
 
-    move-object v1, v2
+    move v0, v1
 
-    .line 108
-    :goto_99
-    if-eqz v1, :cond_a3
+    :goto_9a
+    iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->form:I
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->curArt:Ljava/lang/String;
+    .line 112
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-nez v0, :cond_10d
 
-    move-result v0
+    move-object v0, v2
 
-    if-nez v0, :cond_ba
+    .line 113
+    :goto_a1
+    if-eqz v0, :cond_ab
 
-    .line 109
-    :cond_a3
-    iput-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->curArt:Ljava/lang/String;
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->curArt:Ljava/lang/String;
 
-    .line 110
-    invoke-virtual {p0, v1}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->bitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_c2
+
+    .line 114
+    :cond_ab
+    iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->curArt:Ljava/lang/String;
+
+    .line 115
+    invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->bitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
-    .line 111
+    .line 116
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
-    if-nez v0, :cond_b5
+    if-nez v0, :cond_bd
 
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->stockBitmap()Landroid/graphics/Bitmap;
 
@@ -10536,71 +11479,66 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
-    .line 112
-    :cond_b5
+    .line 117
+    :cond_bd
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->cur:Landroid/graphics/Bitmap;
 
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->sampleWeld(Landroid/graphics/Bitmap;)V
 
-    .line 114
-    :cond_ba
-    const/4 v0, 0x0
+    .line 119
+    :cond_c2
+    iput v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextAt:I
 
-    iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextAt:I
+    .line 120
+    iput v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextForm:I
 
-    .line 115
+    .line 121
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextArt:Ljava/lang/String;
 
-    .line 116
+    .line 122
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    .line 117
+    .line 123
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    if-eqz v0, :cond_f0
+    if-eqz v0, :cond_f4
 
-    .line 118
+    .line 124
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModV35;->nextForm(Ljava/lang/String;I)I
 
     move-result v0
 
-    add-int/lit8 v0, v0, 0x1
+    .line 125
+    if-lez v0, :cond_f4
 
-    :goto_cb
-    const/4 v2, 0x5
+    .line 126
+    iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextForm:I
 
-    if-gt v0, v2, :cond_e4
+    .line 127
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
-    .line 119
-    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModV35;->stageArt(Lfr/testudo/spacecorsair/mod/ModShips$Hull;I)Ljava/lang/String;
 
-    invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModV35;->stageArt(Lfr/testudo/spacecorsair/mod/ModShips$Hull;I)Ljava/lang/String;
+    move-result-object v1
 
-    move-result-object v2
+    iput-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextArt:Ljava/lang/String;
 
-    .line 120
-    if-eqz v2, :cond_108
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_108
-
-    iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextArt:Ljava/lang/String;
-
+    .line 128
     mul-int/lit8 v0, v0, 0x2
 
     add-int/lit8 v0, v0, -0x1
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextAt:I
 
-    .line 122
-    :cond_e4
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextArt:Ljava/lang/String;
-
-    if-eqz v0, :cond_f0
-
+    .line 129
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->nextArt:Ljava/lang/String;
 
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->bitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
@@ -10609,54 +11547,62 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->next:Landroid/graphics/Bitmap;
 
-    .line 124
-    :cond_f0
+    .line 132
+    :cond_f4
     return-void
 
-    .line 100
-    :catch_f1
+    .line 104
+    :catch_f5
     move-exception v0
 
     const-string v0, ""
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->name:Ljava/lang/String;
 
-    goto/16 :goto_29
+    goto/16 :goto_2a
 
-    .line 104
-    :cond_f8
+    .line 108
+    :cond_fc
     const-string v0, "emblem_independent"
 
-    goto/16 :goto_50
+    goto/16 :goto_51
 
-    .line 107
-    :cond_fc
+    .line 111
+    :cond_100
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+
+    move-result v4
+
+    invoke-static {v0, v4}, Lfr/testudo/spacecorsair/mod/ModV35;->form(Ljava/lang/String;I)I
+
+    move-result v0
+
+    goto :goto_9a
+
+    .line 112
+    :cond_10d
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->hull:Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
 
-    move-result v1
+    move-result v4
 
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModV35;->stageArt(Lfr/testudo/spacecorsair/mod/ModShips$Hull;I)Ljava/lang/String;
+    invoke-static {v0, v4}, Lfr/testudo/spacecorsair/mod/ModV35;->stageArt(Lfr/testudo/spacecorsair/mod/ModShips$Hull;I)Ljava/lang/String;
 
     move-result-object v0
 
-    move-object v1, v0
-
-    goto :goto_99
-
-    .line 118
-    :cond_108
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_cb
+    goto :goto_a1
 .end method
 
 .method res(Ljava/lang/String;)Landroid/graphics/Bitmap;
     .registers 6
 
     .prologue
-    .line 821
+    .line 875
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->resCache:Ljava/util/HashMap;
 
     invoke-virtual {v0, p1}, Ljava/util/HashMap;->containsKey(Ljava/lang/Object;)Z
@@ -10673,15 +11619,15 @@
 
     check-cast v0, Landroid/graphics/Bitmap;
 
-    .line 828
+    .line 882
     :goto_10
     return-object v0
 
-    .line 822
+    .line 876
     :cond_11
     const/4 v0, 0x0
 
-    .line 824
+    .line 878
     :try_start_12
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->getResources()Landroid/content/res/Resources;
 
@@ -10701,7 +11647,7 @@
 
     move-result v1
 
-    .line 825
+    .line 879
     if-eqz v1, :cond_2e
 
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->getResources()Landroid/content/res/Resources;
@@ -10714,7 +11660,7 @@
 
     move-result-object v0
 
-    .line 827
+    .line 881
     :cond_2e
     :goto_2e
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->resCache:Ljava/util/HashMap;
@@ -10723,7 +11669,7 @@
 
     goto :goto_10
 
-    .line 826
+    .line 880
     :catch_34
     move-exception v1
 
@@ -10744,12 +11690,12 @@
 
     const/4 v1, 0x0
 
-    .line 143
+    .line 151
     iput v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weldN:I
 
     move v0, v1
 
-    .line 144
+    .line 152
     :goto_9
     if-ge v0, v11, :cond_20
 
@@ -10773,22 +11719,22 @@
 
     goto :goto_9
 
-    .line 145
+    .line 153
     :cond_20
     if-nez p1, :cond_23
 
-    .line 160
+    .line 168
     :cond_22
     return-void
 
     :cond_23
     move v5, v1
 
-    .line 146
+    .line 154
     :goto_24
     if-ge v5, v11, :cond_6a
 
-    .line 147
+    .line 155
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v0
@@ -10811,7 +11757,7 @@
 
     move v4, v3
 
-    .line 149
+    .line 157
     :goto_33
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -10841,7 +11787,7 @@
 
     goto :goto_33
 
-    .line 150
+    .line 158
     :cond_4a
     if-ltz v4, :cond_66
 
@@ -10877,7 +11823,7 @@
 
     aput v2, v0, v9
 
-    .line 146
+    .line 154
     :cond_66
     add-int/lit8 v0, v5, 0x1
 
@@ -10888,7 +11834,7 @@
     :cond_6a
     move v0, v1
 
-    .line 152
+    .line 160
     :goto_6b
     const/16 v2, 0x258
 
@@ -10902,7 +11848,7 @@
 
     if-ge v2, v3, :cond_22
 
-    .line 153
+    .line 161
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->rnd:Ljava/util/Random;
 
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->getWidth()I
@@ -10923,7 +11869,7 @@
 
     move-result v3
 
-    .line 154
+    .line 162
     invoke-virtual {p1, v2, v3}, Landroid/graphics/Bitmap;->getPixel(II)I
 
     move-result v4
@@ -10934,7 +11880,7 @@
 
     if-le v4, v5, :cond_b8
 
-    .line 155
+    .line 163
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weld:[[F
 
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weldN:I
@@ -10953,7 +11899,7 @@
 
     aput v2, v4, v1
 
-    .line 156
+    .line 164
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weld:[[F
 
     iget v4, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weldN:I
@@ -10972,14 +11918,14 @@
 
     aput v3, v2, v9
 
-    .line 157
+    .line 165
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weldN:I
 
     add-int/lit8 v2, v2, 0x1
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->weldN:I
 
-    .line 152
+    .line 160
     :cond_b8
     add-int/lit8 v0, v0, 0x1
 
@@ -10990,7 +11936,7 @@
     .registers 15
 
     .prologue
-    .line 743
+    .line 797
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v1, 0xffffff
@@ -11003,7 +11949,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 744
+    .line 798
     new-instance v0, Landroid/graphics/RectF;
 
     add-float v1, p2, p4
@@ -11028,7 +11974,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawRoundRect(Landroid/graphics/RectF;FFLandroid/graphics/Paint;)V
 
-    .line 745
+    .line 799
     const/4 v0, 0x2
 
     if-eq p5, v0, :cond_2a
@@ -11037,7 +11983,7 @@
 
     if-ne p5, v0, :cond_7c
 
-    .line 746
+    .line 800
     :cond_2a
     const-string v0, "ic_shield"
 
@@ -11045,15 +11991,15 @@
 
     move-result-object v0
 
-    .line 747
+    .line 801
     if-eqz v0, :cond_7c
 
-    .line 748
+    .line 802
     const v1, 0x3e23d70a    # 0.16f
 
     mul-float/2addr v1, p4
 
-    .line 749
+    .line 803
     const/4 v2, 0x0
 
     new-instance v3, Landroid/graphics/RectF;
@@ -11076,7 +12022,7 @@
 
     invoke-virtual {p1, v0, v2, v3, v1}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 750
+    .line 804
     const/4 v0, 0x3
 
     if-ne p5, v0, :cond_7b
@@ -11127,12 +12073,12 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 773
+    .line 827
     :cond_7b
     :goto_7b
     return-void
 
-    .line 754
+    .line 808
     :cond_7c
     const/4 v0, 0x7
 
@@ -11154,14 +12100,14 @@
 
     goto :goto_7b
 
-    .line 756
+    .line 810
     :cond_89
     packed-switch p5, :pswitch_data_d8
 
-    .line 768
+    .line 822
     const-string v0, "\u25c6"
 
-    .line 770
+    .line 824
     :goto_8e
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
@@ -11171,12 +12117,12 @@
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 771
+    .line 825
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v1, p6}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 772
+    .line 826
     const/high16 v1, 0x40000000    # 2.0f
 
     div-float v1, p4, v1
@@ -11207,73 +12153,73 @@
 
     goto :goto_7b
 
-    .line 757
+    .line 811
     :pswitch_b6
     const-string v0, "\u25b2"
 
     goto :goto_8e
 
-    .line 758
+    .line 812
     :pswitch_b9
     const-string v0, "\u21bb"
 
     goto :goto_8e
 
-    .line 759
+    .line 813
     :pswitch_bc
     const-string v0, "\u25c9"
 
     goto :goto_8e
 
-    .line 760
+    .line 814
     :pswitch_bf
     const-string v0, "+"
 
     goto :goto_8e
 
-    .line 761
+    .line 815
     :pswitch_c2
     const-string v0, "\u25ba"
 
     goto :goto_8e
 
-    .line 762
+    .line 816
     :pswitch_c5
     const-string v0, "\u25a3"
 
     goto :goto_8e
 
-    .line 763
+    .line 817
     :pswitch_c8
     const-string v0, "\u271a"
 
     goto :goto_8e
 
-    .line 764
+    .line 818
     :pswitch_cb
     const-string v0, "\u25c8"
 
     goto :goto_8e
 
-    .line 765
+    .line 819
     :pswitch_ce
     const-string v0, "\u00bb"
 
     goto :goto_8e
 
-    .line 766
+    .line 820
     :pswitch_d1
     const-string v0, "\u21ba"
 
     goto :goto_8e
 
-    .line 767
+    .line 821
     :pswitch_d4
     const-string v0, "\u25ce"
 
     goto :goto_8e
 
-    .line 756
+    .line 810
     nop
 
     :pswitch_data_d8
@@ -11296,7 +12242,7 @@
     .registers 27
 
     .prologue
-    .line 692
+    .line 746
     sub-float v1, p5, p6
 
     const/high16 v2, 0x40000000    # 2.0f
@@ -11327,7 +12273,7 @@
 
     invoke-virtual/range {v1 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->statIcon(Landroid/graphics/Canvas;FFFII)V
 
-    .line 693
+    .line 747
     add-float v1, p2, p6
 
     const/high16 v2, 0x41000000    # 8.0f
@@ -11338,7 +12284,7 @@
 
     add-float v4, v1, v2
 
-    .line 694
+    .line 748
     const/high16 v1, 0x41600000    # 14.0f
 
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -11359,7 +12305,7 @@
 
     invoke-virtual/range {v1 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 695
+    .line 749
     const/high16 v1, 0x41c80000    # 25.0f
 
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dp:F
@@ -11380,14 +12326,14 @@
 
     invoke-virtual/range {v1 .. v7}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 696
+    .line 750
     invoke-virtual/range {p10 .. p10}, Ljava/lang/String;->length()I
 
     move-result v1
 
     if-lez v1, :cond_74
 
-    .line 697
+    .line 751
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     const/high16 v2, 0x41300000    # 11.0f
@@ -11398,7 +12344,7 @@
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 698
+    .line 752
     add-float v1, p2, p4
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
@@ -11431,16 +12377,16 @@
 
     invoke-virtual/range {v5 .. v11}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->text(Landroid/graphics/Canvas;Ljava/lang/String;FFII)V
 
-    .line 700
+    .line 754
     :cond_74
     if-gez p13, :cond_77
 
-    .line 710
+    .line 764
     :cond_76
     :goto_76
     return-void
 
-    .line 701
+    .line 755
     :cond_77
     add-float v1, p3, p5
 
@@ -11456,14 +12402,14 @@
 
     sub-float v2, v1, v4
 
-    .line 702
+    .line 756
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v3, -0xe4d5c4
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 703
+    .line 757
     add-float v6, p2, p4
 
     const/high16 v1, 0x40000000    # 2.0f
@@ -11480,7 +12426,7 @@
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 704
+    .line 758
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     if-eqz p14, :cond_e5
@@ -11490,7 +12436,7 @@
     :goto_a2
     invoke-virtual {v3, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 705
+    .line 759
     move/from16 v0, p13
 
     int-to-float v1, v0
@@ -11517,17 +12463,17 @@
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 706
+    .line 760
     if-nez p14, :cond_76
 
-    .line 707
+    .line 761
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->p:Landroid/graphics/Paint;
 
     const v3, -0x830074
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 708
+    .line 762
     move/from16 v0, p13
 
     int-to-float v1, v0
@@ -11570,7 +12516,7 @@
 
     goto :goto_76
 
-    .line 704
+    .line 758
     :cond_e5
     const v1, -0x952f01
 
@@ -11581,7 +12527,7 @@
     .registers 3
 
     .prologue
-    .line 136
+    .line 144
     :try_start_0
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->getResources()Landroid/content/res/Resources;
 
@@ -11599,15 +12545,15 @@
 
     move-result-object v0
 
-    .line 138
+    .line 146
     :goto_e
     return-object v0
 
-    .line 137
+    .line 145
     :catch_f
     move-exception v0
 
-    .line 138
+    .line 146
     const/4 v0, 0x0
 
     goto :goto_e
@@ -11617,7 +12563,7 @@
     .registers 10
 
     .prologue
-    .line 916
+    .line 970
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     int-to-float v1, p5
@@ -11628,17 +12574,17 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 917
+    .line 971
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {v0, p6}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 918
+    .line 972
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->tp:Landroid/text/TextPaint;
 
     invoke-virtual {p1, p2, p3, p4, v0}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 919
+    .line 973
     return-void
 .end method
 
@@ -11650,7 +12596,7 @@
 
     const/4 v2, 0x1
 
-    .line 777
+    .line 831
     if-ne p2, v2, :cond_19
 
     sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
@@ -11673,11 +12619,11 @@
 
     move-result-object v0
 
-    .line 781
+    .line 835
     :goto_18
     return-object v0
 
-    .line 778
+    .line 832
     :cond_19
     const/4 v0, 0x2
 
@@ -11713,7 +12659,7 @@
 
     goto :goto_18
 
-    .line 779
+    .line 833
     :cond_3a
     const/high16 v0, 0x42c80000    # 100.0f
 
@@ -11739,7 +12685,7 @@
 
     goto :goto_18
 
-    .line 780
+    .line 834
     :cond_51
     invoke-static {p1}, Ljava/lang/Math;->round(F)I
 
@@ -11747,7 +12693,7 @@
 
     int-to-long v0, v0
 
-    .line 781
+    .line 835
     const-wide/32 v2, 0xf4240
 
     cmp-long v2, v0, v2

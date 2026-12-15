@@ -13,6 +13,8 @@ import java.util.zip.*;
  */
 public class V60U {
     static int bad = 0;
+    static boolean isSorted(String[] a) { for (int i = 1; i < a.length; i++) if (a[i - 1].compareTo(a[i]) >= 0) return false; return a.length > 0; }
+    static boolean rows6(String[][] t) { for (String[] r : t) if (r.length != 6) return false; return true; }
     static void is(String n, boolean ok) { if (!ok) bad++; System.out.println((ok ? "ok V60U " : "FAIL V60U ") + n); }
 
     static File zip(File f, String[][] entries) throws IOException {
@@ -225,10 +227,25 @@ public class V60U {
         java.util.Set<String> base = new java.util.HashSet<String>(Arrays.asList("hornet", "hornet_glow_l"));
         java.util.Set<String> withPack = new java.util.HashSet<String>(base);
         withPack.addAll(Arrays.asList("hornet_stage5", "hornet_stage5_glow_l"));
-        is("police art from the base hull without the stages pack", "pol_hornet_g43_s1.png".equals(ModArt.genFile("pol_hornet", base)));
-        is("police art from the stage-5 hull with the stages pack", "pol_hornet_g43_s5.png".equals(ModArt.genFile("pol_hornet", withPack)));
-        is("police glow follows the same source", "pol_hornet_glow_l_g43_s5.png".equals(ModArt.genFile("pol_hornet_glow_l", withPack)));
-        is("unknown listing gives the base-hull name", "pol_hornet_g43_s1.png".equals(ModArt.genFile("pol_hornet", null)));
+        final Map<String, byte[]> bytes = new HashMap<String, byte[]>();
+        for (String n : withPack) bytes.put(n, n.getBytes("UTF-8"));
+        ModArt.Source files = new ModArt.Source() {
+            public InputStream read(String n) { return new ByteArrayInputStream(bytes.get(n)); }
+        };
+        String old = ModArt.genFile("pol_hornet", withPack, files);
+        String glow = ModArt.genFile("pol_hornet_glow_l", withPack, files);
+        is("police hull and glow use the selected source", old != null && glow != null
+                && !old.equals(ModArt.genFile("pol_hornet", base, files))
+                && "hornet_stage5_glow_l".equals(ModPoliceGen.sourceOf("pol_hornet_glow_l", withPack)));
+        is("unknown listing bypasses cache", ModArt.genFile("pol_hornet", null, files) == null);
+        File cached = new File(tmp, old);
+        cached.createNewFile();
+        bytes.put("hornet_stage5", "replacement".getBytes("UTF-8"));
+        String fresh = ModArt.genFile("pol_hornet", withPack, files);
+        is("replacing s5 misses the retained disk cache", cached.isFile() && !new File(tmp, fresh).exists()
+                && fresh.equals(ModArt.genFile("pol_hornet", withPack, files)));
+        bytes.put("hornet_stage5_glow_l", new byte[] {1, 2});
+        is("replacing a mask invalidates its own entry", !glow.equals(ModArt.genFile("pol_hornet_glow_l", withPack, files)));
         String[] apkArt = new File("../modart").list();
         int stageInApk = 0;
         if (apkArt != null) for (String n : apkArt) if (n.matches(".*_stage[0-9].*")) stageInApk++;
@@ -236,8 +253,90 @@ public class V60U {
         String[] packArt = new File("../packart_stages/modart").list();
         is("stages pack folder holds the stage art", packArt != null && packArt.length > 100);
 
+        forms(packArt);
+        // review p3-lore: refit-bay stage history table
+        is("lore: sorted for binary search", isSorted(ModStageLore.ART));
+        is("lore: one EN and one ES row per hull, six forms each", ModStageLore.EN.length == ModStageLore.ART.length && ModStageLore.ES.length == ModStageLore.ART.length && rows6(ModStageLore.EN) && rows6(ModStageLore.ES));
+        is("lore: albatros form 0 EN", ModStageLore.line("albatros", 0, false).startsWith("A forked prow"));
+        is("lore: albatros form 0 ES", ModStageLore.line("albatros", 0, true).startsWith("Una proa"));
+        is("lore: Resolute blank forms give no line", ModStageLore.line("secret_spartan", 2, false).length() == 0 && ModStageLore.line("secret_spartan", 5, false).length() > 0);
+        is("lore: unknown hull / bad form give no line", ModStageLore.line("no_such", 1, false).length() == 0 && ModStageLore.line("albatros", 6, false).length() == 0 && ModStageLore.line(null, 0, true).length() == 0);
+        is("lore: has", ModStageLore.has("albatros") && !ModStageLore.has("no_such") && !ModStageLore.has(null));
         System.out.println(bad == 0 ? "V60U VALUES-OK" : "V60U FAILED " + bad);
         if (bad != 0) System.exit(1);
+    }
+
+    // Each listing represents a separate process launch. Seed only the Android texture availability cache.
+    static Map cache(String key) throws Exception {
+        java.lang.reflect.Field f = ModV35.class.getDeclaredField(key);
+        f.setAccessible(true);
+        return (Map) f.get(null);
+    }
+
+    @SuppressWarnings("unchecked")
+    static void forms(String[] names) throws Exception {
+        String[] hulls = {"crimson_throne", "comet", "raptor", "albatros", "monolith"};
+        String[] full = {"011145", "011115", "011335", "012344", "012345"};
+        java.lang.reflect.Method masks = ModLive.class.getDeclaredMethod("names", String.class);
+        masks.setAccessible(true);
+        java.lang.reflect.Field listing = ModArt.class.getDeclaredField("assetNames");
+        listing.setAccessible(true);
+        Set<String> all = new HashSet<String>();
+        for (String n : names) all.add(n.substring(0, n.lastIndexOf('.')));
+        Map<String, Boolean> art = cache("ART");
+        for (int subset = 0; subset < 32; ++subset) {
+            art.clear();
+            cache("FORMS").clear();
+            cache("RESOLVED").clear();
+            Set<String> installed = new HashSet<String>();
+            for (String name : all) {
+                int i = name.indexOf("_stage");
+                if (i >= 0 && (subset & (1 << (name.charAt(i + 6) - '1'))) != 0) installed.add(name);
+            }
+            listing.set(null, installed);
+            for (String base : new String[] {"crimson_throne","comet","raptor","albatros","monolith","mantis","hornet","verdant"}) {
+                art.put("enemy_" + base, false);
+                for (int i = 1; i <= 5; i++) {
+                    String key = base + "_stage" + i;
+                    art.put("enemy_" + key, false);
+                    for (String suffix : new String[] {"","_hull","_dhull","_wingL","_wingR","_wFL","_wFR","_wRL","_wRR","_d2","_d3"})
+                        art.put(key + suffix, installed.contains(key + suffix));
+                }
+            }
+            for (int h = 0; h < hulls.length; h++) {
+                String base = hulls[h], row = "";
+                ModShips.Hull hull = new ModShips.Hull(base,base,0,0,"",base,1,1,1,null,"","");
+                int expected = 0;
+                for (int s = 0; s <= 5; ++s) {
+                    if (installed.contains(base + "_stage" + s)) expected = s;
+                    String key = expected == 0 ? base : base + "_stage" + expected;
+                    String flight = ModV35.flightArt(base, s);
+                    String sprite = expected == 0 ? null : key.equals("monolith_stage4") ? key + "_hull" : key;
+                    int next = 0;
+                    for (int i = s + 1; i <= 5; ++i) if (installed.contains(base + "_stage" + i)) { next = i; break; }
+                    if (!key.equals(ModV35.stageArt(hull, s)) || !Objects.equals(sprite, flight)
+                            || !Objects.equals(expected == 0 ? null : key, ModV35.enemyArt(base, s))
+                            || ModV35.form(base, s) != expected || ModV35.nextForm(base, s) != next
+                            || ModV35.stage(2 * s) != s)
+                        throw new AssertionError("form " + base + " subset=" + subset + " stage=" + s + " " + flight);
+                    if (flight != null && !((String[]) masks.invoke(null, flight))[0].equals(sprite + "_glow_l"))
+                        throw new AssertionError("mask " + flight);
+                    if (h == 0 && ModParts.parts(flight == null ? base : flight) != ModParts.parts(key))
+                        throw new AssertionError("moving parts " + key);
+                    row += expected;
+                }
+                if (subset == 0 || subset == 15 || subset == 31) System.out.println("forms " + subset + " " + base + " " + row);
+                if (subset == 31 && !row.equals(full[h])) throw new AssertionError(base + " " + row);
+            }
+        }
+        is("split ships", "mantis_stage5_dhull".equals(ModV35.flightArt("mantis", 5))
+                && "hornet_stage5_hull".equals(ModV35.flightArt("hornet", 5))
+                && "verdant_stage5_hull".equals(ModV35.flightArt("verdant", 5)));
+        art.put("enemy_raptor_stage3", true);
+        cache("RESOLVED").clear();
+        is("enemy overrides persist over gaps", "enemy_raptor_stage3".equals(ModV35.enemyArt("raptor", 4))
+                && "raptor_stage5".equals(ModV35.enemyArt("raptor", 5)));
+        is("all 32 subsets x 5 hulls x 6 stages", true);
     }
 
     static String big(char c) { char[] x = new char[200000]; Random r = new Random(c); for (int i = 0; i < x.length; i++) x[i] = (char) ('a' + r.nextInt(26)); return new String(x); }

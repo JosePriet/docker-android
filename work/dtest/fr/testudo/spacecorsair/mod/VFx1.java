@@ -27,6 +27,26 @@ public class VFx1 {
         at[0] = now - 50;
         is("light hit dents less", ModShield.dent(90, now, ang, at, ks) > near);
 
+        fr.testudo.spacecorsair.business.ennemis.Albatros ship = new fr.testudo.spacecorsair.business.ennemis.Albatros();
+        ModV34.bigShield.put(ship, new ModV34.Sh());
+        ModShipFx.Shell shell = ModShipFx.shell(ship, true);
+        shell.update(1, 10, 999900);
+        shell.hitAt = 999950;
+        shell.hitDeg = 45;
+        shell.update(0, 10, 999980);
+        is("live ripple and break cross old wrap", shell.ripple(1000050) && shell.breaking(1000050) && shell.breakDeg == 45);
+        is("ripple expires on boundary", !shell.ripple(shell.hitAt + ModShipFx.RIPPLE_MS));
+        is("break expires on boundary", !shell.breaking(shell.breakAt + ModShipFx.BREAK_MS + 200));
+        is("old timestamps never replay after one full wrap", !shell.ripple(shell.hitAt + 1000100) && !shell.breaking(shell.breakAt + 1000100));
+        is("long idle beyond int range", !shell.ripple(5001000050L) && !shell.breaking(5001000050L));
+        ModV34.bigShield.remove(ship);
+        is("no effects after despawn", ModShipFx.shell(ship, false) == null);
+        ModV34.bigShield.put(ship, new ModV34.Sh());
+        ModShipFx.Shell fresh = ModShipFx.shell(ship, true);
+        fresh.update(0, 90, 1000050);
+        is("pooled hull with new shield inherits neither cue", fresh != shell && !fresh.ripple(1000050) && !fresh.breaking(1000050));
+        ModV34.bigShield.remove(ship);
+
         // 2 engine: learn the cap, pop once per sector, never on a plain boost below the cap
         ModShipFx.resetEngine();
         for (int i = 0; i < 30; i++) ModShipFx.speedStep(10, false, 100);
@@ -73,6 +93,7 @@ public class VFx1 {
         is("emergency light only under 25%", ModShipFx.emergency(0.3f, 0, 0) == null && ModShipFx.emergency(0.2f, 0, 0) != null);
 
         System.out.println(bad == 0 ? "VFX1 VALUES-OK" : "VFX1 FAILED " + bad);
+        if (bad != 0) throw new AssertionError(bad);
         if (bad != 0) System.exit(1);
     }
 }

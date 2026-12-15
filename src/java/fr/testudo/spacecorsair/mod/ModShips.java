@@ -47,14 +47,20 @@ public class ModShips {
         }
 
         /** Skill text in the current language; the Leviathan's is built from the code's numbers (audit B11). */
-        String skillText() {
-            String s = "hullLeviathan".equals(id) ? ModTitan.leviathanSkill(this) : ModLang.re(skill);
+        /** The automatic faction / hull abilities ("<br>"-led lines; "" = none). Also what ModTeach names in flight. */
+        String passiveText() {
+            String s = "";
             if ("reaver".equals(factionKey(this))) s = s + "<br>" + ModReaver.skillText();   // owner 2026-12-03: the passive in the hull info
             String dt = ModDrones.skillText(art);   // v65: Mantis feathers / Verdant wings
             if (dt != null) s = s + "<br>" + dt;
             if ("helion".equals(factionKey(this))) s = s + "<br>" + ModHelion.skillText(cls > DESTROYER);   // v66 Helion veil / cloak
             if ("kretari".equals(factionKey(this))) s = s + "<br>" + ModDimension.skillText();   // v67: dimension shift in the hull info
             if (ModIronclad.FACTION.equals(factionKey(this)) && (ModIronclad.foundryOk || !"foundry".equals(art))) s = s + "<br>" + ModIronclad.skillText();   // v68 Ironclad armour
+            return s;
+        }
+
+        String skillText() {
+            String s = ("hullLeviathan".equals(id) ? ModTitan.leviathanSkill(this) : ModLang.re(skill)) + passiveText();
             int k = ModSkill.skillOfClass(cls);   // v59 item 6: the class's active skill
             return k < 0 ? s : s + "<br>" + ModSkill.text(k);
         }
@@ -802,6 +808,7 @@ public class ModShips {
             ps.addLife(ps.maxLife * rep * j / 1000.0f);
         }
         if (h.dev) ModDev.tick(ps, j);
+        ModTeach.tick(h, j);   // review p2-teach: name the hull's automatic abilities once
         // v17: the doomsday is manual and EVE-style (ModTitan.tick)
     }
 

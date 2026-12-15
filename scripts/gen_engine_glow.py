@@ -18,7 +18,9 @@ SPR = {
 }
 # art -> (output dir, [(sprite, core x, core y, scale)])
 JOBS = {
-    'hornet_stage4': ('work/packart_stages/modart', [('blue_round', 461, 885, 0.34), ('blue_round', 564, 885, 0.34)]),
+    # review p3-art (2026-12-15): the round plumes broke the Spartan flat-slot style and ran off the canvas; s4 now glows
+    # from its own two stern slot lights (OWN below), like s3 / s5
+    'hornet_stage4': ('work/packart_stages/modart', 'own'),
     'ironclad_frigate_1': ('work/modart', [('amber_slit', 512, 858, 0.26)]),
     'ironclad_capital_1': ('work/modart', [('amber_slit', 406, 872, 0.17), ('amber_slit', 511, 891, 0.15),
                                            ('amber_slit', 621, 872, 0.17)]),
@@ -40,9 +42,33 @@ def sprite(name, sheet):
     return Image.fromarray(out, 'RGBA'), (int(cx * S) - box[0], int(cy * S) - box[1])
 
 
+# OWN: (stern box l, t, r, b) where the hull's own emissive blue slot pixels are lifted into the mask, plus a soft halo
+OWN = {'hornet_stage4': (400, 820, 624, 960)}
+
+
+def own_slots(art, d):
+    from PIL import ImageFilter
+    h = np.array(Image.open(f'{d}/{art}.webp').convert('RGBA')).astype(np.float32)
+    l, t, r, b = OWN[art]
+    m = np.zeros(h.shape[:2], bool)
+    sub = h[t:b, l:r]
+    m[t:b, l:r] = (sub[..., 2] > 170) & (sub[..., 2] > sub[..., 0] + 70) & (sub[..., 3] > 200)
+    core = np.where(m[..., None], h[..., :3], 0).astype(np.uint8)
+    halo = np.array(Image.fromarray(core).filter(ImageFilter.GaussianBlur(7))).astype(np.float32) * 2.2
+    rgb = np.clip(np.maximum(core.astype(np.float32), halo), 0, 255)
+    al = np.clip(rgb.max(axis=2, keepdims=True) * 1.4, 0, 255)
+    rgb[al[..., 0] < 12] = 0
+    al[al < 12] = 0
+    Image.fromarray(np.dstack([rgb, al]).astype(np.uint8), 'RGBA').save(f'{d}/{art}_glow_e.webp', lossless=True)
+    print(art, d, 'own slots', int(m.sum()), 'px')
+
+
 def main():
     sheet = np.array(Image.open(SHEET).convert('RGB'))
     for art, (d, parts) in JOBS.items():
+        if parts == 'own':
+            own_slots(art, d)
+            continue
         canvas = np.zeros((1024, 1024, 4), np.float32)  # premultiplied accumulate (additive)
         for name, x, y, sc in parts:
             im, (ax, ay) = sprite(name, sheet)
@@ -57,7 +83,8 @@ def main():
             canvas[y0:y1, x0:x1, 3:4] += t[..., 3:4]
         al = np.clip(canvas[..., 3:4], 0, 255)
         rgb = np.clip(canvas[..., :3] / np.maximum(al / 255.0, 1e-3), 0, 255)
-        rgb[al[..., 0] < 1] = 0
+        rgb[al[..., 0] < 12] = 0   # review p3-art: no colour left under near-zero alpha (old masks hid green / red slabs there)
+        al[al < 12] = 0
         Image.fromarray(np.dstack([rgb, al]).astype(np.uint8), 'RGBA').save(f'{d}/{art}_glow_e.webp', lossless=True)
         print(art, d)
 
