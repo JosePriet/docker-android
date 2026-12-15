@@ -214,10 +214,7 @@ final class ModWreckData {
                 new Piece(f(0.31250f, 0.00000f, 0.68457f, 0.86133f), f(0.00000f, 0.00000f, 0.37207f, 0.86133f), m("00002ffc7ffe7ffe0f3c3e3c7c7e7dfe7ffe7ffe3ffe2ffc3ff81ff808180000")),
                 new Piece(f(0.34766f, 0.81738f, 0.64062f, 0.99609f), f(0.37402f, 0.00000f, 0.66699f, 0.17871f), m("00001ff83ffc3ffc7ffe7ffe7ffe7ffe7ffe7ffe7e7e7c1a7020300020000000"))},
             new Piece[] {
-                new Piece(f(0.33496f, 0.00391f, 0.65039f, 0.28418f), f(0.39355f, 0.29297f, 0.70898f, 0.57324f), m("00000e007fbe7ffe3ffe3ffc3ffc7ffc7ffc37dc339831181c38183008200000")),
-                new Piece(f(0.29785f, 0.26270f, 0.68945f, 0.56641f), f(0.00000f, 0.00000f, 0.39160f, 0.30371f), m("00001e003fc07ffe7ffe7ffe7fce7fc63fec3ffe7ffe7ffe7ffe33fc00fc0000")),
-                new Piece(f(0.29395f, 0.53613f, 0.68164f, 0.82715f), f(0.39355f, 0.00000f, 0.78125f, 0.29102f), m("0000000823fc3df879fe79fe7bfc7ffc7ffe7ff83ff83ff833fc21fc00fc0000")),
-                new Piece(f(0.34863f, 0.79199f, 0.64062f, 0.99121f), f(0.00000f, 0.30566f, 0.29199f, 0.50488f), m("00001ff83ffc7ffe7ffe7ffe7ffe3ffe3ffe1ffa1ffa7ff27cf4780838000000"))},
+                new Piece(f(0.29102f, 0.00098f, 0.71973f, 0.99023f), f(0.00000f, 0.00000f, 0.42871f, 0.98926f), m("02900ff80ff80ffc1ffe0ffc0ffc1e1c1e1e7f7e1ffe1ffc0ffc07fc0cd80000"))},
             new Piece[] {
                 new Piece(f(0.35449f, 0.00195f, 0.64453f, 0.33691f), f(0.50586f, 0.00000f, 0.79590f, 0.33496f), m("000000c003c04ff07ff07ffe7ffe7ffa7ff83ffc3bdc311c1808180000200000")),
                 new Piece(f(0.29980f, 0.27637f, 0.43945f, 0.58887f), f(0.79785f, 0.00000f, 0.93750f, 0.31250f), m("0000010007c007f807f80ffc0ffc0bfe07fc17f81ff07ff07ff81ff000f00000")),
