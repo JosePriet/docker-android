@@ -606,11 +606,13 @@ public final class ModWreck extends Element {
         return "wreck_" + art + "_v" + (vi + 1);
     }
 
-    /**
-     * The hull's hand-drawn wreck (ModWreckData, scripts/wreck_pack.py): the variant picked from the killing family
-     * (ModScars.variantFor; Low quality: always the second one, or the only one), every piece placed where it sat on the
-     * hull canvas. Battleship+ sheets also throw their own debris chunks. Null when the hull has no variant art.
-     */
+    /** Low quality shows one fixed variant per hull (v2). Review p3-art: the Crimson Throne's v2 is three straight
+     *  slabs (against the owner's wreck rule), so Low shows its v1 instead; Medium / High still rotate all three. */
+    static int lowVariant(String art, int count) {
+        if (count <= 1) return 0;
+        return "crimson_throne".equals(art) ? 0 : 1;
+    }
+
     /** Refit stages share their base hull's wrecks: "monolith_stage4" -> "monolith"; police copies their source's ("pol_cap_varn" -> "cap_varn"). */
     static String wreckArt(String art) {
         if (art == null) return null;
@@ -620,6 +622,11 @@ public final class ModWreck extends Element {
         return i > 0 ? art.substring(0, i) : art;
     }
 
+    /**
+     * The hull's hand-drawn wreck (ModWreckData, scripts/wreck_pack.py): the variant picked from the killing family
+     * (ModScars.variantFor; Low quality: lowVariant), every piece placed where it sat on the
+     * hull canvas. Battleship+ sheets also throw their own debris chunks. Null when the hull has no variant art.
+     */
     static ModWreck[] breakUpVariant(Element e, Drawable d, String art, int fam, boolean visualOnly, long lifeMs) {
         art = wreckArt(art);
         ModWreckData.Hull hull = art == null ? null : ModWreckData.HULLS.get(art);
@@ -629,7 +636,7 @@ public final class ModWreck extends Element {
         else if (d.dimensions != null) { W = d.dimensions.x; H = d.dimensions.y; }
         else return null;
         int count = hull.variants.length;
-        int vi = ModVfx.quality() == ModVfx.LOW ? Math.min(1, count - 1) : ModScars.variantFor(fam, count);
+        int vi = ModVfx.quality() == ModVfx.LOW ? lowVariant(art, count) : ModScars.variantFor(fam, count);
         ModWreckData.Piece[] ps = hull.variants[vi];
         if (ps.length == 0) return null;
         String tex = variantTex(art, vi);
@@ -683,7 +690,7 @@ public final class ModWreck extends Element {
         if (hull == null || hull.variants.length == 0) return;
         int fam = ModScars.killFamily(e);
         int last = hull.variants.length - 1;
-        int vi = quality == ModVfx.LOW ? Math.min(1, last)   // Low always breaks into the same variant (breakUpVariant)
+        int vi = quality == ModVfx.LOW ? lowVariant(art, hull.variants.length)   // Low always breaks into the same variant (breakUpVariant)
             : fam == ModScars.RAIL || fam == ModScars.LASER || fam == ModScars.LANCE ? 0
             : fam == ModScars.MISSILE || fam == ModScars.ARTY ? last : Math.min(1, last);
         ModArt.ready(variantTex(art, vi));
