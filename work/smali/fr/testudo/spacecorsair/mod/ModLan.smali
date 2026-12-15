@@ -1397,8 +1397,8 @@
     return-wide v0
 .end method
 
-.method static synthetic access$1000(I[B)V
-    .registers 2
+.method static synthetic access$1000(I[BJ)V
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -1407,7 +1407,7 @@
 
     .prologue
     .line 89
-    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModLan;->receive(I[B)V
+    invoke-static {p0, p1, p2, p3}, Lfr/testudo/spacecorsair/mod/ModLan;->receive(I[BJ)V
 
     return-void
 .end method
@@ -3620,7 +3620,7 @@
     .catchall {:try_start_51 .. :try_end_5a} :catchall_dc
 
     .line 708
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->resetTables()V
+    invoke-static {p1, p2}, Lfr/testudo/spacecorsair/mod/ModLan;->resetTables(J)V
 
     .line 709
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModLan;->connected:Z
@@ -20989,7 +20989,24 @@
 .end method
 
 .method private static receive(I[B)V
-    .registers 14
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .prologue
+    .line 1387
+    sget-wide v0, Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
+
+    invoke-static {p0, p1, v0, v1}, Lfr/testudo/spacecorsair/mod/ModLan;->receive(I[BJ)V
+
+    return-void
+.end method
+
+.method private static receive(I[BJ)V
+    .registers 16
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/io/IOException;
@@ -22817,7 +22834,7 @@
 
     if-ne v3, v0, :cond_5f0
 
-    invoke-static {v0, v4, v1}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanIn(ZZI)V
+    invoke-static {p2, p3, v0, v4, v1}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanIn(JZZI)V
 
     goto/16 :goto_16
 
@@ -22831,7 +22848,7 @@
 
     if-ltz v2, :cond_16
 
-    invoke-static {v1, v1, v2}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanIn(ZZI)V
+    invoke-static {p2, p3, v1, v1, v2}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanIn(JZZI)V
 
     goto/16 :goto_16
 
@@ -23730,8 +23747,8 @@
     return-void
 .end method
 
-.method private static resetTables()V
-    .registers 6
+.method private static resetTables(J)V
+    .registers 8
 
     .prologue
     const/4 v5, 0x0
@@ -23860,7 +23877,7 @@
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModDrones;->lanReset()V
 
     .line 1015
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanReset()V
+    invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanReset(J)V
 
     .line 1016
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModLan;->capAt:J
@@ -28118,7 +28135,7 @@
 
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModLan;->pvpRoom:Z
 
-    if-eqz v0, :cond_c7
+    if-eqz v0, :cond_cc
 
     :cond_1a
     move v0, v2
@@ -28198,6 +28215,10 @@
     .line 883
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModLan;->connected:Z
 
+    const-wide/16 v6, -0x1
+
+    invoke-static {v6, v7}, Lfr/testudo/spacecorsair/mod/ModDimension;->lanReset(J)V
+
     .line 884
     sput v1, Lfr/testudo/spacecorsair/mod/ModLan;->role:I
 
@@ -28210,7 +28231,7 @@
     sput-object v5, Lfr/testudo/spacecorsair/mod/ModLan;->status:Ljava/lang/String;
 
     .line 887
-    if-eqz v0, :cond_75
+    if-eqz v0, :cond_7a
 
     .line 888
     new-instance v5, Ljava/lang/Thread;
@@ -28227,35 +28248,35 @@
     invoke-virtual {v5}, Ljava/lang/Thread;->start()V
 
     .line 904
-    :cond_75
-    :try_start_75
+    :cond_7a
+    :try_start_7a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLan;->server:Ljava/net/ServerSocket;
 
-    if-eqz v0, :cond_7e
+    if-eqz v0, :cond_83
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLan;->server:Ljava/net/ServerSocket;
 
     invoke-virtual {v0}, Ljava/net/ServerSocket;->close()V
-    :try_end_7e
-    .catch Ljava/lang/Throwable; {:try_start_75 .. :try_end_7e} :catch_cf
+    :try_end_83
+    .catch Ljava/lang/Throwable; {:try_start_7a .. :try_end_83} :catch_d4
 
     .line 905
-    :cond_7e
-    :goto_7e
-    :try_start_7e
+    :cond_83
+    :goto_83
+    :try_start_83
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLan;->beacon:Ljava/net/DatagramSocket;
 
-    if-eqz v0, :cond_87
+    if-eqz v0, :cond_8c
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLan;->beacon:Ljava/net/DatagramSocket;
 
     invoke-virtual {v0}, Ljava/net/DatagramSocket;->close()V
-    :try_end_87
-    .catch Ljava/lang/Throwable; {:try_start_7e .. :try_end_87} :catch_cd
+    :try_end_8c
+    .catch Ljava/lang/Throwable; {:try_start_83 .. :try_end_8c} :catch_d2
 
     .line 906
-    :cond_87
-    :goto_87
+    :cond_8c
+    :goto_8c
     sput-object v8, Lfr/testudo/spacecorsair/mod/ModLan;->sock:Ljava/net/Socket;
 
     .line 907
@@ -28266,7 +28287,7 @@
 
     monitor-enter v3
 
-    :try_start_8e
+    :try_start_93
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLan;->reliable:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
@@ -28280,8 +28301,8 @@
     invoke-virtual {v0}, Ljava/lang/Object;->notifyAll()V
 
     monitor-exit v3
-    :try_end_9c
-    .catchall {:try_start_8e .. :try_end_9c} :catchall_ca
+    :try_end_a1
+    .catchall {:try_start_93 .. :try_end_a1} :catchall_cf
 
     .line 909
     sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModLan;->dropProxy:Z
@@ -28342,34 +28363,34 @@
     .line 923
     return-void
 
-    :cond_c7
+    :cond_cc
     move v0, v1
 
     .line 874
     goto/16 :goto_1b
 
     .line 908
-    :catchall_ca
+    :catchall_cf
     move-exception v0
 
-    :try_start_cb
+    :try_start_d0
     monitor-exit v3
-    :try_end_cc
-    .catchall {:try_start_cb .. :try_end_cc} :catchall_ca
+    :try_end_d1
+    .catchall {:try_start_d0 .. :try_end_d1} :catchall_cf
 
     throw v0
 
     .line 905
-    :catch_cd
+    :catch_d2
     move-exception v0
 
-    goto :goto_87
+    goto :goto_8c
 
     .line 904
-    :catch_cf
+    :catch_d4
     move-exception v0
 
-    goto :goto_7e
+    goto :goto_83
 .end method
 
 .method private static testSwitch(J)V
