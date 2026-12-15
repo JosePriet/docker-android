@@ -129,6 +129,7 @@ public final class ModPoliceTitan {
             chargeMs = 0;
             try { g.attackPlayerIfItNotTheCaseAlready(); } catch (Throwable t) { /* re-armed every frame */ }
             if (!asCcef) {   // CCEF: ModCcef plays the landing and its own notice
+                ModFx.arrival(g.position, ModCapitals.SIZE * 1.4f, POLICE_R, POLICE_G, POLICE_B);
                 ModSound.play("flagship_horn", 1.0f, 0.85f, 3000);
                 ModSound.play("warp_in", 0.9f, 0.7f, 1000);
                 ModQol.post(ModLang.trf("%s has arrived. It will not stop until you are destroyed.", name));

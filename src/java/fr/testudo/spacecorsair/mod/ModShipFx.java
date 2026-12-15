@@ -38,16 +38,31 @@ public final class ModShipFx {
     static final long BREAK_MS = 650;
     static final long RIPPLE_MS = 520;
     static final int RIM_N = 12;
-    // per element: 0 last fraction, 1 hit world deg, 2 hit time (ms low bits), 3 break time, 4 break deg, 5 hit strength
-    private static final Map<Element, float[]> SH = Collections.synchronizedMap(new WeakHashMap<Element, float[]>());
+    // A pooled ship gets a new Sh on every spawn. Never carry a prior shell's hit, direction or break over.
+    private static final Map<ModV34.Sh, Shell> SH = Collections.synchronizedMap(new WeakHashMap<ModV34.Sh, Shell>());
 
-    private static float stamp(long now) {
-        return (float) (now % 1000000L);
+    static final class Shell {
+        float frac, hitDeg, breakDeg, strength;
+        long hitAt = Long.MIN_VALUE / 4, breakAt = Long.MIN_VALUE / 4;
+
+        boolean ripple(long now) { return now >= hitAt && now - hitAt < RIPPLE_MS; }
+        boolean breaking(long now) { return now >= breakAt && now - breakAt < BREAK_MS + 200; }
+
+        void update(float charge, float spin, long now) {
+            if (frac > 0 && charge <= 0) {
+                breakAt = now;
+                breakDeg = ripple(now) ? hitDeg : spin;
+            }
+            frac = charge;
+        }
     }
 
-    private static float age(float at, long now) {
-        float a = stamp(now) - at;
-        return a < 0 ? a + 1000000f : a;
+    static Shell shell(Element e, boolean create) {
+        ModV34.Sh shield = ModV34.bigShield.get(e);
+        if (shield == null) return null;
+        Shell s = SH.get(shield);
+        if (s == null && create) { s = new Shell(); SH.put(shield, s); }
+        return s;
     }
 
     /** Break time of a rim point (ms after the collapse): 0 at the impact point, BREAK_MS at the opposite point. */
@@ -58,47 +73,41 @@ public final class ModShipFx {
     /** ModLive.hit for a non-player target: remembers where a big NPC shield was hit. */
     static void npcHit(Element t, Vector2 at, float dmg) {
         if (t == null || at == null || t.isPlayer) return;
-        float[] s = SH.get(t);
+        Shell s = shell(t, false);
         if (s == null) return;   // only shields that ModV34.shieldDraw has seen
-        s[1] = Element.normalizeSpin(((float) Math.toDegrees(t.position.getAngularWithInRad(at))) % 360.0f + 90.0f);
-        s[2] = stamp(System.currentTimeMillis());
-        s[5] = Math.min(1.0f, Math.max(0.25f, dmg / Math.max(1.0f, t.maxLife * 0.03f)));
+        s.hitDeg = Element.normalizeSpin(((float) Math.toDegrees(t.position.getAngularWithInRad(at))) % 360.0f + 90.0f);
+        s.hitAt = System.nanoTime() / 1000000L;
+        s.strength = Math.min(1.0f, Math.max(0.25f, dmg / Math.max(1.0f, t.maxLife * 0.03f)));
     }
 
     /** ModV34.shieldDraw, every frame for a big NPC shield (frac = charge left, 0 when down). */
     static void npcShield(Element e, float side, float frac) {
-        float[] s = SH.get(e);
-        if (s == null) { s = new float[]{frac, 0, -1, -1, 0, 0}; SH.put(e, s); }
-        long now = System.currentTimeMillis();
-        if (s[0] > 0 && frac <= 0) { s[3] = stamp(now); s[4] = s[2] >= 0 ? s[1] : e.spin; }
-        s[0] = frac;
+        Shell s = shell(e, true);
+        if (s == null) return;
+        long now = System.nanoTime() / 1000000L;
+        s.update(frac, e.spin, now);
         if (!on()) return;
         float rad = side * 1.15f * 0.5f;
         boolean was = ModFx.cosmetic;
         ModFx.cosmetic = true;
         try {
-            if (frac > 0 && s[2] >= 0) {
-                float a = age(s[2], now);
-                if (a < RIPPLE_MS) {
-                    float k = a / RIPPLE_MS;
-                    tv.set(0, -rad * 0.97f).applyRotatation(Math.toRadians(s[1])).add(e.position);
-                    ModFx.spr("shield_ripple", tv.x, tv.y, side * (0.3f + 0.18f * k), side * (0.3f + 0.18f * k), s[1],
-                        0.45f, 0.75f, 1.0f, (1 - k) * (1 - k) * (0.5f + 0.45f * s[5]), true);
-                }
+            if (frac > 0 && s.ripple(now)) {
+                float k = (now - s.hitAt) / (float) RIPPLE_MS;
+                tv.set(0, -rad * 0.97f).applyRotatation(Math.toRadians(s.hitDeg)).add(e.position);
+                ModFx.spr("shield_ripple", tv.x, tv.y, side * (0.3f + 0.18f * k), side * (0.3f + 0.18f * k), s.hitDeg,
+                    0.45f, 0.75f, 1.0f, (1 - k) * (1 - k) * (0.5f + 0.45f * s.strength), true);
             }
-            if (frac <= 0 && s[3] >= 0) {
-                float a = age(s[3], now);
-                if (a < BREAK_MS + 200) {
-                    for (int i = 0; i < RIM_N; i++) {
-                        float deg = s[4] + i * (360.0f / RIM_N);
-                        float bt = breakAt(deg, s[4]);
-                        float l = a - bt;
-                        if (l < -BREAK_MS) continue;
-                        float al = l < 0 ? 0.35f : l < 160 ? 0.9f * (1 - l / 160.0f) : 0;   // lit, flash as it breaks, gone
-                        if (al <= 0.01f) continue;
-                        tv.set(0, -rad).applyRotatation(Math.toRadians(deg)).add(e.position);
-                        ModFx.spr("shield_ripple", tv.x, tv.y, side * 0.3f, side * 0.3f, deg, 0.45f, 0.75f, 1.0f, al, true);
-                    }
+            if (frac <= 0 && s.breaking(now)) {
+                float a = now - s.breakAt;
+                for (int i = 0; i < RIM_N; i++) {
+                    float deg = s.breakDeg + i * (360.0f / RIM_N);
+                    float bt = breakAt(deg, s.breakDeg);
+                    float l = a - bt;
+                    if (l < -BREAK_MS) continue;
+                    float al = l < 0 ? 0.35f : l < 160 ? 0.9f * (1 - l / 160.0f) : 0;   // lit, flash as it breaks, gone
+                    if (al <= 0.01f) continue;
+                    tv.set(0, -rad).applyRotatation(Math.toRadians(deg)).add(e.position);
+                    ModFx.spr("shield_ripple", tv.x, tv.y, side * 0.3f, side * 0.3f, deg, 0.45f, 0.75f, 1.0f, al, true);
                 }
             }
         } catch (Throwable t) {
@@ -361,6 +370,15 @@ public final class ModShipFx {
     static final int MOUNTS = 4;
     // per shooter: MOUNTS x {lx, ly, heat, last shot (ms low bits)}
     private static final Map<Element, float[]> HEAT = Collections.synchronizedMap(new WeakHashMap<Element, float[]>());
+
+    private static float stamp(long now) {
+        return (float) (now % 1000000L);
+    }
+
+    private static float age(float at, long now) {
+        float a = stamp(now) - at;
+        return a < 0 ? a + 1000000f : a;
+    }
 
     /** Heat after a shot dt ms after the previous one on the same mount. Pure (tested). */
     static float heatAfter(float heat, float dt) {

@@ -2372,7 +2372,7 @@
 .end method
 
 .method static frame()V
-    .registers 2
+    .registers 4
 
     .prologue
     const/4 v1, 0x1
@@ -2382,7 +2382,7 @@
 
     if-eqz v0, :cond_6
 
-    .line 66
+    .line 67
     :goto_5
     return-void
 
@@ -2412,44 +2412,55 @@
 
     .line 58
     :try_start_1a
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    move-result-wide v0
+
+    const-wide/32 v2, 0xf4240
+
+    div-long/2addr v0, v2
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModFx;->drawArrivals(J)V
+
+    .line 59
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModLive;->nowMs:J
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModVfx;->tick(J)V
 
-    .line 59
+    .line 60
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNebula;->draw()V
 
-    .line 60
+    .line 61
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
-    :try_end_25
-    .catch Ljava/lang/Throwable; {:try_start_1a .. :try_end_25} :catch_2f
+    :try_end_30
+    .catch Ljava/lang/Throwable; {:try_start_1a .. :try_end_30} :catch_3a
 
-    .line 61
-    :try_start_25
+    .line 62
+    :try_start_30
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLive;->drawFx()V
-    :try_end_28
-    .catchall {:try_start_25 .. :try_end_28} :catchall_31
+    :try_end_33
+    .catchall {:try_start_30 .. :try_end_33} :catchall_3c
 
     const/4 v0, 0x0
 
-    :try_start_29
+    :try_start_34
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    .line 62
+    .line 63
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModScars;->frame()V
 
     goto :goto_5
 
-    .line 63
-    :catch_2f
+    .line 64
+    :catch_3a
     move-exception v0
 
     goto :goto_5
 
-    .line 61
-    :catchall_31
+    .line 62
+    :catchall_3c
     move-exception v0
 
     const/4 v1, 0x0
@@ -2457,8 +2468,8 @@
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
     throw v0
-    :try_end_36
-    .catch Ljava/lang/Throwable; {:try_start_29 .. :try_end_36} :catch_2f
+    :try_end_41
+    .catch Ljava/lang/Throwable; {:try_start_34 .. :try_end_41} :catch_3a
 .end method
 
 .method public static frameStart()V
