@@ -45,5 +45,6 @@ for k, v in json.load(open(S + '/i18n/gpt/v69_hulls_es.json', encoding='utf-8'))
 # v80: standard HAIL biographies come from factions.md via ModFactionData, skipped by extract_mod.py.
 with open(S + '/i18n/gpt/v80_hails_es.json', encoding='utf-8') as hails:
     d.update(json.load(hails))
+for k, v in json.load(open(S + '/i18n/gpt/v81_join_es.json', encoding='utf-8')).items(): d[k] = v   # review p3-join: co-op join pack mismatch text (Claude ES 2026-12-15)
 json.dump(d, open(S + '/i18n/lang/es_full.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 print('entries', len(d))
