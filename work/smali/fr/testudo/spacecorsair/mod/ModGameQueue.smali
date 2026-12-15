@@ -62,7 +62,7 @@
     .registers 2
 
     .prologue
-    .line 97
+    .line 105
     const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
 
     monitor-enter v1
@@ -74,16 +74,16 @@
     :try_end_6
     .catchall {:try_start_3 .. :try_end_6} :catchall_c
 
-    .line 98
+    .line 106
     if-eqz v0, :cond_b
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->execute(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)V
 
-    .line 99
+    .line 107
     :cond_b
     return-void
 
-    .line 97
+    .line 105
     :catchall_c
     move-exception v0
 
@@ -112,23 +112,23 @@
     .end annotation
 
     .prologue
-    .line 71
+    .line 79
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
     invoke-direct {v0, p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;-><init>(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;)V
 
-    .line 72
+    .line 80
     const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
 
     monitor-enter v1
 
-    .line 73
+    .line 81
     :try_start_8
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
     if-eqz v2, :cond_19
 
-    .line 74
+    .line 82
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;
 
     invoke-direct {v0, p1}, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;-><init>(Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
@@ -137,25 +137,25 @@
 
     invoke-interface {p2, v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;->post(Ljava/lang/Runnable;J)V
 
-    .line 75
+    .line 83
     const/4 v0, 0x0
 
     monitor-exit v1
 
-    .line 92
+    .line 100
     :goto_18
     return-object v0
 
-    .line 77
+    .line 85
     :cond_19
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
-    .line 78
+    .line 86
     monitor-exit v1
     :try_end_1c
     .catchall {:try_start_8 .. :try_end_1c} :catchall_27
 
-    .line 79
+    .line 87
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModGameQueue$4;
 
     invoke-direct {v1, v0, p1}, Lfr/testudo/spacecorsair/mod/ModGameQueue$4;-><init>(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
@@ -166,7 +166,7 @@
 
     goto :goto_18
 
-    .line 78
+    .line 86
     :catchall_27
     move-exception v0
 
@@ -182,12 +182,12 @@
     .registers 7
 
     .prologue
-    .line 102
+    .line 110
     const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
 
     monitor-enter v1
 
-    .line 103
+    .line 111
     :try_start_3
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
@@ -200,22 +200,22 @@
     :cond_b
     monitor-exit v1
 
-    .line 119
+    .line 127
     :goto_c
     return-void
 
-    .line 104
+    .line 112
     :cond_d
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->claimed:Z
 
-    .line 105
+    .line 113
     monitor-exit v1
     :try_end_11
     .catchall {:try_start_3 .. :try_end_11} :catchall_26
 
-    .line 107
+    .line 115
     :try_start_11
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->work:Ljava/util/concurrent/Callable;
 
@@ -227,7 +227,7 @@
     :try_end_19
     .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_19} :catch_29
 
-    .line 110
+    .line 118
     :goto_19
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->ui:Lfr/testudo/spacecorsair/mod/ModGameQueue$Dispatch;
 
@@ -241,7 +241,7 @@
 
     goto :goto_c
 
-    .line 105
+    .line 113
     :catchall_26
     move-exception v0
 
@@ -252,7 +252,7 @@
 
     throw v0
 
-    .line 108
+    .line 116
     :catch_29
     move-exception v0
 
@@ -280,7 +280,7 @@
     .end annotation
 
     .prologue
-    .line 40
+    .line 48
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -289,7 +289,7 @@
 
     invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 41
+    .line 49
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModGameQueue$1;
 
     invoke-direct {v1, v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$1;-><init>(Landroid/os/Handler;)V
@@ -298,14 +298,14 @@
 
     move-result-object v0
 
-    .line 44
+    .line 52
     if-nez v0, :cond_15
 
-    .line 68
+    .line 76
     :goto_14
     return-void
 
-    .line 47
+    .line 55
     :cond_15
     new-instance v1, Ljava/lang/Thread;
 
@@ -317,7 +317,7 @@
 
     invoke-direct {v1, v2, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 67
+    .line 75
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
     goto :goto_14

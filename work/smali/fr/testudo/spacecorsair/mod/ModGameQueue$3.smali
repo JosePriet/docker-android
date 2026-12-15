@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 74
+    .line 82
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;->val$reply:Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,12 +45,21 @@
     .registers 3
 
     .prologue
-    .line 74
+    .line 82
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;->val$reply:Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;->canDeliver()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_e
+
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$3;->val$reply:Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;->notice(Z)V
 
+    :cond_e
     return-void
 .end method
