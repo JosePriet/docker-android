@@ -69,7 +69,11 @@ public final class ModRefitScreen {
         Bitmap cur, old, next;            // current form, the form being replaced (anim), next form preview
         String curArt, nextArt;
         Bitmap emblem, crest;             // v44 b (owner 14:19): faction emblem behind the hull, hull crest (crest_<art>, GPT art) in the bay
+        int form;
         int nextAt;                       // refit level of the next form, 0 = none
+        int nextForm;                     // review p3-lore: the next approved form, 0 = none
+        boolean history;                  // review p3-lore: the stage history panel is open over the bay
+        final RectF historyBtn = new RectF();
         // animation
         long animStart, animMs;
         boolean stageAnim;
@@ -104,6 +108,7 @@ public final class ModRefitScreen {
                 emblem = bitmap(fk.length() > 0 ? "emblem_" + fk : "emblem_independent");
                 if (hull != null && ModArt.assetExists("crest_" + hull.art)) crest = bitmap("crest_" + hull.art);
             }
+            form = hull == null ? 0 : ModV35.form(hull.art, ModV35.stage(lv));
             String ca = hull == null ? null : ModV35.stageArt(hull, ModV35.stage(lv));
             if (ca == null || !ca.equals(curArt)) {
                 curArt = ca;
@@ -112,14 +117,17 @@ public final class ModRefitScreen {
                 sampleWeld(cur);
             }
             nextAt = 0;
+            nextForm = 0;
             nextArt = null;
             next = null;
             if (hull != null) {
-                for (int s = ModV35.stage(lv) + 1; s <= ModV35.STAGES; s++) {
-                    String n = ModV35.stageArt(hull, s);
-                    if (n != null && !n.equals(ca)) { nextArt = n; nextAt = 2 * s - 1; break; }
+                int s = ModV35.nextForm(hull.art, ModV35.stage(lv));
+                if (s > 0) {
+                    nextForm = s;
+                    nextArt = ModV35.stageArt(hull, s);
+                    nextAt = 2 * s - 1;
+                    next = bitmap(nextArt);
                 }
-                if (nextArt != null) next = bitmap(nextArt);
             }
         }
 
@@ -167,7 +175,7 @@ public final class ModRefitScreen {
         void refit() {
             if (animating() || rf == null || rf[2].length() == 0) return;
             int before = level();
-            int sBefore = ModV35.stage(before);
+            int sBefore = form;
             Bitmap was = cur;
             String wasArt = curArt;
             String msg = ModV35.buy();
@@ -183,8 +191,8 @@ public final class ModRefitScreen {
             }
             reload();
             animLevel = after;
-            animStage = ModV35.stage(after);
-            stageAnim = animStage > sBefore && curArt != null && !curArt.equals(wasArt) && was != null;
+            animStage = form;
+            stageAnim = animStage > sBefore && curArt != null && !curArt.equals(wasArt) && was != null && cur != null;
             old = stageAnim ? was : null;
             animMs = stageAnim ? STAGE_MS : LEVEL_MS;
             animStart = System.currentTimeMillis();
@@ -197,7 +205,9 @@ public final class ModRefitScreen {
             if (e.getAction() == MotionEvent.ACTION_UP) {
                 float x = e.getX(), y = e.getY();
                 if (closeBtn.contains(x, y)) { dlg.dismiss(); return true; }
+                if (history) { history = false; return true; }   // review p3-lore: any tap closes the history
                 if (refitBtn.contains(x, y)) { refit(); return true; }
+                if (historyBtn.contains(x, y) && hull != null && ModStageLore.has(hull.art)) { history = true; return true; }
             }
             return true;
         }
@@ -213,7 +223,9 @@ public final class ModRefitScreen {
             RectF bay = land ? new RectF(0, 0, W * 0.56f, H) : new RectF(0, 0, W, H * 0.5f);
             RectF info = land ? new RectF(W * 0.56f, 0, W, H) : new RectF(0, H * 0.5f, W, H);
             drawBay(c, bay, now, dt);
+            historyBtn.setEmpty();
             drawInfo(c, info, now);
+            if (history) drawHistory(c, bay);
             postInvalidateDelayed(16);
         }
 
@@ -607,16 +619,16 @@ public final class ModRefitScreen {
             boolean evolves = !max && stNext > st && next != null && nextAt == n + 1;
             final int GREEN = 0xFF7CFF8C;
 
-            String intro = max ? ModLang.tr("This hull has reached ELITE: every refit and form is unlocked.")
-                : ModLang.tr("Each refit strengthens this hull. Every second refit evolves it into a new form.");
+            String intro = max && form > 0 ? ModLang.tr("This hull has reached ELITE: every refit and form is unlocked.")
+                : "";
             // fit: rows + form must end above the REQUIRED line; drop the intro, then tighten rows, when space is short
             // audit B3 (owner): the preview is computed once per refit state, not every drawn frame
             if (rowsFor != rf || rowsCache == null) { rowsCache = ModV35.preview(); rowsFor = rf; }
             float[][] rows = rowsCache != null ? rowsCache : new float[0][];
             int nr = rows.length + (newTurret ? 1 : 0);
-            float formH = cur != null && (next != null || max) ? 44 * dp : 0;
+            float formH = cur != null && (next != null || (max && form > 0)) ? 44 * dp : 0;
             float limit = r.bottom - pad - 38 * dp - 24 * dp;
-            if (y + 34 * dp + nr * 34 * dp + formH <= limit) y = para(c, intro, x, y + 2 * dp, w, 9, DIM) + 8 * dp;
+            if (!intro.isEmpty() && y + 34 * dp + nr * 34 * dp + formH <= limit) y = para(c, intro, x, y + 2 * dp, w, 9, DIM) + 8 * dp;
             // rows like the reference: icon tile, big value, small label, green delta on the right, thin level bar
             float rh = Math.max(28 * dp, Math.min(34 * dp, (limit - y - formH) / Math.max(1, nr))), tile = 24 * dp;
             for (float[] row : rows) {
@@ -632,11 +644,18 @@ public final class ModRefitScreen {
                 statRow(c, x, y, w, rh, tile, -1, String.valueOf(nowT), ModLang.tr("Turrets"), "+" + (plan[Math.min(5, stNext)] - nowT) + " " + ModLang.tr("NEW"), gold, GOLD, -1, max);
                 y += rh;
             }
-            if (cur != null && (next != null || max)) {   // form: current and next silhouettes, hidden
+            if (cur != null && (next != null || (max && form > 0))) {   // form: current and next silhouettes, hidden
                 float fh = 44 * dp, bx = fh - 8 * dp;
                 statIcon(c, x, y + (fh - tile) / 2, tile, -2, evolves ? GOLD : acc);
-                text(c, ModLang.tr("Form") + " " + (st > 0 ? ROMAN[st] : "0"), x + tile + 8 * dp, y + fh / 2 + 4 * dp, 12, WHITE);
+                String ft = ModLang.tr("Form") + " " + (form > 0 ? ROMAN[form] : "0");
+                text(c, ft, x + tile + 8 * dp, y + fh / 2 + 4 * dp, 12, WHITE);
                 float hox = x + w - (next != null ? 2 * bx + 16 * dp : bx);
+                if (hull != null && ModStageLore.has(hull.art)) {   // review p3-lore: optional stage history, bay only
+                    tp.setTextSize(12 * dp);
+                    float hlx = x + tile + 8 * dp + tp.measureText(ft) + 10 * dp;
+                    text(c, ModLang.tr("HISTORY") + " \u203a", hlx, y + fh / 2 + 4 * dp, 9, CYAN);
+                    historyBtn.set(x, y, Math.max(hlx + 40 * dp, hox - 4 * dp), y + fh);
+                }
                 holo(c, cur, new RectF(hox, y + 4 * dp, hox + bx, y + 4 * dp + bx), DIM, now, false);
                 if (next != null) {
                     float ax = hox + bx + 8 * dp, ay = y + 4 * dp + bx / 2;
@@ -685,6 +704,41 @@ public final class ModRefitScreen {
             c.drawLine(closeBtn.left + ci, closeBtn.top + ci, closeBtn.right - ci, closeBtn.bottom - ci, p);
             c.drawLine(closeBtn.right - ci, closeBtn.top + ci, closeBtn.left + ci, closeBtn.bottom - ci, p);
             p.setStyle(Paint.Style.FILL);
+        }
+
+        /** Review p3-lore: the previous, current and next approved forms' history lines over the bay. Never in combat. */
+        void drawHistory(Canvas c, RectF r) {
+            if (hull == null) return;
+            boolean es = ModLang.spanish();
+            RectF b = new RectF(r.left + 12 * dp, r.top + 12 * dp, r.right - 12 * dp, r.bottom - 12 * dp);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0xF2050B16);
+            c.drawRoundRect(b, 8 * dp, 8 * dp, p);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(1.2f * dp);
+            p.setColor(CYAN);
+            c.drawRoundRect(b, 8 * dp, 8 * dp, p);
+            p.setStyle(Paint.Style.FILL);
+            float x = b.left + 14 * dp, w = b.width() - 28 * dp, y = b.top + 26 * dp;
+            text(c, ModLang.tr("STAGE HISTORY") + "  \u00b7  " + (name != null ? name : ""), x, y, 11, GOLD);
+            y += 14 * dp;
+            int prev = -1;
+            for (int j = form - 1; j >= 0 && form > 0; j--) if (j == 0 || ModV35.form(hull.art, j) == j) { prev = j; break; }
+            int[] fs = {prev, form, nextForm > form ? nextForm : -1};
+            String[] tag = {ModLang.tr("earlier"), ModLang.tr("now"), ModLang.tr("next")};
+            int[] col = {DIM, WHITE, CYAN};
+            c.save();
+            c.clipRect(b.left, b.top, b.right, b.bottom - 24 * dp);
+            for (int k = 0; k < 3; k++) {
+                if (fs[k] < 0) continue;
+                String line = ModStageLore.line(hull.art, fs[k], es);
+                if (line.length() == 0) line = ModLang.tr("No record for this form yet.");
+                y += 10 * dp;
+                text(c, ModLang.tr("Form") + " " + ROMAN[fs[k]] + "  (" + tag[k] + ")", x, y, 9, k == 1 ? GOLD : col[k]);
+                y = para(c, line, x, y + 14 * dp, w, 10, col[k]) + 2 * dp;
+            }
+            c.restore();
+            text(c, ModLang.tr("Tap to close"), x, b.bottom - 10 * dp, 8, DIM);
         }
 
         /** Icon tile, value (big) over its label (small), delta right-aligned, a thin refit-level bar along the bottom. */

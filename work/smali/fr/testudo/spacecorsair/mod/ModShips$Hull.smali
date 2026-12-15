@@ -159,29 +159,16 @@
 
 
 # virtual methods
-.method skillText()Ljava/lang/String;
+.method passiveText()Ljava/lang/String;
     .registers 5
 
     .prologue
     const/4 v1, 0x1
 
-    .line 51
-    const-string v0, "hullLeviathan"
-
-    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->id:Ljava/lang/String;
-
-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_e6
-
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->leviathanSkill(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
-
-    move-result-object v0
-
     .line 52
-    :goto_f
+    const-string v0, ""
+
+    .line 53
     const-string v2, "reaver"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -192,7 +179,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_36
+    if-eqz v2, :cond_2a
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -220,16 +207,16 @@
 
     move-result-object v0
 
-    .line 53
-    :cond_36
+    .line 54
+    :cond_2a
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModDrones;->skillText(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 54
-    if-eqz v2, :cond_55
+    .line 55
+    if-eqz v2, :cond_49
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -253,8 +240,8 @@
 
     move-result-object v0
 
-    .line 55
-    :cond_55
+    .line 56
+    :cond_49
     const-string v2, "helion"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -265,7 +252,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_81
+    if-eqz v2, :cond_75
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -283,11 +270,11 @@
 
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
 
-    if-le v0, v1, :cond_ee
+    if-le v0, v1, :cond_d2
 
     move v0, v1
 
-    :goto_75
+    :goto_69
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModHelion;->skillText(Z)Ljava/lang/String;
 
     move-result-object v0
@@ -300,8 +287,8 @@
 
     move-result-object v0
 
-    .line 56
-    :cond_81
+    .line 57
+    :cond_75
     const-string v1, "kretari"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -312,7 +299,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_a8
+    if-eqz v1, :cond_9c
 
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -340,8 +327,8 @@
 
     move-result-object v0
 
-    .line 57
-    :cond_a8
+    .line 58
+    :cond_9c
     const-string v1, "ironclad"
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->factionKey(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
@@ -352,11 +339,11 @@
 
     move-result v1
 
-    if-eqz v1, :cond_dd
+    if-eqz v1, :cond_d1
 
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModIronclad;->foundryOk:Z
 
-    if-nez v1, :cond_c2
+    if-nez v1, :cond_b6
 
     const-string v1, "foundry"
 
@@ -366,9 +353,9 @@
 
     move-result v1
 
-    if-nez v1, :cond_dd
+    if-nez v1, :cond_d1
 
-    :cond_c2
+    :cond_b6
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -395,38 +382,82 @@
 
     move-result-object v0
 
-    .line 58
-    :cond_dd
+    .line 59
+    :cond_d1
+    return-object v0
+
+    .line 56
+    :cond_d2
+    const/4 v0, 0x0
+
+    goto :goto_69
+.end method
+
+.method skillText()Ljava/lang/String;
+    .registers 4
+
+    .prologue
+    .line 63
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v0, "hullLeviathan"
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->id:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2c
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->leviathanSkill(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_13
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->passiveText()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 64
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cls:I
 
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModSkill;->skillOfClass(I)I
 
     move-result v1
 
-    .line 59
-    if-gez v1, :cond_f0
+    .line 65
+    if-gez v1, :cond_33
 
-    :goto_e5
+    :goto_2b
     return-object v0
 
-    .line 51
-    :cond_e6
+    .line 63
+    :cond_2c
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->re(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    goto/16 :goto_f
+    goto :goto_13
 
-    .line 55
-    :cond_ee
-    const/4 v0, 0x0
-
-    goto :goto_75
-
-    .line 59
-    :cond_f0
+    .line 65
+    :cond_33
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -453,5 +484,5 @@
 
     move-result-object v0
 
-    goto :goto_e5
+    goto :goto_2b
 .end method

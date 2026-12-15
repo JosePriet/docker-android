@@ -64,7 +64,7 @@ public final class ModMonolith {
         try {
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
             if (h == null || !"monolith".equals(h.art)) return 0;
-            int s = ModV35.stage(ModV35.level(ModV35.currentShip()));
+            int s = ModV35.form(h.art, ModV35.stage(ModV35.level(ModV35.currentShip())));
             return s >= 4 ? s : 0;
         } catch (Throwable t) {
             return 0;

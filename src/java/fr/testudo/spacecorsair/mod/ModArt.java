@@ -546,19 +546,43 @@ public class ModArt {
         }
     };
 
-    /** Generated art is cached as PNG per build (GEN_TAG), so only the first use of a hull pays the generation. */
-    static final String GEN_TAG = "g43";
+    // Hash compressed input bytes on the decode path, never in the frame loop.
+    // Virtual wrecks depend on both the delta and the underlying flagship.
+    interface Source { InputStream read(String name) throws java.io.IOException; }
+    private static final Source FILES = new Source() {
+        public InputStream read(String name) throws java.io.IOException { return open(appCtx, name); }
+    };
 
-    private static boolean genSwept;
-
-    /**
-     * APK size rule (2026-12-01): stage-5 art comes from the downloaded stages pack, so the same pol_* name is made from
-     * the stage-5 hull with the pack and from the base hull without it. The cache name says which ("_s5" / "_s1"), so
-     * installing or dropping the pack never shows a stale copy; older caches (no suffix) are deleted once.
-     */
-    static String genFile(String name, java.util.Set<String> shipped) {
-        String src = shipped == null ? null : ModPoliceGen.sourceOf(name, shipped);
-        return name + "_" + GEN_TAG + (src != null && src.contains("_stage") ? "_s5" : "_s1") + ".png";
+    static String genFile(String name, Set<String> shipped, Source files) {
+        if (shipped == null) return null;
+        try {
+            String src = ModPoliceGen.sourceOf(name, shipped);
+            if (src == null) return null;
+            String second = null;
+            String wreck = name.startsWith("pol_") ? name.substring(4) : name;
+            if (wreck.startsWith("wreck_cap_")) {
+                src = "wrd_" + wreck.substring(6);
+                second = wreck.substring(6, wreck.lastIndexOf('_'));
+            } else if (src.contains("_vent_")) {
+                second = src.substring(0, src.lastIndexOf("_vent_"));
+            }
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] buf = new byte[16384];
+            for (String file : new String[] {src, second}) {
+                if (file == null) continue;
+                md.update(file.getBytes("UTF-8"));
+                md.update((byte) 0);
+                InputStream in = files.read(file);
+                try {
+                    for (int n; (n = in.read(buf)) != -1;) md.update(buf, 0, n);
+                } finally { in.close(); }
+            }
+            StringBuilder key = new StringBuilder(name).append("_g80_");
+            for (byte v : md.digest()) key.append(Integer.toHexString((v & 255) + 256).substring(1));
+            return key.append(".png").toString();
+        } catch (Exception unavailable) {
+            return null; // unknown input: bypass the disk cache
+        }
     }
 
     private static Bitmap generated(String name) {
@@ -566,15 +590,8 @@ public class ModArt {
         try {
             Context c = appCtx;
             java.io.File dir = new java.io.File(c.getCacheDir(), "artgen");
-            if (!genSwept) {
-                genSwept = true;
-                try {
-                    java.io.File[] old = dir.listFiles();
-                    if (old != null) for (java.io.File o : old) if (o.getName().endsWith("_" + GEN_TAG + ".png")) o.delete();
-                } catch (Throwable t) { /* kept: never read again */ }
-            }
-            Set<String> shipped = assetNames;
-            if (shipped != null) f = new java.io.File(dir, genFile(name, shipped));   // listing unknown: made, not cached
+            String key = genFile(name, assetNames, FILES);
+            if (key != null) f = new java.io.File(dir, key);
             if (f != null && f.isFile()) {
                 BitmapFactory.Options o = new BitmapFactory.Options();
                 o.inPreferredConfig = Bitmap.Config.ARGB_8888;
@@ -595,7 +612,15 @@ public class ModArt {
                 if (b.compress(Bitmap.CompressFormat.PNG, 100, out)) {
                     out.close();
                     out = null;
-                    tmp.renameTo(f);
+                    if (tmp.renameTo(f)) {
+                        java.io.File[] old = dir.listFiles();
+                        if (old != null) for (java.io.File o : old) {
+                            String n = o.getName();
+                            if (!o.equals(f) && n.endsWith(".png") &&
+                                    (n.startsWith(name + "_g80_") || n.startsWith(name + "_g43_")
+                                    || n.equals(name + "_g43.png"))) o.delete();
+                        }
+                    }
                 }
             } catch (Throwable t) {
                 // no cache: generated again next launch
