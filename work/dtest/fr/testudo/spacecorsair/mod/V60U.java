@@ -388,14 +388,15 @@ public class V60U {
         ModContent.setChain(null, Collections.singletonList(new String[]{"fixture", sha}));
         com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(
             new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
-        int[] sent = {0};
+        java.util.concurrent.atomic.AtomicInteger sent = new java.util.concurrent.atomic.AtomicInteger();
         server.createContext("/pack", ex -> {
             String range = ex.getRequestHeaders().getFirst("Range");
             int start = range == null ? 0 : Integer.parseInt(range.substring(6, range.length() - 1));
             if (start > 0) ex.getResponseHeaders().set("Content-Range", "bytes " + start + "-" + (good.length - 1) + "/" + good.length);
             ex.sendResponseHeaders(start == 0 ? 200 : 206, good.length - start);
+            // Publish the byte count before the client can finish reading.
+            sent.addAndGet(good.length - start);
             ex.getResponseBody().write(good, start, good.length - start);
-            sent[0] += good.length - start;
             ex.close();
         });
         server.start();
@@ -410,7 +411,7 @@ public class V60U {
             is("same length damage and rollback allowance", plan.content.bytes == p.size
                 && plan.content.space == 2 * p.size + ModUpdate.MARGIN && plan.afterInstall.bytes == 0);
             ModUpdate.runContent(null, plan.content, 52);
-            is("repair fetches exactly one verified copy", sent[0] == good.length && ModContent.sha256(f).equals(sha));
+            is("repair fetches exactly one verified copy", sent.get() == good.length && ModContent.sha256(f).equals(sha));
             f.delete();
             File part = new File(packs, "fixture.zip.part");
             java.nio.file.Files.write(part.toPath(), Arrays.copyOf(good, 17));
@@ -418,11 +419,11 @@ public class V60U {
             is("cancelled pack retains rollback allowance", plan.content.bytes == good.length - 17
                 && plan.content.space == 2 * good.length - 17 + ModUpdate.MARGIN);
             ModUpdate.runContent(null, plan.content, 52);
-            is("range resume matches quote", sent[0] == 2 * good.length - 17 && ModContent.sha256(f).equals(sha));
+            is("range resume matches quote", sent.get() == 2 * good.length - 17 && ModContent.sha256(f).equals(sha));
             f.renameTo(part);
             plan = new ModUpdate.Plan(root, base, 52, m, false);
             ModUpdate.runContent(null, plan.content, 52);
-            is("fully received part promoted offline", plan.content.bytes == 0 && f.exists() && !part.exists() && sent[0] == 2 * good.length - 17);
+            is("fully received part promoted offline", plan.content.bytes == 0 && f.exists() && !part.exists() && sent.get() == 2 * good.length - 17);
         } finally { server.stop(0); ModContent.testReset(null); }
     }
 
