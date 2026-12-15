@@ -243,7 +243,7 @@ final class ModLanUi {
                 ModFx.sprUV("flags", tx - 24, y + 9, 32, 24, 0, 1, 1, 1, 1, false, c * cu, r * cv, (c + 1) * cu, (r + 1) * cv, false);
             }
         } catch (Throwable t) {
-            // no label this frame
+            ModFault.log("ModLanUi.drawLabel", t);
         }
     }
 
