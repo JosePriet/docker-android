@@ -8,4 +8,5 @@ for(String c:cls){try{Class.forName(c,true,V30.class.getClassLoader());System.ou
 java.lang.reflect.Method m=Class.forName("fr.testudo.spacecorsair.mod.ModShield").getDeclaredMethod("curve",float.class);m.setAccessible(true);
 for(float f:new float[]{0f,0.25f,0.5f,0.75f,0.99f,1f})System.out.println("curve "+f+" = "+m.invoke(null,f));
 System.out.println(bad==0?"V30 VERIFY-OK":"V30 VERIFY-FAIL "+bad);
+if (bad != 0) System.exit(1);
 }}

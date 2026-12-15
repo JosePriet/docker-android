@@ -366,7 +366,7 @@ public final class ModCcef {
         sweepClock = 0;
         sweepIdle = 0;
         snapshot();
-        ModLive.fx("fx_shock", 1, 1, c.x, c.y, 2400, 1200, R, G, B, true);
+        ModFx.arrival(c, 2400, R, G, B);
         ModSound.play("warp_in", 1.0f, 0.7f, 1500);
         ModQol.post(ModLang.tr("CCEF, Central Criminal Elimination Force: sweep in progress. Criminal ships in this zone will be eliminated. Do not interfere."));
         log("sweep landed " + sweepers.size() + " in " + id);
@@ -648,8 +648,8 @@ public final class ModCcef {
             } else { phase = WARP; warpLeft = 500; }   // retry the rest shortly
         } else landTries = 0;
         if (made > 0) landed = true;
+        if (made > 0) ModFx.arrival(at, 2400, R, G, B);   // also a late titan after a partial landing
         if (made > 0 && first) {
-            ModLive.fx("fx_shock", 1, 1, at.x, at.y, 2400, 1200, R, G, B, true);
             ModSound.play("warp_in", 1.0f, 0.7f, 1500);
             ModSound.play("flagship_horn", 1.0f, 0.7f, 3000);
             ModTitanAI.callout("CCEF", ModLang.tr("Local lockdown. Criminal marked for elimination"), R, G, B, 4000);

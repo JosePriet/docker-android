@@ -30,5 +30,6 @@ public class VFx2 {
         is("hit side double-pulses", ModFactionFx.pin(600, false, 1, 40, 1) > 0.5f && ModFactionFx.pin(600, false, 1, 120, 1) < 0.5f && ModFactionFx.pin(600, false, 1, 200, 1) > 0.5f);
         is("other side unaffected by the hit", ModFactionFx.pin(100, false, -1, 120, 1) > 0.5f);
         System.out.println(bad == 0 ? "VFX2 VALUES-OK" : "VFX2 FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }
