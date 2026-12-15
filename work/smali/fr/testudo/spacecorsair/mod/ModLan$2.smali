@@ -69,7 +69,7 @@
 
     invoke-virtual {v0}, Ljava/net/ServerSocket;->close()V
 
-    .line 303
+    .line 304
     :cond_15
     :goto_15
     return-void
@@ -117,7 +117,7 @@
 
     cmp-long v2, v2, v4
 
-    if-eqz v2, :cond_50
+    if-eqz v2, :cond_55
 
     invoke-virtual {v1}, Ljava/net/Socket;->close()V
     :try_end_40
@@ -130,6 +130,11 @@
     move-exception v0
 
     .line 301
+    const-string v1, "ModLan.accept"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 302
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModLan$2;->val$gen:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
@@ -147,34 +152,38 @@
     goto :goto_15
 
     .line 294
-    :cond_50
-    :try_start_50
+    :cond_55
+    :try_start_55
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModLan$2;->val$gen:J
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModLan;->hello(Ljava/net/Socket;J)Z
     invoke-static {v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModLan;->access$200(Ljava/net/Socket;J)Z
-    :try_end_55
-    .catch Ljava/lang/Throwable; {:try_start_50 .. :try_end_55} :catch_41
+    :try_end_5a
+    .catch Ljava/lang/Throwable; {:try_start_55 .. :try_end_5a} :catch_41
 
     move-result v2
 
-    if-nez v2, :cond_5e
+    if-nez v2, :cond_68
 
-    :try_start_58
+    :try_start_5d
     invoke-virtual {v1}, Ljava/net/Socket;->close()V
-    :try_end_5b
-    .catch Ljava/lang/Throwable; {:try_start_58 .. :try_end_5b} :catch_5c
+    :try_end_60
+    .catch Ljava/lang/Throwable; {:try_start_5d .. :try_end_60} :catch_61
 
     goto :goto_25
 
-    :catch_5c
+    :catch_61
     move-exception v1
+
+    :try_start_62
+    const-string v2, "ModLan.reject.close"
+
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_25
 
     .line 295
-    :cond_5e
-    :try_start_5e
+    :cond_68
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModLan$2;->val$gen:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
@@ -184,36 +193,40 @@
 
     cmp-long v2, v2, v4
 
-    if-eqz v2, :cond_6c
+    if-eqz v2, :cond_76
 
     invoke-virtual {v1}, Ljava/net/Socket;->close()V
-    :try_end_6b
-    .catch Ljava/lang/Throwable; {:try_start_5e .. :try_end_6b} :catch_41
+    :try_end_75
+    .catch Ljava/lang/Throwable; {:try_start_62 .. :try_end_75} :catch_41
 
     goto :goto_15
 
     .line 296
-    :cond_6c
-    :try_start_6c
+    :cond_76
+    :try_start_76
     invoke-virtual {v0}, Ljava/net/ServerSocket;->close()V
-    :try_end_6f
-    .catch Ljava/lang/Throwable; {:try_start_6c .. :try_end_6f} :catch_75
+    :try_end_79
+    .catch Ljava/lang/Throwable; {:try_start_76 .. :try_end_79} :catch_7f
 
     .line 297
-    :goto_6f
-    :try_start_6f
+    :goto_79
+    :try_start_79
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModLan$2;->val$gen:J
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModLan;->begin(Ljava/net/Socket;J)V
     invoke-static {v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModLan;->access$300(Ljava/net/Socket;J)V
-    :try_end_74
-    .catch Ljava/lang/Throwable; {:try_start_6f .. :try_end_74} :catch_41
 
     goto :goto_15
 
     .line 296
-    :catch_75
+    :catch_7f
     move-exception v0
 
-    goto :goto_6f
+    const-string v2, "ModLan.accept.close"
+
+    invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_85
+    .catch Ljava/lang/Throwable; {:try_start_79 .. :try_end_85} :catch_41
+
+    goto :goto_79
 .end method

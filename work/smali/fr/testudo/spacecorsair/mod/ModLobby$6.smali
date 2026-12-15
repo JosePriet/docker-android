@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 676
+    .line 684
     iput-wide p1, p0, Lfr/testudo/spacecorsair/mod/ModLobby$6;->val$g:J
 
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLobby$6;->val$jc:Ljava/lang/String;
@@ -49,15 +49,15 @@
     .registers 5
 
     .prologue
-    .line 678
+    .line 686
     const-wide/16 v0, 0xbb8
 
     :try_start_2
     invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
     :try_end_5
-    .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_5} :catch_35
+    .catch Ljava/lang/InterruptedException; {:try_start_2 .. :try_end_5} :catch_1c
 
-    .line 679
+    .line 687
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModLobby$6;->val$g:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLobby;->gen:J
@@ -80,15 +80,25 @@
 
     move-result v0
 
-    if-nez v0, :cond_1c
+    if-nez v0, :cond_23
 
-    .line 682
+    .line 690
     :cond_1b
     :goto_1b
     return-void
 
-    .line 680
-    :cond_1c
+    .line 686
+    :catch_1c
+    move-exception v0
+
+    const-string v1, "ModLobby.sample.delay"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_1b
+
+    .line 688
+    :cond_23
     sget v0, Lfr/testudo/spacecorsair/mod/ModLan;->role:I
 
     if-nez v0, :cond_1b
@@ -97,7 +107,7 @@
 
     if-nez v0, :cond_1b
 
-    .line 681
+    .line 689
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLobby$6;->val$jc:Ljava/lang/String;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLobby;->join(Ljava/lang/String;)Z
@@ -113,12 +123,6 @@
     move-result-object v0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModLan;->status:Ljava/lang/String;
-
-    goto :goto_1b
-
-    .line 678
-    :catch_35
-    move-exception v0
 
     goto :goto_1b
 .end method
