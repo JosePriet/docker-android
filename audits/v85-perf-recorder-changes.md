@@ -14,7 +14,7 @@ The test itself needs a phone. This change adds the measuring tool so the run pr
 
 ## Phone run (for the phone test)
 1. Test mode on. Quality as shipped (High), then repeat on Low.
-2. Fly a CCEF sector at 0 clears for 10+ min of fighting; then at 10 and 20 clears (test mode can set clears via its usual switches).
+2. Fly a CCEF sector at 0 clears for 10+ min of fighting; then at 10 and 20 clears. Clears only come from real hunts (no phone switch sets them); on the emulator, `corsair_ccef` + `corsair_ccef_kill` run hunts quickly.
 3. Background the app 1 min, return, fight 5 more min.
 4. Read the PERF lines in the Inbox. Pass = p90 at or under 33 ms (30 FPS) and few stalls per 5 min.
 
