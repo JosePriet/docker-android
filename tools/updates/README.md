@@ -119,7 +119,14 @@ Two asset packs, one folder each (neither ships in the APK; step 4 above does no
 ```
 `python3 -I tools/updates/manifest_sign.py updates/spec-stable.json /mnt/project-files/space-corsair/keys/content-sign.pem updates/channel-stable`
 writes and self-checks manifest.txt + manifest.sig. `seq` must rise every publish (phones ignore an older list).
-Workflow: copy `tools/updates/channel-workflow.yml` to `.github/workflows/channel.yml` on `releases` (once).
+Install `tools/updates/channel-workflow.yml` as `.github/workflows/channel.yml`
+and `tools/updates/channel_publish.py` as `scripts/channel_publish.py` together
+on `releases`. Keep payload names immutable. The publisher verifies the signed
+list and remote APK, uploads missing payloads, reads each back and compares
+size and SHA-256. It then switches the signature followed by the manifest.
+A reader between those two writes rejects the mismatched pair. Retry the same
+job to complete an interrupted switch. Test offline with
+`python3 -I scripts/test-channel-order.py`.
 
 ## Rollback
 - Bad pack: add its id to `revoked`, bump seq, sign, publish: phones drop it at the next check.
