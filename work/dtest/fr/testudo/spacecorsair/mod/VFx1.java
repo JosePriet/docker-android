@@ -73,5 +73,6 @@ public class VFx1 {
         is("emergency light only under 25%", ModShipFx.emergency(0.3f, 0, 0) == null && ModShipFx.emergency(0.2f, 0, 0) != null);
 
         System.out.println(bad == 0 ? "VFX1 VALUES-OK" : "VFX1 FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

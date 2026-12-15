@@ -42,5 +42,6 @@ public class VDim {
         is("brood not above 50%", !ModDimension.broodEnrage(501f, 1000f, 0.5f));
         is("brood dead does not shift", !ModDimension.broodEnrage(0f, 1000f, 0.5f));
         System.out.println(bad == 0 ? "VDIM VALUES-OK" : "VDIM FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

@@ -56,5 +56,6 @@ public class VBudget {
         is("meter reads screens", near(ModFx.addScreens(), ModVfx.SOFT_SCREENS * 1.1f));
 
         System.out.println(bad == 0 ? "VBUD VALUES-OK" : "VBUD FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }
