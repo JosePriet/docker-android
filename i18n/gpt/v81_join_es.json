@@ -1,0 +1,6 @@
+{
+ "built-in": "incluido",
+ "Same version and the same content updates, but the APK files differ. Both phones need the same APK download.": "Misma versión y las mismas actualizaciones de contenido, pero los archivos del APK son distintos. Ambos teléfonos necesitan la misma descarga del APK.",
+ "Same version, but the content update files differ (both show %s). Reinstall updates on both phones (menu, Updates).": "Misma versión, pero los archivos de las actualizaciones de contenido son distintos (ambos muestran %s). Reinstala las actualizaciones en ambos teléfonos (menú, Actualizaciones).",
+ "Same version, but the content updates differ. Host: %s. You: %s. Both phones need the same updates (menu, Updates).": "Misma versión, pero las actualizaciones de contenido son distintas. Anfitrión: %s. Tú: %s. Ambos teléfonos necesitan las mismas actualizaciones (menú, Actualizaciones)."
+}

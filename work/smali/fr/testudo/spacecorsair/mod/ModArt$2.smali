@@ -3,12 +3,12 @@
 .source "ModArt.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Lfr/testudo/spacecorsair/mod/ModArt$Source;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModArt;->prefetch(Lfr/testudo/spacecorsair/display/Texture;)V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lfr/testudo/spacecorsair/mod/ModArt;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 703
+    .line 552
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,13 +30,24 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 1
+.method public read(Ljava/lang/String;)Ljava/io/InputStream;
+    .registers 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
 
     .prologue
-    .line 704
-    # invokes: Lfr/testudo/spacecorsair/mod/ModArt;->decodeLoop()V
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModArt;->access$100()V
+    .line 553
+    # getter for: Lfr/testudo/spacecorsair/mod/ModArt;->appCtx:Landroid/content/Context;
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModArt;->access$000()Landroid/content/Context;
 
-    return-void
+    move-result-object v0
+
+    invoke-static {v0, p1}, Lfr/testudo/spacecorsair/mod/ModArt;->open(Landroid/content/Context;Ljava/lang/String;)Ljava/io/InputStream;
+
+    move-result-object v0
+
+    return-object v0
 .end method

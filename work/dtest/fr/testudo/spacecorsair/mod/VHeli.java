@@ -49,5 +49,6 @@ public class VHeli {
         is("PvP big spotted close", near(0.35f * ModHelion.partnerFactor(ModHelion.BIG, true, true, 400, 0.35f, 0.5f, 500), 1f));
         is("not Helion", near(ModHelion.partnerFactor(ModHelion.NONE, true, true, 0, 0.35f, 0.5f, 500), 1f));
         System.out.println(bad == 0 ? "VHELI VALUES-OK" : "VHELI FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }
