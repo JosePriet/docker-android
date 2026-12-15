@@ -625,6 +625,7 @@ public class ModArt {
     /** End of every drawn frame (ModQol.drawHud): frame counter, player hull fallback, one prefetched upload. */
     public static void frameEnd(GL10 gl) {
         frame++;
+        ModPerf.gl(gl);   // review p1-perf: GL errors once a second, test mode only
         if (freeReq) { freeReq = false; freeUnused(gl); }
         try {
             Texture b = PlayerShip.BASIC_TEXTURE;
