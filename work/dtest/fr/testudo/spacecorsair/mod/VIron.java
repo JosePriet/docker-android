@@ -65,5 +65,6 @@ public class VIron {
         }
         is("slots mirrored inside the hull", in);
         System.out.println(bad == 0 ? "VIRON VALUES-OK" : "VIRON FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

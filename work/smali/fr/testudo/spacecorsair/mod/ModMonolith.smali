@@ -3424,7 +3424,7 @@
 .end method
 
 .method static stageOf(Lfr/testudo/spacecorsair/business/player/PlayerShip;)I
-    .registers 4
+    .registers 5
 
     .prologue
     const/4 v1, 0x0
@@ -3442,13 +3442,13 @@
 
     const-string v2, "monolith"
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
-    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v2, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result v2
 
-    if-nez v0, :cond_14
+    if-nez v2, :cond_14
 
     .line 70
     :cond_13
@@ -3457,37 +3457,43 @@
 
     .line 67
     :cond_14
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
+
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    move-result-object v0
+    move-result-object v2
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
-    move-result v0
+    move-result v2
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
-    :try_end_1f
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1f} :catch_27
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->stage(I)I
+
+    move-result v2
+
+    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModV35;->form(Ljava/lang/String;I)I
+    :try_end_25
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_25} :catch_2d
 
     move-result v0
 
     .line 68
     const/4 v2, 0x4
 
-    if-lt v0, v2, :cond_25
+    if-lt v0, v2, :cond_2b
 
-    :goto_23
+    :goto_29
     move v1, v0
 
     goto :goto_13
 
-    :cond_25
+    :cond_2b
     move v0, v1
 
-    goto :goto_23
+    goto :goto_29
 
     .line 69
-    :catch_27
+    :catch_2d
     move-exception v0
 
     goto :goto_13

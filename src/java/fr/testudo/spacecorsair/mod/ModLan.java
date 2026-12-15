@@ -705,7 +705,7 @@ public final class ModLan {
         ModLanSync.on = internet || ModDev.testValue("corsair_lean") != null;   // the small stream: internet links (and the emulator test switch)
         sock = s;
         synchronized (outLock) { reliable.clear(); latest = null; }
-        resetTables();
+        resetTables(gen);
         connected = true;
         status = ModLang.tr("Co-op connected");
         ModDev.ev("lan", "connected role=" + role + " peer=" + s.getInetAddress());
@@ -735,7 +735,7 @@ public final class ModLan {
                         bytesIn += len + 5;
                         if (type == MSG_BYE) { byeSeen = true; throw new IOException("bye"); }
                         try {
-                            receive(type, b);
+                            receive(type, b, gen);
                         } catch (IOException e) {
                             throw e;
                         } catch (Throwable e) {
@@ -880,7 +880,7 @@ public final class ModLan {
         final Socket old = sock;
         final java.util.concurrent.locks.ReentrantLock wlOld = writeLock;
         final boolean bye = connected;
-        connected = false;
+        connected = false; ModDimension.lanReset(-1);
         role = NONE;
         internet = false;
         status = "";
@@ -1003,7 +1003,7 @@ public final class ModLan {
     private static final HashMap<Integer, String> defIn = new HashMap<Integer, String>();
     private static final HashMap<Integer, Texture> texIn = new HashMap<Integer, Texture>();
 
-    private static void resetTables() {
+    private static void resetTables(long gen) {
         ModLanSync.reset();
         slowAt = 0; marksAt = 0; slowLast = null; leanLevel = ""; leanDmg = 0; leanXp = 0; leanMission = ""; leanDone = false; leanMarks = null; leanMarksN = 0;
         synchronized (defOut) { defOut.clear(); }
@@ -1012,7 +1012,7 @@ public final class ModLan {
         dmgSent = 0; dmgSeen = 0; xpSent = 0; xpSeen = 0; xpBase = -1; dmgBase = -1;
         ModReaver.lanReset();
         ModDrones.lanReset();   // v65
-        ModDimension.lanReset();   // v67
+        ModDimension.lanReset(gen);   // each link, including a quiet rejoin, starts at zero
         capAt = 0; moveAt = 0; moveHold = false; roundDmg = 0; jumps = 0; jumpWin = 0; moveSeen = 0; moveGrace = 0; graceAt = 0; obsSpeed = 0;
         synchronized (inLock) { inKills.clear(); }
     }
@@ -1384,8 +1384,8 @@ public final class ModLan {
         if (keep) { underMenu = true; ModDev.ev("lan", "menu open: game keeps running"); }
         return keep;
     }
-
-    private static void receive(int type, byte[] b) throws IOException {
+    private static void receive(int type, byte[] b) throws IOException { receive(type, b, linkGen); }
+    private static void receive(int type, byte[] b, long gen) throws IOException {
         DataInputStream in = new DataInputStream(new java.io.ByteArrayInputStream(b));
         if (type == MSG_Z) {
             unpack(b);
@@ -1535,8 +1535,8 @@ public final class ModLan {
             int kind = in.readUnsignedByte();
             boolean on = in.readBoolean();
             int v = in.readInt();
-            if (role == HOST && kind == 1) ModDimension.lanIn(true, on, 0);
-            else if (role == GUEST && kind == 2 && v >= 0) ModDimension.lanIn(false, false, v);
+            if (role == HOST && kind == 1) ModDimension.lanIn(gen, true, on, 0);
+            else if (role == GUEST && kind == 2 && v >= 0) ModDimension.lanIn(gen, false, false, v);
         } else if (type == MSG_DOOM && role == HOST && extra) {
             if (b.length > 64) throw new IOException("doomsday tick too large");
             synchronized (inLock) { if (inDooms.size() < 50) inDooms.add(b); }

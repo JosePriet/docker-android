@@ -69,6 +69,7 @@ public final class ModRefitScreen {
         Bitmap cur, old, next;            // current form, the form being replaced (anim), next form preview
         String curArt, nextArt;
         Bitmap emblem, crest;             // v44 b (owner 14:19): faction emblem behind the hull, hull crest (crest_<art>, GPT art) in the bay
+        int form;
         int nextAt;                       // refit level of the next form, 0 = none
         // animation
         long animStart, animMs;
@@ -104,6 +105,7 @@ public final class ModRefitScreen {
                 emblem = bitmap(fk.length() > 0 ? "emblem_" + fk : "emblem_independent");
                 if (hull != null && ModArt.assetExists("crest_" + hull.art)) crest = bitmap("crest_" + hull.art);
             }
+            form = hull == null ? 0 : ModV35.form(hull.art, ModV35.stage(lv));
             String ca = hull == null ? null : ModV35.stageArt(hull, ModV35.stage(lv));
             if (ca == null || !ca.equals(curArt)) {
                 curArt = ca;
@@ -115,11 +117,12 @@ public final class ModRefitScreen {
             nextArt = null;
             next = null;
             if (hull != null) {
-                for (int s = ModV35.stage(lv) + 1; s <= ModV35.STAGES; s++) {
-                    String n = ModV35.stageArt(hull, s);
-                    if (n != null && !n.equals(ca)) { nextArt = n; nextAt = 2 * s - 1; break; }
+                int s = ModV35.nextForm(hull.art, ModV35.stage(lv));
+                if (s > 0) {
+                    nextArt = ModV35.stageArt(hull, s);
+                    nextAt = 2 * s - 1;
+                    next = bitmap(nextArt);
                 }
-                if (nextArt != null) next = bitmap(nextArt);
             }
         }
 
@@ -167,7 +170,7 @@ public final class ModRefitScreen {
         void refit() {
             if (animating() || rf == null || rf[2].length() == 0) return;
             int before = level();
-            int sBefore = ModV35.stage(before);
+            int sBefore = form;
             Bitmap was = cur;
             String wasArt = curArt;
             String msg = ModV35.buy();
@@ -183,8 +186,8 @@ public final class ModRefitScreen {
             }
             reload();
             animLevel = after;
-            animStage = ModV35.stage(after);
-            stageAnim = animStage > sBefore && curArt != null && !curArt.equals(wasArt) && was != null;
+            animStage = form;
+            stageAnim = animStage > sBefore && curArt != null && !curArt.equals(wasArt) && was != null && cur != null;
             old = stageAnim ? was : null;
             animMs = stageAnim ? STAGE_MS : LEVEL_MS;
             animStart = System.currentTimeMillis();
@@ -607,16 +610,16 @@ public final class ModRefitScreen {
             boolean evolves = !max && stNext > st && next != null && nextAt == n + 1;
             final int GREEN = 0xFF7CFF8C;
 
-            String intro = max ? ModLang.tr("This hull has reached ELITE: every refit and form is unlocked.")
-                : ModLang.tr("Each refit strengthens this hull. Every second refit evolves it into a new form.");
+            String intro = max && form > 0 ? ModLang.tr("This hull has reached ELITE: every refit and form is unlocked.")
+                : "";
             // fit: rows + form must end above the REQUIRED line; drop the intro, then tighten rows, when space is short
             // audit B3 (owner): the preview is computed once per refit state, not every drawn frame
             if (rowsFor != rf || rowsCache == null) { rowsCache = ModV35.preview(); rowsFor = rf; }
             float[][] rows = rowsCache != null ? rowsCache : new float[0][];
             int nr = rows.length + (newTurret ? 1 : 0);
-            float formH = cur != null && (next != null || max) ? 44 * dp : 0;
+            float formH = cur != null && (next != null || (max && form > 0)) ? 44 * dp : 0;
             float limit = r.bottom - pad - 38 * dp - 24 * dp;
-            if (y + 34 * dp + nr * 34 * dp + formH <= limit) y = para(c, intro, x, y + 2 * dp, w, 9, DIM) + 8 * dp;
+            if (!intro.isEmpty() && y + 34 * dp + nr * 34 * dp + formH <= limit) y = para(c, intro, x, y + 2 * dp, w, 9, DIM) + 8 * dp;
             // rows like the reference: icon tile, big value, small label, green delta on the right, thin level bar
             float rh = Math.max(28 * dp, Math.min(34 * dp, (limit - y - formH) / Math.max(1, nr))), tile = 24 * dp;
             for (float[] row : rows) {
@@ -632,10 +635,10 @@ public final class ModRefitScreen {
                 statRow(c, x, y, w, rh, tile, -1, String.valueOf(nowT), ModLang.tr("Turrets"), "+" + (plan[Math.min(5, stNext)] - nowT) + " " + ModLang.tr("NEW"), gold, GOLD, -1, max);
                 y += rh;
             }
-            if (cur != null && (next != null || max)) {   // form: current and next silhouettes, hidden
+            if (cur != null && (next != null || (max && form > 0))) {   // form: current and next silhouettes, hidden
                 float fh = 44 * dp, bx = fh - 8 * dp;
                 statIcon(c, x, y + (fh - tile) / 2, tile, -2, evolves ? GOLD : acc);
-                text(c, ModLang.tr("Form") + " " + (st > 0 ? ROMAN[st] : "0"), x + tile + 8 * dp, y + fh / 2 + 4 * dp, 12, WHITE);
+                text(c, ModLang.tr("Form") + " " + (form > 0 ? ROMAN[form] : "0"), x + tile + 8 * dp, y + fh / 2 + 4 * dp, 12, WHITE);
                 float hox = x + w - (next != null ? 2 * bx + 16 * dp : bx);
                 holo(c, cur, new RectF(hox, y + 4 * dp, hox + bx, y + 4 * dp + bx), DIM, now, false);
                 if (next != null) {

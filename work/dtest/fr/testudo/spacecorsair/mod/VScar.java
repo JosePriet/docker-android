@@ -139,5 +139,6 @@ public class VScar {
         is("capitals: pieces 2, 4, 5 + debris", caps);
 
         System.out.println(bad == 0 ? "VSCAR VALUES-OK" : "VSCAR FAILED " + bad);
+        if (bad != 0) System.exit(1);
     }
 }

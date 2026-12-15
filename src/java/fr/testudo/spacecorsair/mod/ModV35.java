@@ -572,12 +572,43 @@ public class ModV35 {
         return d;
     }
 
-    /** v44: art name of a mod hull at refit stage s (the base art at stage 0 or when no stage file ships). */
+    // Content packs are mounted at process start. Cache only once the listing is final.
+    // Visual forms never feed back into stage(level), turret plans or combat stats.
+    private static final java.util.Map<String, int[]> FORMS = new java.util.concurrent.ConcurrentHashMap<String, int[]>();
+
+    static int form(String base, int requested) {
+        if (base == null || requested <= 0) return 0;
+        int[] forms = FORMS.get(base);
+        if (forms == null) {
+            forms = new int[STAGES + 1];
+            boolean listed = ModArt.listed();
+            for (int i = 1; i <= STAGES; ++i)
+                forms[i] = art(base + "_stage" + i) ? i : forms[i - 1];
+            if (listed) FORMS.put(base, forms);
+        }
+        return forms[Math.min(STAGES, requested)];
+    }
+
+    static int nextForm(String base, int requested) {
+        for (int i = Math.max(0, requested) + 1; i <= STAGES; ++i)
+            if (form(base, i) == i) return i;
+        return 0;
+    }
+
     public static String stageArt(ModShips.Hull h, int s) {
         if (h == null) return null;
-        if (s <= 0) return h.art;
-        String n = h.art + "_stage" + s;
-        return art(n) ? n : h.art;
+        int visual = form(h.art, s);
+        return visual == 0 ? h.art : h.art + "_stage" + visual;
+    }
+
+    static String flightArt(String base, int requested) {
+        int s = form(base, requested);
+        if (s == 0) return null; // leave the stock drawable and its overrides alone
+        String drone = ModDrones.hullArt(base, s);
+        if (drone != null) return drone;
+        String name = base + "_stage" + s;
+        return ModHornet.useParts(base, s) || ModMonolith.useParts(base, s) || ModWings.useParts(base, s)
+                ? name + "_hull" : name;
     }
 
     /** v44 (owner 13:57): the ship screens show the hull at its current refit form. */
@@ -594,11 +625,8 @@ public class ModV35 {
         try {
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
             if (h == null) return null;
-            int s = stage(level(currentShip()));
-            if (s <= 0) return null;
-            String dn = ModDrones.hullArt(h.art, s);   // v65: Mantis / Verdant drone boats draw the hull without the drone parts
-            String n = dn != null ? dn : ModHornet.useParts(h.art, s) ? "hornet_stage5_hull" : ModMonolith.useParts(h.art, s) ? "monolith_stage4_hull" : ModWings.useParts(h.art, s) ? h.art + "_stage5_hull" : h.art + "_stage" + s;   // v38: s5 wings drawn apart; v43a-2: Mantis/Verdant rear wings
-            return art(n) ? skin(n, PlayerShip.drawableDimension) : null;
+            String n = flightArt(h.art, stage(level(currentShip())));
+            return n == null ? null : skin(n, PlayerShip.drawableDimension);
         } catch (Throwable t) {
             return null;
         }
@@ -626,6 +654,22 @@ public class ModV35 {
         return s;
     }
 
+    static String enemyArt(String a, int stage) {
+        String[] by = RESOLVED.get(a);
+        if (by == null) {
+            by = new String[STAGES + 1];
+            String hostile = "enemy_" + a;
+            by[0] = art(hostile) ? hostile : null;
+            for (int s = 1; s <= STAGES; s++) {
+                String n = hostile + "_stage" + s;
+                if (!art(n)) n = a + "_stage" + s;
+                by[s] = art(n) ? n : by[s - 1];
+            }
+            if (ModArt.listed()) RESOLVED.put(a, by);
+        }
+        return by[Math.max(0, Math.min(STAGES, stage))];
+    }
+
     /** Draw state for the name tag hook (Element.registerYourselfToDrawQueue runs before the subclass draws its texts). */
     private static Element drawing;
 
@@ -639,19 +683,7 @@ public class ModV35 {
             if (d == null || d.dimensions == null || !(e instanceof Ennemis) || Mod.isDrone(e)) return d;
             String a = ModArt.artOf(d.myTexture);
             if (a == null || !ModArt.listed()) return d;
-            String[] by = RESOLVED.get(a);
-            if (by == null) {
-                // resolved once per art (no string building per frame): stage s -> enemy_<art>_stage<s>, <art>_stage<s>, enemy_<art>
-                by = new String[STAGES + 1];
-                for (int s = 1; s <= STAGES; s++) {
-                    String n = "enemy_" + a + "_stage" + s;
-                    if (!art(n)) n = a + "_stage" + s;
-                    if (!art(n)) n = "enemy_" + a;
-                    by[s] = art(n) ? n : null;
-                }
-                RESOLVED.put(a, by);
-            }
-            String n = by[Math.max(1, Math.min(STAGES, enemyStage(e)))];
+            String n = enemyArt(a, enemyStage(e));
             if (n == null) return d;
             n = ModWings.enemySkin(e, n);   // v43a-2: Mantis/Verdant s5 enemies draw the hull part; wings from ModWings.underEnemy
             n = ModHornet.enemySkin(e, n);   // v43a-16: Hornet s5 enemies: hull part, wings/shields/Stinger from ModHornet.underEnemy

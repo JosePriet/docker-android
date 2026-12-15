@@ -237,7 +237,7 @@ public class V49 {
         is("clean: control characters and length", ModLan.clean("a\nb\u0007cdef", 4).equals("abcd"));
         netTests();
         System.out.println(bad == 0 ? "V49 VALUES-OK" : "V49 VALUES-FAIL " + bad);
-        System.exit(0);
+        System.exit(bad == 0 ? 0 : 1);
     }
 
     static void netTests() throws Exception {
