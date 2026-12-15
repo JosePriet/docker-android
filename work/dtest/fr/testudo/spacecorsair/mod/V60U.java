@@ -36,6 +36,8 @@ public class V60U {
         File tmp = new File(System.getProperty("java.io.tmpdir"), "v60u-" + System.nanoTime());
         tmp.mkdirs();
 
+        plans(tmp);
+
         // ---- signature
         KeyPairGenerator g = KeyPairGenerator.getInstance("EC");
         g.initialize(new java.security.spec.ECGenParameterSpec("secp256r1"));
@@ -337,6 +339,91 @@ public class V60U {
         is("enemy overrides persist over gaps", "enemy_raptor_stage3".equals(ModV35.enemyArt("raptor", 4))
                 && "raptor_stage5".equals(ModV35.enemyArt("raptor", 5)));
         is("all 32 subsets x 5 hulls x 6 stages", true);
+    }
+
+    static void plans(File tmp) throws Exception {
+        File root = new File(tmp, "plan"), dir = new File(root, "apk"), packs = new File(root, "packs");
+        dir.mkdirs(); packs.mkdirs();
+        File base = new File(root, "installed"), apk = new File(dir, "new.apk"), delta = new File(dir, "update.scp");
+        byte[] v45 = {4, 5}, v46 = {4, 6}, target = {4, 7, 0, 1, 2, 3, 4};
+        java.nio.file.Files.write(apk.toPath(), target);
+        String hash = ModContent.sha256(apk);
+        apk.delete();
+        java.nio.file.Files.write(base.toPath(), v45);
+        String a = ModContent.sha256(base);
+        java.nio.file.Files.write(base.toPath(), v46);
+        String b = ModContent.sha256(base);
+        ModUpdate.Manifest m = ModUpdate.parse("sc-manifest=1\napk.build=54\napk.url=full\napk.size=7\napk.sha256=" + hash
+            + "\npatch=" + a + "|from45|aa|5\npatch=" + b + "|from46|bb|3\n");
+        ModUpdate.Plan plan = new ModUpdate.Plan(root, base, 53, m, false);
+        is("v46 matching patch, staging and installer", plan.bytes == 3 && plan.patch.url.equals("from46") && plan.space == ModUpdate.MARGIN + 14);
+        java.nio.file.Files.write(base.toPath(), v45);
+        plan = new ModUpdate.Plan(root, base, 52, m, false);
+        is("v45 larger matching patch", plan.bytes == 5 && plan.patch.url.equals("from45"));
+        java.nio.file.Files.write(ModUpdate.partial(delta, "aa").toPath(), new byte[2]);
+        is("cancelled patch resumes", new ModUpdate.Plan(root, base, 52, m, false).bytes == 3);
+        is("another patch cannot inherit the partial", ModUpdate.remaining(delta, 5, "bb") == 5);
+        java.nio.file.Files.write(delta.toPath(), new byte[5]);
+        m.patches.get(0).sha = ModContent.sha256(delta);
+        is("verified complete patch", new ModUpdate.Plan(root, base, 52, m, false).bytes == 0);
+        java.nio.file.Files.write(base.toPath(), new byte[]{1, 2});
+        plan = new ModUpdate.Plan(root, base, 52, m, false);
+        is("unmatched base quotes full APK", plan.patch == null && plan.bytes == 7);
+        java.nio.file.Files.write(ModUpdate.partial(apk, hash).toPath(), new byte[3]);
+        is("cancelled APK resumes", new ModUpdate.Plan(root, base, 52, m, false).bytes == 4);
+        java.nio.file.Files.write(ModUpdate.partial(apk, hash).toPath(), target);
+        java.nio.file.Files.write(base.toPath(), v45);
+        plan = new ModUpdate.Plan(root, base, 52, m, false);
+        is("complete part wins over patch", plan.bytes == 0 && plan.patch == null);
+        ModUpdate.download("unused", apk, 7, hash, null);
+        plan = new ModUpdate.Plan(root, base, 52, m, false);
+        is("completed APK only needs installer space", plan.bytes == 0 && plan.space == ModUpdate.MARGIN + 7);
+        is("external browser still needs full APK", new ModUpdate.Plan(root, base, 52, m, true).bytes == 7);
+
+        File f = zip(new File(packs, "fixture.zip"), new String[][]{
+            {"pack.txt", "id=fixture\nbuild=52\napi=1\n"}, {"modart/a.webp", "original"}});
+        byte[] good = readAll(f);
+        String sha = ModContent.sha256(f);
+        ModContent.testReset(root);
+        ModContent.setChain(null, Collections.singletonList(new String[]{"fixture", sha}));
+        com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(
+            new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
+        int[] sent = {0};
+        server.createContext("/pack", ex -> {
+            String range = ex.getRequestHeaders().getFirst("Range");
+            int start = range == null ? 0 : Integer.parseInt(range.substring(6, range.length() - 1));
+            if (start > 0) ex.getResponseHeaders().set("Content-Range", "bytes " + start + "-" + (good.length - 1) + "/" + good.length);
+            ex.sendResponseHeaders(start == 0 ? 200 : 206, good.length - start);
+            ex.getResponseBody().write(good, start, good.length - start);
+            sent[0] += good.length - start;
+            ex.close();
+        });
+        server.start();
+        try {
+            ModUpdate.Pack p = new ModUpdate.Pack();
+            p.api = 1; p.build = 52; p.id = "fixture"; p.sha = sha; p.size = f.length();
+            p.url = new java.net.URL("http", server.getAddress().getHostString(), server.getAddress().getPort(), "/pack").toString();
+            m.packs.add(p);
+            is("healthy pack skipped", !new ModUpdate.Plan(root, base, 52, m, false).content.changed);
+            java.nio.file.Files.write(f.toPath(), new byte[good.length]);
+            plan = new ModUpdate.Plan(root, base, 52, m, false);
+            is("same length damage and rollback allowance", plan.content.bytes == p.size
+                && plan.content.space == 2 * p.size + ModUpdate.MARGIN && plan.afterInstall.bytes == 0);
+            ModUpdate.runContent(null, plan.content, 52);
+            is("repair fetches exactly one verified copy", sent[0] == good.length && ModContent.sha256(f).equals(sha));
+            f.delete();
+            File part = new File(packs, "fixture.zip.part");
+            java.nio.file.Files.write(part.toPath(), Arrays.copyOf(good, 17));
+            plan = new ModUpdate.Plan(root, base, 52, m, false);
+            is("cancelled pack retains rollback allowance", plan.content.bytes == good.length - 17
+                && plan.content.space == 2 * good.length - 17 + ModUpdate.MARGIN);
+            ModUpdate.runContent(null, plan.content, 52);
+            is("range resume matches quote", sent[0] == 2 * good.length - 17 && ModContent.sha256(f).equals(sha));
+            f.renameTo(part);
+            plan = new ModUpdate.Plan(root, base, 52, m, false);
+            ModUpdate.runContent(null, plan.content, 52);
+            is("fully received part promoted offline", plan.content.bytes == 0 && f.exists() && !part.exists() && sent[0] == 2 * good.length - 17);
+        } finally { server.stop(0); ModContent.testReset(null); }
     }
 
     static String big(char c) { char[] x = new char[200000]; Random r = new Random(c); for (int i = 0; i < x.length; i++) x[i] = (char) ('a' + r.nextInt(26)); return new String(x); }
