@@ -14,13 +14,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          V=$(cat release/VERSION)
-          echo "VERSION=$V" >> $GITHUB_ENV
-          F=apk/space-corsair-mod-signed-$V.apk
-          test -f "$F"
-          cp "$F" space-corsair-mod.apk
-          sha256sum space-corsair-mod.apk > SHA256SUMS
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Android signature verifier from this repository
+        uses: actions/checkout@v4
+        with:
+          ref: 629936b5c160e0805b4479dac7cd3b175d21d332
+          path: verifier-deps
+          sparse-checkout: tools/uber-apk-signer-1.3.0.jar
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify release APK and build record
+        run: bash scripts/verify-release.sh verifier-deps/tools/uber-apk-signer-1.3.0.jar
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.VERSION }}
@@ -29,6 +34,7 @@ jobs:
           body_path: release/NOTES.md
           prerelease: ${{ contains(env.VERSION, '-test') }}
           make_latest: ${{ !contains(env.VERSION, '-test') }}
+          fail_on_unmatched_files: true
           files: |
             space-corsair-mod.apk
             SHA256SUMS
