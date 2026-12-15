@@ -1141,46 +1141,6 @@ public final class ModLan {
         }
     }
 
-    /** The EnnemisFactory method that builds the named stock enemy class; null = not one (no roll). Loaded without running it. */
-    private static Method enemyMaker(String cn) {
-        if (cn == null || cn.length() > 120 || !cn.startsWith("fr.testudo.spacecorsair.business.ennemis.")) return null;
-        if (enemyMakers.containsKey(cn)) return enemyMakers.get(cn);
-        Method found = null;
-        try {
-            Class<?> c = Class.forName(cn, false, ModLan.class.getClassLoader());
-            if (Ennemis.class.isAssignableFrom(c)) {
-                for (Method m : EnnemisFactory.class.getMethods()) {
-                    Class<?>[] ps = m.getParameterTypes();
-                    if (Modifier.isStatic(m.getModifiers()) && m.getReturnType() == c && ps.length == 2 && ps[0] == int.class && ps[1] == int.class) { found = m; break; }
-                }
-            }
-        } catch (Throwable t) {
-            ModFault.log("ModLan.enemyMaker", t);
-            found = null;
-        }
-        if (enemyMakers.size() < 256) enemyMakers.put(cn, found);
-        return found;
-    }
-
-    /** Guest, game thread: the stock loot roll and the mod's roll for one of the pair's kills, at the kill's position. */
-    private static void rollLoot(Kill k) {
-        try {
-            Method m = enemyMaker(k.cls);
-            if (m == null) return;
-            int lvl = Math.max(1, Math.min(fr.testudo.spacecorsair.business.player.XpBuilder.LEVEL_MAX, k.level));
-            Ennemis ph = (Ennemis) m.invoke(null, lvl, lvl);
-            if (ph == null) return;
-            if (k.elite) ph.setElite(true);
-            ph.position.set(k.x, k.y);
-            if (fr.testudo.spacecorsair.business.player.XpBuilder.canLootFromEnnemisWithLevel(ph.getLevel()))
-                fr.testudo.spacecorsair.business.loot.LootFactory.GenerateLoots(ph.getLootConfig(), ph);
-            ModLoot.drops(ph);
-            killsIn++;
-        } catch (Throwable t) {
-            ModDev.ev("lan", "loot roll failed " + t);
-        }
-    }
-
     // host: queue ranges left out of the stream this frame (its own loot)
     private static final int[] skips = new int[128];
     static int skipN;
