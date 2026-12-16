@@ -19,6 +19,17 @@ stages pack for Hornet. Follow the revisioned wreck recipe in
 `tools/updates/README.md`. Keep each archive below 100 MiB and increase the
 sequence from the actual live manifest. Verify assets before switching the list.
 
+## Release step: private DEV twin (every release)
+
+Owner-only, never published. After the public APK exists, from the same source commit:
+`bash scripts/dev-build.sh v<version> <build> <public.apk>`. It writes
+`/mnt/project-files/space-corsair/private/space-corsair-v<version>-build<build>-DEV-PRIVATE.apk`
+(dev key `assets/corsair_dev.key`, same code as the public APK). Record its SHA-256 in
+the release's directive audit, then attach it to the release thread for the owner's phone.
+Do not stage it in git, a GitHub Release or the update channel, and do not copy it to the PC.
+
+Latest DEV twin: v48 build 55, `1fe410df4df7cf6356e48818d3d4149d7f315c42f878d979bceb88cb0efbdd0a` (source 772a5a38).
+
 ## In v48 (released 2026-12-16, phone test pending)
 
 | PR | What | Audit |
