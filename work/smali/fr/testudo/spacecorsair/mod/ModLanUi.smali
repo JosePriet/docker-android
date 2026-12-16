@@ -1813,6 +1813,10 @@
     :catch_19
     move-exception v0
 
+    const-string v1, "ModLanUi.country"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     const-string v0, ""
 
     goto :goto_18
@@ -1886,7 +1890,7 @@
     .line 238
     sub-float v2, p0, v1
 
-    if-ltz v11, :cond_79
+    if-ltz v11, :cond_7e
 
     const/16 v1, 0x14
 
@@ -2000,10 +2004,15 @@
     :catch_77
     move-exception v1
 
+    .line 246
+    const-string v2, "ModLanUi.drawLabel"
+
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     goto :goto_8
 
     .line 238
-    :cond_79
+    :cond_7e
     const/4 v1, 0x0
 
     goto :goto_1f
@@ -2212,6 +2221,10 @@
 
     :catch_16
     move-exception v1
+
+    const-string v2, "ModLanUi.hasProfile"
+
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_13
 .end method
@@ -3049,6 +3062,10 @@
     .line 161
     :catch_19
     move-exception v0
+
+    const-string v1, "ModLanUi.nick"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     const-string v0, ""
 
@@ -4006,6 +4023,10 @@
     .line 180
     :catch_28
     move-exception v0
+
+    const-string v1, "ModLanUi.save"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_27
 .end method

@@ -186,7 +186,20 @@ def stale(record, lock):
     return out
 
 
-def check_staged(files):
+def check_staged(files, build):
+    # An all-build delta survives upgrades. Only an explicit per-build
+    # replacement can shadow an APK name. Match the runtime's logical stem.
+    seen = set()
+    apk = {os.path.splitext(n)[0] for n in os.listdir(os.path.join(ROOT, DIRS[0]))
+           if n.endswith(('.webp', '.png'))}
+    for rel, _ in files:
+        if not rel.startswith('modart/'): continue
+        name, ext = os.path.splitext(rel[len('modart/'):])
+        if ext not in ('.webp', '.png'): continue
+        if name in seen: sys.exit('duplicate staged art name: ' + name)
+        seen.add(name)
+        if build == 0 and name in apk:
+            sys.exit('build-0 art shadows APK: ' + name)
     probs, record, _ = analyse(ROOT, files)
     lock = os.path.join(ROOT, LOCK)
     if os.path.isfile(lock):
@@ -200,6 +213,11 @@ def main(argv):
     if '--root' in argv: root = argv[argv.index('--root') + 1]
     lock_path = os.path.join(root, LOCK)
     probs, record, info = analyse(root)
+    # Record the actual source pack as well as the existing form, mask,
+    # hotspot, parts and wreck fingerprints. Staging paths never replace it.
+    catalog = images(root)
+    for name, entry in record.items():
+        entry['source'] = os.path.relpath(catalog[name], root) if name in catalog else 'stock'
     for i in info: print('info ' + i)
     if '--write' in argv:
         if probs:
@@ -211,6 +229,9 @@ def main(argv):
     if lock is None: probs.append('no lock file %s (run --write once)' % LOCK)
     else:
         probs += stale(record, lock)
+        for name in sorted(record.keys() & lock.keys()):
+            if record[name] != lock[name]:
+                probs.append(name + ': source or layers differ from approved lock (review before --write)')
         new = sorted(set(record) - set(lock))
         if new: probs.append('not in the lock yet: %s (run --write after a look)' % ', '.join(new[:12]) + (' ...' if len(new) > 12 else ''))
     for p in probs: print('PROBLEM ' + p)

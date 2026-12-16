@@ -50,16 +50,47 @@ jobs:
           CP=/tmp/c:work/game_v168.jar:tools/android-4.1.1.4.jar
           T=${{ github.run_id }}-${{ github.run_attempt }}
           [ "${{ matrix.role }}" = guest ] && sleep 10
-          rc=0
-          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud ${{ matrix.role }} $T direct | tee direct.txt || rc=$?
+          mkdir evidence
+          direct=0
+          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud ${{ matrix.role }} $T direct >evidence/direct.txt || direct=$?
+          echo "$direct" >evidence/direct.rc
+          cat evidence/direct.txt
           sleep 15
           [ "${{ matrix.role }}" = guest ] && sleep 10
-          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud ${{ matrix.role }} $T relay | tee relay.txt || rc=$?
-          echo "## ${{ matrix.role }}" >> $GITHUB_STEP_SUMMARY
-          grep -h NETCLOUD direct.txt relay.txt >> $GITHUB_STEP_SUMMARY
-          test "$rc" -eq 0
-          grep -q '^NETCLOUD ${{ matrix.role }} direct OK ' direct.txt
-          grep -q '^NETCLOUD ${{ matrix.role }} relay OK ' relay.txt
+          relay=0
+          java -cp $CP fr.testudo.spacecorsair.mod.NetCloud ${{ matrix.role }} $T relay >evidence/relay.txt || relay=$?
+          echo "$relay" >evidence/relay.rc
+          cat evidence/relay.txt
+          test "$relay" -eq 0
+          grep -qx 'NETCLOUD ${{ matrix.role }} relay OK relayed=true' evidence/relay.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nat-${{ matrix.role }}-${{ github.run_attempt }}
+          path: evidence
+          if-no-files-found: error
+          retention-days: 1
+  verdict:
+    needs: peer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nat-host-${{ github.run_attempt }}
+          path: evidence/host
+      - uses: actions/download-artifact@v4
+        with:
+          name: nat-guest-${{ github.run_attempt }}
+          path: evidence/guest
+      - name: Require direct connectivity when both mappings are endpoint-independent
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          python3 -I tests/netcloud/gate.py evidence | tee -a "$GITHUB_STEP_SUMMARY"
   selfrelay:
     # Fix list 1B (owner 2026-11-17): our relay client against coturn run on this runner with a test credential.
     # SELFTURN OK = the client is fine and the Metered credential or plan is the fault.

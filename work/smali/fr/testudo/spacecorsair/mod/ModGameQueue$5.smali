@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 110
+    .line 118
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;->val$j:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;->val$message:Ljava/lang/String;
@@ -49,12 +49,12 @@
     .registers 4
 
     .prologue
-    .line 112
+    .line 120
     const-class v1, Lfr/testudo/spacecorsair/mod/ModGameQueue;
 
     monitor-enter v1
 
-    .line 113
+    .line 121
     :try_start_3
     # getter for: Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->access$100()Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
@@ -67,45 +67,34 @@
 
     monitor-exit v1
 
-    .line 117
+    .line 125
     :cond_c
     :goto_c
     return-void
 
-    .line 114
+    .line 122
     :cond_d
     const/4 v0, 0x0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModGameQueue;->active:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->access$102(Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;)Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
-    .line 115
+    .line 123
     monitor-exit v1
     :try_end_12
-    .catchall {:try_start_3 .. :try_end_12} :catchall_30
+    .catchall {:try_start_3 .. :try_end_12} :catchall_26
 
-    .line 116
+    .line 124
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;->val$j:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->reply:Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;->activity:Landroid/app/Activity;
-
-    if-eqz v0, :cond_26
-
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;->val$j:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->reply:Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;->activity:Landroid/app/Activity;
-
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;->canDeliver()Z
 
     move-result v0
 
-    if-nez v0, :cond_c
+    if-eqz v0, :cond_c
 
-    :cond_26
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModGameQueue$5;->val$j:Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModGameQueue$Job;->reply:Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;
@@ -116,14 +105,14 @@
 
     goto :goto_c
 
-    .line 115
-    :catchall_30
+    .line 123
+    :catchall_26
     move-exception v0
 
-    :try_start_31
+    :try_start_27
     monitor-exit v1
-    :try_end_32
-    .catchall {:try_start_31 .. :try_end_32} :catchall_30
+    :try_end_28
+    .catchall {:try_start_27 .. :try_end_28} :catchall_26
 
     throw v0
 .end method

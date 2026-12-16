@@ -52,16 +52,34 @@ json.dump(d, open(p, 'w'))
 PYTEST
 expect "empty atlas rect" fail "albatros atlas rect out of range"
 expect "missing canvas rect" fail "albatros canvas rect out of range"
+mk; python3 -I - "$T/r/records/hull-assets.lock.json" <<'PYLOCK'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p))
+d['albatros']['source'] = 'work/packart/modart/albatros.webp'
+with open(p, 'w') as f: json.dump(d, f)
+PYLOCK
+expect "moved between APK and pack" fail "albatros: source or layers differ"
 mkdir -p "$T/staged/modart"
-pack() { python3 -I tools/updates/pack_build.py "$T/staged" "$T/partial.zip" --id test --build 0 > "$T/pack.log" 2>&1; }
+pack() { python3 -I tools/updates/pack_build.py "$T/staged" "$T/partial.zip" --id test --build "${1:-0}" > "$T/pack.log" 2>&1; }
 cp work/modart/albatros_glow_e.webp "$T/staged/modart/"
+if pack; then echo 'FAIL build-0 APK collision'; exit 1; fi
+grep -q 'build-0 art shadows APK' "$T/pack.log"
+pack 60
+rm "$T/staged/modart/albatros_glow_e.webp"
+cp work/packart_stages/modart/bastion_stage1_glow_e.webp "$T/staged/modart/"
 pack
-python3 -I - "$T/staged/modart/albatros_glow_e.webp" <<'PYTEST'
+cp "$T/staged/modart/bastion_stage1_glow_e.webp" "$T/staged/modart/bastion_stage1_glow_e.png"
+if pack; then echo 'FAIL duplicate staged stem'; exit 1; fi
+grep -q 'duplicate staged art name' "$T/pack.log"
+rm "$T/staged/modart/bastion_stage1_glow_e.png"
+echo 'ok APK shadow rejected, targeted replacement accepted, duplicate stem rejected'
+python3 -I - "$T/staged/modart/bastion_stage1_glow_e.webp" <<'PYTEST'
 from PIL import Image
 import sys
 Image.new('RGBA', (1, 1)).save(sys.argv[1], lossless=True)
 PYTEST
 if pack; then echo "FAIL accepted invalid staged mask"; exit 1; fi
-grep -q "staged hull layers disagree: albatros_glow_e is 1x1" "$T/pack.log"
+grep -q "staged hull layers disagree: bastion_stage1_glow_e is 1x1" "$T/pack.log"
 echo "ok staged partial pack and mismatched mask"
 echo "HULL-ASSETS TEST OK"

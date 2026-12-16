@@ -60,6 +60,7 @@ public class ModLoot {
         try {
             ObjectRegistry.INSTANCE.game.currentLevel.toAdd.add(GamePools.newLoot().init(at, t));
         } catch (Throwable e) {
+            ModFault.log("ModLoot.drop", e);
             toHold(t, ModLang.tr("LOOT: "), 0.9f, 0.9f, 0.9f);
         }
     }
@@ -81,6 +82,7 @@ public class ModLoot {
                 if (ModRep.secretIndex(t) >= 0) continue;            // faction secrets stay faction rewards
                 b[t.getRarety().getRaretySort()].add(t);
             } catch (Throwable e) {
+                ModFault.log("ModLoot.index", e);
                 // skip odd entries
             }
         }
@@ -121,6 +123,7 @@ public class ModLoot {
             if ("warden".equals(k)) return 0.9f;
             return 1.0f;                                           // spartan
         } catch (Throwable t) {
+            ModFault.log("ModLoot.sectorMod", t);
             return 1.0f;
         }
     }
@@ -151,6 +154,7 @@ public class ModLoot {
             int[] fam = FACTION_FAMILIES[f];
             return SpaceObjectType.valueOf(ModWeapons.typeName(fam[(int) (Math.random() * fam.length)], tier));
         } catch (Throwable t) {
+            ModFault.log("ModLoot.factionItem", t);
             return null;
         }
     }
@@ -224,6 +228,7 @@ public class ModLoot {
                 drop(e, SpaceObjectType.valueOf(ModWeapons.typeName(f, tierForPilot())));
             }
         } catch (Exception ex) {
+            ModFault.log("ModLoot.drops", ex);
             // never break a kill
         }
     }
@@ -248,6 +253,7 @@ public class ModLoot {
             if (field && ModEvents.salvageDouble) drop(w, pick(wr, lvl));   // salvage race won: a second item per hull
             if (!w.husk && Math.random() < 0.12) drop(w, SpaceObjectType.valueOf(ModWeapons.typeName((int) (Math.random() * ModWeapons.COUNT), tierForPilot())));
         } catch (Throwable t) {
+            ModFault.log("ModLoot.fromWreck", t);
             // ignore
         }
     }
@@ -258,7 +264,9 @@ public class ModLoot {
         for (SpaceObjectType t : SpaceObjectType.values()) {
             try {
                 if (ModRep.secretIndex(t) >= 0 && !SpaceObjectType.ALL_SHIPS.contains(t) && t.getGearSpec() != null) l.add(t);
-            } catch (Throwable e) { /* skip */ }
+            } catch (Throwable e) {
+                ModFault.log("ModLoot.secretItem", e);
+            }
         }
         return l.isEmpty() ? null : l.get((int) (Math.random() * l.size()));
     }
@@ -280,6 +288,7 @@ public class ModLoot {
                 if (t != null) toHold(t, ModLang.tr("RARE DROP: "), 0.82f, 0.1f, 1.0f);
             }
         } catch (Exception ex) {
+            ModFault.log("ModLoot.bossBonus", ex);
             // ignore
         }
     }

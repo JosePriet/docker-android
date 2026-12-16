@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 756
+    .line 771
     iput-wide p1, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$gen:J
 
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$wl:Ljava/util/concurrent/locks/ReentrantLock;
@@ -57,7 +57,7 @@
     .registers 9
 
     .prologue
-    .line 759
+    .line 774
     :goto_0
     :try_start_0
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$gen:J
@@ -71,7 +71,7 @@
 
     if-nez v0, :cond_86
 
-    .line 762
+    .line 777
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->outLock:Ljava/lang/Object;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1100()Ljava/lang/Object;
 
@@ -81,13 +81,13 @@
     :try_end_f
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_f} :catch_8a
 
-    .line 763
+    .line 778
     :try_start_f
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 764
+    .line 779
     :cond_13
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->reliable:Ljava/util/ArrayList;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1200()Ljava/util/ArrayList;
@@ -118,7 +118,7 @@
 
     if-nez v0, :cond_4e
 
-    .line 765
+    .line 780
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->outLock:Ljava/lang/Object;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1100()Ljava/lang/Object;
 
@@ -128,7 +128,7 @@
 
     invoke-virtual {v0, v4, v5}, Ljava/lang/Object;->wait(J)V
 
-    .line 766
+    .line 781
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
@@ -150,11 +150,11 @@
 
     new-array v2, v2, [B
 
-    fill-array-data v2, :array_de
+    fill-array-data v2, :array_e4
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 768
+    .line 783
     :cond_4e
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->reliable:Ljava/util/ArrayList;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1200()Ljava/util/ArrayList;
@@ -178,7 +178,7 @@
 
     check-cast v0, [[B
 
-    .line 769
+    .line 784
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->reliable:Ljava/util/ArrayList;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1200()Ljava/util/ArrayList;
 
@@ -186,24 +186,24 @@
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
 
-    .line 770
+    .line 785
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->latest:[B
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1300()[B
 
     move-result-object v2
 
-    .line 771
+    .line 786
     const/4 v3, 0x0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModLan;->latest:[B
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLan;->access$1302([B)[B
 
-    .line 772
+    .line 787
     monitor-exit v1
     :try_end_72
     .catchall {:try_start_f .. :try_end_72} :catchall_87
 
-    .line 773
+    .line 788
     :try_start_72
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$wl:Ljava/util/concurrent/locks/ReentrantLock;
 
@@ -211,22 +211,22 @@
     :try_end_77
     .catch Ljava/lang/Throwable; {:try_start_72 .. :try_end_77} :catch_8a
 
-    .line 775
+    .line 790
     :try_start_77
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$gen:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->access$100()J
     :try_end_7c
-    .catchall {:try_start_77 .. :try_end_7c} :catchall_d7
+    .catchall {:try_start_77 .. :try_end_7c} :catchall_dc
 
     move-result-wide v6
 
     cmp-long v1, v4, v6
 
-    if-eqz v1, :cond_99
+    if-eqz v1, :cond_9e
 
-    .line 781
+    .line 796
     :try_start_81
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$wl:Ljava/util/concurrent/locks/ReentrantLock;
 
@@ -234,12 +234,12 @@
     :try_end_86
     .catch Ljava/lang/Throwable; {:try_start_81 .. :try_end_86} :catch_8a
 
-    .line 787
+    .line 803
     :cond_86
     :goto_86
     return-void
 
-    .line 772
+    .line 787
     :catchall_87
     move-exception v0
 
@@ -253,11 +253,16 @@
     :try_end_8a
     .catch Ljava/lang/Throwable; {:try_start_89 .. :try_end_8a} :catch_8a
 
-    .line 784
+    .line 799
     :catch_8a
     move-exception v0
 
-    .line 785
+    .line 800
+    const-string v1, "ModLan.writer"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 801
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$gen:J
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLan;->linkGen:J
@@ -274,15 +279,15 @@
 
     goto :goto_86
 
-    .line 776
-    :cond_99
-    :try_start_99
+    .line 791
+    :cond_9e
+    :try_start_9e
     array-length v3, v0
 
     const/4 v1, 0x0
 
-    :goto_9b
-    if-ge v1, v3, :cond_ae
+    :goto_a0
+    if-ge v1, v3, :cond_b3
 
     aget-object v4, v0, v1
 
@@ -302,38 +307,38 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_9b
+    goto :goto_a0
 
-    .line 777
-    :cond_ae
-    if-eqz v2, :cond_b9
+    .line 792
+    :cond_b3
+    if-eqz v2, :cond_be
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
 
-    if-nez v0, :cond_b9
+    if-nez v0, :cond_be
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$out:Ljava/io/DataOutputStream;
 
     invoke-virtual {v0, v2}, Ljava/io/DataOutputStream;->write([B)V
 
-    .line 778
-    :cond_b9
+    .line 793
+    :cond_be
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$out:Ljava/io/DataOutputStream;
 
     invoke-virtual {v0}, Ljava/io/DataOutputStream;->flush()V
 
-    .line 779
-    if-eqz v2, :cond_d0
+    .line 794
+    if-eqz v2, :cond_d5
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
 
-    if-eqz v0, :cond_c9
+    if-eqz v0, :cond_ce
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$nl:Lfr/testudo/spacecorsair/mod/ModNet$Link;
 
     invoke-virtual {v0, v2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sendLatest([B)V
 
-    :cond_c9
+    :cond_ce
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModLan;->bytesOut:J
 
     array-length v2, v2
@@ -343,32 +348,34 @@
     add-long/2addr v0, v2
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModLan;->bytesOut:J
-    :try_end_d0
-    .catchall {:try_start_99 .. :try_end_d0} :catchall_d7
+    :try_end_d5
+    .catchall {:try_start_9e .. :try_end_d5} :catchall_dc
 
-    .line 781
-    :cond_d0
-    :try_start_d0
+    .line 796
+    :cond_d5
+    :try_start_d5
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$wl:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     goto/16 :goto_0
 
-    :catchall_d7
+    :catchall_dc
     move-exception v0
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLan$8;->val$wl:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    .line 782
+    .line 797
     throw v0
-    :try_end_de
-    .catch Ljava/lang/Throwable; {:try_start_d0 .. :try_end_de} :catch_8a
+    :try_end_e3
+    .catch Ljava/lang/Throwable; {:try_start_d5 .. :try_end_e3} :catch_8a
 
-    .line 766
-    :array_de
+    .line 781
+    nop
+
+    :array_e4
     .array-data 1
         0x9t
         0x0t

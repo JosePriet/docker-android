@@ -155,10 +155,10 @@
     .prologue
     const/4 v2, -0x1
 
-    .line 661
+    .line 444
     invoke-direct {p0}, Ljava/net/Socket;-><init>()V
 
-    .line 624
+    .line 407
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -169,12 +169,12 @@
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastFromRemote:J
 
-    .line 625
+    .line 408
     const/16 v0, 0xc8
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rttMs:I
 
-    .line 627
+    .line 410
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     const/16 v1, 0x1000
@@ -183,71 +183,71 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pending:Ljava/io/ByteArrayOutputStream;
 
-    .line 628
+    .line 411
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
-    .line 634
+    .line 417
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->ahead:Ljava/util/HashMap;
 
-    .line 636
+    .line 419
     const/16 v0, 0x2000
 
     new-array v0, v0, [B
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->in:[B
 
-    .line 639
+    .line 422
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latId:I
 
-    .line 643
+    .line 426
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latWait:Ljava/util/ArrayList;
 
-    .line 644
+    .line 427
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latDone:I
 
-    .line 705
+    .line 488
     new-instance v0, Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-direct {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extra:Ljava/util/concurrent/CopyOnWriteArrayList;
 
-    .line 1031
+    .line 814
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModNet$Link$2;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModNet$Link$2;-><init>(Lfr/testudo/spacecorsair/mod/ModNet$Link;)V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->is:Ljava/io/InputStream;
 
-    .line 1057
+    .line 840
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModNet$Link$3;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModNet$Link$3;-><init>(Lfr/testudo/spacecorsair/mod/ModNet$Link;)V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->os:Ljava/io/OutputStream;
 
-    .line 662
+    .line 445
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
-    .line 663
+    .line 446
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sid:I
 
-    .line 664
+    .line 447
     iput-object p0, p1, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->handler:Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;
 
-    .line 665
+    .line 448
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModNet$Link$1;
@@ -260,19 +260,19 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->timer:Ljava/lang/Thread;
 
-    .line 666
+    .line 449
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->timer:Ljava/lang/Thread;
 
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 667
+    .line 450
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->timer:Ljava/lang/Thread;
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 668
+    .line 451
     return-void
 .end method
 
@@ -280,7 +280,7 @@
     .registers 2
 
     .prologue
-    .line 617
+    .line 400
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->soTimeout:I
 
     return v0
@@ -290,7 +290,7 @@
     .registers 2
 
     .prologue
-    .line 617
+    .line 400
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
     return v0
@@ -300,7 +300,7 @@
     .registers 5
 
     .prologue
-    .line 617
+    .line 400
     invoke-direct {p0, p1, p2, p3}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->take([BII)I
 
     move-result v0
@@ -312,7 +312,7 @@
     .registers 2
 
     .prologue
-    .line 617
+    .line 400
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
     return v0
@@ -322,7 +322,7 @@
     .registers 2
 
     .prologue
-    .line 617
+    .line 400
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->finSeen:Z
 
     return v0
@@ -332,7 +332,7 @@
     .registers 2
 
     .prologue
-    .line 617
+    .line 400
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->dead:Z
 
     return v0
@@ -342,7 +342,7 @@
     .registers 2
 
     .prologue
-    .line 617
+    .line 400
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pending:Ljava/io/ByteArrayOutputStream;
 
     return-object v0
@@ -352,7 +352,7 @@
     .registers 6
 
     .prologue
-    .line 617
+    .line 400
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->written:J
 
     add-long/2addr v0, p1
@@ -366,7 +366,7 @@
     .registers 4
 
     .prologue
-    .line 617
+    .line 400
     invoke-direct {p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pump(J)V
 
     return-void
@@ -376,7 +376,7 @@
     .registers 1
 
     .prologue
-    .line 617
+    .line 400
     invoke-direct {p0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->tick()V
 
     return-void
@@ -388,7 +388,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 854
+    .line 637
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
     add-int/2addr v0, p3
@@ -399,7 +399,7 @@
 
     if-le v0, v2, :cond_30
 
-    .line 855
+    .line 638
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->in:[B
 
     array-length v0, v0
@@ -418,7 +418,7 @@
 
     move v0, v1
 
-    .line 856
+    .line 639
     :goto_18
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
@@ -444,14 +444,14 @@
 
     goto :goto_18
 
-    .line 857
+    .line 640
     :cond_2c
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->in:[B
 
-    .line 858
+    .line 641
     iput v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inHead:I
 
-    .line 860
+    .line 643
     :cond_30
     :goto_30
     if-ge v1, p3, :cond_47
@@ -482,7 +482,7 @@
 
     goto :goto_30
 
-    .line 861
+    .line 644
     :cond_47
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
@@ -490,7 +490,7 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
-    .line 862
+    .line 645
     return-void
 .end method
 
@@ -498,7 +498,7 @@
     .registers 4
 
     .prologue
-    .line 681
+    .line 464
     aget-byte v0, p0, p1
 
     and-int/lit16 v0, v0, 0xff
@@ -542,19 +542,19 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 652
+    .line 435
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->direct:Ljava/util/ArrayList;
 
-    .line 653
+    .line 436
     if-nez v0, :cond_7
 
     move v0, v1
 
-    .line 655
+    .line 438
     :goto_6
     return v0
 
-    .line 654
+    .line 437
     :cond_7
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -602,7 +602,7 @@
     :cond_2f
     move v0, v1
 
-    .line 655
+    .line 438
     goto :goto_6
 .end method
 
@@ -614,7 +614,7 @@
 
     const/4 v3, 0x0
 
-    .line 875
+    .line 658
     const/4 v0, 0x6
 
     invoke-static {p1, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->get4([BI)I
@@ -627,29 +627,29 @@
 
     and-int/lit16 v6, v0, 0xff
 
-    .line 876
+    .line 659
     mul-int/lit8 v0, v6, 0x4
 
     add-int/lit8 v0, v0, 0xb
 
     if-ge p2, v0, :cond_14
 
-    .line 892
+    .line 675
     :cond_13
     :goto_13
     return-void
 
-    .line 877
+    .line 660
     :cond_14
     const/4 v1, -0x1
 
     move v2, v3
 
-    .line 878
+    .line 661
     :goto_16
     if-ge v2, v6, :cond_42
 
-    .line 879
+    .line 662
     mul-int/lit8 v0, v2, 0x4
 
     add-int/lit8 v0, v0, 0xb
@@ -658,7 +658,7 @@
 
     move-result v7
 
-    .line 880
+    .line 663
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -684,7 +684,7 @@
 
     iput-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->sacked:Z
 
-    .line 881
+    .line 664
     :cond_38
     sub-int v0, v7, v5
 
@@ -692,7 +692,7 @@
 
     sub-int v0, v7, v5
 
-    .line 878
+    .line 661
     :goto_3e
     add-int/lit8 v2, v2, 0x1
 
@@ -703,7 +703,7 @@
     :cond_42
     move v2, v3
 
-    .line 884
+    .line 667
     :goto_43
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
@@ -749,11 +749,11 @@
 
     goto :goto_43
 
-    .line 885
+    .line 668
     :cond_6b
     if-ltz v1, :cond_9d
 
-    .line 886
+    .line 669
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -774,7 +774,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;
 
-    .line 887
+    .line 670
     iget-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->sacked:Z
 
     if-nez v4, :cond_73
@@ -785,7 +785,7 @@
 
     if-gt v4, v1, :cond_73
 
-    .line 888
+    .line 671
     iget-wide v6, v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->sentAt:J
 
     sub-long v6, p3, v6
@@ -808,7 +808,7 @@
 
     goto :goto_73
 
-    .line 891
+    .line 674
     :cond_9d
     if-eqz v2, :cond_13
 
@@ -836,7 +836,7 @@
 
     const/4 v1, 0x0
 
-    .line 828
+    .line 611
     invoke-static {p1, v7}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->get4([BI)I
 
     move-result v0
@@ -845,25 +845,25 @@
 
     add-int/lit8 v2, v2, -0x4
 
-    .line 829
+    .line 612
     if-lez v2, :cond_14
 
     const/16 v3, 0x44c
 
     if-le v2, v3, :cond_15
 
-    .line 851
+    .line 634
     :cond_14
     :goto_14
     return-void
 
-    .line 830
+    .line 613
     :cond_15
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rcvNext:I
 
     if-ne v0, v3, :cond_86
 
-    .line 831
+    .line 614
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->aheadBytes:I
@@ -874,17 +874,17 @@
 
     if-gt v0, v6, :cond_14
 
-    .line 832
+    .line 615
     invoke-direct {p0, p1, v5, v2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->append([BII)V
 
-    .line 833
+    .line 616
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rcvNext:I
 
     add-int/2addr v0, v2
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rcvNext:I
 
-    .line 835
+    .line 618
     :goto_29
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->ahead:Ljava/util/HashMap;
 
@@ -924,11 +924,11 @@
 
     goto :goto_29
 
-    .line 836
+    .line 619
     :cond_4a
     invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
 
-    .line 844
+    .line 627
     :cond_4d
     :goto_4d
     const/16 v0, 0x8
@@ -943,7 +943,7 @@
 
     move-result v2
 
-    .line 845
+    .line 628
     const/4 v0, 0x4
 
     mul-int/lit8 v3, v2, 0x4
@@ -954,17 +954,17 @@
 
     move-result-object v3
 
-    .line 846
+    .line 629
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rcvNext:I
 
     invoke-static {v3, v7, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->put4([BII)V
 
-    .line 847
+    .line 630
     int-to-byte v0, v2
 
     aput-byte v0, v3, v5
 
-    .line 849
+    .line 632
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->ahead:Ljava/util/HashMap;
 
     invoke-virtual {v0}, Ljava/util/HashMap;->keySet()Ljava/util/Set;
@@ -990,13 +990,13 @@
 
     if-lt v1, v2, :cond_c4
 
-    .line 850
+    .line 633
     :cond_82
     invoke-direct {p0, v3}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->out([B)V
 
     goto :goto_14
 
-    .line 837
+    .line 620
     :cond_86
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rcvNext:I
 
@@ -1042,13 +1042,13 @@
 
     if-gt v3, v6, :cond_4d
 
-    .line 839
+    .line 622
     new-array v3, v2, [B
 
-    .line 840
+    .line 623
     invoke-static {p1, v5, v3, v1, v2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 841
+    .line 624
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->ahead:Ljava/util/HashMap;
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1057,7 +1057,7 @@
 
     invoke-virtual {v4, v0, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 842
+    .line 625
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->aheadBytes:I
 
     add-int/2addr v0, v2
@@ -1066,7 +1066,7 @@
 
     goto :goto_4d
 
-    .line 849
+    .line 632
     :cond_c4
     mul-int/lit8 v5, v1, 0x4
 
@@ -1093,7 +1093,7 @@
 
     const/4 v1, 0x0
 
-    .line 943
+    .line 726
     const/4 v0, 0x6
 
     invoke-static {p1, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->get4([BI)I
@@ -1116,7 +1116,7 @@
 
     add-int/lit8 v4, v4, -0xa
 
-    .line 944
+    .line 727
     const/16 v5, 0xa
 
     invoke-static {p1, v5}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->get4([BI)I
@@ -1129,7 +1129,7 @@
 
     and-long/2addr v6, v8
 
-    .line 945
+    .line 728
     if-eqz v2, :cond_32
 
     if-ge v0, v2, :cond_32
@@ -1144,12 +1144,12 @@
 
     if-le v4, v5, :cond_33
 
-    .line 966
+    .line 749
     :cond_32
     :goto_32
     return-void
 
-    .line 946
+    .line 729
     :cond_33
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latDone:I
 
@@ -1161,13 +1161,13 @@
 
     if-ne v5, v10, :cond_32
 
-    .line 947
+    .line 730
     :cond_3d
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latId:I
 
     if-eq v3, v5, :cond_57
 
-    .line 948
+    .line 731
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latId:I
 
     if-eq v5, v10, :cond_4b
@@ -1178,7 +1178,7 @@
 
     if-ltz v5, :cond_32
 
-    .line 949
+    .line 732
     :cond_4b
     iput v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latId:I
 
@@ -1192,7 +1192,7 @@
 
     iput-object v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latFrags:[[B
 
-    .line 951
+    .line 734
     :cond_57
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latCnt:I
 
@@ -1204,20 +1204,20 @@
 
     if-nez v2, :cond_32
 
-    .line 952
+    .line 735
     new-array v2, v4, [B
 
-    .line 953
+    .line 736
     const/16 v5, 0x10
 
     invoke-static {p1, v5, v2, v1, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 954
+    .line 737
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latFrags:[[B
 
     aput-object v2, v4, v0
 
-    .line 955
+    .line 738
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latGot:I
 
     add-int/lit8 v0, v0, 0x1
@@ -1228,7 +1228,7 @@
 
     if-lt v0, v2, :cond_32
 
-    .line 957
+    .line 740
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latFrags:[[B
 
     array-length v5, v4
@@ -1250,11 +1250,11 @@
 
     goto :goto_7b
 
-    .line 958
+    .line 741
     :cond_84
     new-array v4, v2, [B
 
-    .line 960
+    .line 743
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latFrags:[[B
 
     array-length v6, v5
@@ -1280,7 +1280,7 @@
 
     goto :goto_8b
 
-    .line 961
+    .line 744
     :cond_98
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latWait:Ljava/util/ArrayList;
 
@@ -1296,7 +1296,7 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 
-    .line 962
+    .line 745
     :cond_a7
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latWait:Ljava/util/ArrayList;
 
@@ -1318,15 +1318,15 @@
 
     invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 963
+    .line 746
     iput v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latDone:I
 
-    .line 964
+    .line 747
     const/4 v0, 0x0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latFrags:[[B
 
-    .line 965
+    .line 748
     invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
 
     goto/16 :goto_32
@@ -1336,24 +1336,24 @@
     .registers 15
 
     .prologue
-    .line 792
+    .line 575
     const/4 v0, 0x1
 
     aget-byte v0, p2, v0
 
     and-int/lit16 v0, v0, 0xff
 
-    .line 793
+    .line 576
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 794
+    .line 577
     const/4 v1, 0x1
 
     if-ne v0, v1, :cond_33
 
-    .line 795
+    .line 578
     const/4 v1, 0x2
 
     const/4 v4, 0x0
@@ -1364,7 +1364,7 @@
 
     invoke-direct {p0, p1, p4, v1}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->toAddr(Ljava/net/InetSocketAddress;Z[B)V
 
-    .line 796
+    .line 579
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
     if-nez v1, :cond_42
@@ -1393,18 +1393,18 @@
 
     invoke-virtual {v0, p1}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 824
+    .line 607
     :cond_32
     :goto_32
     return-void
 
-    .line 797
+    .line 580
     :cond_33
     const/4 v1, 0x2
 
     if-ne v0, v1, :cond_42
 
-    .line 798
+    .line 581
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->acked:Ljava/net/InetSocketAddress;
 
     if-nez v1, :cond_7d
@@ -1413,30 +1413,30 @@
 
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->acked:Ljava/net/InetSocketAddress;
 
-    .line 802
+    .line 585
     :cond_3e
     :goto_3e
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
     if-eqz v1, :cond_32
 
-    .line 804
+    .line 587
     :cond_42
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
     if-eqz v1, :cond_32
 
-    .line 805
+    .line 588
     monitor-enter p0
 
-    .line 806
+    .line 589
     :try_start_47
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRecv:J
 
-    .line 807
+    .line 590
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
-    .line 808
+    .line 591
     if-eqz v1, :cond_9c
 
     invoke-static {v1, p1}, Lfr/testudo/spacecorsair/mod/ModNet;->sameHost(Ljava/net/InetSocketAddress;Ljava/net/InetSocketAddress;)Z
@@ -1451,7 +1451,7 @@
 
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastFromRemote:J
 
-    .line 810
+    .line 593
     :cond_59
     :goto_59
     const/4 v1, 0x3
@@ -1464,14 +1464,14 @@
 
     invoke-direct {p0, p2, p3}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->onData([BI)V
 
-    .line 818
+    .line 601
     :cond_63
     :goto_63
     monitor-exit p0
     :try_end_64
     .catchall {:try_start_47 .. :try_end_64} :catchall_ad
 
-    .line 819
+    .line 602
     const/4 v1, 0x6
 
     if-ne v0, v1, :cond_32
@@ -1480,7 +1480,7 @@
 
     if-lt p3, v0, :cond_32
 
-    .line 820
+    .line 603
     const/4 v0, 0x7
 
     const/16 v1, 0x8
@@ -1489,7 +1489,7 @@
 
     move-result-object v0
 
-    .line 821
+    .line 604
     const/4 v1, 0x6
 
     const/4 v2, 0x6
@@ -1498,12 +1498,12 @@
 
     invoke-static {p2, v1, v0, v2, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 822
+    .line 605
     invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->out([B)V
 
     goto :goto_32
 
-    .line 799
+    .line 582
     :cond_7d
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
@@ -1523,7 +1523,7 @@
 
     if-eqz v1, :cond_3e
 
-    .line 800
+    .line 583
     monitor-enter p0
 
     :try_start_90
@@ -1548,7 +1548,7 @@
 
     throw v0
 
-    .line 809
+    .line 592
     :cond_9c
     :try_start_9c
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastFromRemote:J
@@ -1569,7 +1569,7 @@
 
     goto :goto_59
 
-    .line 818
+    .line 601
     :catchall_ad
     move-exception v0
 
@@ -1579,7 +1579,7 @@
 
     throw v0
 
-    .line 811
+    .line 594
     :cond_b0
     const/4 v1, 0x4
 
@@ -1594,7 +1594,7 @@
 
     goto :goto_63
 
-    .line 812
+    .line 595
     :cond_bb
     const/4 v1, 0x5
 
@@ -1608,7 +1608,7 @@
 
     goto :goto_63
 
-    .line 813
+    .line 596
     :cond_c6
     const/4 v1, 0x7
 
@@ -1618,7 +1618,7 @@
 
     if-lt p3, v1, :cond_fd
 
-    .line 814
+    .line 597
     const/4 v1, 0x6
 
     invoke-static {p2, v1}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->get4([BI)I
@@ -1645,7 +1645,7 @@
 
     or-long/2addr v4, v6
 
-    .line 815
+    .line 598
     const-wide/16 v6, 0x1
 
     const-wide/16 v8, 0x1388
@@ -1662,7 +1662,7 @@
 
     long-to-int v1, v2
 
-    .line 816
+    .line 599
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->rttMs:I
 
     mul-int/lit8 v2, v2, 0x7
@@ -1675,7 +1675,7 @@
 
     goto/16 :goto_63
 
-    .line 817
+    .line 600
     :cond_fd
     const/16 v1, 0x8
 
@@ -1696,7 +1696,7 @@
     .registers 4
 
     .prologue
-    .line 683
+    .line 466
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->viaRelay:Z
@@ -1710,12 +1710,12 @@
     .registers 6
 
     .prologue
-    .line 673
+    .line 456
     add-int/lit8 v0, p2, 0x6
 
     new-array v0, v0, [B
 
-    .line 674
+    .line 457
     const/4 v1, 0x0
 
     const/16 v2, -0x3b
@@ -1728,7 +1728,7 @@
 
     aput-byte v2, v0, v1
 
-    .line 675
+    .line 458
     const/4 v1, 0x2
 
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sid:I
@@ -1767,7 +1767,7 @@
 
     aput-byte v2, v0, v1
 
-    .line 676
+    .line 459
     return-object v0
 .end method
 
@@ -1777,7 +1777,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 905
+    .line 688
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pending:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->size()I
@@ -1790,12 +1790,12 @@
 
     if-nez v0, :cond_e
 
-    .line 922
+    .line 705
     :cond_d
     :goto_d
     return-void
 
-    .line 906
+    .line 689
     :cond_e
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pending:Ljava/io/ByteArrayOutputStream;
 
@@ -1805,7 +1805,7 @@
 
     move v0, v1
 
-    .line 908
+    .line 691
     :goto_15
     array-length v3, v2
 
@@ -1821,7 +1821,7 @@
 
     if-ge v3, v4, :cond_4e
 
-    .line 909
+    .line 692
     const/16 v3, 0x44c
 
     array-length v4, v2
@@ -1832,58 +1832,58 @@
 
     move-result v3
 
-    .line 910
+    .line 693
     new-instance v4, Lfr/testudo/spacecorsair/mod/ModNet$Seg;
 
     const/4 v5, 0x0
 
     invoke-direct {v4, v5}, Lfr/testudo/spacecorsair/mod/ModNet$Seg;-><init>(Lfr/testudo/spacecorsair/mod/ModNet$1;)V
 
-    .line 911
+    .line 694
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sendOff:I
 
     iput v5, v4, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->off:I
 
-    .line 912
+    .line 695
     new-array v5, v3, [B
 
     iput-object v5, v4, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->data:[B
 
-    .line 913
+    .line 696
     iget-object v5, v4, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->data:[B
 
     invoke-static {v2, v0, v5, v1, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 914
+    .line 697
     iput-wide p1, v4, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->firstAt:J
 
-    .line 915
+    .line 698
     iget v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sendOff:I
 
     add-int/2addr v5, v3
 
     iput v5, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sendOff:I
 
-    .line 916
+    .line 699
     add-int/2addr v0, v3
 
-    .line 917
+    .line 700
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
     invoke-virtual {v3, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 918
+    .line 701
     invoke-direct {p0, v4, p1, p2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sendSeg(Lfr/testudo/spacecorsair/mod/ModNet$Seg;J)V
 
     goto :goto_15
 
-    .line 920
+    .line 703
     :cond_4e
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pending:Ljava/io/ByteArrayOutputStream;
 
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->reset()V
 
-    .line 921
+    .line 704
     array-length v1, v2
 
     if-ge v0, v1, :cond_d
@@ -1903,7 +1903,7 @@
     .registers 5
 
     .prologue
-    .line 679
+    .line 462
     ushr-int/lit8 v0, p2, 0x18
 
     int-to-byte v0, v0
@@ -1939,7 +1939,7 @@
     .registers 10
 
     .prologue
-    .line 895
+    .line 678
     const/4 v0, 0x3
 
     iget-object v1, p1, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->data:[B
@@ -1952,14 +1952,14 @@
 
     move-result-object v0
 
-    .line 896
+    .line 679
     const/4 v1, 0x6
 
     iget v2, p1, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->off:I
 
     invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->put4([BII)V
 
-    .line 897
+    .line 680
     iget-object v1, p1, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->data:[B
 
     const/4 v2, 0x0
@@ -1972,20 +1972,20 @@
 
     invoke-static {v1, v2, v0, v3, v4}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 898
+    .line 681
     iput-wide p2, p1, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->sentAt:J
 
-    .line 899
+    .line 682
     iget v1, p1, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->tries:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p1, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->tries:I
 
-    .line 900
+    .line 683
     invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->out([B)V
 
-    .line 901
+    .line 684
     return-void
 .end method
 
@@ -1993,14 +1993,14 @@
     .registers 10
 
     .prologue
-    .line 865
+    .line 648
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
     invoke-static {p3, v0}, Ljava/lang/Math;->min(II)I
 
     move-result v1
 
-    .line 866
+    .line 649
     const/4 v0, 0x0
 
     :goto_7
@@ -2028,7 +2028,7 @@
 
     goto :goto_7
 
-    .line 867
+    .line 650
     :cond_1b
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inHead:I
 
@@ -2042,14 +2042,14 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inHead:I
 
-    .line 868
+    .line 651
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
     sub-int/2addr v0, v1
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
-    .line 869
+    .line 652
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->consumed:J
 
     int-to-long v4, v1
@@ -2058,7 +2058,7 @@
 
     iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->consumed:J
 
-    .line 870
+    .line 653
     return v1
 .end method
 
@@ -2072,34 +2072,34 @@
 
     const/4 v2, 0x0
 
-    .line 998
+    .line 781
     :cond_3
     :goto_3
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
-    if-nez v0, :cond_df
+    if-nez v0, :cond_22
 
-    .line 999
+    .line 782
     const-wide/16 v4, 0x14
 
     :try_start_9
     invoke-static {v4, v5}, Ljava/lang/Thread;->sleep(J)V
     :try_end_c
-    .catch Ljava/lang/InterruptedException; {:try_start_9 .. :try_end_c} :catch_de
+    .catch Ljava/lang/InterruptedException; {:try_start_9 .. :try_end_c} :catch_1c
 
-    .line 1000
+    .line 783
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
 
-    .line 1002
+    .line 785
     monitor-enter p0
 
-    .line 1003
+    .line 786
     :try_start_11
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
-    if-nez v0, :cond_1c
+    if-nez v0, :cond_23
 
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRecv:J
 
@@ -2107,7 +2107,7 @@
 
     goto :goto_3
 
-    .line 1013
+    .line 796
     :catchall_19
     move-exception v0
 
@@ -2117,9 +2117,21 @@
 
     throw v0
 
-    .line 1004
-    :cond_1c
-    :try_start_1c
+    .line 782
+    :catch_1c
+    move-exception v0
+
+    const-string v1, "ModNet.tick"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 811
+    :cond_22
+    return-void
+
+    .line 787
+    :cond_23
+    :try_start_23
     iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRecv:J
 
     sub-long v6, v4, v6
@@ -2128,11 +2140,11 @@
 
     cmp-long v0, v6, v8
 
-    if-lez v0, :cond_30
+    if-lez v0, :cond_37
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->dead:Z
 
-    if-nez v0, :cond_30
+    if-nez v0, :cond_37
 
     const/4 v0, 0x1
 
@@ -2140,8 +2152,8 @@
 
     invoke-virtual {p0}, Ljava/lang/Object;->notifyAll()V
 
-    .line 1005
-    :cond_30
+    .line 788
+    :cond_37
     const/16 v0, 0x50
 
     const/16 v3, 0x7d0
@@ -2160,20 +2172,20 @@
 
     move-result v3
 
-    .line 1006
+    .line 789
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v6
 
-    :cond_48
-    :goto_48
+    :cond_4f
+    :goto_4f
     invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_7a
+    if-eqz v0, :cond_81
 
     invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2181,12 +2193,12 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;
 
-    .line 1007
+    .line 790
     iget-boolean v7, v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->sacked:Z
 
-    if-nez v7, :cond_48
+    if-nez v7, :cond_4f
 
-    .line 1008
+    .line 791
     const-wide/16 v8, 0x7d0
 
     int-to-long v10, v3
@@ -2213,24 +2225,24 @@
 
     move-result-wide v8
 
-    .line 1009
+    .line 792
     iget-wide v10, v0, Lfr/testudo/spacecorsair/mod/ModNet$Seg;->sentAt:J
 
     sub-long v10, v4, v10
 
     cmp-long v7, v10, v8
 
-    if-ltz v7, :cond_48
+    if-ltz v7, :cond_4f
 
     invoke-direct {p0, v0, v4, v5}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->sendSeg(Lfr/testudo/spacecorsair/mod/ModNet$Seg;J)V
 
-    goto :goto_48
+    goto :goto_4f
 
-    .line 1011
-    :cond_7a
+    .line 794
+    :cond_81
     invoke-direct {p0, v4, v5}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pump(J)V
 
-    .line 1012
+    .line 795
     iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastPing:J
 
     sub-long v6, v4, v6
@@ -2239,29 +2251,29 @@
 
     cmp-long v0, v6, v8
 
-    if-ltz v0, :cond_e0
+    if-ltz v0, :cond_e5
 
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastPing:J
 
     move v0, v1
 
-    .line 1013
-    :goto_8a
+    .line 796
+    :goto_91
     monitor-exit p0
-    :try_end_8b
-    .catchall {:try_start_1c .. :try_end_8b} :catchall_19
+    :try_end_92
+    .catchall {:try_start_23 .. :try_end_92} :catchall_19
 
-    .line 1014
+    .line 797
     if-eqz v0, :cond_3
 
-    .line 1015
+    .line 798
     const/16 v0, 0x8
 
     invoke-direct {p0, v14, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pkt(II)[B
 
     move-result-object v0
 
-    .line 1016
+    .line 799
     const/16 v3, 0x20
 
     ushr-long v6, v4, v3
@@ -2276,24 +2288,24 @@
 
     invoke-static {v0, v3, v6}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->put4([BII)V
 
-    .line 1017
+    .line 800
     invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->out([B)V
 
-    .line 1018
+    .line 801
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->turn:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
-    .line 1019
-    if-eqz v0, :cond_ad
+    .line 802
+    if-eqz v0, :cond_b4
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->keep()V
 
-    .line 1020
-    :cond_ad
+    .line 803
+    :cond_b4
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->direct:Ljava/util/ArrayList;
 
-    .line 1021
+    .line 804
     if-eqz v0, :cond_3
 
     iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRetry:J
@@ -2312,20 +2324,20 @@
 
     if-eqz v3, :cond_3
 
-    .line 1022
+    .line 805
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRetry:J
 
-    .line 1023
+    .line 806
     invoke-direct {p0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pkt(II)[B
 
     move-result-object v3
 
-    .line 1024
+    .line 807
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v4
 
-    :goto_cb
+    :goto_d2
     invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
@@ -2344,41 +2356,33 @@
 
     invoke-virtual {v5, v0, v3, v6}, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->send(Ljava/net/SocketAddress;[BI)V
 
-    goto :goto_cb
+    goto :goto_d2
 
-    .line 999
-    :catch_de
-    move-exception v0
-
-    .line 1028
-    :cond_df
-    return-void
-
-    :cond_e0
+    :cond_e5
     move v0, v2
 
-    goto :goto_8a
+    goto :goto_91
 .end method
 
 .method private toAddr(Ljava/net/InetSocketAddress;Z[B)V
     .registers 6
 
     .prologue
-    .line 686
+    .line 469
     if-nez p1, :cond_3
 
-    .line 690
+    .line 473
     :cond_2
     :goto_2
     return-void
 
-    .line 687
+    .line 470
     :cond_3
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->turn:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
-    .line 688
+    .line 471
     if-eqz p2, :cond_10
 
     if-eqz v0, :cond_2
@@ -2389,7 +2393,7 @@
 
     goto :goto_2
 
-    .line 689
+    .line 472
     :cond_10
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
@@ -2406,12 +2410,12 @@
     .registers 3
 
     .prologue
-    .line 1105
+    .line 888
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
-    .line 1106
+    .line 889
     monitor-enter p0
 
     :try_start_4
@@ -2421,12 +2425,12 @@
     :try_end_8
     .catchall {:try_start_4 .. :try_end_8} :catchall_19
 
-    .line 1107
+    .line 890
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->timer:Ljava/lang/Thread;
 
     invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 1108
+    .line 891
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->handler:Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;
@@ -2439,11 +2443,11 @@
 
     iput-object v1, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->handler:Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;
 
-    .line 1109
+    .line 892
     :cond_18
     return-void
 
-    .line 1106
+    .line 889
     :catchall_19
     move-exception v0
 
@@ -2470,7 +2474,7 @@
     .end annotation
 
     .prologue
-    .line 710
+    .line 493
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
     if-nez v0, :cond_8
@@ -2479,18 +2483,18 @@
 
     if-eqz v0, :cond_9
 
-    .line 724
+    .line 507
     :cond_8
     :goto_8
     return-void
 
-    .line 711
+    .line 494
     :cond_9
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->turn:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
-    .line 712
+    .line 495
     if-eqz p1, :cond_2b
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2511,7 +2515,7 @@
 
     check-cast v0, Ljava/net/InetSocketAddress;
 
-    .line 713
+    .line 496
     if-eqz v0, :cond_2b
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extra:Ljava/util/concurrent/CopyOnWriteArrayList;
@@ -2524,7 +2528,7 @@
 
     if-lt v1, v2, :cond_45
 
-    .line 720
+    .line 503
     :cond_2b
     if-eqz p2, :cond_8
 
@@ -2536,7 +2540,7 @@
 
     if-nez v0, :cond_8
 
-    .line 721
+    .line 504
     if-eqz v3, :cond_42
 
     iget-object v0, v3, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->relayed:Ljava/net/InetSocketAddress;
@@ -2550,20 +2554,20 @@
 
     invoke-virtual {v3, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->permit(Ljava/net/InetAddress;)V
     :try_end_42
-    .catch Ljava/lang/Throwable; {:try_start_3b .. :try_end_42} :catch_76
+    .catch Ljava/lang/Throwable; {:try_start_3b .. :try_end_42} :catch_7b
 
-    .line 722
+    .line 505
     :cond_42
     :goto_42
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extraRelay:Ljava/net/InetSocketAddress;
 
     goto :goto_8
 
-    .line 714
+    .line 497
     :cond_45
     const/4 v2, 0x0
 
-    .line 715
+    .line 498
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extra:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v1}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
@@ -2575,7 +2579,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_78
+    if-eqz v1, :cond_82
 
     invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2591,16 +2595,16 @@
 
     const/4 v1, 0x1
 
-    .line 716
+    .line 499
     :goto_5f
     if-nez v1, :cond_13
 
-    .line 717
+    .line 500
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extra:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v1, v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 718
+    .line 501
     if-eqz v3, :cond_13
 
     iget-object v1, v3, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->relayed:Ljava/net/InetSocketAddress;
@@ -2621,15 +2625,23 @@
     :catch_74
     move-exception v0
 
+    const-string v1, "ModNet.addTargets"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     goto :goto_13
 
-    .line 721
-    :catch_76
+    .line 504
+    :catch_7b
     move-exception v0
+
+    const-string v1, "ModNet.addTargets.2"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_42
 
-    :cond_78
+    :cond_82
     move v1, v2
 
     goto :goto_5f
@@ -2641,30 +2653,30 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 1113
+    .line 896
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
     if-eqz v0, :cond_6
 
-    .line 1126
+    .line 909
     :cond_5
     :goto_5
     return-void
 
-    .line 1114
+    .line 897
     :cond_6
     monitor-enter p0
 
-    .line 1115
+    .line 898
     :try_start_7
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 1116
+    .line 899
     invoke-direct {p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pump(J)V
 
-    .line 1117
+    .line 900
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->unacked:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -2703,7 +2715,7 @@
 
     goto :goto_14
 
-    .line 1118
+    .line 901
     :catchall_32
     move-exception v0
 
@@ -2719,7 +2731,7 @@
     :try_end_36
     .catchall {:try_start_35 .. :try_end_36} :catchall_32
 
-    .line 1119
+    .line 902
     const/16 v0, 0x8
 
     invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->pkt(II)[B
@@ -2728,7 +2740,7 @@
 
     move v0, v1
 
-    .line 1120
+    .line 903
     :goto_3d
     const/4 v1, 0x3
 
@@ -2740,13 +2752,13 @@
 
     goto :goto_3d
 
-    .line 1121
+    .line 904
     :cond_46
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
-    .line 1122
+    .line 905
     monitor-enter p0
 
     :try_start_4a
@@ -2756,17 +2768,17 @@
     :try_end_4e
     .catchall {:try_start_4a .. :try_end_4e} :catchall_61
 
-    .line 1123
+    .line 906
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->timer:Ljava/lang/Thread;
 
     invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
 
-    .line 1124
+    .line 907
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->handler:Lfr/testudo/spacecorsair/mod/ModNet$PeerHandler;
 
-    .line 1125
+    .line 908
     if-eq v0, p0, :cond_5b
 
     if-nez v0, :cond_5
@@ -2778,7 +2790,7 @@
 
     goto :goto_5
 
-    .line 1122
+    .line 905
     :catchall_61
     move-exception v0
 
@@ -2805,17 +2817,17 @@
     .end annotation
 
     .prologue
-    .line 727
+    .line 510
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2, p1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 729
+    .line 512
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v4
 
-    .line 730
+    .line 513
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -2824,34 +2836,34 @@
 
     move-result-object v3
 
-    .line 731
+    .line 514
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->turn:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
-    .line 732
-    if-eqz v6, :cond_54
+    .line 515
+    if-eqz v6, :cond_59
 
     iget-object v0, v6, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->relayed:Ljava/net/InetSocketAddress;
 
-    if-eqz v0, :cond_54
+    if-eqz v0, :cond_59
 
-    .line 733
+    .line 516
     new-instance v1, Ljava/util/HashSet;
 
     invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
 
-    .line 734
+    .line 517
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 735
+    .line 518
     if-eqz p2, :cond_28
 
     invoke-virtual {v0, p2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 736
+    .line 519
     :cond_28
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -2863,7 +2875,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_54
+    if-eqz v0, :cond_59
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2871,7 +2883,7 @@
 
     check-cast v0, Ljava/net/InetSocketAddress;
 
-    .line 737
+    .line 520
     invoke-virtual {v0}, Ljava/net/InetSocketAddress;->getAddress()Ljava/net/InetAddress;
 
     move-result-object v8
@@ -2890,7 +2902,7 @@
 
     if-eqz v8, :cond_2c
 
-    .line 738
+    .line 521
     :try_start_4a
     invoke-virtual {v0}, Ljava/net/InetSocketAddress;->getAddress()Ljava/net/InetAddress;
 
@@ -2905,84 +2917,88 @@
     :catch_52
     move-exception v0
 
+    const-string v8, "ModNet.connect"
+
+    invoke-static {v8, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
     goto :goto_2c
 
-    .line 741
-    :cond_54
-    if-nez p3, :cond_5c
+    .line 524
+    :cond_59
+    if-nez p3, :cond_61
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_74
+    if-eqz v0, :cond_79
 
-    :cond_5c
+    :cond_61
     const/4 v0, 0x1
 
-    .line 742
-    :goto_5d
+    .line 525
+    :goto_62
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
-    if-nez v1, :cond_6e
+    if-nez v1, :cond_73
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->acked:Ljava/net/InetSocketAddress;
 
-    if-nez v1, :cond_6e
+    if-nez v1, :cond_73
 
-    .line 743
+    .line 526
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
 
     sub-long/2addr v8, v4
 
-    .line 744
+    .line 527
     cmp-long v1, v8, p6
 
-    if-lez v1, :cond_76
+    if-lez v1, :cond_7b
 
-    .line 759
-    :cond_6e
+    .line 542
+    :cond_73
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->acked:Ljava/net/InetSocketAddress;
 
-    if-nez v0, :cond_f3
+    if-nez v0, :cond_fe
 
     const/4 v0, 0x0
 
-    .line 768
-    :goto_73
+    .line 551
+    :goto_78
     return v0
 
-    .line 741
-    :cond_74
+    .line 524
+    :cond_79
     const/4 v0, 0x0
 
-    goto :goto_5d
+    goto :goto_62
 
-    .line 745
-    :cond_76
+    .line 528
+    :cond_7b
     cmp-long v1, v8, p4
 
-    if-lez v1, :cond_11b
+    if-lez v1, :cond_126
 
     const/4 v1, 0x1
 
-    .line 746
-    :goto_7b
+    .line 529
+    :goto_80
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extra:Ljava/util/concurrent/CopyOnWriteArrayList;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
 
-    :cond_81
-    :goto_81
+    :cond_86
+    :goto_86
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_9d
+    if-eqz v0, :cond_a2
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -2994,42 +3010,42 @@
 
     move-result v8
 
-    if-nez v8, :cond_81
+    if-nez v8, :cond_86
 
     invoke-virtual {v0, p2}, Ljava/net/InetSocketAddress;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-nez v8, :cond_81
+    if-nez v8, :cond_86
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    goto :goto_81
+    goto :goto_86
 
-    .line 747
-    :cond_9d
+    .line 530
+    :cond_a2
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->extraRelay:Ljava/net/InetSocketAddress;
 
-    .line 748
-    if-eqz v0, :cond_a2
+    .line 531
+    if-eqz v0, :cond_a7
 
     move-object p2, v0
 
-    .line 749
-    :cond_a2
-    if-nez p3, :cond_c5
+    .line 532
+    :cond_a7
+    if-nez p3, :cond_ca
 
-    .line 750
+    .line 533
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
 
-    :goto_a8
+    :goto_ad
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_bb
+    if-eqz v0, :cond_c0
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3043,13 +3059,13 @@
 
     invoke-virtual {v8, v0, v3, v9}, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->send(Ljava/net/SocketAddress;[BI)V
 
-    goto :goto_a8
+    goto :goto_ad
 
-    .line 751
-    :cond_bb
-    if-eqz v1, :cond_c5
+    .line 534
+    :cond_c0
+    if-eqz v1, :cond_ca
 
-    if-eqz p2, :cond_c5
+    if-eqz p2, :cond_ca
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->w:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
@@ -3057,27 +3073,27 @@
 
     invoke-virtual {v0, p2, v3, v7}, Lfr/testudo/spacecorsair/mod/ModNet$Wire;->send(Ljava/net/SocketAddress;[BI)V
 
-    .line 753
-    :cond_c5
-    if-eqz v1, :cond_e8
+    .line 536
+    :cond_ca
+    if-eqz v1, :cond_ed
 
-    if-eqz v6, :cond_e8
+    if-eqz v6, :cond_ed
 
     iget-object v0, v6, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->relayed:Ljava/net/InetSocketAddress;
 
-    if-eqz v0, :cond_e8
+    if-eqz v0, :cond_ed
 
-    .line 754
+    .line 537
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
 
-    :goto_d1
+    :goto_d6
     invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_e2
+    if-eqz v0, :cond_e7
 
     invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -3089,65 +3105,69 @@
 
     invoke-virtual {v6, v0, v3, v8}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->send(Ljava/net/InetSocketAddress;[BI)V
 
-    goto :goto_d1
+    goto :goto_d6
 
-    .line 755
-    :cond_e2
-    if-eqz p2, :cond_e8
+    .line 538
+    :cond_e7
+    if-eqz p2, :cond_ed
 
     array-length v0, v3
 
     invoke-virtual {v6, p2, v3, v0}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->send(Ljava/net/InetSocketAddress;[BI)V
 
-    .line 757
-    :cond_e8
+    .line 540
+    :cond_ed
     const-wide/16 v8, 0x96
 
-    :try_start_ea
+    :try_start_ef
     invoke-static {v8, v9}, Ljava/lang/Thread;->sleep(J)V
-    :try_end_ed
-    .catch Ljava/lang/InterruptedException; {:try_start_ea .. :try_end_ed} :catch_f0
+    :try_end_f2
+    .catch Ljava/lang/InterruptedException; {:try_start_ef .. :try_end_f2} :catch_f5
 
     move v0, v1
 
-    .line 758
-    goto/16 :goto_5d
+    .line 541
+    goto/16 :goto_62
 
-    .line 757
-    :catch_f0
+    .line 540
+    :catch_f5
     move-exception v0
+
+    const-string v1, "ModNet.connect.2"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     const/4 v0, 0x0
 
-    goto :goto_73
+    goto/16 :goto_78
 
-    .line 760
-    :cond_f3
+    .line 543
+    :cond_fe
     monitor-enter p0
 
-    .line 761
-    :try_start_f4
+    .line 544
+    :try_start_ff
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->acked:Ljava/net/InetSocketAddress;
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
-    .line 762
+    .line 545
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->ackedRelay:Z
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->viaRelay:Z
 
-    .line 763
-    if-eqz p3, :cond_112
+    .line 546
+    if-eqz p3, :cond_11d
 
     const/4 v0, 0x0
 
-    :goto_ff
+    :goto_10a
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->direct:Ljava/util/ArrayList;
 
-    .line 764
+    .line 547
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->peerRelay:Ljava/net/InetSocketAddress;
 
-    .line 765
+    .line 548
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -3156,51 +3176,51 @@
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRecv:J
 
-    .line 766
+    .line 549
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
-    .line 767
+    .line 550
     monitor-exit p0
 
-    .line 768
+    .line 551
     const/4 v0, 0x1
 
-    goto/16 :goto_73
+    goto/16 :goto_78
 
-    .line 763
-    :cond_112
+    .line 546
+    :cond_11d
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    goto :goto_ff
+    goto :goto_10a
 
-    .line 767
-    :catchall_118
+    .line 550
+    :catchall_123
     move-exception v0
 
     monitor-exit p0
-    :try_end_11a
-    .catchall {:try_start_f4 .. :try_end_11a} :catchall_118
+    :try_end_125
+    .catchall {:try_start_ff .. :try_end_125} :catchall_123
 
     throw v0
 
-    :cond_11b
+    :cond_126
     move v1, v0
 
-    goto/16 :goto_7b
+    goto/16 :goto_80
 .end method
 
 .method connectTo(Ljava/net/InetSocketAddress;)V
     .registers 4
 
     .prologue
-    .line 779
+    .line 562
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
-    .line 780
+    .line 563
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -3209,12 +3229,12 @@
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->lastRecv:J
 
-    .line 781
+    .line 564
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
-    .line 782
+    .line 565
     return-void
 .end method
 
@@ -3222,7 +3242,7 @@
     .registers 2
 
     .prologue
-    .line 658
+    .line 441
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->finSeen:Z
 
     return v0
@@ -3232,7 +3252,7 @@
     .registers 2
 
     .prologue
-    .line 1093
+    .line 876
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
     if-nez v0, :cond_6
@@ -3258,7 +3278,7 @@
     .registers 2
 
     .prologue
-    .line 1077
+    .line 860
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->is:Ljava/io/InputStream;
 
     return-object v0
@@ -3268,7 +3288,7 @@
     .registers 2
 
     .prologue
-    .line 1079
+    .line 862
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->os:Ljava/io/OutputStream;
 
     return-object v0
@@ -3278,7 +3298,7 @@
     .registers 2
 
     .prologue
-    .line 1095
+    .line 878
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
     if-nez v0, :cond_6
@@ -3300,7 +3320,7 @@
     .registers 2
 
     .prologue
-    .line 1097
+    .line 880
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
     return-object v0
@@ -3310,7 +3330,7 @@
     .registers 2
 
     .prologue
-    .line 1083
+    .line 866
     monitor-enter p0
 
     :try_start_1
@@ -3334,7 +3354,7 @@
     .registers 2
 
     .prologue
-    .line 1101
+    .line 884
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
     return v0
@@ -3344,7 +3364,7 @@
     .registers 2
 
     .prologue
-    .line 1099
+    .line 882
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->started:Z
 
     if-eqz v0, :cond_a
@@ -3373,14 +3393,14 @@
     .end annotation
 
     .prologue
-    .line 973
+    .line 756
     monitor-enter p0
 
-    .line 975
+    .line 758
     :goto_1
     const/4 v1, 0x0
 
-    .line 976
+    .line 759
     :goto_2
     :try_start_2
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->latWait:Ljava/util/ArrayList;
@@ -3437,7 +3457,7 @@
 
     goto :goto_2
 
-    .line 977
+    .line 760
     :cond_32
     if-eqz v1, :cond_37
 
@@ -3445,11 +3465,11 @@
 
     move-object v0, v1
 
-    .line 985
+    .line 768
     :goto_36
     return-object v0
 
-    .line 978
+    .line 761
     :cond_37
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
 
@@ -3457,7 +3477,7 @@
 
     if-lt v0, v1, :cond_af
 
-    .line 979
+    .line 762
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->in:[B
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inHead:I
@@ -3534,7 +3554,7 @@
 
     or-int/2addr v1, v0
 
-    .line 981
+    .line 764
     if-ltz v1, :cond_81
 
     if-le v1, p1, :cond_9d
@@ -3564,7 +3584,7 @@
 
     throw v0
 
-    .line 993
+    .line 776
     :catchall_9a
     move-exception v0
 
@@ -3574,7 +3594,7 @@
 
     throw v0
 
-    .line 982
+    .line 765
     :cond_9d
     :try_start_9d
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->inSize:I
@@ -3583,24 +3603,24 @@
 
     if-lt v0, v2, :cond_af
 
-    .line 983
+    .line 766
     add-int/lit8 v0, v1, 0x5
 
     new-array v0, v0, [B
 
-    .line 984
+    .line 767
     const/4 v2, 0x0
 
     add-int/lit8 v1, v1, 0x5
 
     invoke-direct {p0, v0, v2, v1}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->take([BII)I
 
-    .line 985
+    .line 768
     monitor-exit p0
 
     goto :goto_36
 
-    .line 988
+    .line 771
     :cond_af
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->closed:Z
 
@@ -3614,7 +3634,7 @@
 
     throw v0
 
-    .line 989
+    .line 772
     :cond_bb
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->dead:Z
 
@@ -3628,7 +3648,7 @@
 
     throw v0
 
-    .line 990
+    .line 773
     :cond_c7
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->finSeen:Z
 
@@ -3644,7 +3664,7 @@
     :try_end_d3
     .catchall {:try_start_9d .. :try_end_d3} :catchall_9a
 
-    .line 991
+    .line 774
     :cond_d3
     const-wide/16 v0, 0xfa
 
@@ -3677,7 +3697,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 785
+    .line 568
     const/4 v1, 0x6
 
     if-lt p3, v1, :cond_8
@@ -3686,12 +3706,12 @@
 
     if-eqz v1, :cond_9
 
-    .line 788
+    .line 571
     :cond_8
     :goto_8
     return v0
 
-    .line 786
+    .line 569
     :cond_9
     const/4 v1, 0x2
 
@@ -3703,10 +3723,10 @@
 
     if-ne v1, v2, :cond_8
 
-    .line 787
+    .line 570
     invoke-direct {p0, p1, p2, p3, p4}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->onPeer0(Ljava/net/InetSocketAddress;[BIZ)V
 
-    .line 788
+    .line 571
     const/4 v0, 0x1
 
     goto :goto_8
@@ -3716,12 +3736,12 @@
     .registers 4
 
     .prologue
-    .line 773
+    .line 556
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->peerRelay:Ljava/net/InetSocketAddress;
 
-    .line 774
+    .line 557
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->viaRelay:Z
 
     if-nez v2, :cond_12
@@ -3752,7 +3772,7 @@
     .registers 2
 
     .prologue
-    .line 670
+    .line 453
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Link;->remote:Ljava/net/InetSocketAddress;
 
     return-object v0
@@ -3762,7 +3782,7 @@
     .registers 11
 
     .prologue
-    .line 927
+    .line 710
     array-length v0, p1
 
     const/high16 v1, 0x40000
@@ -3777,11 +3797,11 @@
 
     if-nez v0, :cond_e
 
-    .line 940
+    .line 723
     :cond_d
     return-void
 
-    .line 928
+    .line 711
     :cond_e
     array-length v0, p1
 
@@ -3791,7 +3811,7 @@
 
     div-int/lit16 v1, v0, 0x47e
 
-    .line 930
+    .line 713
     monitor-enter p0
 
     :try_start_16
@@ -3807,13 +3827,13 @@
     :try_end_1f
     .catchall {:try_start_16 .. :try_end_1f} :catchall_54
 
-    .line 931
+    .line 714
     const/4 v0, 0x0
 
     :goto_20
     if-ge v0, v1, :cond_d
 
-    .line 932
+    .line 715
     const/16 v3, 0x47e
 
     array-length v6, p1
@@ -3826,7 +3846,7 @@
 
     move-result v3
 
-    .line 933
+    .line 716
     const/4 v6, 0x5
 
     add-int/lit8 v7, v3, 0xa
@@ -3835,19 +3855,19 @@
 
     move-result-object v6
 
-    .line 934
+    .line 717
     const/4 v7, 0x6
 
     invoke-static {v6, v7, v2}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->put4([BII)V
 
-    .line 935
+    .line 718
     const/16 v7, 0xa
 
     long-to-int v8, v4
 
     invoke-static {v6, v7, v8}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->put4([BII)V
 
-    .line 936
+    .line 719
     const/16 v7, 0xe
 
     int-to-byte v8, v0
@@ -3860,22 +3880,22 @@
 
     aput-byte v8, v6, v7
 
-    .line 937
+    .line 720
     mul-int/lit16 v7, v0, 0x47e
 
     const/16 v8, 0x10
 
     invoke-static {p1, v7, v6, v8, v3}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 938
+    .line 721
     invoke-direct {p0, v6}, Lfr/testudo/spacecorsair/mod/ModNet$Link;->out([B)V
 
-    .line 931
+    .line 714
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_20
 
-    .line 930
+    .line 713
     :catchall_54
     move-exception v0
 
@@ -3891,7 +3911,7 @@
     .registers 2
 
     .prologue
-    .line 1091
+    .line 874
     return-void
 .end method
 
@@ -3899,7 +3919,7 @@
     .registers 2
 
     .prologue
-    .line 1089
+    .line 872
     monitor-enter p0
 
     monitor-exit p0
@@ -3911,7 +3931,7 @@
     .registers 2
 
     .prologue
-    .line 1087
+    .line 870
     monitor-enter p0
 
     monitor-exit p0
@@ -3923,7 +3943,7 @@
     .registers 3
 
     .prologue
-    .line 1081
+    .line 864
     monitor-enter p0
 
     :try_start_1
@@ -3947,6 +3967,6 @@
     .registers 2
 
     .prologue
-    .line 1085
+    .line 868
     return-void
 .end method

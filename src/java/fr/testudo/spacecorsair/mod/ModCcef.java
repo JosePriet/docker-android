@@ -521,7 +521,7 @@ public final class ModCcef {
             if (!awardLoaded) {
                 SharedPreferences prefs = ModQol.prefs();
                 if (prefs == null) return;
-                victory = prefs.getString(ModJournal.AWARD, null);
+                victory = ModJournal.award(prefs);
                 awardLoaded = true;
             }
             if (victory != null) { if (!ModPrologue.active) settle(ps); return; }
@@ -696,6 +696,19 @@ public final class ModCcef {
         settle(ps);
     }
 
+    // Only a durable grant or quarantine retires the in-memory tick gate.
+    static boolean pay(ModJournal j, String[] keys, boolean es) throws Exception {
+        synchronized (ModQol.class) {
+            boolean paid = j.grant(victory, keys, es);
+            victory = ModJournal.award(j.prefs);
+            if (victory == null) retryAt = 0;
+            if (paid) {
+                try { ModQol.loadInbox(j.prefs); } catch (RuntimeException e) { log("receipt: " + e); }
+            }
+            return paid;
+        }
+    }
+
     private static void settle(PlayerShip ps) {
         long now = android.os.SystemClock.elapsedRealtime();
         if (now < retryAt) return;
@@ -707,11 +720,9 @@ public final class ModCcef {
             for (int i = 0; i < keys.length; i++) keys[i] = ModCapitals.FACTIONS[i].key;
             boolean es = ModLang.spanish();
             String ticket = victory;
-            synchronized (ModQol.class) {
-                if (!j.grant(ticket, keys, es)) return;
-                victory = null;
-                retryAt = 0;
-                try { ModQol.loadInbox(j.prefs); } catch (RuntimeException e) { log("receipt: " + e); }
+            if (!pay(j, keys, es)) {
+                if (victory == null && phase != NONE) end("invalid reward", false);
+                return;
             }
             end("squad destroyed", false);
             if (!achGiven) { achGiven = true; achieve(); }

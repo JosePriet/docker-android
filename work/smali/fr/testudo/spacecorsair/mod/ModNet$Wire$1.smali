@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 71
+    .line 68
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Wire$1;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 71
+    .line 68
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Wire$1;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Wire;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModNet$Wire;->loop()V

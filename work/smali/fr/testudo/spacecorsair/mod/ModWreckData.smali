@@ -10704,7 +10704,7 @@
 
     const-string v1, "wreck_crimson_throne_v2"
 
-    const-string v2, "wreck_crimson_throne_v2_rc877a21f84229cf68832f4ed"
+    const-string v2, "wreck_crimson_throne_v2_r62780737bbe8610848d8792c"
 
     invoke-virtual {v0, v1, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 

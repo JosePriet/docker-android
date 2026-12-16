@@ -135,6 +135,18 @@ public class NetCloud {
         System.exit(0);
     }
 
+    static String mapping(int a, int b) {
+        if (a <= 0 || b <= 0) return "unknown";
+        return a == b ? "endpoint-independent" : "per-destination";
+    }
+
+    // Use the actual direct socket and the game's two STUN servers. Local
+    // addresses and predicted ports make candidate counts ambiguous.
+    static int mappedPort(ModNet.Wire w, String[] server) {
+        java.net.InetSocketAddress address = ModNet.stun(w, server[0], Integer.parseInt(server[1]), 1500);
+        return address == null ? 0 : address.getPort();
+    }
+
     public static void main(String[] a) throws Exception {
         if (a[0].equals("selfturn")) { selfTurn(a[1], Integer.parseInt(a[2]), a[3], a[4]); return; }
         final String role = a[0], tag = a[1], mode = a[2];
@@ -144,6 +156,8 @@ public class NetCloud {
         set(ModLan.class, "verCache", ver);
         long end = System.currentTimeMillis() + 240000;
         ModNet.Wire w = new ModNet.Wire(0);
+        if (mode.equals("direct"))
+            out(role, mode, "NAT " + mapping(mappedPort(w, ModLobby.STUN[0]), mappedPort(w, ModLobby.STUN[1])));
         if (role.equals("host")) {
             String cands = ModLobby.candidates(w);
             out(role, mode, "candidates " + cands.split(",").length);

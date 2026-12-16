@@ -15,8 +15,16 @@ final class ModGameQueue {
         final Activity activity;
         Reply(Activity activity) { this.activity = activity; }
         abstract void done(String message);
+        boolean canDeliver() {
+            if (activity == null) return true; // non-Activity gift code
+            if (activity.isFinishing() || activity.isChangingConfigurations()) return false;
+            // isDestroyed was added after our API 16 compile stub.
+            try { return !Boolean.TRUE.equals(activity.getClass().getMethod("isDestroyed").invoke(activity)); }
+            catch (NoSuchMethodException oldAndroid) { return true; }
+            catch (Exception unavailable) { return false; }
+        }
         void notice(boolean running) {
-            if (activity == null || activity.isFinishing()) return;
+            if (activity == null) return;
             String text = ModLang.spanish()
                     ? (running ? "Guardando. Espera un momento." : "Juego ocupado. Inténtalo de nuevo.")
                     : (running ? "Saving. Please wait." : "Game busy. Try again.");
@@ -62,7 +70,7 @@ final class ModGameQueue {
                             break;
                         }
                     }
-                } catch (Exception unavailable) { /* normal drain or timeout */ }
+                } catch (Exception unavailable) { ModFault.log("ModGameQueue.run", unavailable); /* normal drain or timeout */ }
             }
         }, "station-pause").start();
     }
@@ -71,7 +79,7 @@ final class ModGameQueue {
         final Job j = new Job(work, reply, ui);
         synchronized (ModGameQueue.class) {
             if (active != null) {
-                ui.post(new Runnable() { public void run() { reply.notice(false); } }, 0);
+                ui.post(new Runnable() { public void run() { if (reply.canDeliver()) reply.notice(false); } }, 0);
                 return null;
             }
             active = j;
@@ -86,7 +94,7 @@ final class ModGameQueue {
                 }
                 // A claimed job may already have committed. Report pending and
                 // keep the slot until the definitive result, without blocking.
-                reply.notice(started);
+                if (reply.canDeliver()) reply.notice(started);
             }
         }, 2000);
         return j;
@@ -105,7 +113,7 @@ final class ModGameQueue {
         }
         String result;
         try { result = j.work.call(); }
-        catch (Throwable failed) { result = null; }
+        catch (Throwable failed) { ModFault.log("ModGameQueue.execute", failed); result = null; }
         final String message = result;
         j.ui.post(new Runnable() {
             public void run() {
@@ -113,7 +121,7 @@ final class ModGameQueue {
                     if (active != j) return;
                     active = null;
                 }
-                if (j.reply.activity == null || !j.reply.activity.isFinishing()) j.reply.done(message);
+                if (j.reply.canDeliver()) j.reply.done(message);
             }
         }, 0);
     }

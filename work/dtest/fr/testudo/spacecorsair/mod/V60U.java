@@ -388,21 +388,37 @@ public class V60U {
         ModContent.setChain(null, Collections.singletonList(new String[]{"fixture", sha}));
         com.sun.net.httpserver.HttpServer server = com.sun.net.httpserver.HttpServer.create(
             new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
-        int[] sent = {0};
+        java.util.concurrent.atomic.AtomicInteger sent = new java.util.concurrent.atomic.AtomicInteger();
         server.createContext("/pack", ex -> {
             String range = ex.getRequestHeaders().getFirst("Range");
             int start = range == null ? 0 : Integer.parseInt(range.substring(6, range.length() - 1));
             if (start > 0) ex.getResponseHeaders().set("Content-Range", "bytes " + start + "-" + (good.length - 1) + "/" + good.length);
             ex.sendResponseHeaders(start == 0 ? 200 : 206, good.length - start);
+            // Publish the byte count before the client can finish reading.
+            sent.addAndGet(good.length - start);
             ex.getResponseBody().write(good, start, good.length - start);
-            sent[0] += good.length - start;
             ex.close();
+        });
+        final java.util.concurrent.atomic.AtomicInteger oversized = new java.util.concurrent.atomic.AtomicInteger();
+        server.createContext("/oversized", ex -> {
+            oversized.incrementAndGet();
+            ex.sendResponseHeaders(200, ex.getRequestURI().getQuery() == null ? 5 : 0);
+            try { ex.getResponseBody().write(new byte[5]); } finally { ex.close(); }
         });
         server.start();
         try {
             ModUpdate.Pack p = new ModUpdate.Pack();
             p.api = 1; p.build = 52; p.id = "fixture"; p.sha = sha; p.size = f.length();
             p.url = new java.net.URL("http", server.getAddress().getHostString(), server.getAddress().getPort(), "/pack").toString();
+            for (String suffix : new String[]{"", "?chunked"}) {
+                File bad = new File(packs, "oversized.zip");
+                int before = oversized.get();
+                boolean refused = false;
+                try { ModUpdate.download(p.url.replace("/pack", "/oversized") + suffix, bad, 4, sha, null); }
+                catch (IOException expected) { refused = true; }
+                is("oversized response stopped once " + suffix, refused && oversized.get() == before + 1
+                    && !bad.exists() && !ModUpdate.partial(bad, sha).exists());
+            }
             m.packs.add(p);
             is("healthy pack skipped", !new ModUpdate.Plan(root, base, 52, m, false).content.changed);
             java.nio.file.Files.write(f.toPath(), new byte[good.length]);
@@ -410,7 +426,7 @@ public class V60U {
             is("same length damage and rollback allowance", plan.content.bytes == p.size
                 && plan.content.space == 2 * p.size + ModUpdate.MARGIN && plan.afterInstall.bytes == 0);
             ModUpdate.runContent(null, plan.content, 52);
-            is("repair fetches exactly one verified copy", sent[0] == good.length && ModContent.sha256(f).equals(sha));
+            is("repair fetches exactly one verified copy", sent.get() == good.length && ModContent.sha256(f).equals(sha));
             f.delete();
             File part = new File(packs, "fixture.zip.part");
             java.nio.file.Files.write(part.toPath(), Arrays.copyOf(good, 17));
@@ -418,11 +434,11 @@ public class V60U {
             is("cancelled pack retains rollback allowance", plan.content.bytes == good.length - 17
                 && plan.content.space == 2 * good.length - 17 + ModUpdate.MARGIN);
             ModUpdate.runContent(null, plan.content, 52);
-            is("range resume matches quote", sent[0] == 2 * good.length - 17 && ModContent.sha256(f).equals(sha));
+            is("range resume matches quote", sent.get() == 2 * good.length - 17 && ModContent.sha256(f).equals(sha));
             f.renameTo(part);
             plan = new ModUpdate.Plan(root, base, 52, m, false);
             ModUpdate.runContent(null, plan.content, 52);
-            is("fully received part promoted offline", plan.content.bytes == 0 && f.exists() && !part.exists() && sent[0] == 2 * good.length - 17);
+            is("fully received part promoted offline", plan.content.bytes == 0 && f.exists() && !part.exists() && sent.get() == 2 * good.length - 17);
         } finally { server.stop(0); ModContent.testReset(null); }
     }
 

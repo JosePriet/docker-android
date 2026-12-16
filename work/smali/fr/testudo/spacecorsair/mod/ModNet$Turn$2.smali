@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 568
+    .line 370
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->val$peer:Ljava/net/InetSocketAddress;
@@ -49,7 +49,7 @@
     .registers 5
 
     .prologue
-    .line 570
+    .line 372
     :try_start_0
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
@@ -58,9 +58,9 @@
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModNet$Turn;->bind(Ljava/net/InetSocketAddress;)V
     :try_end_7
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_7} :catch_1e
-    .catchall {:try_start_0 .. :try_end_7} :catchall_36
+    .catchall {:try_start_0 .. :try_end_7} :catchall_3b
 
-    .line 571
+    .line 373
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
     monitor-enter v1
@@ -83,11 +83,11 @@
 
     monitor-exit v1
 
-    .line 572
+    .line 374
     :goto_1a
     return-void
 
-    .line 571
+    .line 373
     :catchall_1b
     move-exception v0
 
@@ -97,16 +97,23 @@
 
     throw v0
 
-    .line 570
+    .line 372
     :catch_1e
     move-exception v0
 
-    .line 571
+    :try_start_1f
+    const-string v1, "ModNet.turn.bind"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_24
+    .catchall {:try_start_1f .. :try_end_24} :catchall_3b
+
+    .line 373
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
     monitor-enter v1
 
-    :try_start_22
+    :try_start_27
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModNet$Turn;->binding:Ljava/util/HashSet;
@@ -126,23 +133,23 @@
 
     goto :goto_1a
 
-    :catchall_33
+    :catchall_38
     move-exception v0
 
     monitor-exit v1
-    :try_end_35
-    .catchall {:try_start_22 .. :try_end_35} :catchall_33
+    :try_end_3a
+    .catchall {:try_start_27 .. :try_end_3a} :catchall_38
 
     throw v0
 
-    :catchall_36
+    :catchall_3b
     move-exception v0
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
     monitor-enter v1
 
-    :try_start_3a
+    :try_start_3f
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModNet$Turn$2;->this$0:Lfr/testudo/spacecorsair/mod/ModNet$Turn;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModNet$Turn;->binding:Ljava/util/HashSet;
@@ -159,18 +166,18 @@
     invoke-virtual {v2, v3}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
 
     monitor-exit v1
-    :try_end_4a
-    .catchall {:try_start_3a .. :try_end_4a} :catchall_4b
+    :try_end_4f
+    .catchall {:try_start_3f .. :try_end_4f} :catchall_50
 
     throw v0
 
-    :catchall_4b
+    :catchall_50
     move-exception v0
 
-    :try_start_4c
+    :try_start_51
     monitor-exit v1
-    :try_end_4d
-    .catchall {:try_start_4c .. :try_end_4d} :catchall_4b
+    :try_end_52
+    .catchall {:try_start_51 .. :try_end_52} :catchall_50
 
     throw v0
 .end method
