@@ -169,8 +169,8 @@
 
     :array_58
     .array-data 4
-        0x43aa8000    # 341.0f
-        0x43d10000    # 418.0f
+        0x43480000    # 200.0f
+        0x43b10000    # 354.0f
     .end array-data
 .end method
 

@@ -1162,8 +1162,8 @@ public final class ModDrones {
             {{182, 574}},   // #21 GPT wings (s1-s3; s4 stays on the cut stand-in until its wings are redrawn)
             {{176, 573}},
             {{177, 578}},
-            {{306, 745}, {717, 746}},
-            {{285, 618}, {738, 618}},   // v89: GPT-drawn s5 wings
+            {{156, 583}, {868, 584}},   // v89: round-4 Verdant outer pods (src/genverdant48.py)
+            {{162, 567}, {862, 568}},   // v89: round-4 Verdant s5 outer pods = ModWings parts
         },
     };
     private static final float[] MID = {512, 512};

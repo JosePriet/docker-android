@@ -34,6 +34,9 @@
 "glow_e": "234207ab88e80514",
 "glow_l": "ad5b10009bbc028b",
 "parts": "6a78a0c64486b272",
+"stage3": "75528df15d34020c",
+"stage4": "a8afb4b8d16c03a9",
+"stage5": "9aa2ca742d1ff06f",
 "wreck": "730c225abb4438f1"
 },
 "sha": "116481561bcf76b9",
@@ -207,6 +210,10 @@
 "fxdata": "b433e35c6f19c838",
 "glow_e": "ac887a8d213aa6b2",
 "glow_l": "a4e811bf48a5d142",
+"stage2": "cefbc24dab29116a",
+"stage3": "01e80a47176fb9ab",
+"stage4": "aa884a318399333d",
+"stage5": "cbdb37a7b1d1dbe1",
 "wreck": "b56f1f5ebc3be6d0"
 },
 "sha": "f4b29c3f0107f32a",
@@ -290,7 +297,9 @@
 "layers": {
 "fxdata": "b1670811e949709a",
 "glow_e": "ff80083bc688bdf4",
-"glow_l": "51110f5fc724cb88"
+"glow_l": "51110f5fc724cb88",
+"stage4": "dfcecad510d40ffe",
+"stage5": "571461691de2d12b"
 },
 "sha": "d6441e3d46cbc942",
 "source": "work/modart/harbinger.webp"
@@ -333,7 +342,7 @@
 "glow_l": "46bb174405c222cc",
 "stage2": "b28a5502f98b80a4",
 "stage3": "5270f8733abff505",
-"stage4": "8a5a53688ee02a75",
+"stage4": "12b8b7a26c2e85d8",
 "stage5": "a7037162c7f15941",
 "wreck": "e90714ee64a81885"
 },
@@ -358,9 +367,9 @@
 },
 "hornet_stage4": {
 "layers": {
-"glow_e": "67cdda2f07b6a970"
+"glow_e": "4bfd213056672a40"
 },
-"sha": "8a5a53688ee02a75",
+"sha": "12b8b7a26c2e85d8",
 "source": "work/packart_stages/modart/hornet_stage4.webp"
 },
 "hornet_stage5": {
@@ -412,6 +421,10 @@
 "fxdata": "776e39c7c7700674",
 "glow_e": "3e3c193e0a7551d7",
 "glow_l": "59cf3431ce781eed",
+"stage2": "f8be3c6867dd0cca",
+"stage3": "6aecf364882d3796",
+"stage4": "57f1ce6a63099b30",
+"stage5": "7660eeb55b6b597d",
 "wreck": "7e5b8bd289851add"
 },
 "sha": "1f60c48635c3d8c0",
@@ -847,7 +860,10 @@
 "glow_e": "08986d4e74c02cb3",
 "glow_l": "a823527c9bc2e653",
 "stage1": "113ccc789cfa6c9d",
-"stage5": "b887804abf97e783",
+"stage2": "50919b7133cb1c43",
+"stage3": "812fbd9161a53eac",
+"stage4": "b87f73a2a0f6249c",
+"stage5": "a7b76883b5b3c7bd",
 "wreck": "0a7569748bb3b595"
 },
 "sha": "b05af1049044c3a5",
@@ -869,8 +885,11 @@
 "fxdata": "dad546074a7536c6",
 "glow_e": "c77319c849da32f0",
 "glow_l": "c08d25607fa7672e",
-"stage1": "63d6744fb14dd5ce",
-"stage5": "70fb02637fc55f94"
+"stage1": "5844f71af4f2f0c5",
+"stage2": "d856c42bd33dc25e",
+"stage3": "fdf7cab23f4097d7",
+"stage4": "937d4f0be09f70c0",
+"stage5": "83f2305a4176a333"
 },
 "sha": "05d554e00ad419f2",
 "source": "work/modart/secret_kretari.webp"
@@ -893,6 +912,7 @@
 "fxdata": "bef8aa1945057aaa",
 "glow_e": "de38631dd8f06379",
 "glow_l": "2a8a29b19483dc37",
+"stage5": "229c228f844e7a37",
 "wreck": "ba3c9f21bf74e30d"
 },
 "sha": "e83717f4c81cfabe",
@@ -903,6 +923,9 @@
 "fxdata": "8bdbb57829cdd217",
 "glow_e": "19ab630a445d7028",
 "glow_l": "18d13a7163b50125",
+"stage3": "d304d2fa60c1459c",
+"stage4": "11081bf43cfc51c0",
+"stage5": "df0be065d214d472",
 "wreck": "35f6ad9634f1d600"
 },
 "sha": "beaf293b00d88ea3",
@@ -913,6 +936,9 @@
 "fxdata": "45a42826f8ea7323",
 "glow_e": "04fa48c6a1db0c0f",
 "glow_l": "007369d4857e14bf",
+"stage3": "fb0653fb73824979",
+"stage4": "efd290573331adbd",
+"stage5": "1b1eba370b588029",
 "wreck": "28ede04bef52ae7d"
 },
 "sha": "78b60ba509ed1b2b",
@@ -921,10 +947,11 @@
 "seraph": {
 "layers": {
 "fxdata": "63fa38c808ea84ee",
-"stage2": "2e12fc59f0886755",
-"stage3": "a239b81b6cd503d9",
-"stage4": "67c8d555bf10a3fe",
-"stage5": "9b50b999253ffce2",
+"stage1": "b9eeb0a8253afc23",
+"stage2": "c07d55458a723141",
+"stage3": "6be9f88f0095c7f5",
+"stage4": "32fbe0ad5b5f4793",
+"stage5": "ec7a2e4555b88ea1",
 "wreck": "27d435f65b0fe0d8"
 },
 "sha": "e05ee4a7f42d7a03",
@@ -947,6 +974,9 @@
 "fxdata": "0a3eb6d76bc94cf0",
 "glow_e": "ac5643bbc10d4e36",
 "glow_l": "59b27f4f448a7177",
+"stage1": "37a098f7551d0d87",
+"stage3": "7a0a3caaf8e501a4",
+"stage5": "fe7bd2778faa2194",
 "wreck": "6c2d960acce7e6c5"
 },
 "sha": "7630076afb0271a7",
@@ -957,7 +987,8 @@
 "glow_e": "8747376ab5e90389",
 "glow_l": "faf1412aa7445cbe",
 "parts": "7c1996fcd82c3fcc",
-"stage2": "bea342d8a49c53f4"
+"stage2": "bea342d8a49c53f4",
+"stage5": "df2b3b7d9cd00c20"
 },
 "sha": "0b46bd8052b5f1b3",
 "source": "work/modart/spartan_capital_1.webp"
@@ -982,6 +1013,7 @@
 "fxdata": "0254d5fba37339e6",
 "glow_e": "9b9006699aed4f68",
 "glow_l": "861018e0f4f807d2",
+"stage3": "5eca224017a41dd5",
 "wreck": "c2a51c0662a23ee6"
 },
 "sha": "a59c52807d695b71",
@@ -1013,6 +1045,11 @@
 "tidewarden": {
 "layers": {
 "fxdata": "a5bca30eb14b8300",
+"stage1": "5e1b841d969d7391",
+"stage2": "a2da39128644cc00",
+"stage3": "271675197419c7e8",
+"stage4": "9b86ff119526dcd7",
+"stage5": "a3b072e0fbed3aa6",
 "wreck": "1bb8e40b34adfcd3"
 },
 "sha": "a15978ba431da27f",
@@ -1044,8 +1081,8 @@
 "stage1": "52849b1285f66aa0",
 "stage2": "9d5a31026366ef08",
 "stage3": "50a9f5fbdaa5eba7",
-"stage4": "9de2b8d542c00d90",
-"stage5": "3c2b9fc24527b4ea",
+"stage4": "1a7ddb10214c8c7a",
+"stage5": "29e2e5ec3b7ef247",
 "wreck": "75ec22461e3bf386"
 },
 "sha": "69138975d99e582c",
@@ -1077,62 +1114,62 @@
 },
 "verdant_stage4": {
 "layers": {
-"glow_e": "557506ca49b5e1d8",
-"glow_l": "e5ed4e4e17bebfb6"
+"glow_e": "da4cfbcedef1fabd",
+"glow_l": "9cc141876dce6a6c"
 },
-"sha": "9de2b8d542c00d90",
+"sha": "1a7ddb10214c8c7a",
 "source": "work/packart_stages/modart/verdant_stage4.webp"
 },
 "verdant_stage4_d0": {
 "layers": {
-"glow_l": "3fc7f407d25a40ee"
+"glow_l": "56bd0d09edd0d468"
 },
-"sha": "04ce8549dbd258b7",
+"sha": "78fa30d1cfdba30e",
 "source": "work/packart_stages/modart/verdant_stage4_d0.webp"
 },
 "verdant_stage4_d1": {
 "layers": {
-"glow_l": "e2a8067107667267"
+"glow_l": "479fb4dd443f346a"
 },
-"sha": "942eb7625fcb1ec4",
+"sha": "5092875903a5e1e1",
 "source": "work/packart_stages/modart/verdant_stage4_d1.webp"
 },
 "verdant_stage4_dhull": {
 "layers": {
-"glow_e": "bc71bd12270477ca",
-"glow_l": "511e2feec764b429"
+"glow_e": "da4cfbcedef1fabd",
+"glow_l": "1e31daced72a1409"
 },
-"sha": "a060cc3ca1c01388",
+"sha": "fbbb7aacf5c9f0bb",
 "source": "work/packart_stages/modart/verdant_stage4_dhull.webp"
 },
 "verdant_stage5": {
 "layers": {
-"glow_e": "c695b453e15c1b81",
-"glow_l": "a0f053414f2bd39c"
+"glow_e": "d770dacc0aba6228",
+"glow_l": "7585b87290a3d38f"
 },
-"sha": "3c2b9fc24527b4ea",
+"sha": "29e2e5ec3b7ef247",
 "source": "work/packart_stages/modart/verdant_stage5.webp"
 },
 "verdant_stage5_hull": {
 "layers": {
-"glow_e": "a09f225c2a82d6d2",
-"glow_l": "2e7664a7a9223d3b"
+"glow_e": "d770dacc0aba6228",
+"glow_l": "22685e92982a00a4"
 },
-"sha": "1eed60a1b1679c3d",
+"sha": "5857f1de165e8b01",
 "source": "work/packart_stages/modart/verdant_stage5_hull.webp"
 },
 "verdant_stage5_wingL": {
 "layers": {
-"glow_l": "df0357538580f69f"
+"glow_l": "4802116ebe58f219"
 },
-"sha": "244475106c007654",
+"sha": "3526580f1f69a643",
 "source": "work/packart_stages/modart/verdant_stage5_wingL.webp"
 },
 "verdant_stage5_wingR": {
 "layers": {
-"glow_l": "8afc2069032f55fc"
+"glow_l": "8cb4b23f555aece2"
 },
-"sha": "d7ababe26f0525c7",
+"sha": "8b249fb6f3b6ace6",
 "source": "work/packart_stages/modart/verdant_stage5_wingR.webp"
 },
 "viper": {
@@ -1198,6 +1235,11 @@
 "glow_e": "776d224b671dc384",
 "glow_l": "684aaf65798478db",
 "parts": "19dae1170c1a4bd1",
+"stage1": "e911430701a4b2fb",
+"stage2": "90f37f4c33fcc394",
+"stage3": "c3b8ada5d035fdfc",
+"stage4": "279336fd69f192cc",
+"stage5": "486a75952f001ff4",
 "wreck": "c5bd6d13da59c025"
 },
 "sha": "cd2337eff12bf629",

@@ -28,7 +28,9 @@ docs/RELEASES.md and audits/*-directive-audit.md hold the rest.
 - Keep version numbers low; emulator run last, right before release. Release signer pinned (scripts/release-cert.sha256).
 - Approval file apk/space-corsair-mod-signed-<ver>.apk.build.approval: version, version_code, source_sha, apk_sha256,
   emulator=PASS, cross_review=PASS, directive_audit=PASS, owner=PASS.
-- Test mode (10 taps on "Cheater") and DEV builds must never leak into the public APK.
+- Test mode is an owner-requested hidden feature of the public APK (v40, 2026-11-03: 10 taps on the "Cheater"
+  achievement, separate profile; owner phone-tested it). Test-only tools (perf recorder, flag files under
+  /data/local/tmp) must stay unreachable on a normal phone outside test mode. The DEV build is never released.
 
 ## Game design rules (from owner decisions)
 - Fancy effects only on battleship / titan / capital; s4 effects are a fainter s5; smaller classes get less death effect.

@@ -526,26 +526,26 @@
 
     :array_174
     .array-data 4
-        0x43990000    # 306.0f
-        0x443a4000    # 745.0f
+        0x431c0000    # 156.0f
+        0x4411c000    # 583.0f
     .end array-data
 
     :array_17c
     .array-data 4
-        0x44334000    # 717.0f
-        0x443a8000    # 746.0f
+        0x44590000    # 868.0f
+        0x44120000    # 584.0f
     .end array-data
 
     :array_184
     .array-data 4
-        0x438e8000    # 285.0f
-        0x441a8000    # 618.0f
+        0x43220000    # 162.0f
+        0x440dc000    # 567.0f
     .end array-data
 
     :array_18c
     .array-data 4
-        0x44388000    # 738.0f
-        0x441a8000    # 618.0f
+        0x44578000    # 862.0f
+        0x440e0000    # 568.0f
     .end array-data
 
     .line 1169
