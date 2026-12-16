@@ -58,7 +58,7 @@ public final class ModTitan {
     static final float BEAM_WIDTH = 0.6f, LANCE_TURN_DPS = 5.0f;
     /** v90 (owner 2026-12-16): the X-0 lance leaves the muzzle thin and widens (drawn beam and hit-box alike) to almost the whole
      *  wingtip-to-wingtip span: width = span x lerp(CONE_MUZZLE, CONE_SPAN, distance / (CONE_GROW x reach)), then holds. */
-    static final float CONE_MUZZLE = 0.04f, CONE_SPAN = 0.90f, CONE_GROW = 0.5f;
+    static final float CONE_MUZZLE = 0.04f, CONE_SPAN = 0.90f, CONE_GROW = 0.2f;   // full width 520 units out: on screen at normal zoom
     static final int CONE_SEGMENTS = 14;
     public static final float BLAST = 350.0f;
 

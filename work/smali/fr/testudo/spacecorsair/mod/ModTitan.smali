@@ -14,7 +14,7 @@
 
 .field private static final COL:[[F
 
-.field static final CONE_GROW:F = 0.5f
+.field static final CONE_GROW:F = 0.2f
 
 .field static final CONE_MUZZLE:F = 0.04f
 
@@ -7683,23 +7683,23 @@
     .line 673
     const/4 v0, 0x3
 
-    if-ne p0, v0, :cond_b
+    if-ne p0, v0, :cond_c
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->REACH:[F
 
     aget v0, v0, p0
 
-    const/high16 v1, 0x3f000000    # 0.5f
+    const v1, 0x3e4ccccd    # 0.2f
 
     mul-float/2addr v0, v1
 
-    :goto_a
+    :goto_b
     return v0
 
-    :cond_b
+    :cond_c
     const/4 v0, 0x0
 
-    goto :goto_a
+    goto :goto_b
 .end method
 
 .method static guestDoomTick(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;IIFFFFFZI)I

@@ -14,7 +14,7 @@ public class VDoom {
 
     public static void main(String[] a) throws Exception {
         float span = 1000f, grow = ModTitan.growLen(ModTitan.DEV), reach = grow / ModTitan.CONE_GROW;
-        is("X-0 grows over half its 2600 reach", near(grow, 1300f));
+        is("X-0 reaches full width 520 units out (20% of 2600)", near(grow, 520f));
         is("other lances keep a straight band", ModTitan.growLen(ModTitan.LEVIATHAN) == 0 && ModTitan.growLen(ModTitan.THRONE) == 0);
         is("muzzle 4% of span", near(2 * ModTitan.coneHalf(span, 0, grow), 40f));
         is("half way up the growth ~47%", near(2 * ModTitan.coneHalf(span, grow / 2, grow), 470f));
