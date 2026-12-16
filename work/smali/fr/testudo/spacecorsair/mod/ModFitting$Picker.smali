@@ -19,7 +19,7 @@
     .registers 1
 
     .prologue
-    .line 1388
+    .line 1404
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,17 +38,17 @@
     .end annotation
 
     .prologue
-    .line 1515
+    .line 1531
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1516
+    .line 1532
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModFitting;->type(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec$Type;
 
     move-result-object v3
 
-    .line 1518
+    .line 1534
     :try_start_9
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -78,17 +78,17 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/loot/SpaceObject;
 
-    .line 1519
+    .line 1535
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObject;->getSpaceObjectType()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v5
 
-    .line 1520
+    .line 1536
     if-nez v5, :cond_44
 
     const/4 v1, 0x0
 
-    .line 1521
+    .line 1537
     :goto_2a
     if-eqz v1, :cond_17
 
@@ -102,18 +102,18 @@
 
     if-eqz v1, :cond_17
 
-    .line 1522
+    .line 1538
     invoke-interface {v2, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
     :try_end_39
     .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_39} :catch_3a
 
     goto :goto_17
 
-    .line 1524
+    .line 1540
     :catch_3a
     move-exception v0
 
-    .line 1527
+    .line 1543
     :cond_3b
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$6;
 
@@ -121,10 +121,10 @@
 
     invoke-static {v2, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 1543
+    .line 1559
     return-object v2
 
-    .line 1520
+    .line 1536
     :cond_44
     :try_start_44
     invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
@@ -148,40 +148,40 @@
 
     const/4 v5, 0x0
 
-    .line 1547
+    .line 1563
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1548
+    .line 1564
     invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1549
+    .line 1565
     const/16 v0, 0x10
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1550
+    .line 1566
     const/high16 v0, 0x40c00000    # 6.0f
 
     mul-float/2addr v0, p3
 
     float-to-int v0, v0
 
-    .line 1551
+    .line 1567
     invoke-virtual {v1, v0, v0, v0, v0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1552
+    .line 1568
     new-instance v0, Landroid/widget/ImageView;
 
     invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
 
-    .line 1553
+    .line 1569
     sget-object v2, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 1554
+    .line 1570
     if-eqz p1, :cond_36
 
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->empty(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
@@ -190,7 +190,7 @@
 
     if-nez v2, :cond_36
 
-    .line 1556
+    .line 1572
     :try_start_2c
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModIcons;->id(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
@@ -198,12 +198,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 1557
+    .line 1573
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModIcons;->applyImage(Landroid/widget/ImageView;)V
     :try_end_36
     .catch Ljava/lang/Throwable; {:try_start_2c .. :try_end_36} :catch_db
 
-    .line 1562
+    .line 1578
     :cond_36
     :goto_36
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -220,15 +220,15 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1563
+    .line 1579
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1564
+    .line 1580
     invoke-virtual {v2, v6}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1565
+    .line 1581
     mul-float v0, v7, p3
 
     float-to-int v0, v0
@@ -239,7 +239,7 @@
 
     invoke-virtual {v2, v0, v5, v3, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1566
+    .line 1582
     const/high16 v3, 0x41500000    # 13.0f
 
     if-nez p1, :cond_cc
@@ -251,7 +251,7 @@
 
     move-result-object v3
 
-    .line 1567
+    .line 1583
     if-eqz p1, :cond_67
 
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->empty(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
@@ -267,7 +267,7 @@
 
     move-result-object v0
 
-    .line 1568
+    .line 1584
     :goto_6d
     if-eqz p2, :cond_90
 
@@ -303,14 +303,14 @@
 
     move-result-object v0
 
-    .line 1569
+    .line 1585
     :cond_90
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1570
+    .line 1586
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1571
+    .line 1587
     const/high16 v0, 0x41200000    # 10.0f
 
     const v3, -0x4f3b26
@@ -319,7 +319,7 @@
 
     move-result-object v3
 
-    .line 1572
+    .line 1588
     if-nez p1, :cond_d6
 
     const-string v0, ""
@@ -327,7 +327,7 @@
     :goto_a3
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1573
+    .line 1589
     const/high16 v0, 0x40400000    # 3.0f
 
     mul-float/2addr v0, p3
@@ -336,18 +336,18 @@
 
     invoke-virtual {v3, v5, v0, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1574
+    .line 1590
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1575
+    .line 1591
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->fitView(Landroid/content/Context;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Landroid/widget/TextView;
 
     move-result-object v0
 
-    .line 1576
+    .line 1592
     if-eqz v0, :cond_c0
 
-    .line 1577
+    .line 1593
     const/high16 v3, 0x40000000    # 2.0f
 
     mul-float/2addr v3, p3
@@ -356,10 +356,10 @@
 
     invoke-virtual {v0, v5, v3, v5, v5}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1578
+    .line 1594
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1580
+    .line 1596
     :cond_c0
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -371,10 +371,10 @@
 
     invoke-virtual {v1, v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1581
+    .line 1597
     return-object v1
 
-    .line 1566
+    .line 1582
     :cond_cc
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->rarityColor(Landroid/content/Context;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
@@ -382,7 +382,7 @@
 
     goto :goto_5b
 
-    .line 1567
+    .line 1583
     :cond_d1
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
@@ -390,7 +390,7 @@
 
     goto :goto_6d
 
-    .line 1572
+    .line 1588
     :cond_d6
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->statLine(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
@@ -398,7 +398,7 @@
 
     goto :goto_a3
 
-    .line 1558
+    .line 1574
     :catch_db
     move-exception v2
 
@@ -409,25 +409,25 @@
     .registers 19
 
     .prologue
-    .line 1392
+    .line 1408
     :try_start_0
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModFitting;->dp(Landroid/content/Context;)F
 
     move-result v4
 
-    .line 1393
+    .line 1409
     new-instance v5, Landroid/app/Dialog;
 
     move-object/from16 v0, p0
 
     invoke-direct {v5, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;)V
 
-    .line 1394
+    .line 1410
     const/4 v2, 0x1
 
     invoke-virtual {v5, v2}, Landroid/app/Dialog;->requestWindowFeature(I)Z
 
-    .line 1395
+    .line 1411
     invoke-virtual {v5}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v2
@@ -440,29 +440,29 @@
 
     invoke-virtual {v2, v3}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1396
+    .line 1412
     new-instance v6, Landroid/widget/LinearLayout;
 
     move-object/from16 v0, p0
 
     invoke-direct {v6, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1397
+    .line 1413
     const/4 v2, 0x1
 
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1398
+    .line 1414
     const/high16 v2, 0x41400000    # 12.0f
 
     mul-float/2addr v2, v4
 
     float-to-int v2, v2
 
-    .line 1399
+    .line 1415
     invoke-virtual {v6, v2, v2, v2, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1400
+    .line 1416
     const v2, -0xfaf4ea
 
     const v3, -0x952f01
@@ -481,24 +481,24 @@
 
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1402
+    .line 1418
     new-instance v2, Landroid/widget/LinearLayout;
 
     move-object/from16 v0, p0
 
     invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1403
+    .line 1419
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1404
+    .line 1420
     const/16 v3, 0x10
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1405
+    .line 1421
     const/high16 v3, 0x41700000    # 15.0f
 
     sget-object v7, Lfr/testudo/spacecorsair/mod/ModFitting;->SLOT_COLOR:[I
@@ -513,7 +513,7 @@
 
     move-result-object v3
 
-    .line 1406
+    .line 1422
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
@@ -554,7 +554,7 @@
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1407
+    .line 1423
     new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v8, 0x0
@@ -567,7 +567,7 @@
 
     invoke-virtual {v2, v3, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1408
+    .line 1424
     const-string v3, "CLOSE"
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -582,18 +582,18 @@
 
     move-result-object v7
 
-    .line 1409
+    .line 1425
     invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1410
+    .line 1426
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1413
+    .line 1429
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModFitting;->gear(I)Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v2
 
-    .line 1414
+    .line 1430
     const/4 v3, 0x0
 
     move-object/from16 v0, p0
@@ -602,7 +602,7 @@
 
     move-result-object v3
 
-    .line 1415
+    .line 1431
     const-string v8, "DETAILS"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -617,7 +617,7 @@
 
     move-result-object v8
 
-    .line 1416
+    .line 1432
     new-instance v9, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$1;
 
     move-object/from16 v0, p0
@@ -628,7 +628,7 @@
 
     invoke-virtual {v8, v9}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1419
+    .line 1435
     if-eqz v2, :cond_da
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->empty(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
@@ -639,7 +639,7 @@
 
     invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1420
+    .line 1436
     :cond_da
     const/high16 v8, 0x41200000    # 10.0f
 
@@ -653,7 +653,7 @@
 
     move-result-object v8
 
-    .line 1421
+    .line 1437
     const-string v9, "FITTED"
 
     invoke-static {v9}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -662,7 +662,7 @@
 
     invoke-virtual {v8, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1422
+    .line 1438
     const/4 v9, 0x0
 
     const/high16 v10, 0x41200000    # 10.0f
@@ -681,10 +681,10 @@
 
     invoke-virtual {v8, v9, v10, v11, v12}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1423
+    .line 1439
     invoke-virtual {v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1424
+    .line 1440
     const v8, -0x33f4e5d2    # -3.6464824E7f
 
     sget-object v9, Lfr/testudo/spacecorsair/mod/ModFitting;->SLOT_COLOR:[I
@@ -705,10 +705,10 @@
 
     invoke-virtual {v3, v8}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1425
+    .line 1441
     invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1427
+    .line 1443
     const/high16 v3, 0x41200000    # 10.0f
 
     const v8, -0x4f3b26
@@ -721,7 +721,7 @@
 
     move-result-object v3
 
-    .line 1428
+    .line 1444
     const-string v8, "IN CARGO \u2014 TAP FIT TO SWAP (the fitted item returns to your hold)"
 
     invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -730,7 +730,7 @@
 
     invoke-virtual {v3, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1429
+    .line 1445
     const/4 v8, 0x0
 
     const/high16 v9, 0x41400000    # 12.0f
@@ -749,32 +749,32 @@
 
     invoke-virtual {v3, v8, v9, v10, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1430
+    .line 1446
     invoke-virtual {v6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1432
+    .line 1448
     new-instance v8, Landroid/widget/LinearLayout;
 
     move-object/from16 v0, p0
 
     invoke-direct {v8, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1433
+    .line 1449
     const/4 v3, 0x1
 
     invoke-virtual {v8, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1434
+    .line 1450
     new-instance v3, Landroid/widget/ScrollView;
 
     move-object/from16 v0, p0
 
     invoke-direct {v3, v0}, Landroid/widget/ScrollView;-><init>(Landroid/content/Context;)V
 
-    .line 1435
+    .line 1451
     invoke-virtual {v3, v8}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
 
-    .line 1436
+    .line 1452
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v10, -0x1
@@ -787,17 +787,17 @@
 
     invoke-virtual {v6, v3, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1438
+    .line 1454
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModFitting$Picker;->candidates(I)Ljava/util/List;
 
     move-result-object v9
 
-    .line 1439
+    .line 1455
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->headline(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)F
 
     move-result v10
 
-    .line 1440
+    .line 1456
     invoke-interface {v9}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v11
@@ -815,7 +815,7 @@
 
     check-cast v2, Lfr/testudo/spacecorsair/business/loot/SpaceObject;
 
-    .line 1441
+    .line 1457
     invoke-virtual {v2}, Lfr/testudo/spacecorsair/business/loot/SpaceObject;->getSpaceObjectType()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v3
@@ -826,7 +826,7 @@
 
     move-result-object v12
 
-    .line 1442
+    .line 1458
     invoke-virtual {v2}, Lfr/testudo/spacecorsair/business/loot/SpaceObject;->getSpaceObjectType()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v3
@@ -835,14 +835,14 @@
 
     move-result v13
 
-    .line 1443
+    .line 1459
     invoke-static {v13}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v3
 
     if-eqz v3, :cond_22c
 
-    .line 1444
+    .line 1460
     const/high16 v3, 0x41300000    # 11.0f
 
     const v13, -0xb5a798
@@ -855,12 +855,12 @@
 
     move-result-object v3
 
-    .line 1445
+    .line 1461
     const-string v13, "-"
 
     invoke-virtual {v3, v13}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1446
+    .line 1462
     const/4 v13, 0x0
 
     const/4 v14, 0x0
@@ -877,10 +877,10 @@
 
     invoke-virtual {v3, v13, v14, v15, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1447
+    .line 1463
     invoke-virtual {v12, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1454
+    .line 1470
     :cond_1ae
     :goto_1ae
     const-string v3, "FIT"
@@ -897,7 +897,7 @@
 
     move-result-object v3
 
-    .line 1455
+    .line 1471
     invoke-virtual {v2}, Lfr/testudo/spacecorsair/business/loot/SpaceObject;->getSpaceObjectType()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v13
@@ -906,15 +906,15 @@
 
     move-result v13
 
-    .line 1456
+    .line 1472
     if-nez v13, :cond_1fb
 
-    .line 1457
+    .line 1473
     const/4 v13, 0x0
 
     invoke-virtual {v3, v13}, Landroid/widget/Button;->setEnabled(Z)V
 
-    .line 1458
+    .line 1474
     new-instance v13, Ljava/lang/StringBuilder;
 
     invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
@@ -955,12 +955,12 @@
 
     invoke-virtual {v3, v13}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1459
+    .line 1475
     const v13, -0xb5a798
 
     invoke-virtual {v3, v13}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 1461
+    .line 1477
     :cond_1fb
     new-instance v13, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$2;
 
@@ -970,10 +970,10 @@
 
     invoke-virtual {v3, v13}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1471
+    .line 1487
     invoke-virtual {v12, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1472
+    .line 1488
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -982,7 +982,7 @@
 
     invoke-direct {v2, v3, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 1473
+    .line 1489
     const/high16 v3, 0x40800000    # 4.0f
 
     mul-float/2addr v3, v4
@@ -991,7 +991,7 @@
 
     iput v3, v2, Landroid/widget/LinearLayout$LayoutParams;->bottomMargin:I
 
-    .line 1474
+    .line 1490
     const v3, -0x7ff4e5d2
 
     const v13, 0x306ad0ff
@@ -1006,20 +1006,20 @@
 
     invoke-virtual {v12, v3}, Landroid/widget/LinearLayout;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1475
+    .line 1491
     invoke-virtual {v8, v12, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     goto/16 :goto_169
 
-    .line 1509
+    .line 1525
     :catch_22a
     move-exception v2
 
-    .line 1512
+    .line 1528
     :goto_22b
     return-void
 
-    .line 1448
+    .line 1464
     :cond_22c
     invoke-static {v10}, Ljava/lang/Float;->isNaN(F)Z
 
@@ -1031,7 +1031,7 @@
 
     if-eqz v3, :cond_1ae
 
-    .line 1449
+    .line 1465
     const/high16 v14, 0x41300000    # 11.0f
 
     cmpl-float v3, v13, v10
@@ -1049,7 +1049,7 @@
 
     move-result-object v14
 
-    .line 1450
+    .line 1466
     new-instance v15, Ljava/lang/StringBuilder;
 
     invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
@@ -1081,7 +1081,7 @@
 
     invoke-virtual {v14, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1451
+    .line 1467
     const/4 v3, 0x0
 
     const/4 v13, 0x0
@@ -1098,24 +1098,24 @@
 
     invoke-virtual {v14, v3, v13, v15, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1452
+    .line 1468
     invoke-virtual {v12, v14}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     goto/16 :goto_1ae
 
-    .line 1449
+    .line 1465
     :cond_277
     const v3, -0xa5b6
 
     goto :goto_23f
 
-    .line 1450
+    .line 1466
     :cond_27b
     const-string v3, ""
 
     goto :goto_251
 
-    .line 1477
+    .line 1493
     :cond_27e
     invoke-interface {v9}, Ljava/util/List;->isEmpty()Z
 
@@ -1123,7 +1123,7 @@
 
     if-eqz v2, :cond_2bb
 
-    .line 1478
+    .line 1494
     const/high16 v2, 0x41400000    # 12.0f
 
     const v3, -0x4f3b26
@@ -1136,7 +1136,7 @@
 
     move-result-object v2
 
-    .line 1479
+    .line 1495
     const-string v3, "No {0} in your cargo hold. Buy one at a station market or the cash shop."
 
     const/4 v9, 0x1
@@ -1165,7 +1165,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1480
+    .line 1496
     const/4 v3, 0x0
 
     const/high16 v9, 0x41000000    # 8.0f
@@ -1184,10 +1184,10 @@
 
     invoke-virtual {v2, v3, v9, v10, v11}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 1481
+    .line 1497
     invoke-virtual {v8, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1484
+    .line 1500
     :cond_2bb
     new-instance v2, Landroid/widget/LinearLayout;
 
@@ -1195,17 +1195,17 @@
 
     invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 1485
+    .line 1501
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 1486
+    .line 1502
     const/4 v3, 0x5
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 1487
+    .line 1503
     const/4 v3, 0x0
 
     const/high16 v8, 0x41000000    # 8.0f
@@ -1220,7 +1220,7 @@
 
     invoke-virtual {v2, v3, v8, v9, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 1488
+    .line 1504
     const-string v3, "OPEN INVENTORY"
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1235,7 +1235,7 @@
 
     move-result-object v3
 
-    .line 1489
+    .line 1505
     new-instance v8, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$3;
 
     move-object/from16 v0, p0
@@ -1244,20 +1244,20 @@
 
     invoke-virtual {v3, v8}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1496
+    .line 1512
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1497
+    .line 1513
     invoke-virtual {v6, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 1499
+    .line 1515
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$4;
 
     invoke-direct {v2, v5}, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$4;-><init>(Landroid/app/Dialog;)V
 
     invoke-virtual {v7, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1502
+    .line 1518
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$5;
 
     move-object/from16 v0, p0
@@ -1266,10 +1266,10 @@
 
     invoke-virtual {v5, v2}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 1505
+    .line 1521
     invoke-virtual {v5, v6}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 1506
+    .line 1522
     invoke-virtual/range {p0 .. p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v2
@@ -1278,10 +1278,10 @@
 
     move-result-object v2
 
-    .line 1507
+    .line 1523
     invoke-virtual {v5}, Landroid/app/Dialog;->show()V
 
-    .line 1508
+    .line 1524
     invoke-virtual {v5}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
 
     move-result-object v3

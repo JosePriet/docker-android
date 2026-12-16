@@ -555,7 +555,7 @@ public final class ModTitan {
                 }
             }
         } else {
-            ModFx.local(ps.position, lockSpin, 0, -sz * 0.48f, a);   // nose
+            ModFx.local(ps.position, lockSpin, 0, noseY(k, sz), a);   // nose
             b.set(0, -1).applyRotatation(Math.toRadians(lockSpin));  // forward
             float h0 = beamHalfAt(ps, k, 0), h1 = beamHalfAt(ps, k, REACH[k]), grow = growLen(k);   // matches the visible beam
             for (int i = 0; i < targets.size(); i++) {
@@ -660,6 +660,18 @@ public final class ModTitan {
         ModCaps.Profile p = ModCaps.profile(ps);
         float w = p.data >= 0 ? (ModFxData.NAV[p.data][2] - ModFxData.NAV[p.data][0]) * sz : sz * 0.4f;
         return Math.max(sz * 0.2f / BEAM_WIDTH, w);
+    }
+
+    /** v91: doomsday heat for hull overlays (ModX0): 0..1 while charging, 1 while firing, 0 otherwise. */
+    static float heat(int k) {
+        if (state == FIRE) return 1;
+        if (state == CHARGE && CHARGE_MS[k] > 0) return Math.max(0, Math.min(1, 1 - timer / (float) CHARGE_MS[k]));
+        return 0;
+    }
+
+    /** v91: lance muzzle, ship-local y (-y = forward): the X-0 form's jaw cannon / forked prow, else the nose at 48%. */
+    static float noseY(int k, float sz) {
+        return k == DEV ? -sz * ModX0.muzzle() : -sz * 0.48f;
     }
 
     /** v90: lance half-width at distance d from the muzzle: the X-0 cone, or the constant band of the other lances. */
@@ -823,7 +835,7 @@ public final class ModTitan {
                 ModFx.part("fx_fire", x, y, (ps.position.x - x) * 1.8f, (ps.position.y - y) * 1.8f, 520, 50, 20, 1.0f, 0.5f, 0.15f, 0.9f, true, true);
             }
         } else {
-            ModFx.local(ps.position, lockSpin, 0, -sz * 0.48f, a);
+            ModFx.local(ps.position, lockSpin, 0, noseY(k, sz), a);
             float r = sz * (0.05f + 0.3f * t);
             ModFx.part("fx_core", a.x, a.y, 0, 0, 100, r, r, col[0], col[1], col[2], 0.6f + 0.4f * t, true, true);
             // energy drawn into the nose
@@ -900,7 +912,7 @@ public final class ModTitan {
                 float d = sz * (0.6f + 0.9f * t) * pulse;
                 ModFx.spr("vfx_doomsday_charge", ps.position.x, ps.position.y, d, d, spin, 1.0f, 0.55f, 0.18f, 0.35f + 0.65f * t, true);
             } else {
-                ModFx.local(ps.position, lockSpin, 0, -sz * 0.48f, a);
+                ModFx.local(ps.position, lockSpin, 0, noseY(k, sz), a);
                 float d = sz * (0.25f + 0.65f * t) * pulse;
                 ModFx.spr("vfx_doomsday_charge", a.x, a.y, d, d, spin, col[0] * 0.7f + 0.3f, col[1] * 0.7f + 0.3f, col[2] * 0.7f + 0.3f, 0.35f + 0.65f * t, true);
             }
@@ -914,7 +926,7 @@ public final class ModTitan {
             ModFx.spr("vfx_nova_ring", ps.position.x, ps.position.y, d * 0.94f, d * 0.94f, -(now / 45.0f) % 360, 1.0f, 0.85f, 0.55f, 0.45f * fadeN, true);
             return;
         }
-        ModFx.local(ps.position, lockSpin, 0, -sz * 0.48f, a);
+        ModFx.local(ps.position, lockSpin, 0, noseY(k, sz), a);
         b.set(0, -1).applyRotatation(Math.toRadians(lockSpin));
         float fade = levSeq ? Math.min(1, timer / 500.0f) * Math.min(1, (ModLevDoom.FIRE_MS - timer) / 150.0f)
             : Math.min(1, timer / 400.0f) * Math.min(1, (FIRE_MS[k] - timer) / 150.0f);
@@ -1019,7 +1031,7 @@ public final class ModTitan {
         dtSet.clear(); dtName.clear(); dtWant.clear(); dtFired = false;
         if (k == NONE || k == THRONE) { ModDev.ev("v90doom", "skip kind " + k); return; }
         float sp = span(ps), sz = ps.shipSpec.drawableSize, s = ps.spin;
-        ModFx.local(ps.position, s, 0, -sz * 0.48f, a);
+        ModFx.local(ps.position, s, 0, noseY(k, sz), a);
         int lvl = Math.max(1, ObjectRegistry.INSTANCE.game.playerInfo.level);
         float h150 = beamHalfAt(ps, k, 150);
         ModDev.ev("v90doom", "place kind " + k + " span " + Math.round(sp) + " half@0 " + Math.round(beamHalfAt(ps, k, 0)) + " half@150 " + Math.round(h150)

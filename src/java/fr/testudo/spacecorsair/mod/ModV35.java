@@ -148,6 +148,7 @@ public class ModV35 {
     public static int level(SpaceObjectType t) {
         SharedPreferences p = ModQol.prefs();
         if (p == null || t == null) return 0;
+        if (ModX0.isDev(t)) return ModX0.levelOf(ModX0.form());   // v91: the X-0 form stands in for the refit level
         return refitLevel(ModQol.saved(p, "v35_refit_" + t.name(), 0));
     }
 
@@ -357,6 +358,7 @@ public class ModV35 {
     static float[] mults(SpaceObjectType t, ModShips.Hull h, PlayerShipSpec spec) {
         float[] m = new float[10];
         java.util.Arrays.fill(m, 1.0f);
+        if (ModX0.isDev(h)) return ModX0.profile(ModX0.form());   // v91: per-form profile instead of the refit picks
         int n = level(t);
         if (n <= 0 || t == null) return m;
         int cls = ModShips.cls(t);
@@ -376,7 +378,7 @@ public class ModV35 {
         ModShips.Hull h = ModShips.hull(t);
         PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
         int n = level(t);
-        if (n >= REFIT_MAX) return new float[0][];
+        if (n >= REFIT_MAX || ModX0.isDev(h)) return new float[0][];   // v91: X-0 forms have no refit gains
         float[] r = new float[10], tot = new float[10];
         java.util.Arrays.fill(r, 1.0f);
         java.util.Arrays.fill(tot, 1.0f);
@@ -501,6 +503,9 @@ public class ModV35 {
         PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
         int[] pk = picks(scores(h, ps == null ? null : ps.shipSpec, ModShips.cls(t)));
         int n = level(t);
+        if (ModX0.isDev(h)) {   // v91: free forms, no next paid level
+            return new String[] {String.valueOf(n), String.valueOf(stage(n)), "", "0", String.valueOf(parts()), ModX0.profileText(ModX0.form()), coreName(coreKey(h)), String.valueOf(cores(coreKey(h)))};
+        }
         StringBuilder b = new StringBuilder();
         for (int k : pk) if (k >= 0) b.append(ModLang.tr(STAT_EN[k])).append(" +").append(Math.round(PICK_STEP * 100)).append("%, ");
         b.append(ModLang.tr(STAT_EN[trait(ModShips.factionKey(h))])).append(" +").append(Math.round(TRAIT_STEP * 100)).append("% ").append(ModLang.tr("(faction)"));
@@ -524,6 +529,7 @@ public class ModV35 {
             SpaceObjectType t = currentShip();
             if (t == null || ps == null) return null;
             if (!ps.isDocked) return ModLang.tr("Dock at a station to refit.");
+            if (ModX0.isDev(t)) return null;   // v91: the X-0 switches forms for free (ModX0.choose), never the paid path
             int n = level(t);
             if (n >= REFIT_MAX) return ModLang.tr("This hull is fully refitted.");
             int c = cost(n + 1, hullPrice(t)), need = partsFor(n + 1);
@@ -603,7 +609,7 @@ public class ModV35 {
         String drone = ModDrones.hullArt(base, s);
         if (drone != null) return drone;
         String name = base + "_stage" + s;
-        return ModHornet.useParts(base, s) || ModMonolith.useParts(base, s) || ModWings.useParts(base, s)
+        return ModHornet.useParts(base, s) || ModMonolith.useParts(base, s) || ModWings.useParts(base, s) || ModX0.useParts(base, s)
                 ? name + "_hull" : name;
     }
 

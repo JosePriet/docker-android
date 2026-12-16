@@ -27,7 +27,7 @@
     const/4 v5, 0x0
 
     .line 8
-    const/16 v0, 0x29
+    const/16 v0, 0x2a
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -77,191 +77,197 @@
 
     const/16 v1, 0x9
 
-    const-string v2, "harbinger"
+    const-string v2, "dev_prototype"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xa
 
-    const-string v2, "hornet"
+    const-string v2, "harbinger"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xb
 
-    const-string v2, "hydra"
+    const-string v2, "hornet"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xc
 
-    const-string v2, "imperator"
+    const-string v2, "hydra"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xd
 
-    const-string v2, "ironside"
+    const-string v2, "imperator"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xe
 
-    const-string v2, "kite"
+    const-string v2, "ironside"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0xf
 
-    const-string v2, "leviathan"
+    const-string v2, "kite"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x10
 
-    const-string v2, "mantis"
+    const-string v2, "leviathan"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x11
 
-    const-string v2, "monolith"
+    const-string v2, "mantis"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x12
 
-    const-string v2, "moth"
+    const-string v2, "monolith"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x13
 
-    const-string v2, "nightjar"
+    const-string v2, "moth"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x14
 
-    const-string v2, "raptor"
+    const-string v2, "nightjar"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x15
 
-    const-string v2, "raven"
+    const-string v2, "raptor"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x16
 
-    const-string v2, "sanctum"
+    const-string v2, "raven"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x17
 
-    const-string v2, "secret_helion"
+    const-string v2, "sanctum"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x18
 
-    const-string v2, "secret_ironclad"
+    const-string v2, "secret_helion"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x19
 
-    const-string v2, "secret_kretari"
+    const-string v2, "secret_ironclad"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1a
 
-    const-string v2, "secret_reaver"
+    const-string v2, "secret_kretari"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1b
 
-    const-string v2, "secret_spartan"
+    const-string v2, "secret_reaver"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1c
 
-    const-string v2, "secret_varn"
+    const-string v2, "secret_spartan"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1d
 
-    const-string v2, "secret_warden"
+    const-string v2, "secret_varn"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1e
 
-    const-string v2, "seraph"
+    const-string v2, "secret_warden"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x1f
 
-    const-string v2, "shade"
+    const-string v2, "seraph"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x20
 
-    const-string v2, "sovereign"
+    const-string v2, "shade"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x21
 
-    const-string v2, "sunlance"
+    const-string v2, "sovereign"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x22
 
-    const-string v2, "talon"
+    const-string v2, "sunlance"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x23
 
-    const-string v2, "tempest"
+    const-string v2, "talon"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x24
 
-    const-string v2, "tidewarden"
+    const-string v2, "tempest"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x25
 
-    const-string v2, "verdant"
+    const-string v2, "tidewarden"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x26
 
-    const-string v2, "viper"
+    const-string v2, "verdant"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x27
 
-    const-string v2, "warlord"
+    const-string v2, "viper"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x28
+
+    const-string v2, "warlord"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x29
 
     const-string v2, "wraith"
 
@@ -270,7 +276,7 @@
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStageLore;->ART:[Ljava/lang/String;
 
     .line 9
-    const/16 v0, 0x29
+    const/16 v0, 0x2a
 
     new-array v0, v0, [[Ljava/lang/String;
 
@@ -576,6 +582,40 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
+    const-string v3, "Genesis: a comb of cooling fins along the bow and a forked stern on a hull the developers never finished. Nobody signed the build sheet."
+
+    aput-object v3, v2, v5
+
+    const-string v3, ""
+
+    aput-object v3, v2, v6
+
+    const-string v3, "Awakening: split wingtips and darker plates. The prototype starts answering its own diagnostics before the crew asks."
+
+    aput-object v3, v2, v7
+
+    const-string v3, "Revenant: a ribbed spine and the first plates of a face close over the stern. The shield grid now carries more than the reactor should allow."
+
+    aput-object v3, v2, v8
+
+    const-string v3, "Executioner: a steel helmet sits on a turntable at the stern, a cannon barrel in its mouth. It swings forward to fire. Another mount opens on the flank."
+
+    aput-object v3, v2, v9
+
+    const/4 v3, 0x5
+
+    const-string v4, "Thanatos: the full skull. It wheels round to face the enemy, the eyes burn, and the lance leaves its open jaw while power crackles over the hull."
+
+    aput-object v4, v2, v3
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xa
+
+    const/4 v2, 0x6
+
+    new-array v2, v2, [Ljava/lang/String;
+
     const-string v3, "A forked bone prow and exposed violet organs lead the brood\'s advance. The open ribs let the living hull flex as it closes around prey."
 
     aput-object v3, v2, v5
@@ -604,7 +644,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xa
+    const/16 v1, 0xb
 
     const/4 v2, 0x6
 
@@ -638,7 +678,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xb
+    const/16 v1, 0xc
 
     const/4 v2, 0x6
 
@@ -672,7 +712,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xc
+    const/16 v1, 0xd
 
     const/4 v2, 0x6
 
@@ -706,7 +746,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xd
+    const/16 v1, 0xe
 
     const/4 v2, 0x6
 
@@ -740,7 +780,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xe
+    const/16 v1, 0xf
 
     const/4 v2, 0x6
 
@@ -774,7 +814,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xf
+    const/16 v1, 0x10
 
     const/4 v2, 0x6
 
@@ -808,7 +848,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x10
+    const/16 v1, 0x11
 
     const/4 v2, 0x6
 
@@ -842,7 +882,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x11
+    const/16 v1, 0x12
 
     const/4 v2, 0x6
 
@@ -876,7 +916,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x12
+    const/16 v1, 0x13
 
     const/4 v2, 0x6
 
@@ -910,7 +950,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x13
+    const/16 v1, 0x14
 
     const/4 v2, 0x6
 
@@ -944,7 +984,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x14
+    const/16 v1, 0x15
 
     const/4 v2, 0x6
 
@@ -978,7 +1018,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x15
+    const/16 v1, 0x16
 
     const/4 v2, 0x6
 
@@ -1012,7 +1052,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x16
+    const/16 v1, 0x17
 
     const/4 v2, 0x6
 
@@ -1046,7 +1086,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x17
+    const/16 v1, 0x18
 
     const/4 v2, 0x6
 
@@ -1080,7 +1120,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x18
+    const/16 v1, 0x19
 
     const/4 v2, 0x6
 
@@ -1114,7 +1154,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x19
+    const/16 v1, 0x1a
 
     const/4 v2, 0x6
 
@@ -1148,7 +1188,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1a
+    const/16 v1, 0x1b
 
     const/4 v2, 0x6
 
@@ -1182,7 +1222,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1b
+    const/16 v1, 0x1c
 
     const/4 v2, 0x6
 
@@ -1216,7 +1256,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1c
+    const/16 v1, 0x1d
 
     const/4 v2, 0x6
 
@@ -1250,7 +1290,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1d
+    const/16 v1, 0x1e
 
     const/4 v2, 0x6
 
@@ -1284,7 +1324,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1e
+    const/16 v1, 0x1f
 
     const/4 v2, 0x6
 
@@ -1318,7 +1358,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1f
+    const/16 v1, 0x20
 
     const/4 v2, 0x6
 
@@ -1352,7 +1392,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x20
+    const/16 v1, 0x21
 
     const/4 v2, 0x6
 
@@ -1386,7 +1426,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x21
+    const/16 v1, 0x22
 
     const/4 v2, 0x6
 
@@ -1420,7 +1460,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x22
+    const/16 v1, 0x23
 
     const/4 v2, 0x6
 
@@ -1454,7 +1494,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x23
+    const/16 v1, 0x24
 
     const/4 v2, 0x6
 
@@ -1488,7 +1528,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x24
+    const/16 v1, 0x25
 
     const/4 v2, 0x6
 
@@ -1522,7 +1562,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x25
+    const/16 v1, 0x26
 
     const/4 v2, 0x6
 
@@ -1556,7 +1596,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x26
+    const/16 v1, 0x27
 
     const/4 v2, 0x6
 
@@ -1590,7 +1630,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x27
+    const/16 v1, 0x28
 
     const/4 v2, 0x6
 
@@ -1624,7 +1664,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x28
+    const/16 v1, 0x29
 
     const/4 v2, 0x6
 
@@ -1660,8 +1700,8 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStageLore;->EN:[[Ljava/lang/String;
 
-    .line 52
-    const/16 v0, 0x29
+    .line 53
+    const/16 v0, 0x2a
 
     new-array v0, v0, [[Ljava/lang/String;
 
@@ -1967,6 +2007,40 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
+    const-string v3, "G\u00e9nesis: un peine de aletas de refrigeraci\u00f3n en la proa y una popa bifurcada sobre un casco que los desarrolladores nunca terminaron. Nadie firm\u00f3 la hoja de montaje."
+
+    aput-object v3, v2, v5
+
+    const-string v3, ""
+
+    aput-object v3, v2, v6
+
+    const-string v3, "Despertar: puntas de ala divididas y placas m\u00e1s oscuras. El prototipo empieza a responder sus propios diagn\u00f3sticos antes de que la tripulaci\u00f3n pregunte."
+
+    aput-object v3, v2, v7
+
+    const-string v3, "Retornado: una espina acanalada y las primeras placas de un rostro se cierran sobre la popa. La red de escudos soporta m\u00e1s de lo que el reactor deber\u00eda permitir."
+
+    aput-object v3, v2, v8
+
+    const-string v3, "Verdugo: un casco de acero descansa sobre una plataforma giratoria en popa, con un ca\u00f1\u00f3n en la boca. Gira hacia delante para disparar. Se abre otro montaje en el flanco."
+
+    aput-object v3, v2, v9
+
+    const/4 v3, 0x5
+
+    const-string v4, "T\u00e1natos: la calavera completa. Gira para encarar al enemigo, los ojos arden y la lanza sale de su mand\u00edbula abierta mientras la energ\u00eda chisporrotea sobre el casco."
+
+    aput-object v4, v2, v3
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xa
+
+    const/4 v2, 0x6
+
+    new-array v2, v2, [Ljava/lang/String;
+
     const-string v3, "Una proa de hueso bifurcada y \u00f3rganos violetas expuestos encabezan el avance de la prole. Las costillas abiertas dejan que el casco vivo se flexione al cercar a su presa."
 
     aput-object v3, v2, v5
@@ -1995,7 +2069,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xa
+    const/16 v1, 0xb
 
     const/4 v2, 0x6
 
@@ -2029,7 +2103,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xb
+    const/16 v1, 0xc
 
     const/4 v2, 0x6
 
@@ -2063,7 +2137,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xc
+    const/16 v1, 0xd
 
     const/4 v2, 0x6
 
@@ -2097,7 +2171,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xd
+    const/16 v1, 0xe
 
     const/4 v2, 0x6
 
@@ -2131,7 +2205,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xe
+    const/16 v1, 0xf
 
     const/4 v2, 0x6
 
@@ -2165,7 +2239,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0xf
+    const/16 v1, 0x10
 
     const/4 v2, 0x6
 
@@ -2199,7 +2273,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x10
+    const/16 v1, 0x11
 
     const/4 v2, 0x6
 
@@ -2233,7 +2307,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x11
+    const/16 v1, 0x12
 
     const/4 v2, 0x6
 
@@ -2267,7 +2341,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x12
+    const/16 v1, 0x13
 
     const/4 v2, 0x6
 
@@ -2301,7 +2375,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x13
+    const/16 v1, 0x14
 
     const/4 v2, 0x6
 
@@ -2335,7 +2409,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x14
+    const/16 v1, 0x15
 
     const/4 v2, 0x6
 
@@ -2369,7 +2443,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x15
+    const/16 v1, 0x16
 
     const/4 v2, 0x6
 
@@ -2403,7 +2477,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x16
+    const/16 v1, 0x17
 
     const/4 v2, 0x6
 
@@ -2437,7 +2511,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x17
+    const/16 v1, 0x18
 
     const/4 v2, 0x6
 
@@ -2471,7 +2545,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x18
+    const/16 v1, 0x19
 
     const/4 v2, 0x6
 
@@ -2505,7 +2579,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x19
+    const/16 v1, 0x1a
 
     const/4 v2, 0x6
 
@@ -2539,7 +2613,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1a
+    const/16 v1, 0x1b
 
     const/4 v2, 0x6
 
@@ -2573,7 +2647,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1b
+    const/16 v1, 0x1c
 
     const/4 v2, 0x6
 
@@ -2607,7 +2681,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1c
+    const/16 v1, 0x1d
 
     const/4 v2, 0x6
 
@@ -2641,7 +2715,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1d
+    const/16 v1, 0x1e
 
     const/4 v2, 0x6
 
@@ -2675,7 +2749,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1e
+    const/16 v1, 0x1f
 
     const/4 v2, 0x6
 
@@ -2709,7 +2783,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x1f
+    const/16 v1, 0x20
 
     const/4 v2, 0x6
 
@@ -2743,7 +2817,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x20
+    const/16 v1, 0x21
 
     const/4 v2, 0x6
 
@@ -2777,7 +2851,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x21
+    const/16 v1, 0x22
 
     const/4 v2, 0x6
 
@@ -2811,7 +2885,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x22
+    const/16 v1, 0x23
 
     const/4 v2, 0x6
 
@@ -2845,7 +2919,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x23
+    const/16 v1, 0x24
 
     const/4 v2, 0x6
 
@@ -2879,7 +2953,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x24
+    const/16 v1, 0x25
 
     const/4 v2, 0x6
 
@@ -2913,7 +2987,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x25
+    const/16 v1, 0x26
 
     const/4 v2, 0x6
 
@@ -2947,7 +3021,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x26
+    const/16 v1, 0x27
 
     const/4 v2, 0x6
 
@@ -2981,7 +3055,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x27
+    const/16 v1, 0x28
 
     const/4 v2, 0x6
 
@@ -3015,7 +3089,7 @@
 
     aput-object v2, v0, v1
 
-    const/16 v1, 0x28
+    const/16 v1, 0x29
 
     const/4 v2, 0x6
 
@@ -3068,7 +3142,7 @@
     .registers 2
 
     .prologue
-    .line 105
+    .line 107
     if-eqz p0, :cond_c
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStageLore;->ART:[Ljava/lang/String;
@@ -3094,7 +3168,7 @@
     .registers 6
 
     .prologue
-    .line 98
+    .line 100
     if-eqz p0, :cond_7
 
     if-ltz p1, :cond_7
@@ -3106,12 +3180,12 @@
     :cond_7
     const-string v0, ""
 
-    .line 102
+    .line 104
     :cond_9
     :goto_9
     return-object v0
 
-    .line 99
+    .line 101
     :cond_a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStageLore;->ART:[Ljava/lang/String;
 
@@ -3119,14 +3193,14 @@
 
     move-result v1
 
-    .line 100
+    .line 102
     if-gez v1, :cond_15
 
     const-string v0, ""
 
     goto :goto_9
 
-    .line 101
+    .line 103
     :cond_15
     if-eqz p2, :cond_2c
 
@@ -3137,7 +3211,7 @@
 
     aget-object v0, v0, p1
 
-    .line 102
+    .line 104
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -3154,7 +3228,7 @@
 
     goto :goto_9
 
-    .line 101
+    .line 103
     :cond_2c
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStageLore;->EN:[[Ljava/lang/String;
 

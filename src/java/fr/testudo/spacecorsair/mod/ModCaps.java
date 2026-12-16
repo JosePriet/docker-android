@@ -462,9 +462,11 @@ public final class ModCaps {
             ModReaver.drawOver(ps, hd);   // owner 2026-12-02: Reaver veins; plates off the player's hull when Reavers hit it
             ModIronclad.over(ps, hd);   // v68: Ironclad sub-turrets, armour plates breaking off
             ModMonolith.over(ps);   // v38: Monolith s4/s5 heat, flame tongues, hit reactions
+            ModX0.over(ps, ModTitan.heat(ModTitan.DEV));   // v91: X-0 IV/V swivelling skull
             if (hd != null) ModLive.living(ps, hd, false, thrust, true);
             ModShield.draw(ps);
             ModTitan.drawTurrets(ps, p);
+            ModX0.drawOver(ps, ModTitan.heat(ModTitan.DEV));   // v91: X-0 forms IV/V spine light and power sparks
             ModLevDoom.drawOver(ps);
             ModAnchor.drawOver(ps);   // v39: Leviathan anchor-stance shield wall
             ModHornet.over(ps);   // v43a-16: Hornet s5 crystal + Stinger

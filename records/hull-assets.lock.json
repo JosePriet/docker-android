@@ -268,7 +268,11 @@
 },
 "dev_prototype": {
 "layers": {
-"fxdata": "b6b12581e1cb02cf"
+"fxdata": "b6b12581e1cb02cf",
+"stage2": "5969606b0be05ad1",
+"stage3": "8c06bd50ad279738",
+"stage4": "4816455d2ffb5863",
+"stage5": "21a35ebbf19d7dd5"
 },
 "sha": "63f81b3397af024e",
 "source": "work/modart/dev_prototype.webp"

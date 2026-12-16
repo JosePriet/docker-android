@@ -42,7 +42,9 @@
     const/4 v5, 0x4
 
     .line 17
-    new-array v0, v6, [Ljava/lang/String;
+    const/4 v0, 0x7
+
+    new-array v0, v0, [Ljava/lang/String;
 
     const-string v1, "mantis"
 
@@ -72,28 +74,34 @@
 
     aput-object v2, v0, v1
 
+    const-string v1, "dev_prototype"
+
+    aput-object v1, v0, v6
+
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->ARTS:[Ljava/lang/String;
 
     .line 19
-    new-array v0, v6, [[[I
+    const/4 v0, 0x7
+
+    new-array v0, v0, [[[I
 
     new-array v1, v6, [[I
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_158
+    fill-array-data v2, :array_18e
 
     aput-object v2, v1, v8
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_164
+    fill-array-data v2, :array_19a
 
     aput-object v2, v1, v9
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_170
+    fill-array-data v2, :array_1a6
 
     aput-object v2, v1, v7
 
@@ -101,13 +109,13 @@
 
     new-array v3, v5, [I
 
-    fill-array-data v3, :array_17c
+    fill-array-data v3, :array_1b2
 
     aput-object v3, v1, v2
 
     new-array v2, v6, [I
 
-    fill-array-data v2, :array_188
+    fill-array-data v2, :array_1be
 
     aput-object v2, v1, v5
 
@@ -115,7 +123,7 @@
 
     new-array v3, v6, [I
 
-    fill-array-data v3, :array_198
+    fill-array-data v3, :array_1ce
 
     aput-object v3, v1, v2
 
@@ -125,19 +133,19 @@
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_1a8
+    fill-array-data v2, :array_1de
 
     aput-object v2, v1, v8
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_1b4
+    fill-array-data v2, :array_1ea
 
     aput-object v2, v1, v9
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_1c0
+    fill-array-data v2, :array_1f6
 
     aput-object v2, v1, v7
 
@@ -145,13 +153,13 @@
 
     new-array v3, v5, [I
 
-    fill-array-data v3, :array_1cc
+    fill-array-data v3, :array_202
 
     aput-object v3, v1, v2
 
     new-array v2, v6, [I
 
-    fill-array-data v2, :array_1d8
+    fill-array-data v2, :array_20e
 
     aput-object v2, v1, v5
 
@@ -159,7 +167,7 @@
 
     new-array v3, v6, [I
 
-    fill-array-data v3, :array_1e8
+    fill-array-data v3, :array_21e
 
     aput-object v3, v1, v2
 
@@ -171,7 +179,7 @@
 
     new-array v2, v2, [I
 
-    fill-array-data v2, :array_1f8
+    fill-array-data v2, :array_22e
 
     aput-object v2, v1, v8
 
@@ -179,7 +187,7 @@
 
     new-array v2, v2, [I
 
-    fill-array-data v2, :array_20c
+    fill-array-data v2, :array_242
 
     aput-object v2, v1, v9
 
@@ -187,7 +195,7 @@
 
     new-array v2, v2, [I
 
-    fill-array-data v2, :array_220
+    fill-array-data v2, :array_256
 
     aput-object v2, v1, v7
 
@@ -197,7 +205,7 @@
 
     new-array v3, v3, [I
 
-    fill-array-data v3, :array_234
+    fill-array-data v3, :array_26a
 
     aput-object v3, v1, v2
 
@@ -205,7 +213,7 @@
 
     new-array v2, v2, [I
 
-    fill-array-data v2, :array_248
+    fill-array-data v2, :array_27e
 
     aput-object v2, v1, v5
 
@@ -215,7 +223,7 @@
 
     new-array v3, v3, [I
 
-    fill-array-data v3, :array_260
+    fill-array-data v3, :array_296
 
     aput-object v3, v1, v2
 
@@ -231,13 +239,13 @@
 
     new-array v3, v7, [I
 
-    fill-array-data v3, :array_27c
+    fill-array-data v3, :array_2b2
 
     aput-object v3, v2, v9
 
     new-array v3, v7, [I
 
-    fill-array-data v3, :array_284
+    fill-array-data v3, :array_2ba
 
     aput-object v3, v2, v7
 
@@ -245,13 +253,13 @@
 
     new-array v4, v7, [I
 
-    fill-array-data v4, :array_28c
+    fill-array-data v4, :array_2c2
 
     aput-object v4, v2, v3
 
     new-array v3, v5, [I
 
-    fill-array-data v3, :array_294
+    fill-array-data v3, :array_2ca
 
     aput-object v3, v2, v5
 
@@ -259,7 +267,7 @@
 
     new-array v4, v5, [I
 
-    fill-array-data v4, :array_2a0
+    fill-array-data v4, :array_2d6
 
     aput-object v4, v2, v3
 
@@ -269,19 +277,19 @@
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_2ac
+    fill-array-data v2, :array_2e2
 
     aput-object v2, v1, v8
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_2b8
+    fill-array-data v2, :array_2ee
 
     aput-object v2, v1, v9
 
     new-array v2, v5, [I
 
-    fill-array-data v2, :array_2c4
+    fill-array-data v2, :array_2fa
 
     aput-object v2, v1, v7
 
@@ -289,13 +297,13 @@
 
     new-array v3, v5, [I
 
-    fill-array-data v3, :array_2d0
+    fill-array-data v3, :array_306
 
     aput-object v3, v1, v2
 
     new-array v2, v6, [I
 
-    fill-array-data v2, :array_2dc
+    fill-array-data v2, :array_312
 
     aput-object v2, v1, v5
 
@@ -303,7 +311,7 @@
 
     new-array v3, v6, [I
 
-    fill-array-data v3, :array_2ec
+    fill-array-data v3, :array_322
 
     aput-object v3, v1, v2
 
@@ -323,7 +331,7 @@
 
     new-array v3, v5, [I
 
-    fill-array-data v3, :array_2fc
+    fill-array-data v3, :array_332
 
     aput-object v3, v2, v7
 
@@ -331,13 +339,13 @@
 
     new-array v4, v5, [I
 
-    fill-array-data v4, :array_308
+    fill-array-data v4, :array_33e
 
     aput-object v4, v2, v3
 
     new-array v3, v6, [I
 
-    fill-array-data v3, :array_314
+    fill-array-data v3, :array_34a
 
     aput-object v3, v2, v5
 
@@ -345,32 +353,80 @@
 
     new-array v4, v6, [I
 
-    fill-array-data v4, :array_324
+    fill-array-data v4, :array_35a
 
     aput-object v4, v2, v3
 
     aput-object v2, v0, v1
 
+    new-array v1, v6, [[I
+
+    const/4 v2, 0x0
+
+    aput-object v2, v1, v8
+
+    const/4 v2, 0x0
+
+    aput-object v2, v1, v9
+
+    const/16 v2, 0xc
+
+    new-array v2, v2, [I
+
+    fill-array-data v2, :array_36a
+
+    aput-object v2, v1, v7
+
+    const/4 v2, 0x3
+
+    const/16 v3, 0xc
+
+    new-array v3, v3, [I
+
+    fill-array-data v3, :array_386
+
+    aput-object v3, v1, v2
+
+    const/16 v2, 0xe
+
+    new-array v2, v2, [I
+
+    fill-array-data v2, :array_3a2
+
+    aput-object v2, v1, v5
+
+    const/4 v2, 0x5
+
+    const/16 v3, 0x10
+
+    new-array v3, v3, [I
+
+    fill-array-data v3, :array_3c2
+
+    aput-object v3, v1, v2
+
+    aput-object v1, v0, v6
+
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->PADS:[[[I
 
-    .line 94
+    .line 101
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->DEFAULTS:Ljava/util/HashMap;
 
-    .line 102
+    .line 109
     new-array v0, v7, [I
 
-    fill-array-data v0, :array_334
+    fill-array-data v0, :array_3e6
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->LANCE_PAD:[I
 
     return-void
 
     .line 19
-    :array_158
+    :array_18e
     .array-data 4
         0x175
         0x222
@@ -378,7 +434,7 @@
         0x222
     .end array-data
 
-    :array_164
+    :array_19a
     .array-data 4
         0x175
         0x222
@@ -386,7 +442,7 @@
         0x222
     .end array-data
 
-    :array_170
+    :array_1a6
     .array-data 4
         0x175
         0x222
@@ -394,7 +450,7 @@
         0x222
     .end array-data
 
-    :array_17c
+    :array_1b2
     .array-data 4
         0x175
         0x222
@@ -402,7 +458,7 @@
         0x222
     .end array-data
 
-    :array_188
+    :array_1be
     .array-data 4
         0x1ff
         0x167
@@ -412,7 +468,7 @@
         0x222
     .end array-data
 
-    :array_198
+    :array_1ce
     .array-data 4
         0x1ff
         0x167
@@ -422,7 +478,7 @@
         0x222
     .end array-data
 
-    :array_1a8
+    :array_1de
     .array-data 4
         0x13e
         0x211
@@ -430,7 +486,7 @@
         0x211
     .end array-data
 
-    :array_1b4
+    :array_1ea
     .array-data 4
         0x13e
         0x211
@@ -438,7 +494,7 @@
         0x211
     .end array-data
 
-    :array_1c0
+    :array_1f6
     .array-data 4
         0x13e
         0x211
@@ -446,7 +502,7 @@
         0x211
     .end array-data
 
-    :array_1cc
+    :array_202
     .array-data 4
         0x13e
         0x211
@@ -454,7 +510,7 @@
         0x211
     .end array-data
 
-    :array_1d8
+    :array_20e
     .array-data 4
         0x200
         0x131
@@ -464,7 +520,7 @@
         0x1f0
     .end array-data
 
-    :array_1e8
+    :array_21e
     .array-data 4
         0x200
         0x131
@@ -474,7 +530,7 @@
         0x1f0
     .end array-data
 
-    :array_1f8
+    :array_22e
     .array-data 4
         0x195
         0x17b
@@ -486,7 +542,7 @@
         0x20f
     .end array-data
 
-    :array_20c
+    :array_242
     .array-data 4
         0x195
         0x17b
@@ -498,7 +554,7 @@
         0x20f
     .end array-data
 
-    :array_220
+    :array_256
     .array-data 4
         0x195
         0x17b
@@ -510,7 +566,7 @@
         0x20f
     .end array-data
 
-    :array_234
+    :array_26a
     .array-data 4
         0x199
         0x182
@@ -522,7 +578,7 @@
         0x212
     .end array-data
 
-    :array_248
+    :array_27e
     .array-data 4
         0x191
         0x14f
@@ -536,7 +592,7 @@
         0x284
     .end array-data
 
-    :array_260
+    :array_296
     .array-data 4
         0x177
         0x1c0
@@ -552,25 +608,25 @@
         0x2be
     .end array-data
 
-    :array_27c
+    :array_2b2
     .array-data 4
         0x230
         0x107
     .end array-data
 
-    :array_284
+    :array_2ba
     .array-data 4
         0x230
         0x107
     .end array-data
 
-    :array_28c
+    :array_2c2
     .array-data 4
         0x230
         0x107
     .end array-data
 
-    :array_294
+    :array_2ca
     .array-data 4
         0x1b1
         0x1a6
@@ -578,7 +634,7 @@
         0x1a7
     .end array-data
 
-    :array_2a0
+    :array_2d6
     .array-data 4
         0x1b1
         0x1a6
@@ -586,7 +642,7 @@
         0x1a6
     .end array-data
 
-    :array_2ac
+    :array_2e2
     .array-data 4
         0x175
         0x23e
@@ -594,7 +650,7 @@
         0x23e
     .end array-data
 
-    :array_2b8
+    :array_2ee
     .array-data 4
         0x175
         0x23e
@@ -602,7 +658,7 @@
         0x23e
     .end array-data
 
-    :array_2c4
+    :array_2fa
     .array-data 4
         0x175
         0x23e
@@ -610,7 +666,7 @@
         0x23e
     .end array-data
 
-    :array_2d0
+    :array_306
     .array-data 4
         0x175
         0x23e
@@ -618,7 +674,7 @@
         0x23e
     .end array-data
 
-    :array_2dc
+    :array_312
     .array-data 4
         0x200
         0x126
@@ -628,7 +684,7 @@
         0x12b
     .end array-data
 
-    :array_2ec
+    :array_322
     .array-data 4
         0x200
         0x126
@@ -638,7 +694,7 @@
         0x12b
     .end array-data
 
-    :array_2fc
+    :array_332
     .array-data 4
         0x18c
         0x210
@@ -646,7 +702,7 @@
         0x210
     .end array-data
 
-    :array_308
+    :array_33e
     .array-data 4
         0x193
         0x1fb
@@ -654,7 +710,7 @@
         0x1fb
     .end array-data
 
-    :array_314
+    :array_34a
     .array-data 4
         0x162
         0x22a
@@ -664,7 +720,7 @@
         0x304
     .end array-data
 
-    :array_324
+    :array_35a
     .array-data 4
         0x169
         0x1e7
@@ -674,8 +730,78 @@
         0x2d8
     .end array-data
 
-    .line 102
-    :array_334
+    :array_36a
+    .array-data 4
+        0x186
+        0x1d2
+        0x278
+        0x1d2
+        0xfd
+        0x203
+        0x302
+        0x203
+        0xa2
+        0x227
+        0x35d
+        0x227
+    .end array-data
+
+    :array_386
+    .array-data 4
+        0x17f
+        0x1c7
+        0x27f
+        0x1c7
+        0xf4
+        0x1f7
+        0x30a
+        0x1f6
+        0x9e
+        0x21b
+        0x361
+        0x21b
+    .end array-data
+
+    :array_3a2
+    .array-data 4
+        0x17d
+        0x1c7
+        0x282
+        0x1c7
+        0xf2
+        0x1f8
+        0x30c
+        0x1f8
+        0x9c
+        0x21d
+        0x362
+        0x21d
+        0xf2
+        0x239
+    .end array-data
+
+    :array_3c2
+    .array-data 4
+        0x16a
+        0x18a
+        0x294
+        0x189
+        0xe3
+        0x1b6
+        0x31c
+        0x1b6
+        0x8a
+        0x1e5
+        0x375
+        0x1e5
+        0xe5
+        0x1fb
+        0x31a
+        0x1fb
+    .end array-data
+
+    .line 109
+    :array_3e6
     .array-data 4
         0x200
         0x126
@@ -696,7 +822,7 @@
     .registers 3
 
     .prologue
-    .line 51
+    .line 58
     const/4 v0, 0x0
 
     :goto_1
@@ -716,17 +842,17 @@
 
     if-eqz v1, :cond_11
 
-    .line 52
+    .line 59
     :goto_10
     return v0
 
-    .line 51
+    .line 58
     :cond_11
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 52
+    .line 59
     :cond_14
     const/4 v0, -0x1
 
@@ -739,7 +865,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 132
+    .line 139
     array-length v1, p0
 
     :goto_2
@@ -747,7 +873,7 @@
 
     aget-object v2, p0, v0
 
-    .line 134
+    .line 141
     if-eqz v2, :cond_c
 
     const/4 v3, 0x0
@@ -757,20 +883,20 @@
     :try_end_c
     .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_c} :catch_f
 
-    .line 132
+    .line 139
     :cond_c
     :goto_c
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2
 
-    .line 135
+    .line 142
     :catch_f
     move-exception v2
 
     goto :goto_c
 
-    .line 139
+    .line 146
     :cond_11
     return-void
 .end method
@@ -787,22 +913,22 @@
 
     const/high16 v7, 0x3f000000    # 0.5f
 
-    .line 57
+    .line 64
     if-nez p0, :cond_d
 
     const/4 v2, -0x1
 
-    .line 58
+    .line 65
     :goto_9
     if-gez v2, :cond_14
 
     move-object v0, v1
 
-    .line 65
+    .line 72
     :goto_c
     return-object v0
 
-    .line 57
+    .line 64
     :cond_d
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
@@ -812,7 +938,7 @@
 
     goto :goto_9
 
-    .line 59
+    .line 66
     :cond_14
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModV38;->PADS:[[[I
 
@@ -830,14 +956,14 @@
 
     aget-object v2, v2, v3
 
-    .line 60
+    .line 67
     if-nez v2, :cond_27
 
     move-object v0, v1
 
     goto :goto_c
 
-    .line 61
+    .line 68
     :cond_27
     array-length v1, v2
 
@@ -845,13 +971,13 @@
 
     new-array v1, v1, [Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 62
+    .line 69
     :goto_2c
     array-length v3, v1
 
     if-ge v0, v3, :cond_53
 
-    .line 63
+    .line 70
     new-instance v3, Lfr/testudo/spacecorsair/engine/Vector2;
 
     mul-int/lit8 v4, v0, 0x2
@@ -896,7 +1022,7 @@
 
     aput-object v3, v1, v0
 
-    .line 62
+    .line 69
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_2c
@@ -904,7 +1030,7 @@
     :cond_53
     move-object v0, v1
 
-    .line 65
+    .line 72
     goto :goto_c
 .end method
 
@@ -912,7 +1038,7 @@
     .registers 3
 
     .prologue
-    .line 98
+    .line 105
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Lfr/testudo/spacecorsair/mod/ModV38;->setStage(Lfr/testudo/spacecorsair/mod/ModShips$Hull;IZ)Z
@@ -936,14 +1062,14 @@
 
     const/4 v1, 0x0
 
-    .line 105
+    .line 112
     if-nez p0, :cond_1c
 
     const/4 v0, 0x0
 
     move-object v5, v0
 
-    .line 106
+    .line 113
     :goto_d
     if-eqz v5, :cond_1b
 
@@ -959,12 +1085,12 @@
 
     if-nez v0, :cond_20
 
-    .line 127
+    .line 134
     :cond_1b
     :goto_1b
     return v1
 
-    .line 105
+    .line 112
     :cond_1c
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
@@ -972,7 +1098,7 @@
 
     goto :goto_d
 
-    .line 107
+    .line 114
     :cond_20
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->DEFAULTS:Ljava/util/HashMap;
 
@@ -982,7 +1108,7 @@
 
     if-nez v0, :cond_52
 
-    .line 108
+    .line 115
     iget v0, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->canonCount:I
 
     iget-object v2, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->canonPos:[Lfr/testudo/spacecorsair/engine/Vector2;
@@ -997,7 +1123,7 @@
 
     move v0, v1
 
-    .line 109
+    .line 116
     :goto_34
     array-length v4, v2
 
@@ -1025,19 +1151,19 @@
 
     goto :goto_34
 
-    .line 110
+    .line 117
     :cond_4d
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->DEFAULTS:Ljava/util/HashMap;
 
     invoke-virtual {v0, v5, v2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 112
+    .line 119
     :cond_52
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModV38;->pads(Lfr/testudo/spacecorsair/mod/ModShips$Hull;I)[Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-result-object v0
 
-    .line 113
+    .line 120
     if-eqz p2, :cond_83
 
     const-string v2, "monolith"
@@ -1050,7 +1176,7 @@
 
     if-eqz v2, :cond_83
 
-    .line 114
+    .line 121
     new-array v0, v3, [Lfr/testudo/spacecorsair/engine/Vector2;
 
     new-instance v2, Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1095,7 +1221,7 @@
 
     aput-object v2, v0, v1
 
-    .line 116
+    .line 123
     :cond_83
     if-nez v0, :cond_8d
 
@@ -1107,7 +1233,7 @@
 
     check-cast v0, [Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 117
+    .line 124
     :cond_8d
     iget v2, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->canonCount:I
 
@@ -1128,7 +1254,7 @@
     :goto_99
     move v4, v1
 
-    .line 118
+    .line 125
     :goto_9a
     if-eqz v2, :cond_cd
 
@@ -1136,7 +1262,7 @@
 
     if-ge v4, v6, :cond_cd
 
-    .line 119
+    .line 126
     iget-object v2, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->canonPos:[Lfr/testudo/spacecorsair/engine/Vector2;
 
     aget-object v2, v2, v4
@@ -1179,7 +1305,7 @@
 
     move v2, v3
 
-    .line 118
+    .line 125
     :goto_c6
     add-int/lit8 v4, v4, 0x1
 
@@ -1188,25 +1314,25 @@
     :cond_c9
     move v2, v1
 
-    .line 117
+    .line 124
     goto :goto_99
 
     :cond_cb
     move v2, v1
 
-    .line 119
+    .line 126
     goto :goto_c6
 
-    .line 121
+    .line 128
     :cond_cd
     if-nez v2, :cond_1b
 
-    .line 122
+    .line 129
     array-length v2, v0
 
     new-array v2, v2, [Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 123
+    .line 130
     :goto_d2
     array-length v4, v0
 
@@ -1230,23 +1356,23 @@
 
     goto :goto_d2
 
-    .line 124
+    .line 131
     :cond_e7
     iput-object v2, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->canonPos:[Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 125
+    .line 132
     array-length v0, v2
 
     iput v0, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->canonCount:I
 
-    .line 126
+    .line 133
     array-length v0, v2
 
     iput v0, v5, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->laserCount:I
 
     move v1, v3
 
-    .line 127
+    .line 134
     goto/16 :goto_1b
 .end method
 
@@ -1258,19 +1384,19 @@
 
     const/4 v0, 0x0
 
-    .line 148
+    .line 155
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModV38;->inSync:Z
 
     if-nez v2, :cond_8
 
     if-nez p0, :cond_9
 
-    .line 167
+    .line 174
     :cond_8
     :goto_8
     return v0
 
-    .line 150
+    .line 157
     :cond_9
     :try_start_9
     iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -1279,7 +1405,7 @@
 
     move-result-object v3
 
-    .line 151
+    .line 158
     if-eqz v3, :cond_8
 
     iget-object v2, v3, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
@@ -1290,19 +1416,19 @@
 
     if-ltz v2, :cond_8
 
-    .line 152
+    .line 159
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v2
 
-    .line 153
+    .line 160
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModShips;->hull(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Lfr/testudo/spacecorsair/mod/ModShips$Hull;
 
     move-result-object v4
 
     if-ne v4, v3, :cond_8
 
-    .line 154
+    .line 161
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV35;->level(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
     move-result v2
@@ -1311,7 +1437,7 @@
 
     move-result v4
 
-    .line 155
+    .line 162
     const/4 v2, 0x5
 
     if-lt v4, v2, :cond_7c
@@ -1326,7 +1452,7 @@
 
     move v2, v1
 
-    .line 156
+    .line 163
     :goto_37
     invoke-static {v3, v4, v2}, Lfr/testudo/spacecorsair/mod/ModV38;->setStage(Lfr/testudo/spacecorsair/mod/ModShips$Hull;IZ)Z
 
@@ -1334,26 +1460,26 @@
 
     if-eqz v5, :cond_8
 
-    .line 157
+    .line 164
     const/4 v5, 0x1
 
     sput-boolean v5, Lfr/testudo/spacecorsair/mod/ModV38;->inSync:Z
     :try_end_40
     .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_40} :catch_83
 
-    .line 159
+    .line 166
     :try_start_40
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/player/PlayerShip;->applyGear()V
     :try_end_43
     .catchall {:try_start_40 .. :try_end_43} :catchall_7e
 
-    .line 161
+    .line 168
     const/4 v5, 0x0
 
     :try_start_44
     sput-boolean v5, Lfr/testudo/spacecorsair/mod/ModV38;->inSync:Z
 
-    .line 163
+    .line 170
     const-string v5, "v38"
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -1407,16 +1533,16 @@
 
     move v0, v1
 
-    .line 164
+    .line 171
     goto :goto_8
 
     :cond_7c
     move v2, v0
 
-    .line 155
+    .line 162
     goto :goto_37
 
-    .line 161
+    .line 168
     :catchall_7e
     move-exception v1
 
@@ -1424,21 +1550,21 @@
 
     sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModV38;->inSync:Z
 
-    .line 162
+    .line 169
     throw v1
     :try_end_83
     .catch Ljava/lang/Throwable; {:try_start_44 .. :try_end_83} :catch_83
 
-    .line 165
+    .line 172
     :catch_83
     move-exception v1
 
-    .line 166
+    .line 173
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModV38;->inSync:Z
 
     goto :goto_8
 
-    .line 163
+    .line 170
     :cond_87
     :try_start_87
     const-string v2, ""
@@ -1454,24 +1580,24 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 70
+    .line 77
     if-nez p0, :cond_9
 
     const/4 v0, -0x1
 
     move v4, v0
 
-    .line 71
+    .line 78
     :goto_5
     if-gez v4, :cond_11
 
     const/4 v0, 0x0
 
-    .line 75
+    .line 82
     :goto_8
     return-object v0
 
-    .line 70
+    .line 77
     :cond_9
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
 
@@ -1483,13 +1609,13 @@
 
     goto :goto_5
 
-    .line 72
+    .line 79
     :cond_11
     const/4 v0, 0x6
 
     new-array v2, v0, [I
 
-    .line 73
+    .line 80
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
     if-nez v0, :cond_2c
@@ -1499,7 +1625,7 @@
     :goto_19
     move v3, v1
 
-    .line 74
+    .line 81
     :goto_1a
     const/4 v1, 0x5
 
@@ -1524,7 +1650,7 @@
 
     goto :goto_1a
 
-    .line 73
+    .line 80
     :cond_2c
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModV38;->DEFAULTS:Ljava/util/HashMap;
 
@@ -1557,7 +1683,7 @@
 
     goto :goto_19
 
-    .line 74
+    .line 81
     :cond_47
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModV38;->PADS:[[[I
 
@@ -1574,7 +1700,7 @@
     :cond_51
     move-object v0, v2
 
-    .line 75
+    .line 82
     goto :goto_8
 .end method
 
@@ -1590,23 +1716,23 @@
 
     const/4 v6, 0x0
 
-    .line 80
+    .line 87
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV38;->turretPlan(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)[I
 
     move-result-object v2
 
-    .line 81
+    .line 88
     if-nez v2, :cond_10
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 91
+    .line 98
     :goto_f
     return-object v0
 
-    .line 82
+    .line 89
     :cond_10
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1618,10 +1744,10 @@
 
     move-result-object v3
 
-    .line 83
+    .line 90
     const-string v0, " ("
 
-    .line 84
+    .line 91
     const/4 v4, 0x6
 
     new-array v4, v4, [Ljava/lang/String;
@@ -1656,11 +1782,11 @@
 
     aput-object v5, v4, v7
 
-    .line 85
+    .line 92
     :goto_3b
     if-gt v1, v7, :cond_6c
 
-    .line 86
+    .line 93
     aget v5, v2, v1
 
     add-int/lit8 v6, v1, -0x1
@@ -1669,13 +1795,13 @@
 
     if-ne v5, v6, :cond_48
 
-    .line 85
+    .line 92
     :goto_45
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_3b
 
-    .line 87
+    .line 94
     :cond_48
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1709,12 +1835,12 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 88
+    .line 95
     const-string v0, ", "
 
     goto :goto_45
 
-    .line 90
+    .line 97
     :cond_6c
     const-string v1, " ("
 
@@ -1728,7 +1854,7 @@
 
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 91
+    .line 98
     :cond_79
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

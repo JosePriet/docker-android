@@ -514,7 +514,8 @@ public final class ModDev {
                 fr.testudo.spacecorsair.business.loot.SpaceObjectType cur = ModV35.currentShip();
                 android.content.SharedPreferences p = ModQol.prefs();
                 if (cur != null && p != null) {
-                    p.edit().putInt("v35_refit_" + cur.name(), lv).commit();
+                    if (ModX0.isDev(cur)) p.edit().putInt(ModX0.PREF, lv <= 0 ? 1 : Math.max(2, (lv + 1) / 2)).commit();   // v91: X-0 form from the stage
+                    else p.edit().putInt("v35_refit_" + cur.name(), lv).commit();
                     ps.applyGear();
                     ev("v38refit", cur.name() + " level " + lv + " stage " + ModV35.stage(lv) + " turrets " + (ps.playerCannons == null ? 0 : ps.playerCannons.length));
                 }
