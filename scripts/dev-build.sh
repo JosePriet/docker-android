@@ -13,7 +13,9 @@ KEYS=${KEYS_DIR:-/mnt/project-files/space-corsair/keys}
 PRIVATE_DIR=${PRIVATE_DIR:-/mnt/project-files/space-corsair/private}
 [[ $NAME =~ ^v[0-9][A-Za-z0-9._-]{0,63}$ ]] || { echo "invalid version label" >&2; exit 2; }
 [[ $BUILD =~ ^[1-9][0-9]{0,8}$ ]] || { echo "invalid build number" >&2; exit 2; }
-case "$PRIVATE_DIR" in "$PWD"/*) echo "PRIVATE_DIR must be outside the repository" >&2; exit 2;; esac
+# Resolve first: a relative PRIVATE_DIR (e.g. "private") would otherwise pass the outside-the-repo check (Astra v49 #2).
+PRIVATE_DIR=$(realpath -m -- "$PRIVATE_DIR")
+case "$PRIVATE_DIR" in "$PWD"|"$PWD"/*) echo "PRIVATE_DIR must be outside the repository" >&2; exit 2;; esac
 if [[ -n $(git status --porcelain --untracked-files=no -- . ':!out') ]]; then
     echo "working tree not clean: build from the exact release commit" >&2; exit 1
 fi
@@ -37,6 +39,10 @@ restore() {
         if [[ -e $BK/$f ]]; then cp -p -- "$BK/$f" "$f"; fi
     done
 }
+# Astra v49 #3: restore the public files and drop the temporary copies on every exit, failed builds included.
+T=
+cleanup() { restore; rm -rf -- "$BK" "$(dirname "$PUB")" ${T:+"$T"}; }
+trap cleanup EXIT
 MODVER_NAME=$NAME DEV_KEY_FILE=$KEYS/dev.key bash build.sh "$BUILD"
 APK=$BK/dev-candidate.apk
 cp -- "out/$F" "$APK"
@@ -49,7 +55,6 @@ if [[ -n $PUBLIC ]]; then
     # dx output is not byte-reproducible (same source gives different classes.dex), so compare
     # the disassembly of both DEX files instead.
     T=$(mktemp -d)
-    trap 'rm -rf "$T"' EXIT
     CPJ=$(cat tools/cp.txt)
     for n in pub dev; do
         f=$PUBLIC; [[ $n == dev ]] && f=$APK

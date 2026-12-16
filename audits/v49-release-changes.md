@@ -16,7 +16,13 @@ Candidate `space-corsair-mod-signed-v56.apk` (staged as `space-corsair-mod-signe
 | #91 | DEV Prototype X-0 forms I-V (Genesis..Thanatos): free docked switching at no cost, per-form stat profiles, pads 6/6/6/7/8, swivelling skull on IV/V that turns forward while the doomsday charges/fires, green power sparks on IV/V, refit-bay form cards, stage lore EN/ES | `audits/v91-x0-forms-changes.md`, `-two-agent-check.md` |
 
 All three were merged by the owner's tap. #89 and #91 are explicit owner requests (outside the feature freeze; X-0 is the
-owner-only DEV ship, reachable only through gift code CORSAIRDEV).
+DEV ship, unlocked by gift code CORSAIRDEV, which works offline/LAN in every build including the public one; internet co-op
+accepts it only from an APK with assets/corsair_dev.key, i.e. the private DEV build).
+
+## Fixes after the Astra directive audit (round 1), not in the APK
+- `scripts/dev-build.sh`: PRIVATE_DIR is resolved to an absolute path before the outside-the-repo check (a relative
+  `private` passed it); a trap restores the public APK and records and removes the temporary copies on every exit,
+  failed builds included. `.gitignore`: `*DEV-PRIVATE*.apk`. Tag: fix (Astra #2, #3).
 
 ## What this thread changed for the release
 | # | Change | Tag |
