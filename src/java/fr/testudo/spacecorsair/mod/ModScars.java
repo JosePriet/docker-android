@@ -133,6 +133,19 @@ public final class ModScars {
         }
     }
 
+    /** v48 audit fix: Large-tier FX hull (battleship, titan, capital). The player's battleship counts (cls() puts it with
+     *  cruisers for wreck sizing); NPCs keep the physic size class. */
+    static boolean big(Element e) {
+        if (e instanceof PlayerShip) {
+            PlayerShip ps = (PlayerShip) e;
+            if (ps.shipSpec == null) return false;
+            ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
+            int c = h != null ? h.cls : ModShips.originalClass(ps.shipSpec);
+            return c == ModShips.BATTLESHIP || c == ModShips.TITAN || c == ModShips.CAPITAL;
+        }
+        return ModWreck.sizeClass(e) >= 3;
+    }
+
     /** Size class: the player's hull class, otherwise ModWreck's size class from the physic size. */
     static int cls(Element e) {
         if (e instanceof PlayerShip) {

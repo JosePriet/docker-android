@@ -108,7 +108,8 @@ public final class ModHornet {
             cachedOn = false;
             if (ps == null || ps.removed || ps.shipSpec == null) return false;
             ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
-            cachedOn = h != null && useParts(h.art, ModV35.form(h.art, ModV35.stage(ModV35.level(ModV35.currentShip()))));
+            // v48 audit fix: the earned refit stage, not the installed visual form, gates the s5 mechanics
+            cachedOn = h != null && useParts(h.art, ModV35.stage(ModV35.level(ModV35.currentShip())));
             return cachedOn;
         } catch (Throwable t) {
             return false;

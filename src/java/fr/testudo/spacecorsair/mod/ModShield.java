@@ -385,7 +385,7 @@ public final class ModShield {
 
     /** FX batch 1 #1: shield shards fly off a breaking segment, Battleship / Titan / Capital hulls at High only (Large tier). */
     private static void shards(PlayerShip ps, float deg, float rad, float r, float g, float b) {
-        if (ModVfx.quality() != ModVfx.HIGH || !ModVfx.largeOk() || ModScars.cls(ps) < 3) return;
+        if (ModVfx.quality() != ModVfx.HIGH || !ModVfx.largeOk() || !ModScars.big(ps)) return;
         boolean was = ModFx.cosmetic;
         ModFx.cosmetic = true;
         try {
