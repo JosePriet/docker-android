@@ -915,7 +915,23 @@ public final class ModFitting {
                 row(ModLang.tr("Reaction"), st + " / " + ModV34.STAT_CAP);
             }
             String[] rf = ModV35.summary();
-            if (rf != null) {
+            if (rf != null && ModX0.isDev(hull)) {
+                // v91: the X-0 switches forms freely in the retrofit bay
+                stats.addView(section(c, ModLang.tr("FORMS")));
+                row(ModLang.tr("Form"), ModX0.label(ModX0.form()) + " / V");
+                TextView rt = text(c, 10, GREY, false);
+                rt.setText(ModX0.profileText(ModX0.form()));
+                stats.addView(rt);
+                Button rb = button(c, ModLang.tr("FORMS"), Color.WHITE);
+                rb.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        ModRefitScreen.show(act);
+                    }
+                });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.topMargin = (int) (4 * d);
+                stats.addView(rb, lp);
+            } else if (rf != null) {
                 // v35 refits: 10 levels per hull, rare parts for 6-10, one visual stage per 2 levels
                 stats.addView(section(c, ModLang.tr("REFIT")));
                 row(ModLang.tr("Refit level"), rf[0] + " / " + ModV35.REFIT_MAX + "  ·  " + ModLang.tr("Stage") + " " + rf[1] + " / " + ModV35.STAGES);

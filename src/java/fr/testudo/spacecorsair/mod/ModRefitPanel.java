@@ -24,6 +24,7 @@ public final class ModRefitPanel {
                 Toast.makeText(a, ModLang.tr("No ship to refit."), Toast.LENGTH_SHORT).show();
                 return;
             }
+            if (ModX0.isDev(t)) { forms(a, t); return; }   // v91: X-0 forms, free
             boolean max = rf[2].length() == 0;
             StringBuilder m = new StringBuilder();
             String name = ModShips.label(t);   // mod hulls; stock hulls use the game's own label
@@ -63,5 +64,23 @@ public final class ModRefitPanel {
         } catch (Throwable t) {
             android.util.Log.w("ModRefitPanel", "show " + t);
         }
+    }
+
+    /** v91 fallback: the X-0 form list (current one marked); a pick switches at once, no cost. */
+    static void forms(final Activity a, final SpaceObjectType t) {
+        int cur = ModX0.form();
+        String[] items = new String[ModX0.FORMS];
+        for (int f = 1; f <= ModX0.FORMS; f++) items[f - 1] = (f == cur ? "\u25B6 " : "") + ModX0.label(f) + "  \u00b7  " + ModX0.profileText(f);
+        new AlertDialog.Builder(a).setTitle(ModLang.tr("FORMS: switch freely, docked, no cost"))
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    ModX0.choose(t, w + 1, new ModGameQueue.Reply(a) {
+                        void done(String msg) {
+                            Toast.makeText(a, msg != null ? msg : ModLang.tr("Refit failed."), Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+            })
+            .setNegativeButton(ModLang.tr("Close"), null).show();
     }
 }

@@ -214,7 +214,9 @@ public final class ModRefitScreen {
                 float x = e.getX(), y = e.getY();
                 if (closeBtn.contains(x, y)) { dlg.dismiss(); return true; }
                 if (history) { history = false; return true; }   // review p3-lore: any tap closes the history
-                if (refitBtn.contains(x, y)) { refit(); return true; }
+                if (ModX0.isDev(hull)) {   // v91: X-0 form cards
+                    for (int f = 1; f <= ModX0.FORMS; f++) if (formBtn[f].contains(x, y)) { chooseForm(f); return true; }
+                } else if (refitBtn.contains(x, y)) { refit(); return true; }
                 if (historyBtn.contains(x, y) && hull != null && ModStageLore.has(hull.art)) { history = true; return true; }
             }
             return true;
@@ -555,6 +557,11 @@ public final class ModRefitScreen {
             text(c, ModLang.tr("RETROFIT BAY"), ex, hb.top + 16 * dp, 9, acc);
             text(c, name == null ? "" : name.toUpperCase(), ex, hb.top + 37 * dp, 17, WHITE);
             y = hb.bottom + 10 * dp;
+            if (ModX0.isDev(hull)) {   // v91: X-0 form selector instead of the paid refit
+                drawForms(c, r, x, y, w, pad, now);
+                drawClose(c, r, pad);
+                return;
+            }
 
             // progress to ELITE: chevron track, form waypoints every 2 levels, ELITE cap
             text(c, ModLang.tr("PROGRESS TO ELITE"), x, y + 9 * dp, 9, DIM);
@@ -702,6 +709,94 @@ public final class ModRefitScreen {
             refitBtn.set(x + (w - bw) / 2, by, x + (w + bw) / 2, by + bh);
             boolean can = !max && !animating();
             button(c, refitBtn, max ? ModLang.tr("ELITE") : animating() ? ModLang.tr("Refitting...") : ModLang.tr("REFIT") + "   " + compact(numL(rf[2])) + " cr", can ? GOLD : 0xFF3A4656, can ? BG : DIM);
+            drawClose(c, r, pad);
+        }
+
+        // ------------------------------------------------------------------ v91: DEV Prototype X-0 forms (free, any order)
+        final RectF[] formBtn = {new RectF(), new RectF(), new RectF(), new RectF(), new RectF(), new RectF()};
+        final Bitmap[] formBmp = new Bitmap[ModX0.FORMS + 1];
+        final String[] formBmpArt = new String[ModX0.FORMS + 1];
+
+        Bitmap formBitmap(int f) {
+            String art = hull == null ? null : ModV35.stageArt(hull, ModX0.stageOf(f));
+            if (art == null) return null;
+            if (!art.equals(formBmpArt[f])) {
+                formBmpArt[f] = art;
+                formBmp[f] = bitmap(art);
+            }
+            return formBmp[f];
+        }
+
+        void drawForms(Canvas c, RectF r, float x, float y, float w, float pad, long now) {
+            int cur = ModX0.form(), acc = accent();
+            text(c, ModLang.tr("FORMS: switch freely, docked, no cost"), x, y + 9 * dp, 9, DIM);
+            y += 18 * dp;
+            float bottom = r.bottom - pad - 30 * dp;
+            float rh = Math.max(40 * dp, Math.min(62 * dp, (bottom - y) / ModX0.FORMS - 4 * dp));
+            int[] plan = ModV38.turretPlan(hull);
+            for (int f = 1; f <= ModX0.FORMS; f++) {
+                RectF b = new RectF(x, y, x + w, y + rh);
+                formBtn[f].set(b);
+                boolean on = f == cur;
+                p.setStyle(Paint.Style.FILL);
+                p.setColor(on ? 0x40E8B84A : 0x200B1A2E);
+                c.drawRect(b, p);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth((on ? 2.0f : 1.0f) * dp);
+                p.setColor(on ? GOLD : EDGE);
+                c.drawRect(b, p);
+                p.setStyle(Paint.Style.FILL);
+                Bitmap bm = formBitmap(f);
+                float bx = rh - 6 * dp;
+                if (bm != null) holo(c, bm, new RectF(b.left + 3 * dp, b.top + 3 * dp, b.left + 3 * dp + bx, b.top + 3 * dp + bx), on ? GOLD : acc, now, on);
+                float tx = b.left + bx + 12 * dp;
+                int turrets = plan != null ? plan[Math.min(5, ModX0.stageOf(f))] : guns();
+                text(c, ModX0.label(f), tx, b.top + 17 * dp, 13, on ? GOLD : WHITE);
+                String tt = turrets + " " + ModLang.tr("Turrets");
+                tp.setTextSize(9 * dp);
+                text(c, tt, b.right - 8 * dp - tp.measureText(tt), b.top + 16 * dp, 9, on ? GOLD : CYAN);
+                tp.setTextSize(8 * dp);
+                String pt = android.text.TextUtils.ellipsize(ModX0.profileText(f), tp, b.right - tx - 8 * dp, android.text.TextUtils.TruncateAt.END).toString();
+                text(c, pt, tx, b.top + 31 * dp, 8, DIM);
+                if (on) text(c, ModLang.tr("ACTIVE"), tx, b.top + Math.min(rh - 6 * dp, 44 * dp), 8, GOLD);
+                y += rh + 4 * dp;
+            }
+            if (status != null && now < statusUntil) para(c, status, x, y + 10 * dp, w, 10, status.startsWith(ModLang.tr("Form set: ")) ? GOLD : RED);
+            if (hull != null && ModStageLore.has(hull.art)) {
+                float hy = r.bottom - pad - 8 * dp;
+                text(c, ModLang.tr("HISTORY") + " \u203a", x, hy, 9, CYAN);
+                historyBtn.set(x, hy - 20 * dp, x + 120 * dp, hy + 8 * dp);
+            }
+        }
+
+        void chooseForm(int f) {
+            if (animating() || f == ModX0.form()) return;
+            final int sBefore = form;
+            final Bitmap was = cur;
+            final String wasArt = curArt;
+            ModX0.choose(ship, f, new ModGameQueue.Reply(act) {
+                void done(String message) {
+                    if (dlg.isShowing()) finishForm(sBefore, was, wasArt, message);
+                }
+            });
+        }
+
+        void finishForm(int sBefore, Bitmap was, String wasArt, String msg) {
+            ModDev.ev("refitscreen", "x0 " + msg);
+            reload();
+            status = msg != null ? msg : ModLang.tr("Refit failed.");
+            statusUntil = System.currentTimeMillis() + 3500;
+            if (msg == null || !msg.startsWith(ModLang.tr("Form set: "))) return;
+            animLevel = level();
+            animStage = form;
+            stageAnim = curArt != null && !curArt.equals(wasArt) && was != null && cur != null;
+            old = stageAnim ? was : null;
+            animMs = stageAnim ? STAGE_MS : LEVEL_MS;
+            animStart = System.currentTimeMillis();
+            ModSound.play(stageAnim ? "warp_in" : "repair", 0.8f, stageAnim ? 0.8f : 1.0f, 300);
+        }
+
+        void drawClose(Canvas c, RectF r, float pad) {
             // close: a small X in the header corner
             float cs = 26 * dp;
             closeBtn.set(r.right - pad - cs, r.top + pad, r.right - pad, r.top + pad + cs);

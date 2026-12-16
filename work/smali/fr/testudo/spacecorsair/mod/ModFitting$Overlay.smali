@@ -859,7 +859,7 @@
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec$LaserType;->getLocalizedLabel()Ljava/lang/String;
     :try_end_127
-    .catch Ljava/lang/Throwable; {:try_start_122 .. :try_end_127} :catch_6f2
+    .catch Ljava/lang/Throwable; {:try_start_122 .. :try_end_127} :catch_60b
 
     move-result-object v0
 
@@ -891,7 +891,7 @@
     move-result-object v1
 
     .line 876
-    if-eqz v1, :cond_775
+    if-eqz v1, :cond_7f3
 
     const/4 v4, 0x5
 
@@ -913,7 +913,7 @@
 
     move-result-object v5
 
-    if-le v1, v2, :cond_6f7
+    if-le v1, v2, :cond_610
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1118,7 +1118,7 @@
 
     const/4 v2, 0x1
 
-    if-ne v0, v2, :cond_6fb
+    if-ne v0, v2, :cond_614
 
     const-string v0, "FITS"
 
@@ -1140,13 +1140,13 @@
 
     move-result v0
 
-    if-nez v0, :cond_70e
+    if-nez v0, :cond_627
 
-    if-eqz p1, :cond_70e
+    if-eqz p1, :cond_627
 
     iget-object v0, p1, Lfr/testudo/spacecorsair/business/player/PlayerShip;->missileSpec:Lfr/testudo/spacecorsair/business/loot/stuff/missile/MissileSpec;
 
-    if-eqz v0, :cond_70e
+    if-eqz v0, :cond_627
 
     .line 888
     const-string v0, "Missile damage"
@@ -1386,7 +1386,7 @@
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/player/PlayerGear;->booster:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     .line 903
-    if-eqz v1, :cond_71f
+    if-eqz v1, :cond_638
 
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
@@ -1394,7 +1394,7 @@
 
     instance-of v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;
 
-    if-eqz v0, :cond_71f
+    if-eqz v0, :cond_638
 
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
@@ -1416,7 +1416,7 @@
 
     if-nez v1, :cond_339
 
-    if-nez v0, :cond_722
+    if-nez v0, :cond_63b
 
     :cond_339
     const-string v0, "none"
@@ -1434,7 +1434,7 @@
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/player/PlayerGear;->hyperdriveEngine:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     .line 906
-    if-eqz v1, :cond_753
+    if-eqz v1, :cond_66c
 
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
@@ -1442,7 +1442,7 @@
 
     instance-of v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/Hyperdrive/HyperdriveEngineSpec;
 
-    if-eqz v0, :cond_753
+    if-eqz v0, :cond_66c
 
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
@@ -1464,7 +1464,7 @@
 
     if-nez v1, :cond_364
 
-    if-nez v0, :cond_756
+    if-nez v0, :cond_66f
 
     :cond_364
     const-string v0, "none"
@@ -1609,9 +1609,733 @@
     move-result-object v1
 
     .line 918
-    if-eqz v1, :cond_553
+    if-eqz v1, :cond_68e
+
+    invoke-static {p5}, Lfr/testudo/spacecorsair/mod/ModX0;->isDev(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_68e
 
     .line 920
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    const-string v1, "FORMS"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v3, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->section(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 921
+    const-string v0, "Form"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModX0;->form()I
+
+    move-result v2
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModX0;->label(I)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " / V"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 922
+    const/high16 v0, 0x41200000    # 10.0f
+
+    const v1, -0x4f3b26
+
+    const/4 v2, 0x0
+
+    invoke-static {v3, v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->text(Landroid/content/Context;FIZ)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 923
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModX0;->form()I
+
+    move-result v1
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModX0;->profileText(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 924
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 925
+    const-string v0, "FORMS"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v1, -0x1
+
+    invoke-static {v3, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting;->button(Landroid/content/Context;Ljava/lang/String;I)Landroid/widget/Button;
+
+    move-result-object v0
+
+    .line 926
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$10;
+
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$10;-><init>(Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 931
+    new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v2, -0x1
+
+    const/4 v4, -0x2
+
+    invoke-direct {v1, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 932
+    const/high16 v2, 0x40800000    # 4.0f
+
+    iget v4, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
+
+    mul-float/2addr v2, v4
+
+    float-to-int v2, v2
+
+    iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 933
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 961
+    :cond_46c
+    :goto_46c
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    const-string v1, "CARGO"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v3, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->section(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 962
+    const-string v0, "Hold"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p3}, Lfr/testudo/spacecorsair/business/player/Inventory;->getTotalWeight()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " / "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {p3}, Lfr/testudo/spacecorsair/business/player/Inventory;->getCapacityInTon()I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " t"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 963
+    if-eqz p5, :cond_4c2
+
+    iget v0, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cargo:F
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    cmpl-float v0, v0, v1
+
+    if-eqz v0, :cond_4c2
+
+    const-string v0, "Hull cargo bonus"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cargo:F
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 965
+    :cond_4c2
+    if-eqz p5, :cond_60a
+
+    .line 966
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 967
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->dmg:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_4ea
+
+    const-string v1, "Laser damage "
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->dmg:F
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 968
+    :cond_4ea
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->reload:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_50b
+
+    const-string v1, "Laser reload time "
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->reload:F
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 969
+    :cond_50b
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldCap:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_52c
+
+    const-string v1, "Shield capacity "
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldCap:F
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 970
+    :cond_52c
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldRegen:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_54d
+
+    const-string v1, "Shield regeneration "
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldRegen:F
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 971
+    :cond_54d
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldDelay:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_56e
+
+    const-string v1, "Shield recovery delay "
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldDelay:F
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 972
+    :cond_56e
+    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->missileReload:F
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    cmpl-float v1, v1, v2
+
+    if-eqz v1, :cond_58f
+
+    const-string v1, "Missile reload time "
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->missileReload:F
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const/16 v2, 0xa
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 973
+    :cond_58f
+    iget-object v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
+
+    if-eqz v1, :cond_59b
+
+    iget-object v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-gtz v1, :cond_5a1
+
+    :cond_59b
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_60a
+
+    .line 974
+    :cond_5a1
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    const-string v2, "HULL BONUSES"
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v3, v2}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->section(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 975
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v1
+
+    if-lez v1, :cond_5d8
+
+    .line 976
+    const/high16 v1, 0x41300000    # 11.0f
+
+    const/4 v2, -0x1
+
+    const/4 v4, 0x0
+
+    invoke-static {v3, v1, v2, v4}, Lfr/testudo/spacecorsair/mod/ModFitting;->text(Landroid/content/Context;FIZ)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    .line 977
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 978
+    const/high16 v0, 0x40000000    # 2.0f
+
+    iget v2, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
+
+    mul-float/2addr v0, v2
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    invoke-virtual {v1, v0, v2}, Landroid/widget/TextView;->setLineSpacing(FF)V
+
+    .line 979
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 981
+    :cond_5d8
+    iget-object v0, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
+
+    if-eqz v0, :cond_60a
+
+    iget-object v0, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    if-lez v0, :cond_60a
+
+    .line 982
+    const/high16 v0, 0x41200000    # 10.0f
+
+    const v1, -0x4f3b26
+
+    const/4 v2, 0x0
+
+    invoke-static {v3, v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->text(Landroid/content/Context;FIZ)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    .line 983
+    invoke-virtual {p5}, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skillText()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v1}, Landroid/text/Html;->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 984
+    const/4 v1, 0x0
+
+    const/high16 v2, 0x40800000    # 4.0f
+
+    iget v3, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
+
+    mul-float/2addr v2, v3
+
+    float-to-int v2, v2
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 985
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 989
+    :cond_60a
+    return-void
+
+    .line 871
+    :catch_60b
+    move-exception v0
+
+    const-string v0, ""
+
+    goto/16 :goto_128
+
+    .line 877
+    :cond_610
+    const-string v1, ""
+
+    goto/16 :goto_17d
+
+    .line 884
+    :cond_614
+    const/4 v2, 0x3
+
+    if-ne v0, v2, :cond_61f
+
+    const-string v0, "OFF-FACTION"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_21f
+
+    :cond_61f
+    const-string v0, "Neutral hull: -15%"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_21f
+
+    .line 893
+    :cond_627
+    const-string v0, "Missiles"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "no launcher"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto/16 :goto_2bb
+
+    .line 903
+    :cond_638
+    const/4 v0, 0x0
+
+    goto/16 :goto_32b
+
+    .line 904
+    :cond_63b
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "x"
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v4, v0, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;->boostPower:F
+
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModFitting;->f1(F)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v4, " \u00b7 "
+
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;->shieldConsumeBySecInPourc:F
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFitting;->f1(F)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, "% sh/s"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_33f
+
+    .line 906
+    :cond_66c
+    const/4 v0, 0x0
+
+    goto/16 :goto_356
+
+    .line 907
+    :cond_66f
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/Hyperdrive/HyperdriveEngineSpec;->energyCellsPerUnit:F
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFitting;->f1(F)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, " cells/unit"
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_36a
+
+    .line 934
+    :cond_68e
+    if-eqz v1, :cond_46c
+
+    .line 936
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
 
     const-string v2, "REFIT"
@@ -1626,7 +2350,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 921
+    .line 937
     const-string v0, "Refit level"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1705,7 +2429,7 @@
 
     invoke-direct {p0, v0, v2}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 922
+    .line 938
     const-string v0, "Rare parts"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1718,7 +2442,7 @@
 
     invoke-direct {p0, v0, v2}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 923
+    .line 939
     const/4 v0, 0x6
 
     aget-object v0, v1, v0
@@ -1729,7 +2453,7 @@
 
     invoke-direct {p0, v0, v2}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 924
+    .line 940
     const/4 v0, 0x2
 
     aget-object v0, v1, v0
@@ -1738,9 +2462,9 @@
 
     move-result v0
 
-    if-lez v0, :cond_4f7
+    if-lez v0, :cond_795
 
-    .line 925
+    .line 941
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1779,7 +2503,7 @@
 
     move-result-object v0
 
-    .line 926
+    .line 942
     const-string v2, "0"
 
     const/4 v4, 0x3
@@ -1790,7 +2514,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_4c7
+    if-nez v2, :cond_765
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1834,8 +2558,8 @@
 
     move-result-object v0
 
-    .line 927
-    :cond_4c7
+    .line 943
+    :cond_765
     const/4 v2, 0x0
 
     aget-object v2, v1, v2
@@ -1848,7 +2572,7 @@
 
     const/16 v4, 0xa
 
-    if-ne v2, v4, :cond_4ee
+    if-ne v2, v4, :cond_78c
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1876,8 +2600,8 @@
 
     move-result-object v0
 
-    .line 928
-    :cond_4ee
+    .line 944
+    :cond_78c
     const-string v2, "Next level"
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1886,8 +2610,8 @@
 
     invoke-direct {p0, v2, v0}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 930
-    :cond_4f7
+    .line 946
+    :cond_795
     const/high16 v0, 0x41200000    # 10.0f
 
     const v2, -0x4f3b26
@@ -1898,7 +2622,7 @@
 
     move-result-object v0
 
-    .line 931
+    .line 947
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1927,12 +2651,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 932
+    .line 948
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 933
+    .line 949
     const/4 v0, 0x2
 
     aget-object v0, v1, v0
@@ -1941,9 +2665,9 @@
 
     move-result v0
 
-    if-lez v0, :cond_553
+    if-lez v0, :cond_46c
 
-    .line 934
+    .line 950
     const-string v0, "REFIT"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1956,14 +2680,14 @@
 
     move-result-object v0
 
-    .line 935
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$10;
+    .line 951
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$11;
 
-    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$10;-><init>(Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;)V
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$11;-><init>(Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;)V
 
     invoke-virtual {v0, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 940
+    .line 956
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -1972,7 +2696,7 @@
 
     invoke-direct {v1, v2, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 941
+    .line 957
     const/high16 v2, 0x40800000    # 4.0f
 
     iget v4, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
@@ -1983,603 +2707,14 @@
 
     iput v2, v1, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 942
+    .line 958
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 945
-    :cond_553
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
+    goto/16 :goto_46c
 
-    const-string v1, "CARGO"
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {p0, v3, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->section(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 946
-    const-string v0, "Hold"
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {p3}, Lfr/testudo/spacecorsair/business/player/Inventory;->getTotalWeight()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " / "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {p3}, Lfr/testudo/spacecorsair/business/player/Inventory;->getCapacityInTon()I
-
-    move-result v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " t"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 947
-    if-eqz p5, :cond_5a9
-
-    iget v0, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cargo:F
-
-    const/high16 v1, 0x3f800000    # 1.0f
-
-    cmpl-float v0, v0, v1
-
-    if-eqz v0, :cond_5a9
-
-    const-string v0, "Hull cargo bonus"
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->cargo:F
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 949
-    :cond_5a9
-    if-eqz p5, :cond_6f1
-
-    .line 950
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    .line 951
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->dmg:F
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    cmpl-float v1, v1, v2
-
-    if-eqz v1, :cond_5d1
-
-    const-string v1, "Laser damage "
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->dmg:F
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const/16 v2, 0xa
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 952
-    :cond_5d1
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->reload:F
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    cmpl-float v1, v1, v2
-
-    if-eqz v1, :cond_5f2
-
-    const-string v1, "Laser reload time "
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->reload:F
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const/16 v2, 0xa
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 953
-    :cond_5f2
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldCap:F
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    cmpl-float v1, v1, v2
-
-    if-eqz v1, :cond_613
-
-    const-string v1, "Shield capacity "
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldCap:F
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const/16 v2, 0xa
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 954
-    :cond_613
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldRegen:F
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    cmpl-float v1, v1, v2
-
-    if-eqz v1, :cond_634
-
-    const-string v1, "Shield regeneration "
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldRegen:F
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const/16 v2, 0xa
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 955
-    :cond_634
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldDelay:F
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    cmpl-float v1, v1, v2
-
-    if-eqz v1, :cond_655
-
-    const-string v1, "Shield recovery delay "
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->shieldDelay:F
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const/16 v2, 0xa
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 956
-    :cond_655
-    iget v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->missileReload:F
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    cmpl-float v1, v1, v2
-
-    if-eqz v1, :cond_676
-
-    const-string v1, "Missile reload time "
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->missileReload:F
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->pct(F)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const/16 v2, 0xa
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 957
-    :cond_676
-    iget-object v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
-
-    if-eqz v1, :cond_682
-
-    iget-object v1, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
-
-    invoke-virtual {v1}, Ljava/lang/String;->length()I
-
-    move-result v1
-
-    if-gtz v1, :cond_688
-
-    :cond_682
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
-
-    move-result v1
-
-    if-lez v1, :cond_6f1
-
-    .line 958
-    :cond_688
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
-
-    const-string v2, "HULL BONUSES"
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-direct {p0, v3, v2}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->section(Landroid/content/Context;Ljava/lang/String;)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 959
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
-
-    move-result v1
-
-    if-lez v1, :cond_6bf
-
-    .line 960
-    const/high16 v1, 0x41300000    # 11.0f
-
-    const/4 v2, -0x1
-
-    const/4 v4, 0x0
-
-    invoke-static {v3, v1, v2, v4}, Lfr/testudo/spacecorsair/mod/ModFitting;->text(Landroid/content/Context;FIZ)Landroid/widget/TextView;
-
-    move-result-object v1
-
-    .line 961
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 962
-    const/high16 v0, 0x40000000    # 2.0f
-
-    iget v2, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
-
-    mul-float/2addr v0, v2
-
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    invoke-virtual {v1, v0, v2}, Landroid/widget/TextView;->setLineSpacing(FF)V
-
-    .line 963
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 965
-    :cond_6bf
-    iget-object v0, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
-
-    if-eqz v0, :cond_6f1
-
-    iget-object v0, p5, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skill:Ljava/lang/String;
-
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    if-lez v0, :cond_6f1
-
-    .line 966
-    const/high16 v0, 0x41200000    # 10.0f
-
-    const v1, -0x4f3b26
-
-    const/4 v2, 0x0
-
-    invoke-static {v3, v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModFitting;->text(Landroid/content/Context;FIZ)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 967
-    invoke-virtual {p5}, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->skillText()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Landroid/text/Html;->fromHtml(Ljava/lang/String;)Landroid/text/Spanned;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 968
-    const/4 v1, 0x0
-
-    const/high16 v2, 0x40800000    # 4.0f
-
-    iget v3, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
-
-    mul-float/2addr v2, v3
-
-    float-to-int v2, v2
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x0
-
-    invoke-virtual {v0, v1, v2, v3, v4}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 969
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
-
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 973
-    :cond_6f1
-    return-void
-
-    .line 871
-    :catch_6f2
-    move-exception v0
-
-    const-string v0, ""
-
-    goto/16 :goto_128
-
-    .line 877
-    :cond_6f7
-    const-string v1, ""
-
-    goto/16 :goto_17d
-
-    .line 884
-    :cond_6fb
-    const/4 v2, 0x3
-
-    if-ne v0, v2, :cond_706
-
-    const-string v0, "OFF-FACTION"
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    goto/16 :goto_21f
-
-    :cond_706
-    const-string v0, "Neutral hull: -15%"
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    goto/16 :goto_21f
-
-    .line 893
-    :cond_70e
-    const-string v0, "Missiles"
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "no launcher"
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-direct {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->row(Ljava/lang/String;Ljava/lang/String;)V
-
-    goto/16 :goto_2bb
-
-    .line 903
-    :cond_71f
-    const/4 v0, 0x0
-
-    goto/16 :goto_32b
-
-    .line 904
-    :cond_722
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "x"
-
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v4, v0, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;->boostPower:F
-
-    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModFitting;->f1(F)Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v4, " \u00b7 "
-
-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;->shieldConsumeBySecInPourc:F
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFitting;->f1(F)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "% sh/s"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    goto/16 :goto_33f
-
-    .line 906
-    :cond_753
-    const/4 v0, 0x0
-
-    goto/16 :goto_356
-
-    .line 907
-    :cond_756
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/Hyperdrive/HyperdriveEngineSpec;->energyCellsPerUnit:F
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFitting;->f1(F)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, " cells/unit"
-
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    goto/16 :goto_36a
-
-    :cond_775
+    :cond_7f3
     move v1, v2
 
     goto/16 :goto_143
@@ -3340,17 +3475,17 @@
 
     const/4 v5, 0x0
 
-    .line 976
+    .line 992
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->act:Landroid/app/Activity;
 
     invoke-direct {v0, v1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 977
+    .line 993
     invoke-virtual {v0, v5}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 978
+    .line 994
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->d:F
 
     mul-float/2addr v1, v3
@@ -3365,7 +3500,7 @@
 
     invoke-virtual {v0, v5, v1, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 979
+    .line 995
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->act:Landroid/app/Activity;
 
     const v2, -0x4f3b26
@@ -3374,10 +3509,10 @@
 
     move-result-object v1
 
-    .line 980
+    .line 996
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 981
+    .line 997
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x2
@@ -3388,7 +3523,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 982
+    .line 998
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->act:Landroid/app/Activity;
 
     const/4 v2, -0x1
@@ -3399,23 +3534,23 @@
 
     move-result-object v1
 
-    .line 983
+    .line 999
     invoke-virtual {v1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 984
+    .line 1000
     const/4 v2, 0x5
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 985
+    .line 1001
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 986
+    .line 1002
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->stats:Landroid/widget/LinearLayout;
 
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 987
+    .line 1003
     return-void
 .end method
 

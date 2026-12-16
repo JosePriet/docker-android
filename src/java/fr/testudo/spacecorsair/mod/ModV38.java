@@ -14,7 +14,7 @@ import fr.testudo.spacecorsair.engine.Vector2;
 public final class ModV38 {
     private ModV38() {}
 
-    static final String[] ARTS = {"mantis", "verdant", "leviathan", "bastion", "monolith", "hornet"};
+    static final String[] ARTS = {"mantis", "verdant", "leviathan", "bastion", "monolith", "hornet", "dev_prototype"};
     /** [art][stage 0..5] = pads x,y in 1024 px; null = the ModHardpoints default of the hull. */
     static final int[][][] PADS = {
         // v44 (owner 2026-11-04 14:18): the last two forms each unlock a turret. 3-turret hulls: 2 side turrets to form III,
@@ -45,6 +45,13 @@ public final class ModV38 {
             {403, 507, 620, 507},
             {354, 554, 669, 554, 512, 772},   // form IV: side + stern pads; the bow socket stays closed until form V
             {361, 487, 666, 489, 513, 728}},
+        {   // dev_prototype (v91, owner 2026-12-16): X-0 forms; I = ModHardpoints default (6), no stage 1 art. Pads measured on
+            // Astra's 1024 stage art (nose up, skull at the stern): II 6, III 6, IV 7 (the right rear wing pad stays plated), V 8.
+            null, null,
+            {390, 466, 632, 466, 253, 515, 770, 515, 162, 551, 861, 551},
+            {383, 455, 639, 455, 244, 503, 778, 502, 158, 539, 865, 539},
+            {381, 455, 642, 455, 242, 504, 780, 504, 156, 541, 866, 541, 242, 569},
+            {362, 394, 660, 393, 227, 438, 796, 438, 138, 485, 885, 485, 229, 507, 794, 507}},
     };
 
     private static int artIndex(String art) {

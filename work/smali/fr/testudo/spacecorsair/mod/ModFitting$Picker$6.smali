@@ -32,7 +32,7 @@
     .registers 1
 
     .prologue
-    .line 1527
+    .line 1543
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -50,7 +50,7 @@
 
     const/4 v2, 0x0
 
-    .line 1529
+    .line 1545
     invoke-virtual {p1}, Lfr/testudo/spacecorsair/business/loot/SpaceObject;->getSpaceObjectType()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v3
@@ -59,7 +59,7 @@
 
     move-result-object v4
 
-    .line 1530
+    .line 1546
     invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->canEquip()Z
 
     move-result v5
@@ -68,7 +68,7 @@
 
     move-result v6
 
-    .line 1531
+    .line 1547
     if-eq v5, v6, :cond_1b
 
     if-eqz v5, :cond_19
@@ -76,7 +76,7 @@
     :goto_17
     move v1, v0
 
-    .line 1540
+    .line 1556
     :cond_18
     :goto_18
     return v1
@@ -84,10 +84,10 @@
     :cond_19
     move v0, v1
 
-    .line 1531
+    .line 1547
     goto :goto_17
 
-    .line 1533
+    .line 1549
     :cond_1b
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModFitting;->headline(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)F
 
@@ -97,7 +97,7 @@
 
     move-result v6
 
-    .line 1534
+    .line 1550
     invoke-static {v5}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v7
@@ -106,7 +106,7 @@
 
     move-result v8
 
-    .line 1535
+    .line 1551
     if-eq v7, v8, :cond_31
 
     if-nez v7, :cond_18
@@ -115,7 +115,7 @@
 
     goto :goto_18
 
-    .line 1536
+    .line 1552
     :cond_31
     if-nez v7, :cond_3d
 
@@ -131,7 +131,7 @@
 
     goto :goto_18
 
-    .line 1537
+    .line 1553
     :cond_3d
     invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
@@ -150,7 +150,7 @@
 
     move v1, v2
 
-    .line 1538
+    .line 1554
     :goto_4b
     if-eq v0, v1, :cond_61
 
@@ -158,7 +158,7 @@
 
     goto :goto_18
 
-    .line 1537
+    .line 1553
     :cond_4f
     invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
@@ -181,7 +181,7 @@
 
     goto :goto_4b
 
-    .line 1539
+    .line 1555
     :cond_61
     invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
@@ -198,13 +198,13 @@
 
     if-nez v1, :cond_78
 
-    .line 1540
+    .line 1556
     :goto_6e
     sub-int v1, v2, v0
 
     goto :goto_18
 
-    .line 1539
+    .line 1555
     :cond_71
     invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
@@ -228,7 +228,7 @@
     .registers 4
 
     .prologue
-    .line 1527
+    .line 1543
     check-cast p1, Lfr/testudo/spacecorsair/business/loot/SpaceObject;
 
     check-cast p2, Lfr/testudo/spacecorsair/business/loot/SpaceObject;

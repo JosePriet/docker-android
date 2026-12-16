@@ -23,7 +23,7 @@
     .registers 3
 
     .prologue
-    .line 50
+    .line 51
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;
 
     invoke-direct {p0, p2}, Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;-><init>(Landroid/app/Activity;)V
@@ -37,7 +37,7 @@
     .registers 4
 
     .prologue
-    .line 52
+    .line 53
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
@@ -53,7 +53,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 53
+    .line 54
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
@@ -62,7 +62,7 @@
 
     if-eqz v0, :cond_1f
 
-    .line 54
+    .line 55
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$a:Landroid/app/Activity;
@@ -71,7 +71,7 @@
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/activity/StationActivity;->updateTexts()V
 
-    .line 55
+    .line 56
     :cond_1f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;
 
@@ -79,10 +79,10 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModRefitPanel;->show(Landroid/app/Activity;)V
 
-    .line 56
+    .line 57
     return-void
 
-    .line 52
+    .line 53
     :cond_27
     const-string v1, "Refit failed."
 

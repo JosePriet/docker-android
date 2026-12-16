@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 48
+    .line 49
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$t:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$rf:[Ljava/lang/String;
@@ -53,7 +53,7 @@
     .registers 7
 
     .prologue
-    .line 50
+    .line 51
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$t:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModRefitPanel$1;->val$rf:[Ljava/lang/String;
@@ -74,6 +74,6 @@
 
     invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModV35;->buy(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;ILfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
 
-    .line 58
+    .line 59
     return-void
 .end method
