@@ -52,10 +52,12 @@ sequence from the actual live manifest. Verify assets before switching the list.
 
 The upload verification workflow (#50) merged separately into the releases branch.
 
-## Candidate snapshot on 2026-12-15
+## Integrated candidate on 2026-12-15
 
-Base `ead3528b` includes the rows above. It needs the Throne table correction
-before packaging. The following PR heads were still open at this snapshot.
+`integration5` at `182b8f43` combines `sc-mod-workspace` at `ead3528b`
+with the following PR heads. This trial tree already contains the corrected
+Throne v2 table, the LAN cleanup in `6317981` and the regenerated LAN smali.
+Inclusion here does not imply an owner merge or a public release.
 
 | PR | Commit | Change |
 |---|---|---|
@@ -64,17 +66,34 @@ before packaging. The following PR heads were still open at this snapshot.
 | #73 | `189cc585` | LAN helpers and bounded diagnostics |
 | #74 | `bf3fc1fa` | Enforced download byte ceiling |
 | #75 | `df50117b` | Recovery, repair, CCEF and Activity fixes |
+| #76 | `b37772cc` | APK approval evidence and verifier parity |
+| #77 | `9c51f54b` | Signed channel, remote payload checks and manifest published last |
+| #78 | `ec8774d4` | Hull source lock and additive pack overlap checks |
+| #79 | `f4d83da2` | Export of the emulator and NetCloud workflows |
+| #80 | `24258990` | Loopback listener retries and atomic HTTP test counters |
+| #81 | `4cd4d1e3` | Release index and build instructions |
+| #82 | `b77c30ad` | Co-op pack mismatch before a shared suffix |
+| #83 | `c8820824` | Review closure audit and audio probe |
+| #84 | `36aa8a9d` | LAN loot settlement and bounded gameplay diagnostics |
 
-After integration, run `bash scripts/test-jvm-paths.sh` and
-`bash scripts/test-jvm-paths.sh baseline` on the regenerated tree. Run
-`bash scripts/test-wreck-packs.sh` before preparing the packs.
+The deployment PRs target separate branches. #85 (`875fbfaf`) ports the
+verifier and channel publisher to `releases`. #86 (`6f8ca062`) installs the
+exported workflows and gates on `emulator-tests`. Neither is deployed by
+integrating the game. See `tests/ci/README.md` for runner scope.
+
+Check the candidate with `bash scripts/test-jvm-paths.sh baseline` and
+`bash scripts/test-jvm-paths.sh`. Run `bash scripts/test-wreck-packs.sh`
+before preparing the packs.
+
 Phone evidence remains outstanding for sustained combat and resume at
 0, 10 and 20 clears, radar and frame-index comparisons on both peers,
 small-screen EN/ES at large fonts, alarm audibility and combat-scale art.
 
 ## Before the next release
 
-1. `MODVER_NAME=v<ver> bash scripts/check.sh <build>` with the production key: PASS and a `.apk.build` record.
-2. Emulator run on that exact APK with version and scenario evidence. REL7 covers v46 to v47 only.
-3. Final two-agent check and directive audit naming the APK SHA-256 (`audits/<ver>-*`).
-4. Owner's word, then `scripts/release.sh`, `release/VERSION`, channel sequence bump and packs.
+1. Build with the production key using `MODVER_NAME=v<ver> bash scripts/check.sh <build>`. Keep the APK and its `.apk.build` record.
+2. Obtain emulator evidence on that exact APK. REL7 covers v46 to v47 only.
+3. Complete the two-agent check and directive audit against the APK SHA-256. Obtain owner approval.
+4. Create `<apk>.build.approval` beside the build record using [the evidence format](release-evidence.md). Bind all four references to this APK, source, version and version code.
+5. Confirm the verifier on `releases` matches `src/VerifyApk.java` before staging with `scripts/release.sh`. Update `release/VERSION` separately for publication.
+6. Confirm the channel workflow and publisher are installed together. Prepare the revisioned packs and increase the signed channel sequence following [the update recipe](../tools/updates/README.md).
