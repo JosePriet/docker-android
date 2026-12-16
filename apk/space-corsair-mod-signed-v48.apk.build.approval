@@ -1,0 +1,8 @@
+apk_sha256=52d5b64d1d330f2035e1b7a4d97da7bd7fb5f3e2bce91753e2ac206cbd432fa7
+source_sha=c369913d367e114e88a41acaa943a7e155c09b27
+version=v48
+version_code=1055
+emulator=PASS REL8 run https://github.com/JosePriet/docker-android/actions/runs/49847487776 (fd42808d, EMULATOR REL8 OK)
+cross_review=PASS audits/v48-release-two-agent-check.md
+directive_audit=PASS audits/v48-release-directive-audit.md
+owner=PASS owner Go in project thread v48 release, 2026-12-16 15:55 UTC; art cards: ship Dec 14 art + round 3-6 Keep stage art
