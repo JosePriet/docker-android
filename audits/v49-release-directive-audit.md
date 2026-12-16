@@ -25,3 +25,7 @@ match the game's lookup table; damage caps and ally protections intact.
 | 7 | Switching back to Genesis shows STAGE 0 / Form 0 in history | minor | Owner: DEV-only label; next release |
 | 8 | X-0 stage lore written by Claude without GPT review | minor | Owner: lore follows Astra's design notes; Astra can review later |
 | 9 | Release record called X-0 owner-only, but the gift code works in public builds | minor | Fixed (wording in audits/v49-release-changes.md) |
+
+## Round 2 (branch at f29a2fad, 31 s): PASS WITH FINDINGS
+"Verified #2, #3 and #9 fixed at f29a2fad. No remaining directive-audit blockers. #4-#8 deferred as agreed. Release
+approval remains conditional on REL9 passing."

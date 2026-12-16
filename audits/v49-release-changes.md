@@ -58,3 +58,9 @@ Chain kept: art-1, wrecks-2, wrecks-54-1 (build 54), art-2, stages-2, stages-3, 
 ## Open items (not fixed in v49)
 Carried from v48: see `audits/v48-release-changes.md` "Open items". New from #91 (accepted nits): the skull can be missing
 for a few frames until its texture uploads; the fifth form card overlaps slightly on landscape screens under ~350 dp tall.
+
+## Emulator
+REL9 on branch claude/project-thread-ndninu (6f7a2050): released v48 + v48 packs (test channel rel48, seq 5003) -> test
+channel rel49 (seq 5004, same files as the release) -> in-game update to v49 (versionCode 1056) -> packs -> chain live,
+wrecks-55-1 pruned for build 56. Result: PASS, run https://github.com/JosePriet/docker-android/actions/runs/49894756148
+("EMULATOR REL9 OK", scenario exited 0).
