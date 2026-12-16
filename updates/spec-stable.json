@@ -1,19 +1,23 @@
 {
- "seq": 3,
+ "seq": 4,
  "apk": {
-  "version": "v47",
-  "build": 54,
-  "path": "apk/space-corsair-mod-signed-v47.apk",
-  "url": "https://github.com/JosePriet/docker-android/releases/download/v47/space-corsair-mod.apk"
+  "version": "v48",
+  "build": 55,
+  "path": "apk/space-corsair-mod-signed-v48.apk",
+  "url": "https://github.com/JosePriet/docker-android/releases/download/v48/space-corsair-mod.apk"
  },
  "patches": [
   {
-   "path": "updates/channel-stable/patch-v46-v47.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v46-v47.scp"
+   "path": "updates/channel-stable/patch-v47-v48.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v47-v48.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v45-v47.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v45-v47.scp"
+   "path": "updates/channel-stable/patch-v46-v48.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v46-v48.scp"
+  },
+  {
+   "path": "updates/channel-stable/patch-v45-v48.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v45-v48.scp"
   }
  ],
  "packs": [
@@ -70,6 +74,33 @@
    "api": 1,
    "en": "Ship refit stage art (2/2)",
    "es": "Arte de etapas de mejora de naves (2/2)"
+  },
+  {
+   "path": "updates/channel-stable/art-3.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/art-3.zip",
+   "id": "art-3",
+   "build": 0,
+   "api": 1,
+   "en": "Wrecks and effects art (revised)",
+   "es": "Arte de restos y efectos (revisado)"
+  },
+  {
+   "path": "updates/channel-stable/wrecks-55-1.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/wrecks-55-1.zip",
+   "id": "wrecks-55-1",
+   "build": 55,
+   "api": 1,
+   "en": "Crimson Throne wreck redraw",
+   "es": "Restos redibujados del Crimson Throne"
+  },
+  {
+   "path": "updates/channel-stable/stages-4.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/stages-4.zip",
+   "id": "stages-4",
+   "build": 0,
+   "api": 1,
+   "en": "New ship refit stage art",
+   "es": "Nuevo arte de etapas de mejora de naves"
   }
  ],
  "revoked": [
