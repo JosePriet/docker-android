@@ -6,11 +6,12 @@ One place for "what is live, what is merged but not released". Update it in the 
 
 | Version | Build | Date | Source | APK SHA-256 | Size |
 |---|---|---|---|---|---|
+| v48 | 55 | 2026-12-16 | `claude/project-thread-slbveu` c369913d (sc-mod-workspace 0e97a1e3 + v48 art and audit fixes) | `52d5b64d1d330f2035e1b7a4d97da7bd7fb5f3e2bce91753e2ac206cbd432fa7` | 74,418,720 bytes |
 | v47 | 54 | 2026-12-12 | `sc-mod-workspace` c88513ed | `cc7bb2bac4c1944bc5c9aae2df76c518246774a5d034fe451bc99af5be12d556` | 73,290,365 bytes |
 
-Download: `https://github.com/JosePriet/docker-android/releases/download/v47/space-corsair-mod.apk`
+Download: `https://github.com/JosePriet/docker-android/releases/download/v48/space-corsair-mod.apk`
 
-Update channel `channel-stable`, sequence 3. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only: redrawn Albatros/Monolith wrecks), art-2, stages-2, stages-3. Patches v45/v46 to v47.
+Update channel `channel-stable`, sequence 4. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only), art-2, stages-2, stages-3, art-3 (build 0, revisioned common pack), wrecks-55-1 (build 55, Throne v2 overlay), stages-4 (build 0, new and changed stage art; later packs override earlier ones). Patches v45/v46/v47 to v48. Release record: `audits/v48-release-changes.md`.
 
 Keep the seven-file `wrecks-54-1` entry for build 54. Use the revisioned
 common pack for newer readers, a build-specific Throne overlay and a refreshed
@@ -18,7 +19,7 @@ stages pack for Hornet. Follow the revisioned wreck recipe in
 `tools/updates/README.md`. Keep each archive below 100 MiB and increase the
 sequence from the actual live manifest. Verify assets before switching the list.
 
-## Merged since v47 (not released, phone test pending)
+## In v48 (released 2026-12-16, phone test pending)
 
 | PR | What | Audit |
 |---|---|---|
@@ -49,10 +50,13 @@ sequence from the actual live manifest. Verify assets before switching the list.
 | #68 | Catalog simulation | `audits/v81-econ-changes.md` |
 | #69 | Barrel heat timestamps | `audits/v81-heat-changes.md` |
 | #70 | Follow-up checks | `audits/v81-review-fixes-changes.md` |
+| #71-#84 via #87 | integration5 (table below) | `audits/v89-netcloud-nat-changes.md`, `audits/v89-split-changes.md`, `audits/v89-update-fix-changes.md`, `audits/v89-wreck-fix-changes.md`, `audits/v90-journal-review-changes.md`, `audits/v91-review-closure.md`, `audits/v92-lan-settle-changes.md`, `audits/v93-integration5-review.md` |
+| earlier, listed late | Shot look gaps (#37), engine glows (#38) | `audits/v60b-shots-gaps-changes.md`, `audits/v72-engine-glow-changes.md` |
+| v48 thread | Dec 14 GPT art, round 3-4 Keep stage art, audit fixes | `audits/v48-release-changes.md` |
 
 The upload verification workflow (#50) merged separately into the releases branch.
 
-## Integrated candidate on 2026-12-15
+## Integrated candidate on 2026-12-15 (merged by #87, 0e97a1e3)
 
 `integration5` at `182b8f43` combines `sc-mod-workspace` at `ead3528b`
 with the following PR heads. This trial tree already contains the corrected
