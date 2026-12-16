@@ -6,12 +6,13 @@ One place for "what is live, what is merged but not released". Update it in the 
 
 | Version | Build | Date | Source | APK SHA-256 | Size |
 |---|---|---|---|---|---|
+| v49 | 56 | 2026-12-16 | `sc-mod-workspace` 87bbbee5 (#89, #90, #91) | `c37e34a16ad051fff67ad39eece873c9ba136255001dbdc5eda3c31e4e9cb25d` | 74,431,008 bytes |
 | v48 | 55 | 2026-12-16 | `claude/project-thread-slbveu` c369913d (sc-mod-workspace 0e97a1e3 + v48 art and audit fixes) | `52d5b64d1d330f2035e1b7a4d97da7bd7fb5f3e2bce91753e2ac206cbd432fa7` | 74,418,720 bytes |
 | v47 | 54 | 2026-12-12 | `sc-mod-workspace` c88513ed | `cc7bb2bac4c1944bc5c9aae2df76c518246774a5d034fe451bc99af5be12d556` | 73,290,365 bytes |
 
-Download: `https://github.com/JosePriet/docker-android/releases/download/v48/space-corsair-mod.apk`
+Download: `https://github.com/JosePriet/docker-android/releases/download/v49/space-corsair-mod.apk`
 
-Update channel `channel-stable`, sequence 4. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only), art-2, stages-2, stages-3, art-3 (build 0, revisioned common pack), wrecks-55-1 (build 55, Throne v2 overlay), stages-4 (build 0, new and changed stage art; later packs override earlier ones). Patches v45/v46/v47 to v48. Release record: `audits/v48-release-changes.md`.
+Update channel `channel-stable`, sequence 5. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only), art-2, stages-2, stages-3, art-3, wrecks-55-1 (build 55 only), stages-4, wrecks-56-1 (build 56, Throne v2 overlay), stages-5 (build 0, X-0 forms). Patches v46/v47/v48 to v49. Release record: `audits/v49-release-changes.md`. The next build must re-ship the Throne overlay as wrecks-<build>-1.
 
 Keep the seven-file `wrecks-54-1` entry for build 54. Use the revisioned
 common pack for newer readers, a build-specific Throne overlay and a refreshed
@@ -28,7 +29,16 @@ Owner-only, never published. After the public APK exists, from the same source c
 the release's directive audit, then attach it to the release thread for the owner's phone.
 Do not stage it in git, a GitHub Release or the update channel, and do not copy it to the PC.
 
-Latest DEV twin: v48 build 55, `1fe410df4df7cf6356e48818d3d4149d7f315c42f878d979bceb88cb0efbdd0a` (source 772a5a38).
+Latest DEV twin: v49 build 56, `d6d9b5d7f830dfadf86d15517e53b0f024329f097506ac832b81adbb000921ba` (source 87bbbee5).
+
+## In v49 (released 2026-12-16)
+
+| PR | What | Audit |
+|---|---|---|
+| #89 | X-0 cone lance; doomsdays destroy uncapped ships, rocks, mines, wrecks | `audits/v90-x0-beam-doomsday-changes.md` |
+| #90 | DEV twin release step | `audits/v94-dev-build-process-changes.md` |
+| #91 | X-0 forms I-V (stages-5 pack) | `audits/v91-x0-forms-changes.md` |
+| v49 thread | Release record, REL9 scenario, dev-build.sh fixes | `audits/v49-release-changes.md` |
 
 ## In v48 (released 2026-12-16, phone test pending)
 

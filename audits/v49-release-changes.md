@@ -64,3 +64,5 @@ REL9 on branch claude/project-thread-ndninu (6f7a2050): released v48 + v48 packs
 channel rel49 (seq 5004, same files as the release) -> in-game update to v49 (versionCode 1056) -> packs -> chain live,
 wrecks-55-1 pruned for build 56. Result: PASS, run https://github.com/JosePriet/docker-android/actions/runs/49894756148
 ("EMULATOR REL9 OK", scenario exited 0).
+REL9 binaries (v49 APK, packs, patch) were removed from the branch after the run and the workflow pin restored to REL7;
+the run's evidence is in the run log and on emulator-results. To rerun REL9, restore them from 6f7a2050.
