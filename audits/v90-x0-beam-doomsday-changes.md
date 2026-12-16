@@ -18,6 +18,7 @@ span of the ship; doomsday weapons must actually destroy enemies and non-NPC thi
   Malachite, the Albatros wreck), mines (incl. reprogramable) and solid wreck pieces (derelicts and kept flagship wrecks too), through
   the normal destroy path (asteroid loot, mine blast, `ModSector.pieceShot`). Not ships, stations, portals, visual-only debris or
   invincible props.
+- Co-op PvP stand-ins (and the player / allies) keep the old fixed 100,000/s doomsday damage (Astra review).
 - Leviathan skill text EN/ES: "any other ship, asteroid, mine or wreck it touches is destroyed" replaces "{6} damage per second to any
   other ship" (`i18n/gpt/v90_doomsday_es.json`).
 - Test-only switch `corsair_doomtest` (file in /data/local/tmp, ModCaps once a second): places targets in and beside the lance, fires,
@@ -36,6 +37,15 @@ span of the ship; doomsday weapons must actually destroy enemies and non-NPC thi
   big asteroid, asteroid, mine, wreck piece destroyed; enemy beside the thin muzzle end alive 13301/13350). A first round with the beam
   frozen 49 s (`corsair_doomhold`) also killed the side enemy; the logged half-widths put it outside the cone, so the long hold (X-0
   Phase Pulse / other sources) is the likely cause, not confirmed.
-- Emulator re-run with the final 520 cone: see the PR.
+- Emulator re-run with the 520 cone (run 49874715017, 8250e486 logic): normal shot 7/7 PASS again (side enemy 13350/13350);
+  frozen-beam round same as above.
 - Two-agent check: `audits/v90-x0-beam-doomsday-two-agent-check.md`.
-- Astra 6.3 High review: see the PR.
+- Astra 6.3 High (ChatGPT, new chat 6b22dcfb), independent: round 1 on 8250e486 = FAIL with 3 findings: (high) a PvP co-op
+  stand-in could be killed by the lethal hit, skipping the host's hull forwarding; (medium) circle-vs-cone used the half-width at
+  the target's centre distance (missed a rock touching the sloped edge, hit one past the far corner); (low) drawn band wobbled
+  81-99% and the first slice was 7% wide. Fixed in 74e9f409: player/stand-in/ally targets keep the old fixed damage, exact circle
+  vs polygon test (`segD2`; Astra's two cases added to VDoom, 39/39), 28 slices with band/core = hit-box width (only the halo
+  wobbles; first slice ~5.5%, cosmetic). Round 2 on 74e9f409 = PASS: VDoom 39/39, Python model 119/119 + 20,000 random cases
+  matching Java, damage-path tests 8/8, EN/ES placeholders OK (Astra compiled extracted logic against game_v168.jar with stubs,
+  Java 8, -Xverify:all; no APK build or emulator on its side).
+- Final `check.sh 55` on 74e9f409: PASS.
