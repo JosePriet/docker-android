@@ -1,0 +1,8 @@
+apk_sha256=c37e34a16ad051fff67ad39eece873c9ba136255001dbdc5eda3c31e4e9cb25d
+source_sha=87bbbee5d3c30db56079c5dd571816a72eacb51e
+version=v49
+version_code=1056
+emulator=PASS REL9 run https://github.com/JosePriet/docker-android/actions/runs/49894756148 (6f7a2050, EMULATOR REL9 OK)
+cross_review=PASS audits/v49-release-two-agent-check.md
+directive_audit=PASS audits/v49-release-directive-audit.md (Astra round 2 PASS WITH FINDINGS, no blockers)
+owner=PASS owner tapped "Release now" in project thread, 2026-12-16 20:06 UTC
