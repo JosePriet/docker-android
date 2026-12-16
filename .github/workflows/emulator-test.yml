@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { game: sc46rel, gpu: swiftshader_indirect, build: "7425822", tag: sc-v47-update2, stage: REL7 }
+          - { game: sc47rel, gpu: swiftshader_indirect, build: "7425822", tag: sc-v48-update, stage: REL8 }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +33,7 @@ jobs:
             /tests/tap.py
             /tests/rel46/manifest.txt
             /tests/rel47/manifest.txt
+            /tests/rel48/manifest.txt
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
