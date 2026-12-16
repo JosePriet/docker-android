@@ -59,7 +59,7 @@ public final class ModTitan {
     /** v90 (owner 2026-12-16): the X-0 lance leaves the muzzle thin and widens (drawn beam and hit-box alike) to almost the whole
      *  wingtip-to-wingtip span: width = span x lerp(CONE_MUZZLE, CONE_SPAN, distance / (CONE_GROW x reach)), then holds. */
     static final float CONE_MUZZLE = 0.04f, CONE_SPAN = 0.90f, CONE_GROW = 0.2f;   // full width 520 units out: on screen at normal zoom
-    static final int CONE_SEGMENTS = 14;
+    static final int CONE_SEGMENTS = 28;
     public static final float BLAST = 350.0f;
 
     /** From ModShips.apply after the hull multipliers. */
@@ -682,11 +682,24 @@ public final class ModTitan {
     /** True when a target of radius r at offset (dx, dy) from the muzzle touches a lance pointing along the unit vector (fx, fy):
      *  half-width h0 at the muzzle widening linearly to h1 at distance grow, then h1 out to reach (h0 = h1: a straight band). */
     static boolean inLance(float dx, float dy, float fx, float fy, float r, float reach, float h0, float h1, float grow) {
-        float along = dx * fx + dy * fy;
-        if (along < -r || along > reach + r) return false;
-        float t = grow <= 0 ? 1 : Math.max(0, Math.min(1, along / grow));
-        float half = h0 + (h1 - h0) * t;
-        return Math.abs(dx * fy - dy * fx) <= half + r;
+        float u = dx * fx + dy * fy, v = Math.abs(dx * fy - dy * fx);
+        if (u < -r || u > reach + r || v > Math.max(h0, h1) + r) return false;
+        float g = Math.max(0, Math.min(reach, grow));
+        // Astra review: exact circle vs the (convex, mirrored) lance polygon, not the half-width at the centre's distance
+        if (u >= 0 && u <= reach && v <= (g <= 0 || u >= g ? h1 : h0 + (h1 - h0) * u / g)) return true;
+        float r2 = r * r;
+        return segD2(u, v, 0, 0, 0, h0) <= r2                        // muzzle end
+            || (g > 0 && segD2(u, v, 0, h0, g, h1) <= r2)             // widening edge
+            || segD2(u, v, g, g > 0 ? h1 : h0, reach, h1) <= r2       // full-width edge
+            || segD2(u, v, reach, 0, reach, h1) <= r2;                // far end
+    }
+
+    /** Squared distance from (px, py) to the segment (ax, ay)-(bx, by). */
+    static float segD2(float px, float py, float ax, float ay, float bx, float by) {
+        float vx = bx - ax, vy = by - ay, l2 = vx * vx + vy * vy;
+        float t = l2 <= 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * vx + (py - ay) * vy) / l2));
+        float x = ax + vx * t - px, y = ay + vy * t - py;
+        return x * x + y * y;
     }
 
     /** v90 (owner 2026-12-16): world objects a doomsday destroys besides ships: asteroids of every kind, mines and solid
@@ -771,11 +784,17 @@ public final class ModTitan {
             // v90 (owner 2026-12-16 "make sure doomsday weapons actually destroy enemy entities"): the old fixed 100,000/s went
             // through level mitigation (down to 4%), faction and police cuts and shields, so tough ships outlived the lance.
             // Every ship without a % cap now dies on the first tick that touches it, through the normal kill path.
+            if (e.isPlayer || ModLan.isProxy(e) || ModLan.isAlly(e)) {
+                // Astra review: a PvP stand-in keeps the old fixed damage (the host forwards its hull loss; a kill would skip that)
+                doomShot.damage = DOOM_FIXED_PER_S * tickMs / 1000f;
+                e.applyProjectileHit(doomShot);
+                return;
+            }
             doomShot.damage = Math.max(DOOM_FIXED_PER_S * tickMs / 1000f, lethal(e));
             float before = e.life;
             e.applyProjectileHit(doomShot);
-            // a hit the game refused (side rules, allies, co-op stand-ins) leaves the hull untouched: never force those
-            if (e.life < before && !e.isPlayer && !ModLan.isAlly(e) && !ModLan.isProxy(e)) finish(e, doomShot);
+            // a hit the game refused (side rules) leaves the hull untouched: never force those
+            if (e.life < before) finish(e, doomShot);
             return;
         }
         e.applyProjectileHit(doomShot);
@@ -940,9 +959,9 @@ public final class ModTitan {
         for (int i = 0; i <= n; i++) {
             float d0 = i < n ? grow * i / n : grow, d1 = i < n ? grow * (i + 1) / n : len;
             if (d1 - d0 < 1) continue;
-            float w = 2 * beamHalfAt(ps, k, (d0 + d1) / 2) * wob;
+            float w = 2 * beamHalfAt(ps, k, (d0 + d1) / 2);   // band and core = hit-box width; only the halo wobbles
             float x0 = a.x + b.x * d0, y0 = a.y + b.y * d0, x1 = a.x + b.x * d1, y1 = a.y + b.y * d1;
-            ModFx.strip("fx_beam", x0, y0, x1, y1, w * 1.9f, col[0], col[1], col[2], 0.6f * fade, true);
+            ModFx.strip("fx_beam", x0, y0, x1, y1, w * 1.9f * wob, col[0], col[1], col[2], 0.6f * fade, true);
             ModFx.strip("fx_lance", x0, y0, x1, y1, w, col[0] * 0.6f + 0.4f, col[1] * 0.6f + 0.4f, col[2] * 0.6f + 0.4f, 0.8f * fade, true);
             if (core) {
                 // vfx_lance_core tiles along T at the full beam's 1:4 aspect, so the scroll runs on unbroken across slices

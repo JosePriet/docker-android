@@ -36,6 +36,12 @@ public class VDoom {
         is("straight band (Leviathan) same width everywhere",
             ModTitan.inLance(299, -10, 0, -1, 0, 2800, 300, 300, 0) && ModTitan.inLance(299, -2700, 0, -1, 0, 2800, 300, 300, 0)
             && !ModTitan.inLance(320, -2700, 0, -1, 10, 2800, 300, 300, 0));
+        // Astra review boundary cases (X-0 span 949.2, asteroid radius 26.5): exact circle vs cone polygon
+        float xs = 949.2f, xh0 = ModTitan.coneHalf(xs, 0, grow), xh1 = ModTitan.coneHalf(xs, grow, grow);
+        is("circle overlapping the sloped edge hits", ModTitan.inLance(254, -260, 0, -1, 26.5f, reach, xh0, xh1, grow));
+        is("circle past the far corner misses", !ModTitan.inLance(447, -2620, 0, -1, 26.5f, reach, xh0, xh1, grow));
+        is("circle touching the far end cap hits", ModTitan.inLance(0, -(reach + 20), 0, -1, 26.5f, reach, xh0, xh1, grow));
+        is("circle behind the muzzle touching it hits", ModTitan.inLance(0, 20, 0, -1, 26.5f, reach, xh0, xh1, grow));
         float s = (float) Math.sqrt(0.5);
         is("rotated beam (45 deg)", ModTitan.inLance(grow * s, -grow * s, s, -s, 5, reach, h0, h1, grow)
             && !ModTitan.inLance(-grow * s, -grow * s, s, -s, 5, reach, h0, h1, grow));
