@@ -128,6 +128,18 @@ public class Mod {
         }
     }
 
+    /** v90 (owner 2026-12-16): doomsday targets that are not ships: asteroids of every kind (the Albatros wreck too), mines and
+     *  solid wreck pieces of the current level (ModTitan.breakable). */
+    public static void breakablesInto(java.util.List<Element> out) {
+        out.clear();
+        List<Element> list = ObjectRegistry.INSTANCE.game.currentLevel.elements;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            Element e = list.get(i);
+            if (ModTitan.breakable(e)) out.add(e);
+        }
+    }
+
     /** Live enemies of the current level (no drones, no hidden ships). */
     public static void enemiesInto(java.util.List<Element> out) {
         refreshCache();

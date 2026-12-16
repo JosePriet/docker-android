@@ -1,0 +1,107 @@
+package fr.testudo.spacecorsair.mod;
+
+import fr.testudo.spacecorsair.business.Element;
+
+/**
+ * v90 doomsday JVM checks (owner 2026-12-16): the X-0 cone (thin at the muzzle, ~90% of the span at full width), the lance
+ * hit test that the drawn beam shares, which world objects a doomsday breaks, and that the lethal hit outlasts the worst
+ * level mitigation. Ends with VDOOM VALUES-OK.
+ */
+public class VDoom {
+    static int bad = 0;
+    static void is(String n, boolean ok) { if (!ok) bad++; System.out.println((ok ? "ok VDoom " : "FAIL VDoom ") + n); }
+    static boolean near(float a, float b) { return Math.abs(a - b) < 1e-3f; }
+
+    public static void main(String[] a) throws Exception {
+        float span = 1000f, grow = ModTitan.growLen(ModTitan.DEV), reach = grow / ModTitan.CONE_GROW;
+        is("X-0 reaches full width 520 units out (20% of 2600)", near(grow, 520f));
+        is("other lances keep a straight band", ModTitan.growLen(ModTitan.LEVIATHAN) == 0 && ModTitan.growLen(ModTitan.THRONE) == 0);
+        is("muzzle 4% of span", near(2 * ModTitan.coneHalf(span, 0, grow), 40f));
+        is("half way up the growth ~47%", near(2 * ModTitan.coneHalf(span, grow / 2, grow), 470f));
+        is("full width 90% of span", near(2 * ModTitan.coneHalf(span, grow, grow), 900f));
+        is("holds full width to the end", near(2 * ModTitan.coneHalf(span, reach, grow), 900f));
+        is("never wider than the span", 2 * ModTitan.coneHalf(span, 1e9f, grow) < span);
+        is("behind the muzzle stays thin", near(2 * ModTitan.coneHalf(span, -50, grow), 40f));
+
+        float h0 = ModTitan.coneHalf(span, 0, grow), h1 = ModTitan.coneHalf(span, grow, grow);
+        // beam points up the screen: (0, -1)
+        is("on axis near the muzzle", ModTitan.inLance(0, -10, 0, -1, 5, reach, h0, h1, grow));
+        is("off axis near the muzzle misses (thin start)", !ModTitan.inLance(200, -50, 0, -1, 10, reach, h0, h1, grow));
+        is("same offset far out hits (wide end)", ModTitan.inLance(200, -grow, 0, -1, 10, reach, h0, h1, grow));
+        is("edge of the full width hits", ModTitan.inLance(449, -reach * 0.9f, 0, -1, 0, reach, h0, h1, grow));
+        is("outside the full width misses", !ModTitan.inLance(470, -reach * 0.9f, 0, -1, 10, reach, h0, h1, grow));
+        is("radius counts", ModTitan.inLance(470, -reach * 0.9f, 0, -1, 30, reach, h0, h1, grow));
+        is("past the reach misses", !ModTitan.inLance(0, -(reach + 100), 0, -1, 10, reach, h0, h1, grow));
+        is("behind the ship misses", !ModTitan.inLance(0, 200, 0, -1, 10, reach, h0, h1, grow));
+        is("straight band (Leviathan) same width everywhere",
+            ModTitan.inLance(299, -10, 0, -1, 0, 2800, 300, 300, 0) && ModTitan.inLance(299, -2700, 0, -1, 0, 2800, 300, 300, 0)
+            && !ModTitan.inLance(320, -2700, 0, -1, 10, 2800, 300, 300, 0));
+        // Astra review boundary cases (X-0 span 949.2, asteroid radius 26.5): exact circle vs cone polygon
+        float xs = 949.2f, xh0 = ModTitan.coneHalf(xs, 0, grow), xh1 = ModTitan.coneHalf(xs, grow, grow);
+        is("circle overlapping the sloped edge hits", ModTitan.inLance(254, -260, 0, -1, 26.5f, reach, xh0, xh1, grow));
+        is("circle past the far corner misses", !ModTitan.inLance(447, -2620, 0, -1, 26.5f, reach, xh0, xh1, grow));
+        is("circle touching the far end cap hits", ModTitan.inLance(0, -(reach + 20), 0, -1, 26.5f, reach, xh0, xh1, grow));
+        is("circle behind the muzzle touching it hits", ModTitan.inLance(0, 20, 0, -1, 26.5f, reach, xh0, xh1, grow));
+        float s = (float) Math.sqrt(0.5);
+        is("rotated beam (45 deg)", ModTitan.inLance(grow * s, -grow * s, s, -s, 5, reach, h0, h1, grow)
+            && !ModTitan.inLance(-grow * s, -grow * s, s, -s, 5, reach, h0, h1, grow));
+
+        // what a doomsday breaks: built without the engine where the class allows it
+        is("null is not breakable", !ModTitan.breakable(null));
+        check("asteroid", "fr.testudo.spacecorsair.business.world.Asteroid", true);
+        check("big asteroid", "fr.testudo.spacecorsair.business.world.BigAsteroid", true);
+        check("gold asteroid", "fr.testudo.spacecorsair.business.world.GoldAsteroid", true);
+        check("ruby asteroid", "fr.testudo.spacecorsair.business.world.RubyAsteroid", true);
+        check("malachite asteroid", "fr.testudo.spacecorsair.business.world.MalachiteAsteroid", true);
+        check("Albatros wreck", "fr.testudo.spacecorsair.business.world.EpaveAlbatros", true);
+        check("mine", "fr.testudo.spacecorsair.business.world.Mine", true);
+        check("reprogramable mine", "fr.testudo.spacecorsair.business.world.ReprogramableMine", true);
+        check("portal", "fr.testudo.spacecorsair.business.world.Portal", false);
+        ModWreck w = new ModWreck();
+        is("wreck piece breakable", ModTitan.breakable(w));
+        w.visualOnly = true;
+        is("visual-only debris skipped", !ModTitan.breakable(w));
+        w.visualOnly = false;
+        w.invincible = true;
+        is("invincible prop skipped", !ModTitan.breakable(w));
+        w.invincible = false;
+        w.removed = true;
+        is("removed skipped", !ModTitan.breakable(w));
+
+        // lethal: worst level mitigation is 4% (6+ levels under), then up to ~70% more in cuts; still more than hull + shields
+        w.removed = false;
+        w.life = 2e6f; w.maxLife = 2e6f;
+        float worst = ModTitan.lethal(w) * 0.04f * 0.3f;
+        is("lethal outlasts mitigation", worst > w.maxLife * 2);
+        w.life = 0; w.maxLife = 0;
+        is("lethal floor", ModTitan.lethal(w) >= 1e5f);
+        float mit = fr.testudo.spacecorsair.business.player.XpBuilder.getMitigedDamage(1, 40, ModTitan.lethal(enemyHp(500000f)));
+        is("game mitigation at 39 levels under still kills 500k", mit > 1e6f);
+
+        System.out.println(bad == 0 ? "VDOOM VALUES-OK" : "VDOOM FAILED " + bad);
+        if (bad != 0) System.exit(1);
+    }
+
+    static Element enemyHp(float hp) {
+        ModWreck e = new ModWreck();
+        e.life = hp; e.maxLife = hp;
+        return e;
+    }
+
+    static void check(String n, String cls, boolean want) {
+        try {
+            Element e = (Element) Class.forName(cls).getConstructor().newInstance();
+            is(n + (want ? " breakable" : " not breakable"), ModTitan.breakable(e) == want);
+        } catch (Throwable t) {
+            // the class needs the engine to construct: check the type rule instead
+            try {
+                Class<?> c = Class.forName(cls);
+                boolean typed = fr.testudo.spacecorsair.business.world.Asteroid.class.isAssignableFrom(c)
+                    || fr.testudo.spacecorsair.business.world.Mine.class.isAssignableFrom(c);
+                is(n + " type rule (no engine: " + t.getClass().getSimpleName() + ")", typed == want);
+            } catch (Throwable t2) {
+                is(n + " class missing " + t2, false);
+            }
+        }
+    }
+}
