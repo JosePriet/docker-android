@@ -162,6 +162,7 @@ public final class ModCaps {
             ModCapitals.testSpawn(ps);
             ModDev.testV30(ps);
             ModTitan.holdFire = ModDev.testFlag("corsair_doomhold");
+            ModTitan.doomTest(ps, ModDev.testFlag("corsair_doomtest"));   // v90 emulator check: targets in the lance, fire, count
             ModFaction.testTick(ps);
             ModRep.testTick();
             // emulator tests: /data/local/tmp/corsair_level = n raises the pilot level (never present on a phone)

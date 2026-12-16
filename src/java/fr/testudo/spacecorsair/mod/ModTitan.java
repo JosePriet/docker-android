@@ -56,6 +56,10 @@ public final class ModTitan {
     public static final float MISSILE_DAMAGE = 1.9f, MISSILE_RANGE = 1.55f, MISSILE_RELOAD = 1.6f;
     /** Doomsday lance: beam width as a share of the titan's width, and how fast the titan turns while it fires (deg/s). */
     static final float BEAM_WIDTH = 0.6f, LANCE_TURN_DPS = 5.0f;
+    /** v90 (owner 2026-12-16): the X-0 lance leaves the muzzle thin and widens (drawn beam and hit-box alike) to almost the whole
+     *  wingtip-to-wingtip span: width = span x lerp(CONE_MUZZLE, CONE_SPAN, distance / (CONE_GROW x reach)), then holds. */
+    static final float CONE_MUZZLE = 0.04f, CONE_SPAN = 0.90f, CONE_GROW = 0.5f;
+    static final int CONE_SEGMENTS = 14;
     public static final float BLAST = 350.0f;
 
     /** From ModShips.apply after the hull multipliers. */
@@ -541,25 +545,40 @@ public final class ModTitan {
                     if (e.removed || e.life <= 0) ModFx.boom(e.position.x, e.position.y, Math.max(160, radiusOf(e) * 4), 850, 1.0f, 0.8f, 0.6f);
                 }
             }
-        } else {
-            ModFx.local(ps.position, lockSpin, 0, -sz * 0.48f, a);   // nose
-            b.set(0, -1).applyRotatation(Math.toRadians(lockSpin));  // forward
-            float half = beamWidth(ps) / 2;   // matches the visible beam
+            // v90: rocks, mines and wreck pieces inside the ring burn up too
+            Mod.breakablesInto(targets);
             for (int i = 0; i < targets.size(); i++) {
                 Element e = targets.get(i);
                 if (e.removed) continue;
-                float dx = e.position.x - a.x, dy = e.position.y - a.y;
-                float along = dx * b.x + dy * b.y;
-                if (along < -radiusOf(e) || along > REACH[k]) continue;
-                float perp = Math.abs(dx * b.y - dy * b.x);
-                if (perp <= half + radiusOf(e)) {
+                if (e.position.distance(ps.position) <= novaRadius + radiusOf(e) && doomBreak(e)) {
+                    ModFx.boom(e.position.x, e.position.y, Math.max(120, radiusOf(e) * 3), 700, 1.0f, 0.7f, 0.4f);
+                }
+            }
+        } else {
+            ModFx.local(ps.position, lockSpin, 0, -sz * 0.48f, a);   // nose
+            b.set(0, -1).applyRotatation(Math.toRadians(lockSpin));  // forward
+            float h0 = beamHalfAt(ps, k, 0), h1 = beamHalfAt(ps, k, REACH[k]), grow = growLen(k);   // matches the visible beam
+            for (int i = 0; i < targets.size(); i++) {
+                Element e = targets.get(i);
+                if (e.removed) continue;
+                if (inLance(e.position.x - a.x, e.position.y - a.y, b.x, b.y, radiusOf(e), REACH[k], h0, h1, grow)) {
                     doomHit(e, DMG[k] + ps.level * DMG_LVL[k], TICK_MS[k]);
                     float[] col = COL[k];
                     ModFx.part("fx_core", e.position.x, e.position.y, 0, 0, 260, 60, 180, col[0], col[1], col[2], 1.0f, true, true);
                     if (e.removed || e.life <= 0) ModFx.boom(e.position.x, e.position.y, Math.max(160, radiusOf(e) * 4), 850, 1.0f, 0.85f, 0.7f);
                 }
             }
+            // v90 (owner 2026-12-16): the lance also breaks asteroids, mines and wreck pieces in its path
+            Mod.breakablesInto(targets);
+            for (int i = 0; i < targets.size(); i++) {
+                Element e = targets.get(i);
+                if (e.removed) continue;
+                if (inLance(e.position.x - a.x, e.position.y - a.y, b.x, b.y, radiusOf(e), REACH[k], h0, h1, grow) && doomBreak(e)) {
+                    ModFx.boom(e.position.x, e.position.y, Math.max(120, radiusOf(e) * 3), 700, 1.0f, 0.85f, 0.7f);
+                }
+            }
         }
+        targets.clear();   // no level elements kept alive between ticks
         if (ModLan.extra && k != DEV) {   // GPT check BH04 prototype: a co-op guest's tick also goes to the host's world
             if (k == THRONE) ModLan.sendDoom(k, ps.position.x, ps.position.y, lockSpin, 0, novaRadius, levSeq, doomShotSeq);
             else ModLan.sendDoom(k, a.x, a.y, lockSpin, beamWidth(ps) / 2, 0, levSeq, doomShotSeq);
@@ -635,6 +654,75 @@ public final class ModTitan {
         return Math.max(sz * 0.2f, w * BEAM_WIDTH);
     }
 
+    /** v90: the titan's wingtip-to-wingtip width (from the sprite's nav box). */
+    static float span(PlayerShip ps) {
+        float sz = ps.shipSpec.drawableSize;
+        ModCaps.Profile p = ModCaps.profile(ps);
+        float w = p.data >= 0 ? (ModFxData.NAV[p.data][2] - ModFxData.NAV[p.data][0]) * sz : sz * 0.4f;
+        return Math.max(sz * 0.2f / BEAM_WIDTH, w);
+    }
+
+    /** v90: lance half-width at distance d from the muzzle: the X-0 cone, or the constant band of the other lances. */
+    static float beamHalfAt(PlayerShip ps, int k, float d) {
+        if (k != DEV) return beamWidth(ps) / 2;
+        return coneHalf(span(ps), d, growLen(k));
+    }
+
+    /** Distance over which the lance reaches its full width (0 = constant width). */
+    static float growLen(int k) {
+        return k == DEV ? REACH[k] * CONE_GROW : 0;
+    }
+
+    /** Half-width of the X-0 cone at distance d along a beam that reaches full width at grow. */
+    static float coneHalf(float span, float d, float grow) {
+        float t = grow <= 0 ? 1 : Math.max(0, Math.min(1, d / grow));
+        return span * (CONE_MUZZLE + (CONE_SPAN - CONE_MUZZLE) * t) / 2;
+    }
+
+    /** True when a target of radius r at offset (dx, dy) from the muzzle touches a lance pointing along the unit vector (fx, fy):
+     *  half-width h0 at the muzzle widening linearly to h1 at distance grow, then h1 out to reach (h0 = h1: a straight band). */
+    static boolean inLance(float dx, float dy, float fx, float fy, float r, float reach, float h0, float h1, float grow) {
+        float along = dx * fx + dy * fy;
+        if (along < -r || along > reach + r) return false;
+        float t = grow <= 0 ? 1 : Math.max(0, Math.min(1, along / grow));
+        float half = h0 + (h1 - h0) * t;
+        return Math.abs(dx * fy - dy * fx) <= half + r;
+    }
+
+    /** v90 (owner 2026-12-16): world objects a doomsday destroys besides ships: asteroids of every kind, mines and solid
+     *  wreck pieces (derelicts and kept flagship wrecks too). Never ships, stations, portals or invincible mission props. */
+    static boolean breakable(Element e) {
+        if (e == null || e.removed || e.invincible || e.isPlayer) return false;
+        if (e instanceof fr.testudo.spacecorsair.business.ennemis.Ennemis) return false;
+        if (e instanceof ModWreck) return !((ModWreck) e).visualOnly;
+        return e instanceof fr.testudo.spacecorsair.business.world.Asteroid || e instanceof fr.testudo.spacecorsair.business.world.Mine;
+    }
+
+    /** Damage that survives the worst level mitigation (4% at 6+ levels under) and the usual % cuts and shields, so the hit
+     *  normally kills; finish() covers the rest. */
+    static float lethal(Element e) {
+        return Math.max(1e5f, (Math.max(0, e.life) + Math.max(0, e.maxLife)) * 100f);
+    }
+
+    /** v90: one doomsday hit on a rock, mine or wreck piece through the normal hit path (loot, mine blast, kept-wreck records);
+     *  if anything still leaves it standing, a direct lethal hit finishes it. True when it is gone. */
+    static boolean doomBreak(Element e) {
+        if (!breakable(e)) return false;
+        doomShot.damage = lethal(e);
+        try { e.applyProjectileHit(doomShot); } catch (Throwable t) { ModFault.log("ModTitan.doomBreak", t); }
+        finish(e, doomShot);
+        return e.removed || e.life <= 0;
+    }
+
+    /** Last resort after a lethal projectile hit: a target still alive (not invincible) takes its whole hull directly. */
+    private static void finish(Element e, LaserBeam shot) {
+        try {
+            if (!e.removed && e.life > 0 && !e.invincible) e.applyDamage(lethal(e), shot.sender, shot);
+        } catch (Throwable t) {
+            ModFault.log("ModTitan.finish", t);
+        }
+    }
+
     /** Titan-class targets (mission bosses, faction capitals) tank doomsdays: each tick takes a small slice of their hull. */
     static final java.util.Map<Element, Boolean> titanClass = new java.util.WeakHashMap<Element, Boolean>();
 
@@ -680,7 +768,15 @@ public final class ModTitan {
                 doomShot.damage = e.life + e.maxLife;    // the slice finishes it: the normal kill path
             }
         } else {
-            doomShot.damage = DOOM_FIXED_PER_S * tickMs / 1000f;   // fixed, mitigated like any other hit
+            // v90 (owner 2026-12-16 "make sure doomsday weapons actually destroy enemy entities"): the old fixed 100,000/s went
+            // through level mitigation (down to 4%), faction and police cuts and shields, so tough ships outlived the lance.
+            // Every ship without a % cap now dies on the first tick that touches it, through the normal kill path.
+            doomShot.damage = Math.max(DOOM_FIXED_PER_S * tickMs / 1000f, lethal(e));
+            float before = e.life;
+            e.applyProjectileHit(doomShot);
+            // a hit the game refused (side rules, allies, co-op stand-ins) leaves the hull untouched: never force those
+            if (e.life < before && !e.isPlayer && !ModLan.isAlly(e) && !ModLan.isProxy(e)) finish(e, doomShot);
+            return;
         }
         e.applyProjectileHit(doomShot);
     }
@@ -806,6 +902,7 @@ public final class ModTitan {
         float len = REACH[k];
         float ex = a.x + b.x * len, ey = a.y + b.y * len;
         float wob = 0.9f + (float) Math.random() * 0.2f;
+        if (k == DEV) { drawCone(ps, k, col, fade, wob, len, now); return; }
         float bw = beamWidth(ps);
         // soft halo, then a flat-topped band as wide as the damage band, then a white-hot core
         ModFx.strip("fx_beam", a.x, a.y, ex, ey, bw * 1.9f * wob, col[0], col[1], col[2], 0.6f * fade, true);
@@ -827,6 +924,134 @@ public final class ModTitan {
             float t = (float) Math.random();
             ModFx.part("fx_glow", a.x + b.x * len * t, a.y + b.y * len * t, b.x * 900, b.y * 900, 300, sz * 0.12f, sz * 0.05f, col[0], col[1], col[2], 0.8f, true, true);
         }
+    }
+
+    /** v90: the X-0 lance drawn as the same cone as its hit-box: CONE_SEGMENTS widening slices out to the full width, then one
+     *  full-width slice to the end. Layers as the straight lance: halo, band, scrolling white core, muzzle flare. */
+    private static void drawCone(PlayerShip ps, int k, float[] col, float fade, float wob, float len, long now) {
+        float sz = ps.shipSpec.drawableSize;
+        float grow = Math.min(len, growLen(k));
+        float full = 2 * beamHalfAt(ps, k, len);
+        boolean core = ModFx.tex(LANCE_CORE) != null;
+        float cwFull = full * 0.55f;
+        float off = -((now % 100000L) / 1000.0f) * 2.2f;
+        float rot = (float) Math.toDegrees(Math.atan2(b.y, b.x)) - 90.0f;
+        int n = CONE_SEGMENTS;
+        for (int i = 0; i <= n; i++) {
+            float d0 = i < n ? grow * i / n : grow, d1 = i < n ? grow * (i + 1) / n : len;
+            if (d1 - d0 < 1) continue;
+            float w = 2 * beamHalfAt(ps, k, (d0 + d1) / 2) * wob;
+            float x0 = a.x + b.x * d0, y0 = a.y + b.y * d0, x1 = a.x + b.x * d1, y1 = a.y + b.y * d1;
+            ModFx.strip("fx_beam", x0, y0, x1, y1, w * 1.9f, col[0], col[1], col[2], 0.6f * fade, true);
+            ModFx.strip("fx_lance", x0, y0, x1, y1, w, col[0] * 0.6f + 0.4f, col[1] * 0.6f + 0.4f, col[2] * 0.6f + 0.4f, 0.8f * fade, true);
+            if (core) {
+                // vfx_lance_core tiles along T at the full beam's 1:4 aspect, so the scroll runs on unbroken across slices
+                float v0 = off + d0 / (cwFull * 4.0f), v1 = off + d1 / (cwFull * 4.0f);
+                ModFx.sprUV(LANCE_CORE, (x0 + x1) / 2, (y0 + y1) / 2, w * 0.55f, d1 - d0, rot, 1, 1, 1, 0.95f * fade, true, 0, v0, 1, v1, true);
+            } else {
+                ModFx.strip("fx_lance", x0, y0, x1, y1, w * 0.45f, 1, 1, 1, 0.9f * fade, true);
+            }
+        }
+        float m = Math.max(sz * 0.12f, 2 * beamHalfAt(ps, k, 0) * 4);   // muzzle flare sized to the thin end
+        ModFx.spr("fx_core", a.x, a.y, m * wob, m * wob, 0, col[0], col[1], col[2], fade, true);
+        ModFx.spr("fx_streak", a.x, a.y, sz * 0.8f, sz * 0.2f, lockSpin, 1, 1, 1, 0.7f * fade, true);
+        if (Math.random() < 0.8) {
+            float t = (float) Math.random();
+            ModFx.part("fx_glow", a.x + b.x * len * t, a.y + b.y * len * t, b.x * 900, b.y * 900, 300, sz * 0.12f, sz * 0.05f, col[0], col[1], col[2], 0.8f, true, true);
+        }
+    }
+
+    // ------------------------------------------------------------------ v90 emulator check (/data/local/tmp/corsair_doomtest)
+    private static boolean dtOn, dtFired;
+    private static final ArrayList<Element> dtSet = new ArrayList<Element>();
+    private static final ArrayList<String> dtName = new ArrayList<String>();
+    private static final ArrayList<Boolean> dtWant = new ArrayList<Boolean>();
+
+    /** Once a second from ModCaps.tick. Rising edge: an over-levelled enemy, a wide-out enemy, a big asteroid, a mine and a
+     *  wreck piece placed in the lance, one enemy beside the thin muzzle end, then the doomsday fires. When the shot is over,
+     *  logcat "ModTest v90doom result ..." lists every target (want = should be destroyed). Never present on a phone. */
+    static void doomTest(PlayerShip ps, boolean on) {
+        try {
+            if (on && !dtOn) dtPlace(ps);
+            dtOn = on;
+            if (dtSet.isEmpty()) return;
+            if (state == FIRE) dtFired = true;
+            if (dtFired && state != FIRE && state != CHARGE) {
+                int ok = 0;
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < dtSet.size(); i++) {
+                    Element e = dtSet.get(i);
+                    boolean gone = e.removed || e.life <= 0;
+                    boolean good = gone == dtWant.get(i);
+                    if (good) ok++;
+                    sb.append(' ').append(dtName.get(i)).append(gone ? "=gone" : "=alive(" + Math.round(e.life) + "/" + Math.round(e.maxLife) + ")").append(good ? "" : "!");
+                }
+                ModDev.ev("v90doom", "result " + ok + "/" + dtSet.size() + (ok == dtSet.size() ? " PASS" : " FAIL") + sb);
+                dtSet.clear(); dtName.clear(); dtWant.clear();
+                dtFired = false;
+            }
+        } catch (Throwable t) {
+            ModDev.ev("v90doom", "error " + t);
+        }
+    }
+
+    private static void dtPlace(PlayerShip ps) {
+        int k = kind(ps);
+        dtSet.clear(); dtName.clear(); dtWant.clear(); dtFired = false;
+        if (k == NONE || k == THRONE) { ModDev.ev("v90doom", "skip kind " + k); return; }
+        float sp = span(ps), sz = ps.shipSpec.drawableSize, s = ps.spin;
+        ModFx.local(ps.position, s, 0, -sz * 0.48f, a);
+        int lvl = Math.max(1, ObjectRegistry.INSTANCE.game.playerInfo.level);
+        float h150 = beamHalfAt(ps, k, 150);
+        ModDev.ev("v90doom", "place kind " + k + " span " + Math.round(sp) + " half@0 " + Math.round(beamHalfAt(ps, k, 0)) + " half@150 " + Math.round(h150)
+            + " half@end " + Math.round(beamHalfAt(ps, k, REACH[k])) + " grow " + Math.round(growLen(k)));
+        fr.testudo.spacecorsair.business.ennemis.Ennemis e1 = fr.testudo.spacecorsair.business.ennemis.EnnemisFactory.newDefensor(lvl + 12);
+        dtEnemy(e1, s, 0, 700, "enemy_lvl+12_axis", true);
+        fr.testudo.spacecorsair.business.ennemis.Ennemis e2 = fr.testudo.spacecorsair.business.ennemis.EnnemisFactory.newAlbatros(lvl);
+        dtEnemy(e2, s, sp * 0.38f, 1900, "enemy_wide_far", true);
+        fr.testudo.spacecorsair.business.ennemis.Ennemis e3 = fr.testudo.spacecorsair.business.ennemis.EnnemisFactory.newAlbatros(lvl);
+        float side = h150 + radiusOf(e3) + 120;   // just outside the thin muzzle end
+        dtEnemy(e3, s, side, 150, "enemy_beside_muzzle", false);
+        fr.testudo.spacecorsair.business.world.BigAsteroid r = fr.testudo.spacecorsair.business.factory.GamePools.newBigAsteroid();
+        r.init(dtAt(s, -sp * 0.1f, 1100), new Vector2(0, 0), 0);
+        dtAdd(r, "big_asteroid", true);
+        fr.testudo.spacecorsair.business.world.Asteroid r2 = fr.testudo.spacecorsair.business.factory.GamePools.newAsteroid();
+        r2.init(dtAt(s, sp * 0.2f, 2300), new Vector2(0, 0), 0);
+        dtAdd(r2, "asteroid", true);
+        fr.testudo.spacecorsair.business.world.Mine m = fr.testudo.spacecorsair.business.factory.GamePools.newMine()
+            .init(dtAt(s, 0, 1500), new Vector2(0, 0), 0.0f, fr.testudo.spacecorsair.business.ennemis.MineSpec.MINESPEC_2);
+        dtAdd(m, "mine", true);
+        ModWreck w = new ModWreck();
+        w.tex = null; w.art = "wreck_edge";
+        w.w = 220; w.h = 220; w.u0 = 0; w.v0 = 0; w.u1 = 1; w.v1 = 1;
+        w.getPhysicDimension().set(220, 220);
+        w.maxLife = 50000; w.life = w.maxLife; w.srcLevel = lvl; w.srcClass = 2;
+        w.position.set(dtAt(s, sp * 0.1f, 1250));
+        w.speed.set(0, 0);
+        ModWreck.add(w);
+        dtSet.add(w); dtName.add("wreck_piece"); dtWant.add(true);
+        // fire now
+        if (state == COOL) { timer = 0; }
+        state = READY;
+        request = true;
+    }
+
+    private static Vector2 dtAt(float spin, float perp, float along) {
+        Vector2 v = new Vector2(perp, -along).applyRotatation(Math.toRadians(spin));
+        return v.add(a);
+    }
+
+    private static void dtEnemy(fr.testudo.spacecorsair.business.ennemis.Ennemis e, float spin, float perp, float along, String n, boolean want) {
+        e.position.set(dtAt(spin, perp, along));
+        e.updateSapCoords();
+        e.setIaDisabled();
+        e.addToCurrentLevel();
+        dtSet.add(e); dtName.add(n); dtWant.add(want);
+    }
+
+    private static void dtAdd(Element e, String n, boolean want) {
+        ObjectRegistry.INSTANCE.game.currentLevel.toAdd.add(e);
+        dtSet.add(e); dtName.add(n); dtWant.add(want);
     }
 
     // ------------------------------------------------------------------ DOOMSDAY button over the game view
@@ -920,10 +1145,10 @@ public final class ModTitan {
         String ti = ModLang.tr("<b>Titan</b>: +{0}% laser damage, +{1}% shield capacity, heavy turrets ({2}x damage per shot), {3} siege-missile tubes ({4}x damage, {5}% wider blast, slower reload).");
         ti = fill(ti, String.valueOf(Math.round((h.dmg - 1) * 100)), String.valueOf(Math.round((h.shieldCap - 1) * 100)), dec(SHOT_DAMAGE),
             String.valueOf(h.spec == null ? 4 : h.spec.missileCount), dec(MISSILE_DAMAGE), String.valueOf(Math.round((MISSILE_RANGE - 1) * 100)));
-        String d = ModLang.tr("<b>Doomsday Lance</b> (DOOMSDAY button): immobilizes the titan and disables its weapons for a {0} s charge, then fires a {1} s lance ({2} range, {3}% of hull width) that destroys everything in its path, taking up to {4}% of a titan's hull and {5}% of a capital's, flagship's or mission boss's hull per shot (ignores resistances), and {6} damage per second to any other ship. While firing, turn speed is limited to {7} deg/s; afterward, movement resumes, but weapons stay offline for {8} s while the titan vents. Cooldown: {9} s.");
+        String d = ModLang.tr("<b>Doomsday Lance</b> (DOOMSDAY button): immobilizes the titan and disables its weapons for a {0} s charge, then fires a {1} s lance ({2} range, {3}% of hull width) that destroys everything in its path, taking up to {4}% of a titan's hull and {5}% of a capital's, flagship's or mission boss's hull per shot (ignores resistances); any other ship, asteroid, mine or wreck it touches is destroyed. While firing, turn speed is limited to {6} deg/s; afterward, movement resumes, but weapons stay offline for {7} s while the titan vents. Cooldown: {8} s.");
         d = fill(d, sec(ModLevDoom.CHARGE_MS), sec(ModLevDoom.FIRE_MS), big(Math.round(REACH[LEVIATHAN])), String.valueOf(Math.round(BEAM_WIDTH * 100)),
             String.valueOf(Math.round(DOOM_TITAN_PCT * 100)), String.valueOf(Math.round(DOOM_BIG_PCT * 100)),
-            big(Math.round(DOOM_FIXED_PER_S)), dec(LANCE_TURN_DPS), sec(ModLevDoom.OVER_MS), String.valueOf(COOL_MS[LEVIATHAN] / 1000));
+            dec(LANCE_TURN_DPS), sec(ModLevDoom.OVER_MS), String.valueOf(COOL_MS[LEVIATHAN] / 1000));
         String an = ModLang.tr("<b>Anchor Stance</b> (passive): after {0} s at a complete stop, the titan anchors and raises a hex shield wall across its bow, blocking enemy shots and protecting ships behind it. The wall has a separate shield ({1}% of the equipped shield's capacity, takes {2}% less damage) that recharges in {3} s only while the wall is down; hold the stick for {4} s to lift the anchor, and the wall folds {5} s later.");
         an = fill(an, sec(ModAnchor.STILL_MS), String.valueOf(Math.round(ModAnchor.CAP_MUL * 100)), String.valueOf(Math.round((1 - ModAnchor.TAKEN) * 100)),
             String.valueOf(ModAnchor.REGEN_MS / 1000), sec(ModAnchor.TRY_MS), sec(ModAnchor.HOLD_MS));
