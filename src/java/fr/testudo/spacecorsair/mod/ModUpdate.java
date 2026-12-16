@@ -514,7 +514,8 @@ public final class ModUpdate {
             else if (now.content.changed) runContent(c, now.content, myBuild(c));
             else status = tr("Content verified.");
         } finally {
-            if (last == now) last = plan(c, now.manifest);
+            // v89 review fix: a failed re-plan must not hide the transfer's own error
+            if (last == now) try { last = plan(c, now.manifest); } catch (Throwable t) { last = null; }
         }
     }
 
