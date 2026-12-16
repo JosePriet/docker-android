@@ -216,7 +216,10 @@
 "layers": {
 "fxdata": "334cd485005a4b3d",
 "stage1": "dd086bf5cc0e7798",
-"stage5": "cdea5d303a7488c8"
+"stage2": "8f4febe841c6beb0",
+"stage3": "59916c317c0abb70",
+"stage4": "6c40e0a465c00b82",
+"stage5": "b22e5d81710b42e2"
 },
 "sha": "878260ecc640d892",
 "source": "work/modart/comet.webp"
@@ -606,46 +609,46 @@
 },
 "mantis_stage5_d2": {
 "layers": {
-"glow_l": "4718c4ceaf065f03"
+"glow_l": "7842376ba1bd37b8"
 },
-"sha": "b599371a0ba5870c",
+"sha": "6a56b3b61126114e",
 "source": "work/packart_stages/modart/mantis_stage5_d2.webp"
 },
 "mantis_stage5_d3": {
 "layers": {
-"glow_l": "186fac651d8d943e"
+"glow_l": "e3d9d18946dada22"
 },
-"sha": "b1ddc6112f828eb8",
+"sha": "82ff70f1861c1f13",
 "source": "work/packart_stages/modart/mantis_stage5_d3.webp"
 },
 "mantis_stage5_dhull": {
 "layers": {
-"glow_e": "3dbab426bc059b54",
-"glow_l": "35d95a76bd941d53"
+"glow_e": "90b797d7b79cc1e2",
+"glow_l": "b570531c0cc89774"
 },
-"sha": "9f759de6b1d3efb8",
+"sha": "4230e889c013a936",
 "source": "work/packart_stages/modart/mantis_stage5_dhull.webp"
 },
 "mantis_stage5_hull": {
 "layers": {
-"glow_e": "3dbab426bc059b54",
-"glow_l": "193418d1f84e6fdd"
+"glow_e": "e36694c9ae76a348",
+"glow_l": "3a8d9e8d4f89c89d"
 },
-"sha": "4b4b72f75b55f3b7",
+"sha": "87bef66f34ac6c44",
 "source": "work/packart_stages/modart/mantis_stage5_hull.webp"
 },
 "mantis_stage5_wingL": {
 "layers": {
-"glow_l": "8ee8fc0608dc89d5"
+"glow_l": "529d4ad627d07de3"
 },
-"sha": "8b0d34e25884f0e9",
+"sha": "3cc3e896825771f2",
 "source": "work/packart_stages/modart/mantis_stage5_wingL.webp"
 },
 "mantis_stage5_wingR": {
 "layers": {
-"glow_l": "19f987a31dd790c7"
+"glow_l": "9072ca08624909de"
 },
-"sha": "bc07e098f4d137d8",
+"sha": "a0c504d971288fa7",
 "source": "work/packart_stages/modart/mantis_stage5_wingR.webp"
 },
 "monolith": {
@@ -1112,24 +1115,24 @@
 },
 "verdant_stage5_hull": {
 "layers": {
-"glow_e": "2f952d3d99a12f94",
-"glow_l": "5875e5cf5fd68572"
+"glow_e": "a09f225c2a82d6d2",
+"glow_l": "2e7664a7a9223d3b"
 },
-"sha": "3605f3e8a0e2fb9c",
+"sha": "1eed60a1b1679c3d",
 "source": "work/packart_stages/modart/verdant_stage5_hull.webp"
 },
 "verdant_stage5_wingL": {
 "layers": {
-"glow_l": "ebce42666d0d7b61"
+"glow_l": "df0357538580f69f"
 },
-"sha": "be8edd079a6e3fdd",
+"sha": "244475106c007654",
 "source": "work/packart_stages/modart/verdant_stage5_wingL.webp"
 },
 "verdant_stage5_wingR": {
 "layers": {
-"glow_l": "f42509427a44d7b6"
+"glow_l": "8afc2069032f55fc"
 },
-"sha": "225094385dba189f",
+"sha": "d7ababe26f0525c7",
 "source": "work/packart_stages/modart/verdant_stage5_wingR.webp"
 },
 "viper": {

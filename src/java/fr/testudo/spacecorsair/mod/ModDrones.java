@@ -1155,7 +1155,7 @@ public final class ModDrones {
             null, null, null,
             {{330, 708}, {694, 707}},   // #21 GPT feathers (owner Keep 2026-12-08)
             {{307, 681}, {718, 681}},   // #21 GPT feathers
-            {{347, 747}, {674, 748}, {317, 528}, {705, 530}},
+            {{304, 647}, {719, 647}, {337, 480}, {685, 479}},   // v89: GPT-drawn s5 wings + band recut from the GPT hull
         },
         {   // verdant
             null,
@@ -1163,7 +1163,7 @@ public final class ModDrones {
             {{176, 573}},
             {{177, 578}},
             {{306, 745}, {717, 746}},
-            {{308, 736}, {715, 736}},
+            {{285, 618}, {738, 618}},   // v89: GPT-drawn s5 wings
         },
     };
     private static final float[] MID = {512, 512};

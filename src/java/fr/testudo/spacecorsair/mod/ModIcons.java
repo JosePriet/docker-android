@@ -36,6 +36,7 @@ public final class ModIcons {
             if (t == null || iv == null) return null;
             GearSpec g = t.getGearSpec();
             if (!(g instanceof LaserSpec)) return null;
+            if (ModLance.isLance((LaserSpec) g)) return ModComms.asset(iv.getContext(), "icon_phoenix_lance", 256);   // v89: GPT icon
             int f = ModWeapons.family((LaserSpec) g);
             return f < 0 ? null : ModComms.asset(iv.getContext(), ModWeapons.ICONS[f]);
         } catch (Throwable e) {

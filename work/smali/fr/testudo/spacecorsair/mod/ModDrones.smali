@@ -484,26 +484,26 @@
 
     :array_13c
     .array-data 4
-        0x43ad8000    # 347.0f
-        0x443ac000    # 747.0f
+        0x43980000    # 304.0f
+        0x4421c000    # 647.0f
     .end array-data
 
     :array_144
     .array-data 4
-        0x44288000    # 674.0f
-        0x443b0000    # 748.0f
+        0x4433c000    # 719.0f
+        0x4421c000    # 647.0f
     .end array-data
 
     :array_14c
     .array-data 4
-        0x439e8000    # 317.0f
-        0x44040000    # 528.0f
+        0x43a88000    # 337.0f
+        0x43f00000    # 480.0f
     .end array-data
 
     :array_154
     .array-data 4
-        0x44304000    # 705.0f
-        0x44048000    # 530.0f
+        0x442b4000    # 685.0f
+        0x43ef8000    # 479.0f
     .end array-data
 
     :array_15c
@@ -538,14 +538,14 @@
 
     :array_184
     .array-data 4
-        0x439a0000    # 308.0f
-        0x44380000    # 736.0f
+        0x438e8000    # 285.0f
+        0x441a8000    # 618.0f
     .end array-data
 
     :array_18c
     .array-data 4
-        0x4432c000    # 715.0f
-        0x44380000    # 736.0f
+        0x44388000    # 738.0f
+        0x441a8000    # 618.0f
     .end array-data
 
     .line 1169

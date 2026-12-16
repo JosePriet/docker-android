@@ -65,14 +65,14 @@
 .end method
 
 .method private static icon(Landroid/widget/ImageView;)Landroid/graphics/Bitmap;
-    .registers 5
+    .registers 6
 
     .prologue
-    const/4 v1, 0x0
+    const/4 v3, 0x0
 
     .line 34
     :try_start_1
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModIcons;->last:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModIcons;->last:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     .line 35
     const/4 v2, 0x0
@@ -80,63 +80,91 @@
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModIcons;->last:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     .line 36
-    if-eqz v0, :cond_a
+    if-eqz v1, :cond_a
 
     if-nez p0, :cond_b
 
-    .line 42
+    .line 43
     :cond_a
     :goto_a
-    return-object v1
+    return-object v3
 
     .line 37
     :cond_b
-    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
-    move-result-object v0
+    move-result-object v2
 
     .line 38
-    instance-of v2, v0, Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;
+    instance-of v1, v2, Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;
 
-    if-eqz v2, :cond_a
+    if-eqz v1, :cond_a
 
     .line 39
+    move-object v0, v2
+
     check-cast v0, Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModWeapons;->family(Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;)I
-
-    move-result v0
-
-    .line 40
-    if-gez v0, :cond_1e
-
-    move-object v0, v1
-
-    :goto_1c
     move-object v1, v0
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLance;->isLance(Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2a
+
+    invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    const-string v2, "icon_phoenix_lance"
+
+    const/16 v4, 0x100
+
+    invoke-static {v1, v2, v4}, Lfr/testudo/spacecorsair/mod/ModComms;->asset(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Bitmap;
+
+    move-result-object v3
 
     goto :goto_a
 
-    :cond_1e
+    .line 40
+    :cond_2a
+    check-cast v2, Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModWeapons;->family(Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;)I
+
+    move-result v1
+
+    .line 41
+    if-gez v1, :cond_35
+
+    move-object v1, v3
+
+    :goto_33
+    move-object v3, v1
+
+    goto :goto_a
+
+    :cond_35
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
     move-result-object v2
 
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModWeapons;->ICONS:[Ljava/lang/String;
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModWeapons;->ICONS:[Ljava/lang/String;
 
-    aget-object v0, v3, v0
+    aget-object v1, v4, v1
 
-    invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModComms;->asset(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
-    :try_end_29
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_29} :catch_2b
+    invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModComms;->asset(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
+    :try_end_40
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_40} :catch_42
 
-    move-result-object v0
+    move-result-object v1
 
-    goto :goto_1c
+    goto :goto_33
 
-    .line 41
-    :catch_2b
-    move-exception v0
+    .line 42
+    :catch_42
+    move-exception v1
 
     goto :goto_a
 .end method

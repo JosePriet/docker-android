@@ -278,7 +278,7 @@ public class V60U {
     @SuppressWarnings("unchecked")
     static void forms(String[] names) throws Exception {
         String[] hulls = {"crimson_throne", "comet", "raptor", "albatros", "monolith"};
-        String[] full = {"011145", "011115", "011335", "012344", "012345"};
+        String[] full = {"011145", "012345", "011335", "012344", "012345"};
         java.lang.reflect.Method masks = ModLive.class.getDeclaredMethod("names", String.class);
         masks.setAccessible(true);
         java.lang.reflect.Field listing = ModArt.class.getDeclaredField("assetNames");

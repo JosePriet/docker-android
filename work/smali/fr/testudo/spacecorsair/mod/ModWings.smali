@@ -163,14 +163,14 @@
     .line 23
     :array_50
     .array-data 4
-        0x436c0000    # 236.0f
-        0x44160000    # 600.0f
+        0x43ac0000    # 344.0f
+        0x43f80000    # 496.0f
     .end array-data
 
     :array_58
     .array-data 4
-        0x43320000    # 178.0f
-        0x44070000    # 540.0f
+        0x43aa8000    # 341.0f
+        0x43d10000    # 418.0f
     .end array-data
 .end method
 
