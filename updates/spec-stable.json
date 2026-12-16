@@ -1,23 +1,23 @@
 {
- "seq": 4,
+ "seq": 5,
  "apk": {
-  "version": "v48",
-  "build": 55,
-  "path": "apk/space-corsair-mod-signed-v48.apk",
-  "url": "https://github.com/JosePriet/docker-android/releases/download/v48/space-corsair-mod.apk"
+  "version": "v49",
+  "build": 56,
+  "path": "apk/space-corsair-mod-signed-v49.apk",
+  "url": "https://github.com/JosePriet/docker-android/releases/download/v49/space-corsair-mod.apk"
  },
  "patches": [
   {
-   "path": "updates/channel-stable/patch-v47-v48.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v47-v48.scp"
+   "path": "updates/channel-stable/patch-v48-v49.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v48-v49.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v46-v48.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v46-v48.scp"
+   "path": "updates/channel-stable/patch-v47-v49.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v47-v49.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v45-v48.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v45-v48.scp"
+   "path": "updates/channel-stable/patch-v46-v49.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v46-v49.scp"
   }
  ],
  "packs": [
@@ -101,6 +101,24 @@
    "api": 1,
    "en": "New ship refit stage art",
    "es": "Nuevo arte de etapas de mejora de naves"
+  },
+  {
+   "path": "updates/channel-stable/wrecks-56-1.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/wrecks-56-1.zip",
+   "id": "wrecks-56-1",
+   "build": 56,
+   "api": 1,
+   "en": "Crimson Throne wreck redraw",
+   "es": "Restos redibujados del Crimson Throne"
+  },
+  {
+   "path": "updates/channel-stable/stages-5.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/stages-5.zip",
+   "id": "stages-5",
+   "build": 0,
+   "api": 1,
+   "en": "DEV Prototype X-0 forms",
+   "es": "Formas del Prototipo DEV X-0"
   }
  ],
  "revoked": [
