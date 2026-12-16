@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 635
+    .line 636
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$7;->val$ctx:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,13 +45,13 @@
     .registers 3
 
     .prologue
-    .line 637
+    .line 638
     :try_start_0
     invoke-static {}, Lfr/testudo/spacecorsair/utils/MenuDisplayer;->hideMenu()V
     :try_end_3
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_3} :catch_b
 
-    .line 638
+    .line 639
     :goto_3
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$7;->val$ctx:Landroid/content/Context;
 
@@ -59,10 +59,10 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->show(Landroid/app/Activity;)V
 
-    .line 639
+    .line 640
     return-void
 
-    .line 637
+    .line 638
     :catch_b
     move-exception v0
 

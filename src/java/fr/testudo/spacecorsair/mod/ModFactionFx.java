@@ -95,7 +95,7 @@ public final class ModFactionFx {
     }
 
     static boolean large(Element e) {
-        return (ModScars.cls(e) >= 3 || ModCapitals.cap(e) != null) && ModVfx.largeOk();
+        return (ModScars.big(e) || ModCapitals.cap(e) != null) && ModVfx.largeOk();
     }
 
     // ================================================================== events

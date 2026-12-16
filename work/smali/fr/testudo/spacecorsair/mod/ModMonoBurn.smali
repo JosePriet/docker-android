@@ -449,7 +449,7 @@
 
     if-nez v3, :cond_1c
 
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModMonolith;->stageOf(Lfr/testudo/spacecorsair/business/player/PlayerShip;)I
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModMonolith;->earnedStage(Lfr/testudo/spacecorsair/business/player/PlayerShip;)I
 
     move-result v3
 

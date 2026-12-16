@@ -71,6 +71,18 @@ public final class ModMonolith {
         }
     }
 
+    /** v48 audit fix: the earned refit stage (5 = phoenix) of the player's Monolith, else 0. Gameplay (ModMonoBurn) uses
+     *  this, not the installed visual form, so a missing stage-art pack never removes the burn aura's damage. */
+    static int earnedStage(PlayerShip ps) {
+        try {
+            ModShips.Hull h = ModShips.hullFor(ps.shipSpec);
+            if (h == null || !"monolith".equals(h.art)) return 0;
+            return ModV35.stage(ModV35.level(ModV35.currentShip()));
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
     /** Monolith s4/s5 being drawn this frame (set by under()). */
     static boolean active() {
         return stage != 0;

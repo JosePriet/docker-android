@@ -2739,40 +2739,38 @@
 .end method
 
 .method static large(Lfr/testudo/spacecorsair/business/Element;)Z
-    .registers 3
+    .registers 2
 
     .prologue
     .line 98
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModScars;->cls(Lfr/testudo/spacecorsair/business/Element;)I
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModScars;->big(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    const/4 v1, 0x3
-
-    if-ge v0, v1, :cond_d
+    if-nez v0, :cond_c
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v0
 
-    if-eqz v0, :cond_15
+    if-eqz v0, :cond_14
 
-    :cond_d
+    :cond_c
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->largeOk()Z
 
     move-result v0
 
-    if-eqz v0, :cond_15
+    if-eqz v0, :cond_14
 
     const/4 v0, 0x1
 
-    :goto_14
+    :goto_13
     return v0
 
-    :cond_15
+    :cond_14
     const/4 v0, 0x0
 
-    goto :goto_14
+    goto :goto_13
 .end method
 
 .method private static now()J

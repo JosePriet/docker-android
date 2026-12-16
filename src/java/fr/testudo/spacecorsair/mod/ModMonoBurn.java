@@ -85,7 +85,7 @@ public final class ModMonoBurn {
     /** Mod.tick: burn the hostiles around the player's Monolith s5. */
     static void tick(PlayerShip ps, long j) {
         try {
-            if (ps == null || ps.removed || ps.life <= 0 || ps.isDocked || ModMonolith.stageOf(ps) != 5) {
+            if (ps == null || ps.removed || ps.life <= 0 || ps.isDocked || ModMonolith.earnedStage(ps) != 5) {
                 burn.clear();
                 return;
             }

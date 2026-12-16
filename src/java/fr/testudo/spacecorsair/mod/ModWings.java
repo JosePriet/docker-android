@@ -20,7 +20,7 @@ public final class ModWings {
     static final float MAX_ANG = 12, X_OPEN = 0.6f, HOLD_MS = 2500;
     static final String[] ARTS = {"mantis", "verdant"};
     /** Pivot of the LEFT wing in 1024 px (forward end of the cut line in genwings47.py); the right wing mirrors it. */
-    static final float[][] PIVOT = {{236, 600}, {178, 540}};
+    static final float[][] PIVOT = {{344, 496}, {200, 354}};   // v89: Mantis = GPT-drawn wing parts (src/import_gpt_final48.py); Verdant = round-4 outer pod (src/genverdant48.py)
 
     private static int cur = -1;              // ARTS index being drawn, -1 = none
     private static long lastT;

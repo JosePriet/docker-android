@@ -2281,29 +2281,27 @@
 
     const/4 v3, 0x2
 
-    if-ne v2, v3, :cond_14
+    if-ne v2, v3, :cond_13
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->largeOk()Z
 
     move-result v2
 
-    if-eqz v2, :cond_14
+    if-eqz v2, :cond_13
 
-    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModScars;->cls(Lfr/testudo/spacecorsair/business/Element;)I
+    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModScars;->big(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v2
 
-    const/4 v3, 0x3
-
-    if-ge v2, v3, :cond_15
+    if-nez v2, :cond_14
 
     .line 407
-    :cond_14
-    :goto_14
+    :cond_13
+    :goto_13
     return-void
 
     .line 389
-    :cond_15
+    :cond_14
     sget-boolean v17, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
     .line 390
@@ -2316,15 +2314,15 @@
 
     move/from16 v16, v2
 
-    :goto_1d
+    :goto_1c
     const/4 v2, 0x3
 
     move/from16 v0, v16
 
-    if-ge v0, v2, :cond_b4
+    if-ge v0, v2, :cond_b3
 
     .line 393
-    :try_start_22
+    :try_start_21
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -2395,11 +2393,11 @@
 
     move-result-object v3
 
-    if-nez v16, :cond_a9
+    if-nez v16, :cond_a8
 
     const-string v2, "01"
 
-    :goto_62
+    :goto_61
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
@@ -2413,12 +2411,12 @@
 
     move-result-object v3
 
-    if-nez v3, :cond_72
+    if-nez v3, :cond_71
 
     const-string v2, "fx_spark"
 
     .line 399
-    :cond_72
+    :cond_71
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2477,44 +2475,44 @@
 
     move/from16 v16, v2
 
-    goto/16 :goto_1d
+    goto/16 :goto_1c
 
     .line 397
-    :cond_a9
+    :cond_a8
     const/4 v2, 0x1
 
     move/from16 v0, v16
 
-    if-ne v0, v2, :cond_b1
+    if-ne v0, v2, :cond_b0
 
     const-string v2, "07"
 
-    goto :goto_62
+    goto :goto_61
 
-    :cond_b1
+    :cond_b0
     const-string v2, "13"
-    :try_end_b3
-    .catch Ljava/lang/Throwable; {:try_start_22 .. :try_end_b3} :catch_b8
-    .catchall {:try_start_22 .. :try_end_b3} :catchall_bd
+    :try_end_b2
+    .catch Ljava/lang/Throwable; {:try_start_21 .. :try_end_b2} :catch_b7
+    .catchall {:try_start_21 .. :try_end_b2} :catchall_bc
 
-    goto :goto_62
+    goto :goto_61
 
     .line 405
-    :cond_b4
+    :cond_b3
     sput-boolean v17, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    goto/16 :goto_14
+    goto/16 :goto_13
 
     .line 402
-    :catch_b8
+    :catch_b7
     move-exception v2
 
     .line 405
     sput-boolean v17, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
 
-    goto/16 :goto_14
+    goto/16 :goto_13
 
-    :catchall_bd
+    :catchall_bc
     move-exception v2
 
     sput-boolean v17, Lfr/testudo/spacecorsair/mod/ModFx;->cosmetic:Z
