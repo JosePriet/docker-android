@@ -370,7 +370,7 @@ public final class ModUpdate {
             ModContent.ensure(app);
             if (ModContent.notice != null) toast(tr(ModContent.notice));
             if (!online(app)) return;
-            waitUntil = android.os.SystemClock.uptimeMillis() + 4000;
+            waitUntil = android.os.SystemClock.uptimeMillis() + ModLaunch.OFFLINE_MS;
             new Thread(new Runnable() {
                 public void run() {
                     final Plan m = fetch(app);

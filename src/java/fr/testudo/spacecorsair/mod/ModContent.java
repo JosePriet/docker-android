@@ -405,6 +405,7 @@ public final class ModContent {
         if (n == null || n.length() > 200 || n.startsWith("/") || n.indexOf('\\') >= 0 || n.contains("..") || n.indexOf(':') >= 0) return false;
         if (n.equals("pack.txt")) return true;
         if (n.equals("ui/splash_emblem.webp")) return true;
+        if (n.startsWith("covers/")) return n.matches("covers/[a-z0-9_]{1,64}\\.webp");
         if (n.equals(ModBriefing.PRE) || n.equals(ModBriefing.LOSS)) return true;
         if (!allowedFolder(n)) return false;
         String l = n.toLowerCase(java.util.Locale.US);
@@ -413,7 +414,7 @@ public final class ModContent {
     }
 
     private static boolean safeDir(String n) {
-        if ("video/".equals(n) || "ui/".equals(n)) return true;
+        if ("video/".equals(n) || "ui/".equals(n) || "covers/".equals(n)) return true;
         if (n.contains("..") || n.startsWith("/") || n.indexOf('\\') >= 0) return false;
         for (String f : FOLDERS) if (n.equals(f) || f.startsWith(n)) return true;
         return allowedFolder(n);

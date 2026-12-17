@@ -6,6 +6,8 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.graphics.*;
+import android.view.View;
 import java.io.File;
 
 /** The launch UI never writes the pack chain. ModUpdate owns consent, resume and validation. */
@@ -14,6 +16,9 @@ final class ModLaunch extends ModLaunchPanel {
     private TextView progress;
     private ProgressBar packBar, totalBar;
     private boolean required;
+    static final int OFFLINE_MS = 6000;
+    private Bitmap cover;
+    private boolean panoramic;
     ModLaunch(Activity host) { super(host); }
 
     void begin() {
@@ -81,12 +86,65 @@ final class ModLaunch extends ModLaunchPanel {
         return size <= 0 ? 0 : (int)Math.min(100, Math.max(0, 100.0 * done / size));
     }
 
-    void check() {
+    void backdrop(final ModScene scene) {
         reset();
-        line("SPACE CORSAIR", 30, GOLD);
-        line(tr("Checking for updates…","Buscando actualizaciones…"), 17, BLUE);
+        root.addView(new View(a) {
+            protected void onDraw(Canvas c) {
+                int w = getWidth(), h = getHeight();
+                Paint p = new Paint();
+                p.setShader(new RadialGradient(w*.78f,h*.5f,w*.53f,
+                    (scene.tint() & 0xffffff) | 0x59000000, INK, Shader.TileMode.CLAMP));
+                c.drawPaint(p);
+                p.setShader(null);
+                p.setColor(0x90e0efff);
+                java.util.Random stars = new java.util.Random(96);
+                for (int i = 0; i < 164; i++)
+                    c.drawCircle(stars.nextFloat()*w, stars.nextFloat()*h, density*(.24f + stars.nextFloat()*.55f), p);
+            }
+        }, 0, new android.widget.FrameLayout.LayoutParams(-1,-1));
+        View shade = new View(a);
+        shade.setBackgroundDrawable(new android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{0xf5050b16,0xc0050b16,0x00050b16}));
+        root.addView(shade, 2, new android.widget.FrameLayout.LayoutParams(-1,-1));
+    }
+
+    void picture(Bitmap b, boolean wide) {
+        if (wide) {
+            image.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            image.setLayoutParams(new android.widget.FrameLayout.LayoutParams(-1,-1));
+        }
+        image.setImageBitmap(b);
+    }
+
+    ProgressBar status(ModScene scene, boolean running) {
+        line(scene.label(), 15, 0xffb3bec9);
+        line(tr(scene.en,scene.es), 16, 0xff9ba9bd);
+        progress = line("", 15, scene.tint());
+        ProgressBar v = bar();
+        v.setIndeterminate(running);
+        android.graphics.drawable.Drawable d = running ? v.getIndeterminateDrawable() : v.getProgressDrawable();
+        if (d != null) d.mutate().setColorFilter(scene.tint(), PorterDuff.Mode.SRC_IN);
+        return v;
+    }
+
+    void check() {
+        final ModScene scene = ModScene.ALL[0];
+        backdrop(scene);
+        status(scene, true);
+        progress.setText(tr("Checking for updates…","Buscando actualizaciones…"));
         final int id = page;
         final Context app = a.getApplicationContext();
+        new Thread(new Runnable() {
+            public void run() {
+                Bitmap b = ModLaunchArt.slot(app, scene.file(), 2400);
+                final boolean wide = b != null;
+                final Bitmap art = wide ? b : ModLaunchArt.model(app, scene.art);
+                a.runOnUiThread(new Runnable() {
+                    public void run() { if (live(id)) picture(art, wide); }
+                });
+            }
+        }, "launch-scene").start();
         new Thread(new Runnable() {
             public void run() {
                 ModContent.ensure(app);
@@ -112,7 +170,7 @@ final class ModLaunch extends ModLaunchPanel {
             public void run() {
                 if (live(id) && !required) action("offline", tr("Play offline","Jugar sin conexión"), false);
             }
-        }, 4000);
+        }, OFFLINE_MS);
     }
 
     boolean metered() {
@@ -227,11 +285,64 @@ final class ModLaunch extends ModLaunchPanel {
             ModUpdate.launchDownload(a, plan);
             transfer();
         } else if ("restart".equals(key)) ModUpdate.restart(a);
+        else if ("start".equals(key)) { leave(); ModEntry.finish(); }
     }
 
     void apply() {
         reset();
         action("restart", tr("Restart to apply","Reiniciar para aplicar"), true);
     }
-    void preload() { leave(); ModEntry.finish(); }
+    void preload() {
+        final ModScene scene = ModScene.ALL[1];
+        backdrop(scene);
+        final int id = page;
+        final ProgressBar bar = status(scene, false);
+        final Context app = a.getApplicationContext();
+        final String[] labels = {tr("Preparing cover","Preparando portada"),tr("Loading instruments","Cargando instrumentos"),
+            tr("Checking weapons","Revisando armas"),tr("Scanning sector","Explorando sector")};
+        progress.setText(labels[0]);
+        scroll.setVisibility(View.INVISIBLE);
+        root.postDelayed(new Runnable() {
+            public void run() { if (live(id)) scroll.setVisibility(View.VISIBLE); }
+        }, 200);
+        new Thread(new Runnable() {
+            public void run() {
+                Bitmap b = ModLaunchArt.slot(app, scene.file(), 2400);
+                final boolean wide = b != null;
+                final Bitmap art = wide ? b : ModLaunchArt.model(app, scene.art);
+                for (int step = 1; step <= 4; step++) {
+                    try {
+                        if (step == 2) {
+                            ModArt.prefetch("map_border");
+                            ModArt.prefetch("emblem_spartan");
+                        } else if (step == 3) {
+                            ModShips.Hull h = ModShips.hull(ModV35.currentShip());
+                            if (h != null) { ModArt.prefetch(h.art); ModArt.prefetch(h.hwTurret); }
+                        } else if (step == 4) {
+                            ModArt.prefetch("cap_reaver");
+                            ModArt.prefetch("hw_turret_cap_reaver");
+                        }
+                    } catch (RuntimeException ignored) { /* lazy GL registration can still be pending */ }
+                    final int done = step;
+                    a.runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (!live(id)) return;
+                            if (done == 1) { cover = art; panoramic = wide; picture(art, wide); }
+                            bar.setProgress(done*25);
+                            if (done < 4) progress.setText(labels[done]);
+                            else title();
+                        }
+                    });
+                }
+            }
+        }, "launch-preload").start();
+    }
+
+    void title() {
+        backdrop(ModScene.ALL[1]);
+        scroll.setVisibility(View.VISIBLE);
+        picture(cover, panoramic);
+        line("SPACE CORSAIR", 32, WHITE);
+        action("start", tr("START","INICIAR"), true);
+    }
 }

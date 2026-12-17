@@ -21,3 +21,7 @@ Verifier follow-up. Rebinding a cached plan respects safe mode and rollback. Pau
 ## 1 · Studio splash
 
 Corsair Enterprise & Co holds 2 s of focused time. Skip becomes available at 1 s. ui/splash_emblem.webp is optional (1024 square with alpha). Fallback posterizes the Corvette, extracts red pixels, adds a halo and fades the emblem.
+
+## 02 / 05 · Check and preload
+
+Bloodforge boot and Leviathan preload use full-frame covers, with stars and faction light underneath. Shared EN/ES captions, muted condensed text and seven status tints. Offline becomes available after 6 s of a stalled check. Preload decodes the cover and requests registered map, ship, weapon and encounter textures. Progress measures requests, not asynchronous GL uploads. Missing S5 or gun assets use an emblem. Stage pads use ModV38 or fitting fractions. Non-staged flagships use ModCapitalData (eight mounts on Bloodforge). Precomposed scenes must include all guns.

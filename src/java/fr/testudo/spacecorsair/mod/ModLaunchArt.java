@@ -3,9 +3,63 @@ package fr.testudo.spacecorsair.mod;
 import android.content.Context;
 import android.graphics.*;
 import java.io.InputStream;
+import fr.testudo.spacecorsair.engine.Vector2;
 
 /** Worker-side decoding for launch art. No GL or live ship mutations. */
 final class ModLaunchArt {
+    static float[] mounts(ModShips.Hull h) {
+        // ModFitting's centre-relative coordinates, with the stage-specific ModV38 override.
+        Vector2[] pads = ModV38.pads(h, 5);
+        float size = h.size;
+        int count;
+        if (pads != null) count = pads.length;
+        else {
+            if (h.spec == null || h.spec.canonPos == null) return null;
+            pads = h.spec.canonPos;
+            count = Math.min(h.spec.canonCount, pads.length);
+            size = h.spec.drawableSize;
+        }
+        if (size <= 0 || count <= 0) return null;
+        float[] xy = new float[count * 2];
+        for (int i = 0; i < count; i++) {
+            if (pads[i] == null) return null;
+            xy[2*i] = pads[i].x / size;
+            xy[2*i+1] = pads[i].y / size;
+        }
+        return xy;
+    }
+
+    static Bitmap model(Context c, String art) {
+        try {
+            if (art.startsWith("poi_") || art.startsWith("emblem_") || art.equals("debris_sheet"))
+                return ModArt.decode(c, art, 768);
+            boolean flagship = art.startsWith("cap_");
+            String faction = flagship ? art.substring(4) : "spartan";
+            float[] xy = flagship ? ModCapitalData.mounts(faction) : null;
+            if (!flagship) for (ModShips.Hull h : ModShips.HULLS) {
+                if (h == null || h.dev || !art.equals(h.art)) continue;
+                xy = mounts(h);
+                for (int i = 0; i < ModScene.EN.length; i++)
+                    if (ModScene.EN[i].equals(h.faction)) faction = ModScene.KEYS[i];
+                break;
+            }
+            Bitmap hull = xy == null ? null : ModArt.decode(c, flagship ? art : art + "_stage5", 640);
+            Bitmap gun = hull == null ? null : ModArt.decode(c, "hw_turret_" + art, 96);
+            if (gun == null) return ModArt.decode(c, "emblem_" + faction, 400);
+            Bitmap out = hull.copy(Bitmap.Config.ARGB_8888, true);
+            Canvas canvas = new Canvas(out);
+            Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
+            float w = out.getWidth(), h = out.getHeight();
+            float r = w * (flagship ? .045f : .06f);
+            for (int i = 0; i < xy.length; i += 2) {
+                float x = w * (.5f + xy[i]), y = h * (.5f + xy[i+1]);
+                canvas.drawBitmap(gun, null, new RectF(x-r,y-r,x+r,y+r), p);
+            }
+            return out;
+        } catch (RuntimeException e) { return null; }
+        catch (OutOfMemoryError low) { return null; }
+    }
+
     static Bitmap slot(Context c, String path, int limit) {
         if (!ModContent.safeName(path)) return null;
         try {

@@ -75,6 +75,7 @@ class ModLaunchPanel extends Dialog implements android.app.Application.ActivityL
     void reset() {
         page++;
         root.removeAllViews();
+        image.setScaleType(ImageView.ScaleType.FIT_CENTER);
         image.setImageDrawable(null);
         body.removeAllViews();
         scroll.scrollTo(0, 0);
@@ -136,7 +137,7 @@ class ModLaunchPanel extends Dialog implements android.app.Application.ActivityL
         final int request = ++artRequest;
         new Thread(new Runnable() {
             public void run() {
-                final Bitmap b = ModArt.decode(a.getApplicationContext(), name, 768);
+                final Bitmap b = ModLaunchArt.model(a.getApplicationContext(), name);
                 a.runOnUiThread(new Runnable() {
                     public void run() { if (request == artRequest && live(id)) image.setImageBitmap(b); }
                 });
