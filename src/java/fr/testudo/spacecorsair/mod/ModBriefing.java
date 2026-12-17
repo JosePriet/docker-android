@@ -12,7 +12,9 @@ final class ModBriefing extends ModLaunchPanel {
     static final String MESSAGE = "This is an emergency mission. If you can deal with the crimson reaver ship, you'll be set for life, you'll receive millions of credits and be known everywhere in space....it should be a piece of cake.";
     static final String INSTRUCTION = "Go to the sector on your ship's Map and finish the mission quickly then get back";
     static final String PRE = "video/prologue_prelude.mp4", LOSS = "video/genesis_recovery.mp4";
-    static final int[] TIMES = {0,2500,5500,8000,11500,14500,18000};
+    // Last entry is the exclusive end, shared by video, slideshow and captions.
+    private static final int[] PRELUDE_MS = {0,4500,9000,13500};
+    private static final int[] RECOVERY_MS = {0,2500,5500,8000,11500,14500,18000,22000};
     final Runnable done;
     final boolean recovery, replay, timeout;
     int shot = -1;
@@ -50,10 +52,15 @@ final class ModBriefing extends ModLaunchPanel {
         } else if ("fly".equals(key)) { leave(); done.run(); }
     }
 
+    static int duration(boolean recovery) {
+        int[] times = recovery ? RECOVERY_MS : PRELUDE_MS;
+        return times[times.length - 1];
+    }
+
     static int scene(boolean recovery, int ms) {
-        if (!recovery) return ms < 4500 ? 0 : ms < 9000 ? 1 : 2;
+        int[] times = recovery ? RECOVERY_MS : PRELUDE_MS;
         int i = 0;
-        while (i + 1 < TIMES.length && ms >= TIMES[i+1]) i++;
+        while (i + 2 < times.length && ms >= times[i+1]) i++;
         return i;
     }
 
@@ -71,7 +78,7 @@ final class ModBriefing extends ModLaunchPanel {
         skip.setBackgroundColor(0xdd050b16); skip.setText(tr("Skip", "Omitir"));
         bind(skip, "end");
         root.addView(skip, new FrameLayout.LayoutParams(dp(108), dp(48), Gravity.TOP | Gravity.RIGHT));
-        animate(recovery ? 22000 : 13500, "end");
+        animate(duration(recovery), "end");
         final int id = page;
         new Thread(new Runnable() {
             public void run() {

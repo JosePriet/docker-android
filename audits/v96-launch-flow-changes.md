@@ -57,3 +57,5 @@ Updates menu downloads use a separate completion signal and wait for a focused p
 1. Both offers reserve and verify shop stock before adding gear or charging the selected wallet. A failed step checks actual quantity and wallet deltas before compensation. Only successful settlement reaches mission and achievement listeners. VLaunch injects a silent no-op, throws before and after removal, cargo rejection, a throw after cargo insertion and a throw after debit. It checks both wallets and inventories against the stock game classes.
 
 2. Station layout tracks the HorizontalScrollView as the root child and checks the toolbar inside it. Direct toolbars still work. Detachment cancels the deferred refresh and unregisters the listener. Bring the root child forward in either layout. Check narrow-screen scrolling, tab changes and rotation on Android.
+
+3. The prelude runs 13.5 s, with the AI log at 0 s, alarms at 4.5 s and Corvette arrival at 9 s. Its own timeline now supplies scene boundaries and playback duration. The separate recovery lasts 22 s and its final shot starts at 18 s. VLaunch checks the exact durations and scene transitions.

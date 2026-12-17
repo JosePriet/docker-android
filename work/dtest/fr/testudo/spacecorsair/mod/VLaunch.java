@@ -87,9 +87,13 @@ public final class VLaunch {
         check(ModLaunch.insufficient(99,100) && !ModLaunch.insufficient(100,100)
             && !ModLaunch.insufficient(-1,100), "low storage only");
         check(ModLaunch.percent(70,128) == 54 && ModLaunch.percent(0,0) == 0, "progress");
+        int prelude = ModBriefing.duration(false);
+        check(prelude >= 12000 && prelude <= 15000 && prelude == 13500, "prelude runtime");
         check(ModBriefing.scene(false, 4499) == 0 && ModBriefing.scene(false, 4500) == 1
-                && ModBriefing.scene(false, 13499) == 2, "prelude");
-        check(ModBriefing.scene(true, 17999) == 5 && ModBriefing.scene(true, 21999) == 6, "recovery");
+                && ModBriefing.scene(false, 8999) == 1 && ModBriefing.scene(false, 9000) == 2
+                && ModBriefing.scene(false, prelude - 1) == 2, "prelude");
+        check(ModBriefing.duration(true) == 22000 && ModBriefing.scene(true, 17999) == 5
+                && ModBriefing.scene(true, 18000) == 6 && ModBriefing.scene(true, 21999) == 6, "recovery");
         check(ModContent.safeName(ModBriefing.PRE) && ModContent.safeName(ModBriefing.LOSS)
                 && !ModContent.safeName("video/other.mp4") && !ModContent.safeName("modart/foo.mp4"), "video slots");
         ModEntry.hold = true;
