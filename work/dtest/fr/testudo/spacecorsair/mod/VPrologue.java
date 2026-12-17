@@ -30,7 +30,10 @@ public final class VPrologue {
                 check(velocity.y == 0 && (s.act2 <= ModTitanAI.DASH || velocity.x == 0), "locked lane");
                 travel += velocity.x * dt / 10f;
             }
-            check(Math.abs(travel - 544) <= dt * .34f + .01f, "ram travel");
+            check(Math.abs(travel - 1224) <= dt * .34f + .01f, "ram travel");
+            float radius = ModCapitals.SIZE * .45f;
+            check(1750 - travel + dt * .34f < radius, "stationary pilot inside contact before dash ends");
+            check(Math.hypot(1750 - travel, 750) > radius, "lateral dodge clears the contact radius");
             float budget = ModPrologue.BURST, hull = 1f;
             int elapsed = 0;
             while (hull > ModPrologue.DEATH_HULL && elapsed < ModPrologue.FIGHT_MS) {

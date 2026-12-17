@@ -278,7 +278,8 @@ public final class ModTitanAI {
 
     // Scripted Bloodforge only. p1 is the cruise velocity, independent of stock pursuit
     // impulses. p2 is the fixed ram heading, shared with the telegraph. Units per 10 ms.
-    static final int WINDUP = 1500, DASH = 1600, RAM_GAP = 20000;
+    // 1,224 units plus the 675-unit contact radius reaches the 1,750 standoff.
+    static final int WINDUP = 1500, DASH = 3600, RAM_GAP = 20000;
     static final float RAM_SPEED = 3.4f, CRUISE = 1.1f;
 
     static void approach(Vector2 pos, Vector2 target, Vector2 speed, T s, long ms) {
