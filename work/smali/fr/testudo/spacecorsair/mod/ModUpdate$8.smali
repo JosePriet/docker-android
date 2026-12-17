@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 685
+    .line 703
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$8;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$8;->val$box:Landroid/widget/LinearLayout;
@@ -53,7 +53,7 @@
     .registers 4
 
     .prologue
-    .line 685
+    .line 703
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$8;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$8;->val$box:Landroid/widget/LinearLayout;
@@ -61,7 +61,7 @@
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$8;->val$dlg:Landroid/app/AlertDialog;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->fill(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
-    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$600(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$700(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
 
     return-void
 .end method

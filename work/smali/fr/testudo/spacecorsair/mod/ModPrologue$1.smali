@@ -1,143 +1,247 @@
-.class synthetic Lfr/testudo/spacecorsair/mod/ModPrologue$1;
+.class Lfr/testudo/spacecorsair/mod/ModPrologue$1;
 .super Ljava/lang/Object;
 .source "ModPrologue.java"
 
+# interfaces
+.implements Ljava/lang/Runnable;
+
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lfr/testudo/spacecorsair/mod/ModPrologue;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lfr/testudo/spacecorsair/mod/ModPrologue;->requestBegin()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x1008
+    accessFlags = 0x0
     name = null
 .end annotation
 
 
-# static fields
-.field static final synthetic $SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
+# instance fields
+.field final synthetic val$a:Landroid/app/Activity;
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .registers 3
+.method constructor <init>(Landroid/app/Activity;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .prologue
-    .line 443
-    invoke-static {}, Lfr/testudo/spacecorsair/textengine/TextSize;->values()[Lfr/testudo/spacecorsair/textengine/TextSize;
+    .line 125
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 5
+
+    .prologue
+    .line 127
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->pending:Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$000()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3c
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$100()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3c
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+
+    sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->mainActivity:Lfr/testudo/spacecorsair/activity/Main;
+
+    if-ne v0, v1, :cond_3c
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+
+    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3c
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+
+    .line 128
+    invoke-virtual {v0}, Landroid/app/Activity;->hasWindowFocus()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3c
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->waitForUpdate()Z
+
+    move-result v0
+
+    if-nez v0, :cond_3c
+
+    .line 129
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Ljava/lang/ref/WeakReference;
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$200()Ljava/lang/ref/WeakReference;
 
     move-result-object v0
 
-    array-length v0, v0
+    if-eqz v0, :cond_3d
 
-    new-array v0, v0, [I
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Ljava/lang/ref/WeakReference;
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$200()Ljava/lang/ref/WeakReference;
 
-    sput-object v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->$SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
+    move-result-object v0
 
-    :try_start_9
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->$SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
+    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
-    sget-object v1, Lfr/testudo/spacecorsair/textengine/TextSize;->LITTLE:Lfr/testudo/spacecorsair/textengine/TextSize;
+    move-result-object v0
 
-    invoke-virtual {v1}, Lfr/testudo/spacecorsair/textengine/TextSize;->ordinal()I
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
 
-    move-result v1
+    if-ne v0, v1, :cond_3d
 
-    const/4 v2, 0x1
-
-    aput v2, v0, v1
-    :try_end_14
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_9 .. :try_end_14} :catch_49
-
-    :goto_14
-    :try_start_14
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->$SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
-
-    sget-object v1, Lfr/testudo/spacecorsair/textengine/TextSize;->NORMAL:Lfr/testudo/spacecorsair/textengine/TextSize;
-
-    invoke-virtual {v1}, Lfr/testudo/spacecorsair/textengine/TextSize;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x2
-
-    aput v2, v0, v1
-    :try_end_1f
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_14 .. :try_end_1f} :catch_47
-
-    :goto_1f
-    :try_start_1f
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->$SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
-
-    sget-object v1, Lfr/testudo/spacecorsair/textengine/TextSize;->NORMALPLUS:Lfr/testudo/spacecorsair/textengine/TextSize;
-
-    invoke-virtual {v1}, Lfr/testudo/spacecorsair/textengine/TextSize;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x3
-
-    aput v2, v0, v1
-    :try_end_2a
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_1f .. :try_end_2a} :catch_45
-
-    :goto_2a
-    :try_start_2a
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->$SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
-
-    sget-object v1, Lfr/testudo/spacecorsair/textengine/TextSize;->MEDIUM:Lfr/testudo/spacecorsair/textengine/TextSize;
-
-    invoke-virtual {v1}, Lfr/testudo/spacecorsair/textengine/TextSize;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x4
-
-    aput v2, v0, v1
-    :try_end_35
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_2a .. :try_end_35} :catch_43
-
-    :goto_35
-    :try_start_35
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->$SwitchMap$fr$testudo$spacecorsair$textengine$TextSize:[I
-
-    sget-object v1, Lfr/testudo/spacecorsair/textengine/TextSize;->LARGE:Lfr/testudo/spacecorsair/textengine/TextSize;
-
-    invoke-virtual {v1}, Lfr/testudo/spacecorsair/textengine/TextSize;->ordinal()I
-
-    move-result v1
-
-    const/4 v2, 0x5
-
-    aput v2, v0, v1
-    :try_end_40
-    .catch Ljava/lang/NoSuchFieldError; {:try_start_35 .. :try_end_40} :catch_41
-
-    :goto_40
+    .line 146
+    :cond_3c
+    :goto_3c
     return-void
 
-    :catch_41
+    .line 130
+    :cond_3d
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->noDialog(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_49
+
+    const/4 v0, 0x1
+
+    # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$102(Z)Z
+
+    goto :goto_3c
+
+    .line 132
+    :cond_49
+    :try_start_49
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
+
+    move-result v1
+
+    .line 133
+    new-instance v2, Landroid/app/AlertDialog$Builder;
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+
+    const/4 v3, 0x2
+
+    invoke-direct {v2, v0, v3}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
+
+    .line 134
+    if-eqz v1, :cond_93
+
+    const-string v0, "Pr\u00f3logo  /  Se\u00f1al de auxilio"
+
+    :goto_59
+    invoke-virtual {v2, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    .line 135
+    if-eqz v1, :cond_96
+
+    const-string v0, "La recompensa era una trampa. La Bloodforge bloquea la salida.\n\nMant\u00e9n la distancia y esquiva la embestida. Resiste dos minutos."
+
+    :goto_61
+    invoke-virtual {v2, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    .line 137
+    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v2
+
+    .line 138
+    if-eqz v1, :cond_99
+
+    const-string v0, "Comenzar"
+
+    :goto_6e
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;
+
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModPrologue$1;)V
+
+    invoke-virtual {v2, v0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+
+    move-result-object v0
+
+    .line 142
+    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+
+    move-result-object v0
+
+    .line 143
+    new-instance v1, Ljava/lang/ref/WeakReference;
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+
+    invoke-direct {v1, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Ljava/lang/ref/WeakReference;
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$202(Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
+
+    .line 144
+    const/4 v1, -0x1
+
+    invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
+
+    move-result-object v0
+
+    const v1, -0x1747b6
+
+    invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
+
+    goto :goto_3c
+
+    .line 145
+    :catch_91
     move-exception v0
 
-    goto :goto_40
+    goto :goto_3c
 
-    :catch_43
-    move-exception v0
+    .line 134
+    :cond_93
+    const-string v0, "Prologue  /  Distress signal"
 
-    goto :goto_35
+    goto :goto_59
 
-    :catch_45
-    move-exception v0
+    .line 136
+    :cond_96
+    const-string v0, "The bounty was a trap. The Bloodforge blocks your escape.\n\nKeep your distance and dodge the ram. Hold out for two minutes."
 
-    goto :goto_2a
+    goto :goto_61
 
-    :catch_47
-    move-exception v0
+    .line 138
+    :cond_99
+    const-string v0, "Begin"
+    :try_end_9b
+    .catch Landroid/view/WindowManager$BadTokenException; {:try_start_49 .. :try_end_9b} :catch_91
 
-    goto :goto_1f
-
-    :catch_49
-    move-exception v0
-
-    goto :goto_14
+    goto :goto_6e
 .end method

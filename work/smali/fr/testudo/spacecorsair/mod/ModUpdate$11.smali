@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 698
+    .line 717
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$11;->val$j:Lfr/testudo/spacecorsair/mod/ModUpdate$Job;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 5
 
     .prologue
-    .line 700
+    .line 719
     :try_start_0
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$11;->val$j:Lfr/testudo/spacecorsair/mod/ModUpdate$Job;
 
@@ -53,25 +53,25 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_12
 
-    .line 701
+    .line 720
     :goto_5
     const/4 v0, 0x0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->busy:Z
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$902(Z)Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1002(Z)Z
 
-    .line 702
+    .line 721
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$11$1;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$11$1;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$11;)V
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->post(Ljava/lang/Runnable;)V
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$200(Ljava/lang/Runnable;)V
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$300(Ljava/lang/Runnable;)V
 
-    .line 703
+    .line 722
     return-void
 
-    .line 700
+    .line 719
     :catch_12
     move-exception v0
 
@@ -89,7 +89,7 @@
 
     :goto_1e
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->status:Ljava/lang/String;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$802(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$902(Ljava/lang/String;)Ljava/lang/String;
 
     const-string v0, "update"
 

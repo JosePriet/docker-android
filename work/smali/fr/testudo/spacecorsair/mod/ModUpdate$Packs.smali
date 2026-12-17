@@ -68,24 +68,24 @@
     .end annotation
 
     .prologue
-    .line 234
+    .line 244
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 231
+    .line 241
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->missing:Ljava/util/List;
 
-    .line 235
+    .line 245
     invoke-static {p2, p3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->chainFor(Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;I)Ljava/util/List;
 
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->want:Ljava/util/List;
 
-    .line 236
+    .line 246
     new-instance v0, Ljava/io/File;
 
     const-string v1, "active.txt"
@@ -96,7 +96,7 @@
 
     move-result-object v3
 
-    .line 237
+    .line 247
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->want:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -114,10 +114,10 @@
     :goto_28
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
 
-    .line 238
+    .line 248
     const/4 v0, 0x0
 
-    .line 239
+    .line 249
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->want:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -140,7 +140,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;
 
-    .line 240
+    .line 250
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
 
     if-nez v1, :cond_67
@@ -186,21 +186,21 @@
 
     iput-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
 
-    .line 241
+    .line 251
     :cond_67
     add-int/lit8 v2, v2, 0x1
 
-    .line 242
+    .line 252
     invoke-interface {p4, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/lang/Long;
 
-    .line 243
+    .line 253
     if-nez v1, :cond_c1
 
-    .line 244
+    .line 254
     new-instance v1, Ljava/io/File;
 
     new-instance v4, Ljava/io/File;
@@ -231,7 +231,7 @@
 
     invoke-direct {v1, v4, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 245
+    .line 255
     iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->size:J
 
     const-wide/16 v8, 0x0
@@ -257,13 +257,13 @@
 
     throw v0
 
-    .line 237
+    .line 247
     :cond_ab
     const/4 v0, 0x0
 
     goto/16 :goto_28
 
-    .line 246
+    .line 256
     :cond_ae
     iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->size:J
 
@@ -282,10 +282,10 @@
 
     move-result-object v1
 
-    .line 247
+    .line 257
     invoke-interface {p4, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 249
+    .line 259
     :cond_c1
     invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
 
@@ -297,17 +297,17 @@
 
     if-ltz v4, :cond_32
 
-    .line 250
+    .line 260
     const/4 v4, 0x1
 
     iput-boolean v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
 
-    .line 251
+    .line 261
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->missing:Ljava/util/List;
 
     invoke-interface {v4, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 252
+    .line 262
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->bytes:J
 
     invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
@@ -318,7 +318,7 @@
 
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->bytes:J
 
-    .line 253
+    .line 263
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->space:J
 
     invoke-virtual {v1}, Ljava/lang/Long;->longValue()J
@@ -335,7 +335,7 @@
 
     goto/16 :goto_32
 
-    .line 246
+    .line 256
     :cond_ea
     iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;->size:J
 
@@ -347,7 +347,7 @@
 
     goto :goto_ba
 
-    .line 255
+    .line 265
     :cond_f3
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
 
@@ -361,7 +361,7 @@
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->space:J
 
-    .line 256
+    .line 266
     :cond_ff
     return-void
 .end method

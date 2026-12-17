@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 686
+    .line 704
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,11 +34,11 @@
     .registers 3
 
     .prologue
-    .line 686
+    .line 704
     const/4 v0, 0x0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->panelRefresh:Ljava/lang/Runnable;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$702(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$802(Ljava/lang/Runnable;)Ljava/lang/Runnable;
 
     return-void
 .end method

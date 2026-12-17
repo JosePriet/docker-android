@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 744
+    .line 763
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$c:Landroid/content/Context;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
@@ -49,7 +49,7 @@
     .registers 4
 
     .prologue
-    .line 745
+    .line 764
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$c:Landroid/content/Context;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
@@ -57,7 +57,7 @@
     iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkUrl:Ljava/lang/String;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->openLink(Landroid/content/Context;Ljava/lang/String;)V
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1200(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1300(Landroid/content/Context;Ljava/lang/String;)V
 
     return-void
 .end method
