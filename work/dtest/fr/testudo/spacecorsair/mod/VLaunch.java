@@ -4,6 +4,19 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        for (int d = 0; d < 28; d++) {
+            String offer = ModMarket.sku(d);
+            check(seen.add(offer) && ModMarket.matches(offer,false,false,d,30000,1)
+                && !ModMarket.matches(offer,false,false,d+1,30000,1)
+                && !ModMarket.matches("energyCell",false,false,d,30000,20), "daily stock");
+        }
+        check(ModMarket.period(4*86400000L-1,true) == 0 && ModMarket.period(4*86400000L,true) == 1
+            && ModMarket.period(10*86400000L,true) == 1, "Monday UTC");
+        check(ModMarket.due(30000,false) == 27000 && ModMarket.due(600000,false) == 540000
+            && ModMarket.due(4,true) == 19 && ModMarket.due(5,true) == 19
+            && !ModMarket.matches("gear",true,true,1,5,3) && !ModMarket.matches("gear",false,true,1,5,10)
+            && ModMarket.quantity(1,true) == 0, "integer currency");
         check(ModContent.safeName(ModCovers.INDEX) && !ModCovers.slot(ModCovers.INDEX)
             && ModCovers.slot("covers/mantis_angle3.webp") && !ModCovers.slot("covers/foo/a.webp"), "cover slots");
         check(!ModCovers.allowed(false,false,false,5,"2d","owned")

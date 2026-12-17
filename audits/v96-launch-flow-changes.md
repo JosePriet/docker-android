@@ -39,3 +39,7 @@ The template in codex/onboarding/covers/index.json installs as covers/index.json
 Title and picker. Add Mantis so ten 3D scenes are selectable in addition to NPC Bloodforge. An explicit indexed gate suppresses that model's local fallback. START never resets a save. Settings and Credits use stock activities. Co-op enters the lobby after notices and release of the launch hold, disabled during the prologue. Use Cover stores only an id. The default formation uses an outpost or S5 Leviathan with equipped S5 Mantis escorts when available, since stock escorts lack S5 files.
 
 Manual notice access returns to title. Only START / Co-op may pass through notices into play. Preload has an independent Leviathan model request, so an unrelated saved cover never replaces it.
+
+## 11 · Shared market
+
+Both flags on. Daily at 00:00 UTC, one faction and one SKU from its four tiers, displayed only where stocked. Each of 28 combinations occurs once per cycle. A 30,000 cr railgun costs 27,000 cr. Resale at 25% is 7,500 cr, well below the offer. Alien rotation changes Mondays UTC. Stock Price.newInApp values are 1–10 whole credits. Rounding a single 4-credit item gives zero off or 25% off. To grant exactly 5%, rotate one equipment type and show a lot of five at 4 or four at 5, charging 19 instead of 20 alien credits. Exclude currency, consumables and unlocks. No global Price mutations, clock rewards or sale-ledger writes.
