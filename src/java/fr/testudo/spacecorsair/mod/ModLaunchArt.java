@@ -7,6 +7,22 @@ import fr.testudo.spacecorsair.engine.Vector2;
 
 /** Worker-side decoding for launch art. No GL or live ship mutations. */
 final class ModLaunchArt {
+    static Bitmap formation(Context c, boolean fresh) {
+        Bitmap lead = model(c, fresh || !ModContent.hasAtlas("leviathan_stage5") ? "poi_base_spartan" : "leviathan");
+        if (lead == null || !ModContent.hasAtlas("mantis_stage5")) return lead;
+        Bitmap escort = model(c, "mantis");
+        if (escort == null) return lead;
+        try {
+            Bitmap out = Bitmap.createBitmap(960,960,Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(out);
+            Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+            canvas.drawBitmap(lead,null,new RectF(70,0,890,820),paint);
+            canvas.drawBitmap(escort,null,new RectF(0,600,300,900),paint);
+            canvas.drawBitmap(escort,null,new RectF(660,600,960,900),paint);
+            return out;
+        } catch (OutOfMemoryError low) { return lead; }
+    }
+
     static float[] mounts(ModShips.Hull h) {
         // ModFitting's centre-relative coordinates, with the stage-specific ModV38 override.
         Vector2[] pads = ModV38.pads(h, 5);

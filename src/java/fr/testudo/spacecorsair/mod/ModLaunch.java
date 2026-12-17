@@ -18,7 +18,12 @@ final class ModLaunch extends ModLaunchPanel {
     private boolean required;
     static final int OFFLINE_MS = 6000;
     private Bitmap cover;
-    private boolean panoramic;
+    private boolean panoramic, picker, onTitle, coop, noticeOpen;
+    private ModCovers catalog;
+    private int preview;
+    private Bitmap previewArt;
+    private boolean previewWide;
+    private ModCovers.Item current;
     ModLaunch(Activity host) { super(host); }
 
     void begin() {
@@ -285,13 +290,38 @@ final class ModLaunch extends ModLaunchPanel {
             ModUpdate.launchDownload(a, plan);
             transfer();
         } else if ("restart".equals(key)) ModUpdate.restart(a);
-        else if ("start".equals(key)) {
+        else if ("covers".equals(key)) browse(0);
+        else if ("prev".equals(key)) browse(preview - 1);
+        else if ("next".equals(key)) browse(preview + 1);
+        else if ("title".equals(key)) title();
+        else if ("use".equals(key) && previewArt != null) {
+            current = catalog.items.get(preview);
+            ModEntry.prefs(a).edit().putString(ModCovers.key(), current.id).apply();
+            cover = previewArt; panoramic = previewWide;
+            title();
+        } else if ("settings".equals(key) || "credits".equals(key)) {
+            String target = "settings".equals(key) ? "SettingsActivity_" : "CreditsActivity_";
+            try {
+                a.startActivity(new android.content.Intent().setClassName(a, "fr.testudo.spacecorsair.activity." + target));
+            } catch (RuntimeException unavailable) {
+                line(tr("Unavailable on this device","No disponible en este dispositivo"), 14, GOLD);
+            }
+        } else if ("updates".equals(key)) ModUpdate.show(a);
+        else if ("start".equals(key) || "coop".equals(key)) {
+            if (ModUpdate.installed()) { apply(); return; }
+            if (ModUpdate.downloading()) { transfer(); return; }
+            coop = "coop".equals(key);
+            if (coop && !canJoin()) { title(); return; }
             if (ModNotice.muted(a) || ModLan.connected) enter();
             else notices();
         } else if ("notices".equals(key)) notices();
         else if ("mute".equals(key)) { ModNotice.mute(a); enter(); }
         else if ("enter".equals(key)) enter();
-        else if ("flight".equals(key)) { leave(); ModEntry.finish(); }
+        else if ("flight".equals(key)) {
+            leave();
+            ModEntry.finish();
+            if (coop && canJoin()) ModLan.showMenu(a);
+        }
     }
 
     void enter() {
@@ -301,6 +331,7 @@ final class ModLaunch extends ModLaunchPanel {
 
     void notices() {
         reset();
+        noticeOpen = true;
         final int id = page;
         art("poi_outpost_1");
         line(tr("NOTICE BOARD","TABLÓN DE AVISOS") + "  /  " + ModUpdate.myBuild(a), 21, GOLD);
@@ -344,9 +375,12 @@ final class ModLaunch extends ModLaunchPanel {
         }, 200);
         new Thread(new Runnable() {
             public void run() {
-                Bitmap b = ModLaunchArt.slot(app, scene.file(), 2400);
-                final boolean wide = b != null;
-                final Bitmap art = wide ? b : ModLaunchArt.model(app, scene.art);
+                final ModCovers list = ModCovers.load(app);
+                final ModCovers.Item item = list.selected(app);
+                Bitmap b = item == null ? null : render(item);
+                final boolean wide = b != null && item.wide;
+                final ModCovers.Item chosen = b == null ? null : item;
+                final Bitmap art = b != null ? b : ModLaunchArt.formation(app, ModPrologue.waiting());
                 for (int step = 1; step <= 4; step++) {
                     boolean ready = step == 1 && art != null;
                     try {
@@ -364,7 +398,10 @@ final class ModLaunch extends ModLaunchPanel {
                     a.runOnUiThread(new Runnable() {
                         public void run() {
                             if (!live(id)) return;
-                            if (done == 1) { cover = art; panoramic = wide; picture(art, wide); }
+                            if (done == 1) {
+                                catalog = list; current = chosen; cover = art; panoramic = wide;
+                                if (chosen == null) picture(art, wide);
+                            }
                             if (warmed) bar.incrementProgressBy(25);
                             if (done < 4) progress.setText(labels[done]);
                             else title();
@@ -375,11 +412,111 @@ final class ModLaunch extends ModLaunchPanel {
         }, "launch-preload").start();
     }
 
-    void title() {
-        backdrop(ModScene.ALL[1]);
+    void reset() {
+        picker = onTitle = noticeOpen = false;
+        previewArt = null;
         scroll.setVisibility(View.VISIBLE);
+        super.reset();
+    }
+
+    boolean canJoin() {
+        return !ModPrologue.waiting() && !ModPrologue.active && !ModTestMode.profileUncertain
+            && ModV35.currentShip() != null && !ModUpdate.installed();
+    }
+
+    void pair(TextView left, TextView right) {
+        body.removeView(left); body.removeView(right);
+        android.widget.LinearLayout row = new android.widget.LinearLayout(a);
+        body.addView(row, -1, -2);
+        for (TextView v : new TextView[]{left,right}) {
+            android.widget.LinearLayout.LayoutParams p = new android.widget.LinearLayout.LayoutParams(0,-2,1);
+            p.setMargins(dp(2),dp(4),dp(2),0);
+            row.addView(v,p);
+        }
+    }
+
+    void title() {
+        ModScene scene = current == null ? ModScene.ALL[1] : current.scene;
+        backdrop(scene);
+        onTitle = true;
         picture(cover, panoramic);
-        line("SPACE CORSAIR", 32, WHITE);
-        action("start", tr("START","INICIAR"), true);
+        line("SPACE CORSAIR", 30, WHITE);
+        if (current != null) {
+            line(scene.label(), 15, scene.tint());
+            line(tr(scene.en,scene.es), 14, 0xffb5c5db);
+        }
+        String route = ModPrologue.waiting() ? tr("New game","Nueva partida") : tr("Continue","Continuar");
+        if (!ModPrologue.waiting()) try {
+            fr.testudo.spacecorsair.engine.ObjectRegistry reg = fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE;
+            ModShips.Hull h = ModShips.hull(ModV35.currentShip());
+            String sector = ModSector.sectorName(reg.game.currentLevel.id);
+            line(sector + tr("  ·  Level ","  ·  Nivel ") + reg.game.playerInfo.level
+                + (h == null ? "" : "  ·  " + h.name), 14, BLUE);
+        } catch (RuntimeException loading) { /* a missing summary never offers a reset */ }
+        action("start", tr("START","INICIAR") + "   /   " + route, true);
+        TextView lobby = action("coop", tr("Co-op","Cooperativo"), false);
+        lobby.setEnabled(canJoin());
+        if (!lobby.isEnabled()) { lobby.setAlpha(.65f); lobby.setText(tr("Co-op after prologue","Cooperativo tras el prólogo")); }
+        pair(lobby,action("covers", tr("Change cover","Cambiar portada"), false));
+        pair(action("settings", tr("Settings","Ajustes"),false), action("updates",tr("Updates","Actualizaciones"),false));
+        pair(action("notices",tr("Notices","Avisos"),false), action("credits",tr("Credits","Créditos"),false));
+    }
+
+    Bitmap render(ModCovers.Item item) {
+        Context app = a.getApplicationContext();
+        return item.file == null ? ModLaunchArt.model(app,item.scene.art)
+            : ModLaunchArt.slot(app,item.file,item.wide ? 2400 : 1536);
+    }
+
+    void browse(int target) {
+        int count = catalog.items.size();
+        if (count == 0) {
+            reset();
+            picker = true;
+            art("emblem_spartan");
+            line(tr("No covers installed for your ships yet.","Aún no hay portadas instaladas para tus naves."),17,WHITE);
+            action("title",tr("Back","Volver"),true);
+            return;
+        }
+        preview = (target + count) % count;
+        final ModCovers.Item item = catalog.items.get(preview);
+        ModScene scene = item.scene;
+        backdrop(scene);
+        picker = true;
+        final int id = page;
+        line(scene.label(),18,scene.tint());
+        line(tr(scene.en,scene.es),15,WHITE);
+        line((preview+1)+" / "+count+"   ·   "+ (item.wide ? "3D" : item.file == null ? "2D" : "2.5D"),15,BLUE);
+        pair(action("prev",tr("Previous","Anterior"),false),action("next",tr("Next","Siguiente"),false));
+        final TextView use = action("use", item == current ? tr("In use","En uso") : tr("Use cover","Usar portada"),true);
+        use.setEnabled(false);
+        action("title",tr("Back","Volver"),false);
+        root.postDelayed(new Runnable() {
+            public void run() {
+                if (!live(id)) return;
+                new Thread(new Runnable() {
+                    public void run() {
+                        final Bitmap b = render(item);
+                        a.runOnUiThread(new Runnable() {
+                            public void run() {
+                                if (!live(id)) return;
+                                previewArt = b; previewWide = item.wide;
+                                if (b == null) { use.setText(tr("Unavailable","No disponible")); return; }
+                                picture(b,item.wide);
+                                image.setAlpha(0f);
+                                image.animate().alpha(1f).setDuration(200);
+                                use.setEnabled(item != current);
+                            }
+                        });
+                    }
+                }, "launch-preview").start();
+            }
+        }, 90);
+    }
+
+    public void onBackPressed() {
+        if (picker || noticeOpen) { coop = false; title(); }
+        else if (onTitle) a.moveTaskToBack(true);
+        else if (ModUpdate.transferring) ModUpdate.pauseTransfer();
     }
 }

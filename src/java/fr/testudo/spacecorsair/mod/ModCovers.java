@@ -21,6 +21,7 @@ final class ModCovers {
     final ArrayList<Item> items = new ArrayList<Item>();
     final HashMap<String,Integer> counts = new HashMap<String,Integer>();
     final HashSet<String> ids = new HashSet<String>();
+    final HashSet<String> indexed = new HashSet<String>();
 
     static String key() { return ModTestMode.on ? "testCover" : "pilotCover"; }
     Item selected(Context c) {
@@ -73,7 +74,7 @@ final class ModCovers {
             } catch (StackOverflowError nested) { /* excessive nesting in a damaged index */ }
             catch (Exception badIndex) { /* local models still work */ }
             for (ModScene s : ModScene.ALL) {
-                if (owned.containsKey(s.art) && !list.ids.contains("model_" + s.art))
+                if (owned.containsKey(s.art) && !list.indexed.contains(s.art))
                     list.model(s);
             }
         } catch (RuntimeException unavailable) { return new ModCovers(); }
@@ -88,6 +89,7 @@ final class ModCovers {
 
     void add(JsonObject row, Map<String,SpaceObjectType> owned, Set<String> files) {
         String ship = row.get("ship").getAsString(), id = row.get("id").getAsString(), kind = row.get("kind").getAsString();
+        if ("2d".equals(kind)) indexed.add(ship);
         SpaceObjectType t = owned.get(ship);
         ModShips.Hull h = ModShips.hull(t);
         if (h == null || !allowed(true,h.dev,h.cls == ModShips.TITAN,ModV35.stage(ModV35.level(t)),kind,row.get("unlock").getAsString())) return;

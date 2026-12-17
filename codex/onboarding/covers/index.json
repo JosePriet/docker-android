@@ -289,6 +289,18 @@
         "covers/mantis_angle2.webp",
         "covers/mantis_angle3.webp"
       ]
+    },
+    {
+      "id": "cover_mantis",
+      "file": "covers/cover_mantis.webp",
+      "kind": "3d",
+      "faction": "spartan",
+      "ship": "mantis",
+      "lore": {
+        "en": "Two blue scars across the dark mark the last course of a missing patrol.",
+        "es": "Dos cicatrices azules en la oscuridad marcan el último rumbo de una patrulla perdida."
+      },
+      "unlock": "owned"
     }
   ]
 }
