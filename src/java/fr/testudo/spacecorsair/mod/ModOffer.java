@@ -140,6 +140,15 @@ final class ModOffer {
                         else bag.addCredit(charge);
                     }
                 } catch (RuntimeException rollback) { ModFault.log("market.rollback",rollback); }
+                // A void inventory operation may also fail silently. Never duplicate goods
+                // by replenishing the shop while the order is still in the pilot's cargo.
+                try {
+                    if (bag.getQuantityOf(type) != held || stock.getQuantityOf(type) != before
+                            || (weekly ? bag.getCreditInApp() : bag.getCredit()) != balance)
+                        ModFault.log("market.rollback.incomplete",new IllegalStateException());
+                } catch (RuntimeException unreadable) {
+                    ModFault.log("market.rollback.unreadable",unreadable);
+                }
             }
         }
     }

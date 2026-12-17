@@ -14,14 +14,14 @@ public final class VLaunch {
         TestInventory() { super(10000); }
         public void removeObject(SpaceObject item) {
             if (failure == 1) throw new IllegalStateException();
-            if (failure == 2) return;
+            if (failure == 2 || failure == 7) return;
             super.removeObject(item);
             if (failure == 3) throw new IllegalStateException();
         }
         public boolean addObject(SpaceObject item) {
             if (failure == 4) return false;
             boolean added = super.addObject(item);
-            if (failure == 5) throw new IllegalStateException();
+            if (failure == 5 || failure == 7) throw new IllegalStateException();
             return added;
         }
         public void removeCreditInApp(int price) {
@@ -42,6 +42,15 @@ public final class VLaunch {
                 && bag.getQuantityOf(gear) == (ok ? 5 : 0) && bag.getCredit() == 0
                 && bag.getCreditInApp() == (ok ? 1 : 20), "market settlement fault " + fault);
         }
+        TestInventory stock = new TestInventory(), bag = new TestInventory();
+        stock.forceAddObject(new SpaceObject(gear,5));
+        bag.addCreditInApp(20);
+        bag.failure = 7; // add throws after insertion, rollback removal silently does nothing
+        check(!ModOffer.settle(stock,bag,new SpaceObject(gear,5),19,true)
+            && stock.getQuantityOf(gear) == 0 && bag.getQuantityOf(gear) == 5
+            && bag.getCreditInApp() == 20, "failed rollback never duplicates the lot");
+        check(!ModFault.logAt("market.rollback.incomplete",new IllegalStateException(),System.nanoTime()),
+            "incomplete rollback already logged");
     }
     static void weeklyStock() {
         Inventory full = new Inventory(10000);
