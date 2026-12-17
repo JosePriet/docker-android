@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 491587 Realtime: 491587
+
+** MEMINFO in pid 5313 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    32889    32816        0        0    35352    40416    34665     2628
+  Dalvik Heap    18787    18660        0        0    22684    19767     9884     9883
+ Dalvik Other     1327     1088        0        0     2316                           
+        Stack      612      612        0        0      624                           
+       Ashmem    11058    10748        0        0    11504                           
+    Other dev      112        0      112        0      320                           
+     .so mmap     4278      256      352        0    44164                           
+    .jar mmap     1471        0       68        0    22352                           
+    .apk mmap     1083        0        8        0    24828                           
+    .ttf mmap       50        0        0        0      268                           
+    .dex mmap     3150       12     3124        0     3272                           
+    .oat mmap      984        0        0        0    15892                           
+    .art mmap     1669     1028        4        0    19964                           
+   Other mmap      420       36      132        0     2708                           
+      Unknown      415      396        0        0      840                           
+        TOTAL    78305    65652     3800        0    78305    60183    44549    12511
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    19692                          42648
+         Native Heap:    32816                          35352
+                Code:     3820                         111288

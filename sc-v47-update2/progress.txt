@@ -1,0 +1,48 @@
+bbfd06ddc4b21f38feb4b72a7328e0e40fe428b971373e1afea8ac2dace956b9  tests/apks/space-corsair-v46.apk
+[5s] install
+[6s] launch fr.testudo.spacecorsair
+[23s] shot launch ok
+[35s] shot after_back ok
+[49s] shot steering ok
+[49s] direct: BuyInapp gift
+[67s] tap 'id/txtGift' at 620 926
+[78s] tap 'id/btnGift' at 1253 939
+[83s] shot gift_box_redeemed ok
+[90s] direct: Settings
+[95s] shot settings_v36 ok
+[97s] seekbars on settings: 3
+[108s] EVIDENCE start version:  versionCode=1053 minSdk=9 targetSdk=24  versionName=mod v46 (base 1.5.1) 
+[123s] shot r46_boot ok
+[123s] EVIDENCE r46_boot prompt: text="Update available" text="• Wrecks and effects art&#10;• Ship refit stage art&#10;&#10;Size: 97.8 MB" text="LATER" text="DOWNLOAD UPDATE" 
+[126s] tap '^(Download update|DOWNLOAD UPDATE)( |$)' at 1479 720
+[158s] shot r46_dl_done ok
+[158s] EVIDENCE r46_dl_done (20 s): text="Game version: mod v46 (base 1.5.1)&#10;Content: built-in&#10;Last check: 12/17/26 12:49 AM&#10;&#10;Content updated. Restart the game to apply it. If it does not open again by itself, open it from the home screen.&#10;&#10;• art-1: Wrecks and effects art&#10;• stages-1: Ship refit stage art" text="RESTART THE GAME NOW" 
+[158s] EVIDENCE files v46_packs: /data/data/fr.testudo.spacecorsair/app_content: 4096 4096 145 4096 0 /data/data/fr.testudo.spacecorsair/app_content/packs: 4096 4096 70482213 32027566 
+[160s] tap '^(Restart the game now|RESTART THE GAME NOW)' at 1074 724
+[217s] EVIDENCE v46 chain: content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files) 
+[233s] shot r47_offer ok
+[233s] EVIDENCE r47_offer prompt: text="Update available" text="New game version: v47&#10;&#10;Size: ~7.3 MB" text="LATER" text="DOWNLOAD UPDATE" 
+[236s] tap '^(Download update|DOWNLOAD UPDATE)( |$)' at 1479 694
+[249s] shot r47_installer ok
+[249s] EVIDENCE installer screen: text="" text="" text="" text="" text="" text="" text="" text="Space Corsair" text="" text="" text="" text="Do you want to install an update to this existing application? Your existing data will not be lost." 
+[249s] EVIDENCE update log v46->v47: update manifest seq 5 apk v49/56 packs 11 update manifest seq 5001 apk v46/53 packs 2 update chain set art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 update manifest seq 5001 apk v46/53 packs 2 update manifest seq 5002 apk v47/54 packs 6 
+[252s] tap '^(Install|INSTALL|Update|UPDATE)( |$)' at 1585 682
+[293s] shot r47_installed ok
+[294s] EVIDENCE reinstall: before lastUpdateTime=2026-12-1700:48:07 after lastUpdateTime=2026-12-1700:52:14; now  versionCode=1054 minSdk=9 targetSdk=24  versionName=mod v47 (base 1.5.1) 
+[294s] EVIDENCE files after_game_update: /data/data/fr.testudo.spacecorsair/app_content: 4096 4096 145 4096 55 4096 0 /data/data/fr.testudo.spacecorsair/app_content/apk: 4096 4096 3 73290365 /data/data/fr.testudo.spacecorsair/app_content/packs: 4096 4096 70482213 32027566 
+[309s] shot r47_boot ok
+[309s] EVIDENCE r47_boot prompt: text="Update available" text="• Flagship wrecks&#10;• Albatros and Monolith wreck redraws&#10;• Ability art (armour, shift, wings)&#10;• Ship refit stage art (1/2)&#10;• Ship refit stage art (2/2)&#10;&#10;Size: 135.5 MB" text="LATER" text="DOWNLOAD UPDATE" 
+[312s] tap '^(Download update|DOWNLOAD UPDATE)( |$)' at 1479 798
+[348s] shot r47_dl_done ok
+[348s] EVIDENCE r47_dl_done (20 s): text="Game version: mod v47 (base 1.5.1)&#10;Content: built-in&#10;Last check: 12/17/26 12:52 AM&#10;&#10;Content updated. Restart the game to apply it. If it does not open again by itself, open it from the home screen.&#10;&#10;• art-1: Wrecks and effects art&#10;• wrecks-2: Flagship wrecks&#10;• wrecks-54-1: Albatros and Monolith wreck redraws&#10;• art-2: Ability art (armour, shift, wings)&#10;• stages-2: Ship refit stage art (1/2)&#10;• stages-3: Ship refit stage art (2/2)" text="RESTART THE GAME NOW" 
+[348s] EVIDENCE update log v47: update manifest seq 5 apk v49/56 packs 11 update manifest seq 5001 apk v46/53 packs 2 update chain set art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files) update manifest seq 5001 apk v46/53 packs 2 content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files) update manifest seq 5002 apk v47/54 packs 6 content crash guard: chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 off after 2 crashes update manifest seq 5002 apk v47/54 packs 6 update chain set art-1:4e297bc43097450d,wrecks-2:11272bc5c71f81c6,wrecks-54-1:98f4502a1a9dfaa8,art-2:0afc0087969bcd0d,stages-2:21060fb66ab43d10,stages-3:3b8ccd2b3910f7aa 
+[348s] EVIDENCE files v47_packs: /data/data/fr.testudo.spacecorsair/app_content: 4096 4096 441 4096 0 4096 0 /data/data/fr.testudo.spacecorsair/app_content/apk: 4096 4096 /data/data/fr.testudo.spacecorsair/app_content/packs: 4096 4096 70482213 13833905 51219152 53345172 19949230 3721602 
+[350s] tap '^(Restart the game now|RESTART THE GAME NOW)' at 1074 843
+[413s] shot r47_after ok
+[413s] EVIDENCE prompt after packs (expect none): 0
+[413s] EVIDENCE chain live: content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files) content chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 (385 files) content crash guard: chain art-1:4e297bc43097450d,stages-1:f625e6d79bd097c5 off after 2 crashes content chain art-1:4e297bc43097450d,wrecks-2:11272bc5c71f81c6,wrecks-54-1:98f4502a1a9dfaa8,art-2:0afc0087969bcd0d,stages-2:21060fb66ab43d10,stages-3:3b8ccd2b3910f7aa (551 files) 
+[436s] shot r47_flight1 ok
+[454s] shot r47_flight2 ok
+[454s] EVIDENCE files final: /data/data/fr.testudo.spacecorsair/app_content: 4096 4096 441 4096 162 4096 0 /data/data/fr.testudo.spacecorsair/app_content/apk: 4096 4096 /data/data/fr.testudo.spacecorsair/app_content/packs: 4096 4096 70482213 13833905 51219152 53345172 19949230 3721602 
+[457s] done; errors: 240 lines
+198 frames
