@@ -7,6 +7,36 @@ import android.content.SharedPreferences;
 
 /** A handoff is a navigation hint, never an instruction to load a file or skip package validation. */
 final class ModActivation {
+    static volatile boolean pending;
+    private static java.lang.ref.WeakReference<ModLaunch> owner;
+
+    static void track(ModLaunch launch) {
+        owner = new java.lang.ref.WeakReference<ModLaunch>(launch);
+    }
+
+    // A manual update can finish while the screen is asleep or its Activity is being replaced.
+    // Defer the handoff to a focused window. A normal launch transfer has its own progress loop.
+    static void deliver(Activity a) {
+        if (!pending || ModUpdate.working() || a.isFinishing() || ModPrologue.active) return;
+        ModLaunch current = owner == null ? null : owner.get();
+        try {
+            if (current != null && current.isShowing() && !current.disposed && !current.gone()) {
+                ModUpdate.dismissUpdates();
+                pending = false;
+                current.apply();
+            } else if (!ModEntry.hold && !a.isChangingConfigurations()) {
+                ModUpdate.dismissUpdates();
+                ModLaunch panel = new ModLaunch(a);
+                panel.show();
+                track(panel);
+                panel.apply();
+                pending = false;
+            }
+        } catch (RuntimeException stale) {
+            pending = true;
+            ModFault.log("launch.deliver",stale);
+        }
+    }
     static final String RETURN = "preloadChain";
     static boolean matches(String expected, String active, boolean safe, boolean rolledBack) {
         return expected != null && expected.equals(active) && !safe && !rolledBack;
@@ -27,8 +57,7 @@ final class ModActivation {
             String key = ModContent.keyOf(ModContent.installedChain(a));
             ModEntry.prefs(a).edit().putString(RETURN,key).commit();
             if (!ModEntry.hold) {
-                ModUpdate.restart(a); // preserve the pause/save path for an already flying pilot
-                return true;
+                return ModUpdate.restart(a); // preserve the pause/save path for an already flying pilot
             }
             Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
             if (i == null) return false;

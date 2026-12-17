@@ -28,11 +28,12 @@ final class ModLaunch extends ModLaunchPanel {
 
     void begin() {
         show();
+        ModActivation.track(this);
         if (!ModUpdate.installed() && ModActivation.returned(a)) { preload(); return; }
         plan = ModUpdate.last;
         required = plan != null && plan.content.changed && !ModContent.safeMode(a) && ModContent.notice == null;
         if (ModUpdate.downloading()) { transfer(); return; }
-        if (ModUpdate.installed()) { apply(); return; }
+        if (ModUpdate.installed()) { ModActivation.pending = false; apply(); return; }
         if (required) { choice(false); return; }
         splash();
     }
@@ -314,6 +315,7 @@ final class ModLaunch extends ModLaunchPanel {
             }
         } else if ("updates".equals(key)) ModUpdate.show(a);
         else if ("start".equals(key) || "coop".equals(key)) {
+            if (ModUpdate.working() && !ModUpdate.downloading()) { ModUpdate.show(a); return; }
             if (ModUpdate.installed()) { apply(); return; }
             if (ModUpdate.downloading()) { transfer(); return; }
             coop = "coop".equals(key);

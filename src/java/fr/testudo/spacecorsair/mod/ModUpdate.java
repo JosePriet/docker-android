@@ -180,7 +180,9 @@ public final class ModUpdate {
     static volatile boolean pauseDownload, transferring;
     static volatile long packDone, packTotal, allDone, allTotal;
     static volatile String currentPack = "";
-    static boolean downloading() { return busy; }
+    static boolean downloading() { return launching; }
+    static boolean working() { return busy; }
+    private static volatile boolean launching;
     static boolean installed() { return restartNeeded; }
     static synchronized void pauseTransfer() { if (transferring) pauseDownload = true; }
     private static synchronized void transferPoint(boolean committing) throws IOException {
@@ -560,6 +562,7 @@ public final class ModUpdate {
 
     static void launchDownload(final Activity a, final Plan shown) {
         if (busy) return;
+        launching = true;
         pauseDownload = false;
         transferring = true;
         currentPack = "";
@@ -567,7 +570,7 @@ public final class ModUpdate {
         work(a, new Job() {
             public void run() throws Exception {
                 try { execute(a.getApplicationContext(), shown, false); }
-                finally { transferring = false; }
+                finally { transferring = false; launching = false; }
             }
         });
     }
@@ -600,6 +603,7 @@ public final class ModUpdate {
         }
         transferPoint(true);
         ModContent.setChain(c, chain);
+        if (!launching) ModActivation.pending = true;
         restartNeeded = true;
         status = ModLang.spanish() ? "Contenido instalado." : "Content installed.";
         ModDev.ev("update", "chain set " + ModContent.keyOf(chain));
@@ -769,7 +773,11 @@ public final class ModUpdate {
             public void run() {
                 try { j.run(); } catch (Throwable t) { status = t.getMessage() != null ? t.getMessage() : String.valueOf(t); ModDev.ev("update", "job failed " + t); }
                 busy = false;
-                post(new Runnable() { public void run() { refreshPanel(); refreshLabel(); } });
+                post(new Runnable() { public void run() {
+                    refreshPanel();
+                    refreshLabel();
+                    ModActivation.deliver(a);
+                } });
             }
         }, "update-job").start();
     }
@@ -801,6 +809,7 @@ public final class ModUpdate {
         }
         box.addView(text(a, s.toString()));
         if (busy) { box.addView(text(a, tr("Working..."))); return; }
+        if (ModActivation.pending) { ModActivation.deliver(a); return; }
         if (restartNeeded) box.addView(button(a, tr("Restart the game now"), new View.OnClickListener() { public void onClick(View v) { restart(a); } }));
         if (plan != null && !restartNeeded && plan.content.changed) {
             box.addView(button(a, tr("Download content") + " (" + mb(plan.content.bytes) + ")", new View.OnClickListener() {
@@ -852,7 +861,7 @@ public final class ModUpdate {
         return b;
     }
 
-    static void restart(Activity a) {
+    static boolean restart(Activity a) {
         try {
             Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
             if (i != null) {
@@ -861,11 +870,17 @@ public final class ModUpdate {
                     | (Build.VERSION.SDK_INT >= 23 ? 0x04000000 : 0)); // FLAG_IMMUTABLE
                 android.app.AlarmManager am = (android.app.AlarmManager) a.getSystemService(Context.ALARM_SERVICE);
                 am.set(android.app.AlarmManager.RTC, System.currentTimeMillis() + 4500, p);   // after the kill below: a launch into the dying process would vanish
-            }
-        } catch (Throwable t) { /* the player reopens the game */ }
+            } else return false;
+        } catch (Throwable t) { return false; }
         // the game saves when its screens pause: send it to the background first, then end the process
         try { a.moveTaskToBack(true); } catch (Throwable t) { /* ignore */ }
         post2(new Runnable() { public void run() { android.os.Process.killProcess(android.os.Process.myPid()); } }, 2000);
+        return true;
+    }
+
+    static void dismissUpdates() {
+        AlertDialog d = offer == null ? null : offer.get();
+        if (d != null && d.isShowing()) d.dismiss();
     }
 
     private static synchronized void post2(Runnable r, long ms) { if (ui == null) ui = new Handler(Looper.getMainLooper()); ui.postDelayed(r, ms); }
