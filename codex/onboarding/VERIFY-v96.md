@@ -54,3 +54,21 @@ Findings:
 4. nit, ModOffer.settle: the rollback calls stock.forceAddObject only if bag.getQuantityOf(type)==held. If bag.removeObject silently fails, the stock is not restored. This needs two failures in a row, so it is very unlikely. Fix: log the unrestored state in the rollback.
 5. nit, ModUi.java:243: the scroll wrapper is created only when a market offer exists at first toolbar creation. If the offer appears on a later screen refresh, the bar stays unwrapped. This predates the round. Fix: always wrap, or rewrap in update().
 6. nit, ModActivation.java:51-80: the save runs on the game or station-pause thread, so the prefs commit() is off the UI thread, which is fine. restart(), startActivity and System.exit run on the UI thread from done(). No wrong-thread UI work found.
+
+## Fix round 3 (9853a27a..2b1c4f3a)
+Verdict: PASS WITH FINDINGS (no blockers). Static review of the diffs; build and JVM tests reported green, not re-run.
+
+Fixed, with evidence:
+- Focus-loss re-arm loop: ModActivation.Handoff (ModActivation.java:14-50) is a process-wide state machine. done() sets saved and calls changed() -> activate(); advance() returns WAIT while unfocused (line 24) and never re-saves once saved (line 29). The only restart trigger on regaining focus is ModLaunch.onWindowFocusChanged (ModLaunch.java:373-380), which posts activate() and is gated on activationPage==page. apply() no longer runs from done(), so no 500 ms loop and no repeated save or commit. restarting/saving guards stop a double restart or double save.
+- done() dropped during recreation: Handoff passes a null Activity (ModActivation.java:22), and ModGameQueue.Reply.canDeliver returns true for null (ModGameQueue.java:19-20), so the result is no longer dropped. Handoff is static, so a new Activity's panel picks up saved=true and goes straight to RESTART, without a second save or pack apply. activate() also returns while isChangingConfigurations() (line 60), and deliver() (line 59-64) only reuses a panel bound to the same Activity.
+- Nits: activating and activationPage are reset in failedActivation (ModLaunch.java:383-384); Retry now uses its own key, "retryActivation" -> apply() (ModLaunch.java:296). The rollback check logs incomplete state (ModOffer.java:143-151). The toolbar wrapper is now created for every StationActivity (ModUi.java:176,245).
+
+Findings:
+1. risk (low), ModActivation.java:41: restartFailed() clears restarting but leaves saved=true. After a failed restart() the player can keep playing, and a later Retry or deliver() skips the save, so progress made since the first save is not flushed before the process restarts. Fix: set saved=false in restartFailed().
+2. nit, ModActivation.java:44-47 and 73: a result that arrives with no live panel (failed=true) is shown on the next panel's first activate() as an immediate failure, without a retry of the save. This is acceptable and Retry works. Optionally clear failed in track().
+3. nit, VLaunch: the new tests were not run here. Confirm they cover save-done-while-unfocused (exactly one save, then one restart on focus) and recreate-during-save (no second save).
+4. nit, ModOffer.java:143-151: the incomplete rollback is only logged and the state is not repaired. This is the intended safe default (no duplicate goods), so no change is needed.
+
+No threading problem found: the Handoff state is mutated on the main thread (done() is dispatched by ModGameQueue via the UI handler); the save runs on the game or pause thread and uses the application Context, not the Activity, so there is no Activity leak.
+
+Claude triage of fix round 3: the restartFailed()/saved finding is by design. The retry happens while the game is held behind the preload screen, so no gameplay progress exists after the completed save; VLaunch asserts "restart retry reuses completed save". Setting saved=false fails that test. Accepted, no change. check.sh PASS at 2b1c4f3a (v57 test APK sha256 cb52f8f2...5f98).
