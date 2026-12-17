@@ -4,6 +4,9 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        check(ModLaunch.insufficient(99,100) && !ModLaunch.insufficient(100,100)
+            && !ModLaunch.insufficient(-1,100), "low storage only");
+        check(ModLaunch.percent(70,128) == 54 && ModLaunch.percent(0,0) == 0, "progress");
         check(ModBriefing.scene(false, 4499) == 0 && ModBriefing.scene(false, 4500) == 1
                 && ModBriefing.scene(false, 13499) == 2, "prelude");
         check(ModBriefing.scene(true, 17999) == 5 && ModBriefing.scene(true, 21999) == 6, "recovery");

@@ -13,6 +13,7 @@ final class ModEntry {
     private static boolean test;
     private static Runnable welcome;
     private static int generation;
+    private static boolean completed;
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("corsair_launch", 0); }
 
@@ -27,16 +28,21 @@ final class ModEntry {
             test = p.getBoolean("test", false);
             p.edit().remove("recovery").commit();
         }
-        if (recovery == 0) return false;
-        if (ModDev.noDialog(null)) { recovery = 0; return true; }
+        if (completed) return true;
+        if (ModDev.noDialog(null)) { boolean skip = recovery != 0; recovery = 0; return skip; }
+        synchronized (ModEntry.class) { welcome = null; } // old Main may have queued a tutorial callback
         hold = true;
         final int id = ++generation;
         // CommonActivity calls us before Main.requestWindowFeature. Do not inflate its decor here.
         new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
             public void run() {
                 if (generation != id || a.isFinishing()) return;
-                if (test != ModTestMode.on || ModTestMode.profileUncertain) { finish(); return; }
                 try {
+                    if (recovery == 0) {
+                        new ModLaunch(a).begin();
+                        return;
+                    }
+                    if (test != ModTestMode.on || ModTestMode.profileUncertain) { finish(); return; }
                     new ModBriefing(a, recovery, new Runnable() {
                         public void run() { if (generation == id) finish(); }
                     }).begin();
@@ -59,6 +65,7 @@ final class ModEntry {
     }
 
     static synchronized void finish() {
+        completed = true;
         recovery = 0;
         hold = false;
         Runnable r = welcome;

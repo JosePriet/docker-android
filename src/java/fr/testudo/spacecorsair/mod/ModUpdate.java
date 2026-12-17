@@ -176,7 +176,12 @@ public final class ModUpdate {
     }
 
     // ------------------------------------------------------------------ state
-    private static volatile Plan last;
+    static volatile Plan last;
+    static volatile boolean pauseDownload, transferring;
+    static volatile long packDone, packTotal, allDone, allTotal;
+    static volatile String currentPack = "";
+    static boolean downloading() { return busy; }
+    static boolean installed() { return restartNeeded; }
     private static volatile String status = "";
     private static volatile boolean busy;
     private static volatile boolean restartNeeded;
@@ -346,7 +351,12 @@ public final class ModUpdate {
      */
     public static void onActivity(final Activity a) {
         try {
-            if (a instanceof fr.testudo.spacecorsair.activity.Main && ModEntry.attach(a)) return;
+            if (a instanceof fr.testudo.spacecorsair.activity.Main && ModEntry.attach(a)) {
+                app = a.getApplicationContext();
+                if (!autoDone) ModPrologue.resumePending(app);
+                autoDone = true;
+                return;
+            }
             if (autoDone || a == null) return;
             autoDone = true;
             app = a.getApplicationContext();
@@ -407,7 +417,7 @@ public final class ModUpdate {
         } catch (Throwable t) { toast(tr("A game update is ready. Open the menu, then Updates.")); }
     }
 
-    private static boolean online(Context c) {
+    static boolean online(Context c) {
         try {
             android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
             android.net.NetworkInfo n = cm.getActiveNetworkInfo();
@@ -467,6 +477,7 @@ public final class ModUpdate {
             try { download1(url, dest, size, sha, p); return; }
             catch (SizeChanged e) { throw e; }
             catch (IOException e) {
+                if (transferring && pauseDownload) throw e;
                 File part = partial(dest, sha);
                 boolean resumable = part.isFile() && part.length() > 0 && part.length() < size;
                 ModDev.ev("update", "download try " + attempt + " stopped at " + part.length() + ": " + e);
@@ -507,6 +518,7 @@ public final class ModUpdate {
             // Chunked responses have no length. Stop at the signed byte count
             // and verify the digest below without staging any surplus.
             while (n < size) {
+                if (transferring && pauseDownload) throw new IOException(tr("Paused"));
                 int r = in.read(buf, 0, (int) Math.min(size - n, buf.length));
                 if (r <= 0) break;
                 o.write(buf, 0, r); n += r;
@@ -538,15 +550,43 @@ public final class ModUpdate {
         }
     }
 
+    static void launchDownload(final Activity a, final Plan shown) {
+        if (busy) return;
+        pauseDownload = false;
+        transferring = true;
+        currentPack = "";
+        allTotal = allDone = packDone = packTotal = 0;
+        work(a, new Job() {
+            public void run() throws Exception {
+                try { execute(a.getApplicationContext(), shown, false); }
+                finally { transferring = false; }
+            }
+        });
+    }
+
     static void runContent(final Context c, Packs packs, int build) throws Exception {
         List<String[]> chain = new ArrayList<String[]>();
+        long sum = 0;
+        for (Pack p : packs.missing) sum += p.size;
+        allTotal = sum;
+        long verified = 0;
         for (final Pack p : packs.want) {
             File f = ModContent.packFile(c, p.id);
-            if (packs.missing.contains(p))
-                download(p.url, f, p.size, p.sha, new Progress() { public void at(long d, long t) { setStatus(tr("Downloading content") + " " + p.id + ": " + mb(d) + " / " + mb(t)); } });
+            boolean missing = packs.missing.contains(p);
+            if (missing) {
+                final long before = verified;
+                currentPack = p.id; packDone = 0; packTotal = p.size;
+                download(p.url, f, p.size, p.sha, new Progress() {
+                    public void at(long d, long t) {
+                        packDone = d; allDone = before + d;
+                        setStatus(tr("Downloading content") + " " + p.id + ": " + mb(d) + " / " + mb(t));
+                    }
+                });
+            }
             if (!complete(f, p.size, p.sha)) throw new IOException(tr("Update refused") + " " + p.id);
             String bad = ModContent.validate(f, p.id, build, ModContent.API);
             if (bad != null) throw new IOException(tr("Update refused") + " (" + p.id + "): " + bad);
+            if (missing) { verified += p.size; allDone = verified; packDone = p.size; }
             chain.add(new String[] {p.id, p.sha});
         }
         ModContent.setChain(c, chain);
@@ -802,7 +842,7 @@ public final class ModUpdate {
         return b;
     }
 
-    private static void restart(Activity a) {
+    static void restart(Activity a) {
         try {
             Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
             if (i != null) {
