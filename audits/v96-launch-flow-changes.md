@@ -27,3 +27,7 @@ Corsair Enterprise & Co holds 2 s of focused time. Skip becomes available at 1 s
 Bloodforge boot and Leviathan preload use full-frame covers, with stars and faction light underneath. Shared EN/ES captions, muted condensed text and seven status tints. Offline becomes available after 6 s of a stalled check. Preload decodes the cover and requests registered map, ship, weapon and encounter textures. Progress measures requests, not asynchronous GL uploads. Missing S5 or gun assets use an emblem. Stage pads use ModV38 or fitting fractions. Non-staged flagships use ModCapitalData (eight mounts on Bloodforge). Precomposed scenes must include all guns.
 
 Verifier follow-up. Resolve armoured-only Tempest S5. Advance the bar only for a decoded cover or pairs confirmed pending upload/resident. A 120 ms budget per pair leaves slow or unregistered textures on the lazy path without waiting for a 100% reading.
+
+## 10 · Notices
+
+START opens notices every cold launch unless muted through local midnight, with test profile separate. Read only on the held game frame, omit stale or out-of-sector events and time out the read without blocking Continue. No mission creation. Existing pilots get the warp, new pilots still get Begin before their warp. Skip the board for a connected peer.

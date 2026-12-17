@@ -106,6 +106,9 @@ public final class ModSector {
     // ------------------------------------------------------------------ sector entry
     private static int pending;
     private static LevelId here;
+    static String noticeSector() {
+        return here != null && here == ObjectRegistry.INSTANCE.game.currentLevel.id ? sectorName(here) : null;
+    }
     private static final ArrayList<CivilShip> traders = new ArrayList<CivilShip>(), patrols = new ArrayList<CivilShip>();
     private static int traderTarget, refill;
     private static boolean huntPending;

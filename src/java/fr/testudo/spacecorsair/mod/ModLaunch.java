@@ -285,7 +285,44 @@ final class ModLaunch extends ModLaunchPanel {
             ModUpdate.launchDownload(a, plan);
             transfer();
         } else if ("restart".equals(key)) ModUpdate.restart(a);
-        else if ("start".equals(key)) { leave(); ModEntry.finish(); }
+        else if ("start".equals(key)) {
+            if (ModNotice.muted(a) || ModLan.connected) enter();
+            else notices();
+        } else if ("notices".equals(key)) notices();
+        else if ("mute".equals(key)) { ModNotice.mute(a); enter(); }
+        else if ("enter".equals(key)) enter();
+        else if ("flight".equals(key)) { leave(); ModEntry.finish(); }
+    }
+
+    void enter() {
+        if (ModPrologue.waiting()) { leave(); ModEntry.finish(); }
+        else warp("flight");
+    }
+
+    void notices() {
+        reset();
+        final int id = page;
+        art("poi_outpost_1");
+        line(tr("NOTICE BOARD","TABLÓN DE AVISOS") + "  /  " + ModUpdate.myBuild(a), 21, GOLD);
+        line(tr("Watch the Bloodforge's prow. Its ram now gives you time to dodge.",
+            "Vigila la proa de la Bloodforge. Ahora tienes tiempo para esquivar su embestida."), 16, WHITE);
+        final TextView local = line(tr("Checking local signals…","Buscando señales locales…"), 15, BLUE);
+        line(tr("Check the mission board for local bounties.",
+            "Consulta las recompensas locales en el tablón de misiones."), 15, WHITE);
+        action("enter", tr("Continue","Continuar"), true);
+        action("mute", tr("Don't show today","No mostrar hoy"), false);
+        scroll.setTranslationX(-dp(42));
+        scroll.animate().translationX(0).setDuration(180);
+        final ModNotice note = ModNotice.request();
+        root.post(new Runnable() {
+            int attempts;
+            public void run() {
+                if (!live(id)) return;
+                if (note.text != null) local.setText(note.text);
+                else if (++attempts < 12) root.postDelayed(this, 80);
+                else local.setText(tr("Local feed unavailable.","Boletín local no disponible."));
+            }
+        });
     }
 
     void apply() {

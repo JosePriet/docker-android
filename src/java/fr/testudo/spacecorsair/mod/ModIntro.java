@@ -33,7 +33,7 @@ public final class ModIntro {
     /** GameThread.run: the top of the frame (prologue level swap); v59 item 8: hit-stop / slow motion scale the time step
      *  (single player only, ModVfx.warp). */
     public static long dt(long elapsed) {
-        if (ModEntry.hold) return 0;
+        if (ModEntry.hold) { ModNotice.capture(); return 0; }
         ModPrologue.preFrame();
         if (ModPrologue.visible()) return 0L;
         ModLan.preFrame();   // audit E8: guest back to its own missions

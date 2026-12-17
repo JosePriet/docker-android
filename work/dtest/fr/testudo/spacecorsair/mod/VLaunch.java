@@ -4,6 +4,10 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        java.util.Calendar date = new java.util.GregorianCalendar(2026, 11, 31, 23, 59);
+        int day = ModNotice.day(date);
+        date.add(java.util.Calendar.MINUTE, 1);
+        check(day != ModNotice.day(date), "notice reset at local midnight");
         check(ModLaunch.OFFLINE_MS == 6000 && ModScene.ALL.length >= 10, "boot");
         for (ModScene scene : ModScene.ALL)
             check(ModContent.safeName(scene.file()) && scene.tint() != 0 && !scene.en.equals(scene.es), scene.art);
