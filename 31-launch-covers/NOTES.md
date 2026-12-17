@@ -170,3 +170,32 @@ Scene: imposing Ironclad Imperator S5 battleship forcing its way through a Varn 
 In right region, two or three unmistakable purple/gold Graywall Varn heavylift ships with rows of six big cargo modules, each carries both twin turrets; smaller Varn frigates with one round-mount twin turret, escorting cargo among cratered asteroids; a damaged mining installation attached to a rock at distance, recognizable drilling rig reference, a few cut mining beams interrupted by combat. The Imperator fires compact amber artillery bursts toward the harvester fleet; their warm gold return fire flashes on its armoured hull. Realistic asteroid dust, scattered debris, cold near-black shadow, severe cool rimlight and warm highlights, no planet necessary, contrast olive armour versus purple/gold transport. Hero clearly larger and looming, actual models rather than generic assets. Keep bright fighting strictly x>=46%; calm dark UI third-to-two-fifths left. No words, lettering, UI, logo or watermark. Single image at full quality.
 ~~~
 
+
+## cover_bastille.png
+
+**Subjects:** Varn Bastille S5 with shield flares, defending a Varn-style jump gate from Reaver and organic raiders.
+
+**References supplied:** shared style image, plus:
+
+- `work/packart_stages/modart/bastille_stage5.webp` — blob `16d9cd960d59ba8bc4c6f2df02b0f8437f3826ce `
+- `work/modart/hw_turret_bastille.webp` — blob `5db10d00598b252e7420db9e4ae59e34e8a4bd32 `
+- `work/modart/viper.webp` — blob `see earlier scene reference `
+- `work/modart/rv_raider.webp` — blob `see earlier scene reference `
+- `work/modart/rv_gunship.webp` — blob `see earlier scene reference `
+- `work/modart/orig_alien_rat0.webp` — blob `eb010eb1cf5f20d12b0126f0280cfdfb3bb19fd3 `
+- `work/modart/orig_alien_blatte.webp` — blob `e5112ca24e293d3b3da01dde3a5186835029193d `
+- `work/modart/poi_base_varn.webp` — blob `b42eb4179a651d2f9cb2bc96dec4bd92fa10a976 `
+
+Mixed-raider ship references combined on one sheet. Varn station reference used for architectural color, panel geometry, gold accents only, not copied as a station. Viper and Raider/Gunship hashes also recorded in scene 2.
+
+**Review / deviations:** All three heavy triple turrets visible and filled; shield and ship stay right of ~40%. Raider forms are recognizable and small fixed weapons not individually countable. Hero fits center crop; the gate's outermost upper pylon crosses the requested middle 70% and can be slightly trimmed at 19.5:9. Gate is original scenery, not an existing game ship or an exact gate asset: the pinned tree contains no standalone gate sprite.
+
+**Exact image-generation prompt:**
+
+~~~text
+Use case: stylized-concept, Space Corsair cinematic launch cover scene 7, cover_bastille. Produce one extra-wide 2:1 landscape painting, realistic three-dimensional rendering, deep space. Ref 1 ONLY style, lighting, scale, fleet battle atmosphere; never copy ships or the composition. Ref 2 exact Bastille stage 5 sprite, Varn siege fortress. Ref 3 exact Bastille triple-barrel purple/gold turret. Ref 4 mixed raider shapes (Viper, Reaver Raider, Gunship, Rat, Blatte) from game. Ref 5 Varn station architectural styling ONLY for original jump gate design, not an exact station.
+Composition is locked: dark calm negative space for UI across x=0–42%, no bright line, close ship, gate, planet or giant rock there. Deep black with faint distant violet haze and tiny stars. Main Bastille x=64–69%, gate structure behind it x=83–95%, raider ships mainly to its lower-right and upper-right. Frame pulled back; important silhouettes all within y=15–85% height to survive 19.5:9 center crop. Strong spatial layering and sense of defense.
+Show enormous Varn Bastille fortified siege battleship holding a jump gate against swarms of mixed red/black Reaver and purple organic raiders, powerful layered shield flaring under hits. Faithful to the S5 sprite: very heavy thick flat angular charcoal-purple battleship, narrow long blunt armored prow, stepped widening shoulders into broad squared stern, sharply chamfered modular armor blocks with matte plum diagonal insets, long central dark segmented spine, single amber elongated central crystal/component, two inset aft rectangular vent cavities and two small square amber-lit stern engines. NO ornate flared wings, leave it a dense almost triangular armored fortress. Above and to the side, high 3/4 dorsal camera: the exact THREE hardpoint layout clearly readable, one forward-center mount and two symmetric mid/aft mounts. Each round socket is occupied by a three-barrel purple-and-gold artillery turret like ref 3, firing concentrated warm beams to right, all three visible, no empty rings. No text, omit crest/logo. 
+Behind the Bastille, original engineering construct resembling Varn station's plum-and-gold modular industrial shapes: a vertically oriented angular three-pylon jump gate framing a spacious open oval of subtle warm white-blue warp energy, quiet rimlights, clear large transit aperture, visibly separate from ship; not a copied gate from another franchise. Varn shield wall around Bastille with contained bright amber-blue impact ripples on right, dark red small raider gunships and occasional organic creatures swarming, small hard weapon streaks and fragments from impacts, no excessive oversized bright explosions. Preserve high contrast between purple armor and orange weapon glow, physical scale with tiny crew-window dots, hard specular metal highlights and deep black shadows. Realistic 3D scene not top-down sprite, no UI/text/lettering/logos/watermark. One image only.
+~~~
+
