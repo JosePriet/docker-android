@@ -18,7 +18,7 @@ final class ModLaunch extends ModLaunchPanel {
     private boolean required;
     static final int OFFLINE_MS = 6000;
     private Bitmap cover;
-    private boolean panoramic, picker, onTitle, coop, noticeOpen;
+    private boolean manual, panoramic, picker, onTitle, coop, noticeOpen;
     private ModCovers catalog;
     private int preview;
     private Bitmap previewArt;
@@ -313,10 +313,10 @@ final class ModLaunch extends ModLaunchPanel {
             coop = "coop".equals(key);
             if (coop && !canJoin()) { title(); return; }
             if (ModNotice.muted(a) || ModLan.connected) enter();
-            else notices();
-        } else if ("notices".equals(key)) notices();
-        else if ("mute".equals(key)) { ModNotice.mute(a); enter(); }
-        else if ("enter".equals(key)) enter();
+            else notices(false);
+        } else if ("notices".equals(key)) notices(true);
+        else if ("mute".equals(key)) { ModNotice.mute(a); closeBoard(); }
+        else if ("enter".equals(key)) closeBoard();
         else if ("flight".equals(key)) {
             leave();
             ModEntry.finish();
@@ -329,7 +329,13 @@ final class ModLaunch extends ModLaunchPanel {
         else warp("flight");
     }
 
-    void notices() {
+    void closeBoard() {
+        if (manual || ModUpdate.installed() || ModUpdate.downloading()) title();
+        else enter();
+    }
+
+    void notices(boolean fromMenu) {
+        manual = fromMenu;
         reset();
         noticeOpen = true;
         final int id = page;
@@ -340,7 +346,7 @@ final class ModLaunch extends ModLaunchPanel {
         final TextView local = line(tr("Checking local signals…","Buscando señales locales…"), 15, BLUE);
         line(tr("Check the mission board for local bounties.",
             "Consulta las recompensas locales en el tablón de misiones."), 15, WHITE);
-        action("enter", tr("Continue","Continuar"), true);
+        action("enter", manual ? tr("Back","Volver") : tr("Continue","Continuar"), true);
         action("mute", tr("Don't show today","No mostrar hoy"), false);
         scroll.setTranslationX(-dp(42));
         scroll.animate().translationX(0).setDuration(180);
@@ -364,6 +370,7 @@ final class ModLaunch extends ModLaunchPanel {
         final ModScene scene = ModScene.ALL[1];
         backdrop(scene);
         final int id = page;
+        art(scene.art);
         final ProgressBar bar = status(scene, false);
         final Context app = a.getApplicationContext();
         final String[] labels = {tr("Preparing cover","Preparando portada"),tr("Loading instruments","Cargando instrumentos"),
@@ -400,7 +407,6 @@ final class ModLaunch extends ModLaunchPanel {
                             if (!live(id)) return;
                             if (done == 1) {
                                 catalog = list; current = chosen; cover = art; panoramic = wide;
-                                if (chosen == null) picture(art, wide);
                             }
                             if (warmed) bar.incrementProgressBy(25);
                             if (done < 4) progress.setText(labels[done]);
@@ -414,6 +420,8 @@ final class ModLaunch extends ModLaunchPanel {
 
     void reset() {
         picker = onTitle = noticeOpen = false;
+        image.animate().cancel();
+        image.setAlpha(1f);
         previewArt = null;
         scroll.setVisibility(View.VISIBLE);
         super.reset();
