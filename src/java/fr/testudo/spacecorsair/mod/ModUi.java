@@ -206,6 +206,11 @@ public class ModUi {
                     bar.addView(junk, bl);
                 }
                 if (activity.getClass().getName().contains("StationActivity")) {
+                    Button offer = button(activity, "marketOffer");
+                    offer.setVisibility(View.GONE);
+                    offer.setTextColor(0xffffce69);
+                    offer.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModOffer.show(activity); } });
+                    bar.addView(offer, 0, bl);
                     Button gift = button(activity, "gift");
                     gift.setText(ModLang.tr("Gift code"));
                     gift.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModDev.askCode(activity); } });
@@ -235,7 +240,11 @@ public class ModUi {
                     public void onClick(View v) { ModQol.showInbox(activity); update(activity); }
                 });
                 bar.addView(inbox, bl);
-                root.addView(bar, lp);
+                if (bar.findViewWithTag("marketOffer") != null) {
+                    android.widget.HorizontalScrollView strip = new android.widget.HorizontalScrollView(activity);
+                    strip.addView(bar);
+                    root.addView(strip, lp);
+                } else root.addView(bar, lp);
                 final ViewGroup lroot = root;
                 final View lbar = bar;
                 root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
@@ -297,6 +306,12 @@ public class ModUi {
             if (sort != null) { Integer m = sorts.get(k); setText(sort, ModLang.tr("Sort: ") + ModLang.re(SORT_NAMES[m == null ? 0 : m])); }
             Button junk = (Button) bar.findViewWithTag("junk");
             if (junk != null) setVis(junk, "SELL".equals(k) ? View.VISIBLE : View.GONE);
+            Button offer = (Button) bar.findViewWithTag("marketOffer");
+            if (offer != null) {
+                ModOffer item = "BUY".equals(k) ? ModOffer.visible(a) : null;
+                setVis(offer, item == null ? View.GONE : View.VISIBLE);
+                if (item != null) setText(offer,item.badge());
+            }
             Button armour = (Button) bar.findViewWithTag("armour");
             if (armour != null) {   // v68: Ironclad armour repair price
                 String al = ModIronclad.repairLabel();
