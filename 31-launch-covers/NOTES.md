@@ -142,3 +142,31 @@ STRICT LAYOUT BEFORE ANYTHING ELSE: leftmost 42% is a truly calm empty near-blac
 Hero: the unmistakeable Varn Syndicate Nebula Moth carrier with regal purple satin armoured six-wing silhouette. Match actual sprite: narrow elongated pointed central spine, six swept overlapping trapezoidal hangar wings (THREE huge distinct dark open recessed launch bays per side, warm white runway strips in them); gold bevels, smooth violet armour, bright pale golden-white axial power accents, six small clustered rear drive nozzles, swept lower gold-edged tails. Three circular mounts aligned along spinal centreline, ALL THREE carry large purple triple-barrel turrets like ref 3, visible from above, no empty circles anywhere. Camera angle shows both dorsal sides and huge 3D depth of hangar bays. Several coordinated drone squadrons emerge directly from SIX hangar openings — tiny relative to carrier, purple/steel and gold silhouettes, amber/blue exhaust point-lights and defensive weapons on all visible sockets; trails aim right and up-right, not left. They engage several red Albatros vessels (all three spine sockets fitted with red triple turrets) and violet organic Blatte entities using exact reference forms. Scale contrast: fighter swarm, far ships with muted lights, tiny sparks and wreck particles, laser salvos and bursts concentrated in right half. Cinematic high-contrast metallic surfaces, dark space, warm rim lighting and purple/amber haze, mechanically credible volumes, huge battle but reserved UI area. No text, symbols, UI, logos, watermarks. Generate only one image.
 ~~~
 
+
+## cover_imperator.png
+
+**Subjects:** Ironclad Imperator S5 vs Varn Graywall cargo/harvester fleet, escorts and asteroid mining installation.
+
+**References supplied:** shared style image, plus:
+
+- `work/packart_stages/modart/imperator_stage5.webp` — blob `18100457ea90698d2c78fac5fd28fa7ff96fd4bb `
+- `work/modart/hw_turret_imperator.webp` — blob `75950279de210d27dcca18c9884329b200721c9e `
+- `work/modart/graywall.webp` — blob `cc3f0cb7b4a4a49196315d5d29aa9c1752a57863 `
+- `work/modart/varn_frigate_1.webp` — blob `63020eccbc206e00f2c935108fd81fb6636d65c9 `
+- `work/modart/hw_turret_graywall.webp` — blob `852d65118347e8869c7b2320a91e53876d6a392c `
+- `work/modart/hw_turret_cap_varn.webp` — blob `a3f4b02725d011d14f7a7edabf2ca7e6fff0951d `
+- `work/modart/poi_mining_1.webp` — blob `83267b1fc09d6bf4d219adeb66257ce6f8071896 `
+
+Varn Graywall, Varn frigate and their turrets combined into one reference sheet. Used real `poi_mining_1.webp` as mining facility.
+
+**Review / deviations:** All three hero mounts carry visible triple artillery turrets; both nearby Graywalls have two turrets, frigates armed. Hero stays just at the 40% demarcation; UI field is dark and quiet. Mining installation occupies upper-right and peripheral rubble is intentionally crop-friendly; hero fully within 19.5:9 crop though its stern is near lower safe-area limit.
+
+**Exact image-generation prompt:**
+
+~~~text
+Use case: stylized-concept; scene 6 of Space Corsair 3D launch cover, cover_imperator. One ultra-wide 2:1 landscape cinematic photorealistic stylized space combat painting. Image 1 STYLE ONLY: match cinematic fleet scale, physical metal lighting and atmospheric density; no copying its ships, composition, objects or logos. Image 2 exact Stage 5 Ironclad Imperator sprite. Image 3 exact Imperator olive-grey triple-barrel turret. Image 4 Varn Graywall cargo harvester/transport (upper left, with two turret sockets), Varn frigate (upper right one socket), corresponding turret styles below. Image 5 actual mining facility asset (asteroid/drill assembly).
+STRICT LAYOUT: the LEFT 42% of entire image is reserved for white UI text, dark near-black uninterrupted quiet void, only distant subtle dim asteroid silhouettes, softly blurred nebula/dust or tiny far stars. Absolutely no foreground vessels, large rocks, explosions, or luminous trails left of x=44%. All main objects x=46–96%, between y=16% and 84%, camera pulled well back so crucial objects survive 19.5:9 center crop. 
+Scene: imposing Ironclad Imperator S5 battleship forcing its way through a Varn Syndicate harvesting fleet within a deep asteroid belt. Hero ship at center-right, x~65–72%, diagonally prow upward/right, raised three-quarter oblique angle showing entire dorsal hull and right sidewall so ALL three mounted turrets can be counted. The exact Imperator S5 hull is a thick elongated angular armoured military fortress with a narrow triple-prong turreted bow, vertically stepped blocky olive-green / gunmetal iron/steel armour, heavily ribbed mechanical recesses and rows of tiny yellow/amber indicators. Large bulky shoulder slabs and chamfered lower hull, four square amber stern louver panels, twin large black vent assemblies near rear. EXACTLY THREE circular armour hardpoints, one near forward centerline and two on middeck side by side — each occupied by the actual three-barrel Ironclad olive turret with visible barrels trained toward right, no blank sockets. Not a generic triangular new ship; faithful sprite dimensions and details, translate to authentic thick 3D, battered industrial military realism.
+In right region, two or three unmistakable purple/gold Graywall Varn heavylift ships with rows of six big cargo modules, each carries both twin turrets; smaller Varn frigates with one round-mount twin turret, escorting cargo among cratered asteroids; a damaged mining installation attached to a rock at distance, recognizable drilling rig reference, a few cut mining beams interrupted by combat. The Imperator fires compact amber artillery bursts toward the harvester fleet; their warm gold return fire flashes on its armoured hull. Realistic asteroid dust, scattered debris, cold near-black shadow, severe cool rimlight and warm highlights, no planet necessary, contrast olive armour versus purple/gold transport. Hero clearly larger and looming, actual models rather than generic assets. Keep bright fighting strictly x>=46%; calm dark UI third-to-two-fifths left. No words, lettering, UI, logo or watermark. Single image at full quality.
+~~~
+
