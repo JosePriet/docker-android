@@ -23,7 +23,57 @@ final class ModLaunch extends ModLaunchPanel {
         if (ModUpdate.downloading()) { transfer(); return; }
         if (ModUpdate.installed()) { apply(); return; }
         if (required) { choice(false); return; }
-        check();
+        splash();
+    }
+
+    private TextView skip;
+    private int splashTime;
+    static final int SPLASH = 2000;
+    static boolean skippable(int ms) { return ms >= 1000; }
+
+    void splash() {
+        reset();
+        root.removeAllViews();
+        final int id = page;
+        int height = a.getResources().getDisplayMetrics().heightPixels;
+        int center = android.view.Gravity.CENTER;
+        android.widget.LinearLayout stack = new android.widget.LinearLayout(a);
+        stack.setOrientation(android.widget.LinearLayout.VERTICAL);
+        stack.setGravity(center);
+        root.addView(stack, -1, -1);
+        stack.addView(image, -1, height / 2);
+        TextView maker = new TextView(a);
+        maker.setText("Corsair Enterprise & Co");
+        maker.setTextSize(25);
+        maker.setTextColor(WHITE);
+        maker.setGravity(center);
+        stack.addView(maker);
+        skip = new TextView(a);
+        skip.setText(tr("Skip","Omitir"));
+        skip.setGravity(center);
+        skip.setTextColor(GOLD);
+        skip.setVisibility(android.view.View.INVISIBLE);
+        root.addView(skip, new android.widget.FrameLayout.LayoutParams(dp(112), dp(48),
+            android.view.Gravity.RIGHT | android.view.Gravity.BOTTOM));
+        bind(skip, "skip");
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    final android.graphics.Bitmap b = ModLaunchArt.emblem(a.getApplicationContext());
+                    a.runOnUiThread(new Runnable() {
+                        public void run() { if (live(id)) image.setImageBitmap(b); }
+                    });
+                } catch (OutOfMemoryError low) { /* keep the maker's name */ }
+            }
+        }, "launch-emblem").start();
+        animate(SPLASH, "boot");
+    }
+
+    void frame(int ms, int duration) {
+        if (duration != SPLASH) return;
+        splashTime = ms;
+        if (skippable(ms)) skip.setVisibility(android.view.View.VISIBLE);
+        image.setAlpha(Math.min(1f, (SPLASH - ms) / 380f) * (.9f + .1f * (float)Math.sin(ms / 120f)));
     }
 
     static boolean insufficient(long free, long need) { return free >= 0 && free < need; }
@@ -158,7 +208,11 @@ final class ModLaunch extends ModLaunchPanel {
     }
 
     void go(String key) {
-        if ("check".equals(key)) check();
+        if ("boot".equals(key) || ("skip".equals(key) && skippable(splashTime))) {
+            ((android.view.ViewGroup)image.getParent()).removeView(image);
+            image.setAlpha(1f);
+            check();
+        } else if ("check".equals(key)) check();
         else if ("offline".equals(key) && !required) preload();
         else if ("low".equals(key) && insufficient(space(), plan.content.space)) preload();
         else if ("low".equals(key) || "recheck".equals(key)) choice(false);

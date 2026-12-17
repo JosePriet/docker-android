@@ -4,6 +4,9 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        check(ModLaunch.SPLASH == 2000 && !ModLaunch.skippable(999) && ModLaunch.skippable(1000), "splash");
+        check(ModLaunchArt.red(0xffc02018) && !ModLaunchArt.red(0xff707070)
+            && !ModLaunchArt.red(0x00ff0000) && ModContent.safeName("ui/splash_emblem.webp"), "emblem");
         ModUpdate.transferring = true;
         ModUpdate.pauseTransfer();
         check(ModUpdate.pauseDownload, "can pause before commit");
