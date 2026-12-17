@@ -386,7 +386,6 @@ final class ModLaunch extends ModLaunchPanel {
         final ModScene scene = ModScene.ALL[1];
         backdrop(scene);
         final int id = page;
-        art(scene.art);
         final ProgressBar bar = status(scene, false);
         final Context app = a.getApplicationContext();
         final String[] labels = {tr("Preparing cover","Preparando portada"),tr("Loading instruments","Cargando instrumentos"),
@@ -400,7 +399,16 @@ final class ModLaunch extends ModLaunchPanel {
             public void run() {
                 final ModCovers list = ModCovers.load(app);
                 final ModCovers.Item item = list.selected(app);
-                Bitmap b = item == null ? null : render(item);
+                ModCovers.Item loading = list.loading(scene);
+                final Bitmap background = loading == null ? null : render(loading);
+                a.runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (!live(id)) return;
+                        if (background != null) picture(background,true);
+                        else art(scene.art);
+                    }
+                });
+                Bitmap b = item == loading ? background : item == null ? null : render(item);
                 final boolean wide = b != null && item.wide;
                 final ModCovers.Item chosen = b == null ? null : item;
                 final Bitmap art = b != null ? b : ModLaunchArt.formation(app, ModPrologue.waiting());

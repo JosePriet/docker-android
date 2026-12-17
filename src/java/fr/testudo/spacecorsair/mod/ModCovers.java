@@ -24,6 +24,11 @@ final class ModCovers {
     final HashSet<String> indexed = new HashSet<String>();
 
     static String key() { return ModTestMode.on ? "testCover" : "pilotCover"; }
+    Item loading(ModScene scene) {
+        // Use the filtered catalog so preload respects the same ownership and S5 gates as title.
+        for (Item it : items) if (it.wide && it.scene.art.equals(scene.art)) return it;
+        return null;
+    }
     Item selected(Context c) {
         String id = ModEntry.prefs(c).getString(key(), "");
         for (Item it : items) if (it.id.equals(id)) return it;

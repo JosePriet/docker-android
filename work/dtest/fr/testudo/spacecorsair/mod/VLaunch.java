@@ -92,6 +92,14 @@ public final class VLaunch {
             && ModMarket.quantity(0,true) == 0 && ModMarket.quantity(Integer.MAX_VALUE,true) == 0, "integer currency");
         check(ModContent.safeName(ModCovers.INDEX) && !ModCovers.slot(ModCovers.INDEX)
             && ModCovers.slot("covers/mantis_angle3.webp") && !ModCovers.slot("covers/foo/a.webp"), "cover slots");
+        ModCovers catalog = new ModCovers();
+        ModScene leviathan = ModScene.ALL[1], throne = ModScene.ALL[2];
+        catalog.items.add(new ModCovers.Item(leviathan,"model_leviathan",null,false));
+        catalog.items.add(new ModCovers.Item(throne,"cover_throne",throne.file(),true));
+        check(catalog.loading(leviathan) == null, "locked preload falls back to model");
+        ModCovers.Item wide = new ModCovers.Item(leviathan,"cover_leviathan",leviathan.file(),true);
+        catalog.items.add(wide);
+        check(catalog.loading(leviathan) == wide, "preload matches ship and scene");
         check(!ModCovers.allowed(false,false,false,5,"2d","owned")
             && !ModCovers.allowed(true,true,false,5,"2d","owned")
             && !ModCovers.allowed(true,false,true,4,"3d","owned")

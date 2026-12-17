@@ -24,7 +24,7 @@ Corsair Enterprise & Co holds 2 s of focused time. Skip becomes available at 1 s
 
 ## 02 / 05 · Check and preload
 
-Bloodforge boot and Leviathan preload use full-frame covers, with stars and faction light underneath. Shared EN/ES captions, muted condensed text and seven status tints. Offline becomes available after 6 s of a stalled check. Preload decodes the cover and requests registered map, ship, weapon and encounter textures. Progress measures requests, not asynchronous GL uploads. Missing S5 or gun assets use an emblem. Stage pads use ModV38 or fitting fractions. Non-staged flagships use ModCapitalData (eight mounts on Bloodforge). Precomposed scenes must include all guns.
+Bloodforge boot and unlocked Leviathan preload use full-frame covers, with stars and faction light underneath. Shared EN/ES captions, muted condensed text and seven status tints. Offline becomes available after 6 s of a stalled check. Preload decodes the cover and requests registered map, ship, weapon and encounter textures. Progress counts the decoded cover and texture pairs confirmed pending upload or resident. Missing S5 or gun assets use an emblem. Stage pads use ModV38 or fitting fractions. Non-staged flagships use ModCapitalData (eight mounts on Bloodforge). Precomposed scenes must include all guns.
 
 Verifier follow-up. Resolve armoured-only Tempest S5. Advance the bar only for a decoded cover or pairs confirmed pending upload/resident. A 120 ms budget per pair leaves slow or unregistered textures on the lazy path without waiting for a 100% reading.
 
@@ -34,17 +34,17 @@ START opens notices every cold launch unless muted through local midnight, with 
 
 ## 06 / 07 · Cover contract
 
-The template in codex/onboarding/covers/index.json installs as covers/index.json in a signed build-specific pack. 10 scenes (Bloodforge is the NPC boot scene), 10 S5 game models, up to three equipped angles per model. Model art keys match modart filenames, with an armoured fallback for Tempest. Bounded JSON, strict paths, ownership via availShips, real refit level for titan scenes even if the index says owned. No unlock writes. Only installed assets are offered. Test and normal preferences are separate.
+The template in codex/onboarding/covers/index.json installs as covers/index.json in a signed build-specific pack. 11 scenes (10 selectable plus Bloodforge for boot), 10 S5 game models, up to three equipped angles per model. Model art keys match modart filenames, with an armoured fallback for Tempest. Bounded JSON, strict paths, ownership via availShips, real refit level for titan scenes even if the index says owned. No unlock writes. Only installed assets are offered. Test and normal preferences are separate.
 
 Title and picker. Add Mantis so ten 3D scenes are selectable in addition to NPC Bloodforge. An explicit indexed gate suppresses that model's local fallback. START never resets a save. Settings and Credits use stock activities. Co-op enters the lobby after notices and release of the launch hold, disabled during the prologue. Use Cover stores only an id. The default formation uses an outpost or S5 Leviathan with equipped S5 Mantis escorts when available, since stock escorts lack S5 files.
 
-Manual notice access returns to title. Only START / Co-op may pass through notices into play. Preload has an independent Leviathan model request, so an unrelated saved cover never replaces it.
+Manual notice access returns to title. Only START / Co-op may pass through notices into play. Preload uses the catalog’s S5-unlocked Leviathan scene when available, falling back to the equipped model. An unrelated saved cover never replaces it.
 
 ## 11 · Shared market
 
 Both flags on. Daily at 00:00 UTC, one faction and one SKU from its four tiers, displayed only where stocked. Each of 28 combinations occurs once per cycle. A 30,000 cr railgun costs 27,000 cr. Resale at 25% is 7,500 cr, well below the offer. Alien rotation changes Mondays UTC. Stock Price.newInApp values are 1–10 whole credits. Rounding a single 4-credit item gives zero off or 25% off. To grant exactly 5%, rotate one equipment type and show a lot of five at 4 or four at 5, charging 19 instead of 20 alien credits. Exclude currency, consumables and unlocks. No global Price mutations, clock rewards or sale-ledger writes.
 
-BUY uses ModWeapons stocked station identity plus the actual SKU count. STORE uses StaticStation.getInappStation and stable sorted ALL_INAPP equipment. The toolbar opens an explicit offer review. Confirmation rechecks the tab, period, station, stock, pilot inventory, price, balance and capacity. Stock Inventory.buy calls removeCredit even after removeCreditInApp. The gear shelf instead adds cargo and debits exactly one wallet, removes stock and passes the purchase to the mission and achievement listeners. The ordinary single-item path is unchanged.
+BUY uses ModWeapons stocked station identity plus the actual SKU count. STORE uses StaticStation.getInappStation and stable sorted ALL_INAPP equipment. The toolbar opens an explicit offer review. Confirmation rechecks the tab, period, station, stock, pilot inventory, price, balance and capacity. Stock Inventory.buy calls removeCredit even after removeCreditInApp. The gear shelf reserves stock, adds cargo, debits exactly one wallet and passes the purchase to the mission and achievement listeners. The ordinary single-item path is unchanged.
 
 ## Activation
 
@@ -61,3 +61,22 @@ Updates menu downloads use a separate completion signal and wait for a focused p
 3. The prelude runs 13.5 s, with the AI log at 0 s, alarms at 4.5 s and Corvette arrival at 9 s. Its own timeline now supplies scene boundaries and playback duration. The separate recovery lasts 22 s and its final shot starts at 18 s. VLaunch checks the exact durations and scene transitions.
 
 4. Weekly selection prefers stocked gear at 4 or 5 alien credits. When unavailable, use the nearest eligible unit price to that range. Break ties by stable item name and week, ignoring insufficient stock. The smallest exact lot is 20 divided by gcd(20, unit price), capped by the stock int total. A 6-credit item gives 10 for 57 instead of 60. No consumables, currency, ship unlocks or fractional wallet state. VLaunch loads the real ALL_INAPP catalog, checks the eight preferred types, forces fallback and tie scenarios and checks exact minimal lots for unit prices 1–100. Both rotations use device UTC and can be shifted by changing the clock.
+
+## Art handoff
+
+All sizes are pack targets. The APK needs no new media. Use the paths in codex/onboarding/covers/index.json, with that file installed as covers/index.json.
+
+| Screen | Remaining slots |
+| --- | --- |
+| 1 | Optional ui/splash_emblem.webp, one transparent 1024 × 1024 |
+| 2 | covers/cover_bloodforge.webp, one 2340 × 1080 |
+| 3–4 | No unique assets. Use existing ship, turret and faction art |
+| 5 | Reuse the unlocked Leviathan scene from 6, otherwise render the model or emblem |
+| 6–7 | Ten 2340 × 1080 scenes named covers/cover_{leviathan,throne,monolith,moth,imperator,bastille,tempest,pillager,wraith,mantis}.webp |
+| 7 | Ten S5 models reuse stage assets. Supply modart/moth_stage5.webp at 1024 × 1024. Tempest resolves its existing armoured variant. Up to 30 transparent 1536 × 1536 renders named covers/{ship}_angle{1,2,3}.webp use the ten model ship keys in the index, including crimson_throne and secret_reaver |
+| 8 and recovery | video/prologue_prelude.mp4 and video/genesis_recovery.mp4, two 1280 × 720 movies at 24 fps for 13.5 and 22 seconds respectively, each at most 9,000,000 bytes |
+| 9–11 | No unique assets. Procedural warp, existing outpost and station controls |
+
+## Validation
+
+Java 8 source/target compilation, dx at minimum SDK 14, smali assembly and dex2jar JVM checks cover VLaunch, VPrologue, V60U, VDoom and VReav. The signed build, APK byte limit, playback with production media and foreground lifecycle on a phone still require release verification.
