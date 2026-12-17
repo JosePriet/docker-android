@@ -10,7 +10,9 @@
 "Executioner": "Verdugo",
 "Thanatos": "Tánatos",
 "Form set: ": "Forma activa: ",
-"FORMS: switch freely, docked, no cost": "FORMAS: cambio libre, atracado, sin coste",
+"FORMS: switch for free anywhere": "FORMAS: cambia gratis en cualquier lugar",
+"Forms are unavailable during the prologue.": "No puedes cambiar de forma durante el prólogo.",
+"Wait for the doomsday to finish firing.": "Espera a que termine el disparo de la Lanza del Juicio.",
 "ACTIVE": "ACTIVA",
 "FORMS": "FORMAS"
 }

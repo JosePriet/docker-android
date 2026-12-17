@@ -729,7 +729,7 @@ public final class ModRefitScreen {
 
         void drawForms(Canvas c, RectF r, float x, float y, float w, float pad, long now) {
             int cur = ModX0.form(), acc = accent();
-            text(c, ModLang.tr("FORMS: switch freely, docked, no cost"), x, y + 9 * dp, 9, DIM);
+            text(c, ModLang.tr("FORMS: switch for free anywhere"), x, y + 9 * dp, 9, DIM);
             y += 18 * dp;
             float bottom = r.bottom - pad - 30 * dp;
             float rh = Math.max(40 * dp, Math.min(62 * dp, (bottom - y) / ModX0.FORMS - 4 * dp));
