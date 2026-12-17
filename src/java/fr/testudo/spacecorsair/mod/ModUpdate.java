@@ -182,6 +182,12 @@ public final class ModUpdate {
     static volatile String currentPack = "";
     static boolean downloading() { return busy; }
     static boolean installed() { return restartNeeded; }
+    static synchronized void pauseTransfer() { if (transferring) pauseDownload = true; }
+    private static synchronized void transferPoint(boolean committing) throws IOException {
+        if (!transferring) return;
+        if (pauseDownload) throw new java.io.InterruptedIOException();
+        if (committing) transferring = false;
+    }
     private static volatile String status = "";
     private static volatile boolean busy;
     private static volatile boolean restartNeeded;
@@ -474,6 +480,7 @@ public final class ModUpdate {
     static void download(String url, File dest, long size, String sha, Progress p) throws Exception {
         if (complete(dest, size, sha)) return;
         for (int attempt = 1; ; attempt++) {
+            transferPoint(false);
             try { download1(url, dest, size, sha, p); return; }
             catch (SizeChanged e) { throw e; }
             catch (IOException e) {
@@ -498,6 +505,7 @@ public final class ModUpdate {
             return;
         }
         if (have >= size) { part.delete(); have = 0; }
+        transferPoint(false);
         HttpURLConnection c = open(url, have);
         boolean append = c.getResponseCode() == 206 && have > 0;
         if (have > 0 && (!append || !("bytes " + have + "-" + (size - 1) + "/" + size).equals(c.getHeaderField("Content-Range")))) {
@@ -571,6 +579,7 @@ public final class ModUpdate {
         allTotal = sum;
         long verified = 0;
         for (final Pack p : packs.want) {
+            transferPoint(false);
             File f = ModContent.packFile(c, p.id);
             boolean missing = packs.missing.contains(p);
             if (missing) {
@@ -589,6 +598,7 @@ public final class ModUpdate {
             if (missing) { verified += p.size; allDone = verified; packDone = p.size; }
             chain.add(new String[] {p.id, p.sha});
         }
+        transferPoint(true);
         ModContent.setChain(c, chain);
         restartNeeded = true;
         status = tr("Content updated. Restart the game to apply it. If it does not open again by itself, open it from the home screen.");

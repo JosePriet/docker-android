@@ -15,3 +15,5 @@ Findings 1 and 2. UI watchdog is independent of physics. Retry at 3 s, fall thro
 ## 3 and 4 · Content consent and download
 
 Main holds game time, touch and tutorial delivery until the launch controller exits. Recreation discards stale GameThread callbacks. A verified required chain has no Later or Back bypass. Only a measured shortage permits Continue without downloading, checked again at selection. The offline path is for an unavailable initial check. Safe mode and crash rollback remain recovery paths. APK upgrades remain in Updates with Android consent. Metered downloads require a second tap. The existing updater rechecks quotes and capacity before transfer, verifies each pack and commits only a complete chain. Pausing preserves the partial and waits for stream I/O to return. Test disconnect, low disk, changed quote, resume, recreation and a bad signature.
+
+Verifier follow-up. Rebinding a cached plan respects safe mode and rollback. Pause is checked at each file, request and commit boundary. The final check closes the pause window atomically.

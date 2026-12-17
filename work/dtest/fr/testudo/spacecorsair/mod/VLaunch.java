@@ -4,6 +4,12 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        ModUpdate.transferring = true;
+        ModUpdate.pauseTransfer();
+        check(ModUpdate.pauseDownload, "can pause before commit");
+        ModUpdate.transferring = ModUpdate.pauseDownload = false;
+        ModUpdate.pauseTransfer();
+        check(!ModUpdate.pauseDownload, "cannot pause chain write");
         check(ModLaunch.insufficient(99,100) && !ModLaunch.insufficient(100,100)
             && !ModLaunch.insufficient(-1,100), "low storage only");
         check(ModLaunch.percent(70,128) == 54 && ModLaunch.percent(0,0) == 0, "progress");

@@ -19,7 +19,7 @@ final class ModLaunch extends ModLaunchPanel {
     void begin() {
         show();
         plan = ModUpdate.last;
-        required = plan != null && plan.content.changed;
+        required = plan != null && plan.content.changed && !ModContent.safeMode(a) && ModContent.notice == null;
         if (ModUpdate.downloading()) { transfer(); return; }
         if (ModUpdate.installed()) { apply(); return; }
         if (required) { choice(false); return; }
@@ -162,7 +162,7 @@ final class ModLaunch extends ModLaunchPanel {
         else if ("offline".equals(key) && !required) preload();
         else if ("low".equals(key) && insufficient(space(), plan.content.space)) preload();
         else if ("low".equals(key) || "recheck".equals(key)) choice(false);
-        else if ("pause".equals(key)) ModUpdate.pauseDownload = true;
+        else if ("pause".equals(key)) ModUpdate.pauseTransfer();
         else if ("download".equals(key) && metered() && plan.content.bytes > 0) {
             reset();
             line(tr("Use mobile data? ","¿Usar datos móviles? ") + ModUpdate.mb(plan.content.bytes), 19, WHITE);
