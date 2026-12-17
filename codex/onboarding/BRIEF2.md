@@ -26,3 +26,6 @@ Order: 8 (warning text + prelude hook + map flag), 3, 1, 2/5 (type, lore table, 
 - Faction-goods shops: one shared DAILY discounted item belonging to one faction (the same pick across shops selling that faction's goods). Never at regular base-game shops.
 - ALIEN CREDIT shop (the stock shop paid in alien credits): one item at a slight discount, rotating WEEKLY.
 - Both on by default (owner asked for them). Discount sizes: faction daily 10%, alien weekly 5% unless you find a reason in the economy sim to pick otherwise; say what you chose.
+
+## Owner answer 2026-12-17 05:52 UTC: map step (replaces the map part of item 8)
+"Go to the sector on your ship's Map..." is FLAVOR TEXT only, read while loading in. No map step: after Begin -> prelude -> warp straight into the fight as today. Drop the map flag.
