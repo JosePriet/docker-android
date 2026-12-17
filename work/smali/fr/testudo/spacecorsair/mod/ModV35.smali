@@ -2344,27 +2344,27 @@
 
     .line 531
     :cond_11
+    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModX0;->isDev(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    move-object v0, v6
+
+    goto :goto_10
+
+    .line 532
+    :cond_19
     iget-boolean v0, v7, Lfr/testudo/spacecorsair/business/player/PlayerShip;->isDocked:Z
 
-    if-nez v0, :cond_1c
+    if-nez v0, :cond_24
 
     const-string v0, "Dock at a station to refit."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
-
-    goto :goto_10
-
-    .line 532
-    :cond_1c
-    invoke-static {v8}, Lfr/testudo/spacecorsair/mod/ModX0;->isDev(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_24
-
-    move-object v0, v6
 
     goto :goto_10
 

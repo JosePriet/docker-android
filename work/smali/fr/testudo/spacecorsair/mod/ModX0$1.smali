@@ -43,7 +43,7 @@
     .end annotation
 
     .prologue
-    .line 121
+    .line 122
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModX0$1;->val$ship:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModX0$1;->val$f:I
@@ -64,7 +64,7 @@
     .end annotation
 
     .prologue
-    .line 121
+    .line 122
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModX0$1;->call()Ljava/lang/String;
 
     move-result-object v0
@@ -76,7 +76,7 @@
     .registers 3
 
     .prologue
-    .line 123
+    .line 124
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
@@ -87,7 +87,7 @@
 
     const/4 v0, 0x0
 
-    .line 124
+    .line 125
     :goto_9
     return-object v0
 
