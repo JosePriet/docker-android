@@ -292,6 +292,7 @@ public final class ModContent {
 
     /** "id:sha16,id:sha16" of the active chain ("" = built-in content only). Part of the MP join hash. */
     static String chainKey(Context c) { ensure(c); return chainKey; }
+    static void plannedExit() { guard("paused"); }
 
     static List<String> chainIds(Context c) { ensure(c); return new ArrayList<String>(chainIds); }
 

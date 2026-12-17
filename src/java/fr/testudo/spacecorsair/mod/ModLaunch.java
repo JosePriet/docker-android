@@ -28,6 +28,7 @@ final class ModLaunch extends ModLaunchPanel {
 
     void begin() {
         show();
+        if (!ModUpdate.installed() && ModActivation.returned(a)) { preload(); return; }
         plan = ModUpdate.last;
         required = plan != null && plan.content.changed && !ModContent.safeMode(a) && ModContent.notice == null;
         if (ModUpdate.downloading()) { transfer(); return; }
@@ -289,7 +290,12 @@ final class ModLaunch extends ModLaunchPanel {
             if (insufficient(space(), plan.content.space)) { choice(false); return; }
             ModUpdate.launchDownload(a, plan);
             transfer();
-        } else if ("restart".equals(key)) ModUpdate.restart(a);
+        } else if ("activate".equals(key)) {
+            if (!ModActivation.restart(a)) {
+                line(tr("Could not load the new content.","No se pudo cargar el contenido nuevo."),16,WHITE);
+                action("activate",tr("Retry","Reintentar"),true);
+            }
+        }
         else if ("covers".equals(key)) browse(0);
         else if ("prev".equals(key)) browse(preview - 1);
         else if ("next".equals(key)) browse(preview + 1);
@@ -363,8 +369,12 @@ final class ModLaunch extends ModLaunchPanel {
     }
 
     void apply() {
-        reset();
-        action("restart", tr("Restart to apply","Reiniciar para aplicar"), true);
+        ModScene scene = ModScene.ALL[1];
+        backdrop(scene);
+        art(scene.art);
+        status(scene,true);
+        progress.setText(tr("Loading installed content…","Cargando el contenido instalado…"));
+        animate(500,"activate");
     }
     void preload() {
         final ModScene scene = ModScene.ALL[1];

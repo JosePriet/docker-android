@@ -4,6 +4,9 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        check(ModActivation.matches("x","x",false,false) && ModActivation.matches("","",false,false)
+            && !ModActivation.matches("x","y",false,false) && !ModActivation.matches(null,"",false,false)
+            && !ModActivation.matches("x","x",true,false) && !ModActivation.matches("x","x",false,true), "activation");
         java.util.HashSet<String> seen = new java.util.HashSet<String>();
         for (int d = 0; d < 28; d++) {
             String offer = ModMarket.sku(d);

@@ -601,7 +601,7 @@ public final class ModUpdate {
         transferPoint(true);
         ModContent.setChain(c, chain);
         restartNeeded = true;
-        status = tr("Content updated. Restart the game to apply it. If it does not open again by itself, open it from the home screen.");
+        status = ModLang.spanish() ? "Contenido instalado." : "Content installed.";
         ModDev.ev("update", "chain set " + ModContent.keyOf(chain));
     }
 
@@ -857,7 +857,8 @@ public final class ModUpdate {
             Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
             if (i != null) {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                PendingIntent p = PendingIntent.getActivity(a, 4711, i, PendingIntent.FLAG_CANCEL_CURRENT);
+                PendingIntent p = PendingIntent.getActivity(a, 4711, i, PendingIntent.FLAG_CANCEL_CURRENT
+                    | (Build.VERSION.SDK_INT >= 23 ? 0x04000000 : 0)); // FLAG_IMMUTABLE
                 android.app.AlarmManager am = (android.app.AlarmManager) a.getSystemService(Context.ALARM_SERVICE);
                 am.set(android.app.AlarmManager.RTC, System.currentTimeMillis() + 4500, p);   // after the kill below: a launch into the dying process would vanish
             }
