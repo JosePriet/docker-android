@@ -49,22 +49,33 @@ final class ModOffer {
             long period = ModMarket.period(System.currentTimeMillis(),weekly);
             if (weekly) {
                 if (!ModMarket.WEEKLY || shop != StaticStation.getInappStation()) return null;
-                // Stable order, independent of inventory iteration order, filtering and sorting.
-                TreeMap<String,SpaceObjectType> gear = new TreeMap<String,SpaceObjectType>();
-                for (SpaceObjectType t : SpaceObjectType.ALL_INAPP) {
-                    if (!t.isInappMoney() || !t.isEquipable() || t.isConsommable()
-                        || t.getGearSpec() == null || t.getGearSpec() instanceof fr.testudo.spacecorsair.business.loot.stuff.playerShip.PlayerShipSpec)
-                        continue;
-                    if (ModMarket.quantity(t.getObjectPrice().getBuyPrice(),true) > 0) gear.put(t.name(),t);
-                }
-                if (gear.isEmpty()) return null;
-                int index = (int)(period % gear.size());
-                for (SpaceObjectType t : gear.values()) if (index-- == 0) return quote(shop,t,true,period);
-                return null;
+                SpaceObjectType pick = weeklyPick(shop.inventory,period);
+                return pick == null ? null : quote(shop,pick,true,period);
             }
             if (!ModMarket.DAILY || !ModWeapons.factionShop(shop)) return null;
             return quote(shop, SpaceObjectType.valueOf(ModMarket.sku(period)),false,period);
         } catch (Exception unavailable) { return null; }
+    }
+
+    static SpaceObjectType weeklyPick(Inventory stock, long period) {
+        // Prefer 4 and 5. If neither is stocked, rotate among equally close eligible prices.
+        TreeMap<String,SpaceObjectType> gear = new TreeMap<String,SpaceObjectType>();
+        int nearest = Integer.MAX_VALUE;
+        for (SpaceObjectType t : SpaceObjectType.ALL_INAPP) {
+            if (!t.isInappMoney() || !t.isEquipable() || t.isConsommable()
+                || t.getGearSpec() == null || t.getGearSpec() instanceof fr.testudo.spacecorsair.business.loot.stuff.playerShip.PlayerShipSpec)
+                continue;
+            int unit = t.getObjectPrice().getBuyPrice();
+            if (!ModMarket.matches(t.name(),true,true,period,unit,stock.getQuantityOf(t))) continue;
+            int distance = ModMarket.distance(unit);
+            if (distance > nearest) continue;
+            if (distance < nearest) { nearest = distance; gear.clear(); }
+            gear.put(t.name(),t);
+        }
+        if (gear.isEmpty()) return null;
+        int index = (int)(period % gear.size());
+        for (SpaceObjectType t : gear.values()) if (index-- == 0) return t;
+        return null;
     }
 
     static ModOffer quote(Station shop, SpaceObjectType t, boolean weekly, long period) {

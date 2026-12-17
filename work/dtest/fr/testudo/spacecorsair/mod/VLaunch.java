@@ -41,8 +41,39 @@ public final class VLaunch {
                 && bag.getCreditInApp() == (ok ? 1 : 20), "market settlement fault " + fault);
         }
     }
+    static void weeklyStock() {
+        Inventory full = new Inventory(10000);
+        for (SpaceObjectType t : SpaceObjectType.ALL_INAPP) full.forceAddObject(SpaceObject.ofInfinite(t));
+        java.util.Set<SpaceObjectType> picks = new java.util.HashSet<SpaceObjectType>();
+        for (int week = 0; week < SpaceObjectType.ALL_INAPP.size(); week++) {
+            SpaceObjectType t = ModOffer.weeklyPick(full,week);
+            check(t != null && t.isInappMoney() && t.isEquipable() && !t.isConsommable()
+                && ModMarket.distance(t.getObjectPrice().getBuyPrice()) == 0, "real weekly gear");
+            picks.add(t);
+        }
+        check(picks.size() == 8, "eight preferred items in stock game");
+        Inventory limited = new Inventory(10000);
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.infiniteMobileSeller,30));
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.extraBooster,4));
+        check(ModOffer.weeklyPick(limited,0) == null, "exclude unlocks and short lots");
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.fermiumLaserLevel15,20)); // 7
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.diamondShieldLevel15,10)); // 6
+        check(ModOffer.weeklyPick(limited,0) == SpaceObjectType.diamondShieldLevel15
+            && ModMarket.quantity(6,true) == 10 && ModMarket.due(6,true) == 57, "nearest stocked fallback");
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.alienBeamLaser,20)); // 3
+        check(ModOffer.weeklyPick(limited,0) == SpaceObjectType.alienBeamLaser
+            && ModOffer.weeklyPick(limited,1) == SpaceObjectType.diamondShieldLevel15
+            && ModOffer.weeklyPick(limited,2) == SpaceObjectType.alienBeamLaser, "stable tie rotation");
+        for (int unit = 1; unit <= 100; unit++) {
+            int n = ModMarket.quantity(unit,true);
+            check(n > 0 && n <= 20 && ModMarket.due(unit,true)*20 == n*unit*19, "exact weekly rate");
+            for (int smaller = 1; smaller < n; smaller++)
+                check(smaller*unit % 20 != 0, "smallest exact lot");
+        }
+    }
     public static void main(String[] args) {
         settlement();
+        weeklyStock();
         check(ModActivation.matches("x","x",false,false) && ModActivation.matches("","",false,false)
             && !ModActivation.matches("x","y",false,false) && !ModActivation.matches(null,"",false,false)
             && !ModActivation.matches("x","x",true,false) && !ModActivation.matches("x","x",false,true), "activation");
@@ -58,7 +89,7 @@ public final class VLaunch {
         check(ModMarket.due(30000,false) == 27000 && ModMarket.due(600000,false) == 540000
             && ModMarket.due(4,true) == 19 && ModMarket.due(5,true) == 19
             && !ModMarket.matches("gear",true,true,1,5,3) && !ModMarket.matches("gear",false,true,1,5,10)
-            && ModMarket.quantity(1,true) == 0, "integer currency");
+            && ModMarket.quantity(0,true) == 0 && ModMarket.quantity(Integer.MAX_VALUE,true) == 0, "integer currency");
         check(ModContent.safeName(ModCovers.INDEX) && !ModCovers.slot(ModCovers.INDEX)
             && ModCovers.slot("covers/mantis_angle3.webp") && !ModCovers.slot("covers/foo/a.webp"), "cover slots");
         check(!ModCovers.allowed(false,false,false,5,"2d","owned")

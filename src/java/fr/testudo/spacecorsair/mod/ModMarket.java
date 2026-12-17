@@ -20,9 +20,15 @@ final class ModMarket {
     static int quantity(int unit, boolean weekly) {
         if (unit <= 0) return 0;
         if (!weekly) return 1;
-        // Integer wallet. Restrict to stackable gear at 4 or 5 so a lot costs exactly 20.
-        return unit == 4 ? 5 : unit == 5 ? 4 : 0;
+        // Smallest lot divisible by 20, so the 5% discount is exact in whole credits.
+        // The stock UI and debit methods both take signed int totals.
+        int a = 20, b = unit;
+        while (b != 0) { int r = a % b; a = b; b = r; }
+        int lot = 20 / a;
+        return unit <= Integer.MAX_VALUE / lot ? lot : 0;
     }
+
+    static int distance(int unit) { return unit < 4 ? 4 - unit : Math.max(0,unit - 5); }
     static int due(int unit, boolean weekly) {
         long base = (long)unit * quantity(unit,weekly);
         return (int)(base - base * (weekly ? 5 : 10) / 100);
