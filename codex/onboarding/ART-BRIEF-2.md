@@ -87,3 +87,14 @@ Order: 1, 4, 2, 3, then the rest. After 1 and 4, stop and report the commit SHA 
 - The enemy ships are invented. Use only the real Spartan designs on codex/onboarding/ref-spartan-roster.png
   (spartan_frigate_1, bastion, hornet, mantis, verdant, secret_spartan, spartan_capital_1; S5 art where it exists), each
   carrying hw_turret_cap_spartan.webp. Keep them recognisable at their size.
+
+## Owner review of v2 (2026-12-17 19:00 UTC): turrets are oversized
+
+Owner: "the turrets are way oversized when compared to their in-game counterparts". This applies to EVERY cover.
+- In game a turret sits INSIDE its socket ring on the hull: diameter about 9% of the hull's length, never larger than
+  the socket. Scale references (sprites with turrets at true in-game size): codex/onboarding/ref-scale-bloodforge.png,
+  codex/onboarding/ref-scale-monolith-s5-lance.png. Match these proportions in perspective.
+- **cover_monolith_v3**: keep v2 exactly (Lance stream on the Kre'tari battleship), but shrink the Lance turret to fit
+  inside the front socket ring as in the scale reference. The molten stream stays big and dramatic; the gun does not.
+- **cover_bloodforge_v3**: owner preferred v1. Start from v1 (its composition and its enemy ships), keep the closer
+  Reaver turret design from v2, and shrink all 8 turrets to in-game size inside their socket rings.
