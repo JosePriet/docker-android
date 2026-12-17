@@ -21,3 +21,8 @@ All 11 screens are KEEP, with these owner changes (verbatim intent):
 Packs: owner wants packs applied immediately after download, no restart, like Iron Saga. Try the "launcher before game init" route from DESIGN.md note 4; if any reader already cached pack content, do an automatic restart hidden behind the preload screen (no prompt).
 
 Order: 8 (warning text + prelude hook + map flag), 3, 1, 2/5 (type, lore table, faction colours, S5+turrets, 6 s), 10, 6/7 (index + fallbacks), 11, packs-immediate. Push after each. Reply with hashes + what still needs art.
+
+## Owner answer 2026-12-17 05:50 UTC: market (replaces item 11)
+- Faction-goods shops: one shared DAILY discounted item belonging to one faction (the same pick across shops selling that faction's goods). Never at regular base-game shops.
+- ALIEN CREDIT shop (the stock shop paid in alien credits): one item at a slight discount, rotating WEEKLY.
+- Both on by default (owner asked for them). Discount sizes: faction daily 10%, alien weekly 5% unless you find a reason in the economy sim to pick otherwise; say what you chose.
