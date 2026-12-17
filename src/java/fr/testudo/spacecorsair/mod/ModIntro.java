@@ -28,21 +28,22 @@ public final class ModIntro {
         }
     }
 
-    public static boolean isActive() { return ModPrologue.waiting(); }
+    public static boolean isActive() { return ModEntry.hold || ModPrologue.waiting(); }
 
     /** GameThread.run: the top of the frame (prologue level swap); v59 item 8: hit-stop / slow motion scale the time step
      *  (single player only, ModVfx.warp). */
     public static long dt(long elapsed) {
+        if (ModEntry.hold) return 0;
         ModPrologue.preFrame();
-        if (ModPrologue.waiting()) return 0L;
+        if (ModPrologue.visible()) return 0L;
         ModLan.preFrame();   // audit E8: guest back to its own missions
         return ModVfx.warp(elapsed);
     }
 
-    public static boolean touch(MotionEvent e) { return ModPrologue.waiting(); }
+    public static boolean touch(MotionEvent e) { return ModEntry.hold || ModPrologue.visible(); }
 
     public static boolean holdDialog(GameThread gt, int image, int charName, int text, int delay, boolean force, String post) {
-        return ModPrologue.waiting() || ModPrologue.active;
+        return ModPrologue.waiting() || ModPrologue.active || ModEntry.defer(gt, image, charName, text, delay, force, post);
     }
 
     /** GameRenderer.drawHud, last: the prologue HUD. */

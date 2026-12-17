@@ -346,6 +346,7 @@ public final class ModUpdate {
      */
     public static void onActivity(final Activity a) {
         try {
+            if (a instanceof fr.testudo.spacecorsair.activity.Main && ModEntry.attach(a)) return;
             if (autoDone || a == null) return;
             autoDone = true;
             app = a.getApplicationContext();

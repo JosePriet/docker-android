@@ -48,8 +48,10 @@ public final class VPrologue {
         check(ModPrologue.refill(.01f, 0) == .01f, "paused");
         check(!ModIntro.holdDialog(null, 0, 0, 0, 0, false, null), "Genesis normally free");
         ModPrologue.replay();
-        check(ModIntro.holdDialog(null, 0, 0, 0, 0, false, null) && ModIntro.touch(null)
-            && ModIntro.dt(50) == 0 && !ModPrologue.blockSave(), "waiting gate before the save swap");
+        check(ModIntro.holdDialog(null, 0, 0, 0, 0, false, null) && !ModIntro.touch(null)
+            && !ModPrologue.blockSave(), "menu remains usable until briefing is visible");
+        check(!ModPrologue.expired(2999, false) && ModPrologue.expired(3000, false)
+            && !ModPrologue.expired(5999, true) && ModPrologue.expired(6000, true), "retry and fallback");
         System.out.println("VPROLOGUE VALUES-OK");
     }
 }

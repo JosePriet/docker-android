@@ -362,6 +362,7 @@ public final class ModContent {
                 if (e.isDirectory()) { if (!safeDir(n)) return "bad folder " + n; continue; }
                 if (!safeName(n)) return "file not allowed: " + n;
                 long sz = e.getSize();
+                if (n.startsWith("video/") && sz > 9000000L) return "movie too large";
                 if (sz < 0) return "unknown size: " + n;
                 total += sz;
                 if (total > MAX_UNPACKED) return "pack too large";
@@ -403,6 +404,7 @@ public final class ModContent {
     static boolean safeName(String n) {
         if (n == null || n.length() > 200 || n.startsWith("/") || n.indexOf('\\') >= 0 || n.contains("..") || n.indexOf(':') >= 0) return false;
         if (n.equals("pack.txt")) return true;
+        if (n.equals(ModBriefing.PRE) || n.equals(ModBriefing.LOSS)) return true;
         if (!allowedFolder(n)) return false;
         String l = n.toLowerCase(java.util.Locale.US);
         for (String x : EXTS) if (l.endsWith(x)) return true;
@@ -410,6 +412,7 @@ public final class ModContent {
     }
 
     private static boolean safeDir(String n) {
+        if ("video/".equals(n)) return true;
         if (n.contains("..") || n.startsWith("/") || n.indexOf('\\') >= 0) return false;
         for (String f : FOLDERS) if (n.equals(f) || f.startsWith(n)) return true;
         return allowedFolder(n);

@@ -55,7 +55,7 @@ public final class ModPrologue {
     static final float DEATH_HULL = 0.10f;       // of max hull: the Corsair is finished, the end beat takes over (owner 2026-11-14: keep 10%)
     static final float HULL_FLOOR = 0.04f;       // held above zero every frame: only the end beat may finish the ship
     static final int BRIEF_MS = 7000;            // bounty brief on screen from the first frame
-    static final int END_MS = 6000;              // destruction beat + salvage caption before the restart
+    static final int END_MS = 450; // match cut to recovery on the restored process
     static final int WARN_MS = 20000;            // the clock turns red
     static final int FLASH_MS = 4500;            // how long an on-screen line stays up
     static final String DONE = "v46_prologue_done";
@@ -63,9 +63,9 @@ public final class ModPrologue {
 
     private static final String WAITING = "v95_prologue_waiting";
     private static volatile boolean pending, accepted;
-    private static boolean started, armed;
-    private static long nextCardCheck;
-    private static java.lang.ref.WeakReference<android.app.Activity> cardOwner;
+    private static boolean started, armed, replaying;
+    private static volatile ModBriefing cardOwner;
+    private static int watch;
     /** True from the first frame of the prologue until the process restarts: saves are blocked and jumps refused. */
     public static volatile boolean active;
     private static boolean ending, finished;
@@ -90,61 +90,94 @@ public final class ModPrologue {
         SharedPreferences p = ModQol.prefs();
         if (p != null) p.edit().putBoolean(WAITING, true).commit();
         pending = true;
+        watchBegin();
         ModDev.ev("prologue", "pending (first start)");
     }
 
     /** Hidden test-mode screen: REPLAY PROLOGUE. */
     public static void replay() {
+        replaying = true;
         ending = false;
         finished = false;
         started = false;
         accepted = false;
         pending = true;
+        watchBegin();
         ModDev.ev("prologue", "pending (replay)");
     }
 
     static void resumePending(Context c) {
         SharedPreferences p = c.getSharedPreferences("modqol", Context.MODE_PRIVATE);
         if (p.getBoolean(WAITING, false) && !p.getBoolean(DONE, false)
-                && !ModDev.testFlag("corsair_noprologue")) pending = true;
+                && !ModDev.testFlag("corsair_noprologue")) {
+            pending = true;
+            watchBegin();
+        }
     }
 
     static boolean waiting() { return pending; }
 
-    // UI thread only. A slow manifest may finish after the warning or the fight starts.
-    static boolean ownsScreen() {
-        return active || (pending && (accepted || (cardOwner != null && cardOwner.get() != null)));
+    static boolean visible() { return cardOwner != null; }
+
+    static boolean ownsScreen() { return active || (pending && (accepted || visible())); }
+
+    static void dismissed(ModBriefing b) {
+        if (cardOwner == b) cardOwner = null;
     }
 
-    private static void requestBegin() {
-        long now = SystemClock.uptimeMillis();
-        if (now < nextCardCheck) return;
-        nextCardCheck = now + 250;
-        final android.app.Activity a = ObjectRegistry.INSTANCE.mainActivity;
-        if (a == null) return;
-        a.runOnUiThread(new Runnable() {
-            public void run() {
-                if (!pending || accepted || a != ObjectRegistry.INSTANCE.mainActivity || a.isFinishing()
-                        || !a.hasWindowFocus() || ModUpdate.waitForUpdate()
-                        || (cardOwner != null && cardOwner.get() == a)) return;
-                if (ModDev.noDialog(null)) { accepted = true; return; }
-                try {
-                    boolean es = ModLang.spanish();
-                    android.app.AlertDialog card = new android.app.AlertDialog.Builder(a, android.app.AlertDialog.THEME_HOLO_DARK)
-                        .setTitle(es ? "Prólogo  /  Señal de auxilio" : "Prologue  /  Distress signal")
-                        .setMessage(es ? "La recompensa era una trampa. La Bloodforge bloquea la salida.\n\nMantén la distancia y esquiva la embestida. Resiste dos minutos."
-                            : "The bounty was a trap. The Bloodforge blocks your escape.\n\nKeep your distance and dodge the ram. Hold out for two minutes.")
-                        .setCancelable(false)
-                        .setPositiveButton(es ? "Comenzar" : "Begin", new android.content.DialogInterface.OnClickListener() {
-                            public void onClick(android.content.DialogInterface d, int which) {
-                                if (a == ObjectRegistry.INSTANCE.mainActivity && !a.isFinishing()) accepted = true;
+    static boolean expired(long elapsed, boolean retried) {
+        return elapsed >= (retried ? 6000 : 3000);
+    }
+
+    // Independent of physics, game.started and a focused window. Don't consume flight
+    // touches while there's no card. The updater owns its own wait, outside this timer.
+    static void watchBegin() {
+        if (!pending || accepted) return;
+        final int ticket = ++watch;
+        try {
+            final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+            ui.post(new Runnable() {
+                long since;
+                boolean retried;
+                public void run() {
+                    if (ticket != watch || !pending || accepted) return;
+                    long now = SystemClock.uptimeMillis();
+                    final android.app.Activity a = ObjectRegistry.INSTANCE.mainActivity;
+                    ModBriefing old = cardOwner;
+                    if (old != null && (old.a != a || old.gone() || !old.isShowing())) {
+                        dismissed(old);
+                        try { old.leave(); } catch (RuntimeException gone) { /* detached */ }
+                    }
+                    if (visible() || ModEntry.hold || ModUpdate.waitForUpdate()) {
+                        since = 0; retried = false;
+                    } else {
+                        if (since == 0) since = now;
+                        if (ModDev.noDialog(null) || (retried && expired(now - since, true))) {
+                            accepted = true;
+                            return;
+                        }
+                        boolean retry = !retried && expired(now - since, false);
+                        if (retry) retried = true;
+                        if (a != null && !a.isFinishing() && (retry || a.hasWindowFocus())) {
+                            ModBriefing b = null;
+                            try {
+                                b = new ModBriefing(a, 0, new Runnable() {
+                                    public void run() {
+                                        if (ticket == watch && a == ObjectRegistry.INSTANCE.mainActivity && !a.isFinishing())
+                                            accepted = true;
+                                    }
+                                });
+                                b.begin();
+                                cardOwner = b;
+                            } catch (RuntimeException e) {
+                                if (b != null) try { b.leave(); } catch (RuntimeException gone) { /* retry */ }
                             }
-                        }).show();
-                    cardOwner = new java.lang.ref.WeakReference<android.app.Activity>(a);
-                    card.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setTextColor(ModRefitScreen.GOLD);
-                } catch (android.view.WindowManager.BadTokenException gone) { /* retry with the next foreground window */ }
-            }
-        });
+                        }
+                    }
+                    ui.postDelayed(this, 250);
+                }
+            });
+        } catch (RuntimeException unavailable) { accepted = true; }
     }
 
     /** True while the prologue owns the game: StorageManager saves are dropped (hooks46). */
@@ -224,7 +257,8 @@ public final class ModPrologue {
         if (finished) return;
         if (pending && !started) {
             if (ps == null || ps.removed || ObjectRegistry.INSTANCE.game == null || !ObjectRegistry.INSTANCE.game.started) return;
-            if (!accepted) { requestBegin(); return; }
+            if (ModEntry.hold) return;
+            if (!accepted) return;
             armed = true;      // the swap itself runs from preFrame(), outside the physics loop
             return;
         }
@@ -428,6 +462,7 @@ public final class ModPrologue {
             java.io.File d = backupDir(c);
             if (!new java.io.File(d, "complete").exists()) { ModDev.ev("prologue", "no backup to restore"); return; }
             ModTestMode.load(c, d);
+            if (ending) ModEntry.markRecovery(c, replaying ? 3 : lastStand ? 2 : 1);
             ModDev.ev("prologue", "pristine save restored");
         } catch (Throwable t) {
             ModDev.ev("prologue", "restore failed " + t);
