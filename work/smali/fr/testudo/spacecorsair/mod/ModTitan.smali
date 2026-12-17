@@ -847,10 +847,10 @@
 .end method
 
 .method public static attachUi(Landroid/app/Activity;)V
-    .registers 7
+    .registers 8
 
     .prologue
-    const/high16 v4, 0x41600000    # 14.0f
+    const/high16 v3, 0x41600000    # 14.0f
 
     const/high16 v5, 0x40c00000    # 6.0f
 
@@ -872,7 +872,7 @@
 
     if-nez v0, :cond_15
 
-    .line 1158
+    .line 1185
     :cond_14
     :goto_14
     return-void
@@ -913,140 +913,249 @@
 
     move-result-object v0
 
-    iget v0, v0, Landroid/util/DisplayMetrics;->density:F
+    iget v4, v0, Landroid/util/DisplayMetrics;->density:F
 
     .line 1099
-    new-instance v1, Landroid/widget/Button;
+    new-instance v2, Landroid/widget/Button;
 
-    invoke-direct {v1, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+    invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 1100
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setAllCaps(Z)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
     .line 1101
-    const/4 v2, 0x2
+    const/4 v0, 0x2
 
-    const/high16 v3, 0x41500000    # 13.0f
+    const/high16 v1, 0x41500000    # 13.0f
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/Button;->setTextSize(IF)V
+    invoke-virtual {v2, v0, v1}, Landroid/widget/Button;->setTextSize(IF)V
 
     .line 1102
-    const/4 v2, -0x1
+    const/4 v0, -0x1
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setTextColor(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setTextColor(I)V
 
     .line 1103
-    mul-float v2, v4, v0
+    mul-float v0, v3, v4
 
-    float-to-int v2, v2
+    float-to-int v0, v0
 
-    mul-float v3, v5, v0
+    mul-float v1, v5, v4
+
+    float-to-int v1, v1
+
+    mul-float/2addr v3, v4
 
     float-to-int v3, v3
 
-    mul-float/2addr v4, v0
-
-    float-to-int v4, v4
-
-    mul-float/2addr v5, v0
+    mul-float/2addr v5, v4
 
     float-to-int v5, v5
 
-    invoke-virtual {v1, v2, v3, v4, v5}, Landroid/widget/Button;->setPadding(IIII)V
+    invoke-virtual {v2, v0, v1, v3, v5}, Landroid/widget/Button;->setPadding(IIII)V
 
     .line 1104
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setMinWidth(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinWidth(I)V
 
     .line 1105
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setMinimumWidth(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinimumWidth(I)V
 
     .line 1106
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setMinHeight(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinHeight(I)V
 
     .line 1107
-    const/4 v2, 0x0
+    const/4 v0, 0x0
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setMinimumHeight(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinimumHeight(I)V
 
     .line 1108
-    const/16 v2, 0x8
+    const/16 v0, 0x8
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setVisibility(I)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setVisibility(I)V
 
     .line 1109
-    new-instance v2, Lfr/testudo/spacecorsair/mod/ModTitan$1;
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModTitan$1;
 
-    invoke-direct {v2}, Lfr/testudo/spacecorsair/mod/ModTitan$1;-><init>()V
+    invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModTitan$1;-><init>()V
 
-    invoke-virtual {v1, v2}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v2, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 1112
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v1, -0x2
 
     const/4 v3, -0x2
 
-    const/4 v4, -0x2
-
     const/16 v5, 0x51
 
-    invoke-direct {v2, v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+    invoke-direct {v0, v1, v3, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
     .line 1114
-    const/high16 v3, 0x42800000    # 64.0f
+    const/high16 v1, 0x42800000    # 64.0f
 
-    mul-float/2addr v3, v0
+    mul-float/2addr v1, v4
 
-    float-to-int v3, v3
+    float-to-int v1, v1
 
-    iput v3, v2, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
     .line 1115
-    invoke-virtual {p0, v1, v2}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 1116
-    new-instance v2, Ljava/lang/ref/WeakReference;
-
-    invoke-direct {v2, v1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    sput-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->btn:Ljava/lang/ref/WeakReference;
+    invoke-virtual {p0, v2, v0}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 1117
-    new-instance v2, Ljava/lang/ref/WeakReference;
+    new-instance v3, Landroid/widget/Button;
 
-    invoke-direct {v2, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    sput-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->uiAct:Ljava/lang/ref/WeakReference;
+    invoke-direct {v3, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 1118
-    new-instance v2, Landroid/os/Handler;
+    const/4 v0, 0x0
+
+    invoke-virtual {v3, v0}, Landroid/widget/Button;->setAllCaps(Z)V
+
+    .line 1119
+    const/4 v0, 0x2
+
+    const/high16 v1, 0x41500000    # 13.0f
+
+    invoke-virtual {v3, v0, v1}, Landroid/widget/Button;->setTextSize(IF)V
+
+    .line 1120
+    const/4 v0, -0x1
+
+    invoke-virtual {v3, v0}, Landroid/widget/Button;->setTextColor(I)V
+
+    .line 1121
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v3, v0, v1, v5, v6}, Landroid/widget/Button;->setPadding(IIII)V
+
+    .line 1122
+    new-instance v0, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 1123
+    const/high16 v1, 0x41000000    # 8.0f
+
+    mul-float/2addr v1, v4
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 1124
+    const v1, -0x2fefcfd8
+
+    invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 1125
+    const/high16 v1, 0x40000000    # 2.0f
+
+    mul-float/2addr v1, v4
+
+    float-to-int v1, v1
+
+    const v5, -0x961760
+
+    invoke-virtual {v0, v1, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
+
+    .line 1126
+    invoke-virtual {v3, v0}, Landroid/widget/Button;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 1127
+    const/16 v0, 0x8
+
+    invoke-virtual {v3, v0}, Landroid/widget/Button;->setVisibility(I)V
+
+    .line 1128
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModTitan$2;
+
+    invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModTitan$2;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {v3, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 1134
+    new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/high16 v1, 0x42c00000    # 96.0f
+
+    mul-float/2addr v1, v4
+
+    float-to-int v1, v1
+
+    const/high16 v5, 0x42400000    # 48.0f
+
+    mul-float/2addr v5, v4
+
+    float-to-int v5, v5
+
+    const/16 v6, 0x51
+
+    invoke-direct {v0, v1, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 1136
+    const/high16 v1, 0x41200000    # 10.0f
+
+    mul-float/2addr v1, v4
+
+    float-to-int v1, v1
+
+    iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    .line 1137
+    invoke-virtual {p0, v3, v0}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 1138
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->btn:Ljava/lang/ref/WeakReference;
+
+    .line 1139
+    new-instance v0, Ljava/lang/ref/WeakReference;
+
+    invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->uiAct:Ljava/lang/ref/WeakReference;
+
+    .line 1140
+    new-instance v5, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
-    move-result-object v3
+    move-result-object v0
 
-    invoke-direct {v2, v3}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    invoke-direct {v5, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 1119
-    new-instance v3, Lfr/testudo/spacecorsair/mod/ModTitan$2;
+    .line 1141
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModTitan$3;
 
-    invoke-direct {v3, p0, v1, v0, v2}, Lfr/testudo/spacecorsair/mod/ModTitan$2;-><init>(Landroid/app/Activity;Landroid/widget/Button;FLandroid/os/Handler;)V
+    move-object v1, p0
 
-    invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_a5
-    .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_a5} :catch_a7
+    invoke-direct/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModTitan$3;-><init>(Landroid/app/Activity;Landroid/widget/Button;Landroid/widget/Button;FLandroid/os/Handler;)V
+
+    invoke-virtual {v5, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    :try_end_103
+    .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_103} :catch_105
 
     goto/16 :goto_14
 
-    .line 1155
-    :catch_a7
+    .line 1182
+    :catch_105
     move-exception v0
 
     goto/16 :goto_14
@@ -1163,7 +1272,7 @@
     .registers 6
 
     .prologue
-    .line 1199
+    .line 1226
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTitan;->loc()Ljava/util/Locale;
 
     move-result-object v0
@@ -1174,12 +1283,12 @@
 
     check-cast v0, Ljava/text/DecimalFormat;
 
-    .line 1200
+    .line 1227
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/text/DecimalFormat;->setGroupingUsed(Z)V
 
-    .line 1201
+    .line 1228
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
     move-result v1
@@ -1196,7 +1305,7 @@
 
     invoke-virtual {v0, v1}, Ljava/text/DecimalFormat;->setDecimalFormatSymbols(Ljava/text/DecimalFormatSymbols;)V
 
-    .line 1202
+    .line 1229
     :cond_20
     invoke-virtual {v0, p0, p1}, Ljava/text/DecimalFormat;->format(J)Ljava/lang/String;
 
@@ -3469,7 +3578,7 @@
     .registers 6
 
     .prologue
-    .line 1195
+    .line 1222
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
     move-result v0
@@ -7231,7 +7340,7 @@
     .registers 5
 
     .prologue
-    .line 1210
+    .line 1237
     const/4 v0, 0x0
 
     :goto_1
@@ -7273,7 +7382,7 @@
 
     goto :goto_1
 
-    .line 1211
+    .line 1238
     :cond_26
     return-object p0
 .end method
@@ -8464,7 +8573,7 @@
 
     const/4 v1, 0x0
 
-    .line 1163
+    .line 1190
     :try_start_2
     invoke-static {}, Lfr/testudo/spacecorsair/utils/SplashscreenDisplayer;->isDisplaying()Z
 
@@ -8472,23 +8581,23 @@
 
     if-eqz v2, :cond_9
 
-    .line 1168
+    .line 1195
     :cond_8
     :goto_8
     return v1
 
-    .line 1164
+    .line 1191
     :cond_9
     sget-boolean v2, Lfr/testudo/spacecorsair/utils/MenuDisplayer;->isMenuDisplaying:Z
 
     if-nez v2, :cond_8
 
-    .line 1165
+    .line 1192
     sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
 
-    .line 1166
+    .line 1193
     if-eqz v2, :cond_1f
 
     iget-boolean v3, v2, Lfr/testudo/spacecorsair/game/Game;->started:Z
@@ -8513,13 +8622,13 @@
 
     goto :goto_1d
 
-    .line 1167
+    .line 1194
     :catch_21
     move-exception v1
 
     move v1, v0
 
-    .line 1168
+    .line 1195
     goto :goto_8
 .end method
 
@@ -8936,14 +9045,14 @@
 
     const/4 v8, 0x1
 
-    .line 1176
+    .line 1203
     const-string v0, "<b>Titan</b>: +{0}% laser damage, +{1}% shield capacity, heavy turrets ({2}x damage per shot), {3} siege-missile tubes ({4}x damage, {5}% wider blast, slower reload)."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1177
+    .line 1204
     const/4 v0, 0x6
 
     new-array v3, v0, [Ljava/lang/String;
@@ -8996,7 +9105,7 @@
 
     aput-object v0, v3, v10
 
-    .line 1178
+    .line 1205
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
     if-nez v0, :cond_15a
@@ -9032,19 +9141,19 @@
 
     aput-object v4, v3, v0
 
-    .line 1177
+    .line 1204
     invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->fill(Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1179
+    .line 1206
     const-string v2, "<b>Doomsday Lance</b> (DOOMSDAY button): immobilizes the titan and disables its weapons for a {0} s charge, then fires a {1} s lance ({2} range, {3}% of hull width) that destroys everything in its path, taking up to {4}% of a titan\'s hull and {5}% of a capital\'s, flagship\'s or mission boss\'s hull per shot (ignores resistances); any other ship, asteroid, mine or wreck it touches is destroyed. While firing, turn speed is limited to {6} deg/s; afterward, movement resumes, but weapons stay offline for {7} s while the titan vents. Cooldown: {8} s."
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1180
+    .line 1207
     const/16 v3, 0x9
 
     new-array v3, v3, [Ljava/lang/String;
@@ -9095,7 +9204,7 @@
 
     const/high16 v4, 0x41200000    # 10.0f
 
-    .line 1181
+    .line 1208
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
     move-result v4
@@ -9124,7 +9233,7 @@
 
     const/high16 v5, 0x40a00000    # 5.0f
 
-    .line 1182
+    .line 1209
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dec(F)Ljava/lang/String;
 
     move-result-object v5
@@ -9155,19 +9264,19 @@
 
     aput-object v5, v3, v4
 
-    .line 1180
+    .line 1207
     invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->fill(Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1183
+    .line 1210
     const-string v3, "<b>Anchor Stance</b> (passive): after {0} s at a complete stop, the titan anchors and raises a hex shield wall across its bow, blocking enemy shots and protecting ships behind it. The wall has a separate shield ({1}% of the equipped shield\'s capacity, takes {2}% less damage) that recharges in {3} s only while the wall is down; hold the stick for {4} s to lift the anchor, and the wall folds {5} s later."
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 1184
+    .line 1211
     const/4 v4, 0x6
 
     new-array v4, v4, [Ljava/lang/String;
@@ -9206,7 +9315,7 @@
 
     const-wide/16 v6, 0x19
 
-    .line 1185
+    .line 1212
     invoke-static {v6, v7}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object v5
@@ -9231,12 +9340,12 @@
 
     aput-object v5, v4, v1
 
-    .line 1184
+    .line 1211
     invoke-static {v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitan;->fill(Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1186
+    .line 1213
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -9301,7 +9410,7 @@
 
     return-object v0
 
-    .line 1178
+    .line 1205
     :cond_15a
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
@@ -9314,7 +9423,7 @@
     .registers 3
 
     .prologue
-    .line 1191
+    .line 1218
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
     move-result v0
@@ -10249,7 +10358,7 @@
     .prologue
     const-wide/16 v4, 0x3e8
 
-    .line 1206
+    .line 1233
     rem-long v0, p0, v4
 
     const-wide/16 v2, 0x0

@@ -1821,6 +1821,11 @@ public final class ModLan {
     static volatile long clamped;
     private static ModLanCheck.Decl declSent;
 
+    /** Include a guest X-0 change in the next frame's reliable gear declaration. */
+    static void formChanged() {
+        if (role == GUEST) declAt = 0;
+    }
+
     /** Guest: tells the host what it flies, when it changes and every 20 s (the host derives its ceilings from it). */
     private static void declare(long now) {
         try {

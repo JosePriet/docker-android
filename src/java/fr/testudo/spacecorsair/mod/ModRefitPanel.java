@@ -71,7 +71,7 @@ public final class ModRefitPanel {
         int cur = ModX0.form();
         String[] items = new String[ModX0.FORMS];
         for (int f = 1; f <= ModX0.FORMS; f++) items[f - 1] = (f == cur ? "\u25B6 " : "") + ModX0.label(f) + "  \u00b7  " + ModX0.profileText(f);
-        new AlertDialog.Builder(a).setTitle(ModLang.tr("FORMS: switch freely, docked, no cost"))
+        new AlertDialog.Builder(a).setTitle(ModLang.tr("FORMS: switch for free anywhere"))
             .setItems(items, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     ModX0.choose(t, w + 1, new ModGameQueue.Reply(a) {

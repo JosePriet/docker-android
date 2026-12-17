@@ -298,6 +298,12 @@ public class ModQol {
         try {
             if (e == null || xp <= 0 || e.xp <= 0) return;
             if (ModPolice.isPolice(e)) { addCredits(ModPolice.CREDITS_PER_SHIP, e); return; }   // v42 owner: flat 1,000 cr, nothing else
+            PlayerInfo pi = ObjectRegistry.INSTANCE.game.playerInfo;
+            int extra = ModV34.catchUpXp(pi.level, pi.curXp, e.getLevel(), xp);
+            if (extra > 0) {
+                try { pi.addXp(extra); }
+                catch (Throwable t) { ModFault.log("ModQol.catchUpXp", t); extra = 0; }
+            }
             float c = ModV34.bounty(e.getLevel());
             c *= Math.min(1.45f, xp / (float) e.xp);
             if (ModBoss.isBoss(e) || e.xp >= 500) c *= 8f;
@@ -309,7 +315,8 @@ public class ModQol {
             ModV35.partsFromKill(e);
             Element at = fr.testudo.spacecorsair.engine.GameThread.isElementVisible(e) ? e : ObjectRegistry.INSTANCE.playerShip;
             ObjectRegistry.INSTANCE.game.currentLevel.toAddDrawOnly.add(
-                fr.testudo.spacecorsair.business.factory.GamePools.newGoldMessage().init("+" + credits + " c", at));
+                fr.testudo.spacecorsair.business.factory.GamePools.newGoldMessage().init("+" + credits + " c"
+                    + (extra > 0 ? "  +" + extra + " xp" : ""), at));
         } catch (Throwable t) {
             // never break a kill
         }

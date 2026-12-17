@@ -1,6 +1,7 @@
 package fr.testudo.spacecorsair.mod;
 
 import fr.testudo.spacecorsair.engine.Vector2;
+import fr.testudo.spacecorsair.business.player.PlayerShip;
 
 /**
  * v91 X-0 forms JVM checks (owner 2026-12-16): form to refit-level map, per-form stat profiles (Astra's table), turret pads
@@ -12,6 +13,42 @@ public class VX0 {
     static boolean near(float a, float b) { return Math.abs(a - b) < 1e-3f; }
 
     public static void main(String[] a) throws Exception {
+        java.lang.reflect.Field u = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        u.setAccessible(true);
+        PlayerShip ps = (PlayerShip) ((sun.misc.Unsafe) u.get(null)).allocateInstance(PlayerShip.class);
+        ps.life = 10;
+        java.lang.reflect.Field state = ModTitan.class.getDeclaredField("state");
+        state.setAccessible(true);
+        int saved = state.getInt(null);
+        boolean prologue = ModPrologue.active;
+        try {
+            ModPrologue.active = false;
+            state.setInt(null, ModTitan.READY);
+            is("in flight", !ps.isDocked && ModX0.switchBlock(ps) == null);
+            state.setInt(null, ModTitan.CHARGE);
+            is("charging blocks", ModX0.switchBlock(ps) != null);
+            state.setInt(null, ModTitan.FIRE);
+            is("firing blocks", ModX0.switchBlock(ps) != null);
+            state.setInt(null, ModTitan.COOL);
+            is("in flight during cooldown", ModX0.switchBlock(ps) == null);
+            ModPrologue.active = true;
+            is("prologue blocks", ModX0.switchBlock(ps) != null);
+            ModPrologue.active = false;
+            ps.isDocked = true;
+            is("docked", ModX0.switchBlock(ps) == null);
+        } finally {
+            state.setInt(null, saved);
+            ModPrologue.active = prologue;
+        }
+        ModShips.Hull dev = ModShips.HULLS[39];
+        int[] counts = {0, 6, 6, 6, 7, 8};
+        for (int f : new int[]{5, 2, 4, 3, 1}) {
+            ModV38.setStage(dev, ModX0.stageOf(f));
+            is("resync form " + f, dev.spec.canonCount == counts[f] && dev.spec.canonPos.length == counts[f]
+                && dev.spec.laserCount == counts[f] && !ModV38.setStage(dev, ModX0.stageOf(f)));
+        }
+        if (bad == 0) System.out.println("VX0 FLIGHT-OK");
+
         is("form I = refit 0, stage 0", ModX0.levelOf(1) == 0 && ModX0.stageOf(1) == 0);
         is("form II = stage 2", ModX0.stageOf(2) == 2);
         is("form III = stage 3", ModX0.stageOf(3) == 3);

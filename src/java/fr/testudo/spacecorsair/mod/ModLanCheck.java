@@ -219,6 +219,8 @@ final class ModLanCheck {
                 cannons = Math.max(1, Math.max(ps.canonCount, ps.laserCount));
                 try {
                     ModShips.Hull h = ModShips.hullFor(ps);
+                    // The host's own X-0 may be in a different form. Never change its shared spec.
+                    if (ModX0.isDev(h)) cannons = ModV38.turretPlan(h)[ModV35.stage(d.refit)];
                     if (h != null) { hullDmg = Math.max(1f, h.dmg); hullShield = Math.max(1f, h.shieldCap); doomsday = h.doomsday; hullRate = 1f / Math.max(0.5f, Math.min(1f, h.reload)); misRate = 1f / Math.max(0.25f, Math.min(1f, h.missileReload)); }
                 } catch (Throwable t) { ModFault.log("ModLanCheck.limits", t); /* a stock hull */ }
             }
