@@ -88,3 +88,5 @@ Findings 1–3 and 6. The activation reply belongs to the installed update acros
 VLaunch drains a real queued job, delays the UI callback across recreation and checks one save, ten unfocused checks, one restart, retry, timeout and held launch. Save and profile flush stay on the game or station-pause thread. Focus handling and the foreground restart stay on the UI thread.
 
 Finding 4. A failed purchase now compares the final cargo, shop stock and selected wallet with the original values. The rate-limited market.rollback.incomplete diagnostic records silent mismatches. If verification throws, market.rollback.unreadable records it. VLaunch simulates cargo insertion followed by an exception and a silent removal failure. The shop stays depleted while the gear remains in cargo, and the diagnostic fires without logging inventory details.
+
+Finding 5. Every StationActivity, including generated subclasses, receives a scroll wrapper at toolbar construction. The wrapper stays attached across BUY, SELL and STORE even if stock or eligibility changes. Its creation no longer depends on finding an offer button. Non-station toolbars retain their original parent.

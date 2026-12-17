@@ -173,6 +173,7 @@ public class ModUi {
                 FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, gravity);
                 lp.setMargins(pad, pad, pad, pad);
                 final boolean shipsScreen = activity.getClass().getName().contains("ShipsActivity");
+                final boolean station = activity instanceof fr.testudo.spacecorsair.activity.StationActivity;
                 LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 bl.setMargins(pad / 2, 0, pad / 2, 0);
                 // v25: the ship tree is the ships screen's entry view (ModShipTree); pages return to it with "TREE" or BACK
@@ -205,7 +206,7 @@ public class ModUi {
                     junk.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sellJunk(activity); } });
                     bar.addView(junk, bl);
                 }
-                if (activity.getClass().getName().contains("StationActivity")) {
+                if (station) {
                     Button offer = button(activity, "marketOffer");
                     offer.setVisibility(View.GONE);
                     offer.setTextColor(0xffffce69);
@@ -225,7 +226,7 @@ public class ModUi {
                     armour.setVisibility(View.GONE);
                     bar.addView(armour, bl);
                 }
-                if (activity.getClass().getName().contains("StationActivity")) {
+                if (station) {
                     Button lan = button(activity, "lan");   // v49 LAN co-op
                     lan.setText(ModLan.buttonLabel());
                     lan.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModLan.showMenu(activity); } });
@@ -241,7 +242,8 @@ public class ModUi {
                 });
                 bar.addView(inbox, bl);
                 final View host;
-                if (bar.findViewWithTag("marketOffer") != null) {
+                // Wrap every station from the first layout, even on SELL or with no current offer.
+                if (station) {
                     android.widget.HorizontalScrollView strip = new android.widget.HorizontalScrollView(activity);
                     strip.addView(bar);
                     host = strip;
