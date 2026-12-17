@@ -215,6 +215,8 @@ public final class ModWeapons {
 
     private static final Map<Station, Boolean> stocked = new WeakHashMap<Station, Boolean>();
 
+    static boolean factionShop(Station shop) { return Boolean.TRUE.equals(stocked.get(shop)); }
+
     /** On every sector load (ModCaps.tick): put the families on the matching stations' shelves. */
     public static void stockShops() {
         try {

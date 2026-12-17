@@ -55,15 +55,19 @@ public final class ModPrologue {
     static final float DEATH_HULL = 0.10f;       // of max hull: the Corsair is finished, the end beat takes over (owner 2026-11-14: keep 10%)
     static final float HULL_FLOOR = 0.04f;       // held above zero every frame: only the end beat may finish the ship
     static final int BRIEF_MS = 7000;            // bounty brief on screen from the first frame
-    static final int END_MS = 6000;              // destruction beat + salvage caption before the restart
+    static final int END_MS = 450; // match cut to recovery on the restored process
     static final int WARN_MS = 20000;            // the clock turns red
     static final int FLASH_MS = 4500;            // how long an on-screen line stays up
     static final String DONE = "v46_prologue_done";
     static final String TEST_FLAG = "corsair_prologue";   // emulator only: replay it on a save that already played it
 
-    private static boolean pending, started, armed;
+    private static final String WAITING = "v95_prologue_waiting";
+    private static volatile boolean pending, accepted;
+    private static boolean started, armed, replaying;
+    private static volatile ModBriefing cardOwner;
+    private static int watch;
     /** True from the first frame of the prologue until the process restarts: saves are blocked and jumps refused. */
-    public static boolean active;
+    public static volatile boolean active;
     private static boolean ending, finished;
     private static int left, briefMs, endMs;
     private static long enteredAt;
@@ -82,17 +86,98 @@ public final class ModPrologue {
     /** Fresh save (Main.onFirstStart, through ModIntro.firstStart). */
     public static void firstStart() {
         if (done()) return;
+        // Main has already cleared firstStart. The updater can restart us before Begin.
+        SharedPreferences p = ModQol.prefs();
+        if (p != null) p.edit().putBoolean(WAITING, true).commit();
         pending = true;
+        watchBegin();
         ModDev.ev("prologue", "pending (first start)");
     }
 
     /** Hidden test-mode screen: REPLAY PROLOGUE. */
     public static void replay() {
+        replaying = true;
         ending = false;
         finished = false;
         started = false;
+        accepted = false;
         pending = true;
+        watchBegin();
         ModDev.ev("prologue", "pending (replay)");
+    }
+
+    static void resumePending(Context c) {
+        SharedPreferences p = c.getSharedPreferences("modqol", Context.MODE_PRIVATE);
+        if (p.getBoolean(WAITING, false) && !p.getBoolean(DONE, false)
+                && !ModDev.testFlag("corsair_noprologue")) {
+            pending = true;
+            watchBegin();
+        }
+    }
+
+    static boolean waiting() { return pending; }
+
+    static boolean visible() { return cardOwner != null; }
+
+    static boolean ownsScreen() { return active || (pending && (accepted || visible())); }
+
+    static void dismissed(ModBriefing b) {
+        if (cardOwner == b) cardOwner = null;
+    }
+
+    static boolean expired(long elapsed, boolean retried) {
+        return elapsed >= (retried ? 6000 : 3000);
+    }
+
+    // Independent of physics, game.started and a focused window. Don't consume flight
+    // touches while there's no card. The updater owns its own wait, outside this timer.
+    static void watchBegin() {
+        if (!pending || accepted) return;
+        final int ticket = ++watch;
+        try {
+            final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+            ui.post(new Runnable() {
+                long since;
+                boolean retried;
+                public void run() {
+                    if (ticket != watch || !pending || accepted) return;
+                    long now = SystemClock.uptimeMillis();
+                    final android.app.Activity a = ObjectRegistry.INSTANCE.mainActivity;
+                    ModBriefing old = cardOwner;
+                    if (old != null && (old.a != a || old.gone() || !old.isShowing())) {
+                        dismissed(old);
+                        try { old.leave(); } catch (RuntimeException gone) { /* detached */ }
+                    }
+                    if (visible() || ModEntry.hold || ModUpdate.waitForUpdate()) {
+                        since = 0; retried = false;
+                    } else {
+                        if (since == 0) since = now;
+                        if (ModDev.noDialog(null) || (retried && expired(now - since, true))) {
+                            accepted = true;
+                            return;
+                        }
+                        boolean retry = !retried && expired(now - since, false);
+                        if (retry) retried = true;
+                        if (a != null && !a.isFinishing() && (retry || a.hasWindowFocus())) {
+                            ModBriefing b = null;
+                            try {
+                                b = new ModBriefing(a, 0, new Runnable() {
+                                    public void run() {
+                                        if (ticket == watch && a == ObjectRegistry.INSTANCE.mainActivity && !a.isFinishing())
+                                            accepted = true;
+                                    }
+                                });
+                                b.begin();
+                                cardOwner = b;
+                            } catch (RuntimeException e) {
+                                if (b != null) try { b.leave(); } catch (RuntimeException gone) { /* retry */ }
+                            }
+                        }
+                    }
+                    ui.postDelayed(this, 250);
+                }
+            });
+        } catch (RuntimeException unavailable) { accepted = true; }
     }
 
     /** True while the prologue owns the game: StorageManager saves are dropped (hooks46). */
@@ -134,6 +219,23 @@ public final class ModPrologue {
         enter(ps);
     }
 
+    // Hull only, after shields. A short burst can hurt, but overlapping flak cannot spend
+    // a minute's worth of damage in a second. Unused protection never heals either ship.
+    static final float BURST = .05f;
+    private static float budget;
+    static float refill(float remaining, long ms) {
+        return Math.min(BURST, remaining + .0095f * ms / 1000f);
+    }
+
+    static float hullHit(Element target, float hit) {
+        if (!active || target == null || hit <= 0) return hit;
+        if (target == boss) return Math.min(hit, Math.max(0f, boss.life - bossMax * BOSS_FLOOR));
+        if (!(target instanceof PlayerShip) || target.maxLife <= 0) return hit;
+        float paid = Math.min(hit, budget * target.maxLife);
+        budget = Math.max(0f, budget - paid / target.maxLife);
+        return paid;
+    }
+
     /** PlayerShip.applyDamage (hooks46b): the damage the hull is allowed to take this hit.
      *  The engine kills synchronously when life reaches 0, so clamping once per frame in {@link #tick} is not enough:
      *  one Bloodforge salvo between two frames would run the stock death screen, credit penalty and achievements.
@@ -155,6 +257,8 @@ public final class ModPrologue {
         if (finished) return;
         if (pending && !started) {
             if (ps == null || ps.removed || ObjectRegistry.INSTANCE.game == null || !ObjectRegistry.INSTANCE.game.started) return;
+            if (ModEntry.hold) return;
+            if (!accepted) return;
             armed = true;      // the swap itself runs from preFrame(), outside the physics loop
             return;
         }
@@ -169,7 +273,10 @@ public final class ModPrologue {
                 endBeat(ps, j);
                 return;
             }
-            if (!paused) left -= j;
+            if (!paused) {
+                left -= j;
+                budget = refill(budget, j);
+            }
             if (ps.life < ps.maxLife * HULL_FLOOR) {   // a Bloodforge salvo must never reach the engine's own death flow
                 ps.life = ps.maxLife * HULL_FLOOR;
                 ps.lifeInPourc = 100f * HULL_FLOOR;
@@ -189,13 +296,14 @@ public final class ModPrologue {
     /** Writes the pristine save, then takes the game over. */
     private static void enter(PlayerShip ps) {
         started = true;
-        pending = false;
         try {
             SharedPreferences p = ModQol.prefs();
-            if (p != null) p.edit().putBoolean(DONE, true).commit();   // before anything that can throw: never replay it
+            if (p != null) p.edit().remove(WAITING).putBoolean(DONE, true).commit();
             ObjectRegistry.INSTANCE.storageManager.save();       // the fresh save, exactly as the tutorial wants it
             backup();                                            // and a byte copy of it, restored before the restart
             active = true;
+            pending = false;
+            budget = BURST;
             strings();
             outfit();
             // the tutorial mission is already set up for after the restart; it must not narrate over the prologue
@@ -354,6 +462,7 @@ public final class ModPrologue {
             java.io.File d = backupDir(c);
             if (!new java.io.File(d, "complete").exists()) { ModDev.ev("prologue", "no backup to restore"); return; }
             ModTestMode.load(c, d);
+            if (ending) ModEntry.markRecovery(c, replaying ? 3 : lastStand ? 2 : 1);
             ModDev.ev("prologue", "pristine save restored");
         } catch (Throwable t) {
             ModDev.ev("prologue", "restore failed " + t);
@@ -459,7 +568,7 @@ public final class ModPrologue {
 
     private static void strings() {
         sBrief1 = ModLang.tr("BOUNTY: BLOODFORGE - 2,000,000 cr");
-        sBrief2 = ModLang.tr("Crimson Reaver flagship, level 40. Kill it and you are set for life.");
+        sBrief2 = ModLang.spanish() ? "Sal de la trayectoria roja antes de la embestida." : "Move out of the red lane before the ram.";
         sTimer = ModLang.tr("REAVER REINFORCEMENTS IN");
         sBossName = ModLang.tr("Crimson Reavers flagship: Bloodforge");
         sFloor = ModLang.tr("Its armour is holding. Nothing you carry can cut through that hull.");

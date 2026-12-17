@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 348
+    .line 360
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
@@ -46,16 +46,48 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .prologue
-    .line 348
+    .line 361
+    const-wide/16 v0, 0x0
+
+    # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->waitUntil:J
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$102(J)J
+
+    .line 362
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+
+    if-eqz v0, :cond_11
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->available()Z
+
+    move-result v0
+
+    if-nez v0, :cond_12
+
+    .line 365
+    :cond_11
+    :goto_11
+    return-void
+
+    .line 363
+    :cond_12
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshLabel()V
+
+    .line 364
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->ownsScreen()Z
+
+    move-result v0
+
+    if-nez v0, :cond_11
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->prompt(Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$100(Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$200(Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
 
-    return-void
+    goto :goto_11
 .end method

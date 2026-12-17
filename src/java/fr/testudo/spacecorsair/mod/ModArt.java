@@ -748,6 +748,24 @@ public class ModArt {
         if (name != null) prefetch(textures.get(name));
     }
 
+    /** Worker only. Never register textures or touch GL from the launch thread.
+     * A missing texture or a busy decoder leaves that group on its normal lazy path. */
+    static boolean warmPair(String a, String b) {
+        Texture first = textures.get(a), second = textures.get(b);
+        prefetch(first);
+        prefetch(second);
+        if (!(first instanceof Lazy) || !(second instanceof Lazy)) return false;
+        Lazy x = (Lazy)first, y = (Lazy)second;
+        for (int i = 0; i < 8; i++) {
+            synchronized (LOCK) {
+                if ((x.resident || x.pending != null) && (y.resident || y.pending != null)) return true;
+            }
+            try { Thread.sleep(15); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); break; }
+        }
+        return false;
+    }
+
     private static void decodeLoop() {
         try {
             while (true) {

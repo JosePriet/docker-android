@@ -276,6 +276,27 @@ public final class ModTitanAI {
         }
     }
 
+    // Scripted Bloodforge only. p1 is the cruise velocity, independent of stock pursuit
+    // impulses. p2 is the fixed ram heading, shared with the telegraph. Units per 10 ms.
+    // 1,224 units plus the 675-unit contact radius reaches the 1,750 standoff.
+    static final int WINDUP = 1500, DASH = 3600, RAM_GAP = 20000;
+    static final float RAM_SPEED = 3.4f, CRUISE = 1.1f;
+
+    static void approach(Vector2 pos, Vector2 target, Vector2 speed, T s, long ms) {
+        if (s.act2 > 0) {
+            float k = s.act2 > DASH ? 0f : RAM_SPEED;
+            speed.set(s.p2.x * k, s.p2.y * k);
+            s.p1.set(0, 0);
+            return;
+        }
+        float dx = target.x - pos.x, dy = target.y - pos.y;
+        float d = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
+        float k = Math.max(-.65f, Math.min(CRUISE, (d - 1750f) / 400f)) / d;
+        float blend = Math.min(1f, ms / 900f);
+        s.p1.add((dx * k - s.p1.x) * blend, (dy * k - s.p1.y) * blend);
+        speed.setSameAs(s.p1);
+    }
+
     private static void run(GuardianCivilShip g, ModCapitals.Cap c, T s, PlayerShip ps, long j) {
         boolean fighting = ModLive.titanHostile(g, c);
         float dist = g.position.distance(ps.position);
@@ -285,6 +306,7 @@ public final class ModTitanAI {
         if ("ironclad".equals(k) && s.plates == null) s.plates = full(g);
         if (!fighting || dist > 6000) {
             if (s.act > 0 || s.act2 > 0 || s.enrageMs > 0 || g.a < 1.0f || !s.domed.isEmpty()) calm(g, s);
+            if (c.boss) approach(g.position, ps.position, g.speed, s, j);
             if (!fighting) s.engaged = false;
             return;
         }
@@ -322,18 +344,25 @@ public final class ModTitanAI {
                 undome(s);
             }
         } else if ("reaver".equals(k)) {
-            if (s.a <= 0 && dist < 2300) {           // harpoons: 2 s drag
-                s.a = 10000; s.act = 2000;
+            if (s.a <= 0 && dist < 2300 && (!c.boss || (s.act2 <= 0 && s.b > 2000))) {
+                s.a = c.boss ? 14000 : 10000;
+                s.act = c.boss ? 650 : 2000;
                 use(g, f, d[4], 1.0f, 0.5f, 0.2f);
             }
-            if (s.act > 0) pull(ps, g.position, 0.006f * j);
-            if ((s.b <= 0 && dist < 2600) || enrageNow) { // furnace ram
-                s.b = 16000; s.act2 = 2600; s.hitDone = false;
+            if (s.act > 0) pull(ps, g.position, c.boss ? .0008f * Math.min(j, s.act) : .006f * j);
+            if ((s.b <= 0 && dist < 2600) || (!c.boss && enrageNow)) {
+                s.b = c.boss ? RAM_GAP : 16000;
+                s.act2 = c.boss ? WINDUP + DASH : 2600;
+                if (c.boss) dir(g.position, ps.position, s.p2);
+                s.hitDone = false;
                 use(g, f, d[6], 1.0f, 0.45f, 0.15f);
             }
-            if (s.act2 > 0) {
-                dir(g.position, ps.position, v);
-                g.speed.set(v.x * 9.0f, v.y * 9.0f);
+            if (c.boss) approach(g.position, ps.position, g.speed, s, j);
+            if (s.act2 > 0 && (!c.boss || s.act2 <= DASH)) {
+                if (!c.boss) {
+                    dir(g.position, ps.position, v);
+                    g.speed.set(v.x * 9.0f, v.y * 9.0f);
+                }
                 if (!s.hitDone && dist < ModCapitals.SIZE * 0.45f) {
                     s.hitDone = true;
                     ModV34.skillHit(ps, g, ps.maxLife * 0.1f, false);
@@ -536,7 +565,10 @@ public final class ModTitanAI {
             if (s.act2 > 0) {                        // furnace ram: glowing bow and a charge lane
                 ModFx.local(g.position, g.spin, 0, -S * 0.42f, w);
                 ModFx.spr("fx_fire", w.x, w.y, S * 0.5f, S * 0.5f, now / 4.0f % 360, 1.0f, 0.5f, 0.15f, 0.9f, true);
-                ModFx.strip(tele(k, "fx_beam"), g.position.x, g.position.y, ps.position.x, ps.position.y, 180, 1.0f, 0.3f, 0.1f, 0.35f, true);
+                float len = ModCapitals.SIZE * .45f + RAM_SPEED * Math.min(DASH, s.act2) / 10f;
+                ModFx.strip(tele(k, "fx_beam"), g.position.x, g.position.y,
+                    c.boss ? g.position.x + s.p2.x * len : ps.position.x,
+                    c.boss ? g.position.y + s.p2.y * len : ps.position.y, 180, 1.0f, 0.3f, 0.1f, 0.35f, true);
             }
         } else if ("ironclad".equals(k) && s.plates != null) {
             for (int i = 0; i < s.plates.length; i++) {

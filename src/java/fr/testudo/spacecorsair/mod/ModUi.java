@@ -173,6 +173,7 @@ public class ModUi {
                 FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, gravity);
                 lp.setMargins(pad, pad, pad, pad);
                 final boolean shipsScreen = activity.getClass().getName().contains("ShipsActivity");
+                final boolean station = activity instanceof fr.testudo.spacecorsair.activity.StationActivity;
                 LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 bl.setMargins(pad / 2, 0, pad / 2, 0);
                 // v25: the ship tree is the ships screen's entry view (ModShipTree); pages return to it with "TREE" or BACK
@@ -205,7 +206,12 @@ public class ModUi {
                     junk.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { sellJunk(activity); } });
                     bar.addView(junk, bl);
                 }
-                if (activity.getClass().getName().contains("StationActivity")) {
+                if (station) {
+                    Button offer = button(activity, "marketOffer");
+                    offer.setVisibility(View.GONE);
+                    offer.setTextColor(0xffffce69);
+                    offer.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModOffer.show(activity); } });
+                    bar.addView(offer, 0, bl);
                     Button gift = button(activity, "gift");
                     gift.setText(ModLang.tr("Gift code"));
                     gift.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModDev.askCode(activity); } });
@@ -220,7 +226,7 @@ public class ModUi {
                     armour.setVisibility(View.GONE);
                     bar.addView(armour, bl);
                 }
-                if (activity.getClass().getName().contains("StationActivity")) {
+                if (station) {
                     Button lan = button(activity, "lan");   // v49 LAN co-op
                     lan.setText(ModLan.buttonLabel());
                     lan.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ModLan.showMenu(activity); } });
@@ -235,27 +241,39 @@ public class ModUi {
                     public void onClick(View v) { ModQol.showInbox(activity); update(activity); }
                 });
                 bar.addView(inbox, bl);
-                root.addView(bar, lp);
+                final View host;
+                // Wrap every station from the first layout, even on SELL or with no current offer.
+                if (station) {
+                    android.widget.HorizontalScrollView strip = new android.widget.HorizontalScrollView(activity);
+                    strip.addView(bar);
+                    host = strip;
+                } else host = bar;
+                root.addView(host, lp);
                 final ViewGroup lroot = root;
                 final View lbar = bar;
                 root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
                     long seen;
                     // second check S14: update() walks the tree (ship pager decorations, list padding). A new screen runs it
                     // at once; other layout passes are folded into one run 300 ms after the last of them.
-                    final Runnable later = new Runnable() { public void run() { if (!activity.isFinishing() && lbar.getParent() != null) update(activity); } };
+                    boolean attached() {
+                        return !activity.isFinishing() && host.getParent() == lroot
+                            && (host == lbar || lbar.getParent() == host);
+                    }
+                    final Runnable later = new Runnable() { public void run() { if (attached()) update(activity); } };
                     public void onGlobalLayout() {
                         // audit I4: the listener goes when its screen does (it held the activity for good before)
-                        if (activity.isFinishing() || lbar.getParent() == null) {   // fix list 11A: no view-tree walk on every layout pass
+                        lroot.removeCallbacks(later);
+                        if (!attached()) {
                             try { lroot.getViewTreeObserver().removeGlobalOnLayoutListener(this); } catch (Throwable t) { /* gone with the view */ }
                             return;
                         }
-                        lroot.removeCallbacks(later);
                         if (ModScroll.screenChanged(lroot, seen)) { seen = ModScroll.screenKey(lroot); update(activity); }
                         else lroot.postDelayed(later, 300);
                     }
                 });
             }
-            bar.bringToFront();
+            View host = bar.getParent() instanceof android.widget.HorizontalScrollView ? (View)bar.getParent() : bar;
+            if (host.getParent() == root) host.bringToFront();
             update(activity);
         } catch (Exception e) {
             // never break the screen because of the toolbar
@@ -297,6 +315,12 @@ public class ModUi {
             if (sort != null) { Integer m = sorts.get(k); setText(sort, ModLang.tr("Sort: ") + ModLang.re(SORT_NAMES[m == null ? 0 : m])); }
             Button junk = (Button) bar.findViewWithTag("junk");
             if (junk != null) setVis(junk, "SELL".equals(k) ? View.VISIBLE : View.GONE);
+            Button offer = (Button) bar.findViewWithTag("marketOffer");
+            if (offer != null) {
+                ModOffer item = "BUY".equals(k) ? ModOffer.visible(a) : null;
+                setVis(offer, item == null ? View.GONE : View.VISIBLE);
+                if (item != null) setText(offer,item.badge());
+            }
             Button armour = (Button) bar.findViewWithTag("armour");
             if (armour != null) {   // v68: Ironclad armour repair price
                 String al = ModIronclad.repairLabel();

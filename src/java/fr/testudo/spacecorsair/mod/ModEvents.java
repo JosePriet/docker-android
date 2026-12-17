@@ -42,6 +42,7 @@ public final class ModEvents {
     static final int NONE = 0, DISTRESS = 1, BOUNTY = 2, SALVAGE = 3;
     static int kind = NONE;
     private static long nextAt = -1, endsAt;
+    static long noticeSeconds() { return Math.max(0, endsAt - ModSector.play()) / 1000; }
     private static long enteredAt;
     private static CivilShip victim;
     private static boolean policeVictim;   // lawless sectors: the distress victim is a police cruiser

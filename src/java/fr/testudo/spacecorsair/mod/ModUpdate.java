@@ -176,11 +176,34 @@ public final class ModUpdate {
     }
 
     // ------------------------------------------------------------------ state
-    private static volatile Plan last;
+    static volatile Plan last;
+    static volatile boolean pauseDownload, transferring;
+    static volatile long packDone, packTotal, allDone, allTotal;
+    static volatile String currentPack = "";
+    static boolean downloading() { return launching; }
+    static boolean working() { return busy; }
+    private static volatile boolean launching;
+    static boolean installed() { return restartNeeded; }
+    static synchronized void pauseTransfer() { if (transferring) pauseDownload = true; }
+    private static synchronized void transferPoint(boolean committing) throws IOException {
+        if (!transferring) return;
+        if (pauseDownload) throw new java.io.InterruptedIOException();
+        if (committing) transferring = false;
+    }
     private static volatile String status = "";
     private static volatile boolean busy;
     private static volatile boolean restartNeeded;
     private static boolean autoDone, receiver;
+    private static long waitUntil;
+    private static java.lang.ref.WeakReference<AlertDialog> offer;
+
+    // UI thread. Bound only the silent check. A chosen download still owns the screen
+    // after Close, until its worker exits. Late offers stay available through Updates.
+    static boolean waitForUpdate() {
+        AlertDialog d = offer == null ? null : offer.get();
+        return busy || android.os.SystemClock.uptimeMillis() < waitUntil
+            || (d != null && d.isShowing() && d.getWindow().getDecorView().getWindowToken() != null);
+    }
     private static TextView menuLabel;
     private static Runnable panelRefresh;
     private static Context app;
@@ -336,16 +359,29 @@ public final class ModUpdate {
      */
     public static void onActivity(final Activity a) {
         try {
+            if (a instanceof fr.testudo.spacecorsair.activity.Main && ModEntry.attach(a)) {
+                app = a.getApplicationContext();
+                if (!autoDone) ModPrologue.resumePending(app);
+                autoDone = true;
+                return;
+            }
             if (autoDone || a == null) return;
             autoDone = true;
             app = a.getApplicationContext();
+            ModPrologue.resumePending(app);
             ModContent.ensure(app);
             if (ModContent.notice != null) toast(tr(ModContent.notice));
             if (!online(app)) return;
+            waitUntil = android.os.SystemClock.uptimeMillis() + ModLaunch.OFFLINE_MS;
             new Thread(new Runnable() {
                 public void run() {
                     final Plan m = fetch(app);
-                    if (m != null && m.available()) post(new Runnable() { public void run() { refreshLabel(); prompt(m); } });
+                    post(new Runnable() { public void run() {
+                        waitUntil = 0;
+                        if (m == null || !m.available()) return;
+                        refreshLabel();
+                        if (!ModPrologue.ownsScreen()) prompt(m);
+                    } });
                 }
             }, "update-check").start();
         } catch (Throwable t) { /* never block a screen */ }
@@ -377,7 +413,7 @@ public final class ModUpdate {
             s.append("\n\n").append(game ? quote(plan.bytes, plan.space) : quote(plan.content.bytes, plan.content.space));
             if (game && !plan.afterInstall.missing.isEmpty()) s.append("\n").append(tr("Content after installation")).append("\n")
                 .append(quote(plan.afterInstall.bytes, plan.afterInstall.space));
-            new AlertDialog.Builder(a).setTitle(tr("Update available")).setMessage(s.toString())
+            AlertDialog prompt = new AlertDialog.Builder(a).setTitle(tr("Update available")).setMessage(s.toString())
                 .setPositiveButton(tr("Download update"), new android.content.DialogInterface.OnClickListener() {
                     public void onClick(android.content.DialogInterface d, int w) {
                         show(a);
@@ -385,10 +421,11 @@ public final class ModUpdate {
                     }
                 })
                 .setNegativeButton(tr("Later"), null).show();
+            offer = new java.lang.ref.WeakReference<AlertDialog>(prompt);
         } catch (Throwable t) { toast(tr("A game update is ready. Open the menu, then Updates.")); }
     }
 
-    private static boolean online(Context c) {
+    static boolean online(Context c) {
         try {
             android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
             android.net.NetworkInfo n = cm.getActiveNetworkInfo();
@@ -445,9 +482,11 @@ public final class ModUpdate {
     static void download(String url, File dest, long size, String sha, Progress p) throws Exception {
         if (complete(dest, size, sha)) return;
         for (int attempt = 1; ; attempt++) {
+            transferPoint(false);
             try { download1(url, dest, size, sha, p); return; }
             catch (SizeChanged e) { throw e; }
             catch (IOException e) {
+                if (transferring && pauseDownload) throw e;
                 File part = partial(dest, sha);
                 boolean resumable = part.isFile() && part.length() > 0 && part.length() < size;
                 ModDev.ev("update", "download try " + attempt + " stopped at " + part.length() + ": " + e);
@@ -468,6 +507,7 @@ public final class ModUpdate {
             return;
         }
         if (have >= size) { part.delete(); have = 0; }
+        transferPoint(false);
         HttpURLConnection c = open(url, have);
         boolean append = c.getResponseCode() == 206 && have > 0;
         if (have > 0 && (!append || !("bytes " + have + "-" + (size - 1) + "/" + size).equals(c.getHeaderField("Content-Range")))) {
@@ -488,6 +528,7 @@ public final class ModUpdate {
             // Chunked responses have no length. Stop at the signed byte count
             // and verify the digest below without staging any surplus.
             while (n < size) {
+                if (transferring && pauseDownload) throw new IOException(tr("Paused"));
                 int r = in.read(buf, 0, (int) Math.min(size - n, buf.length));
                 if (r <= 0) break;
                 o.write(buf, 0, r); n += r;
@@ -519,20 +560,52 @@ public final class ModUpdate {
         }
     }
 
+    static void launchDownload(final Activity a, final Plan shown) {
+        if (busy) return;
+        launching = true;
+        pauseDownload = false;
+        transferring = true;
+        currentPack = "";
+        allTotal = allDone = packDone = packTotal = 0;
+        work(a, new Job() {
+            public void run() throws Exception {
+                try { execute(a.getApplicationContext(), shown, false); }
+                finally { transferring = false; launching = false; }
+            }
+        });
+    }
+
     static void runContent(final Context c, Packs packs, int build) throws Exception {
         List<String[]> chain = new ArrayList<String[]>();
+        long sum = 0;
+        for (Pack p : packs.missing) sum += p.size;
+        allTotal = sum;
+        long verified = 0;
         for (final Pack p : packs.want) {
+            transferPoint(false);
             File f = ModContent.packFile(c, p.id);
-            if (packs.missing.contains(p))
-                download(p.url, f, p.size, p.sha, new Progress() { public void at(long d, long t) { setStatus(tr("Downloading content") + " " + p.id + ": " + mb(d) + " / " + mb(t)); } });
+            boolean missing = packs.missing.contains(p);
+            if (missing) {
+                final long before = verified;
+                currentPack = p.id; packDone = 0; packTotal = p.size;
+                download(p.url, f, p.size, p.sha, new Progress() {
+                    public void at(long d, long t) {
+                        packDone = d; allDone = before + d;
+                        setStatus(tr("Downloading content") + " " + p.id + ": " + mb(d) + " / " + mb(t));
+                    }
+                });
+            }
             if (!complete(f, p.size, p.sha)) throw new IOException(tr("Update refused") + " " + p.id);
             String bad = ModContent.validate(f, p.id, build, ModContent.API);
             if (bad != null) throw new IOException(tr("Update refused") + " (" + p.id + "): " + bad);
+            if (missing) { verified += p.size; allDone = verified; packDone = p.size; }
             chain.add(new String[] {p.id, p.sha});
         }
+        transferPoint(true);
         ModContent.setChain(c, chain);
+        if (!launching) ModActivation.pending = true;
         restartNeeded = true;
-        status = tr("Content updated. Restart the game to apply it. If it does not open again by itself, open it from the home screen.");
+        status = ModLang.spanish() ? "Contenido instalado." : "Content installed.";
         ModDev.ev("update", "chain set " + ModContent.keyOf(chain));
     }
 
@@ -686,6 +759,7 @@ public final class ModUpdate {
         dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() { public void onDismiss(android.content.DialogInterface d) { panelRefresh = null; } });
         fill(a, box, dlg);
         dlg.show();
+        offer = new java.lang.ref.WeakReference<AlertDialog>(dlg);
         if (last == null && !busy) work(a, new Job() { public void run() { fetch(app); } });
     }
 
@@ -699,7 +773,11 @@ public final class ModUpdate {
             public void run() {
                 try { j.run(); } catch (Throwable t) { status = t.getMessage() != null ? t.getMessage() : String.valueOf(t); ModDev.ev("update", "job failed " + t); }
                 busy = false;
-                post(new Runnable() { public void run() { refreshPanel(); refreshLabel(); } });
+                post(new Runnable() { public void run() {
+                    refreshPanel();
+                    refreshLabel();
+                    ModActivation.deliver(a);
+                } });
             }
         }, "update-job").start();
     }
@@ -731,6 +809,7 @@ public final class ModUpdate {
         }
         box.addView(text(a, s.toString()));
         if (busy) { box.addView(text(a, tr("Working..."))); return; }
+        if (ModActivation.pending) { ModActivation.deliver(a); return; }
         if (restartNeeded) box.addView(button(a, tr("Restart the game now"), new View.OnClickListener() { public void onClick(View v) { restart(a); } }));
         if (plan != null && !restartNeeded && plan.content.changed) {
             box.addView(button(a, tr("Download content") + " (" + mb(plan.content.bytes) + ")", new View.OnClickListener() {
@@ -782,19 +861,26 @@ public final class ModUpdate {
         return b;
     }
 
-    private static void restart(Activity a) {
+    static boolean restart(Activity a) {
         try {
             Intent i = a.getPackageManager().getLaunchIntentForPackage(a.getPackageName());
             if (i != null) {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                PendingIntent p = PendingIntent.getActivity(a, 4711, i, PendingIntent.FLAG_CANCEL_CURRENT);
+                PendingIntent p = PendingIntent.getActivity(a, 4711, i, PendingIntent.FLAG_CANCEL_CURRENT
+                    | (Build.VERSION.SDK_INT >= 23 ? 0x04000000 : 0)); // FLAG_IMMUTABLE
                 android.app.AlarmManager am = (android.app.AlarmManager) a.getSystemService(Context.ALARM_SERVICE);
                 am.set(android.app.AlarmManager.RTC, System.currentTimeMillis() + 4500, p);   // after the kill below: a launch into the dying process would vanish
-            }
-        } catch (Throwable t) { /* the player reopens the game */ }
+            } else return false;
+        } catch (Throwable t) { return false; }
         // the game saves when its screens pause: send it to the background first, then end the process
         try { a.moveTaskToBack(true); } catch (Throwable t) { /* ignore */ }
         post2(new Runnable() { public void run() { android.os.Process.killProcess(android.os.Process.myPid()); } }, 2000);
+        return true;
+    }
+
+    static void dismissUpdates() {
+        AlertDialog d = offer == null ? null : offer.get();
+        if (d != null && d.isShowing()) d.dismiss();
     }
 
     private static synchronized void post2(Runnable r, long ms) { if (ui == null) ui = new Handler(Looper.getMainLooper()); ui.postDelayed(r, ms); }

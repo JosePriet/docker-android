@@ -52,6 +52,7 @@ public final class ModScroll {
     }
 
     private static void hook(Activity a) {
+        if (ModActivation.pending) ModActivation.deliver(a);
         ModTitan.attachUi(a);
         ModSkill.attachUi(a);   // v59 item 4: skill button with the cooldown ring
         ModComms.attachUi(a);

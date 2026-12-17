@@ -1,0 +1,187 @@
+package fr.testudo.spacecorsair.mod;
+
+import fr.testudo.spacecorsair.business.loot.SpaceObject;
+import fr.testudo.spacecorsair.business.loot.SpaceObjectType;
+import fr.testudo.spacecorsair.business.player.Inventory;
+import fr.testudo.spacecorsair.mod.ModActivation.Handoff;
+import fr.testudo.spacecorsair.mod.ModActivation.Handoff.Action;
+
+/** Desktop checks for the launch gates and pack contract. */
+public final class VLaunch {
+    static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
+    static class TestInventory extends Inventory {
+        int failure;
+        TestInventory() { super(10000); }
+        public void removeObject(SpaceObject item) {
+            if (failure == 1) throw new IllegalStateException();
+            if (failure == 2 || failure == 7) return;
+            super.removeObject(item);
+            if (failure == 3) throw new IllegalStateException();
+        }
+        public boolean addObject(SpaceObject item) {
+            if (failure == 4) return false;
+            boolean added = super.addObject(item);
+            if (failure == 5 || failure == 7) throw new IllegalStateException();
+            return added;
+        }
+        public void removeCreditInApp(int price) {
+            super.removeCreditInApp(price);
+            if (failure == 6) throw new IllegalStateException();
+        }
+    }
+    static void settlement() {
+        SpaceObjectType gear = SpaceObjectType.extraBooster;
+        for (int fault = 0; fault <= 6; fault++) {
+            TestInventory stock = new TestInventory(), bag = new TestInventory();
+            stock.forceAddObject(new SpaceObject(gear,5));
+            bag.addCreditInApp(20);
+            stock.failure = fault <= 3 ? fault : 0;
+            bag.failure = fault > 3 ? fault : 0;
+            boolean ok = ModOffer.settle(stock,bag,new SpaceObject(gear,5),19,true);
+            check(ok == (fault == 0) && stock.getQuantityOf(gear) == (ok ? 0 : 5)
+                && bag.getQuantityOf(gear) == (ok ? 5 : 0) && bag.getCredit() == 0
+                && bag.getCreditInApp() == (ok ? 1 : 20), "market settlement fault " + fault);
+        }
+        TestInventory stock = new TestInventory(), bag = new TestInventory();
+        stock.forceAddObject(new SpaceObject(gear,5));
+        bag.addCreditInApp(20);
+        bag.failure = 7; // add throws after insertion, rollback removal silently does nothing
+        check(!ModOffer.settle(stock,bag,new SpaceObject(gear,5),19,true)
+            && stock.getQuantityOf(gear) == 0 && bag.getQuantityOf(gear) == 5
+            && bag.getCreditInApp() == 20, "failed rollback never duplicates the lot");
+        check(!ModFault.logAt("market.rollback.incomplete",new IllegalStateException(),System.nanoTime()),
+            "incomplete rollback already logged");
+    }
+    static void weeklyStock() {
+        Inventory full = new Inventory(10000);
+        for (SpaceObjectType t : SpaceObjectType.ALL_INAPP) full.forceAddObject(SpaceObject.ofInfinite(t));
+        java.util.Set<SpaceObjectType> picks = new java.util.HashSet<SpaceObjectType>();
+        for (int week = 0; week < SpaceObjectType.ALL_INAPP.size(); week++) {
+            SpaceObjectType t = ModOffer.weeklyPick(full,week);
+            check(t != null && t.isInappMoney() && t.isEquipable() && !t.isConsommable()
+                && ModMarket.distance(t.getObjectPrice().getBuyPrice()) == 0, "real weekly gear");
+            picks.add(t);
+        }
+        check(picks.size() == 8, "eight preferred items in stock game");
+        Inventory limited = new Inventory(10000);
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.infiniteMobileSeller,30));
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.extraBooster,4));
+        check(ModOffer.weeklyPick(limited,0) == null, "exclude unlocks and short lots");
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.fermiumLaserLevel15,20)); // 7
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.diamondShieldLevel15,10)); // 6
+        check(ModOffer.weeklyPick(limited,0) == SpaceObjectType.diamondShieldLevel15
+            && ModMarket.quantity(6,true) == 10 && ModMarket.due(6,true) == 57, "nearest stocked fallback");
+        limited.forceAddObject(new SpaceObject(SpaceObjectType.alienBeamLaser,20)); // 3
+        check(ModOffer.weeklyPick(limited,0) == SpaceObjectType.alienBeamLaser
+            && ModOffer.weeklyPick(limited,1) == SpaceObjectType.diamondShieldLevel15
+            && ModOffer.weeklyPick(limited,2) == SpaceObjectType.alienBeamLaser, "stable tie rotation");
+        for (int unit = 1; unit <= 100; unit++) {
+            int n = ModMarket.quantity(unit,true);
+            check(n > 0 && n <= 20 && ModMarket.due(unit,true)*20 == n*unit*19, "exact weekly rate");
+            for (int smaller = 1; smaller < n; smaller++)
+                check(smaller*unit % 20 != 0, "smallest exact lot");
+        }
+    }
+    static void activationHandoff() {
+        // Run the real queue. Detach the first panel before its posted completion is delivered.
+        final java.util.List<Runnable> ui = new java.util.ArrayList<Runnable>();
+        final int[] saves = {0};
+        Handoff handoff = new Handoff();
+        check(handoff.advance(true,false) == Action.SAVE, "start one save");
+        ModGameQueue.enqueue(new java.util.concurrent.Callable<String>() {
+            public String call() { saves[0]++; return "saved"; }
+        }, handoff, new ModGameQueue.Dispatch() {
+            public void post(Runnable r, long delay) { if (delay == 0) ui.add(r); }
+        });
+        ModGameQueue.drain();
+        check(saves[0] == 1 && ui.size() == 1 && handoff.canDeliver(), "activity-independent completion");
+        check(handoff.advance(true,false) == Action.WAIT, "replacement joins pending save");
+        ui.remove(0).run(); // no window exists when done runs
+        for (int i = 0; i < 10; i++)
+            check(handoff.advance(false,false) == Action.WAIT, "unfocused waits without another save");
+        check(handoff.advance(true,false) == Action.RESTART && handoff.advance(true,false) == Action.WAIT
+            && saves[0] == 1, "focused replacement consumes completion once");
+        handoff.restartFailed();
+        check(handoff.advance(true,false) == Action.RESTART, "restart retry reuses completed save");
+        Handoff failed = new Handoff();
+        check(failed.advance(true,false) == Action.SAVE, "attempt save");
+        failed.notice(true);
+        check(failed.advance(true,false) == Action.WAIT, "claimed job still running");
+        failed.notice(false);
+        check(failed.advance(true,false) == Action.FAILED && failed.advance(true,false) == Action.SAVE,
+            "unclaimed timeout allows retry");
+        check(new Handoff().advance(true,true) == Action.RESTART, "held launch needs no gameplay save");
+    }
+
+    public static void main(String[] args) {
+        activationHandoff();
+        settlement();
+        weeklyStock();
+        check(ModActivation.matches("x","x",false,false) && ModActivation.matches("","",false,false)
+            && !ModActivation.matches("x","y",false,false) && !ModActivation.matches(null,"",false,false)
+            && !ModActivation.matches("x","x",true,false) && !ModActivation.matches("x","x",false,true), "activation");
+        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        for (int d = 0; d < 28; d++) {
+            String offer = ModMarket.sku(d);
+            check(seen.add(offer) && ModMarket.matches(offer,false,false,d,30000,1)
+                && !ModMarket.matches(offer,false,false,d+1,30000,1)
+                && !ModMarket.matches("energyCell",false,false,d,30000,20), "daily stock");
+        }
+        check(ModMarket.period(4*86400000L-1,true) == 0 && ModMarket.period(4*86400000L,true) == 1
+            && ModMarket.period(10*86400000L,true) == 1, "Monday UTC");
+        check(ModMarket.due(30000,false) == 27000 && ModMarket.due(600000,false) == 540000
+            && ModMarket.due(4,true) == 19 && ModMarket.due(5,true) == 19
+            && !ModMarket.matches("gear",true,true,1,5,3) && !ModMarket.matches("gear",false,true,1,5,10)
+            && ModMarket.quantity(0,true) == 0 && ModMarket.quantity(Integer.MAX_VALUE,true) == 0, "integer currency");
+        check(ModContent.safeName(ModCovers.INDEX) && !ModCovers.slot(ModCovers.INDEX)
+            && ModCovers.slot("covers/mantis_angle3.webp") && !ModCovers.slot("covers/foo/a.webp"), "cover slots");
+        ModCovers catalog = new ModCovers();
+        ModScene leviathan = ModScene.ALL[1], throne = ModScene.ALL[2];
+        catalog.items.add(new ModCovers.Item(leviathan,"model_leviathan",null,false));
+        catalog.items.add(new ModCovers.Item(throne,"cover_throne",throne.file(),true));
+        check(catalog.loading(leviathan) == null, "locked preload falls back to model");
+        ModCovers.Item wide = new ModCovers.Item(leviathan,"cover_leviathan",leviathan.file(),true);
+        catalog.items.add(wide);
+        check(catalog.loading(leviathan) == wide, "preload matches ship and scene");
+        check(!ModCovers.allowed(false,false,false,5,"2d","owned")
+            && !ModCovers.allowed(true,true,false,5,"2d","owned")
+            && !ModCovers.allowed(true,false,true,4,"3d","owned")
+            && ModCovers.allowed(true,false,true,5,"3d","owned_s5")
+            && ModCovers.allowed(true,false,true,1,"2d","owned")
+            && !ModCovers.allowed(true,false,false,5,"3d","boot"), "cover gates");
+        java.util.Calendar date = new java.util.GregorianCalendar(2026, 11, 31, 23, 59);
+        int day = ModNotice.day(date);
+        date.add(java.util.Calendar.MINUTE, 1);
+        check(day != ModNotice.day(date), "notice reset at local midnight");
+        check(ModLaunch.OFFLINE_MS == 6000 && ModScene.ALL.length >= 10, "boot");
+        for (ModScene scene : ModScene.ALL)
+            check(ModContent.safeName(scene.file()) && scene.tint() != 0 && !scene.en.equals(scene.es), scene.art);
+        check(ModCapitalData.mounts("reaver").length == 16 && !ModContent.safeName("covers/../a.webp"), "mounts");
+        check(ModLaunch.SPLASH == 2000 && !ModLaunch.skippable(999) && ModLaunch.skippable(1000), "splash");
+        check(ModLaunchArt.red(0xffc02018) && !ModLaunchArt.red(0xff707070)
+            && !ModLaunchArt.red(0x00ff0000) && ModContent.safeName("ui/splash_emblem.webp"), "emblem");
+        ModUpdate.transferring = true;
+        ModUpdate.pauseTransfer();
+        check(ModUpdate.pauseDownload, "can pause before commit");
+        ModUpdate.transferring = ModUpdate.pauseDownload = false;
+        ModUpdate.pauseTransfer();
+        check(!ModUpdate.pauseDownload, "cannot pause chain write");
+        check(ModLaunch.insufficient(99,100) && !ModLaunch.insufficient(100,100)
+            && !ModLaunch.insufficient(-1,100), "low storage only");
+        check(ModLaunch.percent(70,128) == 54 && ModLaunch.percent(0,0) == 0, "progress");
+        int prelude = ModBriefing.duration(false);
+        check(prelude >= 12000 && prelude <= 15000 && prelude == 13500, "prelude runtime");
+        check(ModBriefing.scene(false, 4499) == 0 && ModBriefing.scene(false, 4500) == 1
+                && ModBriefing.scene(false, 8999) == 1 && ModBriefing.scene(false, 9000) == 2
+                && ModBriefing.scene(false, prelude - 1) == 2, "prelude");
+        check(ModBriefing.duration(true) == 22000 && ModBriefing.scene(true, 17999) == 5
+                && ModBriefing.scene(true, 18000) == 6 && ModBriefing.scene(true, 21999) == 6, "recovery");
+        check(ModContent.safeName(ModBriefing.PRE) && ModContent.safeName(ModBriefing.LOSS)
+                && !ModContent.safeName("video/other.mp4") && !ModContent.safeName("modart/foo.mp4"), "video slots");
+        ModEntry.hold = true;
+        check(ModIntro.dt(40) == 0 && ModIntro.touch(null), "launch inputs");
+        ModEntry.finish();
+        check(!ModIntro.touch(null), "released");
+        System.out.println("VLAUNCH VALUES-OK");
+    }
+}
