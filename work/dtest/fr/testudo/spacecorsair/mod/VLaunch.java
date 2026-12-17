@@ -1,9 +1,48 @@
 package fr.testudo.spacecorsair.mod;
 
+import fr.testudo.spacecorsair.business.loot.SpaceObject;
+import fr.testudo.spacecorsair.business.loot.SpaceObjectType;
+import fr.testudo.spacecorsair.business.player.Inventory;
+
 /** Desktop checks for the launch gates and pack contract. */
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
+    static class TestInventory extends Inventory {
+        int failure;
+        TestInventory() { super(10000); }
+        public void removeObject(SpaceObject item) {
+            if (failure == 1) throw new IllegalStateException();
+            if (failure == 2) return;
+            super.removeObject(item);
+            if (failure == 3) throw new IllegalStateException();
+        }
+        public boolean addObject(SpaceObject item) {
+            if (failure == 4) return false;
+            boolean added = super.addObject(item);
+            if (failure == 5) throw new IllegalStateException();
+            return added;
+        }
+        public void removeCreditInApp(int price) {
+            super.removeCreditInApp(price);
+            if (failure == 6) throw new IllegalStateException();
+        }
+    }
+    static void settlement() {
+        SpaceObjectType gear = SpaceObjectType.extraBooster;
+        for (int fault = 0; fault <= 6; fault++) {
+            TestInventory stock = new TestInventory(), bag = new TestInventory();
+            stock.forceAddObject(new SpaceObject(gear,5));
+            bag.addCreditInApp(20);
+            stock.failure = fault <= 3 ? fault : 0;
+            bag.failure = fault > 3 ? fault : 0;
+            boolean ok = ModOffer.settle(stock,bag,new SpaceObject(gear,5),19,true);
+            check(ok == (fault == 0) && stock.getQuantityOf(gear) == (ok ? 0 : 5)
+                && bag.getQuantityOf(gear) == (ok ? 5 : 0) && bag.getCredit() == 0
+                && bag.getCreditInApp() == (ok ? 1 : 20), "market settlement fault " + fault);
+        }
+    }
     public static void main(String[] args) {
+        settlement();
         check(ModActivation.matches("x","x",false,false) && ModActivation.matches("","",false,false)
             && !ModActivation.matches("x","y",false,false) && !ModActivation.matches(null,"",false,false)
             && !ModActivation.matches("x","x",true,false) && !ModActivation.matches("x","x",false,true), "activation");

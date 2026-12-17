@@ -97,6 +97,42 @@ final class ModOffer {
         ModUi.refreshBar(a);
     }
 
+    // StationActivity serializes purchases on the UI thread. Inventory.removeObject returns void
+    // and can silently ignore absent stock. Verify the reservation before granting any cargo.
+    static boolean settle(Inventory stock, Inventory bag, SpaceObject order, int charge, boolean weekly) {
+        SpaceObjectType type = order.getSpaceObjectType();
+        int qty = order.getQuantity(), before = stock.getQuantityOf(type), held = bag.getQuantityOf(type);
+        long balance = weekly ? bag.getCreditInApp() : bag.getCredit();
+        if (stock == bag || qty <= 0 || before < qty || charge <= 0 || balance < charge
+            || held > Integer.MAX_VALUE - qty || !bag.canFit(order)) return false;
+        boolean paid = false;
+        try {
+            stock.removeObject(new SpaceObject(type,qty));
+            if (stock.getQuantityOf(type) != before - qty) return false;
+            if (!bag.addObject(order) || bag.getQuantityOf(type) != held + qty) return false;
+            if (weekly) bag.removeCreditInApp(charge);
+            else bag.removeCredit(charge);
+            paid = (weekly ? bag.getCreditInApp() : bag.getCredit()) == balance - charge;
+            return paid;
+        } catch (RuntimeException failure) {
+            ModFault.log("market.settle",failure);
+            return false;
+        } finally {
+            if (!paid) {
+                // Check actual deltas, including a throw after the underlying mutation.
+                try {
+                    if (bag.getQuantityOf(type) == held + qty) bag.removeObject(new SpaceObject(type,qty));
+                    if (bag.getQuantityOf(type) == held && stock.getQuantityOf(type) == before - qty)
+                        stock.forceAddObject(new SpaceObject(type,qty,false));
+                    if ((weekly ? bag.getCreditInApp() : bag.getCredit()) == balance - charge) {
+                        if (weekly) bag.addCreditInApp(charge);
+                        else bag.addCredit(charge);
+                    }
+                } catch (RuntimeException rollback) { ModFault.log("market.rollback",rollback); }
+            }
+        }
+    }
+
     // Same UI thread and inventory as StationActivity's quantity picker. Gear only. Stock Inventory.buy
     // debits BOTH wallets for in-app gear, so use its individual inventory primitives for this shelf.
     private void buy(Activity a) {
@@ -106,14 +142,10 @@ final class ModOffer {
         if (now == null || now.period != period || now.shop != shop || now.bag != bag || now.type != type
             || now.weekly != weekly || now.unit != unit || now.charge != charge) { expired(a); return; }
         SpaceObject order = new SpaceObject(type,qty);
-        if ((weekly ? bag.getCreditInApp() : bag.getCredit()) < charge
-            || bag.getQuantityOf(type) > Integer.MAX_VALUE - qty || !bag.canFit(order) || !bag.addObject(order)) {
+        if (!settle(shop.inventory,bag,order,charge,weekly)) {
             Toast.makeText(a,tr("Check your balance and cargo space.","Revisa el saldo y el espacio en la bodega."),Toast.LENGTH_SHORT).show();
             return;
         }
-        if (weekly) bag.removeCreditInApp(charge);
-        else bag.removeCredit(charge);
-        shop.inventory.removeObject(new SpaceObject(type,qty));
         try {
             if (ObjectRegistry.INSTANCE.currentMission != null)
                 ObjectRegistry.INSTANCE.currentMission.missionEngine.onPlayerBuyItem(order);
