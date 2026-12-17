@@ -87,3 +87,32 @@ Hero must be exactly recognizable from the S5 sprite: long black-steel central f
 Under the titan, a considerably smaller but large recognizable silver/gold/navy Spartan octagonal wheel outpost with four open quadrants, blue lights, armed with twin-barrel defensive turrets on all 8 round station sockets; two sections ruptured, sparking and spilling glowing oxygen flame, dark smoking debris in vacuum. Multiple much smaller Sentry frigates with the exact compact silver/navy/gold reference silhouette each fitted with one central Spartan turret, escaping along divergent paths toward the right, blue rectangular drives flaring. Show a few jagged fragments, sparse distant wrecked warships, intense firelight only localized to station and titan. Visually grounded grim deep space, deep near-black negative space, sparse faint stars, high contrast between blood red energy/ember glow, cool subtle metallic rim light and black shadow; realistic rich micro-detail kept readable at title-screen scale. No cartoon, no flat sprite collage. Leave entire LEFTMOST 40% dark and quiet for menu text with no ships, large stars, fire or standout objects there. No UI, no words or letters, no logos or watermark. One image only.
 ~~~
 
+
+## cover_monolith.png
+
+**Subjects:** Spartan Monolith S5 firing a broadside into Kre'tari swarm (Carapace, Rat, Blatte, frigate/cruiser silhouettes).
+
+**References supplied:** shared style image, plus:
+
+- `work/packart_stages/modart/monolith_stage5.webp` — blob `7f8ac05d1b3f4d7f2b688c29961f8792439c10ae `
+- `work/modart/hw_turret_monolith.webp` — blob `17e96bee92b52385df0daa855d37f7673b858212 `
+- `work/modart/kretari_battleship_1.webp` — blob `115907d7201ba638a17207c208da45a331a6eeff `
+- `work/modart/orig_alien_rat0.webp` — blob `eb010eb1cf5f20d12b0126f0280cfdfb3bb19fd3 `
+- `work/modart/orig_alien_blatte.webp` — blob `e5112ca24e293d3b3da01dde3a5186835029193d `
+- `work/modart/kt_frigate.webp` — blob `39e8702b6bae16ee5be058f10592b54b6cfb5d02 `
+- `work/modart/kt_cruiser.webp` — blob `15d2c639d86b1db374847033b710004f1d4004f9 `
+- `work/modart/hw_turret_cap_kretari.webp` — blob `8c4ce19c8fc6670af5e357715ea7a5d0042cb266 `
+
+Owner approved covers 1–3 unchanged; scene 4 onwards: protect the calm dark left 40% and fill all visible turret sockets. Kre'tari hull references assembled into one contact sheet.
+
+**Review / deviations:** All three triple-barrel Monolith turrets and four Carapace turrets visible. Phoenix shape and continuous blue spine clear. Leftmost approximately 37–40% dark and calm, with the extreme edge of the hero touching the 40% boundary; no bright action in the text zone. The wide 2:1 original is close to 19.5:9, though secondary ships/flare near edges and the hero tail are near the crop margin.
+
+**Exact image-generation prompt:**
+
+~~~text
+Use case: stylized-concept; scene 4 of the Space Corsair launch/loading screen cover series, cover_monolith. Create ONE cinematic, realistic volumetric 3D space battle painting in widest landscape available, at least 16:9. Ref 1: third-party art for rendering style, contrast lighting, monumental scale, atmosphere and fleet density ONLY, not its ships or composition. Ref 2: exact Spartan Monolith Stage 5 hero sprite, nose at top. Ref 3: exact Monolith triple-barrel gold/silver weapon turret. Ref 4: Kre'tari Carapace (purple bone chitin at top left), purple organic Rat and Blatte entities (top row), and frigate/cruiser silhouettes (bottom). Ref 5: purple organic Kre'tari turret for Carapace's visible sockets. Use actual game identities, never copy any other franchise.
+Scene: the grand Monolith line battleship fires a full broadside into the attacking purple organic Kre'tari swarm. **COMPOSITION FIRST:** divide the landscape into a dark calm UI field, x=0–40% (nearly black, soft subtle distant navy/violet nebula and minute dim distant stars/debris only) and all consequential objects/bright action on x=42–98%. No giant foreground ship or bright line through the left 40%. Camera pulled back with plenty of negative space. All important silhouettes and weapons completely inside y=15–85%, safe for a future 19.5:9 center crop. Place Monolith at x=62–75%, center-right, flying diagonally toward upper-right; camera high three-quarter dorsal view so all three turrets can be seen and their three barrels clearly visible. 
+The hull's silhouette MUST remain exact to Ref 2: heraldic golden white/silver PHOENIX warship, sharply upturned crown split nose, broad rounded folded wings of layered feather armour curving toward aft, elegant blue luminous central spine all the way down, narrow pointed multi-feather tail cluster. Metallic white/silver primary armour, rich gold trim, dark navy recessed machinery, cool blue energy, fine realistic 3D hull thickness. Exactly three gold-ring dorsal sockets in the wide forward shoulder row, one on midline and one each side: mount actual THREE-barrel steel/gold turret on ALL THREE, aim them toward the enemies on the right, visibly firing coordinated hard blue-white broadside salvos, no blank circles and no fourth turret. Keep the full majestic phoenix identity legible, do not substitute a generic spacecraft, use deeply recessed flat blue power-drive glow (no rocket nozzles).
+On right, a flock of much smaller organic Kre'tari organisms shaped from actual refs: translucent purple chitin bodies with clawed bone hull frames, violet and amber vein-light, a larger Carapace with four organic triple turrets installed in its visible sockets, smaller Rat and Blatte creatures banking toward the battleship, purple organic projectile volleys. Some hit, shattering chitin/debris and tiny sparks; no gore, no horror. Strong warm distant sunlight rim-light and cool blue muzzle flash reflecting on hard armour, shadowed metal, deep blacks and huge space scale, not toy CGI, no flat sprite collage. Vast black void and restrained atmospheric depth. All meaningful fighting within right 58%, no words/logos/watermarks/UI. One single image, full quality.
+~~~
+
