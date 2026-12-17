@@ -199,3 +199,31 @@ Show enormous Varn Bastille fortified siege battleship holding a jump gate again
 Behind the Bastille, original engineering construct resembling Varn station's plum-and-gold modular industrial shapes: a vertically oriented angular three-pylon jump gate framing a spacious open oval of subtle warm white-blue warp energy, quiet rimlights, clear large transit aperture, visibly separate from ship; not a copied gate from another franchise. Varn shield wall around Bastille with contained bright amber-blue impact ripples on right, dark red small raider gunships and occasional organic creatures swarming, small hard weapon streaks and fragments from impacts, no excessive oversized bright explosions. Preserve high contrast between purple armor and orange weapon glow, physical scale with tiny crew-window dots, hard specular metal highlights and deep black shadows. Realistic 3D scene not top-down sprite, no UI/text/lettering/logos/watermark. One image only.
 ~~~
 
+
+## cover_tempest.png
+
+**Subjects:** Ironclad Tempest armoured S5 artillery battleship firing long-range salvo at distant Reaver ships across a nebula.
+
+**References supplied:** shared style image, plus:
+
+- `work/packart_stages/modart/tempest_stage5_armoured.webp` — blob `2d46c7ac09497295f0b0acdba51410c30dd6ea8f `
+- `work/modart/hw_turret_tempest.webp` — blob `53d1875f8fef9587ab5998dc4d5ac224fed8623e `
+- `work/modart/turret_autocannon_s.webp` — blob `aee6996ab567954e0a332be47c95b35ed5aaf786 `
+- `work/modart/viper.webp` — blob `see earlier scene reference `
+- `work/modart/rv_raider.webp` — blob `see earlier scene reference `
+- `work/modart/rv_gunship.webp` — blob `see earlier scene reference `
+- `work/modart/rv_hunter.webp` — blob `see earlier scene reference `
+
+Selected `tempest_stage5_armoured.webp` because the tree contains armoured and stripped variants but no plain `tempest_stage5.webp`; armoured is appropriate for fully equipped S5. `ModIronclad.java` confirms Tempest has six sub-turrets, using the small autocannon turret family. Reaver fleet reference sheet from scene 2.
+
+**Review / deviations:** Three large main batteries and all six rotary sub-turrets are visible and mounted, no empty weapon sockets. Armoured plates, orange X-brace spine and six stern vents preserved. Main action and hot muzzle flashes restricted to right. The dark stern corner protrudes into the lower part of x=35–40%, so the absolute empty 40% boundary is not perfect; the rest of the UI field is quiet. Crop near lower edge but main silhouette fits.
+
+**Exact image-generation prompt:**
+
+~~~text
+Use case: stylized-concept, Space Corsair scene 8 title/loading cover, cover_tempest. Create ONE full-quality wide 2:1 cinematic realistic 3D-painted spacecraft battle, high-detail steel. Ref 1 third-party fleet battle STYLE ONLY: atmosphere, physical lighting, immense scale and density, never copy any ship, specific scene or composition. Ref 2 the exact armoured Tempest Stage 5 Ironclad battleship sprite. Ref 3 exact Tempest triple barrel artillery turret. Ref 4 actual Ironclad-style small rotary autocannon turret reference. Ref 5 Reaver fleet silhouettes (Viper, Raider, Gunship, Hunter), used for tiny far-off targets.
+The LEFT 42% of frame is dark calm black-space UI field with subtle diffuse low-contrast navy/brown nebula and tiny dim distant specks ONLY. No hero, weapon streak, sun, bright nebula edge or large foreground object left of x=44%. Use cinematic 2:1 landscape, pull camera back: hero completely within x=45–81%, y=16–84%; distant targets at x=92–99%, y=20–68%, main details inside safe center crop. Long-range scene with huge sense of separation between close hero and very tiny enemy targets. Camera view high three-quarter from forward quarter, so all nine gun locations on symmetrical dorsal deck are visible. Orient ship horizontally diagonal, prow toward upper-right, showing its armored shoulder panels, stern more left but still after x=45%.
+Hero exact Tempest S5 ARMOUR: elongated olive-green and warm gray industrial wedge, narrower split angular bow, broad shoulder segments, broad flat stern, thick protective armour plates like ref 2, exposed central trussed ladder spine with repeated amber angular X-braces; yellow/orange conduit strips and rearward rows of six square louvered exhaust openings, twin rectangular prow vents, no new silhouette. On the THREE large round silver-rimmed sockets mount the three actual massive olive triple-barrel turrets (one fore-center, two side-by-side in aft middeck). In addition SIX SMALL yellow-ring sub-turret locations each carry one matching compact dark gray gold-accent rotary autocannon (three symmetrically paired rows: upper shoulders near first big gun, middle ahead of aft guns, lower aft). Exact total NINE visible turret bodies: three large + six obviously smaller. All mounted properly, no empty gun socket. The two small square hatches with circular utility details remain hatches. Keep gun barrel directions up-right; three heavy artillery turrets hurl staggered long gold-white bursts and distant shell trails toward extremely small Reaver warships in background, bright remote impact specks; small sub-turrets track nearby drifting projectiles or stay at ready, do not obscure mount count. Artillery distance is the dramatic story, not close-in dogfight. 
+Deep black outer darkness, cool luminous teal/violet nebula on RIGHT only with remote warm glints, contrast dark metallic green battered armor and powerful hot amber weapon light, realistic 3D depth/specularity, minute surface-scale details, fine distant debris. No text, lettering, UI, watermark, faction emblem, no copying other franchise. One image.
+~~~
+
