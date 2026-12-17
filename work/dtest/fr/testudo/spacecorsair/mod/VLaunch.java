@@ -4,6 +4,14 @@ package fr.testudo.spacecorsair.mod;
 public final class VLaunch {
     static void check(boolean b, String label) { if (!b) throw new AssertionError(label); }
     public static void main(String[] args) {
+        check(ModContent.safeName(ModCovers.INDEX) && !ModCovers.slot(ModCovers.INDEX)
+            && ModCovers.slot("covers/mantis_angle3.webp") && !ModCovers.slot("covers/foo/a.webp"), "cover slots");
+        check(!ModCovers.allowed(false,false,false,5,"2d","owned")
+            && !ModCovers.allowed(true,true,false,5,"2d","owned")
+            && !ModCovers.allowed(true,false,true,4,"3d","owned")
+            && ModCovers.allowed(true,false,true,5,"3d","owned_s5")
+            && ModCovers.allowed(true,false,true,1,"2d","owned")
+            && !ModCovers.allowed(true,false,false,5,"3d","boot"), "cover gates");
         java.util.Calendar date = new java.util.GregorianCalendar(2026, 11, 31, 23, 59);
         int day = ModNotice.day(date);
         date.add(java.util.Calendar.MINUTE, 1);

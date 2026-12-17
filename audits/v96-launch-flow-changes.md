@@ -31,3 +31,7 @@ Verifier follow-up. Resolve armoured-only Tempest S5. Advance the bar only for a
 ## 10 · Notices
 
 START opens notices every cold launch unless muted through local midnight, with test profile separate. Read only on the held game frame, omit stale or out-of-sector events and time out the read without blocking Continue. No mission creation. Existing pilots get the warp, new pilots still get Begin before their warp. Skip the board for a connected peer.
+
+## 06 / 07 · Cover contract
+
+The template in codex/onboarding/covers/index.json installs as covers/index.json in a signed build-specific pack. 10 scenes (Bloodforge is the NPC boot scene), 10 S5 game models, up to three equipped angles per model. Model art keys match modart filenames, with an armoured fallback for Tempest. Bounded JSON, strict paths, ownership via availShips, real refit level for titan scenes even if the index says owned. No unlock writes. Only installed assets are offered. Test and normal preferences are separate.

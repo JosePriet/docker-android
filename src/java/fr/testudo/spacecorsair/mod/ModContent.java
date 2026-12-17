@@ -405,7 +405,7 @@ public final class ModContent {
         if (n == null || n.length() > 200 || n.startsWith("/") || n.indexOf('\\') >= 0 || n.contains("..") || n.indexOf(':') >= 0) return false;
         if (n.equals("pack.txt")) return true;
         if (n.equals("ui/splash_emblem.webp")) return true;
-        if (n.startsWith("covers/")) return n.matches("covers/[a-z0-9_]{1,64}\\.webp");
+        if (n.startsWith("covers/")) return n.equals(ModCovers.INDEX) || n.matches("covers/[a-z0-9_]{1,64}\\.webp");
         if (n.equals(ModBriefing.PRE) || n.equals(ModBriefing.LOSS)) return true;
         if (!allowedFolder(n)) return false;
         String l = n.toLowerCase(java.util.Locale.US);
