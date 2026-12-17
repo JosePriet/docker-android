@@ -227,3 +227,33 @@ Hero exact Tempest S5 ARMOUR: elongated olive-green and warm gray industrial wed
 Deep black outer darkness, cool luminous teal/violet nebula on RIGHT only with remote warm glints, contrast dark metallic green battered armor and powerful hot amber weapon light, realistic 3D depth/specularity, minute surface-scale details, fine distant debris. No text, lettering, UI, watermark, faction emblem, no copying other franchise. One image.
 ~~~
 
+
+## cover_pillager.png
+
+**Subjects:** Crimson Reaver Pillager's Due S5 ramming and boarding a Helion battleship in an asteroid belt, with Helion cruiser and Reaver escorts.
+
+**References supplied:** shared style image, plus:
+
+- `work/packart_stages/modart/secret_reaver_stage5.webp` — blob `7221f9a348cec9d6fc512e22d0e6cbf9b8d3298d `
+- `work/modart/hw_turret_secret_reaver.webp` — blob `c87d2eb137eb03d435c8640f11837083d9133bda `
+- `work/modart/helion_cruiser_1.webp` — blob `6ea1f856061c6988b915ad8fb30413926a2aea3a `
+- `work/modart/helion_battleship_1.webp` — blob `ff807c6e3e2c3bb54c49b7eb1e25e2cadf09d340 `
+- `work/modart/hw_turret_cap_helion.webp` — blob `cee767b988e4c1cb8e137c241f71d854d68d5081 `
+- `work/modart/viper.webp` — blob `see earlier scene reference `
+- `work/modart/rv_raider.webp` — blob `see earlier scene reference `
+- `work/modart/rv_gunship.webp` — blob `see earlier scene reference `
+- `work/modart/rv_hunter.webp` — blob `see earlier scene reference `
+
+Helion cruiser, battleship and faction turret in one combined reference sheet; used Reaver small ships sheet from scene 2. Pillager six mount positions confirmed in ModShips.java; S5 artwork has angular armored pedestal details rather than exposed round sockets.
+
+**Review / deviations:** All six triple-barrel hero mounts visible on angular pedestals, six stern apertures, hook-shaped serrated prow and central furnace preserved. Boarding tubes connect to damaged Helion side; turret sockets armed. Helion target shows an additional turret compared with four socket reference, so exact target gun count is an approximation of the design; distant escorts also approximate. Main action right; dark hero stern protrudes slightly into lower x=35–40% and the tip of target is near top crop boundary. UI area remains broadly dark, but strict entire 40% empty criterion not fully achieved.
+
+**Exact image-generation prompt:**
+
+~~~text
+Use case: stylized-concept; scene 9 Space Corsair cinematic launch/loading cover, cover_pillager. One extra-wide 2:1 landscape realistic 3D space-battle painting. Ref 1 STYLE ONLY high-contrast lighting, realism, monumental scale and environment, do not borrow its composition or specific ships. Ref 2 EXACT S5 secret Reaver battleship Pillager's Due. Ref 3 exact three-barrel Reaver turret for Pillager. Ref 4 Helion cruiser (left two circular pads), Helion battleship (middle four circular pads), and Helion faction twin-barrel turret (right). 
+STRICT left 42% black quiet starfield for UI. Make the composition zoomed OUT, keep the complete two main ships and bright collision at x≥48%, y=20–80%, protect top/bottom margins for future 19.5:9 crop. No ship bow, stern, medium-large asteroid, bright streak or explosive glow within left 42%; only tiny dim distant dust, asteroid silhouettes and faint wispy cool nebula. Actual scene in the right half: Pillager's Due larger, centered around (66%,53%), charges nose first diagonally from lower-left towards upper-right into the flank of a smaller Helion battleship on upper-right, its long crimson serrated capture claws visibly hooking around the target's flank. Physical contact kicks off a localized shower of metal fragments, sparks and orange hot plating; extend a few compact telescopic boarding bridges/cables/boarding capsules from the close-set Reaver prow into the broken side plating of target, visibly boarding after ramming, not just shooting. No human bodies/gore. Preserve entire focal silhouettes and contact. 
+Pillager's Due hero design: must be unmistakable exact stage 5 sprite, a long slender deep crimson/black armour vessel, huge serrated crescent pair of forward claw-like hooks flanking an elongated central blade nose, glowing cylindrical red furnace section behind it, central layered red blade spine running to stern, asymmetric-looking worn patchwork heavy angular armor detail, dramatic overlapping swept jagged deep red and gunmetal panels, SIX pointed red recessed drive apertures at rear. Render in actual volumetric depth. The sprite's six angular turrets pedestals are paired on both sides of central blade spine in three rows (forward pair angled red vent plates, center pair angular hexagonal bases, aft pair around red rectangular insets). Per game specs, install EXACTLY SIX prominent triple-barrel reddish Reaver turrets, three per side, no empty mounts, all six countable in high-oblique dorsal view. Turn several to cover the boarding approach, potential hot shots toward right only. Do not confuse this battleship with the larger Crimson Throne, no broad four-engine crescent behemoth. 
+The Helion target must preserve white ceramic/silver body, gold-orange trim, long elegant pointed central prow, blue luminous diamond/rectangular energy cores and swept trailing wings, four circular sockets with FOUR visible white/orange twin-barrel turrets like reference, no empty pads. Off-axis dorsal angle to coexist with ramming. Cratered asteroid field mostly right background, a couple distant Helion cruisers with two armed turrets and tiny red raiders, strong dark background and cold rim light across silver versus red/black, hot collision glow, volumetric perspective, credible siege scale. Do not turn into two ships hovering apart. NO words, logos, UI, lettering or watermarks. One image.
+~~~
+
