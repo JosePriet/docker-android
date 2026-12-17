@@ -116,3 +116,29 @@ The hull's silhouette MUST remain exact to Ref 2: heraldic golden white/silver P
 On right, a flock of much smaller organic Kre'tari organisms shaped from actual refs: translucent purple chitin bodies with clawed bone hull frames, violet and amber vein-light, a larger Carapace with four organic triple turrets installed in its visible sockets, smaller Rat and Blatte creatures banking toward the battleship, purple organic projectile volleys. Some hit, shattering chitin/debris and tiny sparks; no gore, no horror. Strong warm distant sunlight rim-light and cool blue muzzle flash reflecting on hard armour, shadowed metal, deep blacks and huge space scale, not toy CGI, no flat sprite collage. Vast black void and restrained atmospheric depth. All meaningful fighting within right 58%, no words/logos/watermarks/UI. One single image, full quality.
 ~~~
 
+
+## cover_moth.png
+
+**Subjects:** Varn Nebula Moth launching multiple fighter squadrons from six bays against Albatros and Blatte entities.
+
+**References supplied:** shared style image, plus:
+
+- `work/modart/moth.webp` — blob `570aeded082ae07de12b856c9fcc30c887969c15 `
+- `work/modart/hw_turret_moth.webp` — blob `ec3e6476103a17b3cf0f0892664a16b0e0a2bcb6 `
+- `work/modart/albatros.webp` — blob `fce36ef651a6378fd7c5b83a6af5b534b4fb7cd2 `
+- `work/modart/orig_alien_blatte.webp` — blob `e5112ca24e293d3b3da01dde3a5186835029193d `
+- `work/modart/hw_turret_albatros.webp` — blob `efb85651150331f9edda679abcc12b6cdb3f3a71 `
+- `work/modart/drone_aegis.webp` — blob `75909f883a20eb79c0fbdf4074755e977562a5cb `
+
+Albatros, Blatte and Albatros turret combined in one reference sheet. `drone_aegis.webp` was a silhouette cue for tiny carrier drones, not presented as an Aegis in the scene.
+
+**Review / deviations:** All three centerline triple turrets and six bays clearly present; hero remains wholly right of ~41%, left UI area calm. Main subject comfortably inside crop. Nearby Albatros has three armed sockets; distant ship/drone mount count cannot be proven. Drone color and form are cinematic Varn adaptation of the drone reference. No S5 Moth exists anywhere in the pinned Git tree (nor `moth_stage5.webp` at expected path); actual original Moth is used unchanged in identity instead of inventing an S5.
+
+**Exact image-generation prompt:**
+
+~~~text
+Use case: stylized-concept; Space Corsair launch/loading cover scene 5, cover_moth. One full-quality extra-wide 2:1 landscape cinematic realistic three-dimensional space-battle painting. Ref 1 third-party STYLE ONLY for lighting, immense scale, atmosphere and density; never copy ships or composition. Ref 2 exact Nebula Moth carrier sprite (only extant art at pinned ref). Ref 3 Nebula Moth purple triple-barrel turret. Ref 4 authentic game Albatros (red three-spine-mount vessel), Blatte (organic violet spiny creature) and Albatros triple turret shown side by side. Ref 5 small drone silhouette guidance; adapt colour to purple/gold Varn, tiny fully armed drones.
+STRICT LAYOUT BEFORE ANYTHING ELSE: leftmost 42% is a truly calm empty near-black UI text field with only a faint distant nebula and pinpricks of dim stars. No hulls, bright planet/weapon trails, close debris or explosion there. Keep all foreground subjects, launch bays and weapons inside x=46–98%, vertical y=16–84% with breathing room at top/bottom. Vast black space. Put carrier at x=70%, center-right, frame from a raised three-quarter front-side angle, nose pointing right, the entire dorsal silhouette legible and finite; extreme scale, not an enormous close crop.
+Hero: the unmistakeable Varn Syndicate Nebula Moth carrier with regal purple satin armoured six-wing silhouette. Match actual sprite: narrow elongated pointed central spine, six swept overlapping trapezoidal hangar wings (THREE huge distinct dark open recessed launch bays per side, warm white runway strips in them); gold bevels, smooth violet armour, bright pale golden-white axial power accents, six small clustered rear drive nozzles, swept lower gold-edged tails. Three circular mounts aligned along spinal centreline, ALL THREE carry large purple triple-barrel turrets like ref 3, visible from above, no empty circles anywhere. Camera angle shows both dorsal sides and huge 3D depth of hangar bays. Several coordinated drone squadrons emerge directly from SIX hangar openings — tiny relative to carrier, purple/steel and gold silhouettes, amber/blue exhaust point-lights and defensive weapons on all visible sockets; trails aim right and up-right, not left. They engage several red Albatros vessels (all three spine sockets fitted with red triple turrets) and violet organic Blatte entities using exact reference forms. Scale contrast: fighter swarm, far ships with muted lights, tiny sparks and wreck particles, laser salvos and bursts concentrated in right half. Cinematic high-contrast metallic surfaces, dark space, warm rim lighting and purple/amber haze, mechanically credible volumes, huge battle but reserved UI area. No text, symbols, UI, logos, watermarks. Generate only one image.
+~~~
+
