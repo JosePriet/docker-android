@@ -1,0 +1,68 @@
+# Launch covers, redo round 1 (owner review 2026-12-17)
+
+Model: GPT-6.3 Astra, effort Low (owner pick). Image tool as before. Read ART-BRIEF-1.md first; everything there still holds
+(no text, landscape, left 40% calm and dark, style reference = style only). Previous outputs and prompts: branch gpt-results,
+31-launch-covers/ (cover_*.png, NOTES.md). Write redo outputs to 31-launch-covers/redo1/ with the same names and a NOTES.md;
+commit each image as soon as it is done.
+
+## The main fix: weapons
+Owner: "the weapons are all... the same". Every hero carried a generic triple-barrel block. Use the FACTION turret, not the
+hull-specific turret (hw_turret_<ship>.webp are near-identical triple-barrel blocks; ignore them). Load these from
+docker-android branch claude/project-thread-vc8jch, work/modart/:
+
+| Faction | Ships in this batch | Main turret | Missile/pod art |
+|---|---|---|---|
+| Crimson Reavers | Bloodforge (cap_reaver), Crimson Throne, Pillager's Due (secret_reaver) | hw_turret_cap_reaver.webp | hw_missile_crimson_throne.webp, hw_missile_secret_reaver.webp |
+| Spartan Republic | Leviathan, Monolith | hw_turret_cap_spartan.webp | hw_missile_leviathan.webp, hw_missile_monolith.webp |
+| Ironclad Militia | Imperator, Tempest, Ironclad enemies | hw_turret_cap_ironclad.webp + sub-turrets | hw_missile_imperator.webp, hw_missile_tempest.webp |
+| Varn Syndicate | Wraith, Bastille, Nebula Moth | hw_turret_cap_varn.webp | hw_missile_wraith.webp, hw_missile_bastille.webp, hw_missile_moth.webp |
+| Helion Combine | Helion enemies | hw_turret_cap_helion.webp | |
+| Kre'tari Brood | Kre'tari enemies | hw_turret_cap_kretari.webp | |
+| Frontier Authority | Warden enemies | hw_turret_cap_warden.webp | |
+
+Rules for every cover:
+- Each turret on the hero tracks and fires at a DIFFERENT target (no parallel barrels all pointing the same way).
+- Ironclad ships (Imperator, Tempest, the Ironclads fighting the Wraith) show their small sub-turrets, about 45% of a main
+  turret, visible and shooting: 4 on cruisers and smaller, 6 on Tempest / battleships, 8 above battleship
+  (source: src/java/fr/testudo/spacecorsair/mod/ModIronclad.java). Sub-turrets chip at small craft and shoot down missiles.
+- Enemy ships carry their own faction turret from the table.
+- Every ship in frame must be a recognisable in-game design (owner could not recognise some ships in the Bloodforge cover).
+  Use in-game sprites only: work/modart/<name>.webp and work/packart_stages/modart/<name>_stage5.webp.
+- Stations: do NOT use the in-game outposts (poi_*.webp) as reference. Design original, much cooler stations: large
+  orbital fortresses, shipyards with gantries, ring habitats, armoured citadels. EVE Online stations / citadels and
+  similar concept art may be studied for scale and pose only (owner OK); never copy a specific design.
+
+## Per cover
+
+1. **cover_bloodforge** (owner: "looks slick, I like it"). Keep the composition. Change: Reaver faction turrets; give it
+   the Reaver blood aura (refs work/packart/modart/fx_reaver_aura_violent.webp, fx_reaver_aura_build.webp): a dark red
+   bloody haze around the hull. It is taking damage and repairing itself by pulling torn parts from the ships it has
+   destroyed in frame: streams of wreck fragments drawn toward damaged hull sections, glowing red seams where they fuse.
+   Bloodforge has no refit stages; cap_reaver.webp is its final form. Make every other ship a recognisable in-game ship.
+2. **cover_leviathan** (owner: "looks good"). Keep the shield-tanking idea. Change: Spartan faction turrets, each aiming at a
+   different Reaver. Add many SMALL Spartan missile pods along the hull (cover-only addition; much smaller than the main
+   turrets but recognisable), some launching interceptor missiles at the small craft the big turrets cannot track.
+3. **cover_throne**. Reaver faction turrets and the blood aura (as Bloodforge). Replace the station with a much bigger
+   original station design that fills more of the right side, being torn apart, to show the Throne's destructive power.
+4. **cover_monolith** (Phoenix). Owner thinks the render shows the s4 look. Use monolith_stage5.webp (mechanical phoenix,
+   feathered wings) and show the wings FULLY OPEN, flames raring to go, the hull turned golden from the heat, with the s5
+   heat aura (refs work/packart_stages/modart/monolith_stage4_hull_aura.webp, _wingL_aura, _wingR_aura, _hot; s5 is the
+   stronger version). Spartan faction turrets.
+5. **cover_moth**. New concept: seen from below, upside down from a civilian's POV on a space station (or above a city),
+   so only the underbelly and sides of the Moth are visible, huge, filling the sky. A swarm of ships pours out of its
+   hangar bays (Halo-style fleet deployment within minutes). Varn faction turrets. Moth has no S5 sprite; use moth.webp.
+6. **cover_imperator** (owner: "fine"). Keep. Change: Ironclad faction turrets and the visible, firing sub-turrets.
+   Replace the mining outpost with an original station design.
+7. **cover_bastille**. Darker lighting overall. Varn faction weapons. Camera from the side, from a Reaver ship's POV, as if
+   the viewer is part of the Reaver pack closing in to take the Bastille. The portal is visible to the side, with smaller
+   Varn ships waiting by it for the Bastille to pass through while also defending it.
+8. **cover_tempest**. No more firing at empty space: the Tempest alone with a small escort of Ironclad frigates
+   (ironclad_frigate_1.webp), a showcase of its might. Ironclad turrets plus its 6 sub-turrets.
+9. **cover_pillager**. Side view. The Pillager's Due rams clean through a Spartan hull that is shown fully wrecked and
+   splitting in half (think of the Halo moment where a ship warps in and rams straight through an enemy capital ship). No
+   turret shooting the rammed ship. Reaver faction turrets on the Pillager.
+10. **cover_wraith** (owner: "hits right"). Keep. Change: Varn faction turrets; its two rear sliding doors are its twin
+    missile launchers (ModShips: twinMissiles; ModHardpoints MISSILES pads at the stern): show both doors open with
+    missiles (hw_missile_wraith.webp) launching. The Ironclad ships it fights get Ironclad turrets and sub-turrets.
+
+Order: 1, 4, 2, 3, then the rest. After 1 and 4, stop and report the commit SHA for review.
