@@ -61,9 +61,13 @@ public final class ModPrologue {
     static final String DONE = "v46_prologue_done";
     static final String TEST_FLAG = "corsair_prologue";   // emulator only: replay it on a save that already played it
 
-    private static boolean pending, started, armed;
+    private static final String WAITING = "v95_prologue_waiting";
+    private static volatile boolean pending, accepted;
+    private static boolean started, armed;
+    private static long nextCardCheck;
+    private static java.lang.ref.WeakReference<android.app.Activity> cardOwner;
     /** True from the first frame of the prologue until the process restarts: saves are blocked and jumps refused. */
-    public static boolean active;
+    public static volatile boolean active;
     private static boolean ending, finished;
     private static int left, briefMs, endMs;
     private static long enteredAt;
@@ -82,6 +86,9 @@ public final class ModPrologue {
     /** Fresh save (Main.onFirstStart, through ModIntro.firstStart). */
     public static void firstStart() {
         if (done()) return;
+        // Main has already cleared firstStart. The updater can restart us before Begin.
+        SharedPreferences p = ModQol.prefs();
+        if (p != null) p.edit().putBoolean(WAITING, true).commit();
         pending = true;
         ModDev.ev("prologue", "pending (first start)");
     }
@@ -91,8 +98,53 @@ public final class ModPrologue {
         ending = false;
         finished = false;
         started = false;
+        accepted = false;
         pending = true;
         ModDev.ev("prologue", "pending (replay)");
+    }
+
+    static void resumePending(Context c) {
+        SharedPreferences p = c.getSharedPreferences("modqol", Context.MODE_PRIVATE);
+        if (p.getBoolean(WAITING, false) && !p.getBoolean(DONE, false)
+                && !ModDev.testFlag("corsair_noprologue")) pending = true;
+    }
+
+    static boolean waiting() { return pending; }
+
+    // UI thread only. A slow manifest may finish after the warning or the fight starts.
+    static boolean ownsScreen() {
+        return active || (pending && (accepted || (cardOwner != null && cardOwner.get() != null)));
+    }
+
+    private static void requestBegin() {
+        long now = SystemClock.uptimeMillis();
+        if (now < nextCardCheck) return;
+        nextCardCheck = now + 250;
+        final android.app.Activity a = ObjectRegistry.INSTANCE.mainActivity;
+        if (a == null) return;
+        a.runOnUiThread(new Runnable() {
+            public void run() {
+                if (!pending || accepted || a != ObjectRegistry.INSTANCE.mainActivity || a.isFinishing()
+                        || !a.hasWindowFocus() || ModUpdate.waitForUpdate()
+                        || (cardOwner != null && cardOwner.get() == a)) return;
+                if (ModDev.noDialog(null)) { accepted = true; return; }
+                try {
+                    boolean es = ModLang.spanish();
+                    android.app.AlertDialog card = new android.app.AlertDialog.Builder(a, android.app.AlertDialog.THEME_HOLO_DARK)
+                        .setTitle(es ? "Prólogo  /  Señal de auxilio" : "Prologue  /  Distress signal")
+                        .setMessage(es ? "La recompensa era una trampa. La Bloodforge bloquea la salida.\n\nMantén la distancia y esquiva la embestida. Resiste dos minutos."
+                            : "The bounty was a trap. The Bloodforge blocks your escape.\n\nKeep your distance and dodge the ram. Hold out for two minutes.")
+                        .setCancelable(false)
+                        .setPositiveButton(es ? "Comenzar" : "Begin", new android.content.DialogInterface.OnClickListener() {
+                            public void onClick(android.content.DialogInterface d, int which) {
+                                if (a == ObjectRegistry.INSTANCE.mainActivity && !a.isFinishing()) accepted = true;
+                            }
+                        }).show();
+                    cardOwner = new java.lang.ref.WeakReference<android.app.Activity>(a);
+                    card.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setTextColor(ModRefitScreen.GOLD);
+                } catch (android.view.WindowManager.BadTokenException gone) { /* retry with the next foreground window */ }
+            }
+        });
     }
 
     /** True while the prologue owns the game: StorageManager saves are dropped (hooks46). */
@@ -134,6 +186,23 @@ public final class ModPrologue {
         enter(ps);
     }
 
+    // Hull only, after shields. A short burst can hurt, but overlapping flak cannot spend
+    // a minute's worth of damage in a second. Unused protection never heals either ship.
+    static final float BURST = .05f;
+    private static float budget;
+    static float refill(float remaining, long ms) {
+        return Math.min(BURST, remaining + .0095f * ms / 1000f);
+    }
+
+    static float hullHit(Element target, float hit) {
+        if (!active || target == null || hit <= 0) return hit;
+        if (target == boss) return Math.min(hit, Math.max(0f, boss.life - bossMax * BOSS_FLOOR));
+        if (!(target instanceof PlayerShip) || target.maxLife <= 0) return hit;
+        float paid = Math.min(hit, budget * target.maxLife);
+        budget = Math.max(0f, budget - paid / target.maxLife);
+        return paid;
+    }
+
     /** PlayerShip.applyDamage (hooks46b): the damage the hull is allowed to take this hit.
      *  The engine kills synchronously when life reaches 0, so clamping once per frame in {@link #tick} is not enough:
      *  one Bloodforge salvo between two frames would run the stock death screen, credit penalty and achievements.
@@ -155,6 +224,7 @@ public final class ModPrologue {
         if (finished) return;
         if (pending && !started) {
             if (ps == null || ps.removed || ObjectRegistry.INSTANCE.game == null || !ObjectRegistry.INSTANCE.game.started) return;
+            if (!accepted) { requestBegin(); return; }
             armed = true;      // the swap itself runs from preFrame(), outside the physics loop
             return;
         }
@@ -169,7 +239,10 @@ public final class ModPrologue {
                 endBeat(ps, j);
                 return;
             }
-            if (!paused) left -= j;
+            if (!paused) {
+                left -= j;
+                budget = refill(budget, j);
+            }
             if (ps.life < ps.maxLife * HULL_FLOOR) {   // a Bloodforge salvo must never reach the engine's own death flow
                 ps.life = ps.maxLife * HULL_FLOOR;
                 ps.lifeInPourc = 100f * HULL_FLOOR;
@@ -189,13 +262,14 @@ public final class ModPrologue {
     /** Writes the pristine save, then takes the game over. */
     private static void enter(PlayerShip ps) {
         started = true;
-        pending = false;
         try {
             SharedPreferences p = ModQol.prefs();
-            if (p != null) p.edit().putBoolean(DONE, true).commit();   // before anything that can throw: never replay it
+            if (p != null) p.edit().remove(WAITING).putBoolean(DONE, true).commit();
             ObjectRegistry.INSTANCE.storageManager.save();       // the fresh save, exactly as the tutorial wants it
             backup();                                            // and a byte copy of it, restored before the restart
             active = true;
+            pending = false;
+            budget = BURST;
             strings();
             outfit();
             // the tutorial mission is already set up for after the restart; it must not narrate over the prologue
@@ -459,7 +533,7 @@ public final class ModPrologue {
 
     private static void strings() {
         sBrief1 = ModLang.tr("BOUNTY: BLOODFORGE - 2,000,000 cr");
-        sBrief2 = ModLang.tr("Crimson Reaver flagship, level 40. Kill it and you are set for life.");
+        sBrief2 = ModLang.spanish() ? "Sal de la trayectoria roja antes de la embestida." : "Move out of the red lane before the ram.";
         sTimer = ModLang.tr("REAVER REINFORCEMENTS IN");
         sBossName = ModLang.tr("Crimson Reavers flagship: Bloodforge");
         sFloor = ModLang.tr("Its armour is holding. Nothing you carry can cut through that hull.");

@@ -181,6 +181,16 @@ public final class ModUpdate {
     private static volatile boolean busy;
     private static volatile boolean restartNeeded;
     private static boolean autoDone, receiver;
+    private static long waitUntil;
+    private static java.lang.ref.WeakReference<AlertDialog> offer;
+
+    // UI thread. Bound only the silent check. A chosen download still owns the screen
+    // after Close, until its worker exits. Late offers stay available through Updates.
+    static boolean waitForUpdate() {
+        AlertDialog d = offer == null ? null : offer.get();
+        return busy || android.os.SystemClock.uptimeMillis() < waitUntil
+            || (d != null && d.isShowing() && d.getWindow().getDecorView().getWindowToken() != null);
+    }
     private static TextView menuLabel;
     private static Runnable panelRefresh;
     private static Context app;
@@ -339,13 +349,20 @@ public final class ModUpdate {
             if (autoDone || a == null) return;
             autoDone = true;
             app = a.getApplicationContext();
+            ModPrologue.resumePending(app);
             ModContent.ensure(app);
             if (ModContent.notice != null) toast(tr(ModContent.notice));
             if (!online(app)) return;
+            waitUntil = android.os.SystemClock.uptimeMillis() + 4000;
             new Thread(new Runnable() {
                 public void run() {
                     final Plan m = fetch(app);
-                    if (m != null && m.available()) post(new Runnable() { public void run() { refreshLabel(); prompt(m); } });
+                    post(new Runnable() { public void run() {
+                        waitUntil = 0;
+                        if (m == null || !m.available()) return;
+                        refreshLabel();
+                        if (!ModPrologue.ownsScreen()) prompt(m);
+                    } });
                 }
             }, "update-check").start();
         } catch (Throwable t) { /* never block a screen */ }
@@ -377,7 +394,7 @@ public final class ModUpdate {
             s.append("\n\n").append(game ? quote(plan.bytes, plan.space) : quote(plan.content.bytes, plan.content.space));
             if (game && !plan.afterInstall.missing.isEmpty()) s.append("\n").append(tr("Content after installation")).append("\n")
                 .append(quote(plan.afterInstall.bytes, plan.afterInstall.space));
-            new AlertDialog.Builder(a).setTitle(tr("Update available")).setMessage(s.toString())
+            AlertDialog prompt = new AlertDialog.Builder(a).setTitle(tr("Update available")).setMessage(s.toString())
                 .setPositiveButton(tr("Download update"), new android.content.DialogInterface.OnClickListener() {
                     public void onClick(android.content.DialogInterface d, int w) {
                         show(a);
@@ -385,6 +402,7 @@ public final class ModUpdate {
                     }
                 })
                 .setNegativeButton(tr("Later"), null).show();
+            offer = new java.lang.ref.WeakReference<AlertDialog>(prompt);
         } catch (Throwable t) { toast(tr("A game update is ready. Open the menu, then Updates.")); }
     }
 
@@ -686,6 +704,7 @@ public final class ModUpdate {
         dlg.setOnDismissListener(new android.content.DialogInterface.OnDismissListener() { public void onDismiss(android.content.DialogInterface d) { panelRefresh = null; } });
         fill(a, box, dlg);
         dlg.show();
+        offer = new java.lang.ref.WeakReference<AlertDialog>(dlg);
         if (last == null && !busy) work(a, new Job() { public void run() { fetch(app); } });
     }
 

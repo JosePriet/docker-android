@@ -1,0 +1,52 @@
+package fr.testudo.spacecorsair.mod;
+
+import fr.testudo.spacecorsair.engine.Vector2;
+
+/** v95 scripted fight. Deterministic movement and worst-case damage envelope, no Android UI. */
+public final class VPrologue {
+    static void check(boolean ok, String name) {
+        if (!ok) throw new AssertionError(name);
+    }
+
+    public static void main(String[] args) {
+        check(ModPrologue.FIGHT_MS == 120000 && ModPrologue.BOSS_FLOOR == .12f
+            && ModPrologue.DEATH_HULL == .10f, "owner thresholds");
+        check(ModTitanAI.RAM_GAP == 20000 && ModTitanAI.WINDUP == 1500, "warning and cooldown");
+        for (int dt : new int[] {10, 16, 33, 100}) {
+            Vector2 pos = new Vector2(), target = new Vector2(3000, 0), velocity = new Vector2();
+            ModTitanAI.T s = new ModTitanAI.T();
+            for (int t = 0; t < 20000; t += dt) {
+                velocity.set(9, 9); // simulate pursuit trying to override the scripted velocity
+                ModTitanAI.approach(pos, target, velocity, s, dt);
+                check(velocity.x <= 1.101f && velocity.y == 0, "cruise cap");
+                pos.add(velocity.x * dt / 10f, 0);
+            }
+            check(Math.abs(target.x - pos.x - 1750) < 30, "brakes at standoff");
+            s.p2.set(1, 0);
+            target.set(0, 3000); // dodge sideways after the lane lights
+            float travel = 0;
+            for (s.act2 = ModTitanAI.WINDUP + ModTitanAI.DASH; s.act2 > 0; s.act2 -= dt) {
+                ModTitanAI.approach(pos, target, velocity, s, dt);
+                check(velocity.y == 0 && (s.act2 <= ModTitanAI.DASH || velocity.x == 0), "locked lane");
+                travel += velocity.x * dt / 10f;
+            }
+            check(Math.abs(travel - 544) <= dt * .34f + .01f, "ram travel");
+            float budget = ModPrologue.BURST, hull = 1f;
+            int elapsed = 0;
+            while (hull > ModPrologue.DEATH_HULL && elapsed < ModPrologue.FIGHT_MS) {
+                hull -= budget; // enough post-shield damage every frame to exhaust the entire allowance
+                budget = ModPrologue.refill(0, dt);
+                elapsed += dt;
+            }
+            check(elapsed >= 89000 && elapsed < 90000, "continuous fire can still end the fight");
+            System.out.println("dt=" + dt + " ram=" + travel + " saturated hull loss ms=" + elapsed);
+        }
+        check(ModPrologue.refill(.04f, 5000) == ModPrologue.BURST, "no stored damage after kiting");
+        check(ModPrologue.refill(.01f, 0) == .01f, "paused");
+        check(!ModIntro.holdDialog(null, 0, 0, 0, 0, false, null), "Genesis normally free");
+        ModPrologue.replay();
+        check(ModIntro.holdDialog(null, 0, 0, 0, 0, false, null) && ModIntro.touch(null)
+            && ModIntro.dt(50) == 0 && !ModPrologue.blockSave(), "waiting gate before the save swap");
+        System.out.println("VPROLOGUE VALUES-OK");
+    }
+}
