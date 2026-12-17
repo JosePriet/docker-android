@@ -59,6 +59,22 @@ public class ModV34 {
         return f < 0 ? 0 : f;
     }
 
+    /**
+     * v94: extra XP after a credited enemy kill. At a gap of 10+ a light ship takes at most
+     * 15 kills per bar. Ease back to 33 at +1, then use v57 alone. Keep the original award
+     * for bounty maths and leave the shared CivilShip XP path alone.
+     */
+    public static int catchUpXp(int level, long remainder, int enemy, int paid) {
+        if (paid <= 0 || level >= CAP || enemy < 26) return 0;
+        // Ennemis has already paid the integer award. A smaller remainder means it
+        // crossed a level. Multi-level awards always exceed the floor.
+        int pilot = remainder < paid ? level - 1 : level;
+        if (pilot < 16 || enemy <= pilot) return 0;
+        int kills = 15 + 2 * Math.max(0, 10 - (enemy - pilot));
+        int floor = (int) ((XP_V57[pilot] + kills - 1) / kills);
+        return Math.max(0, floor - paid);
+    }
+
     static final String RELEVEL_KEY = "v57_xp_relevel";
 
     /** {level, curXp} for a total XP on a table (level capped at CAP). */
