@@ -80,3 +80,9 @@ All sizes are pack targets. The APK needs no new media. Use the paths in codex/o
 ## Validation
 
 Java 8 source/target compilation, dx at minimum SDK 14, smali assembly and dex2jar JVM checks cover VLaunch, VPrologue, V60U, VDoom and VReav. The signed build, APK byte limit, playback with production media and foreground lifecycle on a phone still require release verification.
+
+## Activation review at 9853a27a
+
+Findings 1–3 and 6. The activation reply belongs to the installed update across activity recreation. It uses the application context and the queue's existing activity-independent reply path. Other queue clients keep their activity checks. Once saved, the result waits in memory until a live, focused preload page claims it. Losing focus no longer re-arms the timer or commits preferences again. The replacement can join a running save or consume its result after a gap with no window. A cold process reads the installed chain normally. A failed activation clears the panel flag. A retry after a failed restart reuses the saved result.
+
+VLaunch drains a real queued job, delays the UI callback across recreation and checks one save, ten unfocused checks, one restart, retry, timeout and held launch. Save and profile flush stay on the game or station-pause thread. Focus handling and the foreground restart stay on the UI thread.

@@ -292,8 +292,9 @@ final class ModLaunch extends ModLaunchPanel {
             ModUpdate.launchDownload(a, plan);
             transfer();
         } else if ("activate".equals(key)) {
+            activationPage = page;
             ModActivation.activate(this);
-        }
+        } else if ("retryActivation".equals(key)) apply();
         else if ("covers".equals(key)) browse(0);
         else if ("prev".equals(key)) browse(preview - 1);
         else if ("next".equals(key)) browse(preview + 1);
@@ -368,12 +369,25 @@ final class ModLaunch extends ModLaunchPanel {
     }
 
     boolean activating;
+    int activationPage = -1;
+    public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (focused && activating && activationPage == page) {
+            final int id = page;
+            root.post(new Runnable() {
+                public void run() { if (live(id)) ModActivation.activate(ModLaunch.this); }
+            });
+        }
+    }
     void failedActivation() {
+        activating = false;
+        activationPage = -1;
         reset();
         line(tr("Could not load the new content.","No se pudo cargar el contenido nuevo."),16,WHITE);
-        action("activate",tr("Retry","Reintentar"),true);
+        action("retryActivation",tr("Retry","Reintentar"),true);
     }
     void apply() {
+        activationPage = -1;
         activating = true;
         ModScene scene = ModScene.ALL[1];
         backdrop(scene);

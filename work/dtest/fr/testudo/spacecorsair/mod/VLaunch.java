@@ -3,6 +3,8 @@ package fr.testudo.spacecorsair.mod;
 import fr.testudo.spacecorsair.business.loot.SpaceObject;
 import fr.testudo.spacecorsair.business.loot.SpaceObjectType;
 import fr.testudo.spacecorsair.business.player.Inventory;
+import fr.testudo.spacecorsair.mod.ModActivation.Handoff;
+import fr.testudo.spacecorsair.mod.ModActivation.Handoff.Action;
 
 /** Desktop checks for the launch gates and pack contract. */
 public final class VLaunch {
@@ -71,7 +73,39 @@ public final class VLaunch {
                 check(smaller*unit % 20 != 0, "smallest exact lot");
         }
     }
+    static void activationHandoff() {
+        // Run the real queue. Detach the first panel before its posted completion is delivered.
+        final java.util.List<Runnable> ui = new java.util.ArrayList<Runnable>();
+        final int[] saves = {0};
+        Handoff handoff = new Handoff();
+        check(handoff.advance(true,false) == Action.SAVE, "start one save");
+        ModGameQueue.enqueue(new java.util.concurrent.Callable<String>() {
+            public String call() { saves[0]++; return "saved"; }
+        }, handoff, new ModGameQueue.Dispatch() {
+            public void post(Runnable r, long delay) { if (delay == 0) ui.add(r); }
+        });
+        ModGameQueue.drain();
+        check(saves[0] == 1 && ui.size() == 1 && handoff.canDeliver(), "activity-independent completion");
+        check(handoff.advance(true,false) == Action.WAIT, "replacement joins pending save");
+        ui.remove(0).run(); // no window exists when done runs
+        for (int i = 0; i < 10; i++)
+            check(handoff.advance(false,false) == Action.WAIT, "unfocused waits without another save");
+        check(handoff.advance(true,false) == Action.RESTART && handoff.advance(true,false) == Action.WAIT
+            && saves[0] == 1, "focused replacement consumes completion once");
+        handoff.restartFailed();
+        check(handoff.advance(true,false) == Action.RESTART, "restart retry reuses completed save");
+        Handoff failed = new Handoff();
+        check(failed.advance(true,false) == Action.SAVE, "attempt save");
+        failed.notice(true);
+        check(failed.advance(true,false) == Action.WAIT, "claimed job still running");
+        failed.notice(false);
+        check(failed.advance(true,false) == Action.FAILED && failed.advance(true,false) == Action.SAVE,
+            "unclaimed timeout allows retry");
+        check(new Handoff().advance(true,true) == Action.RESTART, "held launch needs no gameplay save");
+    }
+
     public static void main(String[] args) {
+        activationHandoff();
         settlement();
         weeklyStock();
         check(ModActivation.matches("x","x",false,false) && ModActivation.matches("","",false,false)

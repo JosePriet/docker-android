@@ -11,6 +11,44 @@ final class ModActivation {
     static volatile boolean pending;
     private static java.lang.ref.WeakReference<ModLaunch> owner;
 
+    // One process owns this installation. Recreating a window must not cancel or repeat its save.
+    // Only the main thread changes this state. A cold start already reads the installed chain.
+    static class Handoff extends ModGameQueue.Reply {
+        enum Action { WAIT, SAVE, RESTART, FAILED }
+        private boolean saving, saved, restarting, failed;
+
+        Handoff() { super(null); } // process callback, no Activity retained by the queue
+
+        Action advance(boolean focused, boolean heldLaunch) {
+            if (!focused || saving || restarting) return Action.WAIT;
+            if (failed) {
+                failed = false;
+                return Action.FAILED;
+            }
+            if (!heldLaunch && !saved) {
+                saving = true;
+                return Action.SAVE;
+            }
+            restarting = true;
+            return Action.RESTART;
+        }
+
+        void restartFailed() { restarting = false; }
+        void notice(boolean running) { if (!running) done(null); }
+        void done(String result) {
+            if (!saving) return;
+            saving = false;
+            saved = "saved".equals(result);
+            failed = !saved;
+            changed();
+        }
+        void changed() {
+            ModLaunch panel = owner == null ? null : owner.get();
+            if (panel != null) activate(panel);
+        }
+    }
+    private static final Handoff handoff = new Handoff();
+
     static void track(ModLaunch launch) {
         owner = new java.lang.ref.WeakReference<ModLaunch>(launch);
     }
@@ -18,13 +56,14 @@ final class ModActivation {
     // A manual update can finish while the screen is asleep or its Activity is being replaced.
     // Defer the handoff to a focused window. A normal launch transfer has its own progress loop.
     static void deliver(Activity a) {
-        if (!pending || ModUpdate.working() || a.isFinishing() || ModPrologue.active) return;
+        if (!pending || ModUpdate.working() || a.isFinishing() || a.isChangingConfigurations() || ModPrologue.active) return;
         ModLaunch current = owner == null ? null : owner.get();
         try {
-            if (current != null && current.isShowing() && !current.disposed && !current.gone()) {
+            if (current != null && current.isShowing() && !current.disposed && !current.gone()
+                    && !current.a.isChangingConfigurations() && (current.a == a || ModEntry.hold)) {
                 ModUpdate.dismissUpdates();
                 if (!current.activating) current.apply();
-            } else if (!ModEntry.hold && !a.isChangingConfigurations()) {
+            } else if (!ModEntry.hold) {
                 ModUpdate.dismissUpdates();
                 ModLaunch panel = new ModLaunch(a);
                 panel.show();
@@ -48,12 +87,17 @@ final class ModActivation {
         return matches(key, ModContent.chainKey(c), ModContent.safeMode(c), ModContent.notice != null);
     }
 
-    static void activate(final ModLaunch panel) {
-        final int page = panel.page;
-        if (ModEntry.hold) {
-            if (!restart(panel.a)) panel.failedActivation();
+    static void activate(ModLaunch panel) {
+        if (owner == null || owner.get() != panel || !panel.activating
+                || !panel.live(panel.activationPage) || panel.gone() || panel.a.isChangingConfigurations()) return;
+        Handoff.Action action = handoff.advance(panel.root.hasWindowFocus(), ModEntry.hold);
+        if (action == Handoff.Action.WAIT) return;
+        if (action == Handoff.Action.FAILED) { panel.failedActivation(); return; }
+        if (action == Handoff.Action.RESTART) {
+            if (!restart(panel.a)) { handoff.restartFailed(); panel.failedActivation(); }
             return;
         }
+        final Context app = panel.a.getApplicationContext();
         // Station menus can pause the game loop. Use the existing pause-lock/game-thread
         // queue rather than saving concurrently with a frame or another purchase.
         ModGameQueue.submit(new java.util.concurrent.Callable<String>() {
@@ -61,21 +105,11 @@ final class ModActivation {
                 if (ModPrologue.active || ModTestMode.profileUncertain) return null;
                 ObjectRegistry.INSTANCE.storageManager.save();
                 for (String file : ModTestMode.PREFS)
-                    if (!panel.a.getSharedPreferences(file,0).edit()
+                    if (!app.getSharedPreferences(file,0).edit()
                         .putLong("v96_flush",System.currentTimeMillis()).commit()) return null;
                 return "saved";
             }
-        }, new ModGameQueue.Reply(panel.a) {
-            void notice(boolean running) {
-                if (panel.live(page) && !running) panel.failedActivation();
-            }
-            void done(String result) {
-                if (!panel.live(page)) return;
-                if (result == null) { panel.failedActivation(); return; }
-                if (!panel.root.hasWindowFocus()) { panel.apply(); return; }
-                if (!restart(panel.a)) panel.failedActivation();
-            }
-        });
+        }, handoff);
     }
 
     private static boolean restart(Activity a) {
