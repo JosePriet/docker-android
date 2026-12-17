@@ -528,8 +528,8 @@ public class ModV35 {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             SpaceObjectType t = currentShip();
             if (t == null || ps == null) return null;
-            if (!ps.isDocked) return ModLang.tr("Dock at a station to refit.");
             if (ModX0.isDev(t)) return null;   // v91: the X-0 switches forms for free (ModX0.choose), never the paid path
+            if (!ps.isDocked) return ModLang.tr("Dock at a station to refit.");
             int n = level(t);
             if (n >= REFIT_MAX) return ModLang.tr("This hull is fully refitted.");
             int c = cost(n + 1, hullPrice(t)), need = partsFor(n + 1);

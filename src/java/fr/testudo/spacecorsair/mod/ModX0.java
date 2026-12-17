@@ -2,13 +2,14 @@ package fr.testudo.spacecorsair.mod;
 
 import android.content.SharedPreferences;
 import fr.testudo.spacecorsair.business.loot.SpaceObjectType;
+import fr.testudo.spacecorsair.business.player.PlayerCanon;
 import fr.testudo.spacecorsair.business.player.PlayerShip;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
 import fr.testudo.spacecorsair.engine.Vector2;
 
 /**
  * v91 (owner 2026-12-16): DEV Prototype X-0 "Project Thanatos" forms I-V (Astra 6.3 High design D, approved 19:21 UTC).
- * - Free switching: any form to any form, docked, no credits / parts / cores / cooldown. X-0 only; every other hull keeps
+ * - Free switching: any form to any form, docked or flying, no credits / parts / cores / cooldown. X-0 only; every other hull keeps
  *   the paid refit. Pref dev_x0_form 1..5 stands in for the refit level (0, 4, 6, 8, 10), so stage(level) = 0, 2, 3, 4, 5
  *   and the stage art dev_prototype_stage2..5 (stages pack) follow everywhere the game reads ModV35.level.
  * - Per-form stat profiles replace the generic refit picks (values do not stack; each is relative to form I).
@@ -126,13 +127,21 @@ public final class ModX0 {
         }, reply);
     }
 
+    /** Check at execution time. Heat is still zero on the first frame of CHARGE. */
+    static String switchBlock(PlayerShip ps) {
+        if (ModPrologue.active) return ModLang.tr("Forms are unavailable during the prologue.");
+        if (ModTitan.busy()) return ModLang.tr("Wait for the doomsday to finish firing.");
+        if (!ps.isDocked && (ps.removed || ps.life <= 0)) return ModLang.tr("Refit failed.");
+        return null;
+    }
+
     private static String chooseNow(int f) {
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             SpaceObjectType t = ModV35.currentShip();
-            if (t == null || ps == null || !isDev(t)) return null;
-            if (!ps.isDocked) return ModLang.tr("Dock at a station to refit.");
-            if (ModPrologue.active) return null;
+            if (t == null || ps == null || !isDev(t) || ps.shipSpec != ModShips.hull(t).spec) return null;
+            String block = switchBlock(ps);
+            if (block != null) return block;
             int want = clamp(f), was = form();
             if (want == was) return label(want);
             SharedPreferences p = ModQol.prefs();
@@ -140,13 +149,34 @@ public final class ModX0 {
             // the hull and shield keep their fill fraction across the switch
             float lifeFrac = ps.maxLife > 0 ? ps.life / ps.maxLife : 1;
             float shFrac = ps.shield != null && ps.shield.capacity > 0 ? ps.shield.currentValue / ps.shield.capacity : 1;
-            if (!p.edit().putInt(PREF, want).commit()) return null;
+            PlayerCanon[] old = ps.playerCannons;
+            if (!p.edit().putInt(PREF, want).commit()) {
+                p.edit().putInt(PREF, was).commit();   // a failed commit may still change the in-memory value
+                return null;
+            }
             try {
-                ps.applyGear();   // ModV38.syncTurrets moves the turrets, ModV35.apply the profile, Mod.frame the art
-                if (ps.maxLife > 0) ps.life = Math.min(ps.maxLife, Math.max(1, lifeFrac * ps.maxLife));
-                if (ps.shield != null) ps.shield.currentValue = Math.min(ps.shield.capacity, shFrac * ps.shield.capacity);
+                // Install pads first so syncTurrets need not recursively rebuild the cannons.
+                ModV38.setStage(ModShips.hull(t), stageOf(want));
+                ps.applyGear();
+                // Swapping must not grant another volley while the previous one reloads.
+                if (old != null && old.length > 0 && ps.playerCannons != null) {
+                    for (int i = 0; i < ps.playerCannons.length; i++) {
+                        PlayerCanon prev = old[i % old.length], next = ps.playerCannons[i];
+                        next.nextShootAllowed = prev.nextShootAllowed;
+                        next.alreadyFireForThisFinger = prev.alreadyFireForThisFinger;
+                    }
+                }
+                ModLan.formChanged();
             } catch (Throwable refresh) {
-                // durable, reapplied on load
+                ModFault.log("ModX0.choose", refresh);
+                p.edit().putInt(PREF, was).commit();
+                ModV38.setStage(ModShips.hull(t), stageOf(was));
+                ps.applyGear();
+                ps.playerCannons = old;
+                return null;
+            } finally {
+                if (ps.maxLife > 0) ps.life = Math.min(ps.maxLife, lifeFrac * ps.maxLife);
+                if (ps.shield != null) ps.shield.currentValue = Math.min(ps.shield.capacity, shFrac * ps.shield.capacity);
             }
             ModDev.ev("x0form", "form " + was + " -> " + want + " turrets " + (ps.playerCannons == null ? 0 : ps.playerCannons.length));
             return ModLang.tr("Form set: ") + label(want);

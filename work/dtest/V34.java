@@ -6,6 +6,28 @@ static void eq(String n,double got,double want,double tol){boolean ok=Math.abs(g
 public static void main(String[] a) throws Exception{
 long[] xp=ModV34.xpCap();eq("xp entries",xp.length,41,0);eq("xp L16 v57",xp[16],9400,0);eq("xp L17 v57",xp[17],10500,0);for(int i=1;i<40;i++)if(xp[i]<xp[i-1])eq("xp never drops L"+i,xp[i],xp[i-1],0);{long[] ra=ModV34.levelOf(ModV34.totalOf(14,0,ModV34.xpCapOld()),xp);eq("relevel old L14 -> 22",ra[0],22,0);long[] b=ModV34.levelOf(ModV34.totalOf(10,500,ModV34.xpCapOld()),xp);eq("relevel old L10 -> 16",b[0],16,0);long[] c=ModV34.levelOf(ModV34.totalOf(40,0,ModV34.xpCapOld()),xp);eq("relevel cap 40",c[0],40,0);eq("relevel cap xp 0",c[1],0,0);long[] d=ModV34.levelOf(ModV34.totalOf(0,0,ModV34.xpCapOld()),xp);eq("relevel new game 0",d[0],0,0);eq("relevel keeps xp",ModV34.totalOf((int)b[0],b[1],xp),ModV34.totalOf(10,500,ModV34.xpCapOld()),0);}
 long tot=0;for(int i=0;i<40;i++)tot+=xp[i];eq("xp total to L40 (v57 824,200)",tot,824200,0);
+// v94: the bounty hook receives the integer XP already credited by Ennemis.
+eq("L16 total",ModV34.totalOf(16,0,xp),60300,0);
+eq("L34 total",ModV34.totalOf(34,0,xp),463500,0);
+for(int pilot=16;pilot<=25;pilot++)for(int gap=10;gap<=18 && pilot+gap<=40;gap++){
+    int enemy=pilot+gap;
+    int base=Math.round(40*ModV34.curve(enemy));
+    int paid=(int)(base+ModV34.XP_ABOVE*gap/100f*base);
+    int award=paid+ModV34.catchUpXp(pilot,paid,enemy,paid);
+    long kills=(xp[pilot]+award-1)/award;
+    if(kills<10 || kills>20)eq("catch-up L"+pilot+" vs "+enemy,kills,15,5);
+}
+eq("catch-up L16 vs L34",536+ModV34.catchUpXp(16,536,34,536),627,0);
+eq("base award crossed L16 to L17",ModV34.catchUpXp(17,0,34,536),91,0);
+eq("catch-up L25 vs L35",100+ModV34.catchUpXp(25,100,35,100),1460,0);
+eq("catch-up tapers at +1",100+ModV34.catchUpXp(33,100,34,100),1240,0);
+eq("higher awards unchanged",ModV34.catchUpXp(16,2146,34,2146),0,0);
+eq("no reward stays zero",ModV34.catchUpXp(16,0,34,0),0,0);
+eq("no early game change",ModV34.catchUpXp(15,1,34,1),0,0);
+eq("no low sector change",ModV34.catchUpXp(16,1,25,1),0,0);
+eq("same level unchanged",ModV34.catchUpXp(34,1,34,1),0,0);
+eq("lower level unchanged",ModV34.catchUpXp(35,1,34,1),0,0);
+eq("cap unchanged",ModV34.catchUpXp(40,0,40,1),0,0);
 int[] hl=ModV34.shipLife();eq("hull entries",hl.length,41,0);eq("hull L17 stock",hl[17],3700,0);eq("hull L24 +7%",hl[24],10807,1);
 eq("pilot ATK1000 DEF0",ModV34.pilot(1000,0),2.0,1e-4);eq("pilot ATK0 DEF1000",ModV34.pilot(0,1000),0.7,1e-4);eq("pilot ATK800 DEF800",ModV34.pilot(800,800),1.2,1e-4);
 eq("pilot DEF leads by 200: no base cut",ModV34.pilot(0,200),1.0,1e-4);

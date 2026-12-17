@@ -3660,7 +3660,7 @@
     move-result v20
 
     .line 732
-    const-string v4, "FORMS: switch freely, docked, no cost"
+    const-string v4, "FORMS: switch for free anywhere"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 

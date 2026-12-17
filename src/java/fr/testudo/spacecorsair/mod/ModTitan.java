@@ -1113,6 +1113,28 @@ public final class ModTitan {
                 Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
             lp.bottomMargin = (int) (64 * d);
             act.addContentView(bt, lp);
+            // Below DOOMSDAY (bottom margin 64 dp), clear of the skill at +150 dp.
+            final Button forms = new Button(act);
+            forms.setAllCaps(false);
+            forms.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            forms.setTextColor(Color.WHITE);
+            forms.setPadding(0, 0, 0, 0);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(8 * d);
+            bg.setColor(0xD0103028);
+            bg.setStroke((int) (2 * d), 0xFF69E8A0);
+            forms.setBackgroundDrawable(bg);
+            forms.setVisibility(View.GONE);
+            forms.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    fr.testudo.spacecorsair.business.loot.SpaceObjectType t = ModV35.currentShip();
+                    if (ModX0.isDev(t) && inGame()) ModRefitPanel.forms(act, t);
+                }
+            });
+            FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams((int) (96 * d), (int) (48 * d),
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+            fp.bottomMargin = (int) (10 * d);
+            act.addContentView(forms, fp);
             btn = new java.lang.ref.WeakReference<Button>(bt);
             uiAct = new java.lang.ref.WeakReference<Activity>(act);
             final Handler h = new Handler(Looper.getMainLooper());
@@ -1134,6 +1156,11 @@ public final class ModTitan {
                         }
                         boolean ready = state == READY;
                         int k = uiKind;
+                        boolean showForms = vis && k == DEV;
+                        if ((forms.getVisibility() == View.VISIBLE) != showForms) {
+                            if (showForms) forms.setText(ModLang.tr("FORMS"));
+                            forms.setVisibility(showForms ? View.VISIBLE : View.GONE);
+                        }
                         if (vis && (k != lastKind || ready != lastReady)) {
                             float[] col = COL[Math.max(0, Math.min(3, k))];
                             int c = Color.rgb((int) (col[0] * 255), (int) (col[1] * 255), (int) (col[2] * 255));
