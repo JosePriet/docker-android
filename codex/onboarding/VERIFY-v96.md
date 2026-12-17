@@ -35,3 +35,22 @@ Correct. For weekly, quantity() is 5 at unit 4 and 4 at unit 5, so the lot base 
 - Threading: every `new Thread` in ModLaunch (lines 71,145,155,395,517) was seen next to a.runOnUiThread, so UI work is posted to the UI thread. This was grep-level only.
 - Market money exploits: none found. Nothing mutates the shared enum Price, charging is single-wallet, the dialog is single-use, and stock is decremented.
 - Save corruption: the audit says the profile marker is outside swapped files. Not traced.
+
+## Fix round (0507e733..3cbddc88)
+Verdict: PASS WITH FINDINGS (no blockers). Static review of the diffs; build and JVM tests were reported green.
+
+Checked and fixed:
+- ModOffer.settle (ModOffer.java:111-145): stock is removed first and verified by delta, then cargo is added and verified, then the wallet is debited and verified. Rejects qty<=0, charge<=0, stock<qty, balance<charge and stock==bag. The finally block undoes cargo, stock and credit by measured delta, including a throw after mutation. No double charge, no free goods, no negative stock or price found.
+- ModUi.java:243-272: the listener's attached() checks host.getParent()==lroot and, when wrapped, lbar.getParent()==host. It unregisters itself when detached and removes the pending callback first. The bringToFront at ModUi.java:273 targets the HorizontalScrollView host. No NPE or leak path found.
+- Prelude is 13.5 s (ModBriefing.java:16, in the owner's 12-15 s range). Recovery is separate at 22 s. audits/v96-launch-flow-changes.md lines 11, 61 and 77 match the code, and VLaunch.java:129-134 tests both.
+- Weekly offer (ModOffer.weeklyPick, ModMarket.quantity): the lot is 20/gcd(20,unit), so base is a multiple of 20 and 5% is exact. It picks the nearest-distance stocked gear and rotates by period. Daily is unchanged at 10% (ModMarket.due).
+- Preload art (ModLaunch.java:399-411, ModCovers.loading): a null item or a null render falls back to art(scene.art) and then the formation art. UI work is posted via runOnUiThread and guarded by live(id).
+- EN and ES: all new tr() strings have both languages.
+
+Findings:
+1. risk, ModActivation.java:~73 and ModLaunch.java:376: when the panel has no window focus, done() calls panel.apply(). That sets activating=true and re-arms animate(500,"activate"), so a save plus pref commit runs every 500 ms until focus returns. deliver() skips apply() while activating is true, so it cannot unblock this. Fix: wait for focus without re-saving. Cache the "saved" result and only call restart() once focused, or have the focus callback call restart() directly.
+2. risk, ModGameQueue.Reply.canDeliver (ModGameQueue.java:19-23) with ModActivation.activate:~66: if the Activity is changing configuration when the save completes, done() is dropped. The save is not lost, but no restart happens on that pass. Recovery relies on deliver() running again on the new Activity, and that works only while pending stays true. pending is cleared only inside restart(). This is fine in practice, but the path is untested. Fix: add a VLaunch case for recreate-during-save, or have deliver() also handle the non-owner panel.
+3. nit, ModLaunch.java:370-373: failedActivation() calls reset() but leaves activating=true. A later deliver() then skips apply(); the Retry button still works. Fix: set activating=false in failedActivation().
+4. nit, ModOffer.settle: the rollback calls stock.forceAddObject only if bag.getQuantityOf(type)==held. If bag.removeObject silently fails, the stock is not restored. This needs two failures in a row, so it is very unlikely. Fix: log the unrestored state in the rollback.
+5. nit, ModUi.java:243: the scroll wrapper is created only when a market offer exists at first toolbar creation. If the offer appears on a later screen refresh, the bar stays unwrapped. This predates the round. Fix: always wrap, or rewrap in update().
+6. nit, ModActivation.java:51-80: the save runs on the game or station-pause thread, so the prefs commit() is off the UI thread, which is fine. restart(), startActivity and System.exit run on the UI thread from done(). No wrong-thread UI work found.
