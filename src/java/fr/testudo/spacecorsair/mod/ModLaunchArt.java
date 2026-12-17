@@ -44,6 +44,8 @@ final class ModLaunchArt {
                 break;
             }
             Bitmap hull = xy == null ? null : ModArt.decode(c, flagship ? art : art + "_stage5", 640);
+            if (hull == null && xy != null && !flagship)
+                hull = ModArt.decode(c, art + "_stage5_armoured", 640);
             Bitmap gun = hull == null ? null : ModArt.decode(c, "hw_turret_" + art, 96);
             if (gun == null) return ModArt.decode(c, "emblem_" + faction, 400);
             Bitmap out = hull.copy(Bitmap.Config.ARGB_8888, true);

@@ -311,24 +311,24 @@ final class ModLaunch extends ModLaunchPanel {
                 final boolean wide = b != null;
                 final Bitmap art = wide ? b : ModLaunchArt.model(app, scene.art);
                 for (int step = 1; step <= 4; step++) {
+                    boolean ready = step == 1 && art != null;
                     try {
                         if (step == 2) {
-                            ModArt.prefetch("map_border");
-                            ModArt.prefetch("emblem_spartan");
+                            ready = ModArt.warmPair("map_border", "emblem_spartan");
                         } else if (step == 3) {
                             ModShips.Hull h = ModShips.hull(ModV35.currentShip());
-                            if (h != null) { ModArt.prefetch(h.art); ModArt.prefetch(h.hwTurret); }
+                            if (h != null) ready = ModArt.warmPair(h.art, h.hwTurret);
                         } else if (step == 4) {
-                            ModArt.prefetch("cap_reaver");
-                            ModArt.prefetch("hw_turret_cap_reaver");
+                            ready = ModArt.warmPair("cap_reaver", "hw_turret_cap_reaver");
                         }
                     } catch (RuntimeException ignored) { /* lazy GL registration can still be pending */ }
                     final int done = step;
+                    final boolean warmed = ready;
                     a.runOnUiThread(new Runnable() {
                         public void run() {
                             if (!live(id)) return;
                             if (done == 1) { cover = art; panoramic = wide; picture(art, wide); }
-                            bar.setProgress(done*25);
+                            if (warmed) bar.incrementProgressBy(25);
                             if (done < 4) progress.setText(labels[done]);
                             else title();
                         }
