@@ -29,3 +29,6 @@ Order: 8 (warning text + prelude hook + map flag), 3, 1, 2/5 (type, lore table, 
 
 ## Owner answer 2026-12-17 05:52 UTC: map step (replaces the map part of item 8)
 "Go to the sector on your ship's Map..." is FLAVOR TEXT only, read while loading in. No map step: after Begin -> prelude -> warp straight into the fight as today. Drop the map flag.
+
+## Owner answer 2026-12-17 05:54 UTC: prelude content (item 8)
+Shots in the owner's order: (1) the player browses the ship AI's logs and finds the distress-call notification; (2) the sudden ambush: several warning systems trigger at once (alarms, red HUD warnings); (3) the Corvette warps in to where the Crimson Reaver flagship (Bloodforge) lies waiting to ambush you. Length not set by owner: plan 12-15 s. Add it to CINEMATIC.md as a second storyboard (same delivery format, Skip, slideshow fallback).
