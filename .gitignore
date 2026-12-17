@@ -16,3 +16,6 @@ __pycache__/
 space-corsair-mod-signed-v*.apk
 work/dtest/*.class
 space-corsair-mod-signed-v*.apk.build
+
+# DEV twin output must never be committed (Astra v49 #2)
+*DEV-PRIVATE*.apk

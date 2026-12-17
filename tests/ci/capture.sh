@@ -3,7 +3,7 @@
 # until after upload. Even a missing status file is a failure.
 set -euo pipefail
 mkdir -p out scenario/tests/apks
-rm -f out/{test.exit,progress.txt,install.txt,ui_r47_after.xml,logcat_live.txt}
+rm -f out/{test.exit,progress.txt,install.txt,ui_r47_after.xml,ui_r49_after.xml,logcat_live.txt}
 ln -s "$PWD/out" scenario/out
 cd scenario
 rc=0
