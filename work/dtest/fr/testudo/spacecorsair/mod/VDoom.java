@@ -1,6 +1,7 @@
 package fr.testudo.spacecorsair.mod;
 
 import fr.testudo.spacecorsair.business.Element;
+import fr.testudo.spacecorsair.business.player.PlayerShip;
 
 /**
  * v90 doomsday JVM checks (owner 2026-12-16): the X-0 cone (thin at the muzzle, ~90% of the span at full width), the lance
@@ -13,6 +14,7 @@ public class VDoom {
     static boolean near(float a, float b) { return Math.abs(a - b) < 1e-3f; }
 
     public static void main(String[] a) throws Exception {
+        checkForms();
         float span = 1000f, grow = ModTitan.growLen(ModTitan.DEV), reach = grow / ModTitan.CONE_GROW;
         is("X-0 reaches full width 520 units out (20% of 2600)", near(grow, 520f));
         is("other lances keep a straight band", ModTitan.growLen(ModTitan.LEVIATHAN) == 0 && ModTitan.growLen(ModTitan.THRONE) == 0);
@@ -80,6 +82,36 @@ public class VDoom {
 
         System.out.println(bad == 0 ? "VDOOM VALUES-OK" : "VDOOM FAILED " + bad);
         if (bad != 0) System.exit(1);
+    }
+
+    /** Use the flown hull and real form lookup, including Genesis (level and stage zero). */
+    static void checkForms() throws Exception {
+        java.lang.reflect.Field u = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        u.setAccessible(true);
+        PlayerShip ps = (PlayerShip) ((sun.misc.Unsafe) u.get(null)).allocateInstance(PlayerShip.class);
+        ps.shipSpec = ModShips.HULLS[39].spec;
+        java.lang.reflect.Field prefs = ModQol.class.getDeclaredField("prefs");
+        prefs.setAccessible(true);
+        Object saved = prefs.get(null);
+        try {
+            for (int form = 1; form <= ModX0.FORMS; form++) {
+                final int f = form;
+                prefs.set(null, java.lang.reflect.Proxy.newProxyInstance(VDoom.class.getClassLoader(),
+                    new Class<?>[]{android.content.SharedPreferences.class},
+                    (proxy, method, args) -> ModX0.PREF.equals(args[0]) ? f : args[1]));
+                ModV38.setStage(ModShips.HULLS[39], ModX0.stageOf(f));
+                int k = ModTitan.kind(ps);
+                float span = ModTitan.span(ps);
+                is("form " + f + " uses the DEV cone", ModX0.form() == f && k == ModTitan.DEV
+                    && near(2 * ModTitan.beamHalfAt(ps, k, 0), span * 0.04f)
+                    && near(2 * ModTitan.beamHalfAt(ps, k, 520), span * 0.90f));
+                if (f == 1) is("Genesis fires from the base nose", ModX0.stageOf(f) == 0
+                    && near(ModTitan.noseY(k, ps.shipSpec.drawableSize), -0.146f * ps.shipSpec.drawableSize));
+            }
+        } finally {
+            prefs.set(null, saved);
+            ModV38.setStage(ModShips.HULLS[39], 0);
+        }
     }
 
     static Element enemyHp(float hp) {
