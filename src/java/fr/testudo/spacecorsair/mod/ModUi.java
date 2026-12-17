@@ -240,31 +240,38 @@ public class ModUi {
                     public void onClick(View v) { ModQol.showInbox(activity); update(activity); }
                 });
                 bar.addView(inbox, bl);
+                final View host;
                 if (bar.findViewWithTag("marketOffer") != null) {
                     android.widget.HorizontalScrollView strip = new android.widget.HorizontalScrollView(activity);
                     strip.addView(bar);
-                    root.addView(strip, lp);
-                } else root.addView(bar, lp);
+                    host = strip;
+                } else host = bar;
+                root.addView(host, lp);
                 final ViewGroup lroot = root;
                 final View lbar = bar;
                 root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
                     long seen;
                     // second check S14: update() walks the tree (ship pager decorations, list padding). A new screen runs it
                     // at once; other layout passes are folded into one run 300 ms after the last of them.
-                    final Runnable later = new Runnable() { public void run() { if (!activity.isFinishing() && lbar.getParent() != null) update(activity); } };
+                    boolean attached() {
+                        return !activity.isFinishing() && host.getParent() == lroot
+                            && (host == lbar || lbar.getParent() == host);
+                    }
+                    final Runnable later = new Runnable() { public void run() { if (attached()) update(activity); } };
                     public void onGlobalLayout() {
                         // audit I4: the listener goes when its screen does (it held the activity for good before)
-                        if (activity.isFinishing() || lbar.getParent() == null) {   // fix list 11A: no view-tree walk on every layout pass
+                        lroot.removeCallbacks(later);
+                        if (!attached()) {
                             try { lroot.getViewTreeObserver().removeGlobalOnLayoutListener(this); } catch (Throwable t) { /* gone with the view */ }
                             return;
                         }
-                        lroot.removeCallbacks(later);
                         if (ModScroll.screenChanged(lroot, seen)) { seen = ModScroll.screenKey(lroot); update(activity); }
                         else lroot.postDelayed(later, 300);
                     }
                 });
             }
-            bar.bringToFront();
+            View host = bar.getParent() instanceof android.widget.HorizontalScrollView ? (View)bar.getParent() : bar;
+            if (host.getParent() == root) host.bringToFront();
             update(activity);
         } catch (Exception e) {
             // never break the screen because of the toolbar

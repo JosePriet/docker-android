@@ -55,3 +55,5 @@ Updates menu downloads use a separate completion signal and wait for a focused p
 ## Review at 0507e733
 
 1. Both offers reserve and verify shop stock before adding gear or charging the selected wallet. A failed step checks actual quantity and wallet deltas before compensation. Only successful settlement reaches mission and achievement listeners. VLaunch injects a silent no-op, throws before and after removal, cargo rejection, a throw after cargo insertion and a throw after debit. It checks both wallets and inventories against the stock game classes.
+
+2. Station layout tracks the HorizontalScrollView as the root child and checks the toolbar inside it. Direct toolbars still work. Detachment cancels the deferred refresh and unregisters the listener. Bring the root child forward in either layout. Check narrow-screen scrolling, tab changes and rotation on Android.
