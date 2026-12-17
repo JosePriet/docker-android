@@ -66,3 +66,24 @@ Rules for every cover:
     missiles (hw_missile_wraith.webp) launching. The Ironclad ships it fights get Ironclad turrets and sub-turrets.
 
 Order: 1, 4, 2, 3, then the rest. After 1 and 4, stop and report the commit SHA for review.
+
+## Owner review of redo1 (2026-12-17 18:10 UTC)
+
+**cover_monolith: keep everything** (pose, open wings, gold heat, fire aura, background) except the weapon:
+- Replace the three cannon turrets with the Monolith's unique weapon, the **Phoenix Lance**: ONE turret on the front pad
+  (the Lance replaces all other turrets), firing a held, continuous stream of molten plasma (lava orange RGB 255/107/20
+  body, white-hot core, crust flecks, flames licking off the sides of the stream, muzzle bloom, molten splash at the
+  impact). Refs: work/modart/icon_phoenix_lance.webp (weapon look), work/packart/modart/fx_lance.webp and
+  vfx_lance_core.webp (beam look); behaviour in src/java/fr/testudo/spacecorsair/mod/ModLance.java.
+- The stream is focused on ONE Kre'tari ship of the same class (battleship) that is attacking it, its hull glowing and
+  melting where the stream hits. Use codex/onboarding/ref-kretari-battleships.png (kt_battleship, kretari_battleship_1).
+  Smaller Kre'tari ships can stay in the background.
+
+**cover_bloodforge: keep the composition** (owner likes it) with two fixes:
+- Turrets did not change enough. Copy work/modart/hw_turret_cap_reaver.webp closely: a big round segmented rust-red
+  armour ring with dark iron segments and orange-lit vent slots around its rim, a heavy rectangular central block, and
+  TWIN thick long barrels with stacked orange glowing coil bands along them and dark muzzles. Each of the 8 still aims at
+  a different target.
+- The enemy ships are invented. Use only the real Spartan designs on codex/onboarding/ref-spartan-roster.png
+  (spartan_frigate_1, bastion, hornet, mantis, verdant, secret_spartan, spartan_capital_1; S5 art where it exists), each
+  carrying hw_turret_cap_spartan.webp. Keep them recognisable at their size.
