@@ -1,0 +1,629 @@
+ID,Name,Description
+10,Gunboat,"Small and highly maneuverable, Gunboats cover large distances quickly."
+20,Skirmisher,Lightly armored corvette. Good at hit and run tactics.
+30,Longship,Highly mechanized frigate.
+40,Marauder,Heavily armored cruiser.
+45,Predator Submarine,Lightweight hull that can submerge itself underwater for a period of time. Great for sneak fleet attacks.
+50,Battle Barge,Gigantic barge converted for use as a war ship.
+60,Leviathan,Five weapon slots ensure nothing stands for long in its sights.
+61,Sea Wolf,Fast and powerful destroyer.
+62,Stalker Submarine,Large sub hull with space for surface weapons.
+70,Floating Fortress,The largest cargo capacity warship on the high sea.
+71,Sea Scorpion,"Large, lightly armored hull, capable of quick speeds with room for a variety of weapons."
+73,Hammerhead,An aggressive hull with enhanced attack capabilities.
+74,Arbiter,A high tech hull capable of supporting Tactical Modules.
+75,Athos,"This Forsaken Conqueror is a fresh take on the Dreadnought. Featuring a number of modifications, it excels at Ballistic combat."
+76,Porthos,"This Strike Cruiser update has received a number of retrofits, taking its mortar capabilities to new heights."
+77,Aramis,"A Legion modified Sea Scorpion, the Aramis has been heavily modified to take advantage of recent advances in missile technology."
+1010,Corvette,
+1020,Frigate,
+1030,Destroyer,
+1040,Cruiser,
+1050,Battlecruiser,
+1060,Battleship,
+1062,Juggernaut,
+1063,Juggernaut X,
+1065,Strike Cruiser,
+1066,Missile Cruiser,
+1067,Missile Cruiser X,
+1068,Interdictor,
+1070,Dreadnought,
+1071,Dreadnought X,
+1072,Strike Cruiser X,Strike Cruiser X
+1075,Draconian Reaper,Yellow submarine.
+1080,Atlas,
+1500,Slab of Doom,10001
+1510,Quad Platform,10001
+1520,Torpedo Platform,10001
+1530,Typhoon,10001
+1531,Drone,10001
+1540,Wyrm Commander,10001
+1650,Insidious Mines,A sea mine that deals corrosive damage.
+1669,Cryo Insidious Mines,
+2001,Hammerhead Hull A,An aggressive hull with enhanced attack capabilities
+2002,Hammerhead Hull B,An aggressive hull with enhanced attack capabilities
+2003,Sea Scorpion A,"Large, lightly armored hull, capable of quick speeds with room for a variety of weapons."
+2004,Barracuda,"High-tech, high-speed submarine with excellent torpedo firepower."
+2005,Goliath,"A double-hulled floating arsenal so massive that it is barely seaworthy, built to serve as an unyielding last line of defense."
+2006,Spectre,A submarine able to lurk deep underwater for extended periods of time for maximum stealth with tremendous torpedo firepower.
+2007,Super Fortress,"A next generation offshoot to the Floating Fortress, with more armor and vastly improved cargo capacity."
+2008,Battle Barge A,"A next generation Battle Barge, with increased cargo capacity, armor, and speed."
+2009,Leviathan A,"A next generation Leviathan, with increased cargo capacity, armor, and speed."
+2010,Floating Fortress A,"A Floating Fortress variant, built with increased armor and agility."
+2011,Hurricane,An advanced Forsaken hull that multiplies the effectiveness of Drone Modules by doubling the number of active drones.
+2012,Forsaken Drone,10001
+2015,Triton,A Forsaken siege hull designed for the destruction of land-based targets. Outfitted with advanced targeting to devastate buildings and improved radar to increase the range of anti-mortar weaponry.
+2016,Thresher,"A Forsaken assault ship, designed to swiftly close distance and overwhelm targets with rocket barrages. Outfitted with advanced rocket mountings allowing for longer range and rapid delivery of explosive payloads."
+2017,Mercury,"A mid-weight versatile Forsaken assault hull Outfitted with both missile and anti-sub capabilities, this agile ship is ready for threats above and below the surface."
+2018,Stingray,"A blazing-fast Forsaken attack cruiser, able to slip past enemy fire with advanced evasion technology. Its cutting-edge cannon mounts allow it to fire ballistic weaponry from long range with frightening accuracy."
+2019,Siege Drone,
+2022,Mauler,"An advanced hull drawing upon the designs of the Hammerheads, built for maximum aggression and attack capabilities."
+2023,Rampart,"A nearly immobile floating bulwark, drawing upon Forsaken defensive advances to ballistic weaponry."
+2024,Piranha Drone,
+2027,Mako,"A Forsaken assault ship, designed to bombard targets with extended range rocket mountings."
+2028,Vanguard,"A Forsaken flagship hull, designed to operate on the frontline where a Tactical Field will have the largest impact. A weight-reduction mount allows it to carry a module in addition to formidable firepower."
+2029,Sawfish,"A capable Forsaken attack cruiser, able to engage in open water battles with speed, agility and advanced cannon mounts."
+2030,Vindicator,"A Forsaken assault ship, designed with defenses against radioactive damage to combat against the Reavers' unstable energy technology. Its advanced cannon mounts allow it to fire ballistic weaponry from longer range and with improved reload."
+2031,Atlas Carrier,The premier Forsaken air-support combat hull. All weapon slots allow for the equipping of UAV weapons to swarm targets with the maximum amount of airborne firepower.
+2032,Lightning Carrier,"This lightly armored assault carrier is built for chaotic open-water combat. Using speed, maneuverability and UAV support, it can strike and weave through high-pressure war zones."
+2033,Armored Marauder,This heavily armored cruiser was developed for new Captains in dangerous waters.
+2034,Kong Marauder,This heavily armored cruiser was developed for new Captains in dangerous waters.
+2035,Crusader,A heavily armored assault cruiser designed for long range sniping with cannons.  Carries range finders that get progressively more accurate with repeat fire on the same target.
+2036,Behemoth,"A massive armored floating arsenal with more mobility than earlier Forsaken defensive designs, built to serve as an unyielding last line of defense."
+2037,Artemis Mine,
+2038,Rhino,"A Forsaken hull that is highly resistant to debilitating effects. Equipped with a massive missile arsenal, Remote Targeting, and Thermal Imaging in order to handle a variety of combat scenarios."
+2039,Templar,"A Forsaken Crusader was modified with compact tactical module technology to create the Templar. The Templar is an offensive support ship with a tactical aura that increases combat speed, resistances, and ballistic reload of friendly ships within its range."
+2040,Neptune,A Forsaken siege hull with cutting-edge heavy weapon emplacements. It also boasts unique advantages against enemy structures.
+2042,Gamma Behemoth,"A bolstered variant of the Behemoth line, this Forsaken defensive hull has been upgraded to include countermeasure support, as well as amplifying its ballistic firepower."
+3027,Draconian Turret Carrier,Draconian Turret Carrier
+3028,Draconian Ammo Carrier,A Draconian Prototype Weapon Ammo Carrier.
+3034,Moving Uranium haze,moving Uranium haze
+3065,Small Smart Torpedo,
+3071,Draconian Nighthawk,
+3072,Command Nighthawk,
+3078,Medium Smart Torpedo,
+3079,Large Smart Torpedo,
+3083,Test,Test
+3084,Flying Dutchman,Flying Dutchman!
+3085,Ghost Dutchman Skiff,Ghost Dutchman Skiff
+3090,Drac Mega Hull Skirmish,Drac Mega Hull Skirmish
+3099,Ghost Skiff,
+3126,Reaver Mine,
+3128,Krampus Engine,
+3143,Revenge Mine,
+3167,Elite Rogue Forsaken Carrier,Elite Rogue Forsaken Carrier
+3168,Rogue Forsaken Atlas Carrier,Rogue Forsaken  Atlas Carrier
+3169,Rogue Lightning,Rogue Lightning
+3170,June Assault Boss,June Assault Boss
+3175,Revenge Mine V2,Revenge Mine V2
+3177,Rogue Valkyrie,Rogue Valkyrie
+3190,X1 Servitor Drone,
+3197,NPC - Explosive Poison Clouds,
+3198,NPC - Potential Explosive Cloud,
+3202,KIXEYE Galleon,Refuel your ships.
+4031,Destroyer X,An experimental Destroyer with improved speed and turning ability.
+4032,Destroyer ECM,"A specialized Destroyer with improved sonar, speed, and turning ability. Equipped with the capability to block the sonar of enemy ships, making it the perfect flagship for submarine fleets."
+4040,Light Cruiser,"Medium Draconian vessel. Carrying more weapons than any other ship in its class, the Light Cruiser functions well as a fire support ship."
+4041,Light Cruiser X,"An experimental Light Cruiser using recent advances in Draconian missile technology to boost fire rate, as well as speed and turning ability for a quick hitting support vessel."
+4051,Battlecruiser X,"An experimental Battlecruiser with speed to match any high end ship on the seas, and improved ballistics technology for increased range."
+4073,Guardian,A defensive bulwark built to protect Draconian Bases with heavy bombardment.
+4075,Reaper,A high tech Draconian submarine that maintains a low depth submerge in order to slip into enemy fortifications and survive the crucible of ship to shore combat.
+4076,Nuclear Cruiser,A Draconian answer to Reaver radiation weaponry. This cutting-edge cruiser uses an experimental accelerator to increase the effectiveness of radiation based weapons.
+4077,Rad Shockwave Hull,Draconian rush down hull that deploys a radioactive field to damage at extreme close range. Like a drac piranha.
+4078,Elite Salvage Hull,Draconian Elite Salvage Hull used as fodder for Warzones.
+4080,Enforcer,This imposing mobile defense platform is outfitted with twelve advanced Launcher mounts making it a dangerous back-channel base defender.
+4082,Nighthawk,A high tech Draconian submarine that increases its speed while submerged and gains special defenses against certain anti-sub surface weapons.
+4083,Kodiak,This new breed of Draconian Dreadnought can survive considerable damage while devastating targets with rapid missile barrages.
+4085,Cryo Torp Cruiser,Cryo Torp Cruiser.
+4086,Interceptor V2-H,This superior Draconian assault ship includes Thermal Imaging and an Unreactive ability that reduces the duration of debuffs including stacks from Launchers.
+4087,Cryo Mine,
+4088,Mastodon,This Draconian hull uses Remote Targeting technology to increase the range of missiles. Enemy targets that are within range of friendly surface ships can be shot down with devastating missile barrages.
+4089,Interceptor V2-C,"This launcher based variant of the Draconian assault ship includes Radioactive Reload, Thermal Imaging, and an Unreactive ability that reduces the duration of debuffs, including stacks from Launchers."
+4100,Fusion Cruiser,A Forsaken-built vessel based on the stolen blueprints for an advanced Draconian prototype of a new Nuclear Cruiser.  Increases Radioactive Reload and stacking of Launchers.
+4101,Heavy Cruiser,"The Heavy Cruiser is a fast base attacking hull. With three Heavy Weapon slots, it is best when equipped with Heavy Scattergun weapons, as the Heavy Cruiser will increase the reload speed of it's equipped Scatterguns. It can hold nine D81-M Scatterguns, increasing the ship's firepower, or equipping countermeasures can increase the ship's defensive capabilities."
+4102,Zoe's Rhino,"A modified version of the Forsaken hull, built to Zoe's specifications. Given her berserker nature in combat, the hull is fitted with a short range, concussive cannon that deals devastating damage to enemy hulls that come into its range."
+4103,Draconian Carrier,"A Draconian vessel that unleashes a large quantity of UAVs to devastate its target. Additionally, this hull sends its UAVs on a quick bombing run, allowing equipped UAVs to attack multiple nearby enemies."
+4104,Punisher,A Draconian ballistic hull that specializes in using railgun cannons by providing additional piercing range to equipped weapons that already have the pierce range attribute.
+4105,Harlock's Tideseeker,"Built to exacting specifications by Harlock himself, this variant of the Tideseeker expands upon the anti-submarine technology of it's predecessor. Features large Thermal and Sonar ranges, as well as a Flagship aura which provides Combat Speed, Turn Speed, Slow Resist, Stun Resist, Explosive Resistance, and Concussive Resistance to all Tideseekers in the fleet, including itself."
+4106,Tideseeker,"Borrowing from the Prototype Hunter, Forsaken engineers have created this surface ship focused on combating the Reavers while retaining some Sub-Hunting technology. Features increased Concussive damage, at the cost of Concussive weapon range. In addition, sports a Bloodthirst ability, which provides high amounts of Combat Speed, Explosive Resist, Concussive Resist, and Splash Reduction when at max stacks."
+4107,Citadel,"An update from the original Floating Fortress, the Citadel is a mortar hull specifically designed to go against garrison style targets. This hull provides Remote Targeting exclusively for mortars as well as improving their reload in order to rain destruction upon its enemies."
+4108,Centurion,"A specialized Forsaken ballistic hull built to withstand specific Siege targets. In addition, the Centurion provides an aura that reduces splash damage dealt to nearby friendly ships. This effect will stack multiplicatively with other Centurion ships."
+4109,Revenge,"A fast Forsaken hull designed for attacking player bases using surface concussive weaponry. Each time this hull destroys a non-wall enemy unit, all friendly hulls with the ""Revenge - Bloodthirst"" ability will gain a stack. Each stack provides bonus defenses up to a maximum amount. This ability is unaffected by Coldsnap."
+4110,Man-O-War,"The pride of the Forsaken, this monster ballistic hull deploys friendly Oil Slicks onto the battlefield. This enables friendly hulls to quickly close the gap against long range attackers or dash away from close range encounters. These Oil Slicks do not affect enemy units."
+4111,Apollo,"An Assault class Forsaken hull designed to use missiles and anti-missile countermeasures. This hull has the Accelerate ability, providing bonus combat and turn speed as long as this hull continues to move. This bonus will be lost if this hull stops moving for longer than the Max Stop Time, is stunned, or is slowed above the Slow Threshold. If affected, this bonus will not trigger until the Recharge Time has expired."
+4112,Proto-Apollo,"The next generation in Forsaken high-speed Assault combat. This hull has the Accelerate ability, providing bonus combat and turn speed as long as the hull continues to move. This bonus is lost if the hull stops moving for longer than the Max Stop Time, is stunned, or is slowed above the Slow Threshold. When lost, bonuses do not begin to accumulate until the Recharge Time has expired."
+4113,Vendetta,"A Legion PvP hull that uses explosive weapons. Each time this hull destroys a ship or building, all friendly hulls with the ""Revenge - Bloodthirst"" ability gain a stack.  Each stack increases explosive damage, up to a maximum. This ability is unaffected by Coldsnap. The hull features a stacking aura, increasing critical chance of Depth Charges, Launchers, Mortars, and Rockets. This hull is unaffected by defense boosting technologies and is fully Unreactive."
+4114,Vanquisher,"This Forsaken Defender hull has an aura which increases projectile and reload speed for all nearby friendly hulls. It also features a secondary aura, which slows enemy ships while extinguishing fire fields in it's radius. This hull also gains additional Launcher range and is unable to move or patrol in combat."
+4115,Retribution,"A Legion PvP Launcher hull. Each time this hull destroys a ship or building, all friendly hulls with “Revenge – Bloodthirst” gain a stack. Each stack increases deflection up to a maximum. This hull contains a Shockwave Field that increases stacking shockwave damage for each overlapping Shockwave Field. When destroyed, this hull releases an instant radioactive shockwave. This effect does not benefit from Shockwave Field since it is not created by launcher stacks."
+4116,Hellwraith,"Dredged up from the depths of the ocean, this heavily modified abomination still displays some of its original Reaper shape. The first ever Reaver submarine, the Hellwraith features high combat speed, short surface time, Explosive and Concussive defense, as well as increased Torpedo damage. In addition, an Overload effect will boost speed and defenses as it takes damage."
+4124,Zoe's Apollo,"This flagship only hull was commissioned by Zoe before her eventual betrayal. Features an aura which boosts Penetrative Reload, Penetrative Defense, and Corrosive Defense to both itself and other friendly Apollos in the fleet."
+4125,Vassago's Punisher,"This flagship variant of the Punisher was commissioned by Vassago himself. Modifications to the hull provide it with extreme protection against Ballistic and Radioactive damage. The hull also features a flagship effect, increasing resistances  and Ballistic capabilities for Punishers in the fleet."
+4126,Harlock's Citadel,Commissioned by Harlock as a frontline spotter for the original Citadel.  This hull features a flagship aura which provides all friendly Citadels with large bonuses to their offensive mortar capabilities.
+4127,Phantom Hellwraith,"An improvement on first ever Reaver submarine, the Phantom Hellwraith boasts all the features of the original. This unique flagship will make sub-only fleets cloak on the world map under most circumstances."
+4129,Fury,"This Conqueror hull fully embodies the Reaver way.  Featuring increased Scattergun reload as well as additional Corrosive Damage allows the Fury to put out high damage.  The Bloodthirst ability allows it to bolster it's defenses, while an Overload provides a stun to enemies as well as increased reload speeds for your fleet."
+4130,Spite,"Cobbled together from other missile hulls, Spite offers Penetrative reload, Damage, Flak Evade, and increased Critical Damage. Its Overload also increases Ballistic, Penetrative, and Explosive reload rates for the duration, while the Bloodthirst increases Deflections. Random Launch Override will fire a splash missile which slows the reload of all enemies in the splash range for a short duration. This hull is fully Unreactive."
+4131,Valiant,"Capitalizing on advances in Deflection technology, the Valiant can be used at the forefront of base defense.  Features range increases for all weapons, a stacking aura which increases reload and damage for all weapon types, as well as deflections for all damage types."
+4137,Harlock's Revenge,"Harlock requested specific modifications to his personal Revenge hull after the war with Zoe's Legion. As a Flagship, this hull provides additional deflections, concussive damage, and concussive reload to itself and all Revenge present in the fleet. This escalates the power of your Revenge fleet to Tier 5.5."
+4138,Malice,"This Reaver juggernaut features Concussive and Corrosive Deflection. In addition to specialized defenses, this hull increases Ballistic Range, Ballistic Damage and Ballistic Reload. In addition, the built in Bloodthirst ability offers Ballistic, Explosive, and Penetrative Deflection. Finally, an Overload ability boosts Combat Speed, Turn Speed, Field Resistance, Ballistic Reload, Penetrative Reload, Ballistic Damage, and Penetrative Damage."
+4139,Harlock's Centurion,"At Harlock's request, this Centurion variant was equipped with a field generator.  This applies the following stat bonuses to all Centurions in the fleet: Combat Speed, Turn Speed, Ballistic Reload, Ballistic Defense, Radioactive Defense, and Splash Damage Reduction."
+4140,Zelos,"This Forsaken Generalist has been specifically designed to provide baseline functionality in a wide variety of targets. These capabilities can then be fine tuned for a specific target type thanks to the large number of weapon, armor, and special slots."
+4141,Zoe's Vendetta,"Building upon the effectiveness of the Vendetta, Zoe has commisioned this flagship. Provides bonuses to Ballistic Deflection, Projectile Speed and Explosive damage to all Vendetta in the fleet.  This bonus is also applied to itself."
+4142,Cannoneer,"Specifically engineered to dismantle Siege targets, this agile Ballistic hull is able to weave in and out of weapon range at ease. Also features a stacking aura which provides Combat Speed, Turn Speed, and Accuracy for each Cannoneer in the field."
+4143,Zoe's Retribution,"Continuing her march toward technological superiority, Zoe has commisioned this Retribution flagship. Provides Ballistic Deflection, Explosive Deflection, and Radioactive Damage bonuses to all Retribution in the fleet. This effect will apply to itself."
+4144,Ironclad,"This Siege specialist excels at using Ballistic splash to obliterate enemy structures.  Also features a stacking Bloodthirst effect, bolstering offense and defense as more enemies are destroyed."
+4145,Alpha Behemoth,"Incorporating carrier properties to the Behemoth hull, this defense specialist allows for concentrated UAV strikes against clumped opponents.  Also provides extensive countermeasure bonuses as well as a stacking aura which confers deflection for all damage types to all ships within range."
+4146,Harlock's Cannoneer,This Flagship hull provides all Cannoneers in the fleet with additional Ballistic damage as well as stun resist. This ability will apply to itself.
+4147,Harlock's Ironclad,This Flagship hull incorporates a number of fleet support abilities.  Provides all Ironclad in the fleet with increased Combat Speed and Turn Speed.  This effect also applies to itself.
+4148,Pride,"Draconian engineers have taken advantage of the recent reprieve from large scale Forsaken aggression and created this frontline ship. On top of utilizing top of the line Scattergun technology, the Pride also features advanced systems which provide it with various benefits as long as other friendly ships are far enough away.  Lastly, each Pride confers all Pride in the fleet with additional deflections, including itself."
+4149,Liberator,"The Liberator is the latest hull designed to end Draconian aggression once and for all.  Featuring a suite of advanced missile technologies as well as significant damage deflections, this hull is a dagger to the heart of the Draconian war machine."
+4150,Oppressor,"Shielded from the recent losses at the hands of Legion forces, the Draconian engineers have released the Oppressor.  Another in the line of Explosive specialist ships, this hull is specifically designed to wipe away any Forsaken fortifications encountered.  With remote targeting Mortar range, large bonuses to Explosive damage and reload, those unlucky enough to be caught under sustained fire will have little hope."
+4151,Gluttony,"Taking zealotry to a new level, the Scourge have developed this support focused hull.  Features Countermeasure/Underwater hybrid slots, as well as a field which cannibalizes it's own armor to restore that of nearby damaged Conquerors and Defenders.  This health transfer effect cannot be used on other Gluttony."
+4152,Monolith,"Begin with the Citadel, add the hydrodynamics of the Vendetta, and layer on more armor and battle electronics. A pure upgrade to the Citadel in every way, this is the state-of-the-art for engaging Garrison targets. It's not just a star, it's full of stars!"
+4153,Gridiron's Monolith,"A variation on the Monolith. This hull was commissioned by Gridiron herself. Designed to be a flagship tank for the standard Monolith, it boasts impressive tanking and countermeasure capabilties, while also boosting the mortar firepower of any Monolith's in its wake."
+4154,Vassago's Icebreaker,"A highly custom Icebreaker commissioned by Vassago himself, built with the standard explosive and penetrative defenses, of the normal Icebreaker. It also gains stacks of bloodthirst as it destroys enemies, boosting the combat capabilities of itself and other Icebreakers in the fleet."
+4155,Harlock's Alpha Behemoth,"Harlock's vision was to build a bastion of defense that could severely punish enemies who got near. Features a flagship effect which will increase damage done by any Defenders in the fleet, while reducing splash damage taken. Also adds support for new Polonium technology. Finally, the Deceleration Cannon has been included, causing most ships caught in it's blast range to slow dramatically."
+4156,Sloth,"More of a mobile mortar platform than a traditional ship, the Sloth features extended remote targeting range as well as a built in targeting scrambler. This scrambler masks the Sloth from enemy weapons as long as any other ship is also in range of the weapon."
+4157,Survivor,"Top-of-the-line ballistics, augmented CM, and penetrative plating thicker than whole gunboats strapped to the sides make this Forsaken conqueror tough as nails."
+4158,Vassago's Pride,"Commissioned to lead the charge against all who oppose them, this flagship Pride sports a flagship effect which increases the damage and Radioactive Deflection of all Pride in the fleet."
+4159,Justice,"This Forsaken Defender has been specialized to combat the prevalence of Corrosive damage from attackers.  Also features a Tracking Harmful Origination and Retaliation Node (THORN) which deals damage to enemies who hit the Justice.  In addition, provides all other Justice in the fleet with bonuses to the effectiveness of the THORN system.  Finally, will temporarily increase likelihood of being targeted upon the death of a nearby hull."
+4160,Phoenix,"This Reaver hull capitalizes on speed as well as penetrative damage. Features a Point Defense System which rapidly fires splash-based missiles on anything in range, dealing moderate damage to ships.  Also has a stacking aura which improves offense, defense, and speed for each Phoenix in the fleet."
+4161,Lust,
+4162,Incinerator,"This Reaver menace emphasizes the use of Launchers or Throwers, significantly improving the effectiveness of these Radioactive weapons. In addition, features an aura which buffs any friendly Conquerors with Explosive Deflection, Stun Resist, and Slow Resist."
+4163,Skyfire Carrier,"A Reaver Assault class hull that leverages UAV chaining systems. Periodically, the hull will Berserk, stunning all enemy units within range while increasing the combat speed of each Skyfire for a short duration. Additionally, this hull provides bonus defenses for each Skyfire in the fleet."
+4164,Gutspill's Skyfire Carrier,"An idiot savant in Reaver ship building, Gutspill has strapped Gluttony's Reconstruction Matrix to a Skyfire Carrier, along with Grimshine's Berserker's overload to improve weapon salvo and reload rate. As a result, this hull will provide bonus weapon salvo and transfer health to all other Skyfire Carriers in the fleet."
+4165,Gutspill's Phoenix,"This Reaver Assault hull builds on the strengths of the Phoenix. The Flagship effect, as well as the built in Berserk, will apply to itself and all Phoenix in the fleet. In addition, will randomly launch Pinch warheads, stunning all enemies caught in the blast."
+4166,Zelos COM Prime,"This latest incarnation of the Zelos has been tailored to combat Penetrative and Corrosive damage. Features a flagship effect which significantly increases the defenses of all Zelos in the fleet, while providing auxiliary support for penetrative weaponry."
+4167,Caedes,"The Caedes features a ""Drone Shield"" system, which spawns aerial drones that circle the hull and draw enemy fire, allowing the hull itself to swarm enemies with it's multitudes of UAVs. Each spawned drone has extremely high resistance to a specific target type, and the hull cycles drones into a new type once a set amount of damage has been taken. Drone spawn order begins with Assault, moves to Skirmish, then Siege, and finally Garrison."
+4168,Inquisitor,"Built from the foundation of a Stonefish submarine, this prototype Scourge surface hull is designed to attack bases and other pirates' fleets. As masters of the deep sea, the Scourge equipped Thermal Imaging to detect enemy submarines, while also providing damage bonuses to other friendly Conqueror hulls in the fleet. The Inquisitor also provides additional damage and defense bonuses to other Rival hulls in the fleet."
+4169,Rage,"Designed to counter the recent incursions by Forsaken captains into the Glowing Sea, this Reaver hull excels at utilizing Radioactive weaponry to annihilate foes. As well as a traditional Berserk, also features a ""Death Blosson"" upon reaching critical health.  This ability deals significant damage to anything in it's sizable range, as well as makes the Rage untargetable for a short duration. Finally, features a stacking effect that decreases the amount of health loss needed to trigger Berserk."
+4170,Rivals,
+4171,Reina's Rage,"Embodying the wrath of the sea itself, this base-crushing flagship has the additional ability to transfer its own health to all other friendly Rage ships in the fleet."
+4172,Courage,"A fully unreactive Legion Defender hull, crafted to protect home and country. The Courage fights fire with fire, bringing radioactive armaments to bear against the hellish tongues of reaver throwers."
+4174,Twinblade,The Decisive Circle presents this limited edition Conqueror that slices through buildings like they were made out paper. Shear through your enemy's base today!
+4175,King's Writ,"They say the pen is mightier than the sword. That was certainly the philosophy when this hull was being designed.  With it's balanced damage to ships and structures, you'll run out of space to write down all the enemies who fall before your might!"
+4176,Hope,"This Forsaken hull provides nearby non-Hope Defenders with additional deflections and will heal them once they are damaged. In addition, features a hostile aura which causes enemies in range to reload slower. ""Hope springs eternal in the human heart."""
+4177,Chameleon,"Built off the concepts of the Zelos, this Generalist hull has baseline combat capabilites as well as a new CIC, otherwise known as a Battle Bridge.  Given it's nature as a relatively blank slate, the hull can be wholly specialized for any target type desired."
+4178,Hydra Siege Cruiser,"Greta is intent on driving Legion forces from their fortified positions beyond the Burning Sea. As such, she's commissioned this updated version of the Siege Cruiser, code named Hydra.  Features a number of built in bonuses for Radioactive weaponry, as well as a modular CIC slot for additional customization options."
+4179,Buccaneer,"With each faction vying for control of the recently discovered land mass, Harlock himself commissioned this hull in preparation for any sea to land engagements that might be encountered.  With a friendly field that increases Ballistic Damage, Radioactive Damage, Ballistic Defense, and Radioactive Defense, this hull is sure to wreak havok in Siege warfare."
+4180,Manticore,A Scourge assault ship schematic that can be specialized to use Missiles or Scatterguns by equipping the proper CIC. Requisitioned from the Scourge by the Forsaken to destroy Draconian Mega Convoys.
+4181,Makara's Manticore,"A custom Manticore hull pattern requested by the Scourge Twins. It can be specialized to use Missiles or Scatterguns by equipping the proper CIC. The hull contains a built in field that boosts the reload, damage and defense of your fleet."
+4185,Blood Hydra,"Constantly working to improve the Draconian arsenal, Greta commissioned this flagship to lead Hydra fleets in battle. A number of modifications allow it to retain the versatility of the base model while also providing other Hydra in the fleet with improved combat effectiveness."
+4186,Buccaneer's Boon,"An escalation on the Buccaneer, this flagship was built to tackle anything the Legion might have lurking in their colonies. To accomplish this, Brennus added a number of subsystems to improve the already impressive capabilities of other Buccaneers in the fleet."
+4187,Chameleon CR Prime,"For use in Siege style targets, this hull has been hardened against Ballistic and Radioactive damage. In addition, emits a flagship effect that will increase the defensive capabilities of all other Chameleon in the fleet."
+4188,Proto-Centurion,"This escalation on the original Centurion features significant offense and defense improvements.  In addition, Forsaken engineers included a stacking aura effect which further increases potency of any Buccaneer, Hydra, or Proto-Centurion within range."
+4194,Inferno Dragon,"This Garrison hull features a plethora of improvements for Rocket based combat, high innate defenses to Explosive and Penetrative damage.  In addition, each hull exudes a ""Dragon's Breath"" field which reduces damage dealt by enemies caught in it while simultaneously damaging them."
+4195,Greta's Inferno Dragon,"Greta's custom Inferno Dragon utilizes upgraded countermeasure mounts to defend other Inferno Dragon hulls from Mortar and Missile attacks. This garrison hull also features the standard improvements for Rocket based combat, as well as the ""Dragon's Breath"" field which reduces damage dealt by enemies caught in it while simultaneously damaging them. It's flexibility makes it the perfect flagship for Inferno Dragon fleets."
+4200,Onslaught,"An Explosive Legion Conqueror hull inspired by the Dreadnought X. This highly versatile hull comes with 5 Armor Slots, providing flexibility to adapt its defense profile against enemy strategies. Additionally, the Onslaught features a Tactical Module Slot, which will enable this hull to gain Special Abilities from Tier 7 PvP Tactical Modules."
+4201,Missile Storm Cruiser,"A Penetrative Draconian Conqueror hull inspired by the Missile Cruiser X. This highly versatile hull comes with 5 Armor Slots, providing flexibility to adapt its defense profile against enemy strategies. Additionally, the Missile Storm Cruiser features a Tactical Module Slot, which will enable this hull to gain Special Abilities from Tier 7 PvP Tactical Modules."
+4203,Proto-Tideseeker,"This escalation on the Tideseeker features increased combat speed, offensive capabilities, and defenses.  These combine to create a formidable Skirmish class hull."
+4204,Warden,"This Defender class hull features significant improvements to Anti-Missile, Anti-Mortar, and Countermeasure weapons.  In addition, it hosts the ability to remotely target both Missile and Mortar weapons, allowing it to harass attackers from well within the safety of the base."
+4205,Poseidon's Mauler,"This Flagship Conqueror is a hybrid created by Brennus himself.  The hull features bonuses to both Penetrative and Explosive weaponry as well as the associated deflections.  In addition to it's own abilities, the Poseidon's Mauler has a flagship effect which bolsters the damage and deflections of any Onslaught or Missile Storm Cruiser in the fleet, as long as they remain in range."
+4206,Highguard Warden,"This Flagship Warden emits a hostile field which reduces the effectiveness of enemy hulls within range.  In addition, improves the projectile speed, explosive reload, and penetrative reload of all defenders in the fleet."
+4207,Impact Cruiser,"A Ballistic Draconian Conqueror hull inspired by the Siege Cruiser. This highly versatile hull comes with 5 Armor Slots, providing flexibility to adapt its defense profile against enemy strategies. Additionally, the Impact Cruiser features a Tactical Module Slot, which will enable this hull to gain Special Abilities from Tier 7 PvP Tactical Modules."
+4208,Chameleon COM Prime,"For use in Assault targets, the COM Prime emits a flagship effect that increases the offensive and defensive capabilities of all other Chameleons in the fleet."
+4209,Ifrit,"A raging Reaver monstrosity, the Ifrit rebuffs radioactive damage with layer upon layer of lead plating."
+4211,Curator,"This Legion Defender not only features a full compliment of weapon slots, each one can be equipped with surface weapons or countermeasures for maximum diversity.  Supporting this diversity, the Curator also has bleeding edge bonuses to both offense and defense capabilities."
+4212,Poseidon's Vanguard,"This Flagship Conqueror is a hybrid created by Brennus himself.  The hull features bonuses to both Ballistic and Radioactive weaponry as well as the associated deflections.  In addition to it's own abilities, the Poseidon's Vanguard has a flagship effect which bolsters the damage and deflections of any Impact Cruiser or Ifrit in the fleet, as long as they remain in range."
+4213,Witch Doctor,"This most recent Scourge Conqueror, captained by only the most zealous, focuses entirely on Corrosive offense and deflection."
+4214,Highguard Curator,"This Flagship Curator improves the ballistic and radioactive reload, as well as accuracy of all weapons for all defenders in the fleet."
+4215,Revenant,"This reimagined version of the Revenge maintains a relatively high bonus for Concussive Weapons, while adding Concussive Reload and Concussive Range to the list of bonuses.  In addition, features a Tactical Module slot, allowing for additional customization."
+4217,Siren,"This Forsaken Defender class hull has substantial deflections against Corrosive and Concussive weaponry. In addition, it features a suite of weapon improvements tailored to Countermeasures, Depth Charges, and Scatterguns."
+4218,Highguard Siren,"This Flagship Siren improves the concussive and corrosive reload, as well as accuracy of all weapons for all defenders in the fleet."
+4219,Poseidon's Hurricane,"This Flagship Conqueror is a hybrid created by Brennus himself.  The hull features bonuses to both Concussive and Corrosive weaponry as well as the associated deflections.  In addition to it's own abilities, the Poseidon's Hurricane has a flagship effect which bolsters the damage and deflections of any Witch Doctor or Revenant in the fleet, as long as they remain in range."
+4220,Eradicator,"This Reaver Frankenstein's monster thrives on destruction. The more devastation that occurs around it, the more unstoppable it becomes."
+4221,Shrike,"While moving, the Shrike prowls undetected beneath the waves. Gliding silently into reach, the Shrike strikes for the throat."
+4222,Brutal Eradicator,"With overloaded engines and oversized ammunition, the Brutal Eradicator runs volcanically hot, but in the hands of the right crew it can achieve devastating firepower."
+4223,Solon's Phantom Shrike,Solon's personal flagship model Shrike is a masterful tool for subterfuge. The Dagger of the Deep built-in weapon devastates enemy buildings.
+4225,Saturn,"This Forsaken Assault ship is capable of vicious scattergun barrages. Its gaseous emissions erode building defenses, enabling it to quickly dispatch hostile structures."
+4226,Rock Ring Saturn,The Rock Ring Saturn flagship amplifies the defense aura of the base model and brings increased firepower to bear.
+4227,Nemesis X,This Draconian Assault ship features stabilized missile mounts and a contoured hull design to obfuscate its shape from enemy detection systems. Cryo Emitters slow approaching enemies allowing for quick getaways.
+4228,Arch Nemesis X,"At the forefront of Draconian Nemesis technology, the Arch Nemesis X is laden with more countermeasure capable weapon slots, higher anti-missile accuracy, and greater punch."
+4229,Carnage,"The best defense is a good offense! The Carnage cannot be controlled; if an enemy is in the combat area, the Carnage will pursue it until destruction is achieved. The experimental Reaver power core in this hull causes massive performance increases over time, but is kept in a low power state initially due to the risk of overloading.  The longer the Carnage is in combat, the more terrifying it becomes."
+4233,Praetorian,"A Legion powerhouse, the Praetorian gains a brief but massive damage bonus when an enemy is destroyed. Pick off a weaker enemy before engaging a tougher one."
+4234,Imperator's Praetorian,"A titan in close-quarters combat with custom defensive field emitters, the Imperator's Praetorian is most in its element when battling multiple enemies."
+4235,Dragoon,"An agile vessel for cunning captains, the Dragoon is exceptional at navigating around enemy defenses and cutting through heavy fire."
+4236,Ironclaw Dragoon,"A worthy emissary for the Empire of the Dragon, the Ironclaw bolsters fleet defenses and brings excessive firepower to bear."
+4237,The Scoundrel,"The Scoundrel is a prototype Forsaken hull, designed specifically to infiltrate Legion bases. Incredibly fast, the Scoundrel can go even faster still when under fire thanks to its prototype Energy Redirection System."
+4238,Pegasus,"The Legion's new Pegasus hull boasts high firepower and agility. Customizable with different CICs, the Pegasus can gain a decided advantage over either enemy buildings or ships."
+4239,War Pegasus,The War Pegasus is the heavily armoured flagship for the Pegasus. It is able to boost the overall survivability of the whole Pegasus fleet.
+4240,Houndmaster,"The Houndmaster features disruptors specially calibrated for the prototype engines of Carnages, allowing it to keep them reasonably restrained. Additionally, it is fitted with special weapon slots capable of supporting the Gatekeeper Mortar."
+4241,Warhound,"The Warhound is a Forsaken masterpiece, built to conquer. The hull features improvements for Concussive weaponry, while also coming standard with a pair of rocket launchers on the flanks. These rockets are designed to blanket anything on the shore while the equipped weaponry focuses on high priority, or longer range, targets."
+4242,Trencher,"The Trencher features an improvement of the Breacher Dreadnought U2's defensive systems, allowing it to take significantly reduced damage after diverting power from its engines. This does require the Trencher to remain stationary. The Trencher also comes equipped with a long range anti-building missile system. Find strategic areas in enemy bases to capitalize on both of these strengths."
+4243,Hellswarm,"The Hellswarm is a Reaver behemoth that gets its name from its built-in fleet of Helldiver UAVs. These drones are built for extended sorties, and able to damage targets quite far from their initial launch. The sheer bulk of the Hellswarm also allows it to use Salamander mortars, which are essentially modified versions of Cataclysm base mortars."
+4245,Overlord Carrier,"The Overlord Carrier is a monolithic powerhouse that uses a plethora of cutting edge technology to defend against anything thrown its way.  With the Overlord Glacial Aura to slow foes that get too close, the Hierarchy Mortar to blast them at a distance, and its built in Blood in the Water ability that further increases the ferocity of Piranhas, the Overlord Carrier is a force to be reckoned with."
+4246,Gatekeeper,"The Gatekeeper uses a vast array of emergency repair technology to patch up nearby buildings while it is submerged. While its primary weapon choice is a powerful Scattergun that it fires while surfaced, Scourge engineers saw fit to add support for concussive weaponry while it is submerged."
+4247,Piranha,"The Piranha is a deadly Forsaken Defender that pursues its foes relentlessly.  Using its built-in Permafrost Cannon to slow enemies, and a flamethrower to shred its opponents deflections, the Piranha synergizes with other defenses within a base to bring down its enemy."
+4260,Punisher MK II,"Designed to use Biofuel to turbocharge its systems, the Punisher MK II combines the raw power of the original with the latest advancements in Draconian Launcher technology to melt enemy structures."
+4261,Atomic Punisher Mk II,"The Draconians attached a nuclear fission powered generator to their already deadly Punisher MK II, now no structure is safe."
+4267,Zealot,"This agile Scourge Assault hull is armed with an array of scatter guns, and maneuvers at breakneck speeds. It specializes at weaving into enemy blind-spots, and shredding them to pieces."
+4268,Devout Zealot,"The Devout Zealot flagship rallies its fleet into a high-velocity frenzy, shredding through enemies like a shoal of piranhas."
+4269,Mutineer,The Mutineer makes a mockery of Draconian tyranny with the ability to steal ammo for its own powerful prototype weapon.
+4270,Merciless Mutineer,"With relentless fortitude and debilitating rockets, the Merciless Mutineer rarely loses its prey."
+4271,Everest,"Reach new heights with the Everest. This long-range mortar juggernaut will surprise enemies hiding behind mountains, raining explosive terror upon them."
+4272,Cloudbreaker Everest,"Armed with a Cloudbreaker Mortar that pierces the heavens, the Cloudbreaker Everest proves to be the best support vessel for the Everest Fleet."
+4273,Gladius,"The majority of the Legion's offensive force during the Reaver occupation, the Gladius is Zoe's principle weapon."
+4274,Mainz Gladius,The Mainz Gladius is truly an exquisite weapon of war. Legion artistry and devastating power combine in this monument to the faction's ideals.
+4275,Harrower,"A Scourge submarine built to eradicate all water-dwelling foes.  Equipped with a powerful depth charge to erase enemies from existance, the Harrower will silenty traverse underwater, only surfacing to look its prey in the eyes before eliminating them."
+4276,Photon ECM,A Draconian hull for special operations in military intelligence. Employs various tools to disrupt enemies.
+4277,UV Photon ECM,"With a short range EMP weapon that disables nearby enemies, the Ultra-Violent Photon elevates electronic warfare to an art form."
+4278,Ronin,"Forged in the deep, the Ronin has been fashioned to restore honor to the Scourge and fear to their foes. Twin firing arcs create a CM shield vs torpedoes."
+4279,Vengeful Ronin,The Vengeful Ronin unites scattered warriors ready to avenge their late master Isurus. Powerful torpedo weapons cut to the heart of the enemy.
+4280,Snow Wolf,"A classy, timeless ship. Specially used for a Snow Brawl."
+4281,Exterminator,The Exterminator is a Draconian murder machine. The hull utilizes devastating Concussive Gatling Guns paired with a longer range built-in Missile. The built-in Missile is designed to bring down enemy hulls beyond the Gatling Gun's reach.
+4282,Badger,"The Badger is a vicious Forsaken Defender that serves multiple purposes. It uses an aura to reduce firepower of all enemies within its range. Using its built-in Targeting System to get in close to enemies, and a ramping Gatling Gun that fires faster and deals more damage the longer it fires, the Badger applies increasing pressure the longer it stays on target."
+4283,Reclaimer,"Resourceful in the midst of a materials shortage, Forsaken scientists have adapted construction rigs for high level warfare. Drac who believe they have the upper hand will be sorely disappointed."
+4284,Industrial Reclaimer,The Industrial Reclaimer leverages enterprise grade hardware to shield allies. Provides additional advantages when near allied turrets.
+4286,Ravager,"Built to penetrate enemy blockades, the Ravager cuts deep into enemy territory and blasts vulnerable buildings with corrosive scatterguns. The acid is so potent that it continues to melt the target long after the Ravager has gone."
+4287,Ruthless Ravager,"Improves a Ravager fleet across multiple vectors: greater survivability, maneuverability, and rate-of-fire."
+4288,Abomination,"Like a battering ram, the Abomination excels at breaking through portal gates with its potent acid drill. With limited range, this siege engine requires the help of longer ranged hulls to pick off short range, high-threat turrets."
+4289,Lionfish,Cutting-edge Scourge missile submarine that takes reduced splash damage when underwater. Inspired by the deadly Lionfish.Is Immune to Reaver Ice Port Ice Fields
+4290,Voracious Lionfish,This Lionfish flagship greatly increases the combat ability of your Lionfish fleet. When it is surrounded by its enemies it increases all Lionfish survivability and damage.
+4291,Harbinger,"Rumblings in the Draconian Empire indicate new developments in cybernetics. With an advanced CIC and weapons facing every direction, the Harbinger brings brain and brawn to every battle."
+4292,Dark Herald Harbinger,"Recovered from a seemingly abandoned cybernetics archive, this is a lost blueprint design from the late Commander of the Draconian Empire. Other schematics were discovered there as well..."
+4293,Skysaber,Missiles will rain from the skies with this powerful conqueror hull.
+4294,Ironhide,This support Reaver defender protects its allies around it with more deflections and its rockets reduces the enemies' chances to evade.
+4295,Damocles,The piercing tip of the deadly phalanx. The firepower of this ship will cut through any opposition like a hot knife through butter.
+4296,Magna Damocles,"Covered in resplendent filigree like the armour of a mighty Centurion, the Magna Damocles is a flagship fit for the most discerning of captains. But don’t let its opulence fool you; this ship is just as deadly as it is extravagant."
+4297,Swallowtail,"Designed by Brennus, the Swallowtail is a drone carrier built by the Forsaken to swarm and overwhelm its enemies. Immune to Draconian Supply Harbour Ice Fields"
+4298,Menacing Swallowtail,"The flagship model of the deadly Swallowtail, built to overwhelm enemies with its drones and increase the defenses of its swallowtail fleet. Is Immune to Draconian Supply Harbour Ice Fields"
+4299,Mutator,Compatible with any T10 Conqueror fleet by equipping one of 3 CICs. Adapt and destroy.
+4303,Assassin,"Cloaked by the depths of the ocean this Legion submarine drops deadly mines and flanks its enemies, allowing it to strike where they are the weakest."
+4304,Master Assassin,"Hunting its prey from beneath the roiling waves, this Legion Flagship subdues its enemies like a silent blade in the darkness. As quickly as it can strike it can vanish again into the frothy depths."
+4305,Brute,"Crashing headlong into its enemies, this reaver hull can leave quite the bruise. Its raw strength is paired with a built in mortar that can debuff its foes from long range leaving them unable to put up much of a fight."
+4306,Winterfang,This savage creature has the ability to ravage foes with weaponized cryo weapons.
+4307,Hellmaw,"Spewing magma in all directions, the Hellmaw is a moving natural disaster."
+4308,Helios,"Shining like the sun, the Helios beats down on enemies with high flying mortars."
+4309,Infiltrator,Cuts deep behind enemy lines to engage critical defenses.
+4310,Longshot,"With state of the art targeting systems, the Longshot can pick off targets before the enemy is even aware."
+4311,Zephyr,TMP
+4312,Pangolin,"With a design inspired by a long-extinct mammal, the Pangolin's heavy armor scales make this defender incredibly resilient."
+4313,Purifier,Face the wrath of the Scourge. The Purifier will cleanse the world of heratics with its flamethrowers.
+4314,Righteous Purifier,The menace of the Scourge fleets grow ever stronger with this flagship. It will hurl cleansing fire upon its foes in a terrible frenzy.
+4315,Primal Brute,Pure animalistic rage distilled into a potent tool of destruction. This Reaver flagship will increase the ferocity with which your Brute fleets can punish the enemy.
+4316,Heavy Cruiser MKII,"MKII of the Heavy Cruiser puts the old MKI version to shame. Outfitted with vastly increased armor, and an advanced propulsion system."
+4317,Greta's Heavy Cruiser MKII,Greta's response to the recent Scourge aggression is summed up perfectly by the statement piece that is her new flagship.
+4318,Flashbang,This Reaver hull is packed with concussive energy. Release the kinetic power on your foes and blow them away.
+4319,Boomshock Flashbang,This close range bruiser has the ability to stun enemies with a blinding flash. Use this ability to cripple your foes and then go for the throat!
+4320,Gambit,"A Gambit's main purpose is to gain the advantage. The newly engineered Forsaken hull was designed for exactly that, to gain the advantage on the Draconians. With the use of the Gambit's remote control drones, Pawns, can help distract it's enemies by pulling their fire!"
+4321,Harlock's Gambit,"Harlock's personal Gambit, decked out and upgraded to be worthy of a commander of his caliber."
+4322,Obliterator,"A force to be reckoned with, the Obliterator was designed and infused with the latest Draconian cooling technology and is ready to obliterate any obstacles in its path."
+4323,Arctic Obliterator,"A chill crawls down the spines of its enemies, as the Arctic Obliterator enters the battlefield with its fleet."
+4324,Confessor,Designed by Scourge fanatics to wage their single minded and dogmatic war against the apostate.
+4325,Heretical Confessor,"Outfitted with increased armor and more compatiblity with countermeasure platforms, this hull allows you to set the capstone of your fleet any way you like."
+4326,Komodo,A long range defender with a built-in splash missile. Makes it dangerous for enemies to stop moving.
+4327,Falcon,This apex predator is strong at utilizing its environment to its advantage or shaping it to create one.
+4328,Peregrine Falcon,"Leading its cast into the fray, this flagship uses its might to control the battlefield."
+4329,Warlord,Empower Conquerors under the Warlord's command with advanced technology and tactics.
+4330,ARK Battlecarrier,The first of Vassagos new fleet of robotic warships this battlecarrier is the perfect platform for waging mechanized war.
+4331,Void ARK Battlecarrier,"A hull worthy of leading Vassagos fleets into battle, let fly the drones of war."
+4332,Daggerspine,"Drifting through murky waters to bring radioactive destruction, this beastial hull is as destructive as it is menacing."
+4333,Decaying Daggerspine,"This hull is the horrifying pinnacle of Necrobiotics, a hull construction pioneered by Reaver shipwrights. With powerful new abilities, it aids the rest of its grisly fleet."
+4334,Firebreather,"A savage, territorial beast, the Firebreather is ideal for guarding one's lair."
+4335,Fenrir,Ready to wreak havoc on the world.
+4336,Runic Fenrir,"Ruthless and cunning, this hull is ready to lead its pack into battle and won't be leaving behind any scraps."
+4337,Hololight Cruiser,A versatile ship that pushes the boundaries of electronic warfare and launcher tech.
+4338,Horror,"A master of zone control and area denial, the horror forces enemies into uncomfortable positions."
+4339,Impaler,Designed to skewer its competition.
+4340,Shadow Impaler,Like a knife in the dark this flagship can deal a devestating blow.
+4341,Triarii,"The Triarii is protected by its cutting edge integrated Testudo anti-rocket system, all while its own rockets rain down on The Legion's enemies."
+4342,Princeps Triarii,"First among its kind, this flagship commands other Triarii into battle with brutal efficiency, protected under the shroud of its kinetic dampeners."
+4343,Sand Shark,Look out for these party thrashers.Specially used for Beach BRAWL.
+4344,Rampage,Enemies of the Rampage may run but they won't have any luck hiding. This hull will pierce through any defenses.
+4345,Wrathful Rampage,Fear the chaotic wrath of the Reavers.
+4346,Contagion,"With the destruction spread by the Contagion, so spreads terror among each faction."
+4347,Sovereign,"The Sovereign is installed with the latest Draconian engine enhancement tech—the Rechargeable Engine Propulsion System (""REPS""). A REPS delivers a violent burst of energy to an engine's core to achieve superior speeds in short bursts."
+4348,Imperial Sovereign,With superiority and control the Imperial Sovereign extends its reign across the waters. Those loyal enough to be in its presence can only fathom its potential.
+4349,Pit Bull,Mercilessly subdues any threat that comes into its territory.
+4350,Paragon,"Legion excellence on full display, this hull is a touchstone of offensive power."
+4351,Mirage,"The vanguard of Vassago's campaign of misdirection and distrust, the Mirage can ""spoof"" the IFF signatures of any faction it wishes."
+4352,Mistphase Mirage,The Command and Control module installed on this flagship allows it to coordinate with its fleet and send real-time analytics and sensor data for even more efficient destruction.
+4353,Dreadhusk,This Reaver defender hull can be deployed to great effect against even the most punishing conqueror hulls.
+4354,Aries,This flagship will offer multiple ways to buff your conqueror hulls with the different CiCs available to equip. Adapt to any base and take control of the battle.
+4355,Covenant,"The Covenant is fitted with a built-in MIRV Missile Launcher - The Bestower. Capable of sending a payload of 3 precision based missiles, the Covenant is not afraid to spread it's true judgment."
+4356,Hermetic Covenant,"The Hermetic Covenant is equipped with an additional built-in Missile Launcher - The Sanctifier. Sending a payload that deploys an aura Concordat's Clasp on it's target for 5 seconds that de-buffs Reload, Damage, and Projectile Speed."
+4357,Golem,The Golem is a defensive giant with the power to keep even the most ravenous attackers at bay.
+4358,Baron,"Not content with his series of recent successes, Vassago and his infiltration operatives have stolen engineering intel from his former compatriots to create a dominant new Conqueror hull."
+4359,Prowler,"Designed for the Scourge' elite force, the Prowler excels at disabling priority targets while melting away the rest."
+4360,Relentless Prowler,"Providing a boost to damage and defense, nothing will stop its fleet from seeing a mission through to the end."
+4361,Wolfsbane,This Forsaken defender has a built in UAV capable of debuffing attacker weapon range. Use it to cripple any base attack.
+4362,Myrmidon,"The Legion’s latest in amphibious assault craft, the Myrmidon is designed to demolish coastal defenses with scything blasts from its scatterguns while launching Ilium-class boarding pods to perform deadly boarding actions."
+4363,Chosen Myrmidon,"Equipped with the improved Achaean-class Boarding Pod manned only the most elite Legion marines, this flagship leads its fellows to destiny."
+4364,Pathfinder,The Pathfinder is equipped with a newly engineered MicroSonic Depth Charge designed with the sole purpose to dissemble well organized fleets. With the ability to leave behind a timed charge after hitting its target keeps enemies guessing of its true damaging effect!
+4365,Tidebreak Pathfinder,"The Tidebreak Pathfinder break waves and shift the tides to its pleasing dissembling well strategized fleets without a sweat! Equipped with an altered version of its MicroSonic Depth Charge, the D4S9-Slack Depth Charge is capable of slowing and locking down it's next target with ease."
+4366,Huntsman,"Like a stalker in a dark forest, the Huntsman's goal is to destroy their target before it can even offer a response."
+4367,Trajan,Extend the boundries of your empire with this impressive defensive brute.
+4368,Agamemnon,"A joint effort between many of the worlds leading factions, this gargantuan new class hull is a response to the growing threat in the arctic oceans known only as 'The Black Water Phenomenon'."
+4370,Tsunami,Crash against your enemies defenses like a unstoppable wave.
+4371,Retaliator,"The Retaliator represents the pinnacle of naval engineering, boasting adaptive nano-alloy plating. Known for its endurance in prolonged engagements, Retaliators are often the last vessels standing in large-scale fleet battles."
+4372,Spiteful Retaliator,"The Retaliator represents the pinnacle of naval engineering, boasting adaptive nano-alloy plating. Known for its endurance in prolonged engagements, Retaliators are often the last vessels standing in large-scale fleet battles."
+4373,Cloud Cruiser,Use this defender's joust thrusters to harry your attackers incessantly.
+4374,Bonesaw,"Adorned in twisted metal and the remains of its victims, a gruesome form of intimidation. The Bonesaw lays in wait to eviscerate its next prey."
+4375,Ajax,"Empower your conqueror fleets by attaching different CiCs to the Ajax, further optimizing your offensive capabilities."
+4376,Wolverine,"Strengthen your defensive fleet by appointing The Wolverine as the pack leader, empowering it to emit its flagship defensive buff."
+4377,Worldeater,The Worldeater's sole purpose is to consume whole fleets through the use of invasive tactics. Show your next victim what UAV brute force truly looks like.
+4378,Oblivion Worldeater,Nothing will satisfy its eternal hunger.
+4380,Ranger,Dominate your foes and corrode their defenses with the newest forsaken conqueror hull.
+4381,Hierophant,"The will of the Congress of Elders made manifest, the Hierophant is heralded by the deafening rumble emitted by its attendant shield drones before raining purifying missiles down on the corruption."
+4382,Gemini,An unstoppable force through masterful synergy.
+4383,Bloodhound,Relentless in its pursuit for victory.
+4384,Sirius,"Laying in wait to strike at any unsuspecting attackers, the Sirius has the capability to stun oncoming conqueror hulls that stray too far from their fleet."
+4385,Echo,A master of stealth and disorientation.
+4386,Junkernaut,"A death machine ready for battle. The Junkernaut dons the best parts from defeated enemies and uses them for its own armor, and to show off as a battle trophy."
+4387,Defiance,"A brazen display of rebellion and spite, the Defiance was created with a sole purpose: project the Forsakens mastery of the arctic waters. Powered by a zynthium drive allowing for perfect cohesion when navigating the treacherous waters teeming with Black Water corruption."
+4388,Invictus,Send forth waves of order and destruction to those who stray from the light.
+4389,Sol Invictus,"The Sol Invictus comes equipped with the Glarelock Cannon built-in, a powerful tool for disrupting enemy rhythm by increasing reload times between their attacks."
+4390,Infernum,Vassago's response to Greta's conqueror excellence. The Infernums built in thrower will cripple attackers with radioactive damage and a combat speed debuff. Use it wisely and wipe the smirk of your attackers face.
+4391,Exodus,"Boasting a powerful array of explosive munitions, this new Tier 14 Conqueror hull is sure to decimate any base."
+4393,Snapjaw,"Forged from the remains of an ancient sea beast, the Snapjaw hungers for battle"
+4394,Unchained Snapjaw,"Reavers believe this ship to be possessed by the spirit of the beast it was forged from, citing times where it seemingly had a mind of its own. Locked away for years, a brave new crew stands ready to set it loose."
+4395,Nocturne,"From the shadows, patience and precision are born. The Nocturne waits for the perfect moment to strike, casting fear into its enemies."
+4396,Aphelion,Creeping below the waves this conqueror eludes most defenses. Once surfaced it's ruinous battery of UAVs will flatten your enemies.
+4397,Excidium,"The embodiment of ruin, its presence heralds collapse and despair, carving downfall into all who oppose it."
+4398,Arc Excidium,"From ruin and urgency, the Arc Excidium arises, sweeping foes aside as its Modified Obstructor Torpedoes flood the waters with a relentless aura of speed."
+4399,Caiman,"A new apex defender slithers into the waters. The Caiman hull specializes in ballistic devastation, tearing through the latest generation of conqueror hulls with ease."
+4400,Wyvern,To face the Wyvern is to stare into the maw of a dragon itself.
+4401,Nyx,"Scourge shipwrights have advanced their cloaking tech, allowing the Nyx to wreath itself in darkness."
+4402,Stormbreaker,"The Forsaken's storm-charged spearhead. Built to surge forward, shatter defenses, and leave nothing but destruction in its wake."
+4403,Apex Stormbreaker,"Fed by captive lightning, the Apex Stormbreaker turns turbulent skies into fuel for devastation."
+4404,Blackstar,The Blackstar delivers supreme damage over extended durations with its Gaussrend scatterguns. Drill attackers into the depths as they flee in terror.
+4405,Smogfather,"Leaving a visible trail of pollution in its wake, Gutspill’s latest creation is his filthiest yet. Special mortar tubes launch a toxic substance derived from, and deadly to, Blackwater. Whether that was Gutspill’s intention is anyone’s guess."
+4406,Harlock's Shredline,A high-speed interceptor that cuts through the noise of battle like a string of power chords.
+4407,Greta's Orchestrator,Built to dominate the battlefield through coordination and timing.
+4408,Kraken,"Reaver boatswains are inspired by tales of an ancient and mythical beast, inciting them to create the latest Conqueror flagship. Pick from the accompanying CiCs and this savage hull will enhance your favorite fleet's capability."
+4409,Warpstorm,A new defensive bulwark has crept out of scourge shipyards. Shred attacking fleets with radioactive rage while buffing your fellow Tier 14 defenders.
+4410,Dominator,"Capable of a truly astonishing volume of fire, the Dominator leaves no room for resistance."
+4411,Ironfist Dominator,"Vassago was never one for the velvet glove, and this hull exemplifies that philosophy. With its guns blazing non-stop, his enemies will never have room to breathe."
+4412,Orbit,"A silent sentinel, always watching, always calculating."
+4413,Eclipse,"Commanding celestial forces, the Eclipse reshapes the battlefield in its shadow."
+4414,Shinigami,"Once marked by the Shinigami, escape is no longer an option, only the matter of death."
+4415,Meltdown,"Vassago's most savage weapon yet. The Meltdown is engineered to devastate bases, built for dominance it hits hard and leaves nothing behind."
+4418,Grizzly,"Unleash the beast. The Grizzly is a territorial menace, guarding its home fiercely. Attacking fleets will regret stumbling into its den."
+4419,Whiteout,A tactical Draconian warship designed to establish and maintain control over the battlefield through obscuring technology.
+4420,Imperium Whiteout,"A Draconian flagship engineered to project battlefield-wide obscuration systems, coordinating fleet operations while enforcing total visual and tactical denial."
+4423,Mirelord,Makara's latest Conqueror surges forth. Leave your enemies defenses in tatters with Ballistic destruction.
+4425,Scrapborn,"If there's one thing Reavers know how to do, it's assembling terrifying ships from what others have written off as junk."
+4426,Unbroken Scrapborn,"A symbol of Grimshine's refusal to lay down and die against overwhelming odds, it is as much a ship as a promise of vengeance."
+4427,Dustspire,"Rising like a monolith from the waves, the Dustspire stands tall, ready to wreak havoc."
+4429,Test Eclipse,Test Eclipse
+4430,Test Orbit,Test Orbit
+4431,Shredline - Interceptor test,Shredline - Interceptor power/defense test hull
+4432,Nautilus,A relentless Dreadnought engineered to weather enemy fire and crush anything in its path.
+4433,Battle Barge B,A Siege hull with enhanced attack capabilities.
+4434,Rustbrood,"Chaos incarnate, the Rustbrood spews its explosive payload deep into enemy bases."
+4435,Circuit,"The Circuit redefines defensive hull capability with enhanced plating, allowing it to ward off the most devestating attacks."
+4437,Strike Cruiser Z,"An experimental Draconian assault vessel. Swift and ruthless, with prefab optimization for rocket and mortar assault for vicious ship-to-shore bombardment."
+4438,Barracuda Z,"High-tech, high-speed submarine with excellent torpedo firepower."
+4439,Atlas Carrier Z,The premier Forsaken air-support combat hull. All weapon slots allow for the equipping of UAV weapons to swarm targets with the maximum amount of airborne firepower.
+4440,Fury Z,"This Conqueror hull fully embodies the Reaver way.  Featuring increased Scattergun reload as well as additional Corrosive Damage allows the Fury to put out high damage.  The Bloodthirst ability allows it to bolster it's defenses, while an Overload provides a stun to enemies as well as increased reload speeds for your fleet."
+4441,Spite Z,"Cobbled together from other missile hulls, Spite offers Penetrative reload, Damage, Flak Evade, and increased Critical Damage. Its Overload also increases Ballistic, Penetrative, and Explosive reload rates for the duration, while the Bloodthirst increases Deflections. Random Launch Override will fire a splash missile which slows the reload of all enemies in the splash range for a short duration. This hull is fully Unreactive."
+4442,Necromancer,"The result of experiments on the Abyssal Seed, this new Scourge experiment infects Blackwater with a techno-virus that siezes momentary control of its functions."
+4600,Arion,Born of legend. Forged for war.
+4601,Exalted Arion,The pride of the Legion and the embodiment of its might.
+5100,Reaver Scout,Reaver Scout Description.
+5101,Reaver Defense Hulk,Reaver Defense Hulk Description
+5102,Hellstrike,Reaver hull specializing in rockets and composed of parts from Draconian Strike Cruisers and Forsaken Threshers. Built with a system to reduce the effect of Tactical Fields.
+5109,Charon,Charon description
+5111,Reaver Drone Torpedo,Reaver drone torpedo description
+5112,Nav Relay Mothership,Reaver mothership description
+5113,Berserker,This Reaver monstrosity uses a special core to trigger Overload boosts as it takes damage. When an Overload triggers the ship will instantly fire a single multiplied salvo burst from all its weapons.
+5120,Return Scout,Return Scout
+5121,Return Scout Elite,Return Scout Elite
+5122,Return Scout Command,Return Scout Command
+5123,Return Hulk,Return Hulk
+5124,Return Hulk Elite,Return Hulk Elite
+5125,Return Hulk Command,Return Hulk Command
+5129,Return Sapper,Return Sapper
+5130,Return Sapper Elite,Return Sapper Elite
+5131,Return Sapper Command,Return Sapper Command
+5135,Hellhound,"Reaver siege vessel, specializing in using Magma Throwers. Contains an advanced overload module that builds upon itself when multiple ships are overloaded.  Four overloads make all ships immune to slow, stun and hostile tactical fields."
+5162,Novastorm,"A heavy base hitter, this Reaver attack cruiser has strong resistance to fire and ice and speeds up in order to escape them."
+5164,Hellstar Scout,Hellstar Scout
+5165,Goresaber,"Fiery Reaver rocket artillery vessel, built to slice through enemy defenses and light them up with incendiary warheads."
+5167,Reaver Thrower Drone,
+5168,Haymaker Drone,Haymaker Drone
+5433,Forsaken Merc Fleet,PLACEHOLDER DESCRIPTION
+5436,Harlock's Atlas Carrier,
+5438,Zoe's Stingray,
+5654,Missile Strike Drone MK-1,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5655,Missile Strike Drone MK-2,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5656,Missile Strike Drone MK-3,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5657,Missile Strike Drone MK-4,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5725,Rocket Strike Drone MK-1,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5726,Rocket Strike Drone MK-2,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5727,Rocket Strike Drone MK-3,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5728,Rocket Strike Drone MK-4,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+6000,Proto-Nemesis,This untested bleeding-edge prototype houses a fleet's worth of firepower bombarding distant targets with specialized high-arc missile mounts and obliterating close range targets with rocket barrages.
+6001,Maximus,Ship of the gods.
+6002,High-Lander's Nuclear Cruiser,This limited flagship version of the Nuclear Cruiser has been customized to impart Radioactive reload and damage resistance to all ships in the fleet. So powerful that there can be only one... in the fleet.
+6003,Grimshine's Berserker,This limited flagship version of the Berserker has been customized by the Reaver known as Grimshine. Her improvements cause the hull's Overload boost to affect all ships in the fleet.
+6006,Nash's Lightning Carrier,This limited variant of the Lighting Carrier has been customized to randomly enhance UAVs launched from its deck. It dominates the vortex of high-pressure open-water conflict.
+6007,Greta's Nuclear Cruiser,Commander Greta Spader's custom Nuclear Cruiser has been enhanced with cryo-technology for use in elite Draconian assault armadas.
+6009,Spader's DNX,Commander Spader's customized version of the DNX. Prove your mastery of the Eye of the Storm Campaign with this mortar chucking beast.
+6010,Harlock's Triton,Captain Harlock's customized version of the Triton. Prove your Mastery of the Hunting the Nemesis Campaign with this advanced Triton variant.
+6011,Vassago's Interdictor,Commander Vassago's customized version of the Interdictor. Hunt down subs and own the open-water while showing your mastery of the Boiling Seas Campaign.
+6012,Viper Interdictor,A special Draconian Elite Guard variant of the Interdictor that uses thermal imaging technology to spot submerged submarines.
+6013,Phantom Nighthawk,This cutting-edge variant of the Nighthawk is capable of leading a submarine fleet. This unique flagship will make sub-only fleets cloak on the world map under most circumstances.
+6014,Savage Kodiak,A cutting edge flagship variant of the Kodiak that increases fleet firepower and randomly enhances missile barrages with micro-pinch warheads.
+6015,Avenger,"This all purpose flagship matches the speed of the slowest ship in a fleet and gives all ships Vengeance (combat speed, weapon damage, and damage resistances increase as fleet health decreases)."
+6016,Frostburn Interceptor,"This Limited version of the Draconian assault ship includes a built in Cryo Field, which reduces enemy Combat Speed, Resistance, and Reload within its range."
+6027,Proto-Mastodon,"A first edition Prototype Mastodon designed for long range Siege Bombardment. This Draconian hull uses the built in Remote Targeting technology which increases the range of missile weapons equipped to its hull and also has Splash Missile Override, allowing it to occasionally launch a Missile that will do Splash Damage and release a small cryo explosion."
+6028,Grimshine's Wrath,"Reaver siege vessel, specializing in using missiles. Contains an advanced overload module that fires an Alpha Strike weapon that damages and stuns nearby targets."
+6029,Warbird Carrier,This limited Carrier has special electronic suites for jamming the targeting of indirect fire launched at it. It has been customized to randomly enhance UAVs launched from it's deck.
+6030,Unshackled Hellhound,"Reaver siege vessel, specializing in using Magma Throwers. Contains an advanced overload module that builds upon itself when multiple ships are overloaded.  Five overloads trigger an Alpha Strike weapon that damages and stuns nearby targets."
+6031,Monarch,"A multirole support vessel that can mount tactical modules at greatly reduced weight, as well as serve as a capable light UAV carrier platform."
+6032,Dante's Novastorm,"A heavy base hitter, this Reaver attack cruiser has strong resistance to fire and ice and speeds up in order to escape them. Gives full aura resistance and will speed up the mortar reload of other ships fleet-wide."
+6033,Hellstar,"A floating monster of a ship, built by the Reavers from the wreckage of lost Proto-Nemeses and lost hopes.  Capable of launching scouts that can spot for an indirect artillery bombardment of splash-capable missiles, and protecting itself at close range with thrower weapons."
+6035,Omega Behemoth,"The pride of the Forsaken defensive fleets, built to anchor the line against any incoming onslaughts.  Grants ballistic reload and defense to the entire fleet."
+6036,Hellblazer,Reaver hull specializing in throwers and composed of parts from Draconian Nuclear Cruisers and their own earlier Scout models.
+6037,Aegis,A high end Forsaken support vessel that combines excellent thermal imaging with built-in effects to prevent fire fields from damaging fleets. Supports the defenses of its comrades.
+6038,Borbas' Goresaber,Flagship Reaver rocket artillery vessel. Uses an Overload that triggers a massive radioactive EMP to complement a terrifying barrage of incendiary rocket bombardment.
+6039,Valkyrie Carrier,"A high speed Forsaken attack carrier, with special enhanced UAVs that can bring submarines to the surface."
+6040,Freya's Fusion Cruiser,"An advanced prototype of the Fusion Cruiser, built to improve the reload rate of radioactive weaponry and shockwave damage throughout the fleet."
+6041,Artemis,"A fast cruiser that releases powerful, slow-drifting cryo mines that home in on enemy ships.  Grants bonuses to equipped missiles and torpedoes."
+6042,Tyr's Rhino,"A Forsaken attack juggernaut, built to shrug off strikes from piercing weaponry and prevent it from damaging its comrades. Improves the resistances of all ships in the fleet the longer it is not fired upon."
+6044,Banshee,"An updated version of the Spectre submarine that boasts an extremely long dive time, and increased defenses as long as it remains submerged."
+6045,Harlock's Aegis,A high end Forsaken support vessel that combines excellent thermal imaging with built-in effects to prevent fire fields from damaging fleets. Supports the defenses of its comrades.
+6046,Prototype Hunter,The Hunter Assault Cruiser is a byproduct of Draconian Interdictor-Interceptor research. This sub-hunter uses thermal imaging to seek and destroy its target; it is best equipped with torpedoes and missiles.
+6047,Vassago's Prototype Hunter,"A customized version of the prototype Draconian Hunter, designed to Commander Vassago's exacting specifications. Packs a built in Cavitation field that forces submerged targets to surface."
+6050,Shark Jumper,We gone and did the thing.
+6058,NPC - Shipwreck AI Defenders,NPC - Shipwreck AI Defenders
+6064,Scourge Gluttony,
+6066,Heavy Smart Torpedo,
+6068,Gluttony Prime,
+6074,Greg The Herald,
+6080,NPC - Untargetable Cloud - Assault Q4 2019,This cloud can't be killed except by enemy Penetrating splash damage; intended to be used in the Q4 Assault 2019 Targets ONLY.
+6088,Herald Minelayer,
+6089,Platform Spawner,
+8000,Viperfish,
+8003,Daggertooth,
+8006,Electric Eel,
+8008,Stonefish,
+8010,Goblin Shark,
+8013,Zoe's Citadel,TEMP
+8016,Zoe's Forsaken Cruiser,Zoe's Forsaken Cruiser
+8201,Ghostcrawler,Heavy Assault class Submarine based on highly advanced Scourge technology. It boasts deep submerge capability and never needs to rise to the surface. The ship houses a fleet's worth of firepower and a powerful pinch burst weapon.
+8202,Tiger Shark,This high mobility Scourge submarine leverages its built-in assault capabilities to swiftly take out opposing enemy fleets.
+8203,Phantom Tiger Shark,"An improvement on the original, this Scourge submarine leverages its built-in assault capabilities to swiftly take out opposing enemy fleets. This unique flagship will make sub-only fleets cloak on the world map under most circumstances."
+8205,Phantom Barracuda,"An improvement on the original, this version of the Forsaken Hull is a flagship that will make sub-only fleets cloak on the world map under most circumstances."
+8206,Phantom Spectre,"An improvement on the original, this version of the Forsaken Hull is a flagship that will make sub-only fleets cloak on the world map under most circumstances."
+8207,TMP Crucible,TMP
+8210,Mega Hull Placeholder,Mega Hull Placeholder
+8220,Mega Hulls,
+8600,Icebreaker,"With explosive and penetrative defenses, the Icebreaker is especially good at invading the Draconian Garrisons where they were first designed."
+8601,Empyrean,"A versatile back-line hull, designed to augment any fleet."
+8608,Ferox's Fury,Ferox's personalized Fury. This version sports a suite of custom projectors creating a deadly corrosive field around the hull itself damaging anyone who comes too close.
+8653,Empyrean MX Prime,"The Garrison flagship variant of the Empyrean, elevating Generalist fleets to new heights."
+8822,NPC Drone,NPC Drone
+8846,Fangtooth,"This Scourge horror remains submerged unless forced to the surface and boasts terrifying barrages of torpedoes. Enemies who get too close are overwhelmed by Dread, decreasing their combat efficiency."
+8847,Hunter MK-1,"The Hunter MK-1 is a vicious anti-submarine hull, based on the Prototype Hunter. The Pack Hunter field allows it to shrug off Concussive and Explosive damage, boosting the effectiveness of the hull in Skirmish targets. The more Hunter MK-1 hulls in your fleet, the stronger the Pack Hunter field becomes."
+8848,Brennus' Unstoppable Sloth,"Seeing the potential of the Sloth hull, Brennus created his own improved version with a much better paint job. This hull has extended Explosive Range, along with increasing the damage, projectile speed, reload, splash, and combat speed to all friendly Sloth hulls. It also provides bonus Concussive Deflection to all Conqueror hulls in the fleet."
+8876,Phantom Fangtooth,"The flagship version of the Fangtooth. This horror remains submerged unless forced to the surface and boasts terrifying barrages of torpedoes. Enemies who get too close are overwhelmed by Dread, decreasing their combat efficiency. Additionally it boosts the combat effectiveness of other Fangtooths in the fleet."
+8877,Apex Hunter,"Similar to other pack alphas, the Apex Hunter acts as leader and protector to other Hunters in the Fleet. In addition to the Pack Hunter field, the Apex Hunter also provides health transfer to other nearby friendly Hunter Mk-1 ships."
+8878,Zelos CTX Prime,This Prime version of the Zelos has been tailored to combat the Explosive and Concussive damage found in Skirmish Targets. Features a flagship effect which increases the defensive and offensive capabilities of other Zelos in the fleet.
+8889,Boulderfist,"This Ballistic Conqueror eschews building damage in order to become a hull crushing powerhouse.  Though some may argue about the lack of elegance, there are times where a rock is indeed the right tool for the job."
+8899,Phantom Gluttony,"The pinnacle of Isurus' mad genius, this improved version of the Gluttony is equipped with Surface and Submerged tactical field emitters. These improve the combat prowess of other Gluttony hulls in the fleet, while also lowering the combat efficiency of its enemies."
+8998,Eviscerator,"Born from the hardships of The Great Divide, this Draconian Conqueror vessel is the epitome of perfection. Built from the blueprint of a Punisher, this hull is optimized for utilizing and defending against any weapon or damage type."
+8999,Omni Behemoth,"This Forsaken Defender hull has a field that reduces an enemy's movement and projectile speed. Additionally, this hull boosts both the offensive and defensive capabilities of all friendly Defender hulls in the fleet over an infinite range."
+9046,Bat Ray,The Bat Ray is a Forsaken specialist wielding Scourge electronic countermeasures to repel Draconian Smart Torpedoes.
+9048,Razortail,"Accelerating on cutting edge hydrofoils and deploying resonant cavitation fields, the Razortail closes on enemy subs and rips them out of the water."
+9051,Brennus' Bat Ray,"Brennus' custom built Bat Ray is a terror on the ocean. With higher damage, a stronger defense aura, and Boiler Jets to punish Draconian Submarines, it is the perfect capstone to any Bat Ray fleet."
+9052,Occam's Razortail,"Occam's Razortail asserts, “When given the choice of two equal solutions, choose the bigger gun.” It has higher damage than the base model, a stronger resistance aura, and deploys speed zones to help the fleet chase down fleeing foes."
+9061,Breacher Dreadnought,"The newest model of the Dreadnought class features powerful built in countermeasures that offer exceptional defense at range, at the expense of close-in protection. The Breacher also features powerful offensive systems that dramatically improve accuracy, spread, and firing rate for ballistic and corrosive weaponry. However, the Breacher must remain stationary and divert power from the engines to benefit from these built in systems."
+9062,Lurker,"This Scourge Defense submarine, inspired by ambush predators, is frequently found in strategic locations waiting for unwary prey. Built to remain deep under water, the Lurker is highly resistant to damage unless forced to the surface. Take advantage of the fact that your enemy does not know where there might be a Lurker until it's too late."
+9063,Howler,"The Howler is a relentless monster, built by Reavers to muscle past base defenses and level Outposts as directly as possible. The Howler is able to shroud itself and become invulnerable to enemy weapons fire as it takes damage, but this comes as the cost of its ability to return fire. It also features an overloaded experimental Reaver plasma core which damages enemy buildings directly in front of the Howler."
+9067,Basilisk,"The Basilisk is a unique Forsaken Conqueror built to exploit range and coverage gaps in enemy bases. The hull itself was designed to carry the hardpoint Basilisk Heavy Mortar, which provides a long range threat when positioned correctly. When placed in the Flagship slot of a fleet, this hull also reveals cloaked fleets on the world map."
+9076,Corsair,"Designed after the pirate ships of the past, the durable Corsair sports port and starbord Cannons, which can fire simultaneously."
+9077,Strike Frigate,"The fast-moving Strike Frigate wields Eagle-Eye Missiles that can only fire directly forward, but have extremely long range."
+9096,Gorgon,Don't look directly at the Gorgon! The first ship to come in range of its gaze will be trapped there until it perishes. Rain down missiles on your foes with new building-enabled remote targeting while taking advantage of the Gorgon's sizeable bulk.
+9099,Strider,"The Strider features a 360 degree firing arc, raining down fire on any who stray too close."
+9102,Nemean,"Taking its namesake from the fabled lion slain by Hercules, the Nemean is durable and imposing at short range. The Nemean is excellent at bullying enemy hulls into retreating."
+9103,Bloodwing,"The Bloodwing is a Reaver Interceptor with firepower focused heavily on a single side of the ship. Built for drive by volleys, and flanking enemies that are out of position.  160 degree firing arc off starboard"
+9210,Silverfish,"This Scourge blueprint was modeled after the Inquisitor to assail bases, but was plundered during the Fog of War and adapted for ship-to-ship combat. With horrific swarm UAVs to incapacitate its prey, the Silverfish terrorizes the seas."
+9211,Steelplate Silverfish,"The Steelplate Silverfish is the perfect complement to a Silverfish Fleet. The non-flagship version stuns enemies outside of weapon range, then the flagship briefly stuns enemies within weapon range."
+9212,Suppressor,The Suppressor is a Draconian surface/submarine hybrid designed for tactical insertions. A single Suppressor is sufficient to prep missions by neutralizing high priority threats.
+9247,Riot,"This party boat excels at many Reaver favorites: speed-boating, deafening music, and looting. Woe to enemies who trail in the Riot's deadly wake."
+9248,Raging Riot,"Harder, better, louder, stronger, the Raging Riot is the life of the party. Turn the mayhem up to 11."
+9300,Subjugator,"This new advancement in Scourge technology will draw fire away from allied Basilisks, while dishing out powerful debuffs with the Affliction UAV."
+9500,Bayonet,"The Bayonet is a relatively small, nimble craft with a wide 240 degree forward facing firing arc.  However, what it gains in maneuverability and speed, it gives up in durability and range."
+60004,Dosidicus,
+60010,Prototype Hunter Auto,Npc Auto Prototype hunter
+60011,Cannon Strike Drone MK-1,
+60012,Cannon Strike Drone MK-2,
+60013,Cannon Strike Drone MK-3,
+60014,Cannon Strike Drone MK-4,
+60015,NPC Hull - Ice Field,
+60016,NPC Hull - Biofuel Oil Slick,
+60021,NPC - Snowball Pile,
+60024,Hibernation Mine,"Draconian mine that leaves a frost field on detonation causing enemy ships to have an increase in reload time, shorter range and moves slower."
+60025,AntiS 01-CO Mine,Forsaken anti-ship corrosive mine.
+60026,Torper Anti-Evasion Mine,A Reaver mine that reduces enemy evade.
+60027,NPC - Legion Pegasus,
+60028,NPC - Legion Caedes,
+60029,NPC - Legion War Pegasus,
+60050,Vassago's Loyalists,
+60053,Brennus' Triton,
+60056,Vassago's Harbinger,
+60057,Vassago's Harbinger Boss,
+60072,Assault T10.5 NPC Scattergun Heavy Cruiser,"The Heavy Cruiser is a fast base attacking hull. With three Heavy Weapon slots, it is best when equipped with Heavy Scattergun weapons, as the Heavy Cruiser will increase the reload speed of it's equipped Scatterguns. It can hold nine D81-M Scatterguns, increasing the ship's firepower, or equipping countermeasures can increase the ship's defensive capabilities."
+60073,Assault T10.5 NPC Missile Kodiak,A cutting edge flagship variant of the Kodiak that increases fleet firepower and randomly enhances missile barrages with micro-pinch warheads.
+60076,Cav Mine,A legion mine that cause submarines to cavitate
+60077,Caltrops Smart Mine,Caltrops Smart Mine
+60078,NPC - Experimental Ghostcrawler- T10.5 Skirmish,NPC - Experimental Ghostcrawler- T10.5 Skirmish
+60093,Lakefire Mine,Leaves a fire field on detonation.
+60094,t11 npc assault scout,
+60095,t11 npc assault hulk,
+60096,t11 npc assault drone,
+60110,Thrower Strike Drone,Drones with high-powered flamethrowers.
+60217,Pawn,Spawns a drone to pull enemy fire.PawnHas a chance to drop a Combat Aura +20% Combat Speed and Explosive Damage.
+60221,Dart trap projectile,Dart trap projectile
+60235,Dummy ship - invisible assets,Dummy ship - invisible assets
+60271,T12 invis ship,T12 invis ship
+60282,Glacial Mine,A Draconian staple to slow enemies in the base channel.
+60283,Hati,
+60284,Skoll,
+60292,robo harlock npc,robo harlock npc
+60357,NPC strider,
+60364,Corrosive Sludge Auradeals corrosivedamage over time,Corrosive Sludge Mine
+60367,Slick Sludge Auraacts as an oil slickspeeding up attackersthat enter the aura,Slick Sludge Aura
+60400,Scattergun Strike Drone MK-1,"A Forsaken scattergun based drone that spawns from a Scattergun Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+60401,Scattergun Strike Drone MK-2,
+60402,Scattergun Strike Drone MK-3,
+60403,Scattergun Strike Drone MK-4,
+60452,Krampus Boss NPC,2023 Krampus event boss
+60454,NPC - Krampus - Snowball wall - drones,Snowball drone for 2023 Krampus event
+60455,NPC - Krampus - Giant Snowball,Giant snowball drone for Kixmas 2023
+60472,Deadbolt MineDisables weapons on enemyhulls when theyenter the aura,
+60502,NPC Boss,
+60525,Black Water Heavy Cruiser - Purple,Black Water Heavy Cruiser - Purple
+60526,Black Water Interdictor - Purple,Black Water Interdictor - Purple
+60527,Black water Boss - Sovereign,Black water Boss - Sovereign
+60528,Black Water Drone - Purple,Black Water Drone - Purple
+60529,Black Water Warden - Purple,Black Water Warden - Purple
+60530,Black Water Houndmaster,Black Water Houndmaster
+60534,Corruption Seeder Warden - Pink,Corruption Seeder Warden - Pink
+60539,Black Water Boss Smart Torp,Black Water Boss Smart Torp
+60540,blackwater fodder drone,blackwater fodder drone
+60545,Battle Royale Glacier Minelayer,Legion minelayer.
+60549,Railway Turret (Siege T13.5 NPC),
+60555,Bayonet MineDrops an aura that dealspenetrative damage whiledebuffing accuracy and splash sizefor 15 seconds,
+60556,Bayonet Mine Aura hull,
+60566,Dec 2024 Boss - Smart Torp - Snowball,Dec 2024 Boss - Smart Torp - Snowball
+60572,Acolyte Drone,Spawns a drone that provides a stacking defensive aura and fires a damage debuff aura at enemies.
+60577,Emberglow MineDeals Radioactive Damage Over TimeSlows Attacking Hulls,
+60578,ScrapMetal Drone:Thermal Imaging Range: 400,
+60580,Holo Drone:Thermal Imaging Range: 120,
+60581,T14 skirmish - NPC - DN - Black Water - Rocket Hull - auto,T14 skirmish - NPC - DN - Black Water - Rocket Hull - auto
+60583,T14 skirmish - NPC - DN - Black Water - Torp hull - long range narrow arc - Spotter,T14 skirmish - NPC - DN - Black Water - Torp hull - long range narrow arc - Spotter
+60585,T14 skirmish - NPC - DN - Black Water Boss  - Rocket hull & drone spawner - auto version,T14 skirmish - NPC - DN - Black Water Boss  - Rocket hull & drone spawner - auto version
+60586,T14 skirmish - NPC - DN - Black Water Boss  - Rocket Hull & drone spawner,T14 skirmish - NPC - DN - Black Water Boss  - Rocket Hull & drone spawner
+60587,T14 skirmish - NPC - DN - Black Water Boss drive by drone - skill,T14 skirmish - NPC - DN - Black Water Boss drive by drone - skill
+60591,T14 skirmish - NPC - DN - Black Water - Rocket Hull - skill,T14 skirmish - NPC - DN - Black Water - Rocket Hull - skill
+60592,T14 skirmish - NPC - DN - Black Water - Torp hull - long range narrow arc - Spotter - Auto,T14 skirmish - NPC - DN - Black Water - Torp hull - long range narrow arc - Spotter - Auto
+60600,NPC - DN - T14 Assault - Scattergun Fenrir,Text for NPC - DN - T14 Assault - Scattergun Fenrir
+60602,NPC - DN - T14 Assault - UAV Swallowtail,Text for NPC - DN - T14 Assault - UAV Swallowtail
+60604,NPC - DN - T14 Assault - Missile Aries,Text for NPC - DN - T14 Assault - Missile Aries
+60622,"Excidium DroneAutomatically spawns. On death, a speed region is deployed.Lifetime: 5 secCombat Speed Buff:+20%Turn Speed Buff:+20%Region Duration:10 Sec",Drone
+60624,Driftmire Mine,
+60648,Tropical Blackwater Mine - Corrupted Mine,
+60668,Shipwreck cavitation mine,Update with new asset later
+60670,Cesium Mine,Cesium Mine
+60674,T15 skirm - NPC - DN - Shinigami - BW Harrower Boss  - Mortar Hull - NO CM - dumbfire,
+60685,T15 skirm - NPC - DN - Shinigami - BW Harrower Boss AUTO  - Mortar Hull - NO CM - dumbfire,
+60691,Blizzard Drone,
+60697,Beach Party Tropical Blackwater Boss hull,Beach Party Tropical Blackwater Boss hull
+60699,Beach Party Blackwater fodder drone,Beach Party Blackwater fodder drone
+60702,Turbulence Mine,Spawns a homing mine that leaves a slowing aura in its wake.Upon Death: Duration 2 sec  Combat Speed -50%  Aura Size 50  Max Active Drones 1
+60724,Iceberg Mine,Iceberg Mine
+60738,NPC - T15 Garrison DN - UAV Houndmaster Zombie,NPC - T15 Garrison DN - UAV Houndmaster Zombie
+60739,NPC - T15 Garrison DN - Rocket Warden Zombie,NPC - T15 Garrison DN - Rocket Warden Zombie
+60740,NPC - T15 Garrison DN - Blackwater Boss Zombie,NPC - T15 Garrison DN - Blackwater Boss Zombie
+60741,NPC - T15 Garrison DN - Interdictor missile hull Zombie,NPC - T15 Garrison DN - Interdictor missile hull Zombie
+1019500,Bayonet - U1,"The Bayonet is a relatively small, nimble craft with a wide 240 degree forward facing firing arc.  However, what it gains in maneuverability and speed, it gives up in durability and range."
+1029500,Bayonet - U2,"The Bayonet is a relatively small, nimble craft with a wide 240 degree forward facing firing arc.  However, what it gains in maneuverability and speed, it gives up in durability and range."
+1039500,Bayonet - U3,"The Bayonet is a relatively small, nimble craft with a wide 240 degree forward facing firing arc.  However, what it gains in maneuverability and speed, it gives up in durability and range."
+1054365,Tidebreak Pathfinder Capital,Tidebreak Pathfinder Capital
+1054371,Retaliator Capital,Retaliator Capital
+1054372,Spiteful Retaliator - Capital,Spiteful Retaliator - Capital
+1054377,Worldeater Capital,Worldeater Capital
+1054378,Oblivion Worldeater - Capital,Oblivion Worldeater - Capital
+1054410,Dominator - Capital,"Capable of a truly astonishing volume of fire, the Dominator leaves no room for resistance."

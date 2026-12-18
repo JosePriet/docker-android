@@ -1,0 +1,1116 @@
+ID,Name,Description
+101,Thud Cannon,Mid-range cannons that deal Ballistic damage to targets. Reliably balanced weapon for mid range combat.
+111,Rapier Missiles,Mid-range missiles that deal Penetrative damage to targets. Best used by keeping targets at maximum range.
+121,Diplomat Mortar,Mid-range mortars that deal Explosive damage to targets. Best used against slow moving or stationary targets.
+131,Ripper Cannon,Short-range rapid fire cannons that deals Ballistic damage. Trades range for very high damage output.
+141,Hydra Rockets,Short-range rocket clusters that deal Explosive damage. Blankets close range targets with splash damage.
+151,Cutlass Missiles,Long-range missiles that deal Penetrative damage. Longer range and more damaging than Rapier Missiles.
+161,Peacemaker Mortar,Long-range mortars that deal Explosive damage to targets. Longer range and more damaging than Diplomat Mortars.
+171,Maelstrom Rockets,Short-range rocket clusters that deal Explosive damage. Longer range and more damaging than Hydra Rockets.
+181,Havok Torpedoes,Mid-range underwater projectiles that deal Concussive damage. Must be fit to underwater weapon slots on submarines or special ships.
+191,Hellstorm Anti-Mortar,Anti-mortar defense weapon used to shoot down enemy mortars before they strike.
+401,Howitzer Cannon,Mid-range base defense cannon that deals Ballistic damage. Best placed in the front lines where attacking ships are forced to deal with them.
+411,Sentinel Missiles,Long-range base defense missiles that deal Penetrative damage. Best placed back from attacking ships where they can cover more area.
+421,Flak Gun,Anti-missile base defense cannon that shoots down incoming missiles. Attempts to shoot down all missiles that enter its range.
+431,Bombard Rockets,Anti-mortar defense turret used to shoot down mortar shells from enemy ships. Buildings and ships in range will be protected by this turret.
+441,Victory Mortar,Long-range base defense mortars that deal Explosive damage. Best placed back from attacking ships where they can cover more area.
+450,Cerberus Rockets,Short-range base defense clustering rockets that deal Explosive damage. Best placed where ships need to make turns.
+1000,Henchman Cannon,A competitive and reliable cannon compatible with several hulls and ready for mass production.
+1002,Bladed Pinion Missiles,The advanced technology contained in these blueprints predict a powerful hull under Legion development.
+1004,Razor Plume Missile,Like the feathers on the wings of a winged horse the Razor Plume Missile aims to cut through the enemies of the Pegasus with incredible speed.
+1101,Impact Cannon D30-N,Draconian Cannon with increased Damage and Accuracy at the cost of slightly lowered Range.
+1102,Impact Cannon D30-L,Draconian Cannon with increased Damage and Range at the cost of slightly lowered Accuracy.
+1103,Impact Cannon D30-A,Draconian Cannon with increased Range and Accuracy at the cost of slightly lowered Damage.
+1104,Assault Cannon D33-X,Draconian ship-to-ship Cannon that increases ship armor and adds bonus Explosive Damage to every shot.
+1105,Assault Cannon D33-P,Draconian ship-to-ship Cannon that increases ship armor and  adds bonus Penetrative Damage to every shot.
+1106,Assault Cannon D33-A,Draconian ship-to-ship Cannon that significantly increases ship armor for each cannon mounted.
+1107,Siege Cannon D35-L,Draconian ship-to-shore Cannon with the longest range of all Siege Cannons.
+1108,Siege Cannon D35-S,Draconian ship-to-shore Cannon that adds a Splash effect to every shot.
+1109,Siege Cannon D35-X,Draconian ship-to-shore Cannon with enhanced overall damage.
+1111,Strike Missile D51-N,Draconian Missile with increased Damage and Accuracy at the cost of slightly lowered Range.
+1112,Strike Missile D51-L,Draconian Missile with increased Damage and Range at the cost of slightly lowered Accuracy.
+1113,Strike Missile D51-A,Draconian Missile with increased Range and Accuracy at the cost of slightly lowered Damage.
+1114,Assault Missile D53-C,Draconian ship-to-ship Missile that adds bonus Ballistic Damage to every shot.
+1115,Assault Missile D53-M,Draconian ship-to-ship Missile that adds bonus Penetrative Damage to every shot.
+1116,Assault Missile D53-R,Draconian ship-to-ship Missile that adds bonus Explosive Damage to every shot.
+1117,Siege Missile D55-E,Draconian ship-to-shore Missile that increases ship turn speed in combat.
+1118,Siege Missile D55-V,Draconian ship-to-shore Missile that increases ship speed in combat.
+1119,Siege Missile D55-A,Draconian ship-to-shore Missile that increases ship armor.
+1121,Shockwave Mortar D71-N,Draconian Mortar with increased Damage and precision at the cost of slightly lowered Range.
+1122,Shockwave Mortar D71-L,Draconian Mortar with increased Damage and Range at the cost of slightly lowered precision.
+1123,Shockwave Mortar D71-A,Draconian Mortar with increased Range and precision at the cost of slightly lowered Damage.
+1124,Assault Mortar D73-C,Draconian ship-to-ship Mortar that adds bonus Ballistic damage to every shot.
+1125,Assault Mortar D73-M,Draconian ship-to-ship Mortar that adds bonus Penetrative damage to every shot.
+1126,Assault Mortar D73-R,Draconian ship-to-ship Mortar that adds bonus Explosive damage to every shot.
+1127,Siege Mortar D75-V,Draconian ship-to-shore Mortar that increases ship speed in combat.
+1128,Siege Mortar D75-D,Draconian ship-to-shore Mortar that increases ship armor.
+1129,Siege Mortar D75-S,Draconian ship-to-shore Mortar with increased splash area .
+1131,Firestorm Rockets D91-N,Draconian Rocket with increased Damage and precision at the cost of slightly lowered Range.
+1132,Firestorm Rockets D91-L,Draconian Rocket with increased Damage and Range at the cost of slightly lowered precision.
+1133,Firestorm Rockets D91-A,Draconian Rocket with increased Range and precision at the cost of slightly lowered Damage.
+1134,Assault Rockets D93-C,Draconian ship-to-ship Rocket that adds bonus Ballistic damage to every shot.
+1135,Assault Rockets D93-M,Draconian ship-to-ship Rocket that adds bonus Penetrative damage to every shot.
+1136,Assault Rockets D93-R,Draconian ship-to-ship Rocket that adds bonus Explosive damage to every shot.
+1137,Siege Rockets D95-W,Draconian ship-to-shore Rocket with the ability to sometimes fly over walls.
+1138,Siege Rockets D95-F,Draconian ship-to-shore Rocket with the ability to avoid a percentage of anti-explosive countermeasures.
+1139,Siege Rockets D95-D,Draconian ship-to-shore Rocket that increases ship armor.
+1201,Hailstorm Anti-Mortar A,Anti-mortar defense weapon used to shoot down enemy mortars before they strike.
+1202,Hailstorm Anti-Mortar B,Anti-mortar defense weapon used to shoot down enemy mortars before they strike.
+1203,Hailstorm Anti-Mortar C,Anti-mortar defense weapon used to shoot down enemy mortars before they strike.
+1204,Hailstorm Anti-Mortar D,Anti-mortar defense weapon used to shoot down enemy mortars before they strike.
+1210,Flak Gun A,Anti-missile defense weapon used to shoot down enemy missiles before they strike.
+1211,Flak Gun B,Anti-missile defense weapon used to shoot down enemy missiles before they strike.
+1212,Flak Gun C,Anti-missile defense weapon used to shoot down enemy missiles before they strike.
+1221,Vortex Torpedoes D61-T,Light torpedoes designed for small craft.
+1222,Vortex Torpedoes D61-M,Light Penetrative torpedoes designed for small craft.
+1223,Vortex Torpedoes D61-A,Light torpedoes that shoot to kill.
+1231,Assault Torpedoes D63-R,High speed torpedoes for long range combat.
+1232,Assault Torpedoes D63-V,High speed torpedoes for long range hit and run combat.
+1233,Assault Torpedoes D63-X,"High speed, explosive torpedoes for long range combat."
+1234,Assault Torpedoes D63-B,"High speed, explosive torpedoes for long range combat."
+1241,Siege Torpedoes D65-D,Powerful high-explosive torpedoes for use against hardened targets.
+1242,Siege Torpedoes D65-C,Powerful torpedoes with additional ballistic damage.
+1243,Siege Torpedoes D65-S,Powerful torpedoes for high-damage stealth attacks.
+1244,Panthera Scattergun,"A devastating ship mounted Scattergun, this weapon uses multi-mounted warheads to deliver a payload of Corrosive and Penetrative Damage onto anything in its range."
+1250,Halo Missile,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1251,Halo Warhead,10000
+1252,Siege Missile D55-F,Evasive high explosive Siege Missiles built to bypass anti-missile defenses for a surgical strike on targets.
+1253,Arc Missile I,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1254,Arc Missile II,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1255,Arc Missile III,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1256,Arc Warhead I,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1257,Arc Warhead II,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1258,Arc Warhead III,Long-range defense missile that splits into multiple warheads to blanket an area with splash damage.
+1259,Stinger Missile,"This Scourge Missile is an aggressive assault weapon utilizing corrosive laced penetrative warheads, it is designed to be effective against both Ship and Structure enemies."
+1260,Firestorm Rockets D91-S,High-speed Draconian rockets with improved splash.
+1263,Assault Rockets D93-S,High-speed Draconian rockets with improved splash.
+1266,Siege Rockets D95-S,High-speed Draconian rockets with improved splash.
+1267,Calypso Scattergun,The Calypso Scattergun corrosive element burrows deep into enemy armor to damage underlying components. Maximum stopping power.
+1268,Assault Missile D76-X,The long awaited Draconian answer to the Scourge Stinger and Forsaken Multiform does not disappoint. Dispatch foes with efficient brutality.
+1269,Circe Scattergun,"The Circe Scattergun uses the same corrosive element to burrow deep into enemy armor, damaging underlying components. The Circe Scattergun's shells cut through water damaging submerged enemies."
+1270,Poseidon Depth Charge I,Anti-submarine weapon that launches multiple depth charges to damage submerged targets.
+1271,Poseidon Depth Charge II,Anti-submarine weapon that launches multiple depth charges to damage submerged targets.
+1272,Poseidon Depth Charge III,Anti-submarine weapon that launches multiple depth charges to damage submerged targets.
+1273,Piranha Depth Charge I,A powerful close range weapon that hurls depth charges just below the surface for devastating damage.
+1274,Piranha Depth Charge II,A powerful close range weapon that hurls depth charges just below the surface for devastating damage.
+1275,Piranha Depth Charge III,A powerful close range weapon that hurls depth charges just below the surface for devastating damage.
+1276,Assault Missile D76-E,"A streamlined variation of the D76 Assault Missile series, this iteration increases the Turn Speed of ships that it's equipped to."
+1277,Absolver Scattergun,"A long kept secret of Scourge material science luminaries, the Absolver Scattergun uses corrosive resistant compounds to safely store highly reactive acids."
+1278,Penitent Scattergun,The Scourge will purify the surface dwelling races with this long barrelled scattergun. Buck-shot like acid clusters separate after emerging from each barrel.
+1279,Drum Roll Gatling Gun,The pounding of the Drum Roll Gatling Gun is music to the ears as it rips through enemy hulls.
+1280,Phalanx Anti-Missile I,Ship mounted anti-missile cannon that targets and destroys incoming missiles.
+1281,Phalanx Anti-Missile II,Ship mounted anti-missile cannon that targets and destroys incoming missiles.
+1282,Phalanx Anti-Missile III,Ship mounted anti-missile cannon that targets and destroys incoming missiles.
+1283,Maelstrom Rockets V,Advanced Forsaken rocket technology with superior range.
+1284,Javelin,Long range ballistic defense cannon that propels shells with high-speed electromagnetic rails. The incredible velocity of its shells will penetrate targets like a missile.
+1285,Cormorant Anti-Torpedo I,The Cormorant's hungry projectiles dive beneath the surface to hunt and destroy enemy torpedoes. Does not target or affect Smart Torpedoes.
+1286,Freedom Fist Gatling Gun,"A marvel of Forsaken engineering, this gatling gun burns so hot you can cook your burgers on it after battle. Also exceptional at toasting Draconians during battle."
+1288,Havok Torpedoes V,Underwater projectile that can be fired from a submarine or small ship.
+1289,Negotiator Mortar I,Forsaken mortar designed especially for open water engagements.
+1290,Negotiator Mortar II,Forsaken mortar designed especially for open water engagements.
+1291,Negotiator Mortar III,Forsaken mortar designed especially for open water engagements.
+1292,Assault Cannon D33-Z,Advanced cannon technology built to output maximum ballistic damage with concentrated firepower.
+1293,Disruptor Cannon,A base defense cannon that fires EMP shells that cause attacking ships to run at a small fraction of normal speed for several seconds.
+1294,Shredder Cannon I,"Modified Ripper cannon, sacrificing accuracy for increased range."
+1295,Shredder Cannon II,"Modified Ripper cannon, sacrificing accuracy for increased range."
+1296,Shredder Cannon III,"Modified Ripper cannon, sacrificing accuracy for increased range."
+1297,Siege Cannon D35-Z,Advanced Draconian siege cannon technology.
+1298,Siege Cannon D35-W,Draconian siege cannon specifically designed to destroy Forsaken walls.
+1299,Siege Mortar D75-B,Draconian Mortar designed specifically to destroy buildings.
+1300,Shockwave Mortar D71-Q,Draconian Mortar able to fire twice in rapid succession.
+1301,Assault Mortar D73-X,Draconian Mortar that fires multiple shells in rapid succession to overwhelm ships' defenses.
+1302,Downpour Missiles I,"Equipped in multi-purpose weapon slots only, these precision strike missiles can fire while submerged."
+1303,Downpour Missiles II,"Equipped in multi-purpose weapon slots only, these precision strike missiles can fire while submerged."
+1304,Downpour Missiles III,"Equipped in multi-purpose weapon slots only, these precision strike missiles can fire while submerged."
+1305,Brimstone Missile,"Long-range base defense missile that will blanket an area with radioactive boosted warheads on impact, causing any ship it destroys to explode and damage its comrades."
+1307,Assault Disruptor D33-D,Hybrid Draconian weapon that binds disruptor technology to a ship-sized assault cannon. Multiple shots to the same target will increase the slow effect.
+1308,Crossbow I,Hurls heavy shells with high-speed electromagnetic rails. Shots will damage everything they pierce through.
+1309,Crossbow II,Hurls heavy shells with high-speed electromagnetic rails. Shots will damage everything they pierce through.
+1310,Crossbow III,Hurls heavy shells with high-speed electromagnetic rails. Shots will damage everything they pierce through.
+1311,Impulse Launcher D92-U,A Draconian-developed irradiated flechette launcher. Focused-fire on a single target will eventually cause a deadly radioactive shockwave.
+1313,Torrent Missile I,Reaver-crafted rapid-fire missile boxes. Unleashes a blistering torrent of penetrative damage and overwhelms countermeasures with sheer volume.
+1314,Torrent Missile II,Reaver-crafted rapid-fire missile boxes. Unleashes a blistering torrent of penetrative damage and overwhelms countermeasures with sheer volume.
+1315,Torrent Missile III,Reaver-crafted rapid-fire missile boxes. Unleashes a blistering torrent of penetrative damage and overwhelms countermeasures with sheer volume.
+1316,Hornet UAV,This weapon deploys an unmanned aerial vehicle at its target. These UAVs will swarm over the target dealing ongoing damage before returning to their carrier.
+1317,Napalm Missile,Defensive turret missile that drops burning napalm along its flight path. The burning patches will deal ongoing damage to enemy ships passing through them.
+1319,Chaos Mortar,A heavily modified ship mounted mortar capable of firing hybridized Reaver mortar shells. The explosions from this weapon will deal a chaotic blast of various damage types.
+1322,Impact Cannon D30-R,"Armored, light Draconian cannon with extended range. Excellent for supplementing cannon based ship load-outs."
+1323,Dragonfly UAV,These UAVs are equipped with ballistic flash-bang cannons that damage enemies while distracting their targeting systems.
+1324,Special Kamikaze UAV,
+1325,Special Marathon UAV,
+1326,Special Pinch UAV,
+1327,Assault Missile D53-B,Placeholder
+1328,Coaxial Turret,"A Forsaken-developed defense turret that fires a primary countermeasure projectile and switches to an anti-ship ballistic projectile when a target is in range. Countermeasures target Mortars, Missiles, Rockets, and UAVs."
+1329,Harpoon,"Long-range, light cannon outfitted with basic disruption technology. A comprehensive long-range defense turret for conventional base layouts."
+1330,Coaxial Turret Secondary,Coaxial Turret Secondary.
+1331,Impulse Launcher D92-F,Heavy radioactive flechette launcher optimized for defense fleets. Its increased fire rate helps to trigger shockwaves faster.
+1332,Impulse Launcher D92-S,A Draconian-developed irradiated flechette launcher. It launches a heavier flechette than conventional launchers which enables it to build shockwaves more efficiently.
+1333,Siege Torpedoes D65-Z,High speed torpedoes for long range hit and run combat.
+1338,Scarab UAV,This weapon deploys an unmanned aerial vehicle at its target. These UAVs will swarm over the target dealing ongoing damage before returning to their carrier.
+1341,Executioner,"These cutting edge, long-range Draconian defense missiles use armor bypass warheads to tear through ship resistances. Even the heaviest defenses are cut down to size by this equalizing defense turret.  Cannot be shot down by countermeasures."
+1343,Strike  Missile D51-Z,
+1344,Assault Missile D53-Z,Draconian ship-to-ship missile that deals both penetrative and radioactive damage.
+1345,Siege Missile D55-Z,An advancement on Draconian ship-to-shore missiles.
+1348,Achilles Missile D55-B,Reverse engineering of the Bypass Module led to the creation of these Draconian missiles that ignore a percentage of damage resistance on impact.
+1349,Micro-Pinch Warhead,
+1351,Gale Defense System,An advanced anti-mortar defense system that shoots down incoming shells before they strike.
+1352,Gargoyle Depth Charge,Short-range base defense Depth Charge Turret that deals concussive damage to surface and submerged targets.
+1353,Heavy Cryo-Flechette,
+1354,Dead Eye Executioner,Powerful longer-range version of the deadly Executioner turret. With built-in retargeting and a highly damaging payload nothing can escape its deadly reach. Cannot be shot down by countermeasures.
+1359,Strike Missile D51-B,Draconian missile with penetrative bypass technology.
+1360,Vortex Torpedoes D61-Z,"An advancement on Vortex Torpedoes, this Light penetrative torpedo has a faster reload time than its predecessors."
+1365,Cryo Launcher D104-N,"A Draconian-developed irradiated flechette launcher. Focused fire on a single target will eventually cause a deadly cryogenic shockwave which will decrease targets' Combat Speed, Resistance and Reload."
+1367,Wendigo Turret,"A Draconian-developed cryonic weapon that launches flechettes that leave ice in the water where they land.  Focused fire on a single target will eventually cause a cryogenic shockwave which will decrease targets' Combat Speed, Resistance, and Reload."
+1368,Cryonic Depth Charge,"Draconian Depth Charge Rockets that cause damaged ships to detonate on destruction, creating cryo fields."
+1369,Cryo Turret,"A Draconian-developed irradiated flechette launcher scaled up for large scale defensive fire. Focused fire on a single target will eventually cause a deadly cryogenic shockwave which will decrease targets' Combat Speed, Resistance, and Reload."
+1371,Cryo Launcher D104-S,"An irradiated flechette launcher with a heavier charged projectile.  Successive hits on a single target will result in a shockwave generating a cryo field. Ships caught in the cryo field will have debuffs applied to rate of fire, combat speed, and damage resistance."
+1372,Magma Thrower,A tungsten barreled projector that throws molten metal laced with explosives over great distances. The area of effect increases the longer the weapon is being fired.
+1373,Bypass Chaingun I,"An upgraded Reaver chaingun with quicker reload, longer range, and armor piercing slugs."
+1374,Bypass Chaingun II,"An upgraded Reaver chaingun with quicker reload, longer range, and armor piercing slugs."
+1375,Bypass Chaingun III,"An upgraded Reaver chaingun with quicker reload, longer range, and armor piercing slugs."
+1376,Cryo Missile,
+1377,Blaze Thrower,A longer ranged variant of the Reavers' thrower weaponry for open-water combat.
+1378,Incendiary Missile,
+1379,Locust UAV,An incendiary UAV built by the Reavers.  The Draconians and Forsaken still aren't sure how the thing manages to fly.
+1380,Earthshaker Cannon,A Reaver siege cannon that uses a combination of seismic and incendiary shells to wreak mayhem on their targets.
+1381,Arbalest,Hurls heavy shells with high-speed electromagnetic rails without need for calibration to fire.  Shots will damage everything they pierce through.  Devastating to walls.
+1382,Assault Disruptor D33-DR,An improvement on the Draconian Assault Disruptor that builds slowdown more swiftly.
+1383,Searing Barrage Mortar,A light Reaver strike mortar that fires several shells in a salvo.
+1384,Pandemonium Mortar,"A Reaver siege mortar, built upon a combination of their earlier Chaos Mortars. These explosive mortars do heavy base damage."
+1385,Pyroclastic Turret,A Reaver defense turret based on thrower technology.
+1386,Scrambler Cannon,"A Forsaken variant on the disruptor cannon concept, built to interfere with enemy targeting systems."
+1387,Omega Disruptor,Omega Disruptor
+1388,Hellstar Warhead,Hellstar Warhead
+1389,Special Cavitator UAV,
+1390,Antipode Launcher D98-U,"A Forsaken-built version of a stolen Draconian blueprint for a Launcher that sets off two shockwaves, one that reduces resistance to Radioactive damage and the other to inflict massive amounts of it."
+1393,Disruption Missile D53-D,"Draconian missile with fast reload, long range, Penetrative Bypass, and Slowing capabilities."
+1394,Blade Missile,A powerful Draconian missile that uses Flak Evade technology to avoid countermeasures.
+1395,Harrier Missile D52-R,"A long-range, highly accurate Draconian missile. Uses Bypass technology to ignore missile defenses and efficiently dismantle enemy targets."
+1397,Scythe Heavy Missile,A breakthrough in Forsaken weapon technology. It leverages a high rate of fire combined with exceptional damage that can only be used in heavy weapon slots.
+1398,Death Scythe Heavy Missile,"The evolution of the Scythe Heavy Missile, with improvements stolen from the Scourge. It brings all of the advantages of the Scythe as well as applying a special corrosive damage to enemies."
+1399,Dead-Eye Ballista,A Forsaken ballistic defense cannon that slowly fires projectiles at high-speeds over a large distance. This incredible velocity causes its projectiles to penetrate targets like a missile. Shots will damage everything they pierce through.
+1400,Cobra Scattergun,A Scattergun class Scourge weapon that can be equipped in Hybrid Surface and Underwater weapon slots. It sprays pellets over a wide area applying a corrosive damage over time effect upon impact.
+1401,Defense Cannon,1401
+1410,Ballista,A Forsaken ballistic defense cannon that slowly fires projectiles at high-speeds over a large distance. This incredible velocity causes its projectiles to penetrate targets like a missile.
+1411,Defense Missiles,1411
+1421,Defense Torpedoes,1421
+1427,Defense Rockets,Defense Rockets description.
+1428,Defense Mortar,Defense Mortar description.
+1431,Drone Cannon,1431
+1438,Draconian Ballista,
+1441,Drone Missile,1441
+1451,Drone Torpedo,1451
+1469,Charon Torpedo,Long range Scourge torpedoes made for hit and run tactics.
+1471,Gale Defense System I,"Improved Ship-mounted anti-mortar defense with greater salvo, range, and accuracy than previous anti-mortar technology."
+1472,Gale Defense System II,"Improved Ship-mounted anti-mortar defense with greater salvo, range, and accuracy than previous anti-mortar technology."
+1473,Gale Defense System III,"Improved Ship-mounted anti-mortar defense with greater salvo, range, and accuracy than previous anti-mortar technology."
+1474,Draconian Coaxial Turret,"A Draconian turret with coaxial functionality. This enables the turret to deploy countermeasures against, UAVs, Missiles, and Rockets when fired upon while being able to switch to a Ballistic cannon when an enemy comes too close."
+1475,Draconian Coaxial Turret Secondary,
+1476,Styx Torpedo,"This long ranged Scourge torpedo deals a small amount of concussive damage on impact, but its corrosive packed warhead causes the target to take corrosive damage over time. Using multiple of these increases the corrosive damage."
+1478,Gargoyle Depth Charge II,"An improvement from the original, this short-range base defense Depth Charge Turret deals concussive damage to both surface and submerged targets."
+1479,Fire Twister Torpedo,"A Reaver take on the Charon torpedo, the Fire Twister features oversized propulsion systems, giving it an extremely high speed. In addition, experimental concussive charges have been attached, causing it's damage to splash nearby enemies upon detonation. Additionally, each torpedo gains a chance to critically hit weakened opponents."
+1484,Jagged Bite Torpedo,"With overheated propulsion systems, these Reaver monstrosities bite hard."
+1485,Bone Skewer Torpedo,"Materials are scarce, but the Reaver are resourceful. Torpedo body plating is shaped out of reconstituted bone paste."
+1486,Antipode Launcher D99-U,"While the D98 eroded enemy defenses, the D99 packs a raw power punch. Shockwave stacks are compatible with all Tier 8 and 9 Launcher Shockwaves."
+1487,Impulse Launcher D99-F,"If looking for solid, reliable Draconian construction, the D99-F is exemplary."
+1490,Heavy Plague Missile,PLACEHOLDER
+1492,Charybdis EMP,A powerful EMP burst that detonates on leaving deep submerge.
+1494,Heavy Scattergun D81-H,"The Heavy Scattergun D81-H, is a short range, anti-structure weapon. Dealing extreme damage, it fires its volleys in a single burst, shredding anything around its target."
+1495,Scattergun D81-M,"The Scattergun D81-M, is a short range, anti-structure weapon. It fires its volleys in a single burst, shredding anything around its target."
+1496,Concussive Cannon,
+1497,Bomber UAV D100-S,"A new line of Draconian UAVs, the Bomber UAV D100-S is designed to do a quick pass at its target, dealing splash damage at the enemy's location. This UAV will attempt to attack other nearby enemy targets as it flies towards its destination."
+1498,Phalanx Anti-Missile IV,Ship mounted anti-missile cannon that targets and destroys incoming missiles.
+1499,Railgun D-110,"A railgun cannon that deals both ballistic and penetrative damage. Projectiles fired from this weapon have the ability to pierce a target, allowing it to continue traveling beyond its initial impact point. The projectile will deal less damage for each additional target it hits along its trajectory."
+1501,Judgment Mortar,A mortar that fires unique projectiles that splits into smaller projectiles (MIRVs) when destroyed by a countermeasure. These specific MIRVs can also be destroyed by countermeasures.
+1503,Airstrike UAV D100-R,The Airstrike UAV D100-R is specifically engineered to destroy individual enemy ships while also providing additional defenses to the equipped hull.
+1504,Particle Accelerator Cannon,"A ballistic cannon that is most effective when battling against siege targets. This cannon has a chance to fire a Particle Blast, dealing ballistic splash damage that devastates nearby structures. This effect can only occur once per equipped Particle Accelerator Cannon every 10 seconds."
+1505,Secondary Weapon - Particle Blast,TEMP
+1506,Anti-Rocketeer Turret,A Forsaken anti-launchpad turret that has the ability to destroy incoming launchpad rockets. Overlapping the coverage of these turrets does not increase the chance of destroying an incoming launchpad rocket. This turret's accuracy cannot be modified via specials or effects.
+1509,Anti-Rocketeer Turret IV,A Forsaken anti-launchpad turret that has the ability to destroy incoming launchpad rockets. Overlapping the coverage of these turrets does not increase the chance of destroying an incoming launchpad rocket. This turret's accuracy cannot be modified via specials or effects.
+1511,Concussive Gatling Gun,"A re-engineered depth charge that functions as a coaxial gatling gun. Both the primary and secondary weapon modes have an independent Wind Up ability that increases Bonus Reload each time a shot is fired from that specific weapon mode. If a weapon mode does not continue to fire, then that weapon mode will rapidly lose its Bonus Reload after a short duration. The primary weapon mode has firing priority over the secondary."
+1513,Switchblade Anti-Missile,"Ship mounted anti-missile coaxial weapon that targets and destroys incoming missiles and UAVs. Additionally, this weapon is capable of launching its own barrage of missiles at enemies that enter its secondary range when the primary range is not active."
+1515,Cobra Scattergun II,A Scattergun class Scourge weapon that can be equipped in Hybrid Surface and Underwater weapon slots. It sprays pellets over a wide area applying a corrosive damage over time effect upon impact.
+1516,Multiform Anti-Missile,"The long-awaited successor to the Switchblade, the Multiform Missile's mid-flight adaptive targeting sensors allow the weapon to serve both offensive and defensive roles within a single weapon slot."
+1517,Coaxial Firestorm,"A coaxial rocket which will fire mortars at long range, as long as there are no targets in rocket range.  The mortar secondary weapon will work with and for remote targeting."
+1519,Cyclone Launcher,"This Forsaken Launcher has commandeered Draconian Scattergun technology, allowing flechettes to be fired simultaneously. In addition, improvements have been made to the flechettes, increasing the damage per hit while providing a Shockwave stack on the enemy target. At maximum stacks, a shockwave detonates, dealing Radioactive damage to all nearby enemies."
+1523,Assault Torpedoes D63-Z,Augmented high speed torpedoes for long range combat.
+1524,Skirmish Torpedoes D63-R,"With a larger payload, these re-engineered Assault Torpedoes are capable of significantly higher damage output."
+1525,Minigun Turret,"This escalation on Forsaken depth charge technology features the Wind Up ability, allowing it to provide an escalating stream of damage to incoming Conqueror hulls."
+1526,Concussive Reciprocator,"Fine tuning their success with Wind Up technology, the Forsaken have released this variant of the Concussive Gatling Gun.  Features a shorter Wind Up time, at the cost of lower range."
+1527,Thermonuclear Launcher,"A no-holds-barred Legion Heavy weapon, this high-tech launcher irradiates armor, causing it to become more radioactive with each volley. When a target's radiation level exceeds critical levels, it causes a shockwave which gives an extra burst of damage. In addition, the Thermonuclear Launcher sporadically fires a surge of energy which envelops the target area in a super-powered shockwave."
+1538,Blunderbuss,Forsaken Engineers have capitalized on the success of other Multi-Shot technology and applied it to this frontline Ballistic turret.
+1539,Conflagration Scattergun,"Harnessing their prior experience, the Reavers have created this variant Scattergun.  This powerhouse features high building and wall damage, and causes ships destroyed by it to explode, leaving behind a field of fire."
+1542,Scoria Missile,"This Reaverized version of the Blade Missile features the Vulture ability, dealing critical damage to opponents with low health."
+1543,Garwood Gatling Gun,"Refining their Gatling technology further, Forsaken engineers have increased the delay before Wind Up begins to fall off. This allows the weapon to fire at increased speeds even when targets a spread out. Also features a long range and ability to hit submerged targets."
+1544,Calamity Scattergun,"Moving away from their earlier submarine focused Scatterguns, Forsaken engineers have created the Calamity. This Forsaken Scattergun couples the usual Corrosive pellets with Concussive charges, allowing it to deal both damage types within a single volley."
+1545,Tephra Thrower,This thrower escalation substitutes the explosives used by its predecessors with molten Uranium.  This results in a higher damage output.
+1546,Mayhem Torpedo,"This Forsaken Torpedo features a faster reload rate and larger salvo than traditional counterparts. Additionally, this torpedo deals a small amount of damage to submerged enemies over a large area while dealing substantially more to surfaced enemies."
+1547,Maxim Gun Turret,"This mass produced variation on the Minigun Turret features a longer range and lower power requirement, at the expense of lower damage."
+1548,Cataclysm Mortar,"This escalation of the Apocalypse Mortar features significantly higher damage than its predecessor. However, this comes at a price, in the form of additional power drain."
+1549,Squall Launcher,"This Forsaken launcher features several improvements over the Cyclone, allowing it to create larger shockwaves as well as deal significantly more damage versus buildings."
+1551,Gargoyle Depth Charge III,"Featuring increased range and damage, the Gargoyle Depth Charge III is significantly more powerful than previous versions."
+1552,Hammer Cannon,"The Reavers have managed to fuse Concussive charges to more traditional Ballistic rounds, allowing this cannon to do both types of damage with each shot fired."
+1553,Base Torpedo Test,
+1554,Mauser Cannon,This reimagined Siege Cannon features large quantities of building damage as well as a moderate splash range.
+1555,Cesium Scarab UAV,"This heavily modified UAV has had it's payload replaced with micro-flechettes, allowing it to pepper an area with Radioactive Damage."
+1556,Millennium Gun,"Custom designed for the Cannoneer to cause heavy damage against single structures, this weapon eschews splash in favor of a rapid rate of fire."
+1557,Quake Cannon,This weapon deals heavy damage to structures across a significant area.  Additionally provides modest increases to Ballistic and Radioactive defenses.  May only be equipped to Generalist hulls.
+1558,Ruin Scattergun,"Custom engineered to bring some of the Basilisk Turret's effectiveness to ship combat, the Ruin Scattergun covers a large area with Corrosive damage."
+1559,Deep Sea Countermeasure,"A Scourge countermeasure that can fire while submerged. Can only be equipped to a weapon slot that is exactly ""Countermeasure"" and ""Underwater""."
+1560,Polonium Thrower,"A re-build of the leaky and wildly powerful Reaver Tephra Throwers, this radioactive weapon glows green with radioactive slurry."
+1561,Harlock's Deceleration Cannon,
+1562,Raze Scattergun,"This reworked version of the Ruin Scattergun features a specialized corrosive formula, resulting in significantly more damage versus enemy ships. The updated barrel configuration also causes a tighter clustering of projectiles."
+1563,Astros Rockets,"This Forsaken variant of the Siege Rocket has focused on reduced weight, better reload speed and defensive capabilities over raw damage."
+1564,Missile Defense System II,"The next generation of countermeasures following the Phalanx III, MDS II employs enhanced sensors and servos."
+1565,Heavy Lance Missile,"Built to exacting specifications to fit the Empyrean's Heavy Weapon slot, the Heavy Lance fires rapid missiles which do splash damage over a small area.  Also includes a suite of defensive and utility improvements."
+1566,Heavy Ragnarok Mortar,"This dramatically altered version of the Judgment Mortar sows destruction with a series of projectiles that MIRV in mid-air. In addition, provides bonuses to Armor, Penetrative Defense, and Explosive Defense.  Must be equipped to a Heavy Weapon slot."
+1567,Heavy Garwood Gatling Gun,"This bulky big brother of the original Garwood features increased damage in addition to bonuses for combat speed, ship deflection, explosive defense, and concussive defense."
+1568,Heavy Siesm Cannon,
+1569,Torpid Mortar,"Due to additional wind resistance caused by their sheer size, these mortars require additional propulsion during flight to reach their intended target.  However, this additional size has given them a moderate chance to shrug off countermeasure fire."
+1570,Muddle Missile,"Adapting Downpour Missiles to their own ends, the Scourge have released the Muddle Missile. While sporting a smaller payload than many similar weapons, the Muddle Missile will MIRV in mid-air, releasing multiple projectiles which each have a chance to apply a hostile aura which reduces damage dealt by ships and turrets in range."
+1571,Muddle Warhead,
+1572,Siege Rockets D100-V,"Adapted specifically to consume less power than their more traditional counterparts, these rockets add a small amount of combat speed to any equipped ship."
+1573,Siege Mortar D85-D,"State of the art shell casings allow this mortar to land closer to it's mark, as well as deal damage over a larger area."
+1575,Talon Missile,This escalation of Reaver missile technology is a return to simplicity.  Higher damage per missile and shorter cooldown result in a more consistent experience compared to other Reaver missiles.
+1576,Penance Cannon,"This massive cannon is the Forsaken answer to recent aggression by the Legion and Draconian fleets.  Deals significant damage to multiple ships at once, without sacrificing range."
+1577,Point Defense System,
+1578,Edge Missile,Improves on the Blade Missile's already lean design for even greater destruction per weight efficiency.
+1579,Banded Hornet,"A Reaver UAV that utilizes chaining to optimize its damage output. Due to the unstable nature of this weapon, there is a chance that it will drop a napalm field, dealing damage to all nearby enemies."
+1581,Radon Slinger,This butchered version of a traditional Thrower emphasizes damage over all else.  Deals previously unheard of amounts of Radioactive damage both in each burst as well as through the resulting shockwave.
+1586,Axiom Chaingun Turret,"A concussive, long ranged, gatling gun style turret that fires faster over time as long as it is continuously shooting."
+1587,Insurrection Launcher,"A staple of the Legion elite, the Insurrection Launcher boasts high per-projectile damage to punch through a ship's deflection in Pirate vs Pirate combat."
+1589,Clipper Missiles,"Snip your way through your enemy's buildings with this fast-accelerating, flak evading missile."
+1590,Mousetrap Depth Charge,This Generalist specific weapon combines high damage output with a moderate increase in explosive and concussive defenses.
+1591,Elite Countermeasure Turret,"A splash based countermeasure turret that can destroy enemy missiles, mortars, rockets, and UAVs. Due to this turret using splash, Flak Evasion on enemy projectiles are rendered ineffective."
+1592,Epic Cataclysm Mortar,"An upgraded version of the original, this mortar turret's projectiles travel faster and at a lower arc compared to its predecessor. Additionally, it has extended maximum range, reduced minimum range, and deals more damage."
+1593,Cannibal Wendigo,"A massive upgrade over the famous Wendigo turret, the Legion has commandeered the original Wendigo blueprint and enhanced its capabilities for a more modern era. This turret has a 20% chance to release a Cryo Field that reduces enemy Deflection, Reload, and Movement Speed. Additionally, after enough flechettes have connected on a single enemy target, a powerful Shockwave is emitted, dealing damage to all nearby enemy units."
+1603,Sprint Countermeasure,"Based off of old Trident technology, this countermeasure weapon can knock incoming missiles and rockets out of the sky."
+1604,Wolvestooth Depth Charge,"Though it takes longer to reload and weighs more than it's smaller cousin, the Wolvestooth is sure to take a major bite out of your enemies."
+1605,Nightmare Torpedo,"Built to give enemies more to fear than just the unknown, the Nightmare Torpedo improves upon the success of the Delirium.  Increased payload has resulted in longer reload times and higher weight, but significantly more damage."
+1607,Mortifier Cannon,"The bigger cousin of the Penance, this cannon is aptly named for it's ability to humiliate anyone who hasn't hardened themselves against Ballistic damage.  Features a significantly increased damage per shot, at the cost of higher reload and an increase in overall weight."
+1608,Excalibur Gatling Gun,"Walking the paper-thin line between ship and siege warfare, this ramping weapon deals potent damage to the target and everything nearby."
+1609,Flail Rockets,"With an outer shell designed to crush any armor lacking sufficient Explosive Deflection, these rockets can easily decimate an unprepared foe."
+1610,Eon Chaingun,This Generalist weapon was built specifically to shred individual buildings through rapidly firing anti-Structure rounds.
+1611,Peak Acceleration Cannon,This escalation on the Particle Accelerator Cannon provides higher base damage as well as a greater chance of triggering Particle Blasts.
+1613,Chaos Chaingun,"Inspired by the Reaver's chaotic combat strategies, the Draconian's have engineered this chaingun-style cannon to harness that chaos into a flurry of destruction. This cannon rapidly deals Ballistic damage along with bonus damage from all other damage types."
+1614,Recondite Rockets,This latest in Forsaken rocket technology has a scrambling effect built into the explosive charge.  Enemies caught in the detonation range have their reload slowed for a short duration.
+1615,Optimized Launcher D116-S,The inherently poor accuracy of this weapon is offset by the destructive capabilities it has against buildings.  Leverages multi-shot to pepper targets with radioactive flechettes in large quantities.
+1617,Crusher Cannon,Hulls hit by this Forsaken cannon will feel like they were hit by a ton of bricks.
+1618,Executioner II,"This fearsome weapon deals significantly more damage than it's predecessor, while maintaining the inability to be shot down by Countermeasures.  In addition, gains extra damage for each turret within the same “group” equipped in the base, up to a cap."
+1619,Phased Attack Cannon,"The Phased Attack Cannon is the next generation of Forsaken ""PAC"" weapons. It does ballistic damage and has a chance to apply a devastating Phased Blast that deals significant ballistic damage to nearby structures. The Phased Blast cannot trigger more than once every 5 seconds, per Phased Attack Cannon."
+1621,Optimized Launcher D117-S,The D117 takes the destructive power of the D116 to an even greater extreme. The sway rig has been completely removed to accommodate an additional flechette in each shot.
+1623,Howitzer Cannon VI,"This escalation on Howitzer technology features longer range, higher damage, and faster rate of fire than it's predecessors."
+1624,Halo Missile II,"Built on the original Halo Missile designs, this version features upgrades to range as well as damage dealing capability."
+1626,Vulture Missiles II,"An escalation on the Vulture concept, this powerful defense turret features a significant increase to damage, at the expense of a slightly shorter range."
+1627,Blunderbuss II,"Building off the success of the original, Forsaken engineers have introduced this escalation on the Blunderbuss.  Features significant increases to damage at the expense of a small amount of range."
+1628,Javelin II,"This escalation on the original Javelin features significant improvements to range and damage, though also has a larger minimum range."
+1629,Catastrophic Mortar,"This reimagined Cataclysm turret features significantly higher damage than previous mortars, though loses a small amount of range in exchange."
+1631,Wildfire Thrower,"The Wildfire Thrower unleashes a blossom of molten uranium, dealing heavy damage over a substantial area."
+1632,Phlogiston Launcher II,"A short-range, high-salvo launcher that melts ships lacking in Radioactive Deflection."
+1634,Coldsnap Rocket Turret II,"This escalation on the original Draconian turret fires significantly more damaging rockets, while maintaining the ability to apply coldsnap to any enemies hit. This coldsnap effect temporarily disables a target's Tactical Field, rendering special abilities such as Auras and Overloads inactive for the specified duration. This effect is unaffected by Unreactive."
+1635,Cryo Adder Strike Turret,The mid-range option for T7 Corrosive warfare. Beware the cold bite of the Cryo Adder's Corrosive venom.
+1636,Draconian Scattergun Turret II,"The short-range option for T7 Corrosive warfare, the second iteration of the Draconian Scattergun packs a potent punch."
+1637,Death Scythe Turret,"The long-range option for T7 Corrosive warfare, the Death Scythe bleeds out foes by a thousand cuts."
+1638,Lucanidae UAV Turret,"Forsaken engineers have managed to scale up UAV technology to the point where they can be equipped to turrets.  Onboard guidance systems provide the UAV with considerable Chain Range and Chain Count.  In addition, this UAV may benefit from traditional damage increases, unlike it's smaller cousins."
+1639,Axiom Chaingun Turret II,"An improvement over the original, this long range turret deals additional Concussive damage and maintains the signature Win-Up ability."
+1640,Gargoyle Depth Charge IV,This escalation on Gargoyle technology features significantly improved stopping power over previous incarnations.
+1641,Cerberus Rockets VI,"Improving on older Cerberus Rockets in nearly every way, this weapon will deal significant damage to unprepared foes who wander into range."
+1642,Pyroclastic Turret II,Your enemies are sure to feel the heat when under fire from this improved version of the Pyroclastic Turret.
+1643,Aftermath Launcher,"This Radioactive turret fires over significant distances.  Each slow moving projectile houses a resevoir of viscous Radioactive fluid.  Upon detonation, this fluid can be spread across the water.  This leaves a lingering damage effect within that area."
+1645,Gale Defense System IV,"A ship-mounted anti-mortar weapon with significantly greater accuracy than the Gale III. Additionally, space optimizations allow for a slightly increased salvo."
+1647,Weapon:Dagger of the Deep,Can only fire when reloaded and surfacing
+1648,Distortion Launcher,"This weapon embodies disarray itself, matching perfectly with the Reaver mindset. Hulls hit by it's searing projectiles have suffer from interference with their weapons, causing a stacking debuff to Spread based weaponry.  In addition, there's a small chance for a fire field to be created upon impact, which will increase combat speed and reduce turn speed for any hull within it."
+1652,Raptor Launcher,"The radioactive splinters ejected by the Raptor Launcher are threatening on their own, but the subsequent shockwave is awe inspiring."
+1654,Stalker Launcher,The Stalker Launcher sacrifices shockwave damage vs the Raptor Launcher for more focused direct fire and additional resistances.
+3089,Drac Turret Top,NPC Turret Top
+3182,War Commander Browser Tank,April Fooled ya.
+3503,Sentinel Missiles V,"A state of the art prototype of the Sentinel Missile, with improved penetration aids against ship defenses and armor."
+3508,Vulture Missiles,Modified missile turret capable of dealing critical hits to damaged ships. Placed as a last line of defense this turret is the perfect weapon to finish the job.
+3623,Deluge Missile I,An anti-ship missile that can be fired from underwater-to-surface launch silos.
+3624,Deluge Missile II,An anti-ship missile that can be fired from underwater-to-surface launch silos.
+3625,Deluge Missile III,An anti-ship missile that can be fired from underwater-to-surface launch silos.
+3629,Anti-UAV Flak Gun I,"An explosive countermeasure weapon with special shrapnel that plays havoc with UAV systems, causing them to be far more sensitive to detonation."
+3630,Anti-UAV Flak Gun II,"An explosive countermeasure weapon with special shrapnel that plays havoc with UAV systems, causing them to be far more sensitive to detonation."
+3631,Anti-UAV Flak Gun III,"An explosive countermeasure weapon with special shrapnel that plays havoc with UAV systems, causing them to be far more sensitive to detonation."
+3661,Thrower Weapon Proto B,Thrower Weapon Proto B
+3662,Thrower Weapon Proto C,Thrower Weapon Proto C
+3670,Draconian Scattergun Turret,A Draconian mid-ranged scattergun turret that fires a volley of corrosive projectiles at the enemy target.
+3674,Coldsnap Rocket Turret,"A Draconian turret that fires a volley of cryo infused rockets that applies a coldsnap effect to the enemy target. This coldsnap effect temporarily disables a target's Tactical Field, rendering special abilities such as Auras and Overloads inactive for the specified duration. This effect is unaffected by Unreactive."
+3676,Frostbite Rocket Turret,"A variant of the Coldsnap Rocket Turret, this shorter ranged turret fires cryo infused rockets that applies a coldsnap effect to the enemy target. This coldsnap effect temporarily disables a target's Tactical Field, rendering special abilities such as Auras and Overloads inactive for the specified duration. This effect is unaffected by Unreactive."
+3677,Basilisk Turret,A Draconian mid-ranged scattergun turret that quickly fires a volley of corrosive projectiles at the enemy target.
+3679,Glacial Launcher Turret,"A Draconian-developed cryonic weapon that launches a volley of flechettes that leave ice in the water where they land. These ice fields reduce enemy ship defenses, reload, and speed. Each ice field exponentially increases in effectiveness over 15 seconds and lasts for 30 seconds."
+3690,Hyena Missile Turret,"Legion missile technology at it's finest.  This powerful turret gains the ability to critically hit targets once they fall below a given health threshold.  While powerful, the heavier payload allowing for this effect does reduce effective range."
+3741,Explosive Turret D99-S,"This frontline turret peppers a large area with high explosive rockets, causing widespread destruction to anything caught in the blast."
+3743,Venom Spitter,"By harnessing the corrosion properties of the Cobra Scattergun, this turret is capable of stacking a damaging effect on anyone foolhardy enough to get in range."
+3753,Emancipator Turret,Oversized Forsaken Cannons for land based turrets.
+3755,Hedgehog Mortar,"A more speedy variant of it's cousin the Torpid Mortar, the Hedgehog features a smaller salvo and faster reload speed."
+3760,Phlogiston Launcher,Reaverized variant of more traditional launchers. Causes significant damage to any ship without sufficient defenses against Radioactive damage.
+3791,Adder Strike Turret,"Rearing back to strike the enemies of any well-made base, this Corrosive poison-spitter melts through many Tier 6 threats."
+3799,TEST URANIUM COMPONENT,Draconian Cannon with increased Damage and Accuracy at the cost of slightly lowered Range.
+3880,2X-Q Mortar,"A powerful mortar that combines the legendary strength of the Shockwave Mortar D71-Q and MIRV capabilities of the Judgment Mortar. In addition, this weapon provides bonus Concussive Deflection, enabling you to improve your hull's survivability in combat."
+3882,Twinfire Rocket,"This Explosive powerhouse tears through walls and buildings significantly faster than more traditional rockets.  In addition, features a secondary weapon which may trigger against targets under the effect of Dragon's Breath, dealing additional damage."
+3886,Siege Rockets L100-CT,"Legion engineers have adapted old Draconian technology in order to come up with this updated version of the dreaded Siege Rocket. Features Flak evasion in as well as an innate chance to bypass walls.  In addition, this weapon provides bonus Concussive Deflection, enabling you to improve your hull's survivability in combat."
+3887,Siege Missile D55-X,"This fearsome weapon draws inspiration from the Siege Missiles of old, while adding additional Explosive Damage to the mix.  In addition, this weapon provides bonus Explosive Deflection, enabling you to improve your hull's survivability in combat."
+3896,Garwood Gatling Gun II,"Featuring higher damage and larger splash than the original, this upgraded variant of the Garwood Gatling Gun is optimal for open water engagements."
+3902,Nightwatch Countermeasure,Specialized targeting hardware allows this Countermeasure to fire at Missile and Mortar projectiles from significantly farther away than other similar weapons.
+3908,Assault Mortar L84-X,"This Conqueror specific variant on traditional Assault Mortars features significant bonuses to damage over it's predecessor.  In addition, projectiles have a chance to leave behind a fire field on impact.  This field deals small amounts of damage over time while also reducing the Explosive Deflection of enemies in range."
+3909,Achilles Missile D55-M,"This escalation on the Achilles technology provides Explosive Deflection.  In addition, features a stacking slow on any target hit.  This weapon may only be equipped to Conqueror or Defender hulls."
+3910,Siege Cannon D35-V,"This escalation on previous Siege Cannon technology features built in Radioactive deflection, as well as a bonus to combat speed."
+3913,Particle Accelerator Cannon II,"A upgraded ballistic cannon that is most effective when battling against Siege targets. This cannon has a chance to fire a Particle Blast, dealing Ballistic splash damage that devastates nearby structures. This effect can only occur once per equipped Particle Accelerator Cannon II every 5 seconds."
+3929,Assault Rockets L93-CT,"A modification of the Siege Rockets L100-CT, the L93 is optimized for fleet vs. fleet combat. It trades bonus building damage for higher rate of fire."
+3930,GSU-7 Ripsaw Gatling Gun,"The GSU-7 Ripsaw Gatling Gun gives a new kick to old school design, ripping through foes with escalating firepower."
+3931,Gathering Storm,The Gathering Storm expands on the Ripsaw's ramping damage technology by increasing splash with each shot.
+3937,Havok Gatling Gun,"This Tier 7 ship weapon features significant increases to damage, while maintaining the long range and Wind Up functionality of earlier modies."
+3939,Needler Rockets,"A special rocket adaptation for Skirmish warfare, the Needler may not deal much damage against buildings, but it rapidly perforates hulls."
+3949,Nailhead Rockets,Nailhead Rockets exchange the Needler's spray of smaller rockets for warheads with greater punch.
+3950,Predator Missile,"An alternative weapon to the Stinger Missile, the Predator Missile provides bonus Combat Speed in lieu of Corrosive Defense, while still providing the same level of firepower. A key piece of technology when fighting against fast moving enemies."
+3951,Cheetah Scattergun,"An alternative weapon to the Panthera Scattergun, the Cheetah Scattergun provides bonus Combat Speed in lieu of Corrosive Defense, while still providing the same level of firepower. A key piece of technology when fighting against fast moving enemies."
+3953,Missile Defense System I,"The next generation of countermeasures following the Phalanx II, MDS I employs enhanced sensors and servos."
+3954,Missile Defense System III,"The next generation of countermeasures following the Phalanx IV, MDS III employs enhanced sensors and servos."
+3959,Conservator CR-001,"Legion engineers have developed this countermeasure specifically to take the bite out of incoming Cannons, Throwers, or Launchers."
+3963,Cathodic Countermeasure,"Forsaken engineers have configured this countermeasure to specifically target Scattergun and Depth Charge projectiles.  On top of this functionality, Corrosive and Concussive deflections have been included.  May be equipped only to Conqueror and Defender hulls."
+3964,Hex Scattergun,"Scourge disciples have built upon existing Corrosive technology, resulting in this profane weapon."
+3966,Keen Edge Rockets,"A specialized rocket pod for the Occam's Razortail, Keen Edge Rockets cut down foes with hardened warheads. The resulting shrapnel doubles as chaff to increases defenses."
+3967,Lightning Strike Gatling Gun,"Exclusively for the Brennus' Bat Ray, the Lightning Strike incinerates foes with supercharged flashes of concussive magnesium and generates a defensive magnetic field."
+3971,Devastator Cannon,"Enemies quickly learn to fear the slow, rhythmic thunderclap of Devastator Cannon fire."
+3972,Breacher Countermeasure,
+3973,Arbalest II,"This upgraded version of the Arbalest features a massive damage upgrade over older models. The Arbalest II provides increased piercing power over the original, causing shells to travel further and maintain damage."
+3974,Raze Scattergun II,"This updated version of the Raze Scattergun is massively more powerful. However, this dramatic increase in power has resulted in less predictable spread."
+3975,Abyssal Torpedoes,"These Scourge torpedoes were designed to seek out enemies at long distances. Used to cover en entire channel, or as area coverage in open water, the Abyssal Torpedo can bring a watery grave to enemies when positioned well."
+3976,Piranha Depth Charge IV,"The Piranha Depth Charge IV has been modified to trade area damage for damage at a blisteringly high rate of fire. The longer this weapon fires, the more readily it chews through an enemy's armor. Place it strategically to deter blitzing enemies, or set a trap to keep ships locked into position near this devastating depth charge."
+3981,Dark Cloud Mortar,"This Forsaken mortar is built especially for the Basilisk Conqueror hull. It features a lower salvo packing more damage into each shell, in order to overpower deflections more effectively. The Dark Cloud is designed to disassemble structures, as the range increase provided by the Basilisk renders most enemy hulls a non-threat.  Features improved flak evasion."
+3982,Medusa Missile,"The Medusa Missile is built to destroy structures with surgical precision. Legion engineers designed the Medusa with durability in mind, adding to Deflection. To compensate for the smaller volley, painstaking care was taken to include advanced flak evasion for each missile.  Features improved flak evasion."
+3983,Basilisk Hardpoint Mortar,
+3984,Thunderlord Mortar Battery,"The Thunderlord Mortar Battery is the Draconian answer for long range base threats. The shells of this behemoth mortar pair are designed to shred the Explosive Deflection of enemy ships. This means the longer a foolish captain weathers the Thunderlord's onslaught, the closer they are to a watery grave.  The Thunderlord fires in a fixed 180 degree arc. The Thunderlord is immune to countermeasures."
+3986,Stormbringer Missile,"The Stormbringer was designed with the trademark spartan simplicity of Legion engineers. No frills, bells, or whistles, just a massive missile built to hurt. Dubbed the ""BFM"" by Reaver scouts who first encountered it, the Stormbringer provides spot defense to channels and pinched locations.  The Stormbringer Missile fires in a fixed 60 degree arc. The Stormbringer Missile is immune to countermeasures."
+3987,Annihilator Cannon,Reavers get wild and chant  “BOOM gunna” when they hear the roar of this dragon's maw.
+3991,Deathrattle Rockets,"Deathrattle Rockets are a no nonsense explosive party. Reavers designed them to relentlessly barrage enemies as they sailed deliberately towards enemy Outposts. When you want to indiscriminately explode your enemies on the move, look no further than these bad boys."
+3992,Lamentation Launcher,"The Lamentation Launcher was designed on the opposite end of the spectrum from Deathrattle Rockets. Focusing on a single enemy target can build up a devastating shockwave, at the cost of halting your advance while you build stacks."
+3993,Tempest Heavy Launcher,"Specialized targeting systems allow the Tempest Heavy Launcher to fire on the highest health target within range.  This feature, coupled with high Radioactive damage, make the Tempest a solid choice for punishing attackers who stay in range for too long.  The Tempest fires in a fixed 90 degree arc."
+3996,Downburst Heavy Cannon,"This Forsaken weapon excels at dealing with long range threats from very specific angles, making it perfect for covering weak points in a base.  This weapon features a 30 degree firing arc."
+3997,Pilum Rocket,"This weapon has a high damage, single rocket salvo. Legion Praetorians are known for using these to make every shot count."
+3998,Thunderclap Heavy Rocket Turret,"These potent rockets pack a large punch, along with providing serious utility. The Thunderclap Heavy Rockets both shred explosive deflection and slow ships caught in their range.  The Thunderclap fires in a fixed 180 degree arc. The Thunderclap is immune to countermeasures."
+4000,Chimera Heavy Scattergun Turret,"Boasting long range and high power, the Chimera Heavy Scattergun poses an immediate threat to any ships within its limited firing arc."
+4002,Farsight Heavy Cannon Turret,"The Farsight Heavy Cannon is designed to contribute consistent fire at long range, softening up attackers as they approach and raining hell on enemies who attempt to stay at range themselves. However, it offers no support at mid-to-close range, and is best coupled with other turrets to support this blindspot."
+4004,Mongoose Heavy Rocket Turret,"The Mongoose is built to provide steady damage output over the course of an engagement. With a nearly continuous hail of rockets, enemies that don't close the distance can find themselves underwater real quick."
+4005,Hellmouth Heavy Thrower Turret,The Hellmouth is designed to spit a massive amount of radioactive fire upon enemies at mid-range. It is a staple of consistent damage output for any base.
+4007,Decimator Cannon Turret,"The Decimator Cannon is a short range, rapid fire cannon with enough power to punch holes straight through any enemies reckless enough to drive past it. Their low range means they depend on combined arms to protect themselves from distant threats, but more than make up for it at close range.  Cannot be countermeasured."
+4009,Silverstrike UAV Turret,"A long range threat for enemies that refuse to engage, forcing them in to the waiting jaws of a well prepared defense."
+4011,Aureum Aquila Rocket,"A Legion rocket designed for elite members of the naval vanguard. Deadly as its namesake, the Golden Eagle."
+4052,Barbed Gatling Gun,"A Scourge gatling gun adapted for Skirmish warfare, the Barbed Gatling Guns tears hulls apart."
+4055,UAV Swarm,TMP
+4056,Epidemic UAV Chains up to 3 enemies.,
+4057,Silencer Gatling Gun,
+4058,Tyrant Siege Cannon,The Draconian seek to one-up the Reaver Devastator and Annihilator Cannons with their own rendition. The Tyrant boasts increased firepower and projectile speed.
+4059,Pit Viper Gatling Gun,"A truly deadly Scourge adaptation, the Pit Viper Gatling Gun ramps faster and hits harder than any of its predecessors."
+4061,Shrapnel Grenades,
+4064,Scoundrel Striker Cannon,
+4091,Lancer PAC,Does not benefit from reload bonuses. Draconian scientists have finally been able to stabilize the awesome power of the PAC. A heavy weapon apparatus is required to compensate for the force of the blast. Only high power hulls can generate the energy necessary to fire this weapon.
+4093,Port Side Desolation Wing,
+4094,Starboard Side Desolation Wing,
+4095,Glaive PAC,"A mechanical marvel developed by Draconian scientists, the Glaive PAC is a more compact version of the Lancer PAC. Energy requirements limit the number of Glaive that can be equipped to a single ship."
+4096,Supplemental Countermeasure System,
+4098,Junk Jet,
+4099,Warhound Starboard Rockets,
+4230,Hullrender Cannon,"The Hullrender lives up to its namesake by releasing a devastating hail of DU shells in short range combat. This cannon was designed to overwhelm a single enemy, and rip it to pieces."
+4231,Emberstorm Thrower,"The Emberstorm Thrower slings massive amounts of of incendiary slurry at enemies in an area, intending to melt entire fleets should they be clumped closely enough. It was not designed with discretion in mind."
+4249,Warhound Port Rockets,
+4252,Scrap Spitter,
+4253,Jumbo Junk Jet,
+4254,Scrap Spewer,
+4255,Helldiver UAV,
+4264,DR4-G Heavy Thrower,The Draconian Radioactive 4 Barrel Type G  Heavy Thrower . They say the draconian scientists are insane for putting the power of the sun in a heavy ship weapon. We say it is time to turn up the heat. (Does not benefit from reload bonuses)
+4266,Trencher Missiles,
+4500,Assault Missile D76-S,"These missiles custom built for the Arch Nemesis X not only triple the kiloton rating of the base D76 models, but also add splash damage reminiscent of the original Proto design."
+4501,Hecate Scattergun,"True to its namesake, the Hecate Scattergun will light the way through the darkness. Only useable by the Rock Ring Saturn, this potent weapon turns armor into a smoking puddle."
+5003,Overwatch Cannon,
+5004,Critical Strike Missile,
+5005,Aft Cannon,
+5006,Nearshot Gatling Gun,
+5025,Brute Force Cannon,Teach them a lesson for getting too close.
+5026,Frigid Missile,Slow down enemies with this medium range missile for the Strider
+5027,Volcano Mortar,
+5102,HellStrike,
+5154,Apocalypse Mortar,A multiple salvo mortar turret that carpet bombs an entire area in hot radioactive slag. Shooting down individual projectiles will remove explosive power but will still lay down burning zones on the water.
+5424,Reaver Howitzer,
+5500,Reaver Chaingun I,"Reaver modified, rapid-fire ballistic cannon. This weapon takes time to wind up before firing and requires long reload cool downs."
+5501,Reaver Chaingun II,"Reaver modified, rapid-fire ballistic cannon. This weapon takes time to wind up before firing and requires long reload cool downs."
+5502,Reaver Chaingun III,"Reaver modified, rapid-fire ballistic cannon. This weapon takes time to wind up before firing and requires long reload cool downs."
+5503,Reaver Rocket I,
+5504,Reaver Rocket II,
+5505,Reaver Rocket III,
+5506,Inferno Rockets,Reaver rockets that cause damaged ships to detonate on destruction and deal damage to their allies.
+5507,Reaver Disruptor,
+5508,Meteor Mortar,Reaver modified mortar turret that launches hot radioactive slag. Shooting it down will remove its explosive power but it will still lay down burning zones on the water.
+5509,Reaver Mortar,Reaver Mortar DESCRIPTION.
+5561,Buzzard Missile,
+5577,Dragonfire Rockets,A powerful Reaver rocket system with incendiary warheads.
+5578,Special Pinch Rocket,Big pinchy Reaver rokkits PLACEHOLDER
+5584,Lockdown Rockets,"Reaver rockets that slow affected targets to a crawl, making it nearly impossible to escape a rocket hail."
+5585,Trident Missile,A dual-purpose missile and countermeasure weapon that is capable of both attack and defense.
+5587,Titan Mortar MK-1,Titan Mortar MK-1
+5588,Titan Mortar MK-2,Titan Mortar MK-2
+5589,Titan Mortar MK-3,Titan Mortar MK-3
+5591,Titan Mortar MK-4,Titan Mortar MK-4
+5592,Titan Mortar MK-5,Titan Mortar MK-5
+5593,Culverin Cannon MK-1,Culverin Cannon MK-1
+5594,Culverin Cannon MK-2,Culverin Cannon MK-2
+5595,Culverin Cannon MK-3,Culverin Cannon MK-3
+5596,Culverin Cannon MK-4,Culverin Cannon MK-4
+5597,Titan Mortar MK-6,Titan Mortar MK-6
+5598,Congreve Rocket MK-1,Congreve Rocket MK-1
+5599,Congreve Rocket MK-2,Congreve Rocket MK-2
+5616,Infernal Core,
+5626,Oil Slick Deployment System,
+5628,Duality Countermeasure,
+5664,Missile Strike Drone MK-1,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5665,Missile Strike Drone MK-2,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5666,Missile Strike Drone MK-3,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5667,Missile Strike Drone MK-4,"A Forsaken missile based drone that spawns from a Missile Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5668,Rocket Strike Drone MK-1,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5669,Rocket Strike Drone MK-2,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5670,Rocket Strike Drone MK-3,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5671,Rocket Strike Drone MK-4,"A Forsaken rocket based drone that spawns from a Rocket Strike Drone Module. This drone prioritizes attacking enemy fleets before attacking enemy modules. Does not attack other drones. Standard weapons, specials, and armors can be equipped to this drone to improve its capabilities."
+5684,A-C Countermeasure MK-1,Anti-Ballistic Chaff description.
+5685,A-C Countermeasure MK-2,Anti-Cannon Quadcopter MK-2
+5686,A-C Countermeasure MK-3,Anti-Cannon Quadcopter MK-3
+5687,A-C Countermeasure MK-4,Anti-Cannon Quadcopter MK-4
+5694,A-M Countermeasure MK-1,Anti-Mortar Quadcopter MK-1
+5695,A-M Countermeasure MK-2,Anti-Mortar Quadcopter MK-2
+5696,A-M Countermeasure MK-3,Anti-Mortar Quadcopter MK-3
+5697,A-M Countermeasure MK-4,Anti-Mortar Quadcopter MK-4
+5700,Congreve Rocket MK-3,Congreve Rocket MK-3
+5701,Congreve Rocket MK-4,Congreve Rocket MK-4
+5702,Culverin Cannon MK-5,Culverin Cannon MK-5
+5703,Culverin Cannon MK-6,Culverin Cannon MK-6
+5704,Congreve Rocket MK-5,Congreve Rocket MK-5
+5705,Congreve Rocket MK-6,Congreve Rocket MK-6
+5711,Exocet Missile MK-1,Exocet Missile MK-1
+5712,Exocet Missile MK-2,Exocet Missile MK-2
+5713,Exocet Missile MK-3,Exocet Missile MK-3
+5714,Exocet Missile MK-4,Exocet Missile MK-4
+5729,Harpoon Missile Launcher MK-1,Harpoon Missile Launcher MK-1
+5730,Harpoon Missile Launcher MK-2,Harpoon Missile Launcher MK-2
+5731,Goalkeeper Chaingun MK-1,Goalkeeper Chaingun MK-1
+5732,Goalkeeper Chaingun MK-2,Goalkeeper Chaingun MK-2
+5733,Flurry Launcher MK-1,Flurry Launcher MK-1
+5734,Flurry Launcher MK-2,Flurry Launcher MK-2
+5735,Twin Cobra Scattergun MK-1,Twin Cobra Scattergun MK-1
+5736,Twin Cobra Scattergun MK-2,Twin Cobra Scattergun MK-2
+5737,Ultracapacitive Railgun MK-1,Ultracapacitive Railgun MK-1
+5738,Ultracapacitive Railgun MK-2,Ultracapacitive Railgun MK-2
+5739,Giant's Bane Launcher MK-1,Giant's Bane Launcher MK-1
+5740,Giant's Bane Launcher MK-2,Giant's Bane Launcher MK-2
+5742,Giant's Bane Launcher MK-3,Giant's Bane Launcher MK-3
+5743,Giant's Bane Launcher MK-4,Giant's Bane Launcher MK-4
+7123,Distortion Missile,
+7565,Draconian Seawall,
+7566,Scourge Undersea Web,
+8062,Draconian Iron Curtain,
+8065,DR-12 Flashfreeze Splash Turret,
+8412,Buff Emitter Payload,
+8603,Adapted Imperial Mortar D100-Z,"Modified for increased fire rate, the D100-Z foregoes focused firepower for extended coverage."
+8604,Siege Rockets D100-S,The D100-S boasts extended spread and splash.
+8650,Combat Mortar O/U-10,"Legion power matched with an over/under design guaranteed to maintain maximum rate of fire. In the war between Draconian and Legion, a tie goes to the biggest guns."
+8682,Speed Zone DeployerFires speed-boost zones to help pursue enemies,
+8841,Polistes UAV,"A Reaver UAV that utilizes chaining to optimize its damage output. Equipped with higher caliber weapons, this UAV sacrifices the ability to drop napalm for increased damage output, but has a longer reload time as a result."
+8842,Manus Missile,"This gigantic Windrider missile boasts incredible damage output, provided that the ship using it has the necessary reload mechanisms to keep it firing."
+8849,Delirium Torpedo,"This Scourge abomination was designed to be paired with the Fangtooth. Foes already under the effects of Dread may suffer a Psychotic Break when hit by this torpedo, rendering them unable to fire their weapons for a time."
+8850,Houndstooth Depth Charge,This Anti-submarine weapon rips apart Submarines with devastating barrages of concussive warheads.
+8888,Andrena UAV,"A premier Generalist UAV for penetrative damage, the Andrena UAV is effective against ship and structure alike."
+8900,Sinful Scattergun,This Scourge scattergun can only be equipped to hybrid Countermeasure / Underwater slots. It carries a corrosive payload capable of dealing damage over time to its targets.
+9000,Hawker UAV,"This Forsaken UAV is armed with ballistic weapons, can reload quickly, and has a hardened launch base which helps protect against multiple damage types."
+9078,Port Broadside,
+9079,Eagle-Eye Missiles,
+9081,Starboard Broadside,
+9094,Havok Gatling Gun II,This upgrade features significantly more firepower over the original Havok Gatling Gun.
+9098,Gorgon Stun Test,
+9104,Nemean's Fangs,
+9106,Bloodwing Battery,
+9107,Prime Cannon,The Prime Cannon adds heavy damage to a narrow band in the center of the Bloodwing's firing arc. Align enemies with this sweet spot for huge damage.
+9108,Ophidian Missile,"The Ophidian missile is the perfect pairing for the Gorgon, and is versatile enough to add power to other defender hulls for the cost of a higher weight."
+9111,Eagle-Eye Missiles U1,
+9112,Eagle-Eye Missiles U2,
+9113,Eagle-Eye Missiles U3,
+9114,Port Broadside U1,
+9115,Port Broadside U2,
+9116,Port Broadside U3,
+9122,Starboard Broadside U1,
+9123,Starboard Broadside U2,
+9124,Starboard Broadside U3,
+9129,Vicious Gatling,"The Vicious Gatling matches the 160 degree arc of the main guns, but at a lower range. Get in close to vulnerable enemies and chew them apart."
+9147,Bloodwing Battery - U1,
+9148,Bloodwing Battery - U2,
+9149,Bloodwing Battery - U3,
+9152,Mercury Thrower Turret,
+9153,Hardmount Heavy PAC,A mid-range ballistic turret. Packs a hard punch on first volley that recharges after a short period.
+9187,Gatekeeper Mortar,"The Gatekeeper Mortar is built specifically to fit with Houndmaster hulls. Featuring a massive range designed to cover territory surrounding a base, the Gatekeeper answers a knock with a bang."
+9259,Overcharged Hyper Railgun,Requires Overcharge Field
+9260,Hyper Railgun,
+9271,Half-Life Heavy LauncherProjectile Aura Special Effects:Duration: 4secDuplicate Aura Cap: 5Range: 50Enemy BallisticDamage: -10%Enemy RadioactiveDamage: -10%,Projectile Aura Special Effects:Duration: 4secDuplicate Aura Cap: 5Range: 50Enemy BallisticDamage: -10%Enemy RadioactiveDamage: -10%
+9301,Affliction UAV,"A true hallmark of the Scourge ways, the Affliction UAV seeks to cripple enemies and exploit their weaknesses."
+9303,Flank Rockets,An array of rockets that cover the forward flanks of the Nemean. Great for close quarters combat.
+9304,Rearguard Missile,"These missiles are equipped to fire  behind the Nemean, providing firing opportunities when being pursued or outmaneuverd by the enemy."
+9330,The Black SpotSlows Enemies.Proto AmmoSteals from ammo ships within 115 units.Damage Type: ExplosiveMax Ammo: 4,
+9334,Pineapple Fog Cutter,
+9338,Magma Mortar,
+9340,8 lb Rocket BallProto AmmoSteals from ammo ships within 115 units.Damage Type: ExplosiveMax Ammo: 4,
+9341,8 lb Rocket BallProto AmmoSteals from ammo ships within 115 units.Damage Type: ExplosiveMax Ammo: 8,
+9342,16 lb Rocket BallProto AmmoSteals from ammo ships within 115 units.Damage Type: ExplosiveMax Ammo: 8,
+9343,The Black Spot - U3Slows Enemies.Proto AmmoSteals from ammo ships within 115 units.Damage Type: ExplosiveMax Ammo: 4,
+9344,The Black Spot - X1Slows Enemies.Proto AmmoSteals from ammo ships within 115 units.Damage Type: ExplosiveMax Ammo: 4,
+9345,Fuselighter ThrowerIgnites fuel silos with a plasma damage aura,
+9501,Stormfire Thrower,
+9502,Terminator Cannon,A cannon for the Bayonet that will be sure to leave enemies full of holes.
+9503,Spitfire Thrower,A supplemental thrower to accompany the Bayonet's Stormfire thrower.
+9961,Desolator Gatling Gun,"The Desolator Gatling Gun represents a dramatic increase in raw firepower. However, the increased weight of the payload results in a much heavier loadout and a slower reload time when compared to older technology."
+9963,Prime Agitator Cannon,"The Prime Agitator Cannon is built with flattening buildings in mind. Like other PACs, it can overload for significantly increased damage to structures."
+9966,Salamander Mortar,"The Salamander Mortar is essentially a modified and upgraded version of a base defense weapon, which can be mounted on the Hellswarm thanks to its immense size. In addition to a devastating initial blast, the Salamander scatters fast burning incendiary materials where it impacts."
+9968,Deadbolt Scattergun,"The Deadbolt Scattergun is designed to give surfaced Gatekeepers a powerful deterrent to enemies. Although it can't fire underwater, it is advised attackers steer clear of the Gatekeeper when it is most vulnerable."
+21002,Omega Gatling Gun MK-1,Omega Gatling Gun MK-1 description.
+21015,Highrise Missile,Highrise Missile
+30000,Icefall Mortar,"As dangerous and treacherous as a chaotic icefall, this cutting-edge Draconian mortar with no minimum range is designed for Garrison warfare."
+30001,Avalanche Mortar,"With increased explosives, projectile speed, and reload, this upgraded garrison mortar will rain down destruction like an avalanche."
+30002,Modgud Rocket Turret,"The Forsaken recognise sometimes the best solution to a hostile approach is to hose the aggressor with explosive rockets. Named for the fearsome defender of the underworld, the Modgud Rocket turret is a furious battler against those foolish enough to get in its short range."
+30003,Malevolence Scattergun,"The Draconian Military refined the Draconian Scattergun II for mass production to fight of the menace of the Scourge. Providing brutal short ranged corrosive stopping power, the Malevolence has thwarted many an assault."
+30004,Forgefire Thrower,An advanced Forsaken flamethrower that shreds the enemy deflections the longer it roasts them.
+30005,Capulus Cannon,This ornate weapon is reserved for fleets under high ranking Legion Captains.
+30006,Ferro Cannon,"Efficient and deadly, the Ferro Cannon is the Legion's adaptation of the Draconian Tyrant Cannon."
+30007,Permafrost Cannon,Permafrost Cannon placeholder text
+30008,Iconoclast Depth Charge,"A depth charge unlike any you've seen, this devastating concussive weapon is built to pack a seriously powerful blow."
+30009,Scorpio Heavy Railgun,Feel the sting of this Legion secret weapon.
+30010,Hierarchy Mortar,"This massively long range mortar demolishes enemies at extreme distances, at the cost of having a sizeable minimum firing range."
+30011,Strobe Missile,Rapid micro-scans assist the strobe missile in tracking targets.
+30012,Blacklight Missile,"Developed alongside the Photon ECM, the Blacklight Missile lights enemies up."
+30013,Armageddon Scattergun Turret,The Armageddon Scattergun Turret will rain hell upon any who are foolish enough to enter its sight.
+30014,Wakizashi Torpedo,Trusty support-fire torpedoes provided to Scourge subs when Masamune torpedoes are in short supply.
+30015,Masamune Torpedo,"Fashioned by premier Scourge war smiths, the torpedo casing is forged in the heat of undersea magma fissures."
+30016,Bathyal Depth Charge Turret,"The Bathyal Depth Charge Turret is a short range concussive powerhouse that serves as an excellent last line of defense.  Limited by its short reach, the Bathyal Depth Charge Turret relies on a combination of other defense to protect it from a distance."
+30017,Archimedes Missile Turret,"The Archimedes missile is designed to provide devastating long-range strikes, weakening attackers bold (or foolish) enough to stay on the fringe of a base. However, with a fairly lengthy minimum range, it is best coupled with other turrets to support any blindspots."
+30018,Abolisher Gatling Gun,The Abolisher Gatling Gun improves upon the firepower of previous Gatling Guns on top of adding another salvo for higher rate of fire.
+30019,Refined Uranium Launcher,"Forsaken engineering at its finest, the R.U.L. improves on the Draconian Antipode by focusing the nuclear payload into a single flechette."
+30020,Recycled Uranium Launcher,"Resourceful as ever, the Forsaken have found a way to weaponize nuclear power core waste."
+30021,Torchwelder Heavy Thrower,The intense flame produced by the Torchwelder melts hull armor like snowflakes on a griddle.
+30022,Laticauda Launcher Turret,A devastating mid to long range Launcher turret designed to punch radioactive holes in all but the heaviest armored attackers.
+30023,Rising Gatling Gun,This Harbinger stock weapon is not to be underestimated.
+30024,Volcanic Heavy Mortar Turret,"A Legion Heavy Mortar with massive range and huge firepower, this turret punishes anyone who attempts to pick apart a base at a distance."
+30025,Spleenblaster Scattergun,Eviscerates enemies. Affected ships take damage every second as they bleed oil into the water.
+30026,Bloodletter Scattergun,Tears holes in the enemy and leaves them to expire.
+30027,Grinder Gatling Gun,"With a windup function that increases reload the longer you fire, and a damage ramping mechanic that causes each shot to hit harder, the Grinder Gatling Gun becomes a bigger threat as the battle progresses."
+30028,Desecration Scattergun,The Desecration Scattergun employs high density acids compressed in a process unique to Scourge deep sea laboratories.
+30029,Bonespike Missile,"Developed alongside the Lionfish, the Bonespike Missile is an underwater weapon that only fires when surfaced dealing massive damage to its targets."
+30031,Omen Gatling Gun,Foretells destruction. Foes will wither under the escalating firepower of this Skirmish weapon.
+30033,Thunderbolt Missile,"Like a bolt from the heavens, directed at your foes."
+30034,Steel Jaw Rockets,"These reaver rockets spray burning shrapnel when they detonate, damaging communications as well as other sensitive equipment and effectively hampering their targets ability to detect and evade other incoming fire."
+30035,Maximus Cannon,"A refined and balanced tool of destruction, this ballistic cannon will be vital to the success and survivability of your siege fleets."
+30036,Aquila Cannon,"A refined and balanced tool of destruction, this ballistic cannon will be vital to the success and survivability of your siege fleets."
+30037,Icarus Heavy Ballista,"Inspired by the siege weapons of yore, the Icarus is capable of laying waste to enemy fortifications."
+30038,Battlefly UAV-M,Forsaken designed UAVs that swarm between multiple enemy ships that are clustered together. The mass produced model of the Deathmoth UAV- M. Benefits from Penetrative special bonuses
+30039,Deathmoth UAV-M,"A new line of Forsaken UAVs, the Deathmoth is designed to benefit from penetrative specials and desolate multiple enemy ships that are close to one another.Benefits from Penetraive Damage and Range Specials"
+30040,Whiplash Heavy Depth Charge,Mirvs to leave a line of concussive damage emitters in the water. Use them to block enemies out or trap them in.
+30041,Heavy Halo Missile,A Draconian Penetrative weapon that alters the course of base warfare. Splash damage MIRVs make it effective vs whole fleets of attackers.
+30042,TriFire Heavy Thrower,"A high damage, short range weapon that throws flame in 3 directions."
+30043,Poniard Torpedo,Quick-fire torpedos designed by the Legion for the Assassin.
+30044,Stiletto Torpedo,These quick-fire Legion torpedoes were designed to punch holes into its enemies' hulls. They fire 3 torpedoes in quick succession dealing massive damage to the opponents before they can react.
+30045,Deathstrike Heavy Torpedo,Heavy Legion torpedo designed to deliver the killing blow.
+30047,Cudgel Rockets,With every ounce of hatred and hostility they could muster Reaver rocket scientists have created a truly fearsome platform for destruction. The Cudgel Rockets have a focus on maximizing the area that is lain asunder.
+30048,Purge Thrower,Scourge designed thrower to purge their enemies.
+30049,Consecrator Thrower,This high temperature Scourge designed thrower will cleanse all the Draconians and their ice from the face of this flooded earth.
+30050,Rumbler Heavy Rockets,"Get ready to rock and rumble! Short range, but can endure a beating."
+30051,Roadblock Scattergun,Stops invaders dead in their tracks.
+30052,Direwolf Heavy Depth Charge,"As a lamb in the steel-jawed maw of a direwolf, crush enemy submarines who venture too close."
+30053,Rockslide Heavy UAV,Rockslide UAVs hit hard and fast as they quickly bounce from target to target.
+30054,SP-1 Splinter Heavy Launcher,This sophisticated launcher is equipped with a highly accurate targeting system.
+30055,CryoBite Thrower,Supercooled gasses shatter most materials.
+30057,Incursion Missile,Designed for covert base infiltration and sabotage.
+30058,Glimpse Cannon,One look is all you need.
+30060,Wildfire Thrower Mk II,The devastating design of the original model is reignited with a few technology updates.
+30061,Knuckleduster Rockets,"These Reaver-designed rockets are yet another instrument of supreme brutality. Each projectile contains highly explosive materials, increasing the area affected and maximizing destruction."
+30062,Igneous Mortar,"Requires deft piloting to manage the dead zone; however, the destruction is well worth the effort."
+30063,ASG 100-Z,"Early prototypes of this assault scattergun were responsible for numerous casualties before ever being used in operations against the enemy. Greta, of course, saw these losses as entirely acceptable to achieve the desired potency of the weapon system."
+30064,ASG 100,The ASG-100 is the pride of Draconian weapon system engineers and chemists alike. This assault scattergun platform is nearly as volatile for its operators as it is for the intended target.
+30065,Lavafall Mortar,Get ready to heat up the battlefield.
+30066,HSG 900-Z,This powerful scattergun uses ammunition so volatile that its barrels and recievers need to be replaced after every battle due to extreme amounts of corrosion.
+30067,Knockout Gatling Gun,"Knock your enemy's teeth out, then knock them out. Though highly innaccurate, the punch is unparalleled."
+30068,Hard Knock Gatling Gun,Take your enemies to the school of hard knocks with this Gatling gun.
+30069,Heavy Gas Blaster,"The Gas Blaster fires a massive blast centered on the ship it is equipped to. Gather your enemies, then unleash an explosive blast wave!"
+30070,Rook Mortar,The driving force of Harlock's specialized fleet. Providing a barrage of fire support into enemy territory.
+30071,Siege Cannon D 100-X,Improvements to Draconian technology have allowed engineers to maximize the Splash efficiency on the Siege Cannon series.
+30072,Demolisher Cannon D 100-X,Any defense is turned to dust when up against the immense power of this new Draconian weapon.
+30073,Burial Missile,Dealing good damage with a high rate of fire this missile platform is enough to give any foe a proper burial at sea.
+30074,Sacrifice Missile,Intense single point damage is the hallmark of this weapon platform. Pick a target and proceed to offer it up to the powers that be.
+30075,Duke Mortar,With heavy explosive stopping power this weapon lives up the high standard of nobility that its name suggests.
+30076,Exorcist Heavy Missile,Enhanced penetrative stopping power will allow your fleets to purge enemies with ease.
+30077,Monitor Missile,"Short range, high damage missile to pair with the Komodo's long range built-in missile."
+30078,Talon Torpedo,"Lightweight torpedoes that use extreme speed to tear apart its enemies, while also giving countermeasures a harder time."
+30079,Razortalon Torpedo,"Similar to a stooping falcon, it builds up to a blazing speed then shreds its prey with a powerful blow."
+30080,Eternity UAV,"To reduce strain on the weapon platform these UAVs take a couple seconds to ramp up to their final reload speed, once fully spooled up these drones can be devestating."
+30081,Infinity UAV,Increased penetrative power allows these robotic drones to wreak havoc beyond that which was considered previously possible.
+30082,Shatterstorm Scattergun,The Warlord's favored weapon. Rips enemies to shreds.
+30083,Firefleck Rockets,Shower enemies with fire.
+30084,Mortis Launcher,"The Mortis Launcher hurls destructive barrages of radioactive energy, occasionally triggering a massive explosion. Use it wisely and watch your enemies crumble."
+30085,Rigor Launcher,"Complete your fleet with this launcher, outfitted with the latest radioactive reaver tech."
+30086,Blackpyre Heavy Launcher,Designed to increase the frequency of shockwaves with its increased multishot compared to the Rigor and Mortis launchers.
+30087,Chaos Ash Mortar,"This is a heavy weapon for the Hellmaw. Removing stabilizers allows the weapon to launch projectiles with greater force over extreme distance; however, the shells are quite innaccurate."
+30088,Napalm Knife,"A heavy weapon for the Hellmaw. This weapon requires an extremely close range target, but once deployed, the explosive shells extend deep into the enemy base."
+30089,Magma Splash Mortar,"A heavy weapon for the Hellmaw. This weapon is short range, but has maximum splash. Capable of levelling whole sections of the base at a time."
+30090,Heavy Bypass Gatling Gun,"Rips through deflections, but inhibited by Concussive Defense."
+30091,Bellowblast Flamethrower,Forge torches adapted for combat. Melts armor as though it were solder.
+30092,Wolfclaw Scattergun,Shred your enemies to pieces.
+30093,Bloodclaw Scattergun,A weapon that hungers for bloodshed.
+30094,EMP Darkzone,Disrupts weaponry increasing the base reload time.
+30095,Scatterlight Launcher,Fires a widespread volley of flechettes. Pepper the enemy base with nuclear explosions. These explosions are not technically shockwaves and do not benefit from shockwave bonuses.
+30097,Atom Smasher,Paint a target and launch a devastating nuclear payload.
+30098,Felglow Launcher,"The shockwaves are not overwhelming, but the Felglow makes up for it with raw, focused power."
+30099,Agoniser Heavy Gatling Gun,"With a chance to drop a damaging region on every shot, this heavy gatling gun is a must-have for your Impaler fleets."
+30100,Hellglaive Gatling Gun,The latest in concussive projectile technology.
+30101,Wychglaive Gatling Gun,Improved concussive force makes this weapon a worthy addition to any skirmish fleet.
+30102,Blackwater UAV,Drown foes in a swarm of long-range Scourge UAVs.
+30103,Verutum Rockets,"Like the javelins of old, these rockets fall upon the Legion's enemies without mercy."
+30104,Pilum MkII Rockets,"The venerable Pilum rocket launcher has received a much-needed overhaul, increasing its lethality, while its shrieking report stirs new fear into its victims."
+30105,Executioner III,Mk III of the Draconian staple. Cannot be countermeasured.
+30106,Magna-Strike Cannon,Is that dry glue I see? This thing is powerful but I sure hope it holds together...
+30107,Festering UAV,Leave the battlefield tainted with this infectious UAV.Consider using with specials that do not affect Chain Count like the UAV Targeting Circuitry MKII
+30108,Touch of Death UAVOnly Chains whendestroying an enemy.,The creeping hand of death decends on your foes.UAV projectiles form this weapon will only chain if the unit or building it is targeting is destroyed.
+30109,Plaguebearer UAV,Swarm the battlefield with corrosive uavs.
+30110,Pestilence UAV,"Where the Contagion lingers, pestilence abides."
+30111,Mini-Strike Cannon,A double-barreled cannon with vents for releasing built up steam from prolonged fire.
+30112,Sceptre Heavy Missile,The Sceptre Heavy Missiles utilizes a heavier payload than standard missile armaments to pound its enemies into submission. Nothing but rubble will remain of those who stand against you.
+30113,Vassal Missile,The Vassal Missiles provides clean and directed firepower. Eliminate those who choose to stand still.
+30114,Regal Missile,"Tipped with extra penetrating munitions, the Regal Missile delivers devastating destruction, seeking those who cower behind presumably protective layers."
+30115,Clampjaw Cannon,"Once locked on, few quarry escape the grip of the Clampjaw."
+30116,Lancea Rockets,"Incorporating a new, sleek design to improve aerodynamics and a redesigned warhead for greater impact force, the Lancea punches through armour before exploding to deliver devastating internal damage."
+30117,Mindmelter Scattergun,"Until witnessing the weapon in action, the apparently haphazard construction may raise questions about the inventor's own state of mind."
+30118,Claymore Gatling Gun,Cleave through your foes with a steady stream of concussive force.
+30120,Refractor Torpedo,It's not where you think it is.
+30121,Afterimage Torpedo,"Close your eyes and you can still see it, burned into your retinas."
+30122,Fata Morgana Heavy Torpedo,"The impact of this weapon's EM-shrouded warhead scrambles targeting equipment, sending the enemy's weapons careening off-course. Drops a field that reduces enemy accuracy and splash while increasing spread."
+30123,Ionic Railgun,Ionic Railgun
+30124,Hellfire Rockets,The Hellfire Rockets are a powerful Reaver rocket system designed to disperse a small fire field where they detonate.
+30125,Rams Horn Missile,These missiles will provide your conqueror fleets with a powerful long range damage for  your already potent flagship package.
+30126,Keeper Missile,The Keeper Missile keeps a watchful eye on those worthy of it's destruction. Decide and Divide.
+30127,Seeker Missile,Seek out those not willing to abide your authority.
+30128,Grimoire Scattergun,Close the book on any attackers that come banging on your cellar door.
+30129,Immolation Thrower,The temperature of surrounding water increases significantly from the immense heat emanating from these weapons.
+30130,Disintegration Thrower,"Using a new Scourge-made fuel, this thrower can reach temperatures hotter than any other weapon before it."
+30131,Flame Veil Heavy Thrower,Engulf your enemies in a shroud of scorching fire.
+30132,Sigil Cannon,These cannons herald a new age of ballistic dominance. Unleash destruction on your enemies front door like never before.
+30133,Savior Heavy Cannon,This Heavy Cannon will allow your Baron fleets to apply greater splash damage to your enemies bases while still being effective against single targets.
+30134,Crux Heavy Cannon,Crux Heavy Cannon
+30135,Undertaker Heavy Railgun,Undertaker Heavy Railgun
+30136,Canis UAV,Forsaken designed UAV that provides consistent and sustained damage over time. Grind down your enemies and overcome any attack.
+30137,Helix Launcher,This weapons powerful shockwave will leave the enemies at your gates dissolved by radioactive fire. The shockwave fromt his launcher has a splash radius of 20.
+30138,Khopis Scattergun,An ideal weapon for raking enemy ships and coastal defenses before the landing parties disembark.
+30139,Xiphos Scattergun,Your enemies will be in Hades before they even know they're dead.
+30140,Departure Depth Charge,This new depth charge is running a new specialized munition exhibiting piercing properties. The Departure dissects incoming threats with no issue.
+30141,Divergence Depth Charge - Legendary,This new depth charge is running a new specialized munition exhibiting piercing properties. The Divergence divides those not ready for its cutting rounds.
+30142,Rambler Heavy Depth Charge,"With further development in piercing tech, the Rambler takes advantage of its large internal housing packing a hull-splitting punch!"
+30145,Wildcat Launcher,Deliver precise radioactive devastation.
+30146,Centaur Rocket,This mythical beast will drown your attackers in explosive fury.
+30147,Atreus Gatling Gun - Uncommon,The Agamemnon's powerful new primary weapon platform. Legion weapons experts are constantly working to optimize these gatling guns to deal increased devastation in the arctic seas.
+30148,Atreus Gatling Gun - Rare,The Agamemnon's powerful new primary weapon platform. Legion weapons experts are constantly working to optimize these gatling guns to deal increased devastation in the arctic seas.
+30149,Atreus Gatling Gun - Epic,The Agamemnon's powerful new primary weapon platform. Legion weapons experts are constantly working to optimize these gatling guns to deal increased devastation in the arctic seas.
+30150,Tantalos Heavy Gatling gun,"Named for a long forgotten ruler of old myths, Tantalos was a denizen of the deepest layer of an ancient underworld. A fitting name for a weapon designed to do battle in the hellish regions of the far north."
+30151,Test Heavy - Rare,Dreadnought Heavy - Rare
+30152,Test Heavy - Legendary,Dreadnought Heavy - Legendary
+30153,Scoville Gatling Gun,Bring the pain with this concussive base defense turret that will leave your attackers sweating.
+30154,Riptide Gatling Gun,The intense reload ramping of this gatling gun will make your Tsunami fleets unstoppable.
+30155,Undertow Heavy Gatling Gun,Pull enemy defenders beneath your wake with this heavy gatling gun.
+30156,Shorebreak Heavy Gatling Gun,Shorebreak Heavy Gatling Gun
+30157,Great Wave Heavy Gatling Gun,Great Wave Heavy Gatling Gun
+30158,Atreus Gatling Gun - Common,The Agamemnon's powerful new primary weapon platform. Legion weapons experts are constantly working to optimize these gatling guns to deal increased devastation in the arctic seas.
+30159,Atreus Gatling Gun - Legendary,The Agamemnon's powerful new primary weapon platform. Legion weapons experts are constantly working to optimize these gatling guns to deal increased devastation in the arctic seas.
+30160,Divergence Depth Charge - Uncommon,This new depth charge is running a new specialized munition exhibiting piercing properties. The Divergence divides those not ready for its cutting rounds.
+30161,Divergence Depth Charge - Rare,This new depth charge is running a new specialized munition exhibiting piercing properties. The Divergence divides those not ready for its cutting rounds.
+30162,Divergence Depth Charge - Epic,This new depth charge is running a new specialized munition exhibiting piercing properties. The Divergence divides those not ready for its cutting rounds.
+30165,Beacon Scattergun,Equipped with advanced corrosive pellets to burn through any armor.
+30166,Avarice PAC - Common,"New Draconian technology allows highly massive particles to be funneled into a magnetic accelerator, this weapon launches a focused energy pulse that can travel across vast distances without losing potency."
+30167,Avarice PAC - Uncommon,"New Draconian technology allows highly massive particles to be funneled into a magnetic accelerator, this weapon launches a focused energy pulse that can travel across vast distances without losing potency."
+30168,Avarice PAC - Rare,"New Draconian technology allows highly massive particles to be funneled into a magnetic accelerator, this weapon launches a focused energy pulse that can travel across vast distances without losing potency."
+30169,Avarice PAC - Epic,"New Draconian technology allows highly massive particles to be funneled into a magnetic accelerator, this weapon launches a focused energy pulse that can travel across vast distances without losing potency."
+30170,Avarice PAC - Legendary,"New Draconian technology allows highly massive particles to be funneled into a magnetic accelerator, this weapon launches a focused energy pulse that can travel across vast distances without losing potency."
+30171,Teethtaker Chaingun - Common,"Packs a punch, maybe a little too much!"
+30172,Teethtaker Chaingun - Uncommon,"Packs a punch, maybe a little too much!"
+30173,Teethtaker Chaingun - Rare,"Packs a punch, maybe a little too much!"
+30174,Teethtaker Chaingun - Epic,"Packs a punch, maybe a little too much!"
+30175,Teethtaker Chaingun - Legendary,"Packs a punch, maybe a little too much!"
+30176,Roc UAV,Like the giant mythological bird of its namesake this UAV is a deadly predator.
+30177,Monocle Missile,Legion ingenuity once again results in a weapons platform of devestating power. This long range twin fire missle system is the zenith of base defense.
+30178,Globetrotter Mortar,Keep your enemy on their toes with a barrage of high powered explosive ordnance.
+30179,Snarl Cannon,This uncaged beast won't hesitate to bite.
+30180,Gravemaul UAV - Common,Shred. Slice. Sever.
+30181,Gravemaul UAV - Uncommon,Shred. Slice. Sever.
+30182,Gravemaul UAV - Rare,Shred. Slice. Sever.
+30183,Gravemaul UAV - Epic,Shred. Slice. Sever.
+30184,Gravemaul UAV - Legendary,Shred. Slice. Sever.
+30185,Ritual Missile Launcher - Common,"Each warhead is consecrated in sacrements best left unseen, dedicating each kill to the Council."
+30186,Ritual Missile Launcher - Uncommon,"Each warhead is consecrated in sacrements best left unseen, dedicating each kill to the Council."
+30187,Ritual Missile Launcher - Rare,"Each warhead is consecrated in sacrements best left unseen, dedicating each kill to the Council."
+30188,Ritual Missile Launcher - Epic,"Each warhead is consecrated in sacrements best left unseen, dedicating each kill to the Council."
+30189,Ritual Missile Launcher - Legendary,"Each warhead is consecrated in sacrements best left unseen, dedicating each kill to the Council."
+30190,Celestial Cannon,Precision and power wrapped up in truly impressive package. Deliver pinpoint ballistic force on your target from afar.
+30191,Supernova Rockets,Harness the power of a dying sun and engulf the enemy in a barrage of explosive demolition.
+30192,Grimjaw Scattergun,Get up clcose and personal and deal devestating corrosive damage.
+30193,Ironfang UAV,Death from above! Swarm your target and overwhlem them with penetrating power.
+30194,Revelation Heavy Missile Launcher,Many things are revealed in the moment before death.
+30195,Whirlwind Scattergun,Corrosive dominance on a level never before seen.
+30196,Cleaver Heavy Scattergun,Split your opponents asunder and leave them reeling in your wake.
+30197,Terminus Cannon,Vassago’s weapon technicians have produced a new ballistic monstrosity capable of wreaking havoc on any attackers.
+30198,Madcap Heavy Scattergun,"Powerful and unwieldy, this upgraded heavy scattergun offers increased damage per projectile at the sake of higher spread."
+30199,Strict-Shot Heavy Scattergun,"Precise and potent,  this upgraded heavy scattergun offers greater damage over time and decreased projectile spread at the cost of lower damage per volley."
+30200,Xeric UAV,"Lift your head to the skies, a cloud descends upon you but it's made not of the acrid condensation you're accustomed too. This cloud is made of screeching metal automatons."
+30201,Phaethan Launcher - Common,The Phaethan Launcher harnesses raw power from it's fitted photonic energy cells to deliver devastating precision strikes.
+30202,Phaethan Launcher - Uncommon,The Phaethan Launcher harnesses raw power from it's fitted photonic energy cells to deliver devastating precision strikes.
+30203,Phaethan Launcher - Rare,The Phaethan Launcher harnesses raw power from it's fitted photonic energy cells to deliver devastating precision strikes.
+30204,Phaethan Launcher - Epic,The Phaethan Launcher harnesses raw power from it's fitted photonic energy cells to deliver devastating precision strikes.
+30205,Phaethan Launcher - Legendary,The Phaethan Launcher harnesses raw power from it's fitted photonic energy cells to deliver devastating precision strikes.
+30206,Helion Heavy Launcher,"Fueled by condensed fusion cores, the Helion Heavy Launcher delivers relentless firepower with deadly precision."
+30207,Tectonic Mortar,"With power enough to move the earth beneath your enemies, this mortar will be the ruination of any defender."
+30208,Earthshard Heavy Mortar,An incredibly powerful forwards facing barrage style weapon. The Earthshard Mortar is a message to anyone who stands in front of you: your collapse is imminent.
+30209,Ground Breaker Heavy Mortar,Powerful forward facing destruction for your Exodus fleets.
+30210,Tremor Heavy Mortar,"Versatile and powerful, the Tremor heavy mortar elevates the Exodus's offensive capability without requiring precise driving."
+30211,Doomscar Thrower,"The fuel from this radioactive weapon becomes more unstable under sustained firing, creating a larger blast range while dealing devestating damage."
+30212,Osprey UAV,"Forsaken drone mechanics has seen great advancements in recent years, partly due to the discovery of blueprints of pre-flood aviation technology."
+30213,Requiem Torpedo,Let this humming torpedo’s melody guide its foes to their final rest beneath the waves.
+30214,Eidolon Depth Charge,Unleash devastating power with each projectile carrying 600lbs of force.
+30215,Ironslag Launcher,Shower your foes with molten metal.
+30216,Weldfire Thrower,Pile the ashes onto the shipwreck graveyard.
+30217,Challenger Rocket - Common,"Ready to defy any enemy, these rockets will be the champion of your latest Dreadnought operations."
+30218,Challenger Rocket - Uncommon,"Ready to defy any enemy, these rockets will be the champion of your latest Dreadnought operations."
+30219,Challenger Rocket - Rare,"Ready to defy any enemy, these rockets will be the champion of your latest Dreadnought operations."
+30220,Challenger Rocket - Epic,"Ready to defy any enemy, these rockets will be the champion of your latest Dreadnought operations."
+30221,Challenger Rocket - Legendary,"Ready to defy any enemy, these rockets will be the champion of your latest Dreadnought operations."
+30222,Sunder Mortar,The Sunder Mortar hurls devastating payloads that fracture defenses and will.
+30223,Sunder Mortar - Uncommon,The Sunder Mortar hurls devastating payloads that fracture defenses and will.
+30224,Sunder Mortar - Rare,The Sunder Mortar hurls devastating payloads that fracture defenses and will.
+30225,Sunder Mortar - Epic,The Sunder Mortar hurls devastating payloads that fracture defenses and will.
+30226,Sunder Mortar - Legendary,The Sunder Mortar hurls devastating payloads that fracture defenses and will.
+30227,Duskrattle Scattergun - Common,It is said the rattle is the last sound before annihilation.
+30228,Duskrattle Scattergun - Uncommon,It is said the rattle is the last sound before annihilation.
+30229,Duskrattle Scattergun - Rare,It is said the rattle is the last sound before annihilation.
+30230,Duskrattle Scattergun - Epic,It is said the rattle is the last sound before annihilation.
+30231,Duskrattle Scattergun - Legendary,It is said the rattle is the last sound before annihilation.
+30232,Netherchoke Heavy Scattergun,"A Shadow’s suffocating promise, delivered at the barrel’s end."
+30233,Starfall UAV,Automate your ballistic demolition.
+30243,Rupture Rockets,Unhinged reaver design distilled into a monstrous totem of ruination.
+30245,Havoc Rocket - Common,Unleashes chaotic destruction with every violent volley.
+30246,Havoc Rocket - Uncommon,Unleashes chaotic destruction with every violent volley.
+30247,Havoc Rocket - Rare,Unleashes chaotic destruction with every violent volley.
+30248,Havoc Rocket - Epic,Unleashes chaotic destruction with every violent volley.
+30249,Havoc Rocket - Legendary,Unleashes chaotic destruction with every violent volley.
+30250,Termination Heavy Rocket - Common,"Brings a decisive end, erasing enemies with absolute finality."
+30251,Termination Heavy Rocket - Uncommon,"Brings a decisive end, erasing enemies with absolute finality."
+30252,Termination Heavy Rocket - Rare,"Brings a decisive end, erasing enemies with absolute finality."
+30253,Termination Heavy Rocket - Epic,"Brings a decisive end, erasing enemies with absolute finality."
+30254,Termination Heavy Rocket - Legendary,"Brings a decisive end, erasing enemies with absolute finality."
+30255,Deathroll Chaingun,"Like a predator dragging its prey beneath the waves, the Deathroll Chaingun locks on and grinds enemy hulls into ruin."
+30267,Frostfire Thrower - Common,"Unleashes an unnatural blaze, a fusion of ice and fire that sears and freezes in equal measure."
+30268,Frostfire Thrower - Uncommon,"Unleashes an unnatural blaze, a fusion of ice and fire that sears and freezes in equal measure."
+30269,Frostfire Thrower - Rare,"Unleashes an unnatural blaze, a fusion of ice and fire that sears and freezes in equal measure."
+30270,Frostfire Thrower - Epic,"Unleashes an unnatural blaze, a fusion of ice and fire that sears and freezes in equal measure."
+30271,Frostfire Thrower - Legendary,"Unleashes an unnatural blaze, a fusion of ice and fire that sears and freezes in equal measure."
+30272,Nighthammer Gatling Gun,Cut through the darkness with this powerful concussive weapon system.
+30273,Obscurus Heavy Gatling Gun,Wreathed in darkness and fueled by ruination. The Obscurus guides Nyx through the night.
+30274,Twilight Heavy Gatling Gun,The best time to stalk your foes is as their sun is setting.
+30275,Gloomshroud Heavy Gatling Gun,"Melancholic shadows fill the defenders vision, cloaked in darkness your fleet closes in."
+30276,Darkmatter Missile,Utilizing runoff material from cold fusion reactors Draconian physicists have been able to equip the payload of their missiles with unstable anti-matter.
+30277,Gaussrend Scattergun,Pile on the corrosive damage stacks with this new defender scattergun.
+30278,Ramshackle Mortar - Common,"These mortars have an astounding failure rate, but they're also easy to repair in the field, and the devastation they cause (both physical and environmental) is well worth it to the Reavers."
+30279,Ramshackle Mortar - Uncommon,"These mortars have an astounding failure rate, but they're also easy to repair in the field, and the devastation they cause (both physical and environmental) is well worth it to the Reavers."
+30280,Ramshackle Mortar - Rare,"These mortars have an astounding failure rate, but they're also easy to repair in the field, and the devastation they cause (both physical and environmental) is well worth it to the Reavers."
+30281,Ramshackle Mortar - Epic,"These mortars have an astounding failure rate, but they're also easy to repair in the field, and the devastation they cause (both physical and environmental) is well worth it to the Reavers."
+30282,Ramshackle Mortar - Legendary,"These mortars have an astounding failure rate, but they're also easy to repair in the field, and the devastation they cause (both physical and environmental) is well worth it to the Reavers."
+30283,Nox-Rot Heavy Mortar - Uncommon,"Using a more concentrated solution than the fixed Pollution Mortars, Nox-Rot is even more volatile, expending all of its destructive potential at once rather than spreading it out over time."
+30284,Nox-Rot Heavy Mortar - Rare,"Using a more concentrated solution than the fixed Pollution Mortars, Nox-Rot is even more volatile, expending all of its destructive potential at once rather than spreading it out over time."
+30285,Nox-Rot Heavy Mortar - Epic,"Using a more concentrated solution than the fixed Pollution Mortars, Nox-Rot is even more volatile, expending all of its destructive potential at once rather than spreading it out over time."
+30286,Nox-Rot Heavy Mortar - Legendary,"Using a more concentrated solution than the fixed Pollution Mortars, Nox-Rot is even more volatile, expending all of its destructive potential at once rather than spreading it out over time."
+30287,Stormlash Scattergun,"Unleash dense volleys of electrically charged shrapnel, overwhelming targets with close-range saturation fire. Each blast carries a surge of storm energy, tearing through armor with volatile precision."
+30288,Stormlash Scattergun - Uncommon,"Unleash dense volleys of electrically charged shrapnel, overwhelming targets with close-range saturation fire. Each blast carries a surge of storm energy, tearing through armor with volatile precision."
+30289,Stormlash Scattergun - Rare,"Unleash dense volleys of electrically charged shrapnel, overwhelming targets with close-range saturation fire. Each blast carries a surge of storm energy, tearing through armor with volatile precision."
+30290,Stormlash Scattergun - Epic,"Unleash dense volleys of electrically charged shrapnel, overwhelming targets with close-range saturation fire. Each blast carries a surge of storm energy, tearing through armor with volatile precision."
+30291,Stormlash Scattergun - Legendary,"Unleash dense volleys of electrically charged shrapnel, overwhelming targets with close-range saturation fire. Each blast carries a surge of storm energy, tearing through armor with volatile precision."
+30292,Stormstrike Heavy Scattergun - Uncommon,"The Stormstrike Heavy Scattergun floods the air with energized metal fragments. Its dual-array chambers cycle faster under high charge, turning tight engagements into electrified carnage."
+30293,Stormstrike Heavy Scattergun - Rare,"The Stormstrike Heavy Scattergun floods the air with energized metal fragments. Its dual-array chambers cycle faster under high charge, turning tight engagements into electrified carnage."
+30294,Stormstrike Heavy Scattergun - Epic,"The Stormstrike Heavy Scattergun floods the air with energized metal fragments. Its dual-array chambers cycle faster under high charge, turning tight engagements into electrified carnage."
+30295,Stormstrike Heavy Scattergun - Legendary,"The Stormstrike Heavy Scattergun floods the air with energized metal fragments. Its dual-array chambers cycle faster under high charge, turning tight engagements into electrified carnage."
+30296,Rhapsody Rocket,Each salvo lands as part of a carefully composed attack.
+30297,Ampstrike UAV,Deploys a sonic-augmented UAV that hammers targets with amplified strike patterns.
+30298,Skold Missile,Tear your enemies asunder using this long range penetrative missile.
+30299,Zenith Gatling Gun,The inteneral reciever of the Zenith gatling gun rivals clockwork mechanisms in its complexity.
+30300,Blacktide Launcher,Set attackers ablaze and leave them in ruin.
+30301,Compliance Chaingun,These chainguns make the enemy bow their heads - one way or the other.
+30302,Compliance Chaingun - Uncommon,These chainguns make the enemy bow their heads - one way or the other.
+30303,Compliance Chaingun - Rare,These chainguns make the enemy bow their heads - one way or the other.
+30304,Compliance Chaingun - Epic,These chainguns make the enemy bow their heads - one way or the other.
+30305,Compliance Chaingun - Legendary,These chainguns make the enemy bow their heads - one way or the other.
+30306,Stratos Launcher,"Combined with advanced satellite technology, the Stratos Launcher never misses its mark."
+30307,Solara Cannon,Enemies will feel the weight of the sun rain down on them.
+30308,Perimortem Depth Charge,Enemies may not get a chance to speak their final words.
+30309,Perimortem Depth Charge - Uncommon,Enemies may not get a chance to speak their final words.
+30310,Perimortem Depth Charge - Rare,Enemies may not get a chance to speak their final words.
+30311,Perimortem Depth Charge - Epic,Enemies may not get a chance to speak their final words.
+30312,Perimortem Depth Charge - Legendary,Enemies may not get a chance to speak their final words.
+30313,Gamma Lance Launcher,"Precision-focused and punishing, the Gamma Lance skewers enemy defenses with concentrated radioactive volleys."
+30314,Radion Heavy Launcher,"Raw and relentless, the Radion Heavy Launcher unloads heavy payloads that saturate targets with radioactive damage no repair crew can outrun."
+30315,Flashflux Heavy Launcher,Blink and you're irradiated. The Flashflux detonates in a blinding radioactive burst that overwhelms base defenses before they know what hit them.
+30316,Corewash Heavy Thrower,"The Corewash doesn't just hit, it floods. Radioactive contamination spreads across enemy structures, eating through armor and morale in equal measure. Splash size increases under sustained fire."
+30317,Legatus Cannon,"Echos of legions pasts ring out with every volley. Face your enemies, take aim and devesate attackers with this Tier 15 heavy turret."
+30318,Ursus Mortar,"The snarling maw of the Grizzly defender, the Ursus mortar provides exceptional range and explosive firepower."
+30319,Stratos Launcher MKII,"Unimpressed with the Stratos Launcher, leadership demanded there be improvements. Engineers have figured out a way to squeeze more power out of the weapon."
+30320,Solara Cannon MKII,"Legion spies report new weapons technology being equipped to the Orbit, but they're not the only ones who have been sweating away."
+30321,Boreas Missile Launcher - Common,"Accelerated by Legion mag-rail technology, Boreas missiles announce their launch with a distinctive crack as they instantly break the sound barrier."
+30322,Boreas Missile Launcher - Uncommon,"Accelerated by Legion mag-rail technology, Boreas missiles announce their launch with a distinctive crack as they instantly break the sound barrier."
+30323,Boreas Missile Launcher - Rare,"Accelerated by Legion mag-rail technology, Boreas missiles announce their launch with a distinctive crack as they instantly break the sound barrier."
+30324,Boreas Missile Launcher - Epic,"Accelerated by Legion mag-rail technology, Boreas missiles announce their launch with a distinctive crack as they instantly break the sound barrier."
+30325,Boreas Missile Launcher - Legendary,"Accelerated by Legion mag-rail technology, Boreas missiles announce their launch with a distinctive crack as they instantly break the sound barrier."
+30327,Aeolus Heavy Missile Launcher - Uncommon,"By the time the enemy hears the Aeolus' missiles coming, it is already too late."
+30328,Aeolus Heavy Missile Launcher - Rare,"By the time the enemy hears the Aeolus' missiles coming, it is already too late."
+30329,Aeolus Heavy Missile Launcher - Epic,"By the time the enemy hears the Aeolus' missiles coming, it is already too late."
+30330,Aeolus Heavy Missile Launcher - Legendary,"By the time the enemy hears the Aeolus' missiles coming, it is already too late."
+30331,Skyfall UAV,Advanced Draconian UAVs engineered to deliver swift and decisive firepower.
+30332,Skyfall UAV - Uncommon,Advanced Draconian UAVs engineered to deliver swift and decisive firepower.
+30333,Skyfall UAV - Rare,Advanced Draconian UAVs engineered to deliver swift and decisive firepower.
+30334,Skyfall UAV - Epic,Advanced Draconian UAVs engineered to deliver swift and decisive firepower.
+30335,Skyfall UAV - Legendary,Advanced Draconian UAVs engineered to deliver swift and decisive firepower.
+30336,Glacierstrike Heavy UAV - Uncommon,"Enhanced Draconian UAV's, capable of hitting multiple targets simultaneously with overwhelming firepower."
+30337,Glacierstrike Heavy UAV - Rare,"Enhanced Draconian UAV's, capable of hitting multiple targets simultaneously with overwhelming firepower."
+30338,Glacierstrike Heavy UAV - Epic,"Enhanced Draconian UAV's, capable of hitting multiple targets simultaneously with overwhelming firepower."
+30339,Glacierstrike Heavy UAV - Legendary,"Enhanced Draconian UAV's, capable of hitting multiple targets simultaneously with overwhelming firepower."
+30340,Encore Missile,They haven't retreated yet? Give them another show.
+30341,Crescendo Mortar,"As the battle's rhythm reaches a thunderous crescendo, unleash explosive force that leaves enemies shattered and disoriented."
+30342,Deadpress Cannon,"Developed for use with the Mirelord Conqueror, the Deadpress Cannon blows the opposition away."
+30343,Surge Heavy Cannon,"The Mirelord's first heavy weapon, the Surge Heavy Cannon was designed to deliver maximum Ballistic force."
+30344,Deepblood Heavy Cannon,Upgrade the offensive capability of your Mirelord hulls with the Deepblood Heavy Cannon.
+30345,Abyssfall Heavy PAC,Add a piercing kick to your Mirelord conqueror fleet. Punch through defenses with the Abyssfall Heavy Particle Accelerator Cannon.
+30346,Jaguar Scattergun,"The Jaguar is a patient hunter, once its prey is within its grasp it pounces."
+30349,Rustfang Torpedo - Common,"Despite their erratic path through the water, these instruments of Grimshine's vengeance strike true."
+30350,Rustfang Torpedo - Uncommon,"Despite their erratic path through the water, these instruments of Grimshine's vengeance strike true."
+30351,Rustfang Torpedo - Rare,"Despite their erratic path through the water, these instruments of Grimshine's vengeance strike true."
+30352,Rustfang Torpedo - Epic,"Despite their erratic path through the water, these instruments of Grimshine's vengeance strike true."
+30353,Rustfang Torpedo - Legendary,"Despite their erratic path through the water, these instruments of Grimshine's vengeance strike true."
+30354,Scrapper Missile,"Crudely assembled junk shouldn't be this potent, and yet it is."
+30355,Test Cannon - Interceptor,Test Cannon - Interceptor
+30356,Test Launcher - Interceptor,Test Launcher - Interceptor
+30357,Dummy BP Weapon,Dummy BP Weapon
+30358,Hadal Cannon - Common,Delivers crushing ballistic firepower engineered to overwhelm even the most heavily fortified targets.
+30359,Hadal Cannon - Uncommon,Delivers crushing ballistic firepower engineered to overwhelm even the most heavily fortified targets.
+30360,Hadal Cannon - Rare,Delivers crushing ballistic firepower engineered to overwhelm even the most heavily fortified targets.
+30361,Hadal Cannon - Epic,Delivers crushing ballistic firepower engineered to overwhelm even the most heavily fortified targets.
+30362,Hadal Cannon - Legendary,Delivers crushing ballistic firepower engineered to overwhelm even the most heavily fortified targets.
+30363,Undertide Heavy Cannon - Uncommon,Unleashes devastating heavy rounds designed to crush anything caught in their path.
+30364,Undertide Heavy Cannon - Rare,Unleashes devastating heavy rounds designed to crush anything caught in their path.
+30365,Undertide Heavy Cannon - Epic,Unleashes devastating heavy rounds designed to crush anything caught in their path.
+30366,Undertide Heavy Cannon - Legendary,Unleashes devastating heavy rounds designed to crush anything caught in their path.
+30367,Prominence Thrower,Engulfs its target in a relentless torrent of searing flame.
+30368,Radiant Gatling Gun,Spins up to unleash a devastating hail of sustained firepower.
+30369,Belter Mortar,When mounted on the Rustbrood this mortar boasts incredible offensive capacity.
+30370,Clunker Heavy Mortar,"Crude but effective the Clunker heavy mortar might look rough around the edges but then again, so will your enemies base."
+30371,Bludgeon Heavy Mortar,An upgraded heavy weapon designed for the Rustbood. The addition of stonger internal mechanisms increases the explosive payload and offers increased accuracy.
+30372,Slugger Heavy Mortar,An upgraded heavy weapon designed for the Rustbood. Removing some internal mechanisms allows the weapon to launch projectiles over greater distances but with reduced accuracy. Spray and pray!
+30373,Vector Gatling Gun,Devastating concussive firepower paired to system capable advanced tracking and targeting.
+30375,Rad-Belch Thrower,"Embrace the chaos, spew forth radioactive devastation."
+30385,Triumph Missile - Common,Every volley heralds the downfall of those who stand against the Legion
+30386,Triumph Missile - Uncommon,Every volley heralds the downfall of those who stand against the Legion
+30387,Triumph Missile - Rare,Every volley heralds the downfall of those who stand against the Legion
+30388,Triumph Missile - Epic,Every volley heralds the downfall of those who stand against the Legion
+30389,Triumph Missile - Legendary,Every volley heralds the downfall of those who stand against the Legion
+30390,Arete Heavy Missile - Uncommon,Forged to a standard of excellence few weapons can rival.
+30391,Arete Heavy Missile - Rare,Forged to a standard of excellence few weapons can rival.
+30392,Arete Heavy Missile - Epic,Forged to a standard of excellence few weapons can rival.
+30393,Arete Heavy Missile - Legendary,Forged to a standard of excellence few weapons can rival.
+70000,Cloudbreaker MortarProjectiles leaves an aura debuffing enemy's explosive and penetrative reload as well as projectile speed by 20%,
+70020,Firelance CannonBlasts all enemies in a line with radioactive fragments.Unaffected by special bonuses,
+70032,Short Range EMP,
+70035,Chain LightningReduces enemy Penetrative and Corrosive damage by 10%,
+70036,Wrecking Ball CannonOnly damages walls,A weapon designed to destroy walls.
+70037,Trencher EMP,
+70039,EMP Phase 2,
+70041,EMP Phase 3,
+70043,A1M - AimHack UAV,
+70046,Overcharged Chain LightningReduces enemy Penetrative and Corrosive damage by 30%,
+70050,Low Grade Torpedo,
+70054,Horo - Right CM Shield,
+70055,Horo - Left CM Shield,
+70059,Migi Gedan No Kamae Torpedo,
+70060,Hidari Gedan No Kamae Torpedo,
+70061,Horo X1 - Right CM Shield,
+70062,Horo X1 - Left CM Shield,
+70063,Vengeful Torpedo Flurry Right,
+70064,Vengeful Torpedo Flurry Left,
+70065,Twin Cobra Scattergun MK-3,
+70066,Twin Cobra Scattergun MK-4,
+70067,Cannon Strike Drone MK-1,
+70068,Cannon Strike Drone MK-2,
+70069,Cannon Strike Drone MK-3,
+70070,Cannon Strike Drone MK-4,
+70071,Trencher Anti-Ship Cannon,
+70074,Left Fang Snowball,
+70075,Right Fang Snowball,
+70076,Frostbite Mortar Snowball,
+70077,Mellow Yellow Snowball,
+70078,Over the shoulder Snowball,
+70079,PBR Snowball,
+70080,Exterminator MissileDoes not damage Buildings and Walls,
+70088,Targeting System - Used for targeting only,
+70101,Acid DrillOnly affected by Building Damage Bonuses,
+70102,Chem Crasher3.4 sec windupOnly affected by Building Damage Bonuses,
+70116,Chilling Touch Mortar. Reduces Enemy Reload by 30%,
+70117,Octo OrdnanceExplosive weapons facing all 8 directions.,
+70128,X1Overcharged OrdnanceExplosive weapons facing all 8 directions,
+70136,Counter Sting Countermeasures,Lionfish Built-In Countermeasures
+70137,Counter Sting Countermeasures V2,Lionfish X1Counter Sting Countermeasures
+70145,Pluto Cannon Turret,
+70147,Hunter Torpedo,
+70149,McGoovered Missiles,
+70150,Freedom FalconConcussive UAV,
+70151,Dictator Torpedoes,
+70152,Omni Gatling Gun,
+70171,Ironhide Targeting System - Used for targeting only,
+70172,Iron Spike Cannon. Forward facing piercing weapon,
+70175,Iron Rail Cannon. Upraged forward facing piercing weapon,
+70213,Caltrop Smart Mines,
+70214,Caltrop Smart Mines v2.0,
+70215,Caltrop Smart Mines v3.0,
+70217,Trauma MortarDebuffs enemy damageDamage: -10%Max Stack: 5 (-50%)Duration: 10 sec,
+70234,"Sunfire LauncherLeaves a fire field that deals 550,000 damage / 0.2 seconds",
+70235,Trauma Mortar V2.0Debuffs enemy damageDamage: -15%Max Stack: 5 (-75%)Projectile Speed: -25%Ballistic and Explosive reload: -25%Duration: 10 sec,Contusion Mortar
+70236,"Powder KegCorrosive pellets thatcause enemy ships todetonate upon death, dealingmassive splash damageDamage: 750000Damage Type: CorrosiveSplash: 40Max Stack: 1Not affected by specials",
+70253,Horizon Railgun,
+70260,C137 Speed Zone DeployerDeploys a spread of speed-boosts,
+70261,Extinction MortarFires 4 Warheads,
+70271,Thrower Strike Drone MK-1,"A Forsaken module that spawns Thrower Strike Drones. These fully unreactive drones come with a built-in thrower and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70272,Thrower Strike Drone MK-2,"A Forsaken module that spawns Thrower Strike Drones. These fully unreactive drones come with a built-in thrower and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70273,Thrower Strike Drone MK-3,"A Forsaken module that spawns Thrower Strike Drones. These fully unreactive drones come with a built-in thrower and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70274,Thrower Strike Drone MK-4,"A Forsaken module that spawns Thrower Strike Drones. These fully unreactive drones come with a built-in thrower and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70283,Storm and StunStuns nearby enemies after a 2 second charge-up period,
+70301,Harlock's Reinforcement,
+70307,Rime CannonDebuffs enemy firing rateMax Stack: 1Projectile Speed: -25%Ballistic and Radioactive reload: -25%Duration: 3 sec,Placeholder
+70309,Mindkiller Missilestuns for 1 secondthen slows enemieswhile increasing spreadof enemy weapons,Placeholder Copy
+70311,NPC Red Drac Launcher,
+70312,Draconian Pulse Fire,
+70313,NPC Red Drac Cannon,
+70324,NPC CMDR Cannon,
+70333,NPC Red Drac Sniper,
+70334,NPC Pulse Fire RED,
+70338,ECM Pulse,
+70339,U1 Horizon Railgun,
+70340,Arctic Rime CannonDebuffs enemy firing rate with a chance to stunMax Stack: 1Projectile Speed: -25%Ballistic and Radioactive reload: -25%Duration: 3 secStun Chance: 33% per projectileStun Duration: 2 secStun Splash: 25,
+70366,X1 Mindkiller Missilestuns for 3 seconds thenslows enemiesIncreases enemy spreadand decreases enemy evade,
+70367,X1 Rear Facing Mindkiller Missilestuns for 3 seconds thenslows enemiesIncreases enemy spreadand decreases enemy evade,
+70368,Cold Blood Missile,
+70373,Falcons Stoop,Placeholder
+70377,"Razor WingsTri-arc weapon barrages enemies and leaves damaging fieldsSplash min: 100%Field Damage: 3,000,000Field Duration: 5 sec",Placeholder
+70383,"Razor WingsTri-arc weapon barrages enemies and leaves damaging fieldsSplash min: 100%Field Damage: 6,000,000Field Duration: 5 sec",
+70398,"Static Haze Fires an electric field that disrupts enemy circuitry, reducing weapon accuracy.Accuracy Debuff: 35%Field Duration: 3 sec",
+70400,"Static Haze Fires an electric field that disrupts enemy circuitry, reducing weapon accuracy.Accuracy Debuff: 70%Field Duration: 3 sec",
+70402,Cold Blood Missile - U1,
+70430,ARK Lightning Debuff UAVDebuffs Enemy Weapons-5% Explosive Dmg-5% Penetrative Dmg-5% Reload SpeedStacks 5 Times,
+70431,Overboil Exhaust,
+70465,Tactical Nuke,
+70466,Scatternuke Detonator,
+70497,Deathzone Depth ChargeDeploys concussive damage regions around attackers that deal 60M damage per second and increase base reload time by 4 seconds (modified by tactical field resistance).,
+70507,Testudo Anti-Rocket SystemPotent anti-rocket defense that activates when the ship is stationary,Potent anti-rocket defense that activates when the ship is stationary
+70509,Left Fin,
+70510,Right Fin,
+70511,Scorching Sand Mortar,
+70512,Proto Pineapple Shot,
+70513,Tail Swipe,
+70514,Thrash Cannon,
+70532,Knife in the Dark Gatling Gun,
+70544,Primal Railgun,Placeholder
+70606,Spatha Counter-Offense System,"Absorbing and releasing kinetic energy from projectiles intercepted by the Testudo, the Spatha unleashes a devastating counter-attack."
+70650,Scattergun Strike Drone MK-1,"A Forsaken module that spawns Scattergun Strike Drones. These fully unreactive drones come with a built-in scattergun and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70651,Scattergun Strike Drone MK-2,"A Forsaken module that spawns Scattergun Strike Drones. These fully unreactive drones come with a built-in scattergun and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70652,Scattergun Strike Drone MK-3,"A Forsaken module that spawns Scattergun Strike Drones. These fully unreactive drones come with a built-in scattergun and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70653,Scattergun Strike Drone MK-4,"A Forsaken module that spawns Scattergun Strike Drones. These fully unreactive drones come with a built-in scattergun and prioritize attacking enemy fleets before attacking enemy modules. Does not attack other drones. Unlike other modules, standard weapon, special, and armor slots located on the drone are equipped directly to the drone itself instead of the module. These drones do not need to be repaired."
+70654,Steadfast Screen Aurawhen stationary an aurais deployed thatprovides 25% bonusdefense to alldamage typesrequires 20 seconds to reloadaura duration: 5 seconds,
+70677,Disruption Charge,
+70678,Disruption Charge - X1,
+70698,Sanctifier MissileFires 1 WarheadOn Deployment Drops Concordat's Clasp:Debuffs Enemies for 5 Sec-10% Projectile Speed-20% Explosive Damage-20% Penetrative Damage-10% Reload,
+70700,Bestower MissileFires 3 Warheads,
+70702,NPC - Robo-Drac UAV,Placeholder.
+70703,NPC - T12.5 Garrison - Motar CMable,
+70704,NPC - T12.5 Garrison - Rocket,
+70705,NPC - T12.5 Garrison - Missile CMable,
+70751,Static Strike,
+70755,Helix LauncherSplash: 20,
+70767,"Achaean-Class Boarding PodImproved pod that drops a larger, slowing Corrosive Damage-over-Time auraSplash min: 100%Field Damage: 1,500,000Field Duration: 4 secEnemy Combat Speed: -20%",
+70768,"Ilium-Class Boarding PodEach pod drops a Corrosive Damage-over-Time auraSplash min: 100%Field Damage: 1,000,000Field Duration: 4 sec",
+70770,Enhanced Static Strike,
+70771,Suppressor UAVSingle drone thatdebuffs range ofenemy hullsReload: 75secRegion Time: 4secRange Debuff: 50%Aura size: 25,
+70800,MicroSonic Depth Charge:Fires a Depth Charge thatleaves behind a damaging aura on impact.Field Duration: 3 Sec,Placeholder.
+70814,Wildcat Shockwave,Shockwave placeholder
+70826,MicroSonic Depth Charge:Fires a Depth Charge thatleaves behind a damaging aura on impact.Field Duration: 4 Sec,
+70827,D4S9-Slack Depth Charge:Fires a Depth Charge thatleaves behind a slowing aura on impact.Field Duration: 4 Sec,
+70829,D10S3-Sloth Depth Charge - Capital UpgradeFires 3 Large Depth Charges that leaves behind a slowing aura on impact.Field Duration: 4 SecAura Slow: +15%Aura Size: +185%Weapon Jam Mod: Jams enemy weapons for  1 Sec,
+70912,Carronades,Five fixed-arc weapons bombard enemies.
+70937,NPC - T13.5 Siege Chaingun - auto,NPC - T13.5 Siege Chaingun - auto
+71000,Chaingun : Death's ApproachFires a volley of rounds with a chance to drop a aura on thetargeted enemey debuffing Ballistic and Radioactive Damage.Field Duration: 10 SecBallistic Damage: -30%Radioactive Damage: -30%,
+71001,Corrupted Hellmouth Thrower NPC,Placeholder.
+71002,Corrupted Co-axial Chaingun NPC,Placeholder.
+71003,Corrupted Ballista Cannon NPC,Placeholder.
+71004,Corrupted Decimator Railgun NPC,Placeholder.
+71006,Corrupted Wendigo Launcher NPC,Placeholder.
+71030,Corrupted Cryo Launcher NPC,Placeholder.
+71037,Pouncing StrikeFires a round that leaves a slowing aura on impact.Field Duration: 5 SecAura Slow: -60%,
+71038,Missile Launcher : IndulgenceFires a missile that leaves an anti-armor aura on impact.Field Duration: 3 SecPenetrative Armour: -2% Per Stack,
+71042,NPC - Trenchwaker Scattergun,Placeholder.
+71044,NPC - Ascension Missile Launcher,Placeholder.
+71048,NPC - Tidehunter Missile Launcher,Placeholder.
+71050,Depthbringer UAV,Placeholder.
+71085,Glarelock Cannon :Fires 3 cannon rounds that leaves an reload debuff aura on impact.Field Duration: 1 SecReload Debuff: 50%,
+71756,"Stellar IceBackward facing weapon that deploys ice regions, slowing all enemies caught by 40%.",
+71757,"Stellar FlameForward facing weapon that deploys fire regions, dealing moderate damage.",
+71764,Boss Heavy Railgun - slow aura,Boss Heavy Railgun - slow aura
+71781,Missile Launcher : IndulgenceFires a missile that leaves an anti-armor aura on impact.Field Duration: 4 SecPenetrative Armour: -2% Per Stack,
+71784,Flareborn Thrower :Increases splash as long as this weapon continues to fire.Windup: 2 SecDecay Time: 1 SecSplash: from 20 to 50,
+71786,Flareborn Thrower - Upgraded:Increases splash as long as this weapon continues to fire.Windup: 2 SecDecay Time: 2 SecSplash: from 20 to 50,
+71801,Corrupted Pineapple,Corrupted Pineapple
+71819,NPC - T13.5 Siege Chaingun - skill,Placeholder
+71828,Glarelock Cannon - Upgraded:Fires 3 cannon rounds that leaves an reload debuff aura on impact.Field Duration: 1 SecReload Debuff: 50%,
+71848,"Zynthium Overload:Releases a burst of stored zynthium energy, dealing damage to nearby enemies while also energizing the water, providing a buff for the Defiance while within it.Explosive Reload buff:  -25%Field Duration: 5 secExplosive Damage: +10%",
+71854,"Zynthium Overload II:Releases a burst of stored zynthium energy, dealing damage to nearby enemies while also energizing the water, providing a buff for the Defiance while within it.Explosive Reload buff:  -25%Field Duration: 5 secExplosive Damage: +20%",
+71855,"Zynthium Overload III:Releases a burst of stored zynthium energy, dealing damage to nearby enemies while also energizing the water, providing a buff for the Defiance while within it.Explosive Reload buff:  -25%Field Duration: 5 secExplosive Damage: +30%",
+71875,"Cicatrix ThrowerDeploys an aura whichslows attackers and dealsradioactive damage over timeDamage: 4,000,000/secSpeed Aura: -70%Aura Duration: 6 secondsNot affected by damage buffs",
+71876,"Jawbreaker Mortar:Fires a massive mortar round, dealing significant damage to enemies in an area.",
+71878,"Tidebinder Mortar:Hit your target with a crushing force, decreasing reload and decreasing combat speed. Reload:  -25%Combat Speed: -95%Turn Speed: -50%",
+71879,"Tidebinder Mortar:Hit your target with a crushing force, decreasing reload and decreasing combat speed. Reload:  -50%Combat Speed: -95%Turn Speed: -50%",
+71895,Fogcleaver Scatterguns:Front and Rear Facing Scatterguns,
+71897,Shiverlance MissilesCorrosive ArcsFires 2 warheads that deploys an armor reduction and damage debuff region.Corrosive Armor Debuff:-5%Stacks with Penetrative RegionCorrosive Damage Debuff:-20%Penetrative ArcsFires 2 warheads that deploys an armor reduction and damage debuff region.Corrosive Armor Debuff:-5%Stacks with Corrosive RegionPenetrative Damage Debuff: -20%,
+71903,Tropical Corrupted Modified Tempest Launcher,text for Tropical Corrupted Modified Tempest Launcher
+71905,Tropical Corrupted Modified Gargoyle,Text for Tropical Corrupted Modified Gargoyle
+71909,Tropical Corrupted Vulture Missile,Text for Tropical Corrupted Vulture Missile
+71911,Tropical Corrupted Halo Missile,Text for Tropical Corrupted Halo Missile
+71915,NPC - DN -  Assault T14 - UAV CMable - Turret,Text for NPC - DN -  Assault T14 - UAV CMable - Turret - Skill
+71948,Comets TailAnti-UAVdefense weapon,
+71949,"Cicatrix Thrower [U1]Deploys an aura whichstops attackers, dealsradioactive damage over timeand reduces enemyradioactive resistanceDamage: 5,500,000/secSpeed Aura: -70%Rad Resistance: -30%Aura Duration: 6 secondsNot affected by damage buffs",
+71950,E5 UpgradeFogcleaver Scatterguns :Front and Rear Facing Scatterguns,
+71952,E10 UpgradeFogcleaver Scatterguns :Front and Rear Facing Scatterguns,
+71954,E5 UpgradeShiverlance MissilesCorrosive ArcsFires 2 warheads that deploys an armor reduction and damage debuff region.Corrosive Armor Debuff:-5%Stacks with Penetrative RegionCorrosive Damage Debuff:-30%Penetrative ArcsFires 2 warheads that deploys an armor reduction and damage debuff region.Corrosive Armor Debuff:-5%Stacks with Corrosive RegionPenetrative Damage Debuff: -30%,
+71960,E10 UpgradeShiverlance MissilesCorrosive ArcsFires 1 warhead that deploys an armor reduction and damage debuff region.Corrosive Armor Debuff:-5%Stacks with Penetrative RegionCorrosive Damage Debuff:-30%Penetrative ArcsFires 1 warhead that deploys an armor reduction and damage debuff region.Corrosive Armor Debuff:-5%Stacks with Corrosive RegionPenetrative Damage Debuff: -30%,
+72003,Obstructor TorpedoAutomatically fires leaving a speed region on impact.Combat Speed Buff:+20%Turn Speed Buff:+20%Region Duration:10 Sec,
+72004,"Modified Obstructor TorpedoAutomatically fires from the rear, left, and right side of hullleaving a speed region on impact.Combat Speed Buff:+20%Turn Speed Buff:+20%Region Duration:10 Sec",
+72032,Obstructor Torpedo - Upgraded:Automatically fires 2 torpedos leaving a speed region on impact.Combat Speed Buff:+20%Turn Speed Buff:+20%Region Duration:13 Sec,
+72033,"Modified Obstructor Torpedo - Upgraded:Automatically fires from the rear, left, and right side of hullleaving a speed region on impact.Combat Speed Buff:+20%Turn Speed Buff:+20%Region Duration:13 Sec",
+72040,Obstructor TorpedoAutomatically fires 2 torpedos leaving a speed region on impact.Combat Speed Buff:+20%Turn Speed Buff:+20%Region Duration:10 Sec,
+72063,Megavolt Scattergun,
+72064,Gigavolt Scattergun,
+72084,"Pollution MortarDeploys a DOT AuraExplosive DOT Damage:40,000,000Turn Speed Deubff:-30%",Pollution Mortar
+72089,"Pollution Mortar lvl 2Deploys a DOT AuraExplosive DOT Damage:45,000,000Turn Speed Deubff:-30%",Pollution Mortar lvl 2
+72091,"Pollution Mortar lvl 3Deploys a DOT AuraExplosive DOT Damage:60,000,000Turn Speed Deubff:-30%",Pollution Mortar lvl 3
+72096,"Pollution MortarDeploys a DOT AuraExplosive DOT Damage:40,000,000Turn Speed Debuff:-30%",Pollution Mortar
+72097,"Pollution Mortar lvl 2Deploys a DOT AuraExplosive DOT Damage:45,000,000Turn Speed Debuff:-30%",Pollution Mortar lvl 2
+72098,"Pollution Mortar lvl 3Deploys a DOT AuraExplosive DOT Damage:60,000,000Turn Speed Debuff:-50%",Pollution Mortar lvl 3
+72102,"Power SlideFires 10 warheads that deploy a line of fire regions. These Buff allies while harming enemies.Power Slide Buff:+200% Combat SpeedPower Slide Debuff:300,000 Penetrative Damage / sec-20% Combat Speed -20% Turn Speed",
+72186,"Acceleration Projector Fires a barrage of missiles thatleave zones on impact.While moving through oneor more zones, Zephyr gains:+40% Combat Speed+20% Turn Speed",Fires a barrage of missiles thatleave zones on impact.Zephyr gains +40% combat speed whilemoving through one or more zones.
+72207,Abyssfall Heavy Cannon,Abyssfell conqueror weapon
+72212,Upheaval CannonDeploys an aura thatlowers the DPS ofdefensive weapons.  Duraction: 8 SecAura Size: 40Ballistic DMG: -25%Penetrative DMG: -15%Explosive DMG: -40%Concussive DMG: -15%Corrosive DMG: -15%Radioactive DMG: -15%,Upheaval Cannon
+72214,HookshotFires a grappling hook in the front arcUse it to boost towards enemies!On Hit:+100% Combat Speed+20% Evade-90% Turn Speed,Fires a grappling hook in the front arcUse it to boost towards enemies!
+72232,Shockwave - Interceptor test,Shockwave - Interceptor test
+72233,Interceptor Test - built in weapon,Interceptor Test - built in weapon
+72249,Whirl CannonDebuffs enemy firing rateMax Stack: 1Projectile Speed: -20%Ballistic and Radioactive reload: -25%Duration: 6 sec,
+72251,Whirl CannonDebuffs enemy firing rateMax Stack: 1Projectile Speed: -30%Ballistic and Radioactive reload: -25%Duration: 6 sec,
+72252,Whirl CannonDebuffs enemy firing rateMax Stack: 1Projectile Speed: -30%Ballistic and Radioactive reload: -45%Duration: 6 sec,
+1013983,Basilisk Hardpoint Mortar - U1,
+5001000,Mega Weapon Missile,Mega Weapon Missile
+5001001,Mega Scattergun,Mega Scattergun

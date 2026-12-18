@@ -1,0 +1,2719 @@
+Hull,Section,Stat,Value
+Light Cruiser X,Info,Tech,Draconian
+Light Cruiser X,Info,Class,Assault
+Light Cruiser X,Info,Tier,1
+Light Cruiser X,Info,Max Weight,"1,042t"
+Light Cruiser X,Info,Armor Points,"1,200"
+Light Cruiser X,Attack,Penetrative Reload,+20%
+Light Cruiser X,Defense,Ballistic Survival,360
+Light Cruiser X,Defense,Explosive Survival,360
+Light Cruiser X,Defense,Penetrative Survival,360
+Light Cruiser X,Defense,Evade Bonus,+20%
+Light Cruiser X,Movement,Combat Speed,16
+Light Cruiser X,Movement,Turn Speed,20
+Light Cruiser X,Movement,Map Speed,34mph
+Light Cruiser X,Misc,Repair Duration,04m 16s
+Light Cruiser X,Misc,Weapon Slots,4
+Light Cruiser X,Misc,Armor Slots,2
+Light Cruiser X,Misc,Special Slots,1
+Light Cruiser X,Misc,Cargo,"98,642t"
+Light Cruiser X,Misc,Repair Modifier,75%
+Missile Cruiser X (RS),Info,Tech,Draconian
+Missile Cruiser X (RS),Info,Class,Assault
+Missile Cruiser X (RS),Info,Tier,1
+Missile Cruiser X (RS),Info,Max Weight,"8,695t"
+Missile Cruiser X (RS),Info,Armor Points,"11,119"
+Missile Cruiser X (RS),Attack,Ship DPS,5
+Missile Cruiser X (RS),Attack,Structure DPS,3
+Missile Cruiser X (RS),Attack,Penetrative Reload,+150%
+Missile Cruiser X (RS),Attack,Flak Evade Bonus,+30%
+Missile Cruiser X (RS),Attack,Penetrative Damage,+35%
+Missile Cruiser X (RS),Attack,Retargetable,True
+Missile Cruiser X (RS),Defense,Ballistic Survival,630
+Missile Cruiser X (RS),Defense,Corrosive Survival,720
+Missile Cruiser X (RS),Defense,Explosive Survival,540
+Missile Cruiser X (RS),Defense,Penetrative Survival,1080
+Missile Cruiser X (RS),Defense,Radioactive Survival,540
+Missile Cruiser X (RS),Defense,Evade Bonus,+30%
+Missile Cruiser X (RS),Movement,Combat Speed,15
+Missile Cruiser X (RS),Movement,Turn Speed,15
+Missile Cruiser X (RS),Movement,Map Speed,30mph
+Missile Cruiser X (RS),Misc,Repair Duration,39m 32s
+Missile Cruiser X (RS),Misc,Weapon Slots,6
+Missile Cruiser X (RS),Misc,Armor Slots,4
+Missile Cruiser X (RS),Misc,Special Slots,3
+Missile Cruiser X (RS),Misc,Cargo,"3,902,616t"
+Caedes,Info,Tech,Legion
+Caedes,Info,Class,Assault
+Caedes,Info,Tier,99
+Caedes,Info,Max Weight,"45,729t"
+Caedes,Info,Armor Points,"185,000"
+Caedes,Info,Note,Flagship only.
+Caedes,Attack,Swarm Time Cap,1 sec
+Caedes,Attack,Chaining Range,80
+Caedes,Attack,Chain Count,2
+Caedes,Attack,Ship DPS,550
+Caedes,Attack,Structure DPS,550
+Caedes,Attack,UAV Damage,+200%
+Caedes,Movement,Combat Speed,20
+Caedes,Movement,Turn Speed,15
+Caedes,Movement,Map Speed,35mph
+Caedes,Misc,Repair Duration,10h 00s
+Caedes,Misc,Cargo,"7,998,945t"
+Caedes,Misc,Weapon Slots,22
+Caedes,Misc,Repair Modifier,400%
+Caedes,Misc,Armor Slots,2
+Caedes,Misc,Special Slots,6
+Caedes,Special,Stun Resistance,+100%
+Caedes,Special,Duplicate Aura Cap,1
+Caedes,Special: Caedes Assault Drone,Combat Speed,120
+Caedes,Special: Caedes Assault Drone,Turn Speed,90
+Caedes,Special: Caedes Assault Drone,Armor Points,100
+Caedes,Special: Caedes Assault Drone,Corrosive Defense,+100%
+Caedes,Special: Caedes Assault Drone,Penetrative Defense,+100%
+Caedes,Special: Caedes Assault Drone,Drone Health Cost,25
+Caedes,Special: Caedes Assault Drone,Max Active Drones,5
+Caedes,"Special (tooltip right column, block owner unclear)",Concussive Defense,+100%
+Caedes,"Special (tooltip right column, block owner unclear)",Explosive Defense,+100%
+Caedes,"Special (tooltip right column, block owner unclear)",Ballistic Defense,+100%
+Caedes,"Special (tooltip right column, block owner unclear)",Radioactive Defense,+100%
+Caedes,"Special (tooltip right column, block owner unclear)",Cold Snap Immune,Yes
+Caedes,Special: Caedes Skirmish Drone,Combat Speed,120
+Caedes,Special: Caedes Skirmish Drone,Turn Speed,90
+Caedes,Special: Caedes Skirmish Drone,Concussive Defense,+100%
+Caedes,Special: Caedes Skirmish Drone,Explosive Defense,+100%
+Caedes,Special: Caedes Skirmish Drone,Armor Points,100
+Caedes,Special: Caedes Skirmish Drone,Drone Health Cost,25
+Caedes,Special: Caedes Skirmish Drone,Max Active Drones,5
+Caedes,Special: Caedes Siege Drone,Combat Speed,120
+Caedes,Special: Caedes Siege Drone,Turn Speed,90
+Caedes,Special: Caedes Siege Drone,Ballistic Defense,+100%
+Caedes,Special: Caedes Siege Drone,Radioactive Defense,+100%
+Caedes,Special: Caedes Siege Drone,Armor Points,100
+Caedes,Special: Caedes Siege Drone,Drone Health Cost,25
+Caedes,Special: Caedes Siege Drone,Max Active Drones,5
+Caedes,Special: Caedes Garrison Drone,Combat Speed,120
+Caedes,Special: Caedes Garrison Drone,Turn Speed,90
+Caedes,Special: Caedes Garrison Drone,Explosive Defense,+100%
+Caedes,Special: Caedes Garrison Drone,Penetrative Defense,+100%
+Caedes,Special: Caedes Garrison Drone,Armor Points,100
+Caedes,Special: Caedes Garrison Drone,Drone Health Cost,25
+Caedes,Special: Caedes Garrison Drone,Max Active Drones,5
+Caedes,Special: Caedes Garrison Drone,Cold Snap Immune,Yes
+Light Cruiser,Info,Tech,Draconian
+Light Cruiser,Info,Class,Assault
+Light Cruiser,Info,Tier,1
+Light Cruiser,Info,Max Weight,"1,042t"
+Light Cruiser,Info,Armor Points,"1,283"
+Light Cruiser,Defense,Ballistic Survival,360
+Light Cruiser,Defense,Explosive Survival,360
+Light Cruiser,Defense,Penetrative Survival,360
+Light Cruiser,Defense,Evade Bonus,+20%
+Light Cruiser,Movement,Combat Speed,13
+Light Cruiser,Movement,Turn Speed,15
+Light Cruiser,Movement,Map Speed,25mph
+Light Cruiser,Misc,Repair Duration,04m 34s
+Light Cruiser,Misc,Weapon Slots,4
+Light Cruiser,Misc,Armor Slots,2
+Light Cruiser,Misc,Special Slots,1
+Light Cruiser,Misc,Cargo,"98,642t"
+Light Cruiser,Misc,Repair Modifier,75%
+Hammerhead Hull B,Info,Tech,Forsaken
+Hammerhead Hull B,Info,Class,Assault
+Hammerhead Hull B,Info,Tier,1
+Hammerhead Hull B,Info,Max Weight,"7,538t"
+Hammerhead Hull B,Info,Armor Points,"11,250"
+Hammerhead Hull B,Defense,Evade Bonus,-20%
+Hammerhead Hull B,Movement,Combat Speed,11
+Hammerhead Hull B,Movement,Turn Speed,15
+Hammerhead Hull B,Movement,Map Speed,25mph
+Hammerhead Hull B,Misc,Repair Duration,40m 00s
+Hammerhead Hull B,Misc,Weapon Slots,6
+Hammerhead Hull B,Misc,Armor Slots,3
+Hammerhead Hull B,Misc,Special Slots,2
+Hammerhead Hull B,Misc,Cargo,"1,000,000t"
+Hammerhead Hull B,Misc,Repair Modifier,75%
+Sea Scorpion A,Info,Tech,Forsaken
+Sea Scorpion A,Info,Class,Assault
+Sea Scorpion A,Info,Tier,1.25
+Sea Scorpion A,Info,Max Weight,"4,500t"
+Sea Scorpion A,Info,Armor Points,"3,750"
+Sea Scorpion A,Defense,Evade Bonus,-20%
+Sea Scorpion A,Movement,Combat Speed,12
+Sea Scorpion A,Movement,Turn Speed,17
+Sea Scorpion A,Movement,Map Speed,27mph
+Sea Scorpion A,Misc,Repair Duration,13m 20s
+Sea Scorpion A,Misc,Weapon Slots,7
+Sea Scorpion A,Misc,Armor Slots,1
+Sea Scorpion A,Misc,Special Slots,3
+Sea Scorpion A,Misc,Cargo,"400,000t"
+Triton,Info,Tech,Forsaken
+Triton,Info,Class,Assault
+Triton,Info,Tier,2.5
+Triton,Info,Max Weight,"14,905t"
+Triton,Info,Armor Points,"19,000"
+Triton,Attack,Building Damage,+75%
+Triton,Attack,Wall Damage,+75%
+Triton,Attack,Anti-Mortar Range,+70%
+Triton,Defense,Penetrative Survival,900
+Triton,Defense,Evade Bonus,-25%
+Triton,Movement,Combat Speed,9
+Triton,Movement,Turn Speed,10
+Triton,Movement,Map Speed,20mph
+Triton,Misc,Repair Duration,1h 18m 00s
+Triton,Misc,Weapon Slots,10
+Triton,Misc,Armor Slots,5
+Triton,Misc,Special Slots,3
+Triton,Misc,Cargo,"1,272,018t"
+Nash's Lightning Carrier,Info,Description,Randomly launches Special UAVs in place of normal ones.
+Nash's Lightning Carrier,Info,Tech,Forsaken
+Nash's Lightning Carrier,Info,Class,Assault
+Nash's Lightning Carrier,Info,Tier,2.75
+Nash's Lightning Carrier,Info,Max Weight,"6,200t"
+Nash's Lightning Carrier,Info,Armor Points,"22,000"
+Nash's Lightning Carrier,Attack,Ballistic Range,+20%
+Nash's Lightning Carrier,Attack,Ballistic Reload,+60%
+Nash's Lightning Carrier,Attack,UAV Damage,+40%
+Nash's Lightning Carrier,Defense,Penetrative Survival,720
+Nash's Lightning Carrier,Defense,Evade Bonus,+20%
+Nash's Lightning Carrier,Movement,Combat Speed,14
+Nash's Lightning Carrier,Movement,Turn Speed,30
+Nash's Lightning Carrier,Movement,Map Speed,32mph
+Nash's Lightning Carrier,Misc,Repair Duration,19m 54s
+Nash's Lightning Carrier,Misc,Weapon Slots,7
+Nash's Lightning Carrier,Misc,Armor Slots,2
+Nash's Lightning Carrier,Misc,Special Slots,4
+Nash's Lightning Carrier,Misc,Cargo,"1,721,425t"
+Nash's Lightning Carrier,Special: Random Launch Override,Weapon Type,UAV
+Nash's Lightning Carrier,Special: Random Launch Override,Special Kamikaze UAV,Detonates after swarm duration.
+Nash's Lightning Carrier,Special: Random Launch Override,Special Marathon UAV,Extra long swarm duration.
+Nash's Lightning Carrier,Special: Random Launch Override,Special Pinch UAV,Causes a short stun.
+Reaper,Info,Tech,Draconian
+Reaper,Info,Class,Assault
+Reaper,Info,Tier,2.75
+Reaper,Info,Max Weight,"6,865t"
+Reaper,Info,Armor Points,"16,000"
+Reaper,Attack,Accuracy,+10%
+Reaper,Attack,Radioactive Range,-25%
+Reaper,Attack,Explosive Damage,-99%
+Reaper,Attack,Building Damage,+25%
+Reaper,Attack,Wall Damage,+25%
+Reaper,Defense,Ballistic Survival,360
+Reaper,Defense,Explosive Survival,360
+Reaper,Defense,Penetrative Survival,360
+Reaper,Defense,Evade Bonus,-20%
+Reaper,Defense,Submerged Defense,75%
+Reaper,Movement,Combat Speed,13
+Reaper,Movement,Turn Speed,18
+Reaper,Movement,Map Speed,22mph
+Reaper,Stealth,Cloak Time,30 sec
+Reaper,Stealth,Surface Time,14 sec
+Reaper,Stealth,Cloak Efficiency,0%
+Reaper,Misc,Repair Duration,59m 38s
+Reaper,Misc,Weapon Slots,7
+Reaper,Misc,Armor Slots,4
+Reaper,Misc,Special Slots,3
+Reaper,Misc,Cargo,"665,208t"
+Atlas Carrier,Info,Tech,Forsaken
+Atlas Carrier,Info,Class,Assault
+Atlas Carrier,Info,Tier,2.75
+Atlas Carrier,Info,Max Weight,"14,245t"
+Atlas Carrier,Info,Armor Points,"25,500"
+Atlas Carrier,Attack,UAV Damage,+30%
+Atlas Carrier,Defense,Penetrative Survival,900
+Atlas Carrier,Defense,Radioactive Survival,360
+Atlas Carrier,Defense,Evade Bonus,-10%
+Atlas Carrier,Movement,Combat Speed,11
+Atlas Carrier,Movement,Turn Speed,15
+Atlas Carrier,Movement,Map Speed,25mph
+Atlas Carrier,Misc,Repair Duration,1h 21m 16s
+Atlas Carrier,Misc,Weapon Slots,8
+Atlas Carrier,Misc,Armor Slots,4
+Atlas Carrier,Misc,Special Slots,3
+Atlas Carrier,Misc,Cargo,"1,324,652t"
+Warbird Carrier,Info,Description,Randomly launches Special UAVs in place of normal ones.
+Warbird Carrier,Info,Tech,Forsaken
+Warbird Carrier,Info,Class,Assault
+Warbird Carrier,Info,Tier,3
+Warbird Carrier,Info,Max Weight,"14,245t"
+Warbird Carrier,Info,Armor Points,"25,500"
+Warbird Carrier,Attack,UAV Damage,+50%
+Warbird Carrier,Defense,Explosive Survival,360
+Warbird Carrier,Defense,Penetrative Survival,900
+Warbird Carrier,Defense,Radioactive Survival,360
+Warbird Carrier,Defense,Evade Bonus,+20%
+Warbird Carrier,Defense,Remote Targeting Evade,Up to 62.5%
+Warbird Carrier,Movement,Combat Speed,12
+Warbird Carrier,Movement,Turn Speed,15
+Warbird Carrier,Movement,Map Speed,25mph
+Warbird Carrier,Misc,Repair Duration,1h 21m 16s
+Warbird Carrier,Misc,Weapon Slots,8
+Warbird Carrier,Misc,Armor Slots,4
+Warbird Carrier,Misc,Special Slots,4
+Warbird Carrier,Misc,Cargo,"3,254,652t"
+Warbird Carrier,Special: Random Launch Override,Weapon Type,UAV
+Warbird Carrier,Special: Random Launch Override,Special Kamikaze UAV,Detonates after swarm duration.
+Warbird Carrier,Special: Random Launch Override,Special Marathon UAV,Extra long swarm duration.
+Warbird Carrier,Special: Random Launch Override,Special Pinch UAV,Causes a short stun.
+Harlock's Atlas Carrier,Info,Description,Randomly launches Special UAVs in place of normal ones.
+Harlock's Atlas Carrier,Info,Tech,Forsaken
+Harlock's Atlas Carrier,Info,Class,Assault
+Harlock's Atlas Carrier,Info,Tier,3
+Harlock's Atlas Carrier,Info,Max Weight,"14,245t"
+Harlock's Atlas Carrier,Info,Armor Points,"38,000"
+Harlock's Atlas Carrier,Attack,UAV Damage,+60%
+Harlock's Atlas Carrier,Defense,Explosive Survival,540
+Harlock's Atlas Carrier,Defense,Penetrative Survival,900
+Harlock's Atlas Carrier,Defense,Radioactive Survival,720
+Harlock's Atlas Carrier,Defense,Evade Bonus,+10%
+Harlock's Atlas Carrier,Movement,Combat Speed,11
+Harlock's Atlas Carrier,Movement,Turn Speed,15
+Harlock's Atlas Carrier,Movement,Map Speed,25mph
+Harlock's Atlas Carrier,Misc,Repair Duration,1h 21m 16s
+Harlock's Atlas Carrier,Misc,Weapon Slots,8
+Harlock's Atlas Carrier,Misc,Armor Slots,4
+Harlock's Atlas Carrier,Misc,Special Slots,3
+Harlock's Atlas Carrier,Misc,Cargo,"3,254,652t"
+Harlock's Atlas Carrier,Special: Random Launch Override,Weapon Type,UAV
+Harlock's Atlas Carrier,Special: Random Launch Override,Special Kamikaze UAV,Detonates after swarm duration.
+Harlock's Atlas Carrier,Special: Random Launch Override,Special Marathon UAV,Extra long swarm duration.
+Harlock's Atlas Carrier,Special: Random Launch Override,Special Pinch UAV,Causes a short stun.
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Building Damage,+10%
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Evade Bonus,+28%
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Explosive Survival,540 (+33.75%)
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Penetrative Survival,900 (+56.25%)
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Radioactive Survival,720 (+45%)
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Map Speed,45mph
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Total Repair Time,1h 21m 16s
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Build cost (4 resources),"20,071,953 / 19,068,355 / 19,068,355 / 16,208,102"
+Harlock's Atlas Carrier,"Panel (owner account, includes research/refit bonuses)",Build time,5d 11h 53m 20s
+Savage Kodiak,Info,Description,Randomly launch micro-pinch warheads in place of missiles.
+Savage Kodiak,Info,Tech,Draconian
+Savage Kodiak,Info,Class,Assault
+Savage Kodiak,Info,Tier,3.5
+Savage Kodiak,Info,Max Weight,"10,000t"
+Savage Kodiak,Info,Armor Points,"52,000"
+Savage Kodiak,Info,Note,Flagship only.
+Savage Kodiak,Attack,Ship DPS,60
+Savage Kodiak,Attack,Structure DPS,25
+Savage Kodiak,Attack,Penetrative Reload,+100%
+Savage Kodiak,Attack,Flak Evade Bonus,+40%
+Savage Kodiak,Attack,Penetrative Damage,+35%
+Savage Kodiak,Attack,Retargetable,True
+Savage Kodiak,Attack,Building Damage,+100%
+Savage Kodiak,Attack,Wall Damage,+100%
+Savage Kodiak,Attack,Anti-Mortar Range,+50%
+Savage Kodiak,Attack,Anti-Mortar Accuracy,+20%
+Savage Kodiak,Defense,Ballistic Survival,720
+Savage Kodiak,Defense,Corrosive Survival,1080
+Savage Kodiak,Defense,Explosive Survival,720
+Savage Kodiak,Defense,Penetrative Survival,720
+Savage Kodiak,Defense,Radioactive Survival,540
+Savage Kodiak,Defense,Evade Bonus,+10%
+Savage Kodiak,Movement,Combat Speed,16
+Savage Kodiak,Movement,Turn Speed,13
+Savage Kodiak,Movement,Map Speed,27mph
+Savage Kodiak,Misc,Repair Duration,1h 46m 44s
+Savage Kodiak,Misc,Weapon Slots,10
+Savage Kodiak,Misc,Armor Slots,5
+Savage Kodiak,Misc,Special Slots,4
+Savage Kodiak,Misc,Cargo,"2,000,000t"
+Savage Kodiak,Special: Flagship Effect,Description,Affects all ships in fleet.
+Savage Kodiak,Special: Flagship Effect,Field of Effect,(blank)
+Savage Kodiak,Special: Flagship Effect,Type,Friendly
+Savage Kodiak,Special: Flagship Effect,Affects,Ships
+Savage Kodiak,Special: Flagship Effect,Penetrative Survival,900
+Savage Kodiak,Special: Flagship Effect,Penetrative Reload,+50%
+Savage Kodiak,Special: Random Launch Override,Weapon Type,Missile
+Savage Kodiak,Special: Random Launch Override,Micro-Pinch Warhead,Causes a very short stun.
+Savage Kodiak,"Panel (owner account, includes research/refit bonuses)",Evade Bonus,+28%
+Savage Kodiak,"Panel (owner account, includes research/refit bonuses)",Ballistic Survival,720 (+45%)
+Savage Kodiak,"Panel (owner account, includes research/refit bonuses)",Corrosive Survival,1080 (+67.5%)
+Savage Kodiak,"Panel (owner account, includes research/refit bonuses)",Explosive Survival,720 (+45%)
+Savage Kodiak,"Panel (owner account, includes research/refit bonuses)",Penetrative Survival,720 (+45%)
+Savage Kodiak,"Panel (owner account, includes research/refit bonuses)",Radioactive Survival,540 (+33.75%)
+Kodiak,Info,Tech,Draconian
+Kodiak,Info,Class,Assault
+Kodiak,Info,Tier,3.25
+Kodiak,Info,Max Weight,"9,000t"
+Kodiak,Info,Armor Points,"42,000"
+Kodiak,Attack,Penetrative Reload,+100%
+Kodiak,Attack,Flak Evade Bonus,+30%
+Kodiak,Attack,Penetrative Damage,+35%
+Kodiak,Attack,Retargetable,True
+Kodiak,Attack,Building Damage,+100%
+Kodiak,Attack,Wall Damage,+100%
+Kodiak,Attack,Anti-Mortar Range,+50%
+Kodiak,Attack,Anti-Mortar Accuracy,+20%
+Kodiak,Defense,Ballistic Survival,540
+Kodiak,Defense,Corrosive Survival,720
+Kodiak,Defense,Explosive Survival,720
+Kodiak,Defense,Penetrative Survival,720
+Kodiak,Defense,Radioactive Survival,360
+Kodiak,Defense,Evade Bonus,+10%
+Kodiak,Movement,Combat Speed,16
+Kodiak,Movement,Turn Speed,13
+Kodiak,Movement,Map Speed,27mph
+Kodiak,Misc,Repair Duration,1h 26m 44s
+Kodiak,Misc,Weapon Slots,10
+Kodiak,Misc,Armor Slots,5
+Kodiak,Misc,Special Slots,4
+Kodiak,Misc,Cargo,"2,250,000t"
+Valkyrie Carrier,Info,Source,tooltip (video 1) + shipyard panel
+Valkyrie Carrier,Info,Tech,Forsaken
+Valkyrie Carrier,Info,Class,Assault
+Valkyrie Carrier,Info,Tier,3.75
+Valkyrie Carrier,Info,Max Weight,"9,685t"
+Valkyrie Carrier,Info,Armor Points,"42,000"
+Valkyrie Carrier,Info,Weapon Type,UAV
+Valkyrie Carrier,Attack,UAV Damage,+60%
+Valkyrie Carrier,Defense,Evade Bonus,+10%
+Valkyrie Carrier,Movement,Map Speed,35mph
+Valkyrie Carrier,Misc,Weapon Slots,8
+Valkyrie Carrier,Misc,Armor Slots,3
+Valkyrie Carrier,Misc,Special Slots,4
+Valkyrie Carrier,"Panel (owner account, includes research/refit bonuses)",Building Damage,+10%
+Valkyrie Carrier,"Panel (owner account, includes research/refit bonuses)",Evade Bonus,+28%
+Valkyrie Carrier,"Panel (owner account, includes research/refit bonuses)",Map Speed,63mph
+Valkyrie Carrier,Defense,Ballistic Survival,540 (+33.75%)
+Valkyrie Carrier,Defense,Explosive Survival,540 (+33.75%)
+Valkyrie Carrier,Defense,Penetrative Survival,900 (+56.25%)
+Valkyrie Carrier,Defense,Radioactive Survival,720 (+45%)
+Valkyrie Carrier,Movement,Combat Speed,16
+Valkyrie Carrier,Movement,Turn Speed,20
+Valkyrie Carrier,Detection,Sonar Range,40
+Valkyrie Carrier,Detection,Thermal Imaging Range,78
+Valkyrie Carrier,Misc,Cargo,"3,254,652t"
+Valkyrie Carrier,Misc,Repair Duration,1h 21m 16s
+Valkyrie Carrier,Special: Random Launch Override,Special Pinch UAV,Causes a short stun.
+Valkyrie Carrier,Special: Random Launch Override,Special Cavitator UAV,Forces submarines to surface.
+Valkyrie Carrier,Panel,Build cost,"20,071,953 / 19,068,355 / 19,068,355 / 16,208,102"
+Interceptor V2-C,Info,Source,tooltip (video 1) + shipyard panel
+Interceptor V2-C,Info,Tech,Draconian
+Interceptor V2-C,Info,Tier,3.75
+Interceptor V2-C,Misc,Weapon Slots,8
+Interceptor V2-C,Misc,Armor Slots,4
+Interceptor V2-C,Misc,Special Slots,4
+Interceptor V2-C,Defense,Evade Bonus,+20%
+Interceptor V2-C,Movement,Map Speed,30mph
+Interceptor V2-C,Info,Class,Assault
+Interceptor V2-C,Info,Description,Unreactive: debuff times have shorter durations. (Hull)
+Interceptor V2-C,Info,Max Weight,"6,548t"
+Interceptor V2-C,Info,Armor Points,"35,000"
+Interceptor V2-C,Attack,Radioactive Reload,+80%
+Interceptor V2-C,Attack,Concussive Damage,+30%
+Interceptor V2-C,Attack,Radioactive Damage,+30%
+Interceptor V2-C,Attack,Building Damage,+10%
+Interceptor V2-C,Defense,Evade Bonus,+36% (with bonuses)
+Interceptor V2-C,Defense,Ballistic Survival,360 (+22.5%)
+Interceptor V2-C,Defense,Concussive Survival,360 (+22.5%)
+Interceptor V2-C,Defense,Explosive Survival,360 (+22.5%)
+Interceptor V2-C,Defense,Penetrative Survival,360 (+22.5%)
+Interceptor V2-C,Defense,Radioactive Survival,720 (+45%)
+Interceptor V2-C,Defense,Unreactive,6s
+Interceptor V2-C,Movement,Combat Speed,15
+Interceptor V2-C,Movement,Turn Speed,20
+Interceptor V2-C,Movement,Map Speed,54mph (with bonuses)
+Interceptor V2-C,Detection,Sonar Range,32
+Interceptor V2-C,Detection,Thermal Imaging Range,68
+Interceptor V2-C,Misc,Cargo,"1,135,258t"
+Interceptor V2-C,Misc,Repair Duration,1h 06m 03s
+Interceptor V2-C,Panel,Build cost,"17,507,813 / 14,806,250 / 14,806,250 / 39,015,625"
+Interceptor V2-C,Panel,Build time,5d 13h 13m 20s
+Harlock's Aegis,Info,Source,tooltip (video 1) + shipyard panel
+Harlock's Aegis,Info,Tech,Forsaken
+Harlock's Aegis,Info,Tier,4.25
+Harlock's Aegis,Defense,Evade Bonus,+15%
+Harlock's Aegis,Movement,Map Speed,35mph
+Harlock's Aegis,Misc,Weapon Slots,6
+Harlock's Aegis,Misc,Armor Slots,4
+Harlock's Aegis,Misc,Special Slots,4
+Harlock's Aegis,Info,Class,Assault
+Harlock's Aegis,Info,Max Weight,"9,100t"
+Harlock's Aegis,Info,Armor Points,"65,000"
+Harlock's Aegis,Info,Note,Flagship only.
+Harlock's Aegis,Attack,Penetrative Reload,+80%
+Harlock's Aegis,Attack,Anti-Missile Range,+40%
+Harlock's Aegis,Attack,Anti-Mortar Range,+60%
+Harlock's Aegis,Attack,Anti-Missile Accuracy,+25%
+Harlock's Aegis,Attack,Anti-Mortar Accuracy,+25%
+Harlock's Aegis,Attack,Building Damage,+10%
+Harlock's Aegis,Defense,Evade Bonus,+32% (with bonuses)
+Harlock's Aegis,Defense,Slow Resistance,+50%
+Harlock's Aegis,Defense,Stun Resistance,+50%
+Harlock's Aegis,Defense,Ballistic Survival,540 (+27%)
+Harlock's Aegis,Defense,Explosive Survival,810 (+40.5%)
+Harlock's Aegis,Defense,Penetrative Survival,810 (+40.5%)
+Harlock's Aegis,Defense,Radioactive Survival,900 (+45%)
+Harlock's Aegis,Defense,Unreactive,0.01s
+Harlock's Aegis,Defense,Field Resistance,+50%
+Harlock's Aegis,Movement,Combat Speed,16
+Harlock's Aegis,Movement,Turn Speed,13
+Harlock's Aegis,Detection,Sonar Range,50
+Harlock's Aegis,Detection,Thermal Imaging Range,80
+Harlock's Aegis,Misc,Cargo,"5,533,455t"
+Harlock's Aegis,Misc,Repair Duration,2h 11m 10s
+Harlock's Aegis,Special: Fire-field extinguisher,Description,Extinguishes enemy fire fields
+Harlock's Aegis,Special: Fire-field extinguisher,Type,Hostile
+Harlock's Aegis,Special: Fire-field extinguisher,Affects,Ships
+Harlock's Aegis,Special: Fire-field extinguisher,Range,40
+Harlock's Aegis,Special: Aura,Type,Friendly
+Harlock's Aegis,Special: Aura,Affects,Ships
+Harlock's Aegis,Special: Aura,Range,40
+Harlock's Aegis,Special: Aura,Ballistic Survival,810
+Harlock's Aegis,Special: Aura,Penetrative Survival,810
+Harlock's Aegis,Special: Aura,Explosive Survival,810
+Harlock's Aegis,Special: Aura,Concussive Survival,810
+Harlock's Aegis,Special: Aura,Radioactive Survival,810
+Harlock's Aegis,Special: Aura,Penetrative Reload,+28%
+Harlock's Aegis,Panel,Build cost,"49,626,514 / 37,476,875 / 46,375,679 / 51,569,278"
+Grimshine's Wrath,Info,Source,shipyard panel (account bonuses in evade/map speed)
+Grimshine's Wrath,Info,Class,Assault
+Grimshine's Wrath,Info,Description,Randomly launches Incendiary Missiles in place of normal ones. (Hull)
+Grimshine's Wrath,Info,Max Weight,"12,996t"
+Grimshine's Wrath,Info,Armor Points,"70,000"
+Grimshine's Wrath,Info,Retargetable,True
+Grimshine's Wrath,Info,Note,Flagship only.
+Grimshine's Wrath,Info,Weapon Type,Missile
+Grimshine's Wrath,Attack,Penetrative Reload,+100%
+Grimshine's Wrath,Attack,Flak Evade Bonus,+30%
+Grimshine's Wrath,Info,Tier,4.25
+Grimshine's Wrath,Info,Tech,Reaver
+Grimshine's Wrath,Attack,Building Damage,+100%
+Grimshine's Wrath,Attack,Wall Damage,+100%
+Grimshine's Wrath,Defense,Evade Bonus,+25%
+Grimshine's Wrath,Movement,Map Speed,25mph
+Grimshine's Wrath,Misc,Weapon Slots,9
+Grimshine's Wrath,Misc,Armor Slots,6
+Grimshine's Wrath,Misc,Special Slots,4
+Grimshine's Wrath,"Panel (owner account, includes research/refit bonuses)",Building Damage,+120%
+Grimshine's Wrath,"Panel (owner account, includes research/refit bonuses)",Evade Bonus,+40%
+Grimshine's Wrath,"Panel (owner account, includes research/refit bonuses)",Map Speed,45mph
+Grimshine's Wrath,Defense,Ballistic Survival,720 (+36%)
+Grimshine's Wrath,Defense,Explosive Survival,900 (+45%)
+Grimshine's Wrath,Defense,Penetrative Survival,900 (+45%)
+Grimshine's Wrath,Defense,Radioactive Survival,900 (+45%)
+Grimshine's Wrath,Movement,Combat Speed,13
+Grimshine's Wrath,Movement,Turn Speed,12
+Grimshine's Wrath,Misc,Cargo,"4,407,210t"
+Grimshine's Wrath,Misc,Repair Duration,1h 31m 22s
+Grimshine's Wrath,Special: Flagship Effect,Description,Affects all ships in fleet.
+Grimshine's Wrath,Special: Flagship Effect,Type,Friendly
+Grimshine's Wrath,Special: Flagship Effect,Affects,Ships
+Grimshine's Wrath,Special: Flagship Effect,Penetrative Reload,+50%
+Grimshine's Wrath,Special: Berserk 1 (Overload),Description,Taking damage triggers Overload.
+Grimshine's Wrath,Special: Berserk 1 (Overload),Trigger,"4,500 armor points"
+Grimshine's Wrath,Special: Berserk 1 (Overload),Tech,Reaver
+Grimshine's Wrath,Special: Berserk 1 (Overload),Damage Type,Explosive
+Grimshine's Wrath,Special: Berserk 1 (Overload),Splash,60
+Grimshine's Wrath,Special: Berserk 1 (Overload),Splash Minimum,60%
+Grimshine's Wrath,Special: Berserk 1 (Overload),Wall Evasion,100%
+Grimshine's Wrath,Special: Berserk 1 (Overload),Damage,670
+Grimshine's Wrath,Special: Berserk 1 (Overload),Radioactive Damage,234
+Grimshine's Wrath,Special: Berserk 1 (Overload),Stun Time,4 sec
+Grimshine's Wrath,Special: Berserk 1 (Overload),Stun vs Buildings,4 sec
+Grimshine's Wrath,Special: Berserk 1 (Overload),Wall Damage,"3,350"
+Grimshine's Wrath,Special: Berserk 1 (Overload),Building Damage,"2,010"
+Grimshine's Wrath,Special: Berserk 1 (Overload),Duration,8 sec
+Grimshine's Wrath,Special: Berserk 1 (Overload),Duplicate Aura Cap,999
+Grimshine's Wrath,Special: Berserk 1 (Overload),Range,22
+Grimshine's Wrath,Special: Berserk 1 (Overload),Radioactive Field,-100 / sec
+Grimshine's Wrath,Special: Berserk 1 (Overload),Resonance Trigger,Yes
+Grimshine's Wrath,Special: Berserk 2 (Overload),Description,Taking damage triggers Overload.
+Grimshine's Wrath,Special: Berserk 2 (Overload),Trigger,"1,500 armor points"
+Grimshine's Wrath,Special: Berserk 2 (Overload),Berserk Duration,9 sec
+Grimshine's Wrath,Special: Berserk 2 (Overload),Type,Friendly
+Grimshine's Wrath,Special: Berserk 2 (Overload),Affects,Ships
+Grimshine's Wrath,Special: Berserk 2 (Overload),Combat Speed,+30%
+Grimshine's Wrath,Special: Berserk 2 (Overload),Turn Speed,+20%
+Grimshine's Wrath,Special: Berserk 2 (Overload),Weapon Salvo,+300%
+Grimshine's Wrath,Special: Berserk 2 (Overload),Reset Reload,Yes
+Grimshine's Wrath,Special: Random Launch Override,Incendiary Missile,Randomly launches Incendiary Missiles in place of normal ones.
+Grimshine's Wrath,Panel,Build cost,"23,079,530 / 19,617,601 / (cut) / (cut)"
+Grimshine's Wrath,Gap,MISSING,bottom-row costs (no Detection section on this hull)
+Zoe's Rhino,Info,Source,tooltip (video 1) + shipyard panel
+Zoe's Rhino,Info,Tech,Forsaken
+Zoe's Rhino,Info,Tier,4.25
+Zoe's Rhino,Defense,Evade Bonus,+15%
+Zoe's Rhino,Movement,Map Speed,35mph
+Zoe's Rhino,Misc,Weapon Slots,15
+Zoe's Rhino,Misc,Armor Slots,5
+Zoe's Rhino,Misc,Special Slots,5
+Zoe's Rhino,Info,Class,Assault
+Zoe's Rhino,Info,Max Weight,"10,309t"
+Zoe's Rhino,Info,Armor Points,"65,000"
+Zoe's Rhino,Attack,Penetrative Reload,+140%
+Zoe's Rhino,Attack,Remote Targeting Range,+50%
+Zoe's Rhino,Attack,Remote Targeting Type,Missile
+Zoe's Rhino,Attack,Remote Targeting Falloff,-40%
+Zoe's Rhino,Attack,Penetrative Damage,+35%
+Zoe's Rhino,Attack,Building Damage,+10%
+Zoe's Rhino,Attack,Ship DPS,70
+Zoe's Rhino,Attack,Structure DPS,35
+Zoe's Rhino,Defense,Evade Bonus,+32% (with bonuses)
+Zoe's Rhino,Defense,Ballistic Survival,630 (+31.5%)
+Zoe's Rhino,Defense,Corrosive Survival,1170 (+58.5%)
+Zoe's Rhino,Defense,Explosive Survival,900 (+45%)
+Zoe's Rhino,Defense,Penetrative Survival,900 (+45%)
+Zoe's Rhino,Defense,Radioactive Survival,1080 (+54%)
+Zoe's Rhino,Defense,Unreactive,0.01s
+Zoe's Rhino,Defense,Turret Defense,540 (+27%)
+Zoe's Rhino,Movement,Combat Speed,16
+Zoe's Rhino,Movement,Turn Speed,13
+Zoe's Rhino,Movement,Map Speed,63mph (with bonuses)
+Zoe's Rhino,Detection,Sonar Range,78
+Zoe's Rhino,Detection,Thermal Imaging Range,50
+Zoe's Rhino,Misc,Cargo,"4,319,440t"
+Zoe's Rhino,Misc,Repair Duration,1h 51m 53s
+Zoe's Rhino,Special: Built in Concussive Cannon,Weapon Type,Cannon
+Zoe's Rhino,Special: Built in Concussive Cannon,Damage Type,Concussive
+Zoe's Rhino,Special: Built in Concussive Cannon,Damage,200
+Zoe's Rhino,Special: Built in Concussive Cannon,Wall Damage,450
+Zoe's Rhino,Special: Built in Concussive Cannon,Building Damage,450
+Zoe's Rhino,Special: Built in Concussive Cannon,Salvo,1
+Zoe's Rhino,Special: Built in Concussive Cannon,Reload Time,0.5
+Zoe's Rhino,Special: Built in Concussive Cannon,Projectile Speed,550
+Zoe's Rhino,Special: Built in Concussive Cannon,Weight,284t
+Zoe's Rhino,Special: Built in Concussive Cannon,Splash,12
+Zoe's Rhino,Special: Built in Concussive Cannon,Range,45
+Zoe's Rhino,Special: Built in Concussive Cannon,Accuracy,80
+Zoe's Rhino,Panel,Build cost,"33,437,615 / 2,981,001 / 26,611,233 / 46,862,143"
+Zoe's Rhino,Panel,Build time,4d 12h 00s
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Source,shipyard panel (account bonuses in evade/map speed); EXPERT box ticked (costs/time are expert values)
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Tech,Draconian
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Tier,4.25
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Movement,Map Speed,40mph
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Misc,Weapon Slots,12
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Misc,Armor Slots,5
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Misc,Special Slots,5
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Special,Stun Resistance,+50%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Note,tooltip lists no Evade Bonus (panel +20% is account bonus)
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Class,Assault
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Max Weight,"8,800t"
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Info,Armor Points,"60,000"
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Attack,Scatter Gun Reload,+50%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Attack,Building Damage,+10%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),"Panel (owner account, includes research/refit bonuses)",Evade Bonus,+20%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Slow Resistance,+50%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Stun Resistance,+50%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Ballistic Survival,900 (+45%)
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Explosive Survival,900 (+45%)
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Penetrative Survival,900 (+45%)
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Radioactive Survival,900 (+45%)
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Unreactive,0.02s
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Defense,Field Resistance,+10%
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Movement,Combat Speed,18
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Movement,Turn Speed,6
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),"Panel (owner account, includes research/refit bonuses)",Map Speed,72mph
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Misc,Cargo,"2,450,200t"
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Misc,Repair Duration,1h 27m 20s
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Panel,Build cost (expert),"157,600,000 / 162,400,000 / 148,000,000 / 172,000,000"
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Panel,Build time (expert),1d 9h 20m 00s
+Heavy Cruiser (skull-icon variant shown with EXPERT ticked),Gap,NOTE,no Detection section on this hull
+Mastodon,Info,Description,Extended missile range to hit targets of friendly surface ships. Less damage at max range.
+Mastodon,Info,Tech,Draconian
+Mastodon,Info,Class,Assault
+Mastodon,Info,Tier,3
+Mastodon,Info,Max Weight,"12,300t"
+Mastodon,Info,Armor Points,"34,000"
+Mastodon,Attack,Penetrative Reload,+120%
+Mastodon,Attack,Flak Evade Bonus,+30%
+Mastodon,Attack,Remote Targeting Range,+75%
+Mastodon,Attack,Remote Targeting Type,Missile
+Mastodon,Attack,Remote Targeting Falloff,-60%
+Mastodon,Defense,Ballistic Survival,360
+Mastodon,Defense,Explosive Survival,360
+Mastodon,Defense,Penetrative Survival,720
+Mastodon,Defense,Radioactive Survival,360
+Mastodon,Defense,Evade Bonus,-10%
+Mastodon,Movement,Combat Speed,11
+Mastodon,Movement,Turn Speed,13
+Mastodon,Movement,Map Speed,27mph
+Mastodon,Misc,Repair Duration,47m 22s
+Mastodon,Misc,Weapon Slots,10
+Mastodon,Misc,Armor Slots,5
+Mastodon,Misc,Special Slots,4
+Mastodon,Misc,Cargo,"1,500,000t"
+Grimshine's Berserker,Info,Tech,Reaver
+Grimshine's Berserker,Info,Class,Assault
+Grimshine's Berserker,Info,Tier,3.25
+Grimshine's Berserker,Info,Max Weight,"10,151t"
+Grimshine's Berserker,Info,Armor Points,"48,000"
+Grimshine's Berserker,Info,Note,Flagship only.
+Grimshine's Berserker,Attack,Building Damage,+100%
+Grimshine's Berserker,Attack,Wall Damage,+100%
+Grimshine's Berserker,Defense,Ballistic Survival,720
+Grimshine's Berserker,Defense,Explosive Survival,540
+Grimshine's Berserker,Defense,Penetrative Survival,900
+Grimshine's Berserker,Defense,Radioactive Survival,540
+Grimshine's Berserker,Defense,Evade Bonus,-10%
+Grimshine's Berserker,Movement,Combat Speed,11
+Grimshine's Berserker,Movement,Turn Speed,14
+Grimshine's Berserker,Movement,Map Speed,20mph
+Grimshine's Berserker,Misc,Repair Duration,1h 23m 49s
+Grimshine's Berserker,Misc,Weapon Slots,9
+Grimshine's Berserker,Misc,Armor Slots,6
+Grimshine's Berserker,Misc,Special Slots,4
+Grimshine's Berserker,Misc,Cargo,"4,813,420t"
+Grimshine's Berserker,Special: Berserk (Overload),Description,Taking damage triggers Overload.
+Grimshine's Berserker,Special: Berserk (Overload),Trigger,"6,600 armor points"
+Grimshine's Berserker,Special: Berserk (Overload),Berserk Duration,9 sec
+Grimshine's Berserker,Special: Berserk (Overload),Type,Friendly
+Grimshine's Berserker,Special: Berserk (Overload),Affects,Ships
+Grimshine's Berserker,Special: Berserk (Overload),Combat Speed,+30%
+Grimshine's Berserker,Special: Berserk (Overload),Ballistic Survival,9000
+Grimshine's Berserker,Special: Berserk (Overload),Penetrative Survival,9000
+Grimshine's Berserker,Special: Berserk (Overload),Explosive Survival,9000
+Grimshine's Berserker,Special: Berserk (Overload),Concussive Survival,9000
+Grimshine's Berserker,Special: Berserk (Overload),Radioactive Survival,9000
+Grimshine's Berserker,Special: Berserk (Overload),Turn Speed,+20%
+Grimshine's Berserker,Special: Berserk (Overload),Weapon Salvo,+300%
+Grimshine's Berserker,Special: Berserk (Overload),Reset Reload,Yes
+Gutspill's Skyfire Carrier,Info,Tech,Reaver
+Gutspill's Skyfire Carrier,Info,Class,Assault
+Gutspill's Skyfire Carrier,Info,Tier,6
+Gutspill's Skyfire Carrier,Info,Max Weight,"9,150t"
+Gutspill's Skyfire Carrier,Info,Armor,"115,000"
+Gutspill's Skyfire Carrier,Info,Flagship,Flagship only
+Gutspill's Skyfire Carrier,Attack,Swarm Time Cap,1 sec
+Gutspill's Skyfire Carrier,Attack,Chaining Range,70
+Gutspill's Skyfire Carrier,Attack,Chain Count,2
+Gutspill's Skyfire Carrier,Attack,Ship DPS,650
+Gutspill's Skyfire Carrier,Attack,Building Damage,+110%
+Gutspill's Skyfire Carrier,Attack,Anti-Missile Accuracy,+35%
+Gutspill's Skyfire Carrier,Attack,UAV Damage,+200%
+Gutspill's Skyfire Carrier,Defense,Corrosive Survival,1260
+Gutspill's Skyfire Carrier,Defense,Penetrative Survival,1260
+Gutspill's Skyfire Carrier,Defense,Tactical Field Resistance,+80%
+Gutspill's Skyfire Carrier,Movement,Combat Speed,25
+Gutspill's Skyfire Carrier,Movement,Turn Speed,25
+Gutspill's Skyfire Carrier,Movement,Map Speed,35mph
+Gutspill's Skyfire Carrier,Misc,Repair Time,3h 00s
+Gutspill's Skyfire Carrier,Misc,Slots W/A/S,8/4/6
+Gutspill's Skyfire Carrier,Misc,Cargo,"5,231,550t"
+Gutspill's Skyfire Carrier,Special: Berserk,Description,"Taking damage triggers Overload. Bonus effect applied to each Skyfire Carrier, Gutspill's Skyfire Carrier in fleet. Affects all ships in fleet."
+Gutspill's Skyfire Carrier,Special: Berserk,Trigger,"4,000 armor points"
+Gutspill's Skyfire Carrier,Special: Berserk,Duration,10 sec
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Tech,Reaver
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Splash,115
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Splash Minimum,100%
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Wall Evasion,100%
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Mountain Evasion,100%
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Range,200
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Stun Time,5 sec
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Stun vs Buildings,5 sec
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Projectile Speed,+100%
+Gutspill's Skyfire Carrier,Special: Berserk (Overload),Reset Reload,Yes
+Gutspill's Skyfire Carrier,Special: Berserk (Overload 2),Duplicate Aura Cap,5
+Gutspill's Skyfire Carrier,Special: Berserk (Overload 2),Weapon Salvo,+300%
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Description,Bonus effect applied to each Skyfire Carrier in fleet.
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Duplicate Aura Cap,1
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Targets,"Friendly, Ships"
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Range,300
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Number of Targets,4
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Transfer Amount,90 armor points
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Transfer Rate,every 1 sec
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Transfer Received,75 armor points
+Gutspill's Skyfire Carrier,Special: Armor Transfer,Transfer Threshold,75%
+Gutspill's Skyfire Carrier,Panel (two Berserk blocks),Block 1 Trigger,"4,000 armor points"
+Gutspill's Skyfire Carrier,Panel (two Berserk blocks),Block 1 Overload,"Splash 115, Splash Min 100%, Wall/Mountain Evasion 100%, Range 200, Stun 5 sec, vs Buildings 5 sec, Combat Speed +50%, Projectile Speed +100%, Reset Reload Yes"
+Gutspill's Skyfire Carrier,Panel (two Berserk blocks),Block 2 Trigger,"4,200 armor points"
+Gutspill's Skyfire Carrier,Panel (two Berserk blocks),Block 2 Overload,"Duplicate Aura Cap 5, same splash/stun set, Combat Speed +25%, Corrosive Survival 450, Weapon Salvo +300%, Reset Reload Yes"
+Gutspill's Skyfire Carrier,Panel (with bonuses),Building Damage,+131%
+Gutspill's Skyfire Carrier,Panel (with bonuses),Evade,+20%
+Gutspill's Skyfire Carrier,Panel (with bonuses),Map Speed,63mph
+Makara's Manticore,Info,Tech,Scourge
+Makara's Manticore,Info,Class,Assault
+Makara's Manticore,Info,Tier,7
+Makara's Manticore,Info,Max Weight,"20,000t"
+Makara's Manticore,Info,Armor,"125,000"
+Makara's Manticore,Info,Flagship,Flagship only
+Makara's Manticore,Attack,Ship DPS,"1,000"
+Makara's Manticore,Attack,Structure DPS,250
+Makara's Manticore,Attack,Anti-Missile Range,+10%
+Makara's Manticore,Attack,Anti-Missile Accuracy,+25%
+Makara's Manticore,Defense,Corrosive Survival,900
+Makara's Manticore,Defense,Penetrative Survival,900
+Makara's Manticore,Defense,Evade Bonus,+20%
+Makara's Manticore,Defense,Tactical Field Resistance,+70%
+Makara's Manticore,Movement,Combat Speed,28
+Makara's Manticore,Movement,Turn Speed,25
+Makara's Manticore,Movement,Map Speed,37mph
+Makara's Manticore,Misc,Repair Time,3h 00s
+Makara's Manticore,Misc,Slots W/A/S,8/4/6
+Makara's Manticore,Misc,CIC Slots,1
+Makara's Manticore,Misc,Cargo,"6,000,000t"
+Makara's Manticore,Upgrades,[U1] Turn Speed,+10
+Makara's Manticore,Upgrades,[U2] Penetrative Damage,+160%
+Makara's Manticore,Upgrades,[U2] Corrosive Damage,+160%
+Makara's Manticore,Upgrades,[U3] Corrosive Survival,+5100 (+159.37%)
+Makara's Manticore,Upgrades,[U3] Penetrative Survival,+5100 (+159.37%)
+Makara's Manticore,Upgrades,[U3] Corrosive and Penetrative Reload Aura,+100%
+Makara's Manticore,Special: Flagship Effect,Description,"Bonus effect applied to each Manticore, Makara's Manticore in fleet."
+Makara's Manticore,Special: Flagship Effect,Targets,"Friendly, Ships"
+Makara's Manticore,Special: Flagship Effect,Corrosive Damage,+30%
+Makara's Manticore,Special: Flagship Effect,Penetrative Damage,+30%
+Makara's Manticore,Special: Flagship Effect,Corrosive Reload,+30%
+Makara's Manticore,Special: Flagship Effect,Penetrative Reload,+30%
+Makara's Manticore,Special: Flagship Effect,Structure Deflection,+13
+Makara's Manticore,Special: Flagship Effect,Cold Snap Immune,Yes
+Makara's Manticore,Special: Flagship Effect,Ship Deflection,+25
+Makara's Manticore,Panel (with bonuses),Building Damage,+10%
+Makara's Manticore,Panel (with bonuses),Evade Bonus,+36%
+Makara's Manticore,Panel (with bonuses),Map Speed,68mph
+Makara's Manticore,Gap,Flagship effect,tooltip may clip lines after Ship Deflection
+Arch Nemesis X,Info,Tech,Draconian
+Arch Nemesis X,Info,Class,Assault
+Arch Nemesis X,Info,Tier,8
+Arch Nemesis X,Info,Max Weight,"40,000t"
+Arch Nemesis X,Info,Armor,"175,000"
+Arch Nemesis X,Info,Flagship,Flagship only
+Arch Nemesis X,Attack,Penetrative Reload,+100%
+Arch Nemesis X,Attack,Penetrative Damage,+200%
+Arch Nemesis X,Attack,Anti-Missile Accuracy,+45%
+Arch Nemesis X,Defense,Corrosive Survival,1450
+Arch Nemesis X,Defense,Penetrative Survival,12000
+Arch Nemesis X,Defense,Tactical Field Resistance,+70%
+Arch Nemesis X,Movement,Combat Speed,34
+Arch Nemesis X,Movement,Turn Speed,20
+Arch Nemesis X,Movement,Map Speed,35mph
+Arch Nemesis X,Misc,Repair Time,3h 00s
+Arch Nemesis X,Misc,Slots W/A/S,8/4/6
+Arch Nemesis X,Misc,Cargo,"6,000,000t"
+Arch Nemesis X,Upgrades,[U2] Unlocks Nemesis Mine Layer built-in weapon,Yes
+Arch Nemesis X,Upgrades,[U2] Mine Damage,"6,000"
+Arch Nemesis X,Upgrades,[U2] Penetrative Reload,20%
+Arch Nemesis X,Upgrades,[U3] Pen Dmg Aura,+4%
+Arch Nemesis X,Upgrades,[U3] Max Aura Stacks,5
+Arch Nemesis X,Upgrades,[U3] Penetrative Survival,+5000
+Arch Nemesis X,Upgrades,[U3] Mine Damage,"12,000"
+Arch Nemesis X,Upgrades,[U3] Mines briefly slow,-50%
+Arch Nemesis X,Special: Cryo Emitter - Chilling Aura,Duplicate Aura Cap,5
+Arch Nemesis X,Special: Cryo Emitter - Chilling Aura,Targets,"Hostile, Ships"
+Arch Nemesis X,Special: Cryo Emitter - Chilling Aura,Range,110
+Arch Nemesis X,Special: Cryo Emitter - Chilling Aura,Combat Speed,-15%
+Arch Nemesis X,Special: Cryo Emitter - Chilling Aura,Cold Snap Immune,Yes
+Arch Nemesis X,Panel (with bonuses),Building Damage,+10%
+Arch Nemesis X,Panel (with bonuses),Evade Bonus,+20%
+Arch Nemesis X,Panel (with bonuses),Corrosive Survival,1450 (+22.656%)
+Arch Nemesis X,Panel (with bonuses),Penetrative Survival,12000 (+187.5%)
+Arch Nemesis X,Panel (with bonuses),Map Speed,63mph
+Arch Nemesis X,Gap,Upgrades,[U1] lines not seen
+Rock Ring Saturn,Info,Tech,Forsaken
+Rock Ring Saturn,Info,Class,Assault
+Rock Ring Saturn,Info,Tier,8
+Rock Ring Saturn,Info,Max Weight,"40,000t"
+Rock Ring Saturn,Info,Armor,"175,000"
+Rock Ring Saturn,Info,Flagship,Flagship only
+Rock Ring Saturn,Attack,Corrosive Damage,+125%
+Rock Ring Saturn,Defense,Corrosive Survival,12000
+Rock Ring Saturn,Defense,Penetrative Survival,1450
+Rock Ring Saturn,Defense,Evade Bonus,+20%
+Rock Ring Saturn,Defense,Tactical Field Resistance,+70%
+Rock Ring Saturn,Movement,Combat Speed,20
+Rock Ring Saturn,Movement,Turn Speed,30
+Rock Ring Saturn,Movement,Map Speed,42mph
+Rock Ring Saturn,Detection,Sonar Range,64
+Rock Ring Saturn,Misc,Repair Time,3h 00s
+Rock Ring Saturn,Misc,Slots W/A/S,8/4/6
+Rock Ring Saturn,Misc,Cargo,"6,000,000t"
+Rock Ring Saturn,Upgrades,[U1] Corrosive Damage,+12%
+Rock Ring Saturn,Upgrades,"[U1] Gaseous Decay Aura becomes Rock Ring Aura, larger radius",Yes
+Rock Ring Saturn,Upgrades,[U2] Unlocks Saturn CIC slot and two Saturn CICs,Yes
+Rock Ring Saturn,Upgrades,"[U2] Rock Ring Aura reduces enemy Corrosion Survival by 30%, now applies to ships",Yes
+Rock Ring Saturn,Upgrades,[U3] Corrosive Dmg Aura,+10%
+Rock Ring Saturn,Upgrades,[U3] Corrosive Survival Aura,600
+Rock Ring Saturn,Upgrades,"[U3] Reduces enemy Corrosive Survival by 40%, now deals direct Corrosive damage",Yes
+Rock Ring Saturn,Special: Rock Defense Ring,Description,"Bonus effect applied to each Saturn, Rock Ring Saturn in fleet."
+Rock Ring Saturn,Special: Rock Defense Ring,Duplicate Aura Cap,5
+Rock Ring Saturn,Special: Rock Defense Ring,Targets,"Friendly, Ships"
+Rock Ring Saturn,Special: Rock Defense Ring,Combat Speed,+10%
+Rock Ring Saturn,Special: Rock Defense Ring,Penetrative Survival,5964
+Rock Ring Saturn,Special: Rock Defense Ring,Corrosive Survival,5964
+Rock Ring Saturn,Special: Rock Defense Ring,Cold Snap Immune,Yes
+Rock Ring Saturn,Special: Gaseous Decay,Duplicate Aura Cap,5
+Rock Ring Saturn,Special: Gaseous Decay,Targets,"Hostile, Buildings/Turrets/Walls"
+Rock Ring Saturn,Special: Gaseous Decay,Range,60
+Rock Ring Saturn,Special: Gaseous Decay,Corrosive Building Defense,-10%
+Rock Ring Saturn,Special: Gaseous Decay,Cold Snap Immune,Yes
+Rock Ring Saturn,Panel (with bonuses),Building Damage,+10%
+Rock Ring Saturn,Panel (with bonuses),Evade Bonus,+36%
+Rock Ring Saturn,Panel (with bonuses),Corrosive Survival,12000 (+187.5%)
+Rock Ring Saturn,Panel (with bonuses),Penetrative Survival,1450 (+22.656%)
+Rock Ring Saturn,Panel (with bonuses),Map Speed,77mph
+War Pegasus,Info,Tech,Legion
+War Pegasus,Info,Class,Assault
+War Pegasus,Info,Tier,8.5
+War Pegasus,Info,Max Weight,"40,000t"
+War Pegasus,Info,Armor,"352,000"
+War Pegasus,Info,Weapon Weight,-20%
+War Pegasus,Info,Flagship,Flagship only
+War Pegasus,Attack,Penetrative Range,-30%
+War Pegasus,Attack,Penetrative Reload,+100%
+War Pegasus,Attack,Penetrative Damage,+275%
+War Pegasus,Attack,Anti-Missile Accuracy,+40%
+War Pegasus,Defense,Corrosive Survival,10000
+War Pegasus,Defense,Penetrative Survival,10000
+War Pegasus,Defense,Evade Bonus,+10%
+War Pegasus,Movement,Combat Speed,34
+War Pegasus,Movement,Turn Speed,35
+War Pegasus,Movement,Map Speed,35mph
+War Pegasus,Misc,Repair Time,3h 00s
+War Pegasus,Misc,Slots W/A/S,8/4/6
+War Pegasus,Misc,Cargo,"6,000,000t"
+War Pegasus,Upgrades,[U1] Penetrative Accuracy,+30%
+War Pegasus,Upgrades,[U1] Projectile Speed,+30%
+War Pegasus,Upgrades,[U2] Penetrative Survival,+6000 (+250%)
+War Pegasus,Upgrades,[U2] Corrosive Survival,+6000 (+250%)
+War Pegasus,Upgrades,[U2] Evade Bonus,+15%
+War Pegasus,Upgrades,[U3] Penetrative Survival,+10000 (+406.25%)
+War Pegasus,Upgrades,[U3] Corrosive Survival,+10000 (+406.25%)
+War Pegasus,Upgrades,[X1] Unlock Experimental CIC Slot,Yes
+War Pegasus,Special: War Reins Aura,Description,"Bonus effect applied to each Pegasus, War Pegasus in fleet."
+War Pegasus,Special: War Reins Aura,Duplicate Aura Cap,1
+War Pegasus,Special: War Reins Aura,Targets,"Friendly, Ships"
+War Pegasus,Special: War Reins Aura,Range,70
+War Pegasus,Special: War Reins Aura,Penetrative Survival,15000 (panel)
+War Pegasus,Special: War Reins Aura,Corrosive Survival,15000 (panel)
+War Pegasus,Special: War Reins Aura,Cold Snap Immune,Yes
+War Pegasus,Special: Built-in Port Side Desolation Wing,Weapon,"Scatter Gun, Corrosive, Damage 1,440,000, Salvo 2, Multi Shot 8, Reload 3, Projectile Speed 200, Firing Angle 50°, Splash 12, Range 10-56, Spread 4, Countermeasure Evasion 100%"
+War Pegasus,Special: Built-in Port Side Desolation Wing,Notes,"Not affected by reload, damage-typed, splash or weapon-typed bonuses. Range not used for AI targeting."
+War Pegasus,Special: Built-in Starboard Side Desolation Wing,Weapon,"Same as port side (Scatter Gun, Corrosive, 1,440,000, Salvo 2, Multi Shot 8, Reload 3, Proj 200, 50°, Splash 12, Range 10-56, Spread 4, CM Evasion 100%)"
+War Pegasus,Panel (with bonuses),Building Damage,+10%
+War Pegasus,Panel (with bonuses),Evade Bonus,+28%
+War Pegasus,Panel (with bonuses),Corrosive Survival,10000 (+156.25%)
+War Pegasus,Panel (with bonuses),Penetrative Survival,10000 (+156.25%)
+War Pegasus,Panel (with bonuses),Map Speed,63mph
+Devout Zealot,Info,Tech,Scourge
+Devout Zealot,Info,Class,Assault
+Devout Zealot,Info,Tier,9
+Devout Zealot,Info,Max Weight,"80,000t"
+Devout Zealot,Info,Armor,"400,000"
+Devout Zealot,Info,Flagship,Flagship only
+Devout Zealot,Attack,Corrosive Range,-30%
+Devout Zealot,Attack,Penetrative Range,-30%
+Devout Zealot,Attack,Corrosive Reload,+100%
+Devout Zealot,Attack,Corrosive Damage,+400%
+Devout Zealot,Attack,Building Damage,+20%
+Devout Zealot,Movement,Combat Speed,48
+Devout Zealot,Movement,Turn Speed,40
+Devout Zealot,Movement,Map Speed,42mph
+Devout Zealot,Detection,Sonar Range,64
+Devout Zealot,Misc,Repair Time,3h 00s
+Devout Zealot,Misc,Slots W/A/S,8/4/6
+Devout Zealot,Misc,Cargo,"7,000,000t"
+Devout Zealot,Upgrades,[U3] Penetrative Survival,+12800 (+100%)
+Devout Zealot,Upgrades,[U3] Multi Shot,+2
+Devout Zealot,Upgrades,[X1] Corrosive Survival,+12800 (+200%)
+Devout Zealot,Upgrades,[X1] Penetrative Survival,+12800 (+200%)
+Devout Zealot,Upgrades,[X1] Drone Aura Fanatical Fervor,Yes
+Devout Zealot,Upgrades,[X1] Drone Damage,+100%
+Devout Zealot,Upgrades,[X1] Drone Speed,+200%
+Devout Zealot,Special: Frenzy (Zealous Rampage),Description,"Kill enemies to gain stacks. Stacks decay every 10 seconds. Bonus effect applied to each Zealot, Devout Zealot in fleet."
+Devout Zealot,Special: Frenzy (Zealous Rampage),Stacks Per Kill,1
+Devout Zealot,Special: Frenzy (Zealous Rampage),Stacks up to,5 times
+Devout Zealot,Special: Frenzy (Zealous Rampage),Duplicate Aura Cap,1
+Devout Zealot,Special: Frenzy (Zealous Rampage),At Max Stacks: Frenzy Duration,0.01 sec
+Devout Zealot,Special: Frenzy (Zealous Rampage),At Max Stacks: Combat Speed,+50%
+Devout Zealot,Special: Frenzy (Zealous Rampage),At Max Stacks: Corrosive Reload,+20%
+Devout Zealot,Special: Frenzy (Zealous Rampage),At Max Stacks: Turn Speed,+20%
+Devout Zealot,Special: Frenzy (Zealous Rampage),Cold Snap Immune,Yes
+Devout Zealot,Special: Charismatic Aura,Targets,"Friendly, Ships"
+Devout Zealot,Special: Charismatic Aura,Range,16
+Devout Zealot,Special: Charismatic Aura,Penetrative Survival,6400
+Devout Zealot,Special: Charismatic Aura,Corrosive Survival,6400
+Devout Zealot,Panel (with bonuses),Building Damage,+32%
+Devout Zealot,Panel (with bonuses),Evade Bonus,+20%
+Devout Zealot,Panel (with bonuses),Map Speed,77mph
+Devout Zealot,Gap,Upgrades,[U1]-[U2] lines not seen yet
+UV Photon ECM,Info,Tech,Draconian
+UV Photon ECM,Info,Class,Assault
+UV Photon ECM,Info,Tier,9.5
+UV Photon ECM,Info,Max Weight,"80,000t"
+UV Photon ECM,Info,Armor,"686,000"
+UV Photon ECM,Info,Weapon Weight,-20%
+UV Photon ECM,Info,Flagship,Flagship only
+UV Photon ECM,Attack,Penetrative Reload,+100%
+UV Photon ECM,Attack,Penetrative Damage,+300%
+UV Photon ECM,Attack,Retargetable,True
+UV Photon ECM,Attack,Building Damage,+20%
+UV Photon ECM,Attack,Anti-Missile Accuracy,+25%
+UV Photon ECM,Defense,Evade Bonus,+15%
+UV Photon ECM,Movement,Combat Speed,40
+UV Photon ECM,Movement,Turn Speed,40
+UV Photon ECM,Movement,Map Speed,42mph
+UV Photon ECM,Detection,Sonar Range,64
+UV Photon ECM,Misc,Repair Time,3h 00s
+UV Photon ECM,Misc,Slots W/A/S,8/4/6
+UV Photon ECM,Misc,Cargo,"7,000,000t"
+UV Photon ECM,Upgrades,[U2] Evade Bonus,+15%
+UV Photon ECM,Upgrades,[U3] Corrosive Survival,+26000 (+203.125%)
+UV Photon ECM,Upgrades,[U3] Penetrative Survival,+26000 (+203.125%)
+UV Photon ECM,Upgrades,[U3] Penetrative Damage,+50%
+UV Photon ECM,Upgrades,[X1] Corrosive Survival,+51200 (+400%)
+UV Photon ECM,Upgrades,[X1] Penetrative Survival,+51200 (+400%)
+UV Photon ECM,Upgrades,[X1] Bonus Weapon,Overcharged Chain Lightning
+UV Photon ECM,Upgrades,[X1] Enemy Damage Reduction,30%
+UV Photon ECM,Special: High Amplitude Pulse,Description,"Bonus effect applied to each Photon ECM, UV Photon ECM in fleet."
+UV Photon ECM,Special: High Amplitude Pulse,Duplicate Aura Cap,5
+UV Photon ECM,Special: High Amplitude Pulse,Targets,"Friendly, Ships"
+UV Photon ECM,Special: High Amplitude Pulse,Range,40
+UV Photon ECM,Special: High Amplitude Pulse,Penetrative Survival,10000
+UV Photon ECM,Special: High Amplitude Pulse,Corrosive Survival,10000
+UV Photon ECM,Special: High Amplitude Pulse,Cold Snap Immune,Yes
+UV Photon ECM,Special: Built-in Short Range EMP,Weapon,"Penetrative, Salvo 1, Reload 2, Projectile Speed 550, Firing Angle 360°, Splash 40, Range 40, Stun Time 2 sec, Wall Evasion 100%, Mountain Evasion 100%"
+UV Photon ECM,Special: Built-in Short Range EMP,Notes,Not affected by reload bonuses.
+UV Photon ECM,Panel (with bonuses),Building Damage,+32%
+UV Photon ECM,Panel (with bonuses),Evade Bonus,+32%
+UV Photon ECM,Panel (with bonuses),Map Speed,77mph
+UV Photon ECM,Gap,Upgrades,[U1] lines not seen
+Photon ECM,Info,Tech,Draconian
+Photon ECM,Info,Class,Assault
+Photon ECM,Info,Tier,9.5
+Photon ECM,Info,Max Weight,"80,000t"
+Photon ECM,Info,Armor,"686,000"
+Photon ECM,Info,Weapon Weight,-20%
+Photon ECM,Info,Flagship,Not flagship-only (no flag shown)
+Photon ECM,Attack,Penetrative Reload,+100%
+Photon ECM,Attack,Penetrative Damage,+300%
+Photon ECM,Attack,Retargetable,True
+Photon ECM,Attack,Building Damage,+20%
+Photon ECM,Attack,Anti-Missile Accuracy,+25%
+Photon ECM,Defense,Evade Bonus,+15%
+Photon ECM,Movement,Combat Speed,40
+Photon ECM,Movement,Turn Speed,40
+Photon ECM,Movement,Map Speed,42mph
+Photon ECM,Detection,Sonar Range,64
+Photon ECM,Misc,Repair Time,3h 00s
+Photon ECM,Misc,Slots W/A/S,8/4/6
+Photon ECM,Misc,Cargo,"7,000,000t"
+Photon ECM,Upgrades,[U3] Corrosive Survival,+26000 (+203.125%)
+Photon ECM,Upgrades,[U3] Penetrative Survival,+26000 (+203.125%)
+Photon ECM,Upgrades,[U3] Penetrative Damage,+50%
+Photon ECM,Upgrades,[X1] Corrosive Survival,+51200 (+400%)
+Photon ECM,Upgrades,[X1] Penetrative Survival,+51200 (+400%)
+Photon ECM,Upgrades,[X1] Bonus Weapon,Chain Lightning
+Photon ECM,Upgrades,[X1] Enemy Damage Reduction,10%
+Photon ECM,Special: Constructive EM Pulse,Description,"Bonus effect applied to each Photon ECM, UV Photon ECM in fleet."
+Photon ECM,Special: Constructive EM Pulse,Duplicate Aura Cap,5
+Photon ECM,Special: Constructive EM Pulse,Targets,"Friendly, Ships"
+Photon ECM,Special: Constructive EM Pulse,Range,40
+Photon ECM,Special: Constructive EM Pulse,Penetrative Survival,4000
+Photon ECM,Special: Constructive EM Pulse,Corrosive Survival,4000
+Photon ECM,Special: Constructive EM Pulse,Cold Snap Immune,Yes
+Photon ECM,Special: Built-in A1M - AimHack UAV,Weapon,"UAV, Penetrative, Salvo 1, Reload 6, Projectile Speed 400, Range 110, Swarm Time Cap 2 sec, Wall Evasion 100%, Mountain Evasion 100%"
+Photon ECM,Special: Built-in A1M - AimHack UAV,Accuracy Debuff,-8% per hit (-32% max)
+Photon ECM,Special: Built-in A1M - AimHack UAV,Notes,Not affected by reload bonuses. Range not used for AI targeting.
+Photon ECM,Panel (with bonuses),Building Damage,+32%
+Photon ECM,Panel (with bonuses),Evade Bonus,+32%
+Photon ECM,Panel (with bonuses),Map Speed,77mph
+Photon ECM,Gap,Upgrades,[U1]-[U2] lines not seen
+Ravager,Info,Tech,Reaver
+Ravager,Info,Class,Assault
+Ravager,Info,Tier,10
+Ravager,Info,Max Weight,"120,000t"
+Ravager,Info,Armor,"2,000,000"
+Ravager,Info,Flagship,Not flagship-only (no flag shown)
+Ravager,Attack,Multi Shot,+2
+Ravager,Attack,Projectile Speed,+50%
+Ravager,Attack,Supercharge,x6
+Ravager,Attack,Corrosive Reload,+65%
+Ravager,Attack,Corrosive Damage,+400%
+Ravager,Attack,Building Damage,+20%
+Ravager,Attack,Anti-Missile Accuracy,+25%
+Ravager,Defense,Evade Bonus,+15%
+Ravager,Defense,Tactical Field Resistance,+50%
+Ravager,Movement,Combat Speed,40
+Ravager,Movement,Turn Speed,22
+Ravager,Movement,Map Speed,42mph
+Ravager,Detection,Sonar Range,64
+Ravager,Misc,Repair Time,3h 00s
+Ravager,Misc,Slots W/A/S,8/4/6
+Ravager,Misc,Cargo,"7,000,000t"
+Ravager,Upgrades,[U3] Penetrative Survival,+23040 (+150%)
+Ravager,Upgrades,[U3] Multi Shot,+2
+Ravager,Upgrades,[X1] Penetrative Survival,+46080 (+300%)
+Ravager,Upgrades,[X1] Corrosive Survival,+46080 (+300%)
+Ravager,Upgrades,[X1] Evade Bonus,+20%
+Ravager,Upgrades,[X1] Enemy Damage Reduction,15%
+Ravager,Upgrades,[X1] Max Aura Stacks,4
+Ravager,Special: Raider Gift,Description,"Bonus effect applied to each Ravager, Ruthless Ravager in fleet."
+Ravager,Special: Raider Gift,Duplicate Aura Cap,5
+Ravager,Special: Raider Gift,Range,40
+Ravager,Special: Raider Gift,Penetrative Survival,3840
+Ravager,Special: Raider Gift,Corrosive Survival,3840
+Ravager,Special: Raider Gift,Cold Snap Immune,Yes
+Ravager,Panel (with bonuses),Building Damage,+32%
+Ravager,Panel (with bonuses),Evade Bonus,+32%
+Ravager,Panel (with bonuses),Map Speed,77mph
+Ravager,Gap,Upgrades,[U1]-[U2] lines not seen
+Ruthless Ravager,Info,Tech,Reaver
+Ruthless Ravager,Info,Class,Assault
+Ruthless Ravager,Info,Tier,10
+Ruthless Ravager,Info,Max Weight,"120,000t"
+Ruthless Ravager,Info,Armor,"2,000,000"
+Ruthless Ravager,Info,Flagship,Flagship only
+Ruthless Ravager,Attack,Multi Shot,+2
+Ruthless Ravager,Attack,Projectile Speed,+50%
+Ruthless Ravager,Attack,Supercharge,x6
+Ruthless Ravager,Attack,Corrosive Reload,+65%
+Ruthless Ravager,Attack,Corrosive Damage,+400%
+Ruthless Ravager,Attack,Building Damage,+20%
+Ruthless Ravager,Attack,Anti-Missile Accuracy,+25%
+Ruthless Ravager,Defense,Evade Bonus,+15%
+Ruthless Ravager,Defense,Tactical Field Resistance,+50%
+Ruthless Ravager,Movement,Combat Speed,40
+Ruthless Ravager,Movement,Turn Speed,22
+Ruthless Ravager,Movement,Map Speed,42mph
+Ruthless Ravager,Detection,Sonar Range,64
+Ruthless Ravager,Misc,Repair Time,3h 00s
+Ruthless Ravager,Misc,Slots W/A/S,8/4/6
+Ruthless Ravager,Misc,Cargo,"7,000,000t"
+Ruthless Ravager,Upgrades,[X1] Corrosive Survival,+46080 (+300%)
+Ruthless Ravager,Upgrades,[X1] Evade Bonus,+20%
+Ruthless Ravager,Upgrades,[X1] Bonus Weapon,Chem Crasher
+Ruthless Ravager,Upgrades,[X1] Corrosive Damage,"1,500,000"
+Ruthless Ravager,Upgrades,[X1] Windup,3.4 sec
+Ruthless Ravager,Special: Bandit's Code,Description,"Bonus effect applied to each Ravager, Ruthless Ravager in fleet."
+Ruthless Ravager,Special: Bandit's Code,Duplicate Aura Cap,1
+Ruthless Ravager,Special: Bandit's Code,Range,40
+Ruthless Ravager,Special: Bandit's Code,Penetrative Survival,15360
+Ruthless Ravager,Special: Bandit's Code,Corrosive Survival,15360
+Ruthless Ravager,Special: Bandit's Code,Scatter Gun Reload,+100%
+Ruthless Ravager,Special: Bandit's Code,Cold Snap Immune,Yes
+Ruthless Ravager,Special: Agile Acceleration Aura,Description,"Bonus effect applied to each Ravager, Ruthless Ravager in fleet."
+Ruthless Ravager,Special: Agile Acceleration Aura,Duplicate Aura Cap,1
+Ruthless Ravager,Special: Agile Acceleration Aura,Targets,"Friendly, Ships"
+Ruthless Ravager,Special: Agile Acceleration Aura,Range,40
+Ruthless Ravager,Special: Agile Acceleration Aura,Combat Speed,+30%
+Ruthless Ravager,Special: Agile Acceleration Aura,Turn Speed,+200%
+Ruthless Ravager,Special: Agile Acceleration Aura,Max Stop Time,3 sec
+Ruthless Ravager,Special: Agile Acceleration Aura,Recharge Time,5 sec
+Ruthless Ravager,Panel (with bonuses),Building Damage,+32%
+Ruthless Ravager,Panel (with bonuses),Evade Bonus,+32%
+Ruthless Ravager,Panel (with bonuses),Map Speed,77mph
+Ruthless Ravager,Gap,Upgrades,[U1]-[U3] and first [X1] lines not seen
+Menacing Swallowtail,Info,Tech,Forsaken
+Menacing Swallowtail,Info,Class,Assault
+Menacing Swallowtail,Info,Tier,10.5
+Menacing Swallowtail,Info,Max Weight,"130,000t"
+Menacing Swallowtail,Info,Armor,"4,000,000"
+Menacing Swallowtail,Info,Flagship,Flagship only
+Menacing Swallowtail,Attack,Swarm Time Cap,2 sec
+Menacing Swallowtail,Attack,Chaining Range,50
+Menacing Swallowtail,Attack,Chain Count,2
+Menacing Swallowtail,Attack,Penetrative Reload,+100%
+Menacing Swallowtail,Attack,Building Damage,+30%
+Menacing Swallowtail,Attack,Anti-Missile Reload,+20%
+Menacing Swallowtail,Attack,Anti-Missile Accuracy,+25%
+Menacing Swallowtail,Attack,UAV Damage,+150%
+Menacing Swallowtail,Defense,Evade Bonus,+15%
+Menacing Swallowtail,Movement,Combat Speed,48
+Menacing Swallowtail,Movement,Turn Speed,40
+Menacing Swallowtail,Movement,Map Speed,50mph
+Menacing Swallowtail,Detection,Sonar Range,64
+Menacing Swallowtail,Misc,Repair Time,3h 00s
+Menacing Swallowtail,Misc,Slots W/A/S,8/4/6
+Menacing Swallowtail,Misc,Cargo,"7,000,000t"
+Menacing Swallowtail,Upgrades,[U1] CIC Slot,+1
+Menacing Swallowtail,Upgrades,[U2] Penetrative Survival,"+46,000 (+299%)"
+Menacing Swallowtail,Upgrades,[U2] Corrosive Survival,"+46,000 (+299%)"
+Menacing Swallowtail,Upgrades,[U3] UAV Damage,+50%
+Menacing Swallowtail,Upgrades,[U3] Chain Count,+1
+Menacing Swallowtail,Upgrades,[U3] Chaining Range,+10
+Menacing Swallowtail,Upgrades,[X1] Evade Bonus,+10%
+Menacing Swallowtail,Upgrades,[X1] Penetrative Survival,"+85,000 (+553%)"
+Menacing Swallowtail,Upgrades,[X1] Corrosive Survival,"+85,000 (+553%)"
+Menacing Swallowtail,Upgrades,[X1] Mourning Cloak Aura,"Duplicate Aura Cap 5, Hostile, Ships, Range 120, slows enemies' speed and reload"
+Menacing Swallowtail,Special: Corrosive Scales Ramming Aura,Description,Activates in front of ship when moving.
+Menacing Swallowtail,Special: Corrosive Scales Ramming Aura,Duplicate Aura Cap,5
+Menacing Swallowtail,Special: Corrosive Scales Ramming Aura,Targets,"Hostile, Buildings/Ships/Turrets/Walls"
+Menacing Swallowtail,Special: Corrosive Scales Ramming Aura,Range,12
+Menacing Swallowtail,Special: Corrosive Scales Ramming Aura,Corrosive Damage,"-500,000 / sec"
+Menacing Swallowtail,Special: Corrosive Scales Ramming Aura,Cold Snap Immune,Yes
+Menacing Swallowtail,Special: Chrysalis Aura,Description,"Bonus effect applied to each Swallowtail, Swallowtail, Menacing Swallowtail in fleet."
+Menacing Swallowtail,Special: Chrysalis Aura,Duplicate Aura Cap,1
+Menacing Swallowtail,Special: Chrysalis Aura,Targets,"Friendly, Ships"
+Menacing Swallowtail,Special: Chrysalis Aura,Range,40
+Menacing Swallowtail,Special: Chrysalis Aura,Penetrative Survival,28750
+Menacing Swallowtail,Special: Chrysalis Aura,Corrosive Survival,28750
+Menacing Swallowtail,Special: Chrysalis Aura,Penetrative Damage,+20%
+Menacing Swallowtail,Special: Chrysalis Aura,Cold Snap Immune,Yes
+Menacing Swallowtail,Panel (with bonuses),Building Damage,+43%
+Menacing Swallowtail,Panel (with bonuses),Evade Bonus,+32%
+Menacing Swallowtail,Panel (with bonuses),Map Speed,90mph
+Swallowtail,Info,Tech,Forsaken
+Swallowtail,Info,Class,Assault
+Swallowtail,Info,Tier,10.5
+Swallowtail,Info,Max Weight,"130,000t"
+Swallowtail,Info,Armor,"3,500,000"
+Swallowtail,Info,Flagship,Not flagship-only (no flag shown)
+Swallowtail,Attack,Swarm Time Cap,2 sec
+Swallowtail,Attack,Chaining Range,50
+Swallowtail,Attack,Chain Count,2
+Swallowtail,Attack,Penetrative Reload,+100%
+Swallowtail,Attack,Building Damage,+20%
+Swallowtail,Attack,Anti-Missile Reload,+20%
+Swallowtail,Attack,Anti-Missile Accuracy,+25%
+Swallowtail,Attack,UAV Damage,+100%
+Swallowtail,Defense,Evade Bonus,+15%
+Swallowtail,Movement,Combat Speed,48
+Swallowtail,Movement,Turn Speed,40
+Swallowtail,Movement,Map Speed,50mph
+Swallowtail,Detection,Sonar Range,64
+Swallowtail,Misc,Repair Time,3h 00s
+Swallowtail,Misc,Slots W/A/S,8/4/6
+Swallowtail,Misc,Cargo,"7,000,000t"
+Swallowtail,Upgrades,[U1] CIC Slot,+1
+Swallowtail,Upgrades,[U2] Penetrative Survival,"+46,000 (+299%)"
+Swallowtail,Upgrades,[U2] Corrosive Survival,"+46,000 (+299%)"
+Swallowtail,Upgrades,[U3] UAV Damage,+50%
+Swallowtail,Upgrades,[U3] Chain Count,+1
+Swallowtail,Upgrades,[U3] Chaining Range,+10
+Swallowtail,Upgrades,[X1] Evade Bonus,+10%
+Swallowtail,Upgrades,[X1] Penetrative Survival,"+85,000 (+553%)"
+Swallowtail,Upgrades,[X1] Corrosive Survival,"+85,000 (+553%)"
+Swallowtail,Upgrades,[X1] Mourning Cloak Aura,"Duplicate Aura Cap 5, Hostile, Ships, Range 120, slows enemies' speed and reload"
+Swallowtail,Special: Corrosive Scales Ramming Aura,Description,Activates in front of ship when moving.
+Swallowtail,Special: Corrosive Scales Ramming Aura,Duplicate Aura Cap,5
+Swallowtail,Special: Corrosive Scales Ramming Aura,Targets,"Hostile, Buildings/Ships/Turrets/Walls"
+Swallowtail,Special: Corrosive Scales Ramming Aura,Range,12
+Swallowtail,Special: Corrosive Scales Ramming Aura,Corrosive Damage,"-500,000 / sec"
+Swallowtail,Special: Corrosive Scales Ramming Aura,Cold Snap Immune,Yes
+Swallowtail,Special: Flutterflight Aura,Description,"Bonus effect applied to each Swallowtail, Swallowtail, Menacing Swallowtail in fleet."
+Swallowtail,Special: Flutterflight Aura,Duplicate Aura Cap,5
+Swallowtail,Special: Flutterflight Aura,Targets,"Friendly, Ships"
+Swallowtail,Special: Flutterflight Aura,Range,40
+Swallowtail,Special: Flutterflight Aura,Penetrative Survival,5750
+Swallowtail,Special: Flutterflight Aura,Corrosive Survival,5750
+Swallowtail,Special: Flutterflight Aura,Cold Snap Immune,Yes
+Swallowtail,Panel (with bonuses),Building Damage,+32%
+Swallowtail,Panel (with bonuses),Evade Bonus,+32%
+Swallowtail,Panel (with bonuses),Map Speed,90mph
+Runic Fenrir,Info,Tech,Forsaken
+Runic Fenrir,Info,Class,Assault
+Runic Fenrir,Info,Tier,12
+Runic Fenrir,Info,Max Weight,"500,000t"
+Runic Fenrir,Info,Armor,"31,000,000"
+Runic Fenrir,Info,Flagship,Flagship only
+Runic Fenrir,Attack,Projectile Speed,+30%
+Runic Fenrir,Attack,Corrosive Reload,+100%
+Runic Fenrir,Attack,Corrosive Damage,+300%
+Runic Fenrir,Attack,Building Damage,+20%
+Runic Fenrir,Defense,Evade Bonus,+25%
+Runic Fenrir,Movement,Combat Speed,40
+Runic Fenrir,Movement,Turn Speed,65
+Runic Fenrir,Movement,Map Speed,50mph
+Runic Fenrir,Detection,Sonar Range,80
+Runic Fenrir,Detection,Thermal Imaging Range,80
+Runic Fenrir,Misc,Repair Time,3h 00s
+Runic Fenrir,Misc,Slots W/A/S,8/4/6
+Runic Fenrir,Misc,Cargo,"20,000,000t"
+Runic Fenrir,Upgrades,[U3] Corrosive Survival,+110000 (+550%)
+Runic Fenrir,Upgrades,[U3] Penetrative Survival,+110000 (+550%)
+Runic Fenrir,Upgrades,[U3] Building Damage,+20%
+Runic Fenrir,Upgrades,[X1] Corrosive Survival,+210000 (+1050%)
+Runic Fenrir,Upgrades,[X1] Penetrative Survival,+210000 (+1050%)
+Runic Fenrir,Upgrades,[X1] Corrosive Damage,+50%
+Runic Fenrir,Upgrades,[X1] Evade Bonus,+20%
+Runic Fenrir,Special: Frenzy (Blood Moon),Stacks Per Kill,1
+Runic Fenrir,Special: Frenzy (Blood Moon),Stacks up to,5 times
+Runic Fenrir,Special: Frenzy (Blood Moon),Duplicate Aura Cap,5
+Runic Fenrir,Special: Frenzy (Blood Moon),At Max Stacks: Targets,"Friendly, Ships"
+Runic Fenrir,Special: Frenzy (Blood Moon),At Max Stacks: Frenzy Duration,10 sec
+Runic Fenrir,Special: Frenzy (Blood Moon),At Max Stacks: Combat Speed,+10%
+Runic Fenrir,Special: Frenzy (Blood Moon),At Max Stacks: Corrosive Reload,+20%
+Runic Fenrir,Special: Frenzy (Blood Moon),Cold Snap Immune,Yes
+Runic Fenrir,Special: Hati & Skoll Spawner,Description,Stay stationary to deploy Hati and Skoll. Targets selected enemy on spawn. Targets closest enemy after selected target is killed. Both detonate upon reaching target and deploy a field.
+Runic Fenrir,Special: Hati & Skoll Spawner,Corrosive Defense,+100%
+Runic Fenrir,Special: Hati & Skoll Spawner,Penetrative Defense,+100%
+Runic Fenrir,Special: Hati & Skoll Spawner,Max Active Drones,1
+Runic Fenrir,Special: Drone Skoll,Field,Debuffs enemy combat speed by -30% and reload by -20%; Duplicate Aura Cap 1
+Runic Fenrir,Special: Drone Skoll,Stats,"Combat Speed 130, Turn Speed 200, Corrosive Defense +100%, Penetrative Defense +100%, Armor 10,000,000, Max Active Drones 1, Cold Snap Immune Yes"
+Runic Fenrir,Special: Drone Hati,Field,Debuffs enemy damage by -10%; Duplicate Aura Cap 1
+Runic Fenrir,Special: Drone Hati,Stats,"Combat Speed 130, Turn Speed 200, Corrosive Defense +100%, Penetrative Defense +100%, Armor 10,000,000, Max Active Drones 1, Cold Snap Immune Yes"
+Runic Fenrir,Special: Strength of the Pack,Description,"Bonus effect applied to each Fenrir, Runic Fenrir in fleet."
+Runic Fenrir,Special: Strength of the Pack,Duplicate Aura Cap,1
+Runic Fenrir,Special: Strength of the Pack,Targets,"Friendly, Ships"
+Runic Fenrir,Special: Strength of the Pack,Range,40
+Runic Fenrir,Special: Strength of the Pack,Penetrative Survival,120000
+Runic Fenrir,Special: Strength of the Pack,Corrosive Survival,120000
+Runic Fenrir,Special: Strength of the Pack,Corrosive Damage,+10%
+Runic Fenrir,Special: Strength of the Pack,Cold Snap Immune,Yes
+Runic Fenrir,Panel (with bonuses),Map Speed,90mph
+Runic Fenrir,Gap,Upgrades,[U1]-[U2] lines not seen
+Sovereign,Info,Tech,Draconian
+Sovereign,Info,Class,Assault
+Sovereign,Info,Tier,12.5
+Sovereign,Info,Max Weight,"550,000t"
+Sovereign,Info,Armor,"55,000,000"
+Sovereign,Info,Flagship,Not flagship-only (no flag shown)
+Sovereign,Attack,Projectile Speed,+30%
+Sovereign,Attack,Penetrative Reload,+100%
+Sovereign,Attack,Penetrative Damage,+300%
+Sovereign,Attack,Building Damage,+20%
+Sovereign,Defense,Evade Bonus,+25%
+Sovereign,Movement,Combat Speed,40
+Sovereign,Movement,Turn Speed,65
+Sovereign,Movement,Map Speed,50mph
+Sovereign,Detection,Sonar Range,80
+Sovereign,Detection,Thermal Imaging Range,80
+Sovereign,Misc,Repair Time,3h 00s
+Sovereign,Misc,Slots W/A/S,8/4/6
+Sovereign,Misc,Cargo,"20,000,000t"
+Sovereign,Upgrades,[U2] Penetrative Damage,+25%
+Sovereign,Upgrades,[U3] Corrosive Survival,+70000 (+350%)
+Sovereign,Upgrades,[U3] Penetrative Survival,+70000 (+350%)
+Sovereign,Upgrades,[U3] Penetrative Reload,+25%
+Sovereign,Upgrades,[U3] Building Damage,+20%
+Sovereign,Upgrades,[X1] Corrosive Survival,+150000 (+750%)
+Sovereign,Upgrades,[X1] Penetrative Survival,+150000 (+750%)
+Sovereign,Upgrades,[X1] Evade Bonus,+20%
+Sovereign,Upgrades,[X1] Royal Seal Stacking Boost,Built-in Module
+Sovereign,Special: Sovereign Stacking Survival Aura,Description,"Bonus effect applied to each Sovereign, Imperial Sovereign in fleet."
+Sovereign,Special: Sovereign Stacking Survival Aura,Duplicate Aura Cap,5
+Sovereign,Special: Sovereign Stacking Survival Aura,Targets,"Friendly, Ships"
+Sovereign,Special: Sovereign Stacking Survival Aura,Range,40
+Sovereign,Special: Sovereign Stacking Survival Aura,Penetrative Survival,18750
+Sovereign,Special: Sovereign Stacking Survival Aura,Corrosive Survival,18750
+Sovereign,Special: Sovereign Stacking Survival Aura,Cold Snap Immune,Yes
+Sovereign,Special: Royal Seal Speed Burst,Description,Stay stationary for 1 second to gain a large burst of speed which decreases over 3 seconds. Stay stationary for 3 seconds to gain max speed.
+Sovereign,Special: Royal Seal Speed Burst,Duplicate Aura Cap,1
+Sovereign,Special: Royal Seal Speed Burst,Targets,"Friendly, Ships"
+Sovereign,Special: Royal Seal Speed Burst,Combat Speed,+120%
+Sovereign,Special: Royal Seal Speed Burst,Turn Speed,+50%
+Sovereign,Panel (with bonuses),Map Speed,90mph
+Sovereign,Gap,Upgrades,[U1] lines not seen; Royal Seal lines after Turn Speed may be cut
+Imperial Sovereign,Info,Tech,Draconian
+Imperial Sovereign,Info,Class,Assault
+Imperial Sovereign,Info,Tier,12.5
+Imperial Sovereign,Info,Max Weight,"550,000t"
+Imperial Sovereign,Info,Armor,"55,000,000"
+Imperial Sovereign,Info,Flagship,Flagship only
+Imperial Sovereign,Attack,Projectile Speed,+30%
+Imperial Sovereign,Attack,Penetrative Reload,+100%
+Imperial Sovereign,Attack,Penetrative Damage,+300%
+Imperial Sovereign,Attack,Building Damage,+20%
+Imperial Sovereign,Defense,Evade Bonus,+25%
+Imperial Sovereign,Movement,Combat Speed,40
+Imperial Sovereign,Movement,Turn Speed,65
+Imperial Sovereign,Movement,Map Speed,50mph
+Imperial Sovereign,Detection,Sonar Range,80
+Imperial Sovereign,Detection,Thermal Imaging Range,80
+Imperial Sovereign,Misc,Repair Time,3h 00s
+Imperial Sovereign,Misc,Slots W/A/S,8/4/6
+Imperial Sovereign,Misc,Cargo,"20,000,000t"
+Imperial Sovereign,Upgrades,[U1] Heavy Weapon Slot,+1
+Imperial Sovereign,Upgrades,[U2] Corrosive Survival,+60000 (+300%)
+Imperial Sovereign,Upgrades,[U2] Penetrative Survival,+60000 (+300%)
+Imperial Sovereign,Upgrades,[U2] Penetrative Reload,+25%
+Imperial Sovereign,Upgrades,[U2] Penetrative Accuracy,+15%
+Imperial Sovereign,Upgrades,[U2] Penetrative Damage,+25%
+Imperial Sovereign,Upgrades,[U3] Corrosive Survival,+70000 (+350%)
+Imperial Sovereign,Upgrades,[U3] Penetrative Survival,+70000 (+350%)
+Imperial Sovereign,Upgrades,[U3] Penetrative Reload,+25%
+Imperial Sovereign,Upgrades,[U3] Building Damage,+20%
+Imperial Sovereign,Upgrades,[X1] Corrosive Survival,+150000 (+750%)
+Imperial Sovereign,Upgrades,[X1] Penetrative Survival,+150000 (+750%)
+Imperial Sovereign,Upgrades,[X1] Evade Bonus,+20%
+Imperial Sovereign,Upgrades,[X1] Royal Seal Stacking Boost,Built-in Module
+Imperial Sovereign,Upgrades,[X1] Imperial Mandate Penetrative Damage,+20%
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Description,"Bonus effect applied to each Sovereign, Imperial Sovereign in fleet."
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Duplicate Aura Cap,1
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Targets,"Friendly, Ships"
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Range,40
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Penetrative Survival,150000
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Corrosive Survival,150000
+Imperial Sovereign,Special: Coat of Arms (Sovereign Flagship Fleet Wide Aura),Cold Snap Immune,Yes
+Imperial Sovereign,Special: Royal Seal Speed Burst,Description,Stay stationary for 1 second to gain a large burst of speed which decreases over 3 seconds. Stay stationary for 3 seconds to gain max speed.
+Imperial Sovereign,Special: Royal Seal Speed Burst,Duplicate Aura Cap,1
+Imperial Sovereign,Special: Royal Seal Speed Burst,Targets,"Friendly, Ships"
+Imperial Sovereign,Special: Royal Seal Speed Burst,Combat Speed,+120%
+Imperial Sovereign,Special: Royal Seal Speed Burst,Turn Speed,+50%
+Imperial Sovereign,Special: Imperial Mandate,Description,"Stay stationary for 1 second to gain bonus damage. Moving decreases bonus damage over 3 seconds. Stay stationary for 3 seconds to gain max damage. An indicator will display once at max damage. Bonus effect applied to each Sovereign, Imperial Sovereign in fleet."
+Imperial Sovereign,Special: Imperial Mandate,Duplicate Aura Cap,1
+Imperial Sovereign,Special: Imperial Mandate,Targets,"Friendly, Ships"
+Imperial Sovereign,Special: Imperial Mandate,Range,15
+Imperial Sovereign,Special: Imperial Mandate,Penetrative Damage,+30%
+Imperial Sovereign,Panel (with bonuses),Map Speed,90mph
+Oblivion Worldeater,Info,Tech,Draconian
+Oblivion Worldeater,Info,Class,Assault
+Oblivion Worldeater,Info,Tier,13.5
+Oblivion Worldeater,Info,Max Weight,"900,000t"
+Oblivion Worldeater,Info,Armor,"205,000,000"
+Oblivion Worldeater,Info,Flagship,Flagship only
+Oblivion Worldeater,Attack,Swarm Time Cap,1 sec
+Oblivion Worldeater,Attack,Chaining Range,40
+Oblivion Worldeater,Attack,Projectile Speed,+30%
+Oblivion Worldeater,Attack,Penetrative Reload,+100%
+Oblivion Worldeater,Attack,Penetrative Damage,+300%
+Oblivion Worldeater,Attack,Building Damage,+20%
+Oblivion Worldeater,Defense,Evade Bonus,+25%
+Oblivion Worldeater,Movement,Combat Speed,40
+Oblivion Worldeater,Movement,Turn Speed,65
+Oblivion Worldeater,Movement,Map Speed,50mph
+Oblivion Worldeater,Detection,Sonar Range,80
+Oblivion Worldeater,Detection,Thermal Imaging Range,80
+Oblivion Worldeater,Misc,Repair Time,3h 00s
+Oblivion Worldeater,Misc,Slots W/A/S,8/4/6
+Oblivion Worldeater,Misc,Cargo,"20,000,000t"
+Oblivion Worldeater,Upgrades,[CAP] Penetrative Survival,"+200,000 (+1000%)"
+Oblivion Worldeater,Upgrades,[CAP] Armor Points,"+15,000,000"
+Oblivion Worldeater,Upgrades,[CAP] Evade Bonus,+5%
+Oblivion Worldeater,Upgrades,[CAP] Capital Flagship Corrosive Survival Aura (applies to all Capital level hulls),"+80,000 (+400%)"
+Oblivion Worldeater,Upgrades,[CAP] Capital Flagship Penetrative Survival Aura (applies to all Capital level hulls),"+80,000 (+400%)"
+Oblivion Worldeater,Upgrades,[CAP] Indulgence Missile Field Duration,+1 sec
+Oblivion Worldeater,Upgrades,[CAP] Eternal Feast - Frenzy Combat Speed Buff,+10%
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),Description,"Bonus effect applied to each Worldeater, Worldeater Capital, Oblivion Worldeater, Oblivion Worldeater - Capital in fleet."
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),Stacks Per Kill,1
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),Stacks up to,5 times
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),Duplicate Aura Cap,1
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),At Max Stacks: Targets,"Friendly, Ships"
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),At Max Stacks: Frenzy Duration,5 sec
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),At Max Stacks: Combat Speed,+20%
+Oblivion Worldeater,Special: Frenzy (Eternal Feast),Cold Snap Immune,Yes
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Description,"Bonus effect applied to each Worldeater, Worldeater Capital, Oblivion Worldeater, Oblivion Worldeater - Capital in fleet."
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Duplicate Aura Cap,1
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Targets,"Friendly, Ships"
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Range,40
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Penetrative Survival,320000
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Corrosive Survival,320000
+Oblivion Worldeater,Special: End's Embrace (Worldeater Flagship Fleet Wide Aura),Cold Snap Immune,Yes
+Oblivion Worldeater,Special: Built-in Missile Launcher: Indulgence,Description,Fires a missile that leaves an anti-armor aura on impact. Field Duration 3 sec. Penetrative Armour -2% per stack.
+Oblivion Worldeater,Special: Built-in Missile Launcher: Indulgence,Weapon,"Missile, Penetrative, Salvo 1, Reload 5, Projectile Speed 275, Firing Angle 75°, Range 140, Accuracy 300, Wall/Mountain/Flak/Countermeasure Evasion 100%"
+Oblivion Worldeater,Special: Built-in Missile Launcher: Indulgence,Notes,"Not affected by reload, damage-typed or weapon-typed bonuses. Range not used for AI targeting."
+Oblivion Worldeater,Panel (with bonuses),Map Speed,90mph
+Oblivion Worldeater,Gap,Upgrades,[U1]-[X1] lines above [CAP] not seen
+Apex Stormbreaker,Info,Tech,Forsaken
+Apex Stormbreaker,Info,Class,Assault
+Apex Stormbreaker,Info,Tier,14
+Apex Stormbreaker,Info,Max Weight,"1,400,000t"
+Apex Stormbreaker,Info,Armor,"354,000,000"
+Apex Stormbreaker,Info,Flagship,Flagship only
+Apex Stormbreaker,Attack,Projectile Speed,+30%
+Apex Stormbreaker,Attack,Corrosive Reload,+100%
+Apex Stormbreaker,Attack,Corrosive Damage,+320%
+Apex Stormbreaker,Attack,Building Damage,+30%
+Apex Stormbreaker,Defense,Evade Bonus,+25%
+Apex Stormbreaker,Movement,Combat Speed,43
+Apex Stormbreaker,Movement,Turn Speed,65
+Apex Stormbreaker,Movement,Map Speed,50mph
+Apex Stormbreaker,Detection,Sonar Range,80
+Apex Stormbreaker,Detection,Thermal Imaging Range,80
+Apex Stormbreaker,Misc,Repair Time,3h 00s
+Apex Stormbreaker,Misc,Slots W/A/S,8/4/6
+Apex Stormbreaker,Misc,Cargo,"20,000,000t"
+Apex Stormbreaker,Upgrades,[U1] Heavy Weapon Slot,+1
+Apex Stormbreaker,Upgrades,[U2] Corrosive Survival,"+135,000 (+675%)"
+Apex Stormbreaker,Upgrades,[U2] Penetrative Survival,"+135,000 (+675%)"
+Apex Stormbreaker,Upgrades,[U2] Corrosive Damage,+15%
+Apex Stormbreaker,Upgrades,[U3] Heavy Armor Slots,+1
+Apex Stormbreaker,Upgrades,[U3] Corrosive Survival,"+185,000 (+925%)"
+Apex Stormbreaker,Upgrades,[U3] Penetrative Survival,"+185,000 (+925%)"
+Apex Stormbreaker,Upgrades,[U3] Corrosive Damage,+15%
+Apex Stormbreaker,Upgrades,[X1] Heavy Armor Slots,+1
+Apex Stormbreaker,Upgrades,[X1] Corrosive Survival,"+200,000 (+1000%)"
+Apex Stormbreaker,Upgrades,[X1] Penetrative Survival,"+200,000 (+1000%)"
+Apex Stormbreaker,Upgrades,[X1] Evade Bonus,+5%
+Apex Stormbreaker,Upgrades,[X1] Corrosive Damage,+15%
+Apex Stormbreaker,Upgrades,[X1] Multi Shot,+1
+Apex Stormbreaker,Upgrades,[CAP] Corrosive Survival,"+460,000 (+2300%)"
+Apex Stormbreaker,Upgrades,[CAP] Penetrative Survival,"+460,000 (+2300%)"
+Apex Stormbreaker,Upgrades,[CAP] Armor Points,"+25,000,000"
+Apex Stormbreaker,Upgrades,[CAP] Evade Bonus,+10%
+Apex Stormbreaker,Upgrades,[CAP] Corrosive Damage,+25%
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Description,"Bonus effect applied to each Stormbreaker, Apex Stormbreaker in fleet."
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Duplicate Aura Cap,1
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Targets,"Friendly, Ships"
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Range,40
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Penetrative Survival,420000
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Corrosive Survival,420000
+Apex Stormbreaker,Special: Apex Stormbreaker Survival Aura,Cold Snap Immune,Yes
+Apex Stormbreaker,Special: Built-in Gigavolt Scattergun,Weapon,"Scatter Gun, Corrosive, Damage 7,500,000, Salvo 1, Multi Shot 3, Reload 10, Projectile Speed 450, Firing Angle 65°, Splash 40, Range 95, Spread 40, Stun Time 2 sec"
+Apex Stormbreaker,Special: Built-in Gigavolt Scattergun,Notes,"Not affected by reload, damage-typed, splash or weapon-typed bonuses. Range not used for AI targeting."
+Apex Stormbreaker,Panel (with bonuses),Map Speed,90mph
+Arion,Info,Tech,Legion
+Arion,Info,Class,Assault
+Arion,Info,Tier,15
+Arion,Info,Max Weight,"2,200,000t"
+Arion,Info,Armor,"570,000,000"
+Arion,Info,Flagship,Not flagship-only (no flag shown)
+Arion,Attack,Projectile Speed,+30%
+Arion,Attack,Penetrative Reload,+100%
+Arion,Attack,Penetrative Damage,+320%
+Arion,Attack,Building Damage,+30%
+Arion,Defense,Evade Bonus,+25%
+Arion,Movement,Combat Speed,40
+Arion,Movement,Turn Speed,65
+Arion,Movement,Map Speed,50mph
+Arion,Detection,Sonar Range,80
+Arion,Detection,Thermal Imaging Range,80
+Arion,Misc,Repair Time,3h 00s
+Arion,Misc,Slots W/A/S,8/4/6
+Arion,Misc,Cargo,"20,000,000t"
+Arion,Upgrades,[U1] Heavy Weapon Slot,+1
+Arion,Upgrades,[U2] Corrosive Survival,"+215,000 (+1075%)"
+Arion,Upgrades,[U2] Penetrative Survival,"+215,000 (+1075%)"
+Arion,Upgrades,[U2] Penetrative Damage,+15%
+Arion,Special: Arion Survival Aura,Description,"Bonus effect applied to each Arion, Exalted Arion in fleet."
+Arion,Special: Arion Survival Aura,Duplicate Aura Cap,5
+Arion,Special: Arion Survival Aura,Targets,"Friendly, Ships"
+Arion,Special: Arion Survival Aura,Range,40
+Arion,Special: Arion Survival Aura,Penetrative Survival,90000
+Arion,Special: Arion Survival Aura,Corrosive Survival,90000
+Arion,Special: Arion Survival Aura,Cold Snap Immune,Yes
+Arion,Special: Unbridled Charge,Description,Gradually increases maximum speed while moving. Resets while stationary.
+Arion,Special: Unbridled Charge,Stacks up to,10 times
+Arion,Special: Unbridled Charge,At Max Stacks: Combat Speed,+50%
+Arion,Special: Unbridled Charge,At Max Stacks: Turn Speed,-30%
+Arion,Panel (with bonuses),Map Speed,90mph
+Exalted Arion,Info,Tech,Legion
+Exalted Arion,Info,Class,Assault
+Exalted Arion,Info,Tier,15
+Exalted Arion,Info,Max Weight,"2,200,000t"
+Exalted Arion,Info,Armor,"627,000,000"
+Exalted Arion,Info,Flagship,Flagship only
+Exalted Arion,Attack,Projectile Speed,+30%
+Exalted Arion,Attack,Penetrative Reload,+100%
+Exalted Arion,Attack,Penetrative Damage,+320%
+Exalted Arion,Attack,Building Damage,+30%
+Exalted Arion,Defense,Evade Bonus,+25%
+Exalted Arion,Movement,Combat Speed,40
+Exalted Arion,Movement,Turn Speed,65
+Exalted Arion,Movement,Map Speed,50mph
+Exalted Arion,Detection,Sonar Range,80
+Exalted Arion,Detection,Thermal Imaging Range,80
+Exalted Arion,Misc,Repair Time,3h 00s
+Exalted Arion,Misc,Slots W/A/S,8/4/6
+Exalted Arion,Misc,Cargo,"20,000,000t"
+Exalted Arion,Upgrades,[U1] Heavy Weapon Slot,+1
+Exalted Arion,Upgrades,[U2] Corrosive Survival,"+215,000 (+1075%)"
+Exalted Arion,Upgrades,[U2] Penetrative Survival,"+215,000 (+1075%)"
+Exalted Arion,Upgrades,[U2] Penetrative Damage,+15%
+Exalted Arion,Special: Exalted Arion Survival Aura,Description,"Bonus effect applied to each Arion, Exalted Arion in fleet."
+Exalted Arion,Special: Exalted Arion Survival Aura,Duplicate Aura Cap,1
+Exalted Arion,Special: Exalted Arion Survival Aura,Targets,"Friendly, Ships"
+Exalted Arion,Special: Exalted Arion Survival Aura,Range,40
+Exalted Arion,Special: Exalted Arion Survival Aura,Penetrative Survival,480000
+Exalted Arion,Special: Exalted Arion Survival Aura,Corrosive Survival,480000
+Exalted Arion,Special: Exalted Arion Survival Aura,Cold Snap Immune,Yes
+Exalted Arion,Special: Unbridled Charge,Description,Gradually increases maximum speed while moving. Resets while stationary.
+Exalted Arion,Special: Unbridled Charge,Stacks up to,10 times
+Exalted Arion,Special: Unbridled Charge,Duplicate Aura Cap,1
+Exalted Arion,Special: Unbridled Charge,At Max Stacks: Combat Speed,+50%
+Exalted Arion,Special: Unbridled Charge,At Max Stacks: Turn Speed,-30%
+Exalted Arion,Panel (with bonuses),Map Speed,90mph
+Harlock's Triton,Info,Tech,Forsaken
+Harlock's Triton,Info,Class,Assault
+Harlock's Triton,Info,Tier,3
+Harlock's Triton,Info,Max Weight,"14,905t"
+Harlock's Triton,Info,Armor Points,"38,000"
+Harlock's Triton,Attack,Building Damage,+100%
+Harlock's Triton,Attack,Wall Damage,+100%
+Harlock's Triton,Attack,Anti-Mortar Range,+80%
+Harlock's Triton,Attack,Anti-Missile Range,+45%
+Harlock's Triton,Defense,Ballistic Survival,360
+Harlock's Triton,Defense,Explosive Survival,360
+Harlock's Triton,Defense,Penetrative Survival,900
+Harlock's Triton,Defense,Evade Bonus,-10%
+Harlock's Triton,Movement,Combat Speed,10
+Harlock's Triton,Movement,Turn Speed,10
+Harlock's Triton,Movement,Map Speed,20mph
+Harlock's Triton,Misc,Repair Duration,1h 18m 00s
+Harlock's Triton,Misc,Weapon Slots,10
+Harlock's Triton,Misc,Armor Slots,5
+Harlock's Triton,Misc,Special Slots,3
+Harlock's Triton,Misc,Cargo,"3,272,018t"
+Leviathan A (R),Info,Tech,Forsaken
+Leviathan A (R),Info,Class,Assault
+Leviathan A (R),Info,Tier,1
+Leviathan A (R),Info,Max Weight,"3,222t"
+Leviathan A (R),Info,Armor Points,"4,834"
+Leviathan A (R),Defense,Evade Bonus,-30%
+Leviathan A (R),Movement,Combat Speed,11
+Leviathan A (R),Movement,Turn Speed,12
+Leviathan A (R),Movement,Map Speed,26mph
+Leviathan A (R),Misc,Repair Duration,17m 11s
+Leviathan A (R),Misc,Weapon Slots,5
+Leviathan A (R),Misc,Armor Slots,3
+Leviathan A (R),Misc,Special Slots,2
+Leviathan A (R),Misc,Cargo,"900,000t"
+Leviathan A (R),Misc,Repair Modifier,75%
+Missile Cruiser,Info,Tech,Draconian
+Missile Cruiser,Info,Class,Assault
+Missile Cruiser,Info,Tier,1
+Missile Cruiser,Info,Max Weight,"7,246t"
+Missile Cruiser,Info,Armor Points,"5,700"
+Missile Cruiser,Attack,Penetrative Reload,+40%
+Missile Cruiser,Defense,Ballistic Survival,360
+Missile Cruiser,Defense,Explosive Survival,360
+Missile Cruiser,Defense,Penetrative Survival,720
+Missile Cruiser,Defense,Evade Bonus,-10%
+Missile Cruiser,Movement,Combat Speed,10
+Missile Cruiser,Movement,Turn Speed,10
+Missile Cruiser,Movement,Map Speed,22mph
+Missile Cruiser,Misc,Repair Duration,20m 16s
+Missile Cruiser,Misc,Weapon Slots,6
+Missile Cruiser,Misc,Armor Slots,4
+Missile Cruiser,Misc,Special Slots,3
+Missile Cruiser,Misc,Cargo,"827,224t"
+Sea Scorpion,Info,Tech,Forsaken
+Sea Scorpion,Info,Class,Assault
+Sea Scorpion,Info,Tier,1
+Sea Scorpion,Info,Max Weight,"4,500t"
+Sea Scorpion,Info,Armor Points,750
+Sea Scorpion,Defense,Evade Bonus,-30%
+Sea Scorpion,Movement,Combat Speed,12
+Sea Scorpion,Movement,Turn Speed,13
+Sea Scorpion,Movement,Map Speed,27mph
+Sea Scorpion,Misc,Weapon Slots,7
+Sea Scorpion,Misc,Armor Slots,1
+Sea Scorpion,Misc,Special Slots,3
+Sea Scorpion,Misc,Cargo,"395,000t"
+Leviathan,Info,Tech,Forsaken
+Leviathan,Info,Class,Assault
+Leviathan,Info,Tier,1
+Leviathan,Info,Max Weight,"3,222t"
+Leviathan,Info,Armor Points,"1,074"
+Leviathan,Defense,Evade Bonus,-40%
+Leviathan,Movement,Combat Speed,10
+Leviathan,Movement,Turn Speed,11
+Leviathan,Movement,Map Speed,23mph
+Leviathan,Misc,Weapon Slots,5
+Leviathan,Misc,Armor Slots,3
+Leviathan,Misc,Special Slots,2
+Leviathan,Misc,Cargo,"374,006t"
+Leviathan,Misc,Repair Modifier,75%
+Interceptor V2-H (RS),Info,Tech,Draconian
+Interceptor V2-H (RS),Info,Class,Assault
+Interceptor V2-H (RS),Info,Tier,2
+Interceptor V2-H (RS),Info,Max Weight,"6,548t"
+Interceptor V2-H (RS),Info,Armor Points,"16,000"
+Interceptor V2-H (RS),Attack,Ship DPS,40
+Interceptor V2-H (RS),Attack,Structure DPS,20
+Interceptor V2-H (RS),Attack,Penetrative Reload,+110%
+Interceptor V2-H (RS),Attack,Flak Evade Bonus,+30%
+Interceptor V2-H (RS),Attack,Penetrative Damage,+35%
+Interceptor V2-H (RS),Attack,Concussive Damage,+40%
+Interceptor V2-H (RS),Attack,Retargetable,True
+Interceptor V2-H (RS),Defense,Ballistic Survival,540
+Interceptor V2-H (RS),Defense,Concussive Survival,900
+Interceptor V2-H (RS),Defense,Corrosive Survival,720
+Interceptor V2-H (RS),Defense,Explosive Survival,720
+Interceptor V2-H (RS),Defense,Penetrative Survival,900
+Interceptor V2-H (RS),Defense,Radioactive Survival,540
+Interceptor V2-H (RS),Defense,Evade Bonus,+25%
+Interceptor V2-H (RS),Defense,Unreactive,6s
+Interceptor V2-H (RS),Movement,Combat Speed,15
+Interceptor V2-H (RS),Movement,Turn Speed,20
+Interceptor V2-H (RS),Movement,Map Speed,30mph
+Interceptor V2-H (RS),Detection,Sonar Range,32
+Interceptor V2-H (RS),Detection,Thermal Imaging Range,75
+Interceptor V2-H (RS),Misc,Repair Duration,1h 06m 03s
+Interceptor V2-H (RS),Misc,Weapon Slots,8
+Interceptor V2-H (RS),Misc,Armor Slots,4
+Interceptor V2-H (RS),Misc,Special Slots,4
+Interceptor V2-H (RS),Misc,Cargo,"2,845,828t"
+Interceptor V2-H (RS),Panel (with bonuses),Building Damage,+10%
+Interceptor V2-H (RS),Panel (with bonuses),Evade Bonus,+40%
+Interceptor V2-H (RS),Panel (with bonuses),Map Speed,54mph
+Mercury,Info,Tech,Forsaken
+Mercury,Info,Class,Assault
+Mercury,Info,Tier,2
+Mercury,Info,Max Weight,"6,420t"
+Mercury,Info,Armor Points,"12,000"
+Mercury,Attack,Penetrative Reload,+20%
+Mercury,Attack,Retargetable,True
+Mercury,Defense,Penetrative Survival,540
+Mercury,Movement,Combat Speed,12
+Mercury,Movement,Turn Speed,18
+Mercury,Movement,Map Speed,25mph
+Mercury,Detection,Sonar Range,40
+Mercury,Misc,Repair Duration,35m 32s
+Mercury,Misc,Weapon Slots,6
+Mercury,Misc,Armor Slots,3
+Mercury,Misc,Special Slots,3
+Mercury,Misc,Cargo,"650,000t"
+Lightning Carrier,Info,Tech,Forsaken
+Lightning Carrier,Info,Class,Assault
+Lightning Carrier,Info,Tier,2.25
+Lightning Carrier,Info,Max Weight,"6,200t"
+Lightning Carrier,Info,Armor Points,"17,000"
+Lightning Carrier,Attack,Ballistic Range,+10%
+Lightning Carrier,Attack,Ballistic Reload,+30%
+Lightning Carrier,Attack,UAV Damage,+20%
+Lightning Carrier,Defense,Penetrative Survival,720
+Lightning Carrier,Defense,Evade Bonus,-10%
+Lightning Carrier,Movement,Combat Speed,14
+Lightning Carrier,Movement,Turn Speed,20
+Lightning Carrier,Movement,Map Speed,32mph
+Lightning Carrier,Misc,Repair Duration,19m 54s
+Lightning Carrier,Misc,Weapon Slots,7
+Lightning Carrier,Misc,Armor Slots,2
+Lightning Carrier,Misc,Special Slots,4
+Lightning Carrier,Misc,Cargo,"721,425t"
+Kodiak (RD),Info,Tech,Draconian
+Kodiak (RD),Info,Class,Assault
+Kodiak (RD),Info,Tier,3.25
+Kodiak (RD),Info,Max Weight,"9,000t"
+Kodiak (RD),Info,Armor Points,"42,000"
+Kodiak (RD),Attack,Ship DPS,50
+Kodiak (RD),Attack,Structure DPS,25
+Kodiak (RD),Attack,Penetrative Reload,+100%
+Kodiak (RD),Attack,Flak Evade Bonus,+30%
+Kodiak (RD),Attack,Penetrative Damage,+35%
+Kodiak (RD),Attack,Retargetable,True
+Kodiak (RD),Attack,Building Damage,+100%
+Kodiak (RD),Attack,Wall Damage,+100%
+Kodiak (RD),Attack,Anti-Mortar Range,+50%
+Kodiak (RD),Attack,Anti-Mortar Accuracy,+20%
+Kodiak (RD),Defense,Ballistic Survival,540
+Kodiak (RD),Defense,Corrosive Survival,990
+Kodiak (RD),Defense,Explosive Survival,720
+Kodiak (RD),Defense,Penetrative Survival,720
+Kodiak (RD),Defense,Radioactive Survival,360
+Kodiak (RD),Defense,Evade Bonus,+10%
+Kodiak (RD),Movement,Combat Speed,16
+Kodiak (RD),Movement,Turn Speed,13
+Kodiak (RD),Movement,Map Speed,27mph
+Kodiak (RD),Misc,Repair Duration,1h 26m 44s
+Kodiak (RD),Misc,Weapon Slots,10
+Kodiak (RD),Misc,Armor Slots,5
+Kodiak (RD),Misc,Special Slots,4
+Kodiak (RD),Misc,Cargo,"2,250,000t"
+Kodiak (RD),Panel (with bonuses),Building Damage,+120%
+Kodiak (RD),Panel (with bonuses),Evade Bonus,+28%
+Kodiak (RD),Panel (with bonuses),Map Speed,50mph
+Aegis,Info,Tech,Forsaken
+Aegis,Info,Class,Assault
+Aegis,Info,Tier,3.75
+Aegis,Info,Max Weight,"9,100t"
+Aegis,Info,Armor Points,"45,000"
+Aegis,Attack,Anti-Mortar Range,+60%
+Aegis,Attack,Anti-Missile Range,+35%
+Aegis,Attack,Anti-Mortar Accuracy,+20%
+Aegis,Attack,Anti-Missile Accuracy,+20%
+Aegis,Defense,Explosive Survival,540
+Aegis,Defense,Penetrative Survival,540
+Aegis,Defense,Radioactive Survival,540
+Aegis,Defense,Slow Resistance,+50%
+Aegis,Defense,Stun Resistance,+50%
+Aegis,Movement,Combat Speed,13
+Aegis,Movement,Turn Speed,12
+Aegis,Movement,Map Speed,27mph
+Aegis,Detection,Sonar Range,50
+Aegis,Detection,Thermal Imaging Range,80
+Aegis,Misc,Repair Duration,56m 00s
+Aegis,Misc,Weapon Slots,6
+Aegis,Misc,Armor Slots,4
+Aegis,Misc,Special Slots,3
+Aegis,Misc,Cargo,"4,426,764t"
+Aegis,Special: Field 1,Effect,Extinguishes enemy fire fields
+Aegis,Special: Field 1,Type / Affects,"Hostile, Ships"
+Aegis,Special: Field 1,Range,40
+Aegis,Special: Field 2,Type / Affects,"Friendly, Ships"
+Aegis,Special: Field 2,Range,40
+Aegis,Special: Field 2,Ballistic Survival,720
+Aegis,Special: Field 2,Penetrative Survival,720
+Aegis,Special: Field 2,Explosive Survival,720
+Aegis,Special: Field 2,Concussive Survival,720
+Aegis,Special: Field 2,Radioactive Survival,720
+Aegis,Panel (with bonuses),Building Damage,+10%
+Aegis,Panel (with bonuses),Evade Bonus,+20%
+Aegis,Panel (with bonuses),Map Speed,50mph
+Aegis,Gap,Field 2,panel list cut at Radioactive Survival; more lines possible
+Proto-Mastodon,Info,Description,Randomly launches Cryo Missiles in place of normal ones.
+Proto-Mastodon,Info,Tech,Draconian
+Proto-Mastodon,Info,Class,Assault
+Proto-Mastodon,Info,Tier,3.75
+Proto-Mastodon,Info,Max Weight,"12,300t"
+Proto-Mastodon,Info,Armor Points,"50,000"
+Proto-Mastodon,Attack,Penetrative Reload,+130%
+Proto-Mastodon,Attack,Flak Evade Bonus,+30%
+Proto-Mastodon,Attack,Remote Targeting Range,+75%
+Proto-Mastodon,Attack,Remote Targeting Type,Missile
+Proto-Mastodon,Attack,Remote Targeting Falloff,-60%
+Proto-Mastodon,Attack,Building Damage,+25%
+Proto-Mastodon,Attack,Wall Damage,+25%
+Proto-Mastodon,Defense,Ballistic Survival,540
+Proto-Mastodon,Defense,Explosive Survival,540
+Proto-Mastodon,Defense,Penetrative Survival,720
+Proto-Mastodon,Defense,Radioactive Survival,540
+Proto-Mastodon,Movement,Combat Speed,11
+Proto-Mastodon,Movement,Turn Speed,18
+Proto-Mastodon,Movement,Map Speed,27mph
+Proto-Mastodon,Misc,Repair Duration,1h 29s
+Proto-Mastodon,Misc,Weapon Slots,10
+Proto-Mastodon,Misc,Armor Slots,5
+Proto-Mastodon,Misc,Special Slots,4
+Proto-Mastodon,Misc,Cargo,"1,750,000t"
+Proto-Mastodon,Special,Random Launch Override,Weapon Type Missile -> Cryo Missile
+Proto-Mastodon,Panel (with bonuses),Building Damage,+38%
+Proto-Mastodon,Panel (with bonuses),Evade Bonus,+20%
+Proto-Mastodon,Panel (with bonuses),Map Speed,50mph
+Rhino (RS),Info,Tech,Forsaken
+Rhino (RS),Info,Class,Assault
+Rhino (RS),Info,Tier,4
+Rhino (RS),Info,Max Weight,"10,309t"
+Rhino (RS),Info,Armor Points,"60,000"
+Rhino (RS),Attack,Ship DPS,70
+Rhino (RS),Attack,Structure DPS,35
+Rhino (RS),Attack,Penetrative Reload,+140%
+Rhino (RS),Attack,Penetrative Damage,+35%
+Rhino (RS),Attack,Remote Targeting Range,+50%
+Rhino (RS),Attack,Remote Targeting Type,Missile
+Rhino (RS),Attack,Remote Targeting Falloff,-40%
+Rhino (RS),Defense,Ballistic Survival,540
+Rhino (RS),Defense,Corrosive Survival,1170
+Rhino (RS),Defense,Explosive Survival,720
+Rhino (RS),Defense,Penetrative Survival,900
+Rhino (RS),Defense,Radioactive Survival,900
+Rhino (RS),Defense,Evade Bonus,+10%
+Rhino (RS),Defense,Unreactive,0.01s
+Rhino (RS),Defense,Turret Defense,540
+Rhino (RS),Movement,Combat Speed,16
+Rhino (RS),Movement,Turn Speed,13
+Rhino (RS),Movement,Map Speed,35mph
+Rhino (RS),Detection,Sonar Range,60
+Rhino (RS),Detection,Thermal Imaging Range,50
+Rhino (RS),Misc,Repair Duration,1h 46m 33s
+Rhino (RS),Misc,Weapon Slots,15
+Rhino (RS),Misc,Armor Slots,5
+Rhino (RS),Misc,Special Slots,5
+Rhino (RS),Misc,Cargo,"4,319,440t"
+Rhino (RS),Panel (with bonuses),Building Damage,+10%
+Rhino (RS),Panel (with bonuses),Evade Bonus,+28%
+Rhino (RS),Panel (with bonuses),Map Speed,63mph
+Zoe's Apollo,Info,Tech,Forsaken
+Zoe's Apollo,Info,Class,Assault
+Zoe's Apollo,Info,Tier,5
+Zoe's Apollo,Info,Max Weight,"8,540t"
+Zoe's Apollo,Info,Armor Points,"95,000"
+Zoe's Apollo,Info,Flagship,Flagship only
+Zoe's Apollo,Attack,Multi Shot,+1
+Zoe's Apollo,Attack,Penetrative Accuracy,+40%
+Zoe's Apollo,Attack,Penetrative Reload,+140%
+Zoe's Apollo,Attack,Penetrative Damage,+50%
+Zoe's Apollo,Attack,Retargetable,True
+Zoe's Apollo,Attack,Anti-Missile Range,+15%
+Zoe's Apollo,Attack,Anti-Missile Accuracy,+40%
+Zoe's Apollo,Defense,Corrosive Survival,1350
+Zoe's Apollo,Defense,Penetrative Survival,1350
+Zoe's Apollo,Defense,Evade Bonus,+10%
+Zoe's Apollo,Defense,Defense Handicap,50%
+Zoe's Apollo,Movement,Combat Speed,14
+Zoe's Apollo,Movement,Turn Speed,13
+Zoe's Apollo,Movement,Map Speed,35mph
+Zoe's Apollo,Misc,Repair Duration,1h 30m 00s
+Zoe's Apollo,Misc,Weapon Slots,10
+Zoe's Apollo,Misc,Armor Slots,5
+Zoe's Apollo,Misc,Special Slots,5
+Zoe's Apollo,Misc,Cargo,"5,231,550t"
+Zoe's Apollo,Special: Accelerate,Description,Increases combat and turn speed as long as you continue moving while not being stunned or slowed.
+Zoe's Apollo,Special: Accelerate,At Maximum: Duplicate Aura Cap,5
+Zoe's Apollo,Special: Accelerate,Targets,"Friendly, Ships"
+Zoe's Apollo,Special: Accelerate,Combat Speed,+150%
+Zoe's Apollo,Special: Accelerate,Turn Speed,+200%
+Zoe's Apollo,Special: Accelerate,Cold Snap Immune,Yes
+Zoe's Apollo,Special: Accelerate,Slow Threshold,30%
+Zoe's Apollo,Special: Accelerate,Max Stop Time,3 sec
+Zoe's Apollo,Special: Accelerate,Recharge Time,5 sec
+Zoe's Apollo,Special: Flagship Effect,Description,"Bonus effect applied to each Apollo, Zoe's Apollo in fleet."
+Zoe's Apollo,Special: Flagship Effect,Targets,"Friendly, Ships"
+Zoe's Apollo,Special: Flagship Effect,Range,40
+Zoe's Apollo,Special: Flagship Effect,Corrosive Defense,+40%
+Zoe's Apollo,Special: Flagship Effect,Penetrative Defense,+40%
+Zoe's Apollo,Special: Flagship Effect,Penetrative Reload,+50%
+Zoe's Apollo,Panel (with bonuses),Building Damage,+10%
+Zoe's Apollo,Panel (with bonuses),Evade Bonus,+28%
+Zoe's Apollo,Panel (with bonuses),Map Speed,63mph
+Apollo,Info,Tech,Forsaken
+Apollo,Info,Class,Assault
+Apollo,Info,Tier,5
+Apollo,Info,Max Weight,"8,540t"
+Apollo,Info,Armor Points,"80,000"
+Apollo,Attack,Penetrative Accuracy,+40%
+Apollo,Attack,Penetrative Reload,+140%
+Apollo,Attack,Penetrative Damage,+50%
+Apollo,Attack,Retargetable,True
+Apollo,Attack,Anti-Missile Accuracy,+35%
+Apollo,Defense,Corrosive Survival,1080
+Apollo,Defense,Penetrative Survival,1080
+Apollo,Movement,Combat Speed,14
+Apollo,Movement,Turn Speed,13
+Apollo,Movement,Map Speed,35mph
+Apollo,Misc,Repair Duration,1h 30m 00s
+Apollo,Misc,Weapon Slots,10
+Apollo,Misc,Armor Slots,5
+Apollo,Misc,Special Slots,5
+Apollo,Misc,Cargo,"5,231,550t"
+Apollo,Special: Accelerate,Description,Increases combat and turn speed as long as you continue moving while not being stunned or slowed.
+Apollo,Special: Accelerate,At Maximum: Duplicate Aura Cap,5
+Apollo,Special: Accelerate,Targets,"Friendly, Ships"
+Apollo,Special: Accelerate,Cold Snap Immune,Yes
+Apollo,Special: Accelerate,Slow Threshold,30%
+Apollo,Special: Accelerate,Max Stop Time,3 sec
+Apollo,Special: Accelerate,Recharge Time,5 sec
+Apollo,Gap,Accelerate,Combat/Turn Speed % not shown in tooltip (Zoe's Apollo: +150%/+200%); no panel captured
+Skyfire Carrier (RS),Info,Tech,Reaver
+Skyfire Carrier (RS),Info,Class,Assault
+Skyfire Carrier (RS),Info,Tier,6
+Skyfire Carrier (RS),Info,Max Weight,"12,200t"
+Skyfire Carrier (RS),Info,Armor Points,"90,000"
+Skyfire Carrier (RS),Attack,Swarm Time Cap,1 sec
+Skyfire Carrier (RS),Attack,Chaining Range,70
+Skyfire Carrier (RS),Attack,Chain Count,2
+Skyfire Carrier (RS),Attack,Ship DPS,600
+Skyfire Carrier (RS),Attack,Building Damage,+110%
+Skyfire Carrier (RS),Attack,Anti-Missile Accuracy,+35%
+Skyfire Carrier (RS),Attack,UAV Damage,+70%
+Skyfire Carrier (RS),Defense,Corrosive Survival,860
+Skyfire Carrier (RS),Defense,Penetrative Survival,950
+Skyfire Carrier (RS),Defense,Tactical Field Resistance,+50%
+Skyfire Carrier (RS),Movement,Combat Speed,25
+Skyfire Carrier (RS),Movement,Turn Speed,25
+Skyfire Carrier (RS),Movement,Map Speed,35mph
+Skyfire Carrier (RS),Misc,Repair Duration,3h 00s
+Skyfire Carrier (RS),Misc,Weapon Slots,8
+Skyfire Carrier (RS),Misc,Armor Slots,4
+Skyfire Carrier (RS),Misc,Special Slots,6
+Skyfire Carrier (RS),Misc,Cargo,"5,231,550t"
+Skyfire Carrier (RS),Special: Berserk,Description,"Taking damage triggers Overload. Bonus effect applied to each Skyfire Carrier, Gutspill's Skyfire Carrier in fleet. Affects all ships in fleet."
+Skyfire Carrier (RS),Special: Berserk,Trigger,"4,000 armor points"
+Skyfire Carrier (RS),Special: Berserk,Berserk Duration,10 sec
+Skyfire Carrier (RS),Special: Berserk Overload,Splash,115
+Skyfire Carrier (RS),Special: Berserk Overload,Splash Minimum,100%
+Skyfire Carrier (RS),Special: Berserk Overload,Wall Evasion,100%
+Skyfire Carrier (RS),Special: Berserk Overload,Mountain Evasion,100%
+Skyfire Carrier (RS),Special: Berserk Overload,Range,200
+Skyfire Carrier (RS),Special: Berserk Overload,Stun Time,5 sec
+Skyfire Carrier (RS),Special: Berserk Overload,vs Buildings,5 sec
+Skyfire Carrier (RS),Special: Berserk Overload,Projectile Speed,+150%
+Skyfire Carrier (RS),Special: Berserk Overload,Reset Reload,Yes
+Skyfire Carrier (RS),Special: Aura,Duplicate Aura Cap,5
+Skyfire Carrier (RS),Special: Aura,Targets,"Friendly, Ships"
+Skyfire Carrier (RS),Special: Aura,Stun Resistance,+10%
+Skyfire Carrier (RS),Panel (with bonuses),Building Damage,+131%
+Skyfire Carrier (RS),Panel (with bonuses),Evade Bonus,+20%
+Skyfire Carrier (RS),Panel (with bonuses),Map Speed,63mph
+Skyfire Carrier (RS),Special: Berserk Overload,Tech,Reaver
+Skyfire Carrier (RS),Special: Berserk Overload,Combat Speed,+75%
+Skyfire Carrier (RS),Special: Aura,Description,"Bonus effect applied to each Skyfire Carrier, Gutspill's Skyfire Carrier in fleet."
+Skyfire Carrier (RS),Special: Aura,Penetrative Survival,252
+Skyfire Carrier (RS),Special: Aura,Corrosive Survival,252
+Skyfire Carrier (RS),Special: Aura,Projectile Speed,+5%
+Gutspill's Phoenix,Info,Tech,Reaver
+Gutspill's Phoenix,Info,Class,Assault
+Gutspill's Phoenix,Info,Tier,6
+Gutspill's Phoenix,Info,Max Weight,"9,150t"
+Gutspill's Phoenix,Info,Armor Points,"95,000"
+Gutspill's Phoenix,Info,Flagship,Flagship only
+Gutspill's Phoenix,Info,Weapon Type,Missile
+Gutspill's Phoenix,Attack,Penetrative Accuracy,+25%
+Gutspill's Phoenix,Attack,Penetrative Reload,+40%
+Gutspill's Phoenix,Attack,Penetrative Damage,+50%
+Gutspill's Phoenix,Attack,Retargetable,True
+Gutspill's Phoenix,Attack,Anti-Missile Range,+15%
+Gutspill's Phoenix,Attack,Anti-Missile Accuracy,+35%
+Gutspill's Phoenix,Defense,Corrosive Survival,1170
+Gutspill's Phoenix,Defense,Penetrative Survival,1080
+Gutspill's Phoenix,Defense,Evade Bonus,+15%
+Gutspill's Phoenix,Movement,Combat Speed,21
+Gutspill's Phoenix,Movement,Turn Speed,50
+Gutspill's Phoenix,Movement,Map Speed,35mph
+Gutspill's Phoenix,Misc,Repair Duration,2h 31m 00s
+Gutspill's Phoenix,Misc,Weapon Slots,8
+Gutspill's Phoenix,Misc,Armor Slots,4
+Gutspill's Phoenix,Misc,Special Slots,6
+Gutspill's Phoenix,Misc,Cargo,"5,231,550t"
+Gutspill's Phoenix,Special: Flagship Effect,Description,"Bonus effect applied to each Phoenix, Gutspill's Phoenix in fleet."
+Gutspill's Phoenix,Special: Flagship Effect,Duplicate Aura Cap,1
+Gutspill's Phoenix,Special: Flagship Effect,Targets,"Friendly, Ships"
+Gutspill's Phoenix,Special: Flagship Effect,Accuracy,+20%
+Gutspill's Phoenix,Special: Flagship Effect,Combat Speed,+15%
+Gutspill's Phoenix,Special: Flagship Effect,Projectile Speed,+50%
+Gutspill's Phoenix,Special: Flagship Effect,Penetrative Reload,+50%
+Gutspill's Phoenix,Special: Flagship Effect,Turn Speed,+20%
+Gutspill's Phoenix,Special: Berserk,Description,"Taking damage triggers Overload. Bonus effect applied to each Phoenix, Gutspill's Phoenix in fleet. Affects all ships in fleet."
+Gutspill's Phoenix,Special: Berserk,Trigger,650 armor points
+Gutspill's Phoenix,Special: Berserk,Berserk Duration,10 sec
+Gutspill's Phoenix,Special: Berserk,Duplicate Aura Cap,1
+Gutspill's Phoenix,Special: Berserk,Targets,"Friendly, Ships"
+Gutspill's Phoenix,Special: Abilities,Fire Field Speed Bonus,+50%
+Gutspill's Phoenix,Special: Abilities,Range,30
+Gutspill's Phoenix,Special: Abilities,Stun Resistance,+10%
+Gutspill's Phoenix,Special: Point Defense System,Description,"Built in Point Defense System; range not used for AI targeting; not affected by damage typed, reload or splash bonuses; can be used with and for remote targeting."
+Gutspill's Phoenix,Special: Point Defense System,Weapon Type / Damage Type,Missile / Penetrative
+Gutspill's Phoenix,Special: Point Defense System,Damage,10
+Gutspill's Phoenix,Special: Point Defense System,Wall Damage,0.1
+Gutspill's Phoenix,Special: Point Defense System,Building Damage,0.1
+Gutspill's Phoenix,Special: Point Defense System,Salvo,1
+Gutspill's Phoenix,Special: Point Defense System,Reload Time,0.2
+Gutspill's Phoenix,Special: Point Defense System,Splash,10
+Gutspill's Phoenix,Special: Point Defense System,Splash Minimum,70%
+Gutspill's Phoenix,Special: Point Defense System,Wall/Mountain/Flak Evasion,100% / 100% / 100%
+Gutspill's Phoenix,Special: Random Launch Override,Weapon Type,Missile (stun projectile; not affected by reload/damage-typed/splash bonuses)
+Gutspill's Phoenix,Special: Random Launch Override,Stun Time,6 sec
+Gutspill's Phoenix,Special: Random Launch Override,vs Buildings,6 sec
+Gutspill's Phoenix,Panel (with bonuses),Building Damage,+10%
+Gutspill's Phoenix,Panel (with bonuses),Evade Bonus,+32%
+Gutspill's Phoenix,Panel (with bonuses),Map Speed,63mph
+Gutspill's Phoenix,Special: Random Launch Override,Projectile Speed,250
+Gutspill's Phoenix,Special: Random Launch Override,Splash,25
+Gutspill's Phoenix,Special: Random Launch Override,Splash Minimum,70%
+Gutspill's Phoenix,Special: Random Launch Override,Accuracy,100
+Gutspill's Phoenix,Special: Random Launch Override,Range,76
+Gutspill's Phoenix,Special: Point Defense System,Projectile Speed,750
+Gutspill's Phoenix,Special: Point Defense System,Range,50
+Gutspill's Phoenix,Special: Point Defense System,Accuracy,100
+Gutspill's Phoenix,Special: Berserk Overload,Targets,"Friendly, Ships"
+Gutspill's Phoenix,Special: Berserk Overload,Penetrative Survival,810
+Gutspill's Phoenix,Special: Berserk Overload,Corrosive Survival,810
+Gutspill's Phoenix,Special: Berserk Overload,Penetrative Damage,+25%
+Gutspill's Phoenix,Special: Berserk Overload,Penetrative Reload,+75%
+Gutspill's Phoenix,Special: Phoenix Aura,Description,"Bonus effect applied to each Phoenix, Gutspill's Phoenix in fleet."
+Gutspill's Phoenix,Special: Phoenix Aura,Duplicate Aura Cap,1
+Gutspill's Phoenix,Special: Phoenix Aura,Targets,"Friendly, Ships"
+Gutspill's Phoenix,Special: Phoenix Aura,Combat Speed,+75%
+Gutspill's Phoenix,Special: Phoenix Aura,Penetrative Survival,180
+Gutspill's Phoenix,Special: Phoenix Aura,Corrosive Survival,180
+Gutspill's Phoenix,Special: Phoenix Aura,Penetrative Damage,+15%
+Gutspill's Phoenix,Special: Phoenix Aura,Penetrative Reload,+25%
+Gutspill's Phoenix,Special: Phoenix Aura,Turn Speed,+50%
+Gutspill's Phoenix,Special: Phoenix Aura,Stun Resistance,+10%
+Phoenix,Info,Tech,Reaver
+Phoenix,Info,Class,Assault
+Phoenix,Info,Tier,6
+Phoenix,Info,Max Weight,"9,150t"
+Phoenix,Info,Armor Points,"95,000"
+Phoenix,Attack,Penetrative Accuracy,+25%
+Phoenix,Attack,Penetrative Reload,+40%
+Phoenix,Attack,Penetrative Damage,+50%
+Phoenix,Attack,Retargetable,True
+Phoenix,Attack,Anti-Missile Range,+15%
+Phoenix,Attack,Anti-Missile Accuracy,+35%
+Phoenix,Defense,Corrosive Survival,1170
+Phoenix,Defense,Penetrative Survival,1080
+Phoenix,Defense,Evade Bonus,+15%
+Phoenix,Movement,Combat Speed,21
+Phoenix,Movement,Turn Speed,50
+Phoenix,Movement,Map Speed,35mph
+Phoenix,Misc,Repair Duration,2h 31m 00s
+Phoenix,Misc,Weapon Slots,8
+Phoenix,Misc,Armor Slots,4
+Phoenix,Misc,Special Slots,6
+Phoenix,Misc,Cargo,"5,231,550t"
+Phoenix,Special: Abilities,Fire Field Speed Bonus,+50%
+Phoenix,Special: Phoenix Aura,Description,"Bonus effect applied to each Phoenix, Gutspill's Phoenix in fleet."
+Phoenix,Special: Phoenix Aura,Duplicate Aura Cap,1
+Phoenix,Special: Phoenix Aura,Targets,"Friendly, Ships"
+Phoenix,Special: Phoenix Aura,Range,30
+Phoenix,Special: Phoenix Aura,Combat Speed,+75%
+Phoenix,Special: Phoenix Aura,Penetrative Survival,180
+Phoenix,Special: Phoenix Aura,Corrosive Survival,180
+Phoenix,Special: Phoenix Aura,Penetrative Damage,+15%
+Phoenix,Special: Phoenix Aura,Penetrative Reload,+25%
+Phoenix,Special: Phoenix Aura,Turn Speed,+50%
+Phoenix,Special: Phoenix Aura,Stun Resistance,+10%
+Phoenix,Special: Point Defense System,Weapon Type / Damage Type,Missile / Penetrative
+Phoenix,Special: Point Defense System,Damage,10
+Phoenix,Special: Point Defense System,Wall Damage,0.1
+Phoenix,Special: Point Defense System,Building Damage,0.1
+Phoenix,Special: Point Defense System,Salvo,1
+Phoenix,Special: Point Defense System,Reload Time,0.2
+Phoenix,Special: Point Defense System,Projectile Speed,750
+Phoenix,Special: Point Defense System,Splash,10
+Phoenix,Special: Point Defense System,Range,50
+Phoenix,Special: Point Defense System,Accuracy,100
+Phoenix,Special: Point Defense System,Wall/Mountain/Flak Evasion,100% / 100% / 100%
+Phoenix,Special: Point Defense System,Notes,Not affected by reload or splash bonuses; range not used for AI targeting
+Manticore,Info,Tech,Scourge
+Manticore,Info,Class,Assault
+Manticore,Info,Tier,7
+Manticore,Info,Max Weight,"20,000t"
+Manticore,Info,Armor Points,"125,000"
+Manticore,Attack,Ship DPS,"1,000"
+Manticore,Attack,Structure DPS,250
+Manticore,Attack,Anti-Missile Range,+10%
+Manticore,Attack,Anti-Missile Accuracy,+25%
+Manticore,Defense,Corrosive Survival,810
+Manticore,Defense,Penetrative Survival,810
+Manticore,Defense,Evade Bonus,+20%
+Manticore,Defense,Tactical Field Resistance,+70%
+Manticore,Movement,Combat Speed,28
+Manticore,Movement,Turn Speed,25
+Manticore,Movement,Map Speed,37mph
+Manticore,Misc,Repair Duration,3h 00s
+Manticore,Misc,Weapon Slots,8
+Manticore,Misc,Armor Slots,4
+Manticore,Misc,Special Slots,6
+Manticore,Misc,CIC Slots,1
+Manticore,Misc,Cargo,"6,000,000t"
+Proto-Apollo,Info,Tech,Forsaken
+Proto-Apollo,Info,Class,Assault
+Proto-Apollo,Info,Tier,7.5
+Proto-Apollo,Info,Max Weight,"20,000t"
+Proto-Apollo,Info,Armor Points,"140,000"
+Proto-Apollo,Info,Weapon Weight,-20%
+Proto-Apollo,Attack,Penetrative Accuracy,+50%
+Proto-Apollo,Attack,Projectile Speed,+125%
+Proto-Apollo,Attack,Penetrative Reload,+150%
+Proto-Apollo,Attack,Penetrative Damage,+75%
+Proto-Apollo,Attack,Retargetable,True
+Proto-Apollo,Attack,Anti-Missile Accuracy,+40%
+Proto-Apollo,Defense,Corrosive Survival,1500
+Proto-Apollo,Defense,Penetrative Survival,1500
+Proto-Apollo,Defense,Tactical Field Resistance,+70%
+Proto-Apollo,Movement,Combat Speed,16
+Proto-Apollo,Movement,Turn Speed,13
+Proto-Apollo,Movement,Map Speed,35mph
+Proto-Apollo,Misc,Repair Duration,3h 00s
+Proto-Apollo,Misc,Weapon Slots,10
+Proto-Apollo,Misc,Armor Slots,5
+Proto-Apollo,Misc,Special Slots,6
+Proto-Apollo,Misc,Cargo,"3,000,000t"
+Proto-Apollo,Upgrades,[U2] Penetrative Reload,+50%
+Proto-Apollo,Upgrades,[U2] Penetrative Damage,+75%
+Proto-Apollo,Upgrades,[U3] Corrosive Survival,4500 (+140.625%)
+Proto-Apollo,Upgrades,[U3] Penetrative Survival,4500 (+140.625%)
+Proto-Apollo,Upgrades,[U3] Penetrative Damage,+75%
+Proto-Apollo,Special: Accelerate,Duplicate Aura Cap,5
+Proto-Apollo,Special: Accelerate,Targets,"Friendly, Ships"
+Proto-Apollo,Special: Accelerate,Combat Speed,+150%
+Proto-Apollo,Special: Accelerate,Turn Speed,+200%
+Proto-Apollo,Special: Accelerate,Cold Snap Immune,Yes
+Proto-Apollo,Special: Accelerate,Slow Threshold,60%
+Proto-Apollo,Special: Accelerate,Max Stop Time,3 sec
+Proto-Apollo,Special: Accelerate,Recharge Time,5 sec
+Proto-Apollo,Panel (with bonuses),Building Damage,+10%
+Proto-Apollo,Panel (with bonuses),Evade Bonus,+20%
+Proto-Apollo,Panel (with bonuses),Map Speed,63mph
+Saturn,Info,Tech,Forsaken
+Saturn,Info,Class,Assault
+Saturn,Info,Tier,8
+Saturn,Info,Max Weight,"40,000t"
+Saturn,Info,Armor Points,"175,000"
+Saturn,Attack,Corrosive Damage,+100%
+Saturn,Defense,Corrosive Survival,12000
+Saturn,Defense,Penetrative Survival,1450
+Saturn,Defense,Evade Bonus,+20%
+Saturn,Defense,Tactical Field Resistance,+70%
+Saturn,Movement,Combat Speed,20
+Saturn,Movement,Turn Speed,30
+Saturn,Movement,Map Speed,42mph
+Saturn,Detection,Sonar Range,64
+Saturn,Misc,Repair Duration,3h 00s
+Saturn,Misc,Weapon Slots,8
+Saturn,Misc,Armor Slots,4
+Saturn,Misc,Special Slots,6
+Saturn,Misc,Cargo,"6,000,000t"
+Saturn,Upgrades,[U1] Corrosive Damage,+12%
+Saturn,Upgrades,[U2] Unlocks,Saturn CIC slot and two Saturn CICs
+Saturn,Upgrades,[U3] Corrosive Dmg Aura,+10%
+Saturn,Upgrades,[U3] Corrosive Survival Aura,600
+Saturn,Special: Saturn Defense Ring,Description,"Bonus effect applied to each Saturn, Rock Ring Saturn in fleet."
+Saturn,Special: Saturn Defense Ring,Duplicate Aura Cap,5
+Saturn,Special: Saturn Defense Ring,Targets,"Friendly, Ships"
+Saturn,Special: Saturn Defense Ring,Combat Speed,+10%
+Saturn,Special: Saturn Defense Ring,Penetrative Survival,1818
+Saturn,Special: Saturn Defense Ring,Corrosive Survival,1818
+Saturn,Special: Saturn Defense Ring,Cold Snap Immune,Yes
+Saturn,Special: Gaseous Decay,Duplicate Aura Cap,5
+Saturn,Special: Gaseous Decay,Targets,"Hostile, Buildings/Turrets/Walls"
+Saturn,Special: Gaseous Decay,Range,60
+Saturn,Special: Gaseous Decay,Corrosive Building Defense,-10%
+Saturn,Special: Gaseous Decay,Cold Snap Immune,Yes
+Saturn,Panel (with bonuses),Building Damage,+10%
+Saturn,Panel (with bonuses),Evade Bonus,+36%
+Saturn,Panel (with bonuses),Map Speed,77mph
+Pegasus,Info,Tech,Legion
+Pegasus,Info,Class,Assault
+Pegasus,Info,Tier,8.5
+Pegasus,Info,Max Weight,"40,000t"
+Pegasus,Info,Armor Points,"220,000"
+Pegasus,Info,Weapon Weight,-20%
+Pegasus,Attack,Penetrative Range,-30%
+Pegasus,Attack,Penetrative Reload,+100%
+Pegasus,Attack,Penetrative Damage,+275%
+Pegasus,Attack,Anti-Missile Accuracy,+40%
+Pegasus,Defense,Corrosive Survival,5200
+Pegasus,Defense,Penetrative Survival,5200
+Pegasus,Defense,Evade Bonus,+25%
+Pegasus,Movement,Combat Speed,34
+Pegasus,Movement,Turn Speed,35
+Pegasus,Movement,Map Speed,35mph
+Pegasus,Misc,Repair Duration,3h 00s
+Pegasus,Misc,Weapon Slots,8
+Pegasus,Misc,Armor Slots,2
+Pegasus,Misc,Special Slots,6
+Pegasus,Misc,CIC Slots,1
+Pegasus,Misc,Cargo,"6,000,000t"
+Pegasus,Upgrades,[U2] Penetrative Survival,+2000 (+112.5%)
+Pegasus,Upgrades,[U2] Corrosive Survival,+2000 (+112.5%)
+Pegasus,Upgrades,[U3] Penetrative Survival,+3000 (+159.38%)
+Pegasus,Upgrades,[U3] Corrosive Survival,+3000 (+159.38%)
+Pegasus,Upgrades,[U3] Penetrative Damage,+15%
+Pegasus,Upgrades,[X1] Enables,Turin X CIC and Nessus X CIC
+Pegasus,Special: Pegasus Assault Mode,Description,"Grants increased reload after being stationary for 2 sec. Bonus effect applied to each Pegasus, War Pegasus in fleet."
+Pegasus,Special: Pegasus Assault Mode,Duplicate Aura Cap,5
+Pegasus,Special: Pegasus Assault Mode,Targets,"Friendly, Ships"
+Pegasus,Special: Pegasus Assault Mode,Range,60
+Pegasus,Special: Pegasus Assault Mode,Penetrative Reload,+20%
+Pegasus,Panel (with bonuses),Building Damage,+10%
+Pegasus,Panel (with bonuses),Evade Bonus,+40%
+Pegasus,Panel (with bonuses),Map Speed,63mph
+Pegasus,Gap,Pegasus Assault Mode,list cut after Penetrative Reload; more lines possible
+Nemesis X,Info,Tech,Draconian
+Nemesis X,Info,Class,Assault
+Nemesis X,Info,Tier,8
+Nemesis X,Info,Max Weight,"40,000t"
+Nemesis X,Info,Armor Points,"175,000"
+Nemesis X,Attack,Penetrative Reload,+100%
+Nemesis X,Attack,Penetrative Damage,+175%
+Nemesis X,Attack,Anti-Missile Accuracy,+30%
+Nemesis X,Defense,Corrosive Survival,1450
+Nemesis X,Defense,Penetrative Survival,12000
+Nemesis X,Defense,Tactical Field Resistance,+70%
+Nemesis X,Movement,Combat Speed,34
+Nemesis X,Movement,Turn Speed,20
+Nemesis X,Movement,Map Speed,35mph
+Nemesis X,Misc,Repair Duration,3h 00s
+Nemesis X,Misc,Weapon Slots,8
+Nemesis X,Misc,Armor Slots,4
+Nemesis X,Misc,Special Slots,6
+Nemesis X,Misc,Cargo,"6,000,000t"
+Nemesis X,Upgrades,[U1] Bonus Combat Speed Aura for all Nemesis X,3%
+Nemesis X,Upgrades,[U1] Max Aura Stacks,5
+Nemesis X,Upgrades,[U2] Unlocks,Nemesis Mine Layer built-in weapon
+Nemesis X,Upgrades,[U2] Mine Damage,"6,000"
+Nemesis X,Upgrades,[U2] Penetrative Reload,20%
+Nemesis X,Upgrades,[U3] Pen Dmg Aura,+4%
+Nemesis X,Upgrades,[U3] Max Aura Stacks,5
+Nemesis X,Upgrades,[U3] Penetrative Survival,+5000
+Nemesis X,Special: Cryo Emitter - Chilling Aura,Duplicate Aura Cap,5
+Nemesis X,Special: Cryo Emitter - Chilling Aura,Targets,"Hostile, Ships"
+Nemesis X,Special: Cryo Emitter - Chilling Aura,Range,110
+Nemesis X,Special: Cryo Emitter - Chilling Aura,Combat Speed,-15%
+Nemesis X,Special: Cryo Emitter - Chilling Aura,Cold Snap Immune,Yes
+Nemesis X,Panel (with bonuses),Building Damage,+10%
+Nemesis X,Panel (with bonuses),Evade Bonus,+20%
+Nemesis X,Panel (with bonuses),Map Speed,63mph
+Nemesis X,Info,Skin seen,Party Crasher Skin (Neme-sisters)
+Zealot,Info,Tech,Scourge
+Zealot,Info,Class,Assault
+Zealot,Info,Tier,9
+Zealot,Info,Max Weight,"80,000t"
+Zealot,Info,Armor Points,"400,000"
+Zealot,Attack,Corrosive Range,-30%
+Zealot,Attack,Penetrative Range,-30%
+Zealot,Attack,Corrosive Reload,+100%
+Zealot,Attack,Corrosive Damage,+400%
+Zealot,Attack,Building Damage,+20%
+Zealot,Movement,Combat Speed,48
+Zealot,Movement,Turn Speed,40
+Zealot,Movement,Map Speed,42mph
+Zealot,Detection,Sonar Range,64
+Zealot,Misc,Repair Duration,3h 00s
+Zealot,Misc,Weapon Slots,8
+Zealot,Misc,Armor Slots,4
+Zealot,Misc,Special Slots,6
+Zealot,Misc,Cargo,"7,000,000t"
+Zealot,Upgrades,[U1] Projectile Speed,+20%
+Zealot,Upgrades,[U2] Evade Bonus,+20%
+Zealot,Upgrades,[U2] Splash,+10%
+Zealot,Upgrades,[U3] Corrosive Survival,+6400 (+50%)
+Zealot,Upgrades,[U3] Penetrative Survival,+6400 (+50%)
+Zealot,Upgrades,[U3] Multi Shot,+2
+Zealot,Upgrades,[X1] Corrosive Survival,+12800 (+200%)
+Zealot,Upgrades,[X1] Penetrative Survival,+12800 (+200%)
+Zealot,Upgrades,[X1] Short Range Attack,Servitor Drone
+Zealot,Special: Zealous Fanatics Aura,Description,"Bonus effect applied to each Zealot, Devout Zealot in fleet."
+Zealot,Special: Zealous Fanatics Aura,Duplicate Aura Cap,5
+Zealot,Special: Zealous Fanatics Aura,Targets,"Friendly, Ships"
+Zealot,Special: Zealous Fanatics Aura,Range,16
+Zealot,Special: Zealous Fanatics Aura,Combat Speed,+2%
+Zealot,Special: Zealous Fanatics Aura,Penetrative Survival,3200
+Zealot,Special: Zealous Fanatics Aura,Corrosive Survival,3200
+Zealot,Special: Zealous Fanatics Aura,Cold Snap Immune,Yes
+Zealot,Panel (with bonuses),Building Damage,+32%
+Zealot,Panel (with bonuses),Evade Bonus,+20%
+Zealot,Panel (with bonuses),Map Speed,77mph
+Zealot,Info,Defense note,Tooltip has no Defense section (no base survivals); panel Evade +20% comes from upgrades/bonuses
+Heavy Cruiser MKII,Info,Tech,Draconian
+Heavy Cruiser MKII,Info,Class,Assault
+Heavy Cruiser MKII,Info,Tier,11
+Heavy Cruiser MKII,Info,Max Weight,"282,000t"
+Heavy Cruiser MKII,Info,Armor Points,"8,250,000"
+Heavy Cruiser MKII,Attack,Multi Shot,+2
+Heavy Cruiser MKII,Attack,Projectile Speed,+50%
+Heavy Cruiser MKII,Attack,Corrosive Reload,+70%
+Heavy Cruiser MKII,Attack,Corrosive Damage,+400%
+Heavy Cruiser MKII,Attack,Building Damage,+20%
+Heavy Cruiser MKII,Defense,Evade Bonus,+15%
+Heavy Cruiser MKII,Movement,Combat Speed,35
+Heavy Cruiser MKII,Movement,Turn Speed,40
+Heavy Cruiser MKII,Movement,Map Speed,42mph
+Heavy Cruiser MKII,Detection,Sonar Range,64
+Heavy Cruiser MKII,Detection,Thermal Imaging Range,80
+Heavy Cruiser MKII,Misc,Repair Duration,3h 00s
+Heavy Cruiser MKII,Misc,Weapon Slots,8
+Heavy Cruiser MKII,Misc,Armor Slots,4
+Heavy Cruiser MKII,Misc,Special Slots,6
+Heavy Cruiser MKII,Misc,Cargo,"20,000,000t"
+Heavy Cruiser MKII,Upgrades,[U1] Heavy Weapon Slot,+1
+Heavy Cruiser MKII,Upgrades,[U1] Projectile Speed,+50%
+Heavy Cruiser MKII,Upgrades,[U2] Evade Bonus,+15%
+Heavy Cruiser MKII,Upgrades,[U2] Corrosive Survival,"+87,500 (+437%)"
+Heavy Cruiser MKII,Upgrades,[U2] Penetrative Survival,"+87,500 (+437%)"
+Heavy Cruiser MKII,Upgrades,[U2] Corrosive Damage,+50%
+Heavy Cruiser MKII,Upgrades,[U3] Multi Shot,+2
+Heavy Cruiser MKII,Upgrades,[X1] Corrosive Survival,"+156,000 (+780%)"
+Heavy Cruiser MKII,Upgrades,[X1] Penetrative Survival,"+156,000 (+780%)"
+Heavy Cruiser MKII,Upgrades,[X1] Splash,+15%
+Heavy Cruiser MKII,Upgrades,[X1] Combat Speed Aura,+3% per hull at X1
+Heavy Cruiser MKII,Special: Survival Aura,Description,"Heavy Cruiser MKII Survival Aura. Bonus effect applied to each Heavy Cruiser MKII, Greta's Heavy Cruiser MKII in fleet."
+Heavy Cruiser MKII,Special: Survival Aura,Duplicate Aura Cap,5
+Heavy Cruiser MKII,Special: Survival Aura,Targets,"Friendly, Ships"
+Heavy Cruiser MKII,Special: Survival Aura,Range,40
+Heavy Cruiser MKII,Special: Survival Aura,Penetrative Survival,6000
+Heavy Cruiser MKII,Special: Survival Aura,Corrosive Survival,6000
+Heavy Cruiser MKII,Special: Survival Aura,Cold Snap Immune,Yes
+Heavy Cruiser MKII,Special: Powder Keg,Description,"Built in Powder Keg: corrosive pellets that cause enemy ships to detonate upon death, dealing massive splash damage. Not affected by specials. Range not used for AI targeting."
+Heavy Cruiser MKII,Special: Powder Keg,Detonation Damage,"750000 (Corrosive, Splash 40, Max Stack 1)"
+Heavy Cruiser MKII,Special: Powder Keg,Weapon Type / Damage Type,Scatter Gun / Corrosive
+Heavy Cruiser MKII,Special: Powder Keg,Salvo,1
+Heavy Cruiser MKII,Special: Powder Keg,Multi Shot,2
+Heavy Cruiser MKII,Special: Powder Keg,Reload Time,3
+Heavy Cruiser MKII,Special: Powder Keg,Projectile Speed,700
+Heavy Cruiser MKII,Special: Powder Keg,Splash,40
+Heavy Cruiser MKII,Special: Powder Keg,Range,90
+Heavy Cruiser MKII,Special: Powder Keg,Spread,15
+Heavy Cruiser MKII,Panel (with bonuses),Building Damage,+20%
+Heavy Cruiser MKII,Panel (with bonuses),Evade Bonus,+15%
+Heavy Cruiser MKII,Panel (with bonuses),Map Speed,77mph
+Greta's Heavy Cruiser MKII,Info,Tech,Draconian
+Greta's Heavy Cruiser MKII,Info,Class,Assault
+Greta's Heavy Cruiser MKII,Info,Tier,11
+Greta's Heavy Cruiser MKII,Info,Max Weight,"282,000t"
+Greta's Heavy Cruiser MKII,Info,Armor Points,"8,250,000"
+Greta's Heavy Cruiser MKII,Info,Flagship,Flagship only
+Greta's Heavy Cruiser MKII,Attack,Multi Shot,+2
+Greta's Heavy Cruiser MKII,Attack,Projectile Speed,+50%
+Greta's Heavy Cruiser MKII,Attack,Corrosive Reload,+70%
+Greta's Heavy Cruiser MKII,Attack,Corrosive Damage,+400%
+Greta's Heavy Cruiser MKII,Attack,Building Damage,+30%
+Greta's Heavy Cruiser MKII,Defense,Evade Bonus,+15%
+Greta's Heavy Cruiser MKII,Movement,Combat Speed,35
+Greta's Heavy Cruiser MKII,Movement,Turn Speed,40
+Greta's Heavy Cruiser MKII,Movement,Map Speed,42mph
+Greta's Heavy Cruiser MKII,Detection,Sonar Range,64
+Greta's Heavy Cruiser MKII,Detection,Thermal Imaging Range,80
+Greta's Heavy Cruiser MKII,Misc,Repair Duration,3h 00s
+Greta's Heavy Cruiser MKII,Misc,Weapon Slots,8
+Greta's Heavy Cruiser MKII,Misc,Armor Slots,4
+Greta's Heavy Cruiser MKII,Misc,Special Slots,6
+Greta's Heavy Cruiser MKII,Misc,Cargo,"20,000,000t"
+Greta's Heavy Cruiser MKII,Upgrades,(same upgrade list as Heavy Cruiser MKII),see Heavy Cruiser MKII
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Description,"Bonus effect applied to each Heavy Cruiser MKII, Greta's Heavy Cruiser MKII in fleet."
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Duplicate Aura Cap,1
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Targets,"Friendly, Ships"
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Range,40
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Penetrative Survival,47750
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Corrosive Survival,47750
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Scatter Gun Reload,+15%
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Splash,+15%
+Greta's Heavy Cruiser MKII,Special: Greta's Pride,Cold Snap Immune,Yes
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Description,"Built in Powder Keg: corrosive pellets that cause enemy ships to detonate upon death, dealing massive splash damage. Not affected by specials. Range not used for AI targeting."
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Detonation Damage,"750000 (Corrosive, Splash 40, Max Stack 1)"
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Weapon Type / Damage Type,Scatter Gun / Corrosive
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Salvo,1
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Multi Shot,2
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Reload Time,3
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Projectile Speed,700
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Splash,40
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Range,90
+Greta's Heavy Cruiser MKII,Special: Powder Keg,Spread,15
+Greta's Heavy Cruiser MKII,Panel (with bonuses),Building Damage,+30%
+Greta's Heavy Cruiser MKII,Panel (with bonuses),Evade Bonus,+15%
+Greta's Heavy Cruiser MKII,Panel (with bonuses),Map Speed,77mph
+Confessor,Info,Tech,Scourge
+Confessor,Info,Class,Assault
+Confessor,Info,Tier,11.5
+Confessor,Info,Max Weight,"282,000t"
+Confessor,Info,Armor Points,"16,000,000"
+Confessor,Attack,Projectile Speed,+30%
+Confessor,Attack,Penetrative Reload,+100%
+Confessor,Attack,Penetrative Damage,+300%
+Confessor,Attack,Building Damage,+20%
+Confessor,Attack,Anti-Missile Accuracy,+40%
+Confessor,Defense,Evade Bonus,+25%
+Confessor,Movement,Combat Speed,38
+Confessor,Movement,Turn Speed,65
+Confessor,Movement,Map Speed,50mph
+Confessor,Detection,Sonar Range,80
+Confessor,Detection,Thermal Imaging Range,80
+Confessor,Misc,Repair Duration,3h 00s
+Confessor,Misc,Weapon Slots,8
+Confessor,Misc,Armor Slots,4
+Confessor,Misc,Special Slots,6
+Confessor,Misc,Cargo,"20,000,000t"
+Confessor,Upgrades,[U1] Heavy Weapon Slot,+1
+Confessor,Upgrades,[U2] Penetrative Reload,+25%
+Confessor,Upgrades,[U2] Penetrative Damage,+25%
+Confessor,Upgrades,[U2] Penetrative Accuracy,+15%
+Confessor,Upgrades,[U3] Corrosive Survival,+95000 (+475%)
+Confessor,Upgrades,[U3] Penetrative Survival,+95000 (+475%)
+Confessor,Upgrades,[U3] Building Damage,+20%
+Confessor,Upgrades,[X1] Corrosive Survival,+180000 (+900%)
+Confessor,Upgrades,[X1] Penetrative Survival,+180000 (+900%)
+Confessor,Upgrades,[X1] Building Damage,+20%
+Confessor,Upgrades,[X1] Evade Bonus,+5%
+Confessor,Upgrades,[X1] Mindkiller Upgrade,+2 Seconds Stun Time
+Confessor,Upgrades,[X1] Mindkiller Upgrade,Gains Rear Firing Arc
+Confessor,Upgrades,[X1] Mindkiller Upgrade,Gains -25% Evade Aura
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Description,"Bonus effect applied to each Confessor, Heretical Confessor in fleet."
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Duplicate Aura Cap,5
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Targets,"Friendly, Ships"
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Range,40
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Penetrative Survival,10000
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Corrosive Survival,10000
+Confessor,Special: Confessor Fleet Stacking Survival Aura,Cold Snap Immune,Yes
+Confessor,Special: Mindkiller Missile,Description,"Built in Mindkiller Missile: stuns for 1 second then slows enemies while increasing spread of enemy weapons. Not affected by reload, damage typed, splash or weapon typed bonuses. Range not used for AI targeting."
+Confessor,Special: Mindkiller Missile,Weapon Type / Damage Type,Missile / Penetrative
+Confessor,Special: Mindkiller Missile,Salvo,1
+Confessor,Special: Mindkiller Missile,Reload Time,8
+Confessor,Special: Mindkiller Missile,Projectile Speed,450
+Confessor,Special: Mindkiller Missile,Firing Angle,50°
+Confessor,Special: Mindkiller Missile,Splash,20
+Confessor,Special: Mindkiller Missile,Range,100
+Confessor,Special: Mindkiller Missile,Accuracy,100
+Confessor,Special: Mindkiller Missile,Stun Time,1 sec
+Confessor,Special: Mindkiller Missile,Wall/Mountain/Flak/Countermeasure Evasion,100% each
+Confessor,Panel (with bonuses),Building Damage,+20%
+Confessor,Panel (with bonuses),Evade Bonus,+25%
+Confessor,Panel (with bonuses),Map Speed,90mph
+Confessor,Gap,Mindkiller Missile,slow % and spread % values not shown in captured lines
+Heretical Confessor,Info,Tech,Scourge
+Heretical Confessor,Info,Class,Assault
+Heretical Confessor,Info,Tier,11.5
+Heretical Confessor,Info,Max Weight,"282,000t"
+Heretical Confessor,Info,Armor Points,"18,000,000"
+Heretical Confessor,Info,Flagship,Flagship only
+Heretical Confessor,Attack,Penetrative Reload,+100%
+Heretical Confessor,Attack,Anti-Missile Accuracy,+40%
+Heretical Confessor,Attack,Penetrative Damage,+300%
+Heretical Confessor,Attack,Projectile Speed,+30%
+Heretical Confessor,Attack,Building Damage,+20%
+Heretical Confessor,Defense,Evade Bonus,+25%
+Heretical Confessor,Movement,Combat Speed,38
+Heretical Confessor,Movement,Turn Speed,65
+Heretical Confessor,Detection,Sonar Range,80
+Heretical Confessor,Movement,Map Speed,50mph
+Heretical Confessor,Detection,Thermal Imaging Range,80
+Heretical Confessor,Misc,Repair Duration,3h 00s
+Heretical Confessor,Misc,Weapon Slots,8
+Heretical Confessor,Misc,Armor Slots,4
+Heretical Confessor,Misc,Special Slots,6
+Heretical Confessor,Misc,Cargo,"20,000,000t"
+Heretical Confessor,Upgrades,[U1] Heavy Weapon Slot,+1
+Heretical Confessor,Upgrades,[U2] Penetrative Reload,+25%
+Heretical Confessor,Upgrades,[U2] Penetrative Damage,+25%
+Heretical Confessor,Upgrades,[U2] Penetrative Accuracy,+15%
+Heretical Confessor,Upgrades,[U3] Corrosive Survival,+95000 (+475%)
+Heretical Confessor,Upgrades,[U3] Penetrative Survival,+95000 (+475%)
+Heretical Confessor,Upgrades,[U3] Building Damage,+20%
+Heretical Confessor,Upgrades,[X1] Corrosive Survival,+180000 (+900%)
+Heretical Confessor,Upgrades,[X1] Penetrative Survival,+180000 (+900%)
+Heretical Confessor,Upgrades,[X1] Building Damage,+20%
+Heretical Confessor,Upgrades,[X1] Evade Bonus,+5%
+Heretical Confessor,Upgrades,[X1] Mindkiller Upgrade,+2 Seconds Stun Time
+Heretical Confessor,Upgrades,[X1] Mindkiller Upgrade,Gains Rear Firing Arc
+Heretical Confessor,Upgrades,[X1] Mindkiller Upgrade,Tactical Field Gains -25% Evade Debuff
+Heretical Confessor,Special: Fear the Tyrant,Description,"Heretical Confessor Fleet Wide Aura. Bonus effect applied to each Confessor, Heretical Confessor in fleet."
+Heretical Confessor,Special: Fear the Tyrant,Duplicate Aura Cap,1
+Heretical Confessor,Special: Fear the Tyrant,Targets,"Friendly, Ships"
+Heretical Confessor,Special: Fear the Tyrant,Range,40
+Heretical Confessor,Special: Fear the Tyrant,Combat Speed,+10%
+Heretical Confessor,Special: Fear the Tyrant,Penetrative Survival,50000
+Heretical Confessor,Special: Fear the Tyrant,Corrosive Survival,50000
+Heretical Confessor,Special: Fear the Tyrant,Cold Snap Immune,Yes
+Heretical Confessor,Special: Mindkiller Missile,Values,"Same as Confessor (Missile/Penetrative, salvo 1, reload 8, proj speed 450, angle 50°, splash 20, range 100, acc 100, stun 1 sec)"
+Heretical Confessor,Panel (with bonuses),Building Damage,+20%
+Heretical Confessor,Panel (with bonuses),Evade Bonus,+25%
+Heretical Confessor,Panel (with bonuses),Map Speed,90mph
+Fenrir,Info,Tech,Forsaken
+Fenrir,Info,Class,Assault
+Fenrir,Info,Tier,12
+Fenrir,Info,Max Weight,"500,000t"
+Fenrir,Info,Armor Points,"28,000,000"
+Fenrir,Attack,Corrosive Reload,+100%
+Fenrir,Attack,Corrosive Damage,+300%
+Fenrir,Attack,Projectile Speed,+30%
+Fenrir,Attack,Building Damage,+20%
+Fenrir,Defense,Evade Bonus,+25%
+Fenrir,Movement,Combat Speed,40
+Fenrir,Movement,Turn Speed,65
+Fenrir,Detection,Sonar Range,80
+Fenrir,Movement,Map Speed,50mph
+Fenrir,Detection,Thermal Imaging Range,80
+Fenrir,Misc,Repair Duration,3h 00s
+Fenrir,Misc,Weapon Slots,8
+Fenrir,Misc,Armor Slots,4
+Fenrir,Misc,Special Slots,6
+Fenrir,Misc,Cargo,"20,000,000t"
+Fenrir,Upgrades,[U1] CIC Slot,+1
+Fenrir,Upgrades,[U2] Corrosive Reload,+25%
+Fenrir,Upgrades,[U2] Corrosive Damage,+25%
+Fenrir,Upgrades,[U2] Splash,+10%
+Fenrir,Upgrades,[U3] Corrosive Survival,+110000 (+550%)
+Fenrir,Upgrades,[U3] Penetrative Survival,+110000 (+550%)
+Fenrir,Upgrades,[U3] Building Damage,+20%
+Fenrir,Upgrades,[X1] Corrosive Survival,+210000 (+1050%)
+Fenrir,Upgrades,[X1] Penetrative Survival,+210000 (+1050%)
+Fenrir,Upgrades,[X1] Corrosive Damage,+50%
+Fenrir,Upgrades,[X1] Evade Bonus,+20%
+Fenrir,Special: Frenzy (Blood Moon),Stacks Per Kill,1
+Fenrir,Special: Frenzy (Blood Moon),Stacks up to,5 times
+Fenrir,Special: Frenzy (Blood Moon),Duplicate Aura Cap,5
+Fenrir,Special: Frenzy (Blood Moon),At Max Stacks: Targets,"Friendly, Ships"
+Fenrir,Special: Frenzy (Blood Moon),Frenzy Duration,10 sec
+Fenrir,Special: Frenzy (Blood Moon),Combat Speed,+10%
+Fenrir,Special: Frenzy (Blood Moon),Corrosive Reload,+20%
+Fenrir,Special: Frenzy (Blood Moon),Cold Snap Immune,Yes
+Fenrir,Special: Fenrir Survival Aura,Description,"Bonus effect applied to each Fenrir, Runic Fenrir in fleet."
+Fenrir,Special: Fenrir Survival Aura,Duplicate Aura Cap,5
+Fenrir,Special: Fenrir Survival Aura,Targets,"Friendly, Ships"
+Fenrir,Special: Fenrir Survival Aura,Range,40
+Fenrir,Special: Fenrir Survival Aura,Penetrative Survival,12500
+Fenrir,Special: Fenrir Survival Aura,Corrosive Survival,12500
+Fenrir,Special: Fenrir Survival Aura,Cold Snap Immune,Yes
+Fenrir,Panel (with bonuses),Building Damage,+20%
+Fenrir,Panel (with bonuses),Evade Bonus,+25%
+Fenrir,Panel (with bonuses),Map Speed,90mph
+Myrmidon,Info,Tech,Legion
+Myrmidon,Info,Class,Assault
+Myrmidon,Info,Tier,13
+Myrmidon,Info,Max Weight,"900,000t"
+Myrmidon,Info,Armor Points,"100,000,000"
+Myrmidon,Attack,Projectile Speed,+30%
+Myrmidon,Attack,Corrosive Reload,+100%
+Myrmidon,Attack,Corrosive Damage,+300%
+Myrmidon,Attack,Building Damage,+20%
+Myrmidon,Defense,Evade Bonus,+25%
+Myrmidon,Movement,Combat Speed,45
+Myrmidon,Movement,Turn Speed,65
+Myrmidon,Movement,Map Speed,50mph
+Myrmidon,Detection,Sonar Range,80
+Myrmidon,Detection,Thermal Imaging Range,80
+Myrmidon,Misc,Repair Duration,3h 00s
+Myrmidon,Misc,Weapon Slots,8
+Myrmidon,Misc,Armor Slots,4
+Myrmidon,Misc,Special Slots,6
+Myrmidon,Misc,Cargo,"20,000,000t"
+Myrmidon,Upgrades,[U1] CIC Slot,+1
+Myrmidon,Upgrades,[U2] Corrosive Survival,"+80,000 (+400%)"
+Myrmidon,Upgrades,[U2] Penetrative Survival,"+80,000 (+400%)"
+Myrmidon,Upgrades,[U2] Building Damage,+10%
+Myrmidon,Upgrades,[U3] Corrosive Damage,+30%
+Myrmidon,Upgrades,[U3] Corrosive Survival,"+120,000 (+600%)"
+Myrmidon,Upgrades,[U3] Penetrative Survival,"+120,000 (+600%)"
+Myrmidon,Upgrades,[X1] Corrosive Survival,"+150,000 (+750%)"
+Myrmidon,Upgrades,[X1] Penetrative Survival,"+150,000 (+750%)"
+Myrmidon,Upgrades,[X1] Evade Bonus,+20%
+Myrmidon,Upgrades,[X1] Multi Shot,+2
+Myrmidon,Special: Myrmidon Survival Aura,Description,"Bonus effect applied to each Myrmidon, Chosen Myrmidon in fleet."
+Myrmidon,Special: Myrmidon Survival Aura,Duplicate Aura Cap,5
+Myrmidon,Special: Myrmidon Survival Aura,Targets,"Friendly, Ships"
+Myrmidon,Special: Myrmidon Survival Aura,Range,40
+Myrmidon,Special: Myrmidon Survival Aura,Penetrative Survival,20000
+Myrmidon,Special: Myrmidon Survival Aura,Corrosive Survival,20000
+Myrmidon,Special: Myrmidon Survival Aura,Cold Snap Immune,Yes
+Myrmidon,Special: Ilium-Class Boarding Pod,Description,Built in Ilium-Class Boarding Pod: each pod drops a Corrosive Damage-over-Time aura. Splash min 100%.
+Myrmidon,Special: Ilium-Class Boarding Pod,Field Damage,"1,000,000"
+Myrmidon,Special: Ilium-Class Boarding Pod,Field Duration,4 sec
+Myrmidon,Special: Ilium-Class Boarding Pod,Damage Type,Corrosive
+Myrmidon,Special: Ilium-Class Boarding Pod,Salvo,1
+Myrmidon,Special: Ilium-Class Boarding Pod,Reload Time,5
+Myrmidon,Special: Ilium-Class Boarding Pod,Projectile Speed,100
+Myrmidon,Special: Ilium-Class Boarding Pod,Range,85
+Myrmidon,Special: Ilium-Class Boarding Pod,Accuracy,300
+Myrmidon,Special: Ilium-Class Boarding Pod,Wall/Mountain/Countermeasure Evasion,100% each
+Myrmidon,Special: Ilium-Class Boarding Pod,Notes,"Not affected by reload, damage typed or weapon typed bonuses"
+Myrmidon,Panel (with bonuses),Building Damage,+20%
+Myrmidon,Panel (with bonuses),Evade Bonus,+25%
+Myrmidon,Panel (with bonuses),Map Speed,90mph
+Chosen Myrmidon,Info,Tech,Legion
+Chosen Myrmidon,Info,Class,Assault
+Chosen Myrmidon,Info,Tier,13
+Chosen Myrmidon,Info,Max Weight,"900,000t"
+Chosen Myrmidon,Info,Armor Points,"100,000,000"
+Chosen Myrmidon,Info,Flagship,Flagship only
+Chosen Myrmidon,Attack,Projectile Speed,+30%
+Chosen Myrmidon,Attack,Corrosive Reload,+100%
+Chosen Myrmidon,Attack,Corrosive Damage,+300%
+Chosen Myrmidon,Attack,Building Damage,+20%
+Chosen Myrmidon,Defense,Evade Bonus,+25%
+Chosen Myrmidon,Movement,Combat Speed,45
+Chosen Myrmidon,Movement,Turn Speed,65
+Chosen Myrmidon,Movement,Map Speed,50mph
+Chosen Myrmidon,Detection,Sonar Range,80
+Chosen Myrmidon,Detection,Thermal Imaging Range,80
+Chosen Myrmidon,Misc,Repair Duration,3h 00s
+Chosen Myrmidon,Misc,Weapon Slots,8
+Chosen Myrmidon,Misc,Armor Slots,4
+Chosen Myrmidon,Misc,Special Slots,6
+Chosen Myrmidon,Misc,Cargo,"20,000,000t"
+Chosen Myrmidon,Upgrades,[U1] CIC Slot,+1
+Chosen Myrmidon,Upgrades,[U2] Corrosive Survival,"+80,000 (+400%)"
+Chosen Myrmidon,Upgrades,[U2] Penetrative Survival,"+80,000 (+400%)"
+Chosen Myrmidon,Upgrades,[U2] Building Damage,+10%
+Chosen Myrmidon,Upgrades,[U3] Corrosive Damage,+30%
+Chosen Myrmidon,Upgrades,[U3] Corrosive Survival,"+120,000 (+600%)"
+Chosen Myrmidon,Upgrades,[U3] Penetrative Survival,"+120,000 (+600%)"
+Chosen Myrmidon,Upgrades,[X1] Corrosive Survival,"+150,000 (+750%)"
+Chosen Myrmidon,Upgrades,[X1] Penetrative Survival,"+150,000 (+750%)"
+Chosen Myrmidon,Upgrades,[X1] Evade Bonus,+20%
+Chosen Myrmidon,Upgrades,[X1] Multi Shot,+2
+Chosen Myrmidon,Special: Unto Death,Description,"Unto Death Myrmidon Flagship Fleet Wide Aura. Bonus effect applied to each Myrmidon, Chosen Myrmidon in fleet."
+Chosen Myrmidon,Special: Unto Death,Duplicate Aura Cap,1
+Chosen Myrmidon,Special: Unto Death,Targets,"Friendly, Ships"
+Chosen Myrmidon,Special: Unto Death,Range,40
+Chosen Myrmidon,Special: Unto Death,Penetrative Survival,190000
+Chosen Myrmidon,Special: Unto Death,Corrosive Survival,190000
+Chosen Myrmidon,Special: Unto Death,Cold Snap Immune,Yes
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Description,"Built in Achaean-Class Boarding Pod: improved pod that drops a larger, slowing Corrosive Damage-over-Time aura. Splash min 100%."
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Field Damage,"1,500,000"
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Field Duration,4 sec
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Enemy Combat Speed,-20%
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Damage Type,Corrosive
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Salvo,1
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Reload Time,5
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Projectile Speed,100
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Range,85
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Accuracy,300
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Wall/Mountain/Countermeasure Evasion,100% each
+Chosen Myrmidon,Special: Achaean-Class Boarding Pod,Notes,"Not affected by reload, damage typed or weapon typed bonuses"
+Chosen Myrmidon,Panel (with bonuses),Building Damage,+20%
+Chosen Myrmidon,Panel (with bonuses),Evade Bonus,+25%
+Chosen Myrmidon,Panel (with bonuses),Map Speed,90mph
+Worldeater,Info,Tech,Draconian
+Worldeater,Info,Class,Assault
+Worldeater,Info,Tier,13.5
+Worldeater,Info,Max Weight,"900,000t"
+Worldeater,Info,Armor Points,"180,000,000"
+Worldeater,Attack,Swarm Time Cap,1 sec
+Worldeater,Attack,Chaining Range,40
+Worldeater,Attack,Projectile Speed,+30%
+Worldeater,Attack,Penetrative Reload,+100%
+Worldeater,Attack,Penetrative Damage,+300%
+Worldeater,Attack,Building Damage,+20%
+Worldeater,Defense,Evade Bonus,+25%
+Worldeater,Movement,Combat Speed,40
+Worldeater,Movement,Turn Speed,65
+Worldeater,Movement,Map Speed,50mph
+Worldeater,Detection,Sonar Range,80
+Worldeater,Detection,Thermal Imaging Range,80
+Worldeater,Misc,Repair Duration,3h 00s
+Worldeater,Misc,Weapon Slots,8
+Worldeater,Misc,Armor Slots,4
+Worldeater,Misc,Special Slots,6
+Worldeater,Misc,Cargo,"20,000,000t"
+Worldeater,Upgrades,[U1] CIC Slot,+1
+Worldeater,Upgrades,[U2] Corrosive Survival,"+100,000 (+500%)"
+Worldeater,Upgrades,[U2] Penetrative Survival,"+100,000 (+500%)"
+Worldeater,Upgrades,[U2] Penetrative Reload,+20%
+Worldeater,Upgrades,[U3] Heavy Armor Slots,+1
+Worldeater,Upgrades,[U3] Corrosive Survival,"+120,000 (+600%)"
+Worldeater,Upgrades,[U3] Penetrative Survival,"+120,000 (+600%)"
+Worldeater,Upgrades,[U3] Penetrative Damage,+35%
+Worldeater,Upgrades,[X1] Heavy Armor Slots,+1
+Worldeater,Upgrades,[X1] Corrosive Survival,"+360,000 (+1800%)"
+Worldeater,Upgrades,[X1] Penetrative Survival,"+360,000 (+1800%)"
+Worldeater,Upgrades,[X1] Evade Bonus,+10%
+Worldeater,Upgrades,[X1] UAV Chain Count,+1
+Worldeater,Upgrades,[CAP] Corrosive Survival,"+200,000 (+1000%)"
+Worldeater,Upgrades,[CAP] Penetrative Survival,"+200,000 (+1000%)"
+Worldeater,Upgrades,[CAP] Armor Points,"+10,000,000"
+Worldeater,Upgrades,[CAP] Evade Bonus,+5%
+Worldeater,Upgrades,[CAP] Penetrative Reload,+10%
+Worldeater,Upgrades,[CAP] Indulgence Missile,+1 Sec Field Duration
+Worldeater,Special: Worldeater Survival Aura,Description,"Bonus effect applied to each Worldeater, Oblivion Worldeater in fleet."
+Worldeater,Special: Worldeater Survival Aura,Duplicate Aura Cap,5
+Worldeater,Special: Worldeater Survival Aura,Targets,"Friendly, Ships"
+Worldeater,Special: Worldeater Survival Aura,Range,40
+Worldeater,Special: Worldeater Survival Aura,Penetrative Survival,40000
+Worldeater,Special: Worldeater Survival Aura,Corrosive Survival,40000
+Worldeater,Special: Worldeater Survival Aura,Cold Snap Immune,Yes
+Worldeater,Special: Indulgence,Description,"Built in Missile Launcher: Indulgence. Fires a missile that leaves an anti-armor aura on impact. Not affected by reload, damage typed or weapon typed bonuses. Range not used for AI targeting."
+Worldeater,Special: Indulgence,Field Duration,3 Sec
+Worldeater,Special: Indulgence,Penetrative Armour,-2% Per Stack
+Worldeater,Special: Indulgence,Weapon Type / Damage Type,Missile / Penetrative
+Worldeater,Special: Indulgence,Salvo,1
+Worldeater,Special: Indulgence,Reload Time,5
+Worldeater,Special: Indulgence,Projectile Speed,275
+Worldeater,Special: Indulgence,Firing Angle,75°
+Worldeater,Special: Indulgence,Range,140
+Worldeater,Special: Indulgence,Accuracy,300
+Worldeater,Special: Indulgence,Wall/Mountain/Flak/Countermeasure Evasion,100% each
+Worldeater,Panel (with bonuses),Building Damage,+20%
+Worldeater,Panel (with bonuses),Evade Bonus,+25%
+Worldeater,Panel (with bonuses),Map Speed,90mph
+Stormbreaker,Info,Tech,Forsaken
+Stormbreaker,Info,Class,Assault
+Stormbreaker,Info,Tier,14
+Stormbreaker,Info,Max Weight,"1,400,000t"
+Stormbreaker,Info,Armor Points,"324,000,000"
+Stormbreaker,Attack,Projectile Speed,+30%
+Stormbreaker,Attack,Corrosive Reload,+100%
+Stormbreaker,Attack,Corrosive Damage,+320%
+Stormbreaker,Attack,Building Damage,+30%
+Stormbreaker,Defense,Evade Bonus,+25%
+Stormbreaker,Movement,Combat Speed,43
+Stormbreaker,Movement,Turn Speed,65
+Stormbreaker,Movement,Map Speed,50mph
+Stormbreaker,Detection,Sonar Range,80
+Stormbreaker,Detection,Thermal Imaging Range,80
+Stormbreaker,Misc,Repair Duration,3h 00s
+Stormbreaker,Misc,Weapon Slots,8
+Stormbreaker,Misc,Armor Slots,4
+Stormbreaker,Misc,Special Slots,6
+Stormbreaker,Misc,Cargo,"20,000,000t"
+Stormbreaker,Upgrades,[U1] Heavy Weapon Slot,+1
+Stormbreaker,Upgrades,[U2] Corrosive Survival,"+135,000 (+675%)"
+Stormbreaker,Upgrades,[U2] Penetrative Survival,"+135,000 (+675%)"
+Stormbreaker,Upgrades,[U2] Corrosive Damage,+15%
+Stormbreaker,Upgrades,[U3] Heavy Armor Slots,+1
+Stormbreaker,Upgrades,[U3] Corrosive Survival,"+185,000 (+925%)"
+Stormbreaker,Upgrades,[U3] Penetrative Survival,"+185,000 (+925%)"
+Stormbreaker,Upgrades,[U3] Corrosive Damage,+15%
+Stormbreaker,Upgrades,[X1] Heavy Armor Slots,+1
+Stormbreaker,Upgrades,[X1] Corrosive Survival,"+200,000 (+1000%)"
+Stormbreaker,Upgrades,[X1] Penetrative Survival,"+200,000 (+1000%)"
+Stormbreaker,Upgrades,[X1] Evade Bonus,+5%
+Stormbreaker,Upgrades,[X1] Corrosive Damage,+15%
+Stormbreaker,Upgrades,[CAP] Corrosive Survival,"+460,000 (+2300%)"
+Stormbreaker,Upgrades,[CAP] Penetrative Survival,"+460,000 (+2300%)"
+Stormbreaker,Upgrades,[CAP] Armor Points,"+16,000,000"
+Stormbreaker,Upgrades,[CAP] Evade Bonus,+10%
+Stormbreaker,Upgrades,[CAP] Corrosive Damage,+25%
+Stormbreaker,Special: Stormbreaker Survival Aura,Description,"Bonus effect applied to each Stormbreaker, Apex Stormbreaker in fleet."
+Stormbreaker,Special: Stormbreaker Survival Aura,Duplicate Aura Cap,5
+Stormbreaker,Special: Stormbreaker Survival Aura,Targets,"Friendly, Ships"
+Stormbreaker,Special: Stormbreaker Survival Aura,Range,40
+Stormbreaker,Special: Stormbreaker Survival Aura,Penetrative Survival,80000
+Stormbreaker,Special: Stormbreaker Survival Aura,Corrosive Survival,80000
+Stormbreaker,Special: Stormbreaker Survival Aura,Cold Snap Immune,Yes
+Stormbreaker,Special: Megavolt Scattergun,Description,"Built in Megavolt Scattergun. Not affected by reload, damage typed, splash or weapon typed bonuses. Range not used for AI targeting."
+Stormbreaker,Special: Megavolt Scattergun,Weapon Type / Damage Type,Scatter Gun / Corrosive
+Stormbreaker,Special: Megavolt Scattergun,Damage,"7,500,000"
+Stormbreaker,Special: Megavolt Scattergun,Salvo,1
+Stormbreaker,Special: Megavolt Scattergun,Multi Shot,3
+Stormbreaker,Special: Megavolt Scattergun,Reload Time,10
+Stormbreaker,Special: Megavolt Scattergun,Projectile Speed,450
+Stormbreaker,Special: Megavolt Scattergun,Firing Angle,65°
+Stormbreaker,Special: Megavolt Scattergun,Splash,8
+Stormbreaker,Special: Megavolt Scattergun,Range,95
+Stormbreaker,Special: Megavolt Scattergun,Spread,40
+Stormbreaker,Panel (with bonuses),Building Damage,+30%
+Stormbreaker,Panel (with bonuses),Evade Bonus,+25%
+Stormbreaker,Panel (with bonuses),Map Speed,90mph

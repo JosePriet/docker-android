@@ -1,0 +1,612 @@
+ID,Name,Description
+301,Iron,Armor that adds hit points to ships making them survive longer in combat.
+310,Steel,Stronger armor that adds more hit points per weight added.
+320,Titanium,Titanium armor that offers the second best protection to weight ratio for researched armor.
+330,Depleted Uranium,This armor offers the best protection to weight ratio for researched armor.
+389,Alliance Mega Armor,
+390,Alliance Armor,
+3301,Zynthonite Armor D1-M,"Black, Draconian-grade armor."
+3302,Zynthonite Armor D1-X,"Black, Draconian-grade armor."
+3303,Zynthonite Armor D1-C,Light Draconian-grade armor that decreases damage from cannons.
+3311,Zynthonite Armor D2-V,Light Draconian-grade armor that increases combat speed.
+3312,Zynthonite Armor D3-V,Medium Draconian-grade armor that increases combat speed.
+3313,Zynthonite Armor D4-V,Heavy Draconian-grade armor that increases combat speed.
+3321,Zynthonite Armor D2-N,Light Draconian-grade armor that increases map speed.
+3322,Zynthonite Armor D3-N,Medium Draconian-grade armor that increases map speed.
+3323,Zynthonite Armor D4-N,Heavy Draconian-grade armor that increases map speed.
+3333,Zynthonite Armor D2-T,Light Draconian-grade armor that increases turn speed in combat.
+3334,Zynthonite Armor D3-T,Medium Draconian-grade armor that increases turn speed in combat.
+3335,Zynthonite Armor D4-T,Heavy Draconian-grade armor that increases turn speed in combat.
+3341,Zynthonite Armor D2-E,Light Draconian-grade armor that increases evasion ability in combat.
+3342,Zynthonite Armor D3-E,Medium Draconian-grade armor that increases evasion ability in combat.
+3343,Zynthonite Armor D4-E,Heavy Draconian-grade armor that increases evasion ability in combat.
+3344,Zynthonite Armor D5-E,Heavy Draconian-grade armor that increases evasion ability in combat.
+3351,Zynthonite Armor D2-M,Light Draconian-grade armor that decreases damage from missiles.
+3352,Zynthonite Armor D3-M,Medium Draconian-grade armor that decreases damage from missiles.
+3353,Zynthonite Armor D4-M,Heavy Draconian-grade armor that decreases damage from missiles.
+3354,Zynthonite Armor D5-M,"Heavy Draconian-grade armor that decreases damage from missiles. Additionally, this armor adds ship and structure deflection to the equipped hull, further reducing incoming damage from both ships and turrets. The equipped hull does not previously need ship or structure deflection for this effect to occur."
+3361,Zynthonite Armor D2-X,Light Draconian-grade armor that decreases damage from mortars and rockets.
+3362,Zynthonite Armor D3-X,Medium Draconian-grade armor that decreases damage from mortars and rockets.
+3363,Zynthonite Armor D4-X,Heavy Draconian-grade armor that decreases damage from mortars and rockets.
+3364,Zynthonite Armor D5-X,"Heavy Draconian-grade armor that decreases damage from explosives. Additionally, this armor adds ship and structure deflection to the equipped hull, further reducing incoming damage from both ships and turrets. The equipped hull does not previously need ship or structure deflection for this effect to occur."
+3365,Zynthonite Armor D5-COM,Advanced alloy techniques have resulted in armors with hybrid corrosive and penetrative resistances.
+3366,Folded Ferrite Armor F1-CR,Draconian metallurgists have replicated Scourge steel folding techniques to increase armor density and hardness.
+3367,Folded Ferrite Armor F1-COM,Draconian metallurgists have replicated Scourge steel folding techniques to increase armor density and hardness.
+3368,Folded Ferrite Armor F1-XM,Draconian metallurgists have replicated Scourge steel folding techniques to increase armor density and hardness.
+3369,Folded Ferrite Armor F2-XM,Hull armor employing second generation steel folding techniques.
+3370,Folded Ferrite Armor F2-COM,Hull armor employing second generation steel folding techniques.
+3371,Zynthonite Armor D2-C,Light Draconian-grade armor that decreases damage from cannons.
+3372,Zynthonite Armor D3-C,Medium Draconian-grade armor that decreases damage from cannons.
+3373,Zynthonite Armor D4-C,Heavy Draconian-grade armor that decreases damage from cannons.
+3374,Zynthonite Armor D5-C,"Heavy Draconian-grade armor that decreases damage from cannons. Additionally, this armor adds ship and structure deflection to the equipped hull, further reducing incoming damage from both ships and turrets. The equipped hull does not previously need ship or structure deflection for this effect to occur."
+3375,Folded Ferrite Armor F2-CTX,Hull armor employing second generation steel folding techniques.
+3381,Zynthonite Armor D2-S,Light Draconian-grade armor that decreases detection range by sonar.
+3386,Zynthonite Armor D2-P,Light Draconian-grade armor that increases the distance that enemy subs can be detected.
+3387,Zynthonite Armor D3-P,Medium Draconian-grade armor that increases the distance that enemy subs can be detected.
+3388,Zynthonite Armor D4-P,Heavy Draconian-grade armor that increases the distance that enemy subs can be detected.
+3597,Zynthonite Armor D2-HP,"Light Draconian-grade armor that decreases damage from missiles, mortars, and rockets."
+3598,Zynthonite Armor D3-HP,"Medium Draconian-grade armor that decreases damage from cannons, mortars, and rockets."
+3599,Zynthonite Armor D4-HP,Heavy Draconian-grade armor that decreases damage from missiles and cannons.
+3662,Streamlined Cadmium Armor,Scourge armor that is easier and quicker to repair than other types of ship armor while also increasing maneuverability of the hull.
+3719,Zynthonite Armor D5-ST,Heavy Draconian-grade armor that decreases stun duration in addition to increasing armor.
+3727,Zynthonite Armor D5-SL,Heavy Draconian-grade armor that decreases slow duration in addition to increasing armor.
+3779,Penetrative Plate IV,Forsaken armor plates that ignore a flat amount of damage from each missile projectile.  Can only be equipped to Conqueror and Defender hulls.
+3780,Penetrative Plate V,Forsaken armor plates that ignore a flat amount of damage from each missile projectile.  Can only be equipped to Conqueror and Defender hulls.
+3781,Penetrative Plate VI,Forsaken armor plates that ignore a flat amount of damage from each missile projectile.  Can only be equipped to Conqueror and Defender hulls.
+3788,Corrosive Plate IV,Forsaken armor plates that ignore a flat amount of damage from each corrosive projectile. Best used against high-salvo rapid fire weapons.
+3789,Corrosive Plate V,Forsaken armor plates that ignore a flat amount of damage from each corrosive projectile. Best used against high-salvo rapid fire weapons.
+3790,Corrosive Plate VI,Forsaken armor plates that ignore a flat amount of damage from each corrosive projectile. Best used against high-salvo rapid fire weapons.
+3794,Concussive Plate IV,Forsaken armor plates that ignore a flat amount of damage from each concussive projectile. Best used against high-salvo rapid fire weapons.
+3795,Concussive Plate V,Forsaken armor plates that ignore a flat amount of damage from each concussive projectile. Best used against high-salvo rapid fire weapons.
+3796,Concussive Plate VI,Forsaken armor plates that ignore a flat amount of damage from each concussive projectile. Best used against high-salvo rapid fire weapons.
+3802,Zynthonite Armor D2-U,Light Draconian-grade armor that decreases damage from multiple damage types.
+3803,Zynthonite Armor D3-U,Medium Draconian-grade armor that decreases damage from multiple damage types.
+3804,Zynthonite Armor D4-U,Heavy Draconian-grade armor that decreases damage from multiple damage types.
+3805,Zynthonite Armor D5-U,Heavy Draconian-grade armor that decreases damage from multiple damage types.
+3806,Zynth Reinforcements D4-X,Reinforcement armor increases a building's survivability from explosive attacks without affecting total base health or repair times.
+3807,Zynth Reinforcements D4-R,Reinforcement armor increases a building's survivability from radiation attacks without affecting total base health or repair times.
+3808,Zynth Reinforcements D4-M,Reinforcement armor increases a building's survivability from penetrative attacks without affecting total base health or repair times.
+3809,Reaver Bulkhead,A massive slab of tungsten steel used by the Reavers as hull plating on their ships.
+3810,Ballistic Plate I,Forsaken armor plates that ignore a flat amount of damage from each ballistic projectile. Best used against high-salvo rapid fire weapons.
+3811,Ballistic Plate II,Forsaken armor plates that ignore a flat amount of damage from each ballistic projectile. Best used against high-salvo rapid fire weapons.
+3812,Ballistic Plate III,Forsaken armor plates that ignore a flat amount of damage from each ballistic projectile. Best used against high-salvo rapid fire weapons.
+3815,Penetrative Plate I,Forsaken armor plates that ignore a flat amount of damage from each missile projectile. Best used against high-salvo rapid fire weapons.
+3816,Penetrative Plate II,Forsaken armor plates that ignore a flat amount of damage from each missile projectile. Best used against high-salvo rapid fire weapons.
+3817,Penetrative Plate III,Forsaken armor plates that ignore a flat amount of damage from each missile projectile. Best used against high-salvo rapid fire weapons.
+3820,Explosive Plate I,Forsaken armor plates that ignore a flat amount of damage from each explosive projectile. Best used against high-salvo rapid fire weapons.
+3821,Explosive Plate II,Forsaken armor plates that ignore a flat amount of damage from each explosive projectile. Best used against high-salvo rapid fire weapons.
+3822,Explosive Plate III,Forsaken armor plates that ignore a flat amount of damage from each explosive projectile. Best used against high-salvo rapid fire weapons.
+3823,Explosive Plate IV,Forsaken armor plates that ignore a flat amount of damage from each explosive projectile. Best used against high-salvo rapid fire weapons.
+3824,Explosive Plate V,Forsaken armor plates that ignore a flat amount of damage from each explosive projectile. Best used against high-salvo rapid fire weapons.
+3825,Explosive Plate VI,Forsaken armor plates that ignore a flat amount of damage from each explosive projectile. Best used against high-salvo rapid fire weapons.
+3826,Compound Plate II,Forsaken armor plates that ignore a flat amount of damage from multiple projectile damage types. Best used against high-salvo rapid fire weapons.
+3827,Compound Plate III,Forsaken armor plates that ignore a flat amount of damage from multiple projectile damage types. Best used against high-salvo rapid fire weapons.
+3828,Compound Plate IV,Forsaken armor plates that ignore a flat amount of damage from multiple projectile damage types. Best used against high-salvo rapid fire weapons.
+3829,Zynthonite Armor D2-R,Light Draconian-grade armor that decreases damage from radiation weapons.
+3830,Zynthonite Armor D3-R,Medium Draconian-grade armor that decreases damage from radiation weapons.
+3831,Zynthonite Armor D4-R,Heavy Draconian-grade armor that decreases damage from radiation weapons.
+3832,Zynth Reinforcements D4-C,Reinforcement armor increases a building's survivability from ballistic attacks without affecting total base health or repair times.
+3833,Permacrete Reinforcements,Reinforcement armor using a strange Reaver construction material that vastly increases a building's structural integrity without affecting total base health or repair times.
+3834,Zynthonite Armor D5-R,Heavy Draconian-grade armor that decreases damage from radiation weapons.
+3836,Ballistic Deflection Armor,Significantly mitigates ballistic damage and increases overall survivability of the hull. Best used against enemies that leverage ballistic weaponry.
+3837,Trace Zynthonite Reinforcement I,Trace Zynthonite Reinforcement I
+3838,Trace Zynthonite Reinforcement II,Trace Zynthonite Reinforcement II
+3839,Trace Zynthonite Reinforcements III,Trace Zynthonite Reinforcements III
+3840,Trace Zynthonite Reinforcement IV,Trace Zynthonite Reinforcement IV
+3843,Radioactive Plate I,Forsaken armor plates that ignore a flat amount of the Radioactive damage generated by Launchers and Throwers. Best used against enemies using Launcher or Thrower weapons.
+3844,Radioactive Plate II,Forsaken armor plates that ignore a flat amount of the Radioactive damage generated by Launchers and Throwers. Best used against enemies using Launcher or Thrower weapons.
+3845,Radioactive Plate III,Forsaken armor plates that ignore a flat amount of the Radioactive damage generated by Launchers and Throwers. Best used against enemies using Launcher or Thrower weapons.
+3846,Radioactive Plate IV,Forsaken armor plates that ignore a flat amount of the Radioactive damage generated by Launchers and Throwers. Best used against enemies using Launcher or Thrower weapons.
+3847,Cadmium Armor Alpha,Scourge armor that is easier and quicker to repair than other types of ship armor.
+3848,Cadmium Armor Beta,Scourge armor that is easier and quicker to repair than other types of ship armor.
+3849,Cadmium Armor Gamma,Scourge armor that is easier and quicker to repair than other types of ship armor.
+3850,Cadmium Armor Delta,Scourge armor that is easier and quicker to repair than other types of ship armor.
+3853,Zynthonite Armor D2-CT,Heavy Draconian-grade armor that decreases damage from concussive weapons.
+3854,Zynthonite Armor D3-CT,Heavy Draconian-grade armor that decreases damage from concussive weapons.
+3855,Zynthonite Armor D4-CT,Heavy Draconian-grade armor that decreases damage from concussive weapons.
+3856,Zynthonite Armor D5-CT,"Heavy Draconian-grade armor that decreases damage from concussive weapons.  Additionally, this armor adds ship and structure deflection to the equipped hull, further reducing incoming damage from both ships and turrets.  The equipped hull does not previously need ship or structure deflection for this effect to occur."
+3857,Concussive Platform Plating II,Forsaken armor plates that have been specialized to ignore a flat amount of incoming Concussive damage.
+3858,Concussive Platform Plating III,Forsaken armor plates that have been specialized to ignore a flat amount of incoming Concussive damage.
+3859,Concussive Platform Plating IV,Forsaken armor plates that have been specialized to ignore a flat amount of incoming Concussive damage.
+3860,Zynthonite Armor D3-S,"Medium Draconian-grade armor that decreases detection range by sonar, as well as increasing Explosive defense."
+3861,Zynthonite Armor D4-S,"Heavy Draconian-grade armor that decreases detection range by sonar, as well as increasing Explosive defense."
+3862,Zynthonite Armor D5-S,"Heavy Draconian-grade armor that decreases detection range by sonar, as well as increasing Explosive defense."
+3863,Zynthonite Armor D2-CO,Light Draconian-grade armor that decreases damage from corrosive weapons.
+3864,Zynthonite Armor D3-CO,Medium Draconian-grade armor that decreases damage from corrosive weapons.
+3865,Zynthonite Armor D4-CO,Heavy Draconian-grade armor that decreases damage from corrosive weapons.
+3866,Zynthonite Armor D5-CO,"Heavy Draconian-grade armor that decreases damage from corrosive weapons. Additionally, this armor adds ship and structure deflection to the equipped hull, further reducing incoming damage from both ships and turrets. The equipped hull does not previously need ship or structure deflection for this effect to occur."
+3867,Solar Reinforcements,Binding solar panels into heavy turret armor allows for base power increases while still providing nominal health gains.
+3868,War Plating I,"Taking advantage of specialized fittings, this light armor provides higher health per ton than traditional counterparts and reduces damage dealt by splash weapons. May only be equipped to Conqueror hulls."
+3869,War Plating II,"Taking advantage of specialized fittings, this medium armor provides higher health per ton than traditional counterparts and reduces damage dealt by splash weapons. May only be equipped to Conqueror hulls."
+3870,War Plating III,"Taking advantage of specialized fittings, this heavy armor provides higher health per ton than traditional counterparts and reduces damage dealt by splash weapons. May only be equipped to Conqueror hulls."
+3871,Reaver Bulwark,A modified plate of tungsten steel used by the Reavers as armor on their smaller ships.
+3878,Zynth Reinforcements D5-X,Reinforcement armor increases a building's survivability from explosive attacks without affecting total base health or repair times.
+3891,Zynth Reinforcements D5-M,Reinforcement armor increases a building's survivability from penetrative attacks without affecting total base health or repair times.
+3917,Zynth Reinforcements D5-C,Reinforcement armor increases a building's survivability from Ballistic attacks without affecting total base health or repair times.
+3928,Zynth Reinforcements D5-R,Reinforcement armor increases a building's survivability from radioactive attacks without affecting total base health or repair times.
+3944,Zynth Reinforcement D5-CT,Reinforcement armor increases a building's survivability from concussive attacks without affecting total base health or repair times.
+3970,Zynth Reinforcement D5-CO,Reinforcement armor increases a building's survivability from corrosive attacks without affecting total base health or repair times.
+3979,Zynthonite Armor D6-TA,"This specialized Zynthonite armor provides substantial increases to armor and Tactical Field resistance on Conqueror or Defender hulls, while maintaining a relatively low repair time.  Can be equipped to a single hull only one time."
+3980,Zynthonite Armor D6-ST-SL,"This specialized Zynthonite armor provides substantial increases to armor, on top of Slow and Stun resistance while maintaining a relatively low repair time.  May be equipped to Conquerors and Defenders only.  Can be equipped to a single hull only one time."
+8605,Charged Zynth Armor C1-M,Offers additional armor against penetrative damage with no additional repair. Cannot completely negate damage to the hull.
+8606,Charged Zynth Armor C1-X,Offers additional armor against explosive damage with no additional repair. Cannot completely negate damage to the hull.
+8617,Charged Zynth Armor C1-CO,Offers additional armor against corrosive damage with no additional repair. Cannot completely negate damage to the hull.
+8618,Charged Zynth Armor C1-CT,Offers additional armor against concussive damage with no additional repair. Cannot completely negate damage to the hull.
+8619,Charged Zynthonite Armor C1-C,Offers additional armor against ballistic damage with no additional repair. Cannot completely negate damage to the hull.
+8620,Charged Zynthonite Armor C1-R,Offers additional armor against radioactive damage with no additional repair. Cannot completely negate damage to the hull.
+8631,Charged Zynthonite Armor C1-CR,"While the deflection ratings are not quite as strong as the limited armors, the C1-CR boasts hybrid ballistic and radioactive deflection and greater resistances."
+8660,Compound Plate V,"Provides Ballistic, Explosive, and Penetrative Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 3 times."
+8661,Zynthonite Armor D6-U,"Provides Concussive, Corrosive, and Radioactive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 3 times."
+8662,MC Plate I,Provides Ballistic and Penetrative Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 3 times.
+8663,MC Plate II,Provides Ballistic and Penetrative Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 2 times.
+8664,MC Plate III,Provides Ballistic and Penetrative Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull once.
+8665,Zynthonite Armor D5-XM,Advanced alloy techniques have resulted in armors with hybrid explosive and penetrative resistances.
+8666,Zynthonite Armor D6-M,"The D6 series limited armors are composed of rare elements found just off the Continent. The D6-M provides greater protection against Penetrative Damage than the D5, at a fraction of the weight."
+8667,Zynthonite Armor D6-CO,"The D6 series limited armors are composed of rare elements found just off the Continent. The D6-CO provides greater protection against Corrosive Damage than the D5, at a fraction of the weight."
+8668,Zynthonite Armor D5-EV,The D5-EV provides cutting edge evasion and combat speed.
+8669,Zynthonite Armor D5-CTX,Advanced alloy techniques have resulted in armors with hybrid concussive and explosive resistances.
+8670,XR Plate I,Provides Explosive and Radioactive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 3 times.
+8671,XR Plate II,Provides Explosive and Radioactive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 2 times.
+8672,XR Plate III,Provides Explosive and Radioactive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull once.
+8673,CTCO Plate I,Provides Concussive and Corrosive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 3 times.
+8674,CTCO Plate II,Provides Concussive and Corrosive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull up to 2 times.
+8675,CTCO Plate III,Provides Concussive and Corrosive Deflection to equipped Conqueror and Defender hulls. Can only be equipped on a single hull once.
+8676,Zynthonite Armor D6-CT,"The D6 series limited armors are composed of rare elements found just off the Continent. The D6-CT provides greater protection against Concussive Damage than the D5, at a fraction of the weight."
+8677,Zynthonite Armor D6-C,"The D6 series limited armors are composed of rare elements found just off the Continent. The D6-C provides greater protection against Ballistic Damage than the D5, at a fraction of the weight."
+8678,Zynthonite Armor D6-R,"The D6 series limited armors are composed of rare elements found just off the Continent. The D6-R provides greater protection against Radioactive Damage than the D5, at a fraction of the weight."
+8679,Zynthonite Armor D6-X,"The D6 series limited armors are composed of rare elements found just off the Continent. The D6-X provides greater protection against Explosive Damage than the D5, at a fraction of the weight."
+8683,Hydrofoil Plating,Strategic plating placement reduces bulk and improves evasive maneuvering. Increases concussive and explosive resistance.
+8757,Zynthonite Armor D7-M,Draconian metallurgists have successfully synthesized the rare alloys found on the Continent in the previous year.
+8758,Zynthonite Armor D7-CO,Draconian metallurgists have successfully synthesized the rare alloys found on the Continent in the previous year.
+8759,Zynthonite Armor D7-CT,Draconian metallurgists have successfully synthesized the rare alloys found on the Continent in the previous year.
+8761,Hydrofoil Plating II,"Though heavier than its predecessor, Hydrofoil Plating II offers more armor and survivability."
+9060,Penetrative Plate VIII,"Forsaken armor plates that ignore a flat amount of damage from each missile projectile.  Can only be equipped to Conqueror and Defender hulls, and only once per hull."
+9085,Concussive Plate VIII,"Forsaken armor plates that ignore a flat amount of damage from each concussive projectile.  Can only be equipped to Conqueror and Defender hulls, and only once per hull."
+9086,Corrosive Plate VIII,"Forsaken armor plates that ignore a flat amount of damage from each corrosive projectile.  Can only be equipped to Conqueror and Defender hulls, and only once per hull."
+9093,Radioactive Plate VIII,"Forsaken armor plates that ignore a flat amount of damage from each Radioactive projectile.  Can only be equipped to Conqueror and Defender hulls, and only once per hull."
+9127,Ballistic Plate VIII,"Forsaken armor plates that ignore a flat amount of damage from each Ballistic projectile.  Can only be equipped to Conqueror and Defender hulls, and only once per hull."
+9128,Explosive Plate VIII,"Forsaken armor plates that ignore a flat amount of damage from each Explosive projectile.  Can only be equipped to Conqueror and Defender hulls, and only once per hull."
+9163,Zynthium Isotope Armor Z1-C,"Synthesized to be a heavier element, the Zynthium Isotope better disperses projectile energy throughout its volume."
+9164,Zynthium Isotope Armor Z1-R,"Synthesized to be a heavier element, the Zynthium Isotope better disperses projectile energy throughout its volume."
+9165,Zynthium Isotope Armor Z1-X,"Synthesized to be a heavier element, the Zynthium Isotope better disperses projectile energy throughout its volume."
+9195,Zynthium Isotope Armor Z1-CO,"Synthesized to be a heavier element, the Zynthium Isotope better disperses projectile energy throughout its volume."
+9196,Zynthium Isotope Armor Z1-M,"Synthesized to be a heavier element, the Zynthium Isotope better disperses projectile energy throughout its volume."
+9250,Zynthium Isotope Armor Z1-CT,"Synthesized to be a heavier element, the Zynthium Isotope better disperses projectile energy throughout its volume."
+9279,Zynthium Isotope Armor Z2-C,"For the Z-2 series armors, the Draconian research machine has turned its attention to augmenting offense."
+9280,Zynthium Isotope Armor Z2-R,"For the Z-2 series armors, the Draconian research machine has turned its attention to augmenting offense."
+9287,Zynthium Isotope Armor Z2-M,"For the Z-2 series armors, the Draconian research machine has turned its attention to augmenting offense."
+9288,Zynthium Isotope Armor Z2-CO,"For the Z-2 series armors, the Draconian research machine has turned its attention to augmenting offense."
+40000,Iron Reinforcements,Reinforcement armor increases a building's survivability without affecting total base health or repair times.
+40010,Steel Reinforcements,Reinforcement armor increases a building's survivability without affecting total base health or repair times.
+40020,Titanium Reinforcements,Reinforcement armor increases a building's survivability without affecting total base health or repair times.
+50000,Zynthium Isotope Armor Z2-CT,"For the Z-2 series armors, the Draconian research machine has turned its attention to augmenting offense."
+50001,Zynthium Isotope Armor Z2-X,"For the Z-2 series armors, the Draconian research machine has turned its attention to augmenting offense."
+50002,Invader Plate C-9,Conqueror only armor that ignores a flat amount of damage from each Ballistic projectile. An experimental modification of Zynthium Isotope Armors yielded this new armor line for the Draconian armada. Can only be equipped once per hull.
+50003,Invader Plate X-9,Conqueror only armor that ignores a flat amount of damage from each Explosive projectile. An experimental modification of Zynthium Isotope Armors yielded this new armor line for the Draconian armada. Can only be equipped once per hull.
+50004,Invader Plate M-9,Conqueror only armor that ignores a flat amount of damage from each Penetrative projectile. An experimental modification of Zynthium Isotope Armors yielded this new armor line for the Draconian armada. Can only be equipped once per hull.
+50005,Invader Plate CT-9,Conqueror only armor that ignores a flat amount of damage from each Concussive projectile. An experimental modification of Zynthium Isotope Armors yielded this new armor line for the Draconian armada. Can only be equipped once per hull.
+50006,Invader Plate CO-9,Conqueror only armor that ignores a flat amount of damage from each Corrosive projectile. An experimental modification of Zynthium Isotope Armors yielded this new armor line for the Draconian armada. Can only be equipped once per hull.
+50007,Invader Plate R-9,Conqueror only armor that ignores a flat amount of damage from each Radioactive projectile. An experimental modification of Zynthium Isotope Armors yielded this new armor line for the Draconian armada. Can only be equipped once per hull.
+50008,Zynthium Isotope Armor G2-X,"Explosive Damage variant on the Z2 for Garrison, with optimized explosive defenses."
+50009,Zynthium Isotope Armor G2-M,"Explosive Damage variant on the Z2 for Garrison, with optimized penetrative defenses."
+50010,Zynthium Isotope Armor Y2-R,Ballistic Damage variant on the Z2 Model with optimized defenses.
+50011,Zynthium Isotope Armor Y2-CO,Penetrative Damage variant on the Z2 Model with optimized defenses.
+50012,Zynthium Isotope Armor Y2-CT,Concussive Damage variant on the Z2 Model with optimized defenses.
+50013,Zynthium Isotope Armor Y2-C,Ballistic Damage variant on the Z2 Model with optimized defenses.
+50014,Zynthium Isotope Armor Y2-M,Penetrative Damage variant on the Z2 Model with optimized defenses.
+50015,Zynth Reinforcement D6-X,Reinforcement armor increases a building's deflection vs explosive attacks without affecting total base health or repair times.
+50016,Zynth Reinforcement D6-CT,Reinforcement armor increases a building's deflection vs concussive attacks without affecting total base health or repair times.
+50017,Zynth Reinforcement D6-CO,Reinforcement armor increases a building's survivability from corrosive attacks without affecting total base health or repair times.
+50018,Zynth Reinforcement D6-R,Reinforcement armor increases a building's deflection vs radioactive attacks without affecting total base health or repair times.
+50019,Zynth Reinforcement D6-M,Reinforcement armor increases a building's deflection vs penetrative attacks without affecting total base health or repair times.
+50020,Zynth Reinforcement D6-C,Reinforcement armor increases a building's deflection vs ballistic attacks without affecting total base health or repair times.
+50021,Zynthium Isotope Armor Y2-X,Concussive Damage variant on the Z2 Model with optimized defenses.
+50022,Protector Plate R-9,"Draconian armor plates that ignore a flat amount of damage from each Radioactive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50023,Protector Plate CO-9,"Draconian armor plates that ignore a flat amount of damage from each Corrosive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50024,Protector Plate CT-9,"Draconian armor plates that ignore a flat amount of damage from each Concussive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50025,Protector Plate M-9,"Draconian armor plates that ignore a flat amount of damage from each Penetrative projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50026,Protector Plate X-9,"Draconian armor plates that ignore a flat amount of damage from each Explosive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50027,Protector Plate C-9,"Draconian armor plates that ignore a flat amount of damage from each Ballistic projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50028,Zynthium Isotope Armor Z3-CT,Quality materials and clever science culminate in the Z3 armor line.
+50029,Zynthium Isotope Armor Z3-X,Quality materials and clever science culminate in the Z3 armor line.
+50030,Zynthium Isotope Armor Z3-M,Quality materials and clever science culminate in the Z3 armor line.
+50031,Zynthium Isotope Armor Z3-CO,Quality materials and clever science culminate in the Z3 armor line.
+50032,Zynthium Isotope Armor Z3-R,Quality materials and clever science culminate in the Z3 armor line.
+50033,Zynthium Isotope Armor Z3-C,Quality materials and clever science culminate in the Z3 armor line.
+50034,Scythian Scale Armor X,"This Scourge armor is designed for garrison battles, enhancing Penetrative damage and reducing splash damage."
+50035,Scythian Scale Armor M,"This Scourge armor is designed for garrison battles, enhancing Penetrative damage and reducing splash damage."
+50036,Invader Plate R-10,Conqueror-only armor that ignores a flat amount of damage from each Radioactive projectile. Only one Invader Plate can be equipped per hull.
+50037,Invader Plate CO-10,Conqueror-only armor that ignores a flat amount of damage from each Corrosive projectile. Only one Invader Plate can be equipped per hull.
+50038,Invader Plate CT-10,Conqueror-only armor that ignores a flat amount of damage from each Concussive projectile. Only one Invader Plate can be equipped per hull.
+50039,Invader Plate X-10,Conqueror-only armor that ignores a flat amount of damage from each Explosive projectile. Only one Invader Plate can be equipped per hull.
+50040,Invader Plate M-10,Conqueror-only armor that ignores a flat amount of damage from each Penetrative projectile. Only one Invader Plate can be equipped per hull.
+50041,Invader Plate C-10,Conqueror-only armor that ignores a flat amount of damage from each Ballistic projectile. Only one Invader Plate can be equipped per hull.
+50042,Zynthium Isotope Armor Y3-CT,Concussive armor with implanted power cells.
+50043,Zynthium Isotope Armor Y3-X,Explosive armor with implanted power cells.
+50044,Zynthium Isotope Armor Y3-M,Penetrative armor with implanted power cells.
+50045,Zynthium Isotope Armor Y3-CO,Corrosive armor with implanted power cells.
+50046,Zynthium Isotope Armor Y3-R,Radioactive armor with implanted power cells.
+50047,Zynthium Isotope Armor Y3-C,Ballistic armor with implanted power cells.
+50048,Invader Plate EV-10,"Based off the D5-EV, the EV-10 is designed for evasive maneuvers in tight channels."
+50049,Protector Plate R-10,"Draconian armor plates that ignore a flat amount of damage from each Radioactive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50050,Protector Plate CO-10,"Draconian armor plates that ignore a flat amount of damage from each Corrosive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50051,Protector Plate CT-10,"Draconian armor plates that ignore a flat amount of damage from each Concussive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50052,Protector Plate M-10,"Draconian armor plates that ignore a flat amount of damage from each Penetrative projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50053,Protector Plate X-10,"Draconian armor plates that ignore a flat amount of damage from each Explosive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50054,Protector Plate C-10,"Draconian armor plates that ignore a flat amount of damage from each Ballistic projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50055,Zynth Reinforcement D7-R,Reinforcement armor increases a building's deflection vs radioactive attacks without affecting total base health or repair times.
+50056,Zynth Reinforcement D7-CO,Reinforcement armor increases a building's deflection vs corrosive attacks without affecting total base health or repair times.
+50057,Zynth Reinforcement D7-CT,Reinforcement armor increases a building's deflection vs concussive attacks without affecting total base health or repair times.
+50058,Zynth Reinforcement D7-X,Reinforcement armor increases a building's deflection vs explosive attacks without affecting total base health or repair times.
+50059,Zynth Reinforcement D7-M,Reinforcement armor increases a building's deflection vs penetrative attacks without affecting total base health or repair times.
+50060,Zynth Reinforcement D7-C,Reinforcement armor increases a building's deflection vs ballistic attacks without affecting total base health or repair times.
+50061,Zynthium Isotope Armor Z4-CT,Innovative layering techniques push material science forward in the Z4 series armors.
+50062,Zynthium Isotope Armor Z4-X,Innovative layering techniques push material science forward in the Z4 series armors.
+50063,Zynthium Isotope Armor Z4-M,Innovative layering techniques push material science forward in the Z4 series armors.
+50064,Zynthium Isotope Armor Z4-CO,Innovative layering techniques push material science forward in the Z4 series armors.
+50065,Zynthium Isotope Armor Z4-R,Innovative layering techniques push material science forward in the Z4 series armors.
+50066,Zynthium Isotope Armor Z4-C,Innovative layering techniques push material science forward in the Z4 series armors.
+50067,Scythian Scale Armor S2-X,"This Scourge armor is designed for garrison battles, increasing explosive survival and reducing splash damage."
+50068,Scythian Scale Armor S2-M,"This Scourge armor is designed for garrison battles, increasing penatrative survival and reducing splash damage."
+50069,Invader Plate R-11,Conqueror-only armor that ignores a flat amount of damage from each Radioactive projectile. Only one Invader Plate can be equipped per hull.
+50070,Invader Plate CO-11,Conqueror-only armor that ignores a flat amount of damage from each Corrosive projectile. Only one Invader Plate can be equipped per hull.
+50071,Invader Plate CT-11,Conqueror-only armor that ignores a flat amount of damage from each Concussive projectile. Only one Invader Plate can be equipped per hull.
+50072,Invader Plate X-11,Conqueror-only armor that ignores a flat amount of damage from each Explosive projectile. Only one Invader Plate can be equipped per hull.
+50073,Invader Plate M-11,Conqueror-only armor that ignores a flat amount of damage from each Penetrative projectile. Only one Invader Plate can be equipped per hull.
+50074,Invader Plate C-11,Conqueror-only armor that ignores a flat amount of damage from each Ballistic projectile. Only one Invader Plate can be equipped per hull.
+50075,Zynthium Isotope Armor Y4-CT,Provides increased resistance to the most common types of damage - the Result of crucial advances in material sciences.
+50076,Zynthium Isotope Armor Y4-X,Provides increased resistance to the most common types of damage - the Result of crucial advances in material sciences.
+50077,Zynthium Isotope Armor Y4-M,Provides increased resistance to the most common types of damage - the Result of crucial advances in material sciences.
+50078,Zynthium Isotope Armor Y4-CO,Provides increased resistance to the most common types of damage - the Result of crucial advances in material sciences.
+50079,Zynthium Isotope Armor Y4-R,Provides increased resistance to the most common types of damage - the Result of crucial advances in material sciences.
+50080,Zynthium Isotope Armor Y4-C,Provides increased resistance to the most common types of damage - the Result of crucial advances in material sciences.
+50081,Tungsten Explosive Armor X,"As more new materials are constructed, Tungsten has remained a strong rare metal choice. The Tungsten series of armors is limited to those who can find the scarce material."
+50082,Tungsten Penetrative Armor M,"As more new materials are constructed, Tungsten has remained a strong rare metal choice. The Tungsten series of armors is limited to those who can find the scarce material."
+50083,Dysprosium Isotope Plating G-X,Vassago's relentless pursuit of technological superiority has revealed a new way to alloy metals that were previously unusable.
+50084,Dysprosium Isotope Plating G-M,Vassago's relentless pursuit of technological superiority has revealed a new way to alloy metals that were previously unusable.
+50085,Protector Plate R-11,"Draconian armor plates that ignore a flat amount of damage from each Radioactive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50086,Protector Plate CO-11,"Draconian armor plates that ignore a flat amount of damage from each Corrosive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50087,Protector Plate CT-11,"Draconian armor plates that ignore a flat amount of damage from each Concussive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50088,Protector Plate X-11,"Draconian armor plates that ignore a flat amount of damage from each Explosive projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50089,Protector Plate M-11,"Draconian armor plates that ignore a flat amount of damage from each Penetrative projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50090,Protector Plate C-11,"Draconian armor plates that ignore a flat amount of damage from each Ballistic projectile.  Can only be equipped to Defender hulls, and only once per hull."
+50091,Zynthium Isotope Armor Z5-CT,The Z5 line of draconian armors pushes the limits of what is capable with hull plating.
+50092,Zynthium Isotope Armor Z5-X,The Z5 line of draconian armors pushes the limits of what is capable with hull plating.
+50093,Zynthium Isotope Armor Z5-M,The Z5 line of draconian armors pushes the limits of what is capable with hull plating.
+50094,Zynthium Isotope Armor Z5-CO,The Z5 line of draconian armors pushes the limits of what is capable with hull plating.
+50095,Zynthium Isotope Armor Z5-R,The Z5 line of draconian armors pushes the limits of what is capable with hull plating.
+50096,Zynthium Isotope Armor Z5-C,The Z5 line of draconian armors pushes the limits of what is capable with hull plating.
+50097,Aramid Fiber Armor CT,These plates contain carefully woven carbon fibers that provide exceptional concussive protection.
+50098,Aramid Fiber Armor X,These plates contain carefully woven carbon fibers that provide exceptional explosive protection.
+50099,Lorica Plating G-X,New methods of overlapping these superlative plates of armor ensure that the Legion's vessels are the best-protected combat ships sailing the seas.
+50100,Lorica Plating G-M,New methods of overlapping these superlative plates of armor ensure that the Legion's vessels are the best-protected combat ships sailing the seas.
+50101,Aramid Fiber Armor R,These plates contain carefully woven carbon fibers that provide exceptional radioactive protection.
+50102,Aramid Fiber Armor C,These plates contain carefully woven carbon fibers that provide exceptional ballistic protection.
+50103,Aramid Fiber Armor M,These plates contain carefully woven carbon fibers that provide exceptional penetrative protection.
+50104,Aramid Fiber Armor CO,These plates contain carefully woven carbon fibers that provide exceptional corrosive protection.
+50105,Invader Plate CT-12,"In additon to providing substantial resistance, a new interlocking system allows the Tier 12 Invader Plate to support a second layer of armor."
+50106,Invader Plate X-12,"In additon to providing substantial resistance, a new interlocking system allows the Tier 12 Invader Plate to support a second layer of armor."
+50107,Invader Plate M-12,"In additon to providing substantial resistance, a new interlocking system allows the Tier 12 Invader Plate to support a second layer of armor."
+50108,Invader Plate CO-12,"In additon to providing substantial resistance, a new interlocking system allows the Tier 12 Invader Plate to support a second layer of armor."
+50109,Invader Plate R-12,"In additon to providing substantial resistance, a new interlocking system allows the Tier 12 Invader Plate to support a second layer of armor."
+50110,Invader Plate C-12,"In additon to providing substantial resistance, a new interlocking system allows the Tier 12 Invader Plate to support a second layer of armor."
+50111,Zynth Reinforcement D12-CT,Greta's resistance armor adapted for buildings.
+50112,Zynth Reinforcement D12-X,Greta's resistance armor adapted for buildings.
+50113,Zynth Reinforcement D12-M,Greta's resistance armor adapted for buildings.
+50114,Zynth Reinforcement D12-CO,Greta's resistance armor adapted for buildings.
+50115,Zynth Reinforcement D12-R,Greta's resistance armor adapted for buildings.
+50116,Zynth Reinforcement D12-C,Greta's resistance armor adapted for buildings.
+50117,Protector Plate CT-12,"In a last ditch effort to protect her empire, Greta updated defender armors."
+50118,Protector Plate X-12,"In a last ditch effort to protect her empire, Greta updated defender armors."
+50119,Protector Plate M-12,"In a last ditch effort to protect her empire, Greta updated defender armors."
+50120,Protector Plate CO-12,"In a last ditch effort to protect her empire, Greta updated defender armors."
+50121,Protector Plate R-12,"In a last ditch effort to protect her empire, Greta updated defender armors."
+50122,Protector Plate C-12,"In a last ditch effort to protect her empire, Greta updated defender armors."
+50123,Biogenic Plate G-X,"The Biogenic Plate is part of a line of protective systems that uses live matter to dismantle incoming threats. It is rumored that it was released from an experimental Scourge laboratory following ""unconventional"" practices."
+50124,Biogenic Plate G-M,"The Biogenic Plate is part of a line of protective systems that uses live matter to dismantle incoming threats. It is rumored that it was released from an experimental Scourge laboratory following ""unconventional"" practices."
+50125,Zynthium Isotope Armor Z6-R,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50126,Zynthium Isotope Armor Z6-C,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50127,Zynthium Isotope Armor Z6-M,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50128,Zynthium Isotope Armor Z6-CO,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50129,Zynthium Isotope Armor Z6-CT - Legendary,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50130,Zynthium Isotope Armor Z6-X - Legendary,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50135,Corvus Armor DN-CT - Uncommon,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50136,Corvus Armor DN-X - Uncommon,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50137,Corvus Armor DN-CT - Rare,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50138,Corvus Armor DN-X - Rare,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50139,Corvus Armor DN-CT - Epic,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50140,Corvus Armor DN-X - Epic,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50141,Corvus Armor DN-X - Legendary,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50142,Corvus Armor DN-CT - Legendary,"Coated with a Zynthium Nanite composite, these armor plates should allow for ample protection when fighting in the far northern seas."
+50143,Zynthium Isotope Armor Z6-CT - Uncommon,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50144,Zynthium Isotope Armor Z6-X - Uncommon,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50145,Zynthium Isotope Armor Z6-CT - Rare,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50146,Zynthium Isotope Armor Z6-X - Rare,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50147,Zynthium Isotope Armor Z6-CT - Epic,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50148,Zynthium Isotope Armor Z6-X - Epic,Greater refinement of Zynthium metals has allowed engineers to design armors with enhanced defenses.
+50149,H.Z.R.D Heavy Armor - CT - Uncommon,Heavy Zynthium Reinforced Defenses Armors
+50150,H.Z.R.D Heavy Armor - X - Uncommon,Heavy Zynthium Reinforced Defenses Armors
+50151,H.Z.R.D Heavy Armor - CT - Rare,Heavy Zynthium Reinforced Defenses Armors
+50152,H.Z.R.D Heavy Armor - X - Rare,Heavy Zynthium Reinforced Defenses Armors
+50153,H.Z.R.D Heavy Armor - CT - Epic,Heavy Zynthium Reinforced Defenses Armors
+50154,H.Z.R.D Heavy Armor - X - Epic,Heavy Zynthium Reinforced Defenses Armors
+50155,H.Z.R.D Heavy Armor - CT - Legendary,Heavy Zynthium Reinforced Defenses Armors
+50156,H.Z.R.D Heavy Armor - X - Legendary,Heavy Zynthium Reinforced Defenses Armors
+50157,Zynthium Alloy Armour R - Uncommon,Zynthium Alloy Armour R - Uncommon
+50158,Zynthium Alloy Armour C - Uncommon,Zynthium Alloy Armour C - Uncommon
+50159,Zynthium Alloy Armour R - Rare,Zynthium Alloy Armour R - Rare
+50160,Zynthium Alloy Armour C - Rare,Zynthium Alloy Armour C - Rare
+50161,Zynthium Alloy Armour R - Epic,Zynthium Alloy Armour R - Epic
+50162,Zynthium Alloy Armour C - Epic,Zynthium Alloy Armour C - Epic
+50163,Zynthium Alloy Armour R - Legendary,Zynthium Alloy Armour R - Legendary
+50164,Zynthium Alloy Armour C - Legendary,Zynthium Alloy Armour C - Legendary
+50165,Zynth Reinforcement D13-CT,Concussive building armor composed of advanced materials allowing for greater survivability.
+50166,Zynth Reinforcement D13-X,Explosive building armor composed of advanced materials allowing for greater survivability.
+50167,Zynth Reinforcement D13-M,Penetrative building armor composed of advanced materials allowing for greater survivability.
+50168,Zynth Reinforcement D13-CO,Corrosive building armor composed of advanced materials allowing for greater survivability.
+50169,Zynth Reinforcement D13-R,Radioactive building armor composed of advanced materials allowing for greater survivability.
+50170,Zynth Reinforcement D13-C,Ballistic building armor composed of advanced materials allowing for greater survivability.
+50171,Invader Plate CT-13,Concussive conqueror armor that uses a new system of power cores to greatly enhance survivability.
+50172,Invader Plate X-13,Explosive conqueror armor that uses a new system of power cores to greatly enhance survivability.
+50173,Invader Plate M-13,Penetrative conqueror armor that uses a new system of power cores to greatly enhance survivability.
+50174,Invader Plate CO-13,Corrosive conqueror armor that uses a new system of power cores to greatly enhance survivability.
+50175,Invader Plate R-13,Radioactive conqueror armor that uses a new system of power cores to greatly enhance survivability.
+50176,Invader Plate C-13,Ballistic conqueror armor that uses a new system of power cores to greatly enhance survivability.
+50177,Protector Plate CT-13,Protector Plate CT-13
+50178,Protector Plate X-13,Protector Plate X-13
+50179,Protector Plate M-13,Protector Plate M-13
+50180,Protector Plate CO-13,Protector Plate CO-13
+50181,Protector Plate R-13,Protector Plate R-13
+50182,Protector Plate C-13,Protector Plate C-13
+50183,Wraith Plate DN-C - Uncommon,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50184,Wraith Plate DN-C - Rare,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50185,Wraith Plate DN-C - Epic,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50186,Wraith Plate DN-C - Legendary,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50187,Wraith Plate DN-R - Uncommon,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50188,Wraith Plate DN-R - Rare,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50189,Wraith Plate DN-R - Epic,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50190,Wraith Plate DN-R - Legendary,"Refined from the scraps of a thousand scuttled ships, varying in used material technologies yet it still emits an unsettling presence."
+50191,Scorn Heavy Armor - R - Uncommon,Heavily reinforced Zynthium alloy armor.
+50192,Scorn Heavy Armor - C - Uncommon,Heavily reinforced Zynthium alloy armor.
+50193,Scorn Heavy Armor - R - Rare,Heavily reinforced Zynthium alloy armor.
+50194,Scorn Heavy Armor - C - Rare,Heavily reinforced Zynthium alloy armor.
+50195,Scorn Heavy Armor - R - Epic,Heavily reinforced Zynthium alloy armor.
+50196,Scorn Heavy Armor - C - Epic,Heavily reinforced Zynthium alloy armor.
+50197,Scorn Heavy Armor - R - Legendary,Heavily reinforced Zynthium alloy armor.
+50198,Scorn Heavy Armor - C - Legendary,Heavily reinforced Zynthium alloy armor.
+50199,Hexalattice Plating M - Uncommon,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50200,Hexalattice Plating M - Rare,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50201,Hexalattice Plating M - Epic,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50202,Hexalattice Plating M - Legendary,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50203,Hexalattice Plating CO - Uncommon,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50204,Hexalattice Plating CO - Rare,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50205,Hexalattice Plating CO - Epic,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50206,Hexalattice Plating CO - Legendary,"Following a breakthrough in nanotechnology, the Hexalattice Plating features interwoven hexagonal structures in its fibers, providing exceptional strength traditionally found only in much heavier materials."
+50207,Heavy Hexalattice Plating M - Uncommon,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50208,Heavy Hexalattice Plating M - Rare,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50209,Heavy Hexalattice Plating M - Epic,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50210,Heavy Hexalattice Plating M - Legendary,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50211,Heavy Hexalattice Plating CO - Uncommon,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50212,Heavy Hexalattice Plating CO - Rare,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50213,Heavy Hexalattice Plating CO - Epic,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50214,Heavy Hexalattice Plating CO - Legendary,Plated with a strengthened Hexalattice material maintaining it's low weight to strength ratio making it a perfect candidate for defending against higher threat targets!
+50215,Inviolate Ward DN-X - Uncommon,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50216,Inviolate Ward DN-X - Rare,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50217,Inviolate Ward DN-X - Epic,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50218,Inviolate Ward DN-X - Legendary,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50219,Inviolate Ward DN-M - Uncommon,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50220,Inviolate Ward DN-M - Rare,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50221,Inviolate Ward DN-M - Epic,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50222,Inviolate Ward DN-M - Legendary,"Using methods passed down from the Congress of Elders directly to Scourge artificers through dreams, these armour plates seem to react almost instinctively to enemy fire."
+50223,Alatus Plating R - Uncommon,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50224,Alatus Plating R - Rare,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50225,Alatus Plating R - Epic,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50226,Alatus Plating R - Legendary,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50227,Alatus Plating C - Uncommon,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50228,Alatus Plating C - Rare,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50229,Alatus Plating C - Epic,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50230,Alatus Plating C - Legendary,Let your defensive power soar with these newly developed armor plating made by the finest Legion smith of the seas.
+50231,Heavy Alatus Plating R - Uncommon,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50232,Heavy Alatus Plating R - Rare,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50233,Heavy Alatus Plating R - Epic,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50234,Heavy Alatus Plating R - Legendary,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50235,Heavy Alatus Plating C - Uncommon,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50236,Heavy Alatus Plating C - Rare,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50237,Heavy Alatus Plating C - Epic,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50238,Heavy Alatus Plating C - Legendary,The smiths of the Alatus have reinforced its strength and durability properties through unique cold pressing techniques passed down from generations birthing the Heavy Altaus Plating..
+50239,Invader Plate X-14,Conqueror-only armor that reduces Explosive damage.
+50240,Invader Plate M-14,Conqueror-only armor that reduces Penetrative damage.
+50241,Invader Plate CO-14,Conqueror-only armor that reduces Corrosive damage.
+50242,Invader Plate R-14,Conqueror-only armor that reduces Radioactive damage.
+50243,Invader Plate C-14,Conqueror-only armor that reduces Ballistic damage.
+50244,Protector Plate CT-14,"Vassago's material science labs have impressed once again, producing armor with superior concussive defense. Only usable by defender hulls."
+50245,Protector Plate X-14,"Vassago's material science labs have impressed once again, producing armor with superior explosive defense. Only usable by defender hulls."
+50246,Protector Plate M-14,"Vassago's material science labs have impressed once again, producing armor with superior penetrative defense. Only usable by defender hulls."
+50247,Protector Plate CO-14,"Vassago's material science labs have impressed once again, producing armor with superior corrosive defense. Only usable by defender hulls."
+50248,Protector Plate R-14,"Vassago's material science labs have impressed once again, producing armor with superior radioactive defense. Only usable by defender hulls."
+50249,Protector Plate C-14,"Vassago's material science labs have impressed once again, producing armor with superior ballistic defense. Only usable by defender hulls."
+50250,Invader Plate CT-14,Conqueror-only armor that reduces Concussive damage.
+50251,Adamantine Plating DN-CT - Uncommon,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50252,Adamantine Plating DN-CT - Rare,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50253,Adamantine Plating DN-CT - Epic,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50254,Adamantine Plating DN-CT - Legendary,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50255,Adamantine Plating DN-X - Uncommon,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50256,Adamantine Plating DN-X - Rare,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50257,Adamantine Plating DN-X - Epic,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50258,Adamantine Plating DN-X - Legendary,Forsaken engineers have finally unlocked the ability to work Adamantine alloys and fashion them for use on the larger scale of Dreadnought hulls.
+50259,Stonehide Armor X - Uncommon,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50260,Stonehide Armor X - Rare,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50261,Stonehide Armor X - Epic,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50262,Stonehide Armor X - Legendary,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50263,Stonehide Armor M - Uncommon,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50264,Stonehide Armor M - Rare,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50265,Stonehide Armor M - Epic,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50266,Stonehide Armor M - Legendary,"Don't let the name fool you. While the outer shell of these armor are made of stone and other materials, the core is made of one of the strongest alloys."
+50267,Umbraguard Plating DN-M - Uncommon,"Born of shadow, forged to defend in silence."
+50268,Umbraguard Plating DN-M - Rare,"Born of shadow, forged to defend in silence."
+50269,Umbraguard Plating DN-M - Epic,"Born of shadow, forged to defend in silence."
+50270,Umbraguard Plating DN-M - Legendary,"Born of shadow, forged to defend in silence."
+50271,Umbraguard Plating DN-CO - Uncommon,"Born of shadow, forged to defend in silence."
+50272,Umbraguard Plating DN-CO - Rare,"Born of shadow, forged to defend in silence."
+50273,Umbraguard Plating DN-CO - Epic,"Born of shadow, forged to defend in silence."
+50274,Umbraguard Plating DN-CO - Legendary,"Born of shadow, forged to defend in silence."
+50275,Heavy Stonehide Armor X - Uncommon,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50276,Heavy Stonehide Armor X - Rare,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50277,Heavy Stonehide Armor X - Epic,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50278,Heavy Stonehide Armor X - Legendary,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50279,Heavy Stonehide Armor M - Uncommon,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50280,Heavy Stonehide Armor M - Rare,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50281,Heavy Stonehide Armor M - Epic,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50282,Heavy Stonehide Armor M - Legendary,Reinforced Stonehide Armor capable of enduring harsher impacts.
+50283,Abyssal Plating CT - Uncommon,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50284,Abyssal Plating CT - Rare,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50285,Abyssal Plating CT - Epic,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50286,Abyssal Plating CT - Legendary,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50287,Abyssal Plating X - Uncommon,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50288,Abyssal Plating X - Rare,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50289,Abyssal Plating X - Epic,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50290,Abyssal Plating X - Legendary,"Forged in the crushing depths, turning the ocean’s wrath into an unyielding shield against all who dare approach."
+50291,Heavy Abyssal Plating CT - Uncommon,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50292,Heavy Abyssal Plating CT - Rare,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50293,Heavy Abyssal Plating CT - Epic,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50294,Heavy Abyssal Plating CT - Legendary,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50295,Heavy Abyssal Plating X - Uncommon,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50296,Heavy Abyssal Plating X - Rare,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50297,Heavy Abyssal Plating X - Epic,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50298,Heavy Abyssal Plating X - Legendary,"Drawn from the ocean’s darkest trenches, this plating endures as a bastion of the deep, turning fury and steel into echoes lost beneath the waves."
+50299,Wyvern's Scale Plating C - Uncommon,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50300,Wyvern's Scale Plating C - Rare,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50301,Wyvern's Scale Plating C - Epic,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50302,Wyvern's Scale Plating C - Legendary,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50303,Wyvern's Scale Plating R - Uncommon,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50304,Wyvern's Scale Plating R - Rare,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50305,Wyvern's Scale Plating R - Epic,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50306,Wyvern's Scale Plating R - Legendary,"Forged from draconic alloys, these scales turn aside punishment with unyielding strength."
+50307,Zynth Reinforcement D14-CT,Armor designed to further improve survivabilty of key buildings.
+50308,Zynth Reinforcement D14-X,Armor designed to further improve survivabilty of key buildings.
+50309,Zynth Reinforcement D14-M,Armor designed to further improve survivabilty of key buildings.
+50310,Zynth Reinforcement D14-CO,Armor designed to further improve survivabilty of key buildings.
+50311,Zynth Reinforcement D14-R,Armor designed to further improve survivabilty of key buildings.
+50312,Zynth Reinforcement D14-C,Armor designed to further improve survivabilty of key buildings.
+50313,Thunderplate Armor - M - Uncommon,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50314,Thunderplate Armor - M - Rare,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50315,Thunderplate Armor - M - Epic,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50316,Thunderplate Armor - M - Legendary,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50317,Thunderplate Armor - CO - Uncommon,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50318,Thunderplate Armor - CO - Rare,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50319,Thunderplate Armor - CO - Epic,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50320,Thunderplate Armor - CO - Legendary,A thunderous crackle echoes through the sky as incoming fire ricochet off these armor.
+50321,Heavy Thunderplate Armor - M - Uncommon,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50322,Heavy Thunderplate Armor - M - Rare,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50323,Heavy Thunderplate Armor - M - Epic,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50324,Heavy Thunderplate Armor - M - Legendary,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50325,Heavy Thunderplate Armor - CO - Uncommon,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50326,Heavy Thunderplate Armor - CO - Rare,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50327,Heavy Thunderplate Armor - CO - Epic,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50328,Heavy Thunderplate Armor - CO - Legendary,"Reinforced storm-charged armor that converts incoming fire into distributed electrical discharge, improving resistance under concentrated bombardment."
+50329,Smolder Plating DN-M - Uncommon,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50330,Smolder Plating DN-M - Rare,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50331,Smolder Plating DN-M - Epic,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50332,Smolder Plating DN-M - Legendary,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50333,Smolder Plating DN-X - Uncommon,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50334,Smolder Plating DN-X - Rare,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50335,Smolder Plating DN-X - Epic,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50336,Smolder Plating DN-X - Legendary,Stout and resilient are all descriptors for these hardwearing armors as well as the reaver captains who guide the Smogfather through tricky passages.
+50337,Blackwall Plating R - Uncommon,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50338,Blackwall Plating R - Rare,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50339,Blackwall Plating R - Epic,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50340,Blackwall Plating R - Legendary,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50341,Blackwall Plating C - Uncommon,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50342,Blackwall Plating C - Rare,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50343,Blackwall Plating C - Epic,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50344,Blackwall Plating C - Legendary,"New forging processes give these armour plates a flat black colour throughout, making it difficult to tell when they've been damaged."
+50345,Heavy Blackwall Plating R - Uncommon,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50346,Heavy Blackwall Plating R - Rare,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50347,Heavy Blackwall Plating R - Epic,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50348,Heavy Blackwall Plating R - Legendary,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50349,Heavy Blackwall Plating C - Uncommon,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50350,Heavy Blackwall Plating C - Rare,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50351,Heavy Blackwall Plating C - Epic,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50352,Heavy Blackwall Plating C - Legendary,"So dark it absorbs almost all light that hits it, this plating reduces the hull's radar cross-section - all the better to guarantee there is no escape."
+50353,Ghastly Plating DN-X - Uncommon,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50354,Ghastly Plating DN-X - Rare,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50355,Ghastly Plating DN-X - Epic,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50356,Ghastly Plating DN-X - Legendary,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50357,Ghastly Plating DN-CT - Uncommon,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50358,Ghastly Plating DN-CT - Rare,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50359,Ghastly Plating DN-CT - Epic,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50360,Ghastly Plating DN-CT - Legendary,"Reinforces the hull with experimental plating, reducing incoming damage through unnatural resilience."
+50361,Invader Plate CT-15,Conqueror-only armor that reduces Concussive damage.
+50362,Invader Plate X-15,Conqueror-only armor that reduces Explosive damage.
+50363,Invader Plate M-15,Conqueror-only armor that reduces Penetrative damage.
+50364,Invader Plate CO-15,Conqueror-only armor that reduces Corrosive damage.
+50365,Invader Plate R-15,Conqueror-only armor that reduces Radioactive damage.
+50366,Invader Plate C-15,Conqueror-only armor that reduces Ballistic damage.
+50369,Glacial Plate X - Uncommon,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50370,Glacial Plate X - Rare,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50371,Glacial Plate X - Epic,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50372,Glacial Plate X - Legendary,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50373,Glacial Plate M - Uncommon,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50374,Glacial Plate M - Rare,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50375,Glacial Plate M - Epic,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50376,Glacial Plate M - Legendary,Specialized plating with a venting mechanism for displacing built up energy while under fire.
+50379,Protector Plate CT-15,Draconian armor plates that increase resistance against Concussive projectiles. Can only be equipped by defender hulls.
+50380,Protector Plate X-15,Draconian armor plates that increase resistance against Explosive projectiles. Can only be equipped by defender hulls.
+50381,Protector Plate M-15,Draconian armor plates that increase resistance against Penetrative projectiles. Can only be equipped by defender hulls.
+50382,Protector Plate CO-15,Draconian armor plates that increase resistance against Corrosive projectiles. Can only be equipped by defender hulls.
+50383,Protector Plate R-15,Draconian armor plates that increase resistance against Radioactive projectiles. Can only be equipped by defender hulls.
+50384,Protector Plate C-15,Draconian armor plates that increase resistance against Ballistic projectiles. Can only be equipped by defender hulls.
+50385,Skybreaker Armor DN-M - Uncommon,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50386,Skybreaker Armor DN-M - Rare,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50387,Skybreaker Armor DN-M - Epic,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50388,Skybreaker Armor DN-M - Legendary,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50389,Skybreaker Armor DN-CO - Uncommon,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50390,Skybreaker Armor DN-CO - Rare,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50391,Skybreaker Armor DN-CO - Epic,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50392,Skybreaker Armor DN-CO - Legendary,"Designed to minimize drag, this armor still boasts more than enough plating to stop nearly anything thrown at it."
+50393,Heavy Glacial Plate X - Uncommon,Reinforced Glacial Plates for the ultimate defense.
+50394,Heavy Glacial Plate X - Rare,Reinforced Glacial Plates for the ultimate defense.
+50395,Heavy Glacial Plate X - Epic,Reinforced Glacial Plates for the ultimate defense.
+50396,Heavy Glacial Plate X - Legendary,Reinforced Glacial Plates for the ultimate defense.
+50397,Heavy Glacial Plate M - Uncommon,Reinforced Glacial Plates for the ultimate defense.
+50398,Heavy Glacial Plate M - Rare,Reinforced Glacial Plates for the ultimate defense.
+50399,Heavy Glacial Plate M - Epic,Reinforced Glacial Plates for the ultimate defense.
+50400,Heavy Glacial Plate M - Legendary,Reinforced Glacial Plates for the ultimate defense.
+50401,Splinter Plating CT - Uncommon,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50402,Splinter Plating CT - Rare,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50403,Splinter Plating CT - Epic,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50404,Splinter Plating CT - Legendary,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50405,Splinter Plating X - Uncommon,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50406,Splinter Plating X - Rare,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50407,Splinter Plating X - Epic,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50408,Splinter Plating X - Legendary,"Bolted on from the wreckage of a dozen dead ships, this armour holds together through sheer spite."
+50409,Heavy Splinter Plating CT - Uncommon,"Every plate remembers the ship it came from, and none of them forgive."
+50410,Heavy Splinter Plating CT - Rare,"Every plate remembers the ship it came from, and none of them forgive."
+50411,Heavy Splinter Plating CT - Epic,"Every plate remembers the ship it came from, and none of them forgive."
+50412,Heavy Splinter Plating CT - Legendary,"Every plate remembers the ship it came from, and none of them forgive."
+50413,Heavy Splinter Plating X - Uncommon,"Every plate remembers the ship it came from, and none of them forgive."
+50414,Heavy Splinter Plating X - Rare,"Every plate remembers the ship it came from, and none of them forgive."
+50415,Heavy Splinter Plating X - Epic,"Every plate remembers the ship it came from, and none of them forgive."
+50416,Heavy Splinter Plating X - Legendary,"Every plate remembers the ship it came from, and none of them forgive."
+50417,Trenchforged Plating C - Uncommon,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50418,Trenchforged Plating C - Rare,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50419,Trenchforged Plating C - Epic,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50420,Trenchforged Plating C - Legendary,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50421,Trenchforged Plating R - Uncommon,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50422,Trenchforged Plating R - Rare,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50423,Trenchforged Plating R - Epic,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50424,Trenchforged Plating R - Legendary,"Forged to withstand extreme punishment, reinforcing the Nautilus against the most devastating attacks."
+50425,Zynth Reinforcement D15-CT,Enhanced Concussive resistance for buildings and defences.
+50426,Zynth Reinforcement D15-X,Enhanced Explosive resistance for buildings and defences.
+50427,Zynth Reinforcement D15-M,Enhanced Penetrative resistance for buildings and defences.
+50428,Zynth Reinforcement D15-CO,Enhanced Corrosive resistance for buildings and defences.
+50429,Zynth Reinforcement D15-R,Enhanced Radioactive resistance for buildings and defences.
+50430,Zynth Reinforcement D15-C,Enhanced Ballistic resistance for buildings and defences.
+50431,Balian Guard M - Uncommon,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50432,Balian Guard M - Rare,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50433,Balian Guard M - Epic,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50434,Balian Guard M - Legendary,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50435,Balian Guard CO - Uncommon,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50436,Balian Guard CO - Rare,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50437,Balian Guard CO - Epic,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."
+50438,Balian Guard CO - Legendary,"Inspired by the immortal horse Balius, this reinforced plating withstands the fiercest assaults."

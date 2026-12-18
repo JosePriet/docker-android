@@ -1,0 +1,22 @@
+id,name,tag,tech,type,range,armor,enemy mods,ship mods,weight,costs,unlock
+1000,Navigation Array I,NA1,0,1,40,1500,Turn Speed 1.15,fsp_f 7,1000,"0, 0, 0, 0, 0",1
+1001,Navigation Array II,NA2,0,1,60,3000,Turn Speed 1.25,fsp_f 12,2000,"0, 0, 0, 0, 0",1
+1002,Navigation Array III,NA3,0,1,80,4500,Turn Speed 1.5,fsp_f 25,3000,"0, 0, 0, 0, 0",1
+1010,Subsonic Cavitator I,SC1,0,2,35,500,Cloak Time 0,Detection Range 35; Cnc Defense 0.9; Combat Speed 1.1; Turn Speed 1.1,1500,"0, 0, 0, 0, 0",1
+1011,Subsonic Cavitator II,SC2,0,2,45,1000,Cloak Time 0,Detection Range 45; Cnc Defense 0.8; Combat Speed 1.1; Turn Speed 1.15,2500,"0, 0, 0, 0, 0",1
+1012,Subsonic Cavitator III,SC3,0,2,60,1500,Cloak Time 0,Detection Range 60; Cnc Defense 0.7; Combat Speed 1.1; Turn Speed 1.2,5000,"0, 0, 0, 0, 0",1
+1020,Engine Disruptor I,ED1,0,2,66,400,Combat Speed 0.6; Turn Speed 0.75,Bal Defense 0.8; Pen Defense 0.8; Combat Speed 1.1; Turn Speed 1.05,3000,"0, 0, 0, 0, 0",1
+1021,Engine Disruptor II,ED2,0,2,66,800,Combat Speed 0.5; Turn Speed 0.5,Bal Defense 0.65; Pen Defense 0.65; Combat Speed 1.2; Turn Speed 1.1,4500,"0, 0, 0, 0, 0",1
+1022,Engine Disruptor III,ED3,0,2,66,1200,Combat Speed 0.4; Turn Speed 0.25,Bal Defense 0.5; Pen Defense 0.5; Combat Speed 1.3; Turn Speed 1.2,7500,"0, 0, 0, 0, 0",1
+1030,Microwave Dampener I,MD1,0,2,74,1500,Bal Damage 0.7; Pen Damage 0.8; Exp Damage 0.7; Con Damage 0.9,Combat Speed 1.1; Turn Speed 1.2,3500,"0, 0, 0, 0, 0",1
+1031,Microwave Dampener II,MD2,0,2,74,3000,Bal Damage 0.6; Pen Damage 0.7; Exp Damage 0.6; Con Damage 0.85,Combat Speed 1.1; Turn Speed 1.2,5000,"0, 0, 0, 0, 0",1
+1032,Microwave Dampener III,MD3,0,2,74,5000,Bal Damage 0.5; Pen Damage 0.6; Exp Damage 0.5; Con Damage 0.75,Combat Speed 1.1; Turn Speed 1.2,8500,"0, 0, 0, 0, 0",1
+1040,Siege Scanner I,SC1,0,2,60,1500,,,3500,"0, 0, 0, 0, 0",1
+1041,Siege Scanner II,SC2,0,2,70,3000,,,4750,"0, 0, 0, 0, 0",1
+1042,Siege Scanner III,SC3,0,2,80,6000,,,6500,"0, 0, 0, 0, 0",1
+1050,Armor Bypass I,AB1,0,2,74,1000,Bal Defense 1.2; Pen Defense 1.2; Exp Defense 1.2; Cnc Defense 1.1,Bal Defense 0.9; Pen Defense 0.9; Exp Defense 0.9; Combat Speed 1.1,3000,"0, 0, 0, 0, 0",1
+1051,Armor Bypass II,AB2,0,2,74,2000,Bal Defense 1.3; Pen Defense 1.3; Exp Defense 1.3; Cnc Defense 1.2,Bal Defense 0.8; Pen Defense 0.8; Exp Defense 0.8; Combat Speed 1.1,5000,"0, 0, 0, 0, 0",1
+1052,Armor Bypass III,AB3,0,2,74,3000,Bal Defense 1.5; Pen Defense 1.5; Exp Defense 1.5; Cnc Defense 1.3,Bal Defense 0.7; Pen Defense 0.7; Exp Defense 0.7; Combat Speed 1.15,7000,"0, 0, 0, 0, 0",1
+2000,Blitz Drone Module I,BD1,1,2,0,0,,,3000,"0, 0, 0, 0, 0",2 / Lightning Run / Quota Prize 2
+2001,Blitz Drone Module II,BD2,1,2,0,0,,,4000,"0, 0, 0, 0, 0",2 / Lightning Run / Quota Prize 3
+2002,Blitz Drone Module III,BD3,1,2,0,0,,,7000,"0, 0, 0, 0, 0",2 / Lightning Run / Quota Prize 4

@@ -1,0 +1,9 @@
+ID,Name,Description
+601,Daisy Cutter,A fast activating rocket that deals a large amount of damage within a small blast radius. Best against enemy fleets.
+611,Widow Maker,A fast activating rocket that deals a moderate amount of damage within a large blast radius. Best against enemy fleets.
+621,Bunker Buster,A slow activating rocket that deals a large amount of damage within a small blast radius. Best against enemy buildings.
+631,Orion,A slow activating rocket that deals a moderate amount of damage within a large blast radius. Best against enemy buildings.
+641,Quick Pinch,A fast activating rocket that stuns for a short duration within a moderate blast radius. Best against enemy fleets.
+642,Long Pinch,A slow activating rocket that stuns for a long duration within a moderate blast radius. Best against enemy buildings.
+644,Pinch,Highly charged electromagnetic launch pad rocket that stuns targets and renders them useless for several seconds. Does no physical damage.
+651,Depth Charge,A fast activating rocket that surfaces enemy submarines and deals damage to all enemy ships within a large blast radius. Best against enemy fleets that use submarines.

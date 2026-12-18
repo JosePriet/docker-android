@@ -1,0 +1,48 @@
+id,name,tag,tech,armor,ship mods,weight,costs,unlock
+1000,Iron I,[i1],0,15,,10,"0, 75, 225, 169, 113",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1001,Iron II,[i2],0,30,,20,"60, 300, 900, 675, 450",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1002,Iron III,[i3],0,60,,40,"342, 1200, 3600, 2700, 1800",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1003,Iron IV,[i4],0,120,,80,"854, 4800, 14400, 10800, 7200",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1010,Steel I,[s1],0,50,,20,"1708, 833, 2500, 1875, 1250",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1011,Steel II,[s2],0,110,,44,"2441, 4033, 12100, 9075, 6050",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1012,Steel III,[s3],0,242,,97,"3487, 19521, 58564, 43923, 29282",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1013,Steel IV,[s4],0,532,,213,"4981, 94483, 283450, 212587, 141725",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1020,Titanium I,[t1],0,105,,30,"7115, 3675, 11025, 8269, 5513",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1021,Titanium II,[t2],0,231,,66,"10165, 17787, 53361, 40021, 26681",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1022,Titanium III,[t3],0,503,,145,"14521, 86089, 258267, 193700, 129134",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1023,Titanium IV,[t4],0,1118,,319,"20745, 416671, 1250013, 937510, 625007",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1030,Depleted Uranium I,[du1],0,203,,45,"29635, 13669, 41006, 30755, 20503",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1031,Depleted Uranium II,[du2],0,446,,99,"42336, 66157, 198470, 148853, 99235",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1032,Depleted Uranium III,[du3],0,980,,218,"60480, 320199, 960596, 720447, 480298",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1033,Depleted Uranium IV,[du4],0,2156,,479,"86400, 1549762, 4649285, 3486964, 2324642",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2000,Zynthonite Armor D1-M,[D1-M],1,300,Pen Defense 0.9,67,"7500, 135000, 180000, 180000, 270000",2 / Revenge Raid III / Quota Prize 1
+2001,Zynthonite Armor D1-X,[D1-X],1,450,Exp Defense 0.9,100,"12500, 270000, 360000, 360000, 540000",2 / Revenge Raid III / Quota Prize 2
+2002,Zynthonite Armor D1-C,[D1-C],1,600,Bal Defense 0.9,133,"17500, 450000, 600000, 600000, 900000",2 / Revenge Raid III / Quota Prize 3
+2010,Zynthonite Armor D2-M,[D2-M],1,750,Pen Defense 0.9,167,"21600, 330000, 660000, 495000, 990000",3 / Unavailable
+2011,Zynthonite Armor D2-X,[D2-X],1,750,Exp Defense 0.9,167,"21600, 330000, 660000, 495000, 990000",3 / Unavailable
+2012,Zynthonite Armor D2-C,[D2-C],1,750,Bal Defense 0.9,167,"21600, 330000, 660000, 495000, 990000",3 / Unavailable
+2013,Zynthonite Armor D2-V,[D2-V],1,750,Combat Speed 1.05,167,"21600, 366667, 733333, 550000, 1100000",2 / Base Invaders III / Quota Prize 1
+2014,Zynthonite Armor D2-N,[D2-N],1,750,Map Speed 1.1,167,"17280, 293333, 586667, 440000, 880000",1 / 0 / 1 / 6
+2015,Zynthonite Armor D2-T,[D2-T],1,750,Turn Speed 1.14,167,"17280, 293333, 586667, 440000, 880000",1 / 0 / 1 / 5
+2016,Zynthonite Armor D2-E,[D2-E],1,750,Evade 0.925,167,"17280, 293333, 586667, 440000, 880000",2 / Unavailable
+2017,Zynthonite Armor D2-S,[D2-S],1,750,Visible Range -5,167,"21600, 366667, 733333, 550000, 1100000",2 / Base Invaders IV / Quota Prize 2
+2018,Zynthonite Armor D2-P,[D2-P],1,750,,167,"21600, 366667, 733333, 550000, 1100000",
+2019,Zynthonite Armor D2-U,[D2-U],1,750,Bal Defense 0.97; Pen Defense 0.97; Exp Defense 0.97,167,"21600, 366667, 733333, 550000, 1100000",
+2020,Zynthonite Armor D3-M,[D3-M],1,1250,Pen Defense 0.9,278,"43200, 675000, 1350000, 1012500, 2025000",3 / Unavailable
+2021,Zynthonite Armor D3-X,[D3-X],1,1250,Exp Defense 0.9,278,"43200, 675000, 1350000, 1012500, 2025000",3 / Unavailable
+2022,Zynthonite Armor D3-C,[D3-C],1,1250,Bal Defense 0.9,278,"43200, 675000, 1350000, 1012500, 2025000",3 / Unavailable
+2023,Zynthonite Armor D3-V,[D3-V],1,1250,Combat Speed 1.05,278,"43200, 750000, 1500000, 1125000, 2250000",1 / 0 / 2 / 7
+2024,Zynthonite Armor D3-N,[D3-N],1,1250,Map Speed 1.1,278,"34560, 600000, 1200000, 900000, 1800000",2 / Base Invaders V / Quota Prize 3
+2025,Zynthonite Armor D3-T,[D3-T],1,1250,Turn Speed 1.14,278,"34560, 600000, 1200000, 900000, 1800000",2 / Base Invaders IV / Quota Prize 3
+2026,Zynthonite Armor D3-E,[D3-E],1,1250,Evade 0.925,278,"34560, 600000, 1200000, 900000, 1800000",2 / Base Invaders III / Quota Prize 2
+2028,Zynthonite Armor D3-P,[D3-P],1,1250,,278,"43230, 600000, 1200000, 900000, 1800000",
+2029,Zynthonite Armor D3-U,[D3-U],1,1250,Bal Defense 0.965; Pen Defense 0.965; Exp Defense 0.965,278,"43230, 600000, 1200000, 900000, 1800000",
+2030,Zynthonite Armor D4-M,[D4-M],1,1750,Pen Defense 0.9,389,"116640, 1395000, 2790000, 2092000, 4185000",2 / Base Invaders III / Quota Prize 4
+2031,Zynthonite Armor D4-X,[D4-X],1,1750,Exp Defense 0.9,389,"116640, 1395000, 2790000, 2092000, 4185000",2 / Base Invaders V / Quota Prize 4
+2032,Zynthonite Armor D4-C,[D4-C],1,1750,Bal Defense 0.9,389,"116640, 1395000, 2790000, 2092000, 4185000",2 / Base Invaders IV / Quota Prize 4
+2033,Zynthonite Armor D4-V,[D4-V],1,1750,Combat Speed 1.05,389,"129600, 1550000, 3100000, 2325000, 4650000",1 / 0 / 3 / 8
+2034,Zynthonite Armor D4-N,[D4-N],1,1750,Map Speed 1.1,389,"103680, 1240000, 2480000, 1860000, 3720000",1 / 0 / 3 / 8
+2035,Zynthonite Armor D4-T,[D4-T],1,1750,Turn Speed 1.14,389,"103680, 1240000, 2480000, 1860000, 3720000",1 / 0 / 3 / 7
+2036,Zynthonite Armor D4-E,[D4-E],1,1750,Evade 0.925,389,"103680, 1240000, 2480000, 1860000, 3720000",1 / 0 / 3 / 7
+2038,Zynthonite Armor D4-P,[D4-P],1,1750,,389,"103680, 1240000, 2480000, 1860000, 3720000",
+2039,Zynthonite Armor D4-U,[D4-U],1,1750,Bal Defense 0.96; Pen Defense 0.96; Exp Defense 0.96,389,"103680, 1240000, 2480000, 1860000, 3720000",

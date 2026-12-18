@@ -1,0 +1,671 @@
+ID,Name,Description
+500,Reactive Armor,Resists a percentage of Penetrative damage from weapons like missiles.
+505,Reactive Panels,Defensive turret panels that resist a percentage of Penetrative damage from weapons like missiles.
+510,Ablative Armor,Resists a percentage of Explosive damage from weapons like mortars and rockets.
+515,Ablative Panels,Defensive turret panels that resist a percentage of Explosive damage from weapons like mortars and rockets.
+520,Layered Armor,Resists a percentage of Ballistic damage from weapons like cannons.
+525,Layered Panels,Defensive turret panels that resist a percentage of Ballistic damage from weapons like cannons.
+530,Guidance Scrambler,Increases ship evasion during combat to avoid missile and cannon shots.
+535,Electronic Range Finder,Increases the precision of mortar and rocket weapons.
+540,Engine Upgrade,Increases ship speed during combat at the cost of reducing accuracy.
+545,Enhanced Warhead,Increases Penetrative damage for weapons like missiles.
+550,Thrusters,"Improves turn speed and evasion of a ship during combat making it harder to hit with cannons, missiles and torpedoes."
+551,Heavy Thrusters,"Improves turn speed and evasion of a ship during combat making it harder to hit with cannons, missiles and torpedoes."
+552,Ion Thrusters,"Improves turn speed and evasion of a ship during combat making it harder to hit with cannons, missiles and torpedoes."
+555,Laser Targeting,Improves the accuracy of missile based weapons. Allows missiles to hit submerged targets.
+560,Auto-loader,Improves the reload speed of Ballistic damage weapons like cannons.
+565,High Explosive Shells,Increases the size of the splash for Explosive damage weapons like mortars and rockets.
+570,Hardened Barrels,Increases the range of Ballistic based weapons like cannons.
+575,Slide Loader,Increases the reload rate of Explosive based turrets like Mortars and Rockets.
+580,Sonar Pod,Increases the range at which submerged submarines and torpedoes are detected and made visible.
+585,Thermobaric Casing,Increases the Penetrative damage of missile based turrets.
+590,Solid Fuel Booster,Increases the range of Penetrative damage weapons like missiles.
+595,Scramjet Engine,Increases the range of missile based turrets.
+700,Enhanced Propulsion,Increases the range of Bombard Rocket turrets allowing them to protect more area.
+705,Barrage Rack,Increases the salvo of Flak Gun turrets allowing them to shoot down more missiles.
+710,Concussion Warhead,Increases Concussive damage for weapons like torpedoes and depth charges.
+715,Nautilus Battery,Increases the amount of time that a submarine can stay submerged.
+720,Caterpillar Drive,Decreases the detection range of submerged submarines making them harder to spot.
+730,Cannon System,Increases both the range and the reload rate of Ballistic damage weapons like cannons.
+735,Explosive System,Increases the splash and improves the precision of Explosive damage weapons like mortars and rockets.
+740,Missile System,Improves the accuracy and increases the range of Penetrative damage weapons like missiles.
+750,Pinch Resist Panels,Reduces the duration that a turret remains stunned.
+1001,Fastfeed Magazine,"The embodiment of Draconian intricacy and clockwork timing, the Fastfeed Magazine delivers exceptional ammunition throughput."
+1003,Lowered Penetrative Mount,"Designed to improve automated combat, the Lowered Pentrative Mount trades range and movement speed for added defenses and damage"
+1005,High Speed Missile Jets,High velocity projectile technology developed for other weapon types has now been adapted for Missiles. Highly effective vs buildings.
+1006,Rapid Roller Bearings,"This specialized turret mount adaptation gives greater stability, rate of fire, and range."
+1595,Speed System VI,Advanced engine system that combines enhanced speed and turning capabilities.
+1596,Nautilus Battery IV,Increases the amount of time that a submarine can stay submerged.
+1597,Stealth Attack System V,"An advanced system that improves the energy efficiency of submarine components, allowing for improved submerge times and torpedo firepower."
+1598,Magnus Drive III,Decreases the detection range of submerged submarines while increasing combat speed.
+1599,Siege Battery IV,An integrated power cell that boosts a ship's active defenses against weapons fire from turrets and increases the damage done to buildings.
+1600,Countermeasure Loaders IV,Increases the effectiveness of countermeasures while giving a reload bonus to most weapons (Excluding UAVs).
+1601,Reflective Coating IV,"A special armor coating for ships that reflects radiation, preventing target lock and reducing damage from radioactive weapons."
+1602,Siege Targeting IV,Ship-mounted targeting equipment that increases damage to buildings for all weapon types.
+1646,Hydro-Atomizer Nozzle,Improved ignition systems increase projectile throughput and accuracy by reducing perpendicular blast forces from within the launch chamber.
+1657,Radioactive Battery I,This generation of anti-fortification weaponry adds specialized radioactive components to elevate damage potential.
+1658,Ballistic Battery I,This generation of anti-fortification weaponry adds specialized ballistic components to elevate damage potential.
+1659,High Pressure Piping,Reaver captains have discovered new methods of accelerating weaponized radioactive slag. The occasional pipe rupture is to be expected.
+1660,Conquest Battery,"This Conqueror-only special reduces damage taken by incoming turret fire, increases damage dealt to walls and buildings, while also providing nominal combat speed and turn bonuses."
+1661,Streamlined Barrel Loaders,"By combining a Ballistic Range increase with improved reload speed for Ballistic weapons, Forsaken engineers have created this powerful tool for Conqueror and Defender fleets."
+1662,Corrosive Diffusion System,Draconian engineers have designed this special to provide additional Multi-Shot as well as improved reload time for Scattergun weapons.  May be equipped to Conqueror and Defender hulls only.
+1663,High Volatility Cartridges,Melt enemy armor with strategic cartridge dispersal patterns.
+1664,Prometheus Missile System,The Prometheus Missile System is truly a tool of the Titans. Harness this martial fire to increase the critical damage potential of a hull.
+1665,Penetrative Battery I,This generation of anti-fortification weaponry adds specialized penetrative components to elevate damage potential.
+1666,Corrosive Battery I,This generation of anti-fortification weaponry adds specialized corrosive components to elevate damage potential.
+1667,Assault Engine,"An aggressive option for fleet mobility, the Assault Engine diverts extra energy to boost missile launcher modules."
+1668,Alloy Armor CoM-4,"An advanced Draconian armor alloy that has been designed for assault targets, providing additional protection from missile and corrosive weapons."
+1671,Lowered Corrosive Mount II,"Designed to improve automated combat, the Lowered Corrosive Mount trades mobility and building damage for greater damage and survival."
+1672,Multi-Lens Target Tracker,"A truly multi-faceted toolset, the Multi-Lens Target Tracker assists in various forms of detection and target acquisition."
+1673,Explosive Battery I,This generation of anti-fortification weaponry adds specialized explosive components to elevate damage potential.
+1674,Concussive Battery I,This generation of anti-fleet weaponry adds specialized concussive components to elevate damage potential and reduce damage from explosions.
+1675,Onslaught Engine,Increases speed and evasion for Conquest hulls (Conquerors and Defenders).
+1676,ECM Dampener,"A powerful combination of the Agility System IV and Shielded Circuitry components, power through everything in your way."
+1677,Reef Rider Engine,"Reavers hunger for speed, and the Reef Rider delivers. The technology present in this engine seems uncharacteristically sophisticated for Reavers."
+1678,V42 Rock Block,A Draconian marvel that combines immaculate tuning with battle-ready toughness.
+1679,Sacred Artifact Engine,The Scourge have adapted the V42 engine with ancient technology collected from sunken vessels.
+1680,Old Glory Engine,"Repurposed old tech from stolen Draconian parts, but with glorious results. The Forsaken have not fallen behind in hull mobility."
+3001,Medium Cargo Hold,"Increases your cargo capacity by 100k, enabling additional resources to be transported"
+3002,Hull Streamlining I,Hydrodynamic modification to the exterior of the hull to increase cruise speed on the World Map.
+3003,Hull Streamlining II,Hydrodynamic modification to the exterior of the hull to increase cruise speed on the World Map.
+3004,Hull Streamlining III,Hydrodynamic modification to the exterior of the hull to increase cruise speed on the World Map.
+3005,Small Cargo Hold,"Increases your cargo capacity by 20k, enabling additional resources to be transported"
+3006,Large Cargo Hold,"Increases your cargo capacity by 500k, enabling additional resources to be transported"
+3100,Ion Thrusters IV,Improves turn speed and evasion of a ship during combat as well as new splash damage reduction technology.
+3330,Compound Armor D5-E,Zynthium-based armor forged using advanced Draconian technology that provides additional protection bonuses from all types of surface weapons.
+3331,Compound Armor D5-M,Zynthium-based armor forged using advanced Draconian technology that provides additional protection bonuses from all types of surface weapons.
+3332,Compound Armor D5-X,Zynthium-based armor forged using advanced Draconian technology that provides additional protection bonuses from all types of surface weapons.
+3391,Cluster Warheads I,A Draconian rapid ammunition feed system to increase the rate of fire of rockets.
+3392,Cluster Warheads II,A Draconian rapid ammunition feed system to increase the rate of fire of rockets.
+3393,Cluster Warheads III,A Draconian rapid ammunition feed system to increase the rate of fire of rockets.
+3394,Speed System I,Advanced engine system that combines enhanced speed and turning capabilities.
+3395,Speed System II,Advanced engine system that combines enhanced speed and turning capabilities.
+3396,Speed System III,Advanced engine system that combines enhanced speed and turning capabilities.
+3397,Strike System I,Advanced electronic strike package that improves speed and missile range without accuracy loss.
+3398,Strike System II,Advanced electronic strike package that improves speed and missile range without accuracy loss.
+3399,Strike System III,Advanced electronic strike package that improves speed and missile range without accuracy loss.
+3400,Compound Panels A,Zynthium-based armor forged using advanced Draconian technology that provides additional turret Deflection bonuses for all damage types.
+3401,Compound Panels B,Zynthium-based armor forged using advanced Draconian technology that provides additional turret Deflection bonuses for all damage types.
+3402,Compound Panels C,Zynthium-based armor forged using advanced Draconian technology that provides additional turret Deflection bonuses for all damage types.
+3403,Compound Panels D,Zynthium-based armor forged using advanced Draconian technology that provides additional turret Deflection bonuses for all damage types.
+3404,Compound Panels E,Zynthium-based armor forged using advanced Draconian technology that provides additional turret Deflection bonuses for all damage types.
+3410,Alloy Armor MC-1,"An advanced Draconian armor alloy that prevents weapon penetration, providing additional protection from missiles and cannons."
+3411,Alloy Armor MC-2,"An advanced Draconian armor alloy that prevents weapon penetration, providing additional protection from missiles and cannons."
+3412,Alloy Armor MC-3,"An advanced Draconian armor alloy that prevents weapon penetration, providing additional protection from missiles and cannons."
+3413,Alloy Armor MX-1,"An advanced Draconian armor alloy that resists warhead detonations, providing additional protection from missiles and explosive weapons."
+3414,Alloy Armor MX-2,"An advanced Draconian armor alloy that resists warhead detonations, providing additional protection from missiles and explosive weapons."
+3415,Alloy Armor MX-3,"An advanced Draconian armor alloy that resists warhead detonations, providing additional protection from missiles and explosive weapons."
+3416,Alloy Armor CX-1,"An advanced Draconian armor alloy that avoids spalling when struck, providing additional protection from cannon shells and explosive weapons."
+3417,Alloy Armor CX-2,"An advanced Draconian armor alloy that avoids spalling when struck, providing additional protection from cannon shells and explosive weapons."
+3418,Alloy Armor CX-3,"An advanced Draconian armor alloy that avoids spalling when struck, providing additional protection from cannon shells and explosive weapons."
+3420,Depleted Uranium Shells I,"When applied to a ballistic Defense Turret, these Depleted Uranium Shells penetrate the armor of targets causing more damage."
+3421,Depleted Uranium Shells II,"When applied to a ballistic Defense Turret, these Depleted Uranium Shells penetrate the armor of targets causing more damage."
+3422,Depleted Uranium Shells III,"When applied to a ballistic Defense Turret, these Depleted Uranium Shells penetrate the armor of targets causing more damage."
+3423,Supercharged EM Rails I,"This Forsaken turret component augments the electromagnetic rails of modern Forsaken railgun technology by supercharging the coils, increasing the chance of doing critical damage to a hull."
+3424,Supercharged EM Rails II,"This Forsaken turret component augments the electromagnetic rails of modern Forsaken railgun technology by supercharging the coils, increasing the chance of doing critical damage to a hull."
+3425,Supercharged EM Rails III,"This Forsaken turret component augments the electromagnetic rails of modern Forsaken railgun technology by supercharging the coils, increasing the chance of doing critical damage to a hull."
+3430,Stealth Attack System I,"An advanced system that improves the energy efficiency of submarine components, allowing for improved submerge times and torpedo firepower."
+3431,Stealth Attack System II,"An advanced system that improves the energy efficiency of submarine components, allowing for improved submerge times and torpedo firepower."
+3432,Stealth Attack System III,"An advanced system that improves the energy efficiency of submarine components, allowing for improved submerge times and torpedo firepower."
+3434,Nuclear Accelerators,"A Reaver system that hurls cannon munitions at dangerously high speeds, usually in the proper direction."
+3435,Transport System I,Slightly increases map speed and cargo capacity.
+3436,Transport System II,Increases map speed and cargo capacity.
+3437,Transport System III,Greatly increases map speed and cargo capacity.
+3438,Combustion System,Increases splash and projectile speed of explosive weapons.
+3439,Stealth Attack System IV,"An advanced system that improves the energy efficiency of submarine components, allowing for improved submerge times and torpedo firepower."
+3440,Nuclear Accelerators II,"A Reaver system that hurls cannon munitions at dangerously high speeds, usually in the proper direction."
+3450,Speed System IV,Advanced engine system that combines enhanced speed and turning capabilities.
+3451,Speed System V,Advanced engine system that combines enhanced speed and turning capabilities.
+3500,Concussive Upgrade,Increases concussive weapon damage. Bonus will stack with other concussive weapon damage specials.
+3501,Evade Upgrade,Improves evade. Bonus will stack with other evade specials.
+3502,Speed Upgrade,Increases combat speed. Stackable
+3504,Hydrodynamic Shells I,A combined munitions and sonar system that employs improved detection of submarines and a special casing for conventional explosive weaponry for use against submerged targets.
+3505,Hydrodynamic Shells II,A combined munitions and sonar system that employs improved detection of submarines and a special casing for conventional explosive weaponry for use against submerged targets.
+3506,Hydrodynamic Shells III,A combined munitions and sonar system that employs improved detection of submarines and a special casing for conventional explosive weaponry for use against submerged targets.
+3507,Splash Upgrade,Increases splash. Stackable.
+3509,SH-6 Deflection Upgrade,This stacking special improves ship deflection by a significant amount. Use this to mitigate damage from enemy ships.
+3510,STR-6 Deflection Upgrade,This stacking special improves structure deflection by a significant amount. Use this to mitigate damage from enemy turrets and buildings.
+3511,Hydrodynamic Shells IV,A combined munitions and sonar system that employs improved detection of submarines and a special casing for conventional explosive weaponry for use against submerged targets.
+3512,Auto-loader IV,Improves the reload speed of Ballistic damage weapons like cannons.
+3513,Strike System IV,Advanced electronic strike package that improves speed and missile range without accuracy loss.
+3514,Strike System V,Advanced electronic strike package that improves speed and missile range without accuracy loss.
+3600,Countermeasure Equipment I,Comprehensive enhancements to ship defenses.
+3601,Countermeasure Equipment II,Comprehensive enhancements to ship defenses.
+3602,Countermeasure Equipment III,Comprehensive enhancements to ship defenses.
+3603,Shielded Electronics I,Reduces the duration of stun and slow effects.
+3604,Shielded Electronics II,Reduces the duration of stun and slow effects.
+3605,Shielded Electronics III,Reduces the duration of stun and slow effects.
+3606,Siege Targeting I,Ship-mounted targeting equipment that increases damage to buildings for all weapon types.
+3607,Siege Targeting II,Ship-mounted targeting equipment that increases damage to buildings for all weapon types.
+3608,Siege Targeting III,Ship-mounted targeting equipment that increases damage to buildings for all weapon types.
+3609,Heavy Plating I,"Zynthium-based plating that adds additional layers of Compound Armor, gaining better protection at the cost of being so heavy that it slows down the armored ship."
+3610,Heavy Plating II,"Zynthium-based plating that adds additional layers of Compound Armor, gaining better protection at the cost of being so heavy that it slows down the armored ship."
+3611,Heavy Plating III,"Zynthium-based plating that adds additional layers of Compound Armor, gaining better protection at the cost of being so heavy that it slows down the armored ship."
+3612,Agility System I,Advanced compound system designed to combat Reaver forces by increasing evade and reducing the duration of a disruptor's slow effect.
+3613,Agility System II,Advanced compound system designed to combat Reaver forces by increasing evade and reducing the duration of a disruptor's slow effect.
+3614,Agility System III,Advanced compound system designed to combat Reaver forces by increasing evade and reducing the duration of a disruptor's slow effect.
+3615,Resonance Battery,Built as a Draconian countermeasure to Forsaken Tactical Modules. This battery harnesses the energy from any Tactical Field that the ship is being affected by and uses it to enhance general combat ability.
+3616,UAV Powercells,High capacity power cells that allow UAVs to chain between targets. If the swarm destroys a target they will transfer their remaining swarm time to another nearby target.
+3617,Incendiary Shells,Reaver modified explosive shells that increase splash and will sometimes ignite target areas with Radioactive flame.
+3618,Gauss Supercharger,"A Draconian-developed ship special for launcher weapons, it increases the density of flechettes which cause shockwaves to build faster."
+3619,Countermeasure Loaders I,"Increases the effectiveness of countermeasures while giving a reload bonus to most weapons (Excluding Depth Charges, UAV, Torpedoes)."
+3621,Magnus Drive I,Decreases the detection range of submerged submarines while increasing combat speed.
+3626,Reflective Coating I,"A special skin for ships that reflects radiation, preventing target lock and reducing damage from radioactive weapons."
+3627,Reflective Coating II,"A special skin for ships that reflects radiation, preventing target lock and reducing damage from radioactive weapons."
+3628,Reflective Coating III,"A special skin for ships that reflects radiation, preventing target lock and reducing damage from radioactive weapons."
+3632,Siege Battery I,An integrated power cell that boosts a ship's active defenses against weapons fire from turrets and increases the damage done to buildings.
+3633,Siege Battery II,An integrated power cell that boosts a ship's active defenses against weapons fire from turrets and increases the damage done to buildings.
+3634,Siege Battery III,An integrated power cell that boosts a ship's active defenses against weapons fire from turrets and increases the damage done to buildings.
+3635,Fallout Armor I,"A Draconian compound armor system originally built for protecting their ships for observing nuclear weapons tests at sea, retrofitted hastily for defending against the Reaver onslaught.  Provides extra defense against explosives and radiation."
+3636,Fallout Armor II,"A Draconian compound armor system originally built for protecting their ships for observing nuclear weapons tests at sea, retrofitted hastily for defending against the Reaver onslaught.  Provides extra defense against explosives and radiation."
+3637,Fallout Armor III,"A Draconian compound armor system originally built for protecting their ships for observing nuclear weapons tests at sea, retrofitted hastily for defending against the Reaver onslaught.  Provides extra defense against explosives and radiation."
+3638,Shielded Tac System I,"Reduces the duration of slow effects and the effect of tactical, fire, and ice fields."
+3639,Shielded Tac System II,"Reduces the duration of slow effects and the effect of tactical, fire, and ice fields."
+3640,Shielded Tac System III,"Reduces the duration of slow effects and the effect of tactical, fire, and ice fields."
+3641,Fusion Chargers,Increases the damage inflicted by radioactive shockwaves and boosts the stacking power of launchers.
+3642,Strategic Strike System I,Advanced electronic strike package that dramatically improves combat speed and missile range at the expense of accuracy.
+3643,Strategic Strike System II,Advanced electronic strike package that dramatically improves combat speed and missile range at the expense of accuracy.
+3644,Strategic Strike System III,Advanced electronic strike package that dramatically improves combat speed and missile range at the expense of accuracy.
+3645,Guided Missile System,An enhanced guidance system that adds retargeting to missile hulls. Greatly improves penetrative accuracy and missile range.
+3646,Interception System,An advanced Draconian specialist system that increases the effectiveness of launchers and missiles while boosting combat speed.
+3647,Hydraulic Resistors,A Forsaken technological advancement that improves combat maneuverability while providing defense against concussive projectiles.
+3648,Hydraulic Resistors II,A Forsaken technological advancement that improves combat maneuverability while providing defense against concussive projectiles.
+3649,Penetrative Syncdrive,A draconian cold fusion battery gives the Syncdrive a more consistent power supply to enhance movement speed and enable embedded fleet tracking technology.
+3650,Hydrofoil Tac Shield,The Hydrofoil Tac Shield is a cleverly molded Faraday screen that integrates with hull armor and helps protect against electronic warfare.
+3651,Corrosive Syncdrive,A draconian cold fusion battery gives the Syncdrive a more consistent power supply to enhance movement speed and enable embedded fleet tracking technology.
+3652,Countermeasure Loaders II,"Increases the effectiveness of countermeasures while giving a reload bonus to most weapons (Excluding Depth Charges, UAV, Torpedoes)."
+3653,Countermeasure Loaders III,"Increases the effectiveness of countermeasures while giving a reload bonus to most weapons (Excluding Depth Charges, UAV, Torpedoes)."
+3654,Strike Warheads,A compound weapon system that increases damage for concussive and penetrative weapon types.
+3655,Agility System IV,"An escalation on the compound system, but designed to combat Scourge forces by increasing evade and reducing the duration of slow effect and pinch effects."
+3656,Agility System V,"An escalation on the compound system, but designed to combat Scourge forces by increasing evade and reducing the duration of slow effect and pinch effects."
+3657,Barrel System,An added firing mechanism that enables weapons that use multishot to fire additional projectiles at the enemy target.
+3658,Barrel System 2,An added firing mechanism that enables weapons that use multishot to fire additional projectiles at the enemy target.
+3659,Barrel System 3,An added firing mechanism that enables weapons that use multishot to fire additional projectiles at the enemy target.
+3660,Concussive Syncdrive,A draconian cold fusion battery gives the Syncdrive a more consistent power supply to enhance movement speed and enable embedded fleet tracking technology.
+3661,Magnus Drive II,An improved submarine engine that decreases detection range while increasing combat speed.
+3663,Ballistic Syncdrive,A draconian cold fusion battery gives the Syncdrive a more consistent power supply to enhance movement speed and enable embedded fleet tracking technology.
+3664,Radioactive Syncdrive,A draconian cold fusion battery gives the Syncdrive a more consistent power supply to enhance movement speed and enable embedded fleet tracking technology.
+3665,Roaring Barrel System,"This special will boost the Multishot, Corrosive Damage, and Reload of any equipped Scattergun."
+3666,Explosive Syncdrive,A draconian cold fusion battery gives the Syncdrive a more consistent power supply to enhance movement speed and enable embedded fleet tracking technology.
+3667,Lethal Strike Warheads,"Being the experts on Penetrative weaponary, the Legion designed a new warhead that delivers superior reload and damage to make their ships even more deadly."
+3671,Explosive System IV,Increases the splash and improves the precision of Explosive damage weapons like mortars and rockets.
+3672,UAV Battery,Energizes friendly UAVs in order to extend their chain count and splash.
+3673,Armor Piercing Shells,Provides bonus ballistic damage to all equipped ballistic weapons and subtracts a flat percentage of pierce decay from weapons that have piercing attributes.
+3675,Hydroxide Coated Barrels,A turret special that increases the number of multishot projectiles fired and provides bonus corrosive damage. These bonuses are only applied to turrets that already possess these attributes.
+3678,Frontline Countermeasure System,A Forsaken ship special that increases the performance of equipped countermeasures and decreases damage taken from enemy turrets.
+3680,Cryo Battery,A Draconian ship special that periodically fires a cryonic projectile. This projectile creates a cryo field that reduces defenses and speed of enemy ships within the field. This effect can only occur once every 15 seconds per equipped ship. Multiple stacking cryo field resistance debuffs are applied multiplicatively and speed debuffs are applied based on the highest value.
+3682,Counter-Missile Extender,Increases missile and anti-missile range as well as penetrative reload for equipped weapons.
+3683,Alloy Armor CL-1,"An advanced Draconian armor alloy that prevents radioactive fallout, providing additional protection from cannons and launchers."
+3684,Alloy Armor CL-2,"An advanced Draconian armor alloy that prevents radioactive fallout, providing additional protection from cannons and launchers."
+3685,Alloy Armor CL-3,"An advanced Draconian armor alloy that prevents radioactive fallout, providing additional protection from cannons and launchers."
+3686,Combustion System II,"Increases splash, spread, and projectile speed of equipped weapons. Splash and spread benefits are not applied if a weapon does not already contain those attributes."
+3691,Resonance Capacitor,A Legion variation on the Resonance Battery.  Provides base attributes as long as the ship is within range of an aura.  Each additional aura stacked will provide an additional percentage of the base attributes.
+3692,Emission Generator,"Forsaken ingenuity has led to a melding of diverse Draconian systems.  As such, this single piece of equipment will increase Multi Shot and Supercharge."
+3693,Expanded Concussive Charge,"Focusing on improvements to depth charges, Forsaken engineers have come up with technology to boost the concussive damage and splash range of turrets."
+3694,Atomic Targeting,"Legion scientists have developed new target tracking software for radioactive weaponry, resulting in even greater accuracy and damage."
+3695,Sealed Fire Charge,"The Sealed Fire Charge is a potent weapon modification that increases Splash, Projectile Speed, Torpedo Critical Chance, and Torpedo Critical Damage.  Due to the improper noise shielding included in this component, it also reduces Cloak Efficiency."
+3696,Anti-Missile Proliferation System,"Melding typically disparate technologies, this special increases Anti-Missile Accuracy, Anti-Missile Range, and Multi-Shot."
+3697,Mimicus System,This repurposed Scourge technology bundles increases to Cloak Efficiency and Cloak Time. This frees up much needed space on typically cramped submarines.
+3698,Hydroxide Injector,"Once installed, this system provides increased efficiency in Multi-Shot and Corrosive weapons, resulting in more damage and a higher projectile count."
+3699,Advanced Guidance System,"Utilizing calculated changes in trajectory, the Advanced Guidance System adds to Missile Range as well as providing Flak Evade Bonus. May only be equipped to Conqueror hulls."
+3700,Frontline Platform CX,Frontline turret system to protect against explosive damage while increasing ballistic accuracy.
+3701,Bombard Platform,Increases range on anti-mortar protection while reducing stun times from electromagnetic attacks.
+3702,Insulated Panels X,Hybrid turret panels that protect from explosive damage and reduce stun times from electromagnetic attacks.
+3703,Fire Support Platform M,Long range system that adds both range and increased damage to missile based defense turrets.
+3704,Frontline Platform MC,Frontline turret system to protect against ballistic damage while increasing missile damage.
+3705,Insulated Panels M,Hybrid panels that protect from missile damage and reduce stun times from electromagnetic attacks.
+3706,Ballistic Platform,Increases accuracy for ballistic turrets while reducing stun times from electromagnetic attacks.
+3707,Frontline Platform X-M,Frontline turret system to protect against missile damage while increasing explosive reload.
+3708,Insulated Panels C,Hybrid turret panels that protect from ballistic damage and reduce stun times from electromagnetic attacks.
+3709,Fire Support Platform X,Fire support upgrades that increases rate-of-fire of explosives and reduces the time-to-target of projectiles.
+3710,Priority Targeting,An integrated targeting system for defense turrets that identifies and fires at the target with the lowest amount of hit points.
+3711,Lead Panels I,Reinforced lead and concrete bunker panels that protect defense turrets from radiation and electro-magnetic attacks.
+3712,Lead Panels II,Reinforced lead and concrete bunker panels that protect defense turrets from radiation and electro-magnetic attacks.
+3713,Lead Panels III,Reinforced lead and concrete bunker panels that protect defense turrets from radiation and electro-magnetic attacks.
+3714,Smart Warheads,"A highly advanced targeting system for defense turrets, Smart Warheads automatically target the lowest health ship in range."
+3715,Sonic Targeting I,An advanced sonar detection system to locate and strike submarines with missile fire.
+3716,Sonic Targeting II,An advanced sonar detection system to locate and strike submarines with missile fire.
+3717,Sonic Targeting III,An advanced sonar detection system to locate and strike submarines with missile fire.
+3718,Ampacity Upgrade,"Utilizing advanced circuitry, this special allows for more efficient power flow. This provides additional combat speed, as well as increasing output for all damage types, but may only be equipped to Conqueror hulls."
+3720,Explosive Upgrade,"Increases Explosive weapon damage. Can be equipped multiple times, and will stack with other damage increasing equipment."
+3721,Radioactive Upgrade,"Increases Radioactive weapon damage. Can be equipped multiple times, and will stack with other damage increasing equipment."
+3722,Ballistic Upgrade,"Increases Ballistic weapon damage. Can be equipped multiple times, and will stack with other damage increasing equipment."
+3723,Penetrative Upgrade,Increases penetrative weapon damage. Bonus will stack with other penetrative weapon damage specials.
+3724,Corrosive Upgrade,Increases corrosive weapon damage. Bonus will stack with other corrosive weapon damage specials.
+3725,Siege Reloader,"This latest installment of Forsaken siege tech provides reload bonuses for all damage types, as well as increased building and wall damage."
+3726,Advanced Concussive Payload,"Utilizing specially shaped concussive charges in a special loading mechanism, both Concussive Reload and Concussive Damage are increased with this one ship adaptation."
+3728,Compressed Corrosion Canisters,"By filling specialized canisters under extreme pressure, Forsaken engineers have been able to create this weapon modification. Provides increased Corrosive Damage and Splash range."
+3729,Deflection Upgrade SA,"Improving equipped armor through a special hardening process, this stacking special increases Assault and Seige deflection at the cost of increased armor weight."
+3730,Flechette Feeder,"Allowing for streamlined loading, this special increases Radioactive reload and Launcher Supercharge."
+3731,Viscosity Regulator,"Utilizing controlled radiation emission along with concentrated magnetic fields, the Reavers have been able to tightly control the temperature of molten metal through a thrower. This allows for better overall flow, resulting in higher damage and larger splash range."
+3732,Drum Reloaders,"Custom rounds, automatically loaded into specialized drums, result in decreased Ballistic reload time and higher Ballistic damage."
+3733,Cannon System IV,"Reconfiguring previous Cannon System technology has allowed Forsaken engineers to add splash range, in addition to the increases for Ballistic Range and Ballistic Damage."
+3734,UAV Overdrive,"Built to take advantage of recent UAV breakthroughs, this special increases UAV Damage, UAV Splash Bonus, and features improvements to chaining."
+3735,High Velocity Rounds,"Featuring expanded cartridges and hardened alloy bullets, these rounds allow for greater projectile speed and higher Ballistic damage."
+3736,Seismic Rounds,"These specialized rounds significantly increase the magnitude of damage dealt by ballistic weapons, as well as increasing their rate of fire and splash range.  May only be equipped to Generalist hulls."
+3737,Atomic Focus,"An improved targeting algorithm allows flechettes to be launched with significantly greater accuracy, resulting in higher damage."
+3738,Narrowed Firing Aperture,"Coupling an advanced range-finder with barrel modifications, this special significantly reduces spread while allowing for greater splash and Corrosive damage."
+3739,SSKP Enhancement,"Zoe, acting on the need to better protect Legion holdings, has commissioned this component. Improves reload speed as well as accuracy for missile weapons."
+3740,Fuel Tank O1-X,"This specialized Draconian technology stores multiple volatile components separately, then combines them into propellant for Explosive weapons. This proprietary mix of chemicals explodes upon weapon detonation, adding splash range as well as additional Explosive damage."
+3742,Sulfide Deployer,"This modified sulfide reservoir and delivery system allows Scatter Guns to reload faster, while also increasing the splash damage done by projectiles."
+3744,Subaquatic Propellant,"Advanced Scourge submarine technology that provides projectile speed, countermeasure reload, and improved cloak time. Can stack with other countermeasure and submarine technology."
+3745,High Yield Warheads,Careful shell-casing design increases explosive power and effective blast radius with no decrease in accuracy or rate-of-fire.
+3746,Polonium Accelerator,"An unlicensed nuclear accelerator that somehow avoids total protonic reversal, this accelerator matches with throwers for increased range and killing power."
+3747,Blight Acid Clusters,"Combines corrosive capsules into a quick change cartridge, increasing Multi-Shot as well as speeding up Scatter Gun reload."
+3748,Compressed Exhaust Vent,"Provides a directed outlet for exhaust released when firing explosives. The reduced heat build up and increased stabilization allows Rockets to reload faster and fly farther. In addition, the directed blasts of exhaust also provide some protection against splash based weapons."
+3749,Enervated Explosives,"Increasing payload size has yielded significant gains in Explosive Damage as well as Splash range, but comes at a slight loss of accuracy and projectile speed."
+3750,Expanded Fulmination Payload,"These modified rocket payloads can be loaded much faster than their traditional counterparts. In addition, rockets hit closer to the intended target, and explode over a larger area."
+3751,Precision Napalm Detonator,"A combination of advanced electronics and specially designed Explosives increases the amount of damage done, as well as the area over which it is dealt.  Also features specialty napalm capsules, which can cause lingering patches of fire."
+3752,Amphibious Missile System,"Scourge scientists have appropriated missile technology, resulting in a system that increases Missile range, damage, as well as increasing the splash area for missiles with that property."
+3754,Ballistic Recoil Suppressor,Forsaken adaptations to turret barrel technology have resulted in higher damage and faster throughput.
+3756,Delta-V Mortar Focus,"This Mortar modification provides bonuses to Projectile Speed, Splash, and Explosive Damage, at the cost of slightly slowing reload speed."
+3757,Augmented Ballistic Armament,"This specialized ballistic modification stabilizes projectiles leaving the barrel while more rapidly venting the exhaust generated through firing.  This allows it to increase Ballistic range, accuracy, and splash range."
+3758,Carbon Fiber Casing,"Reducing missile casing weight and thickness has resulted in the ability to include a larger payload, while decreasing weapon assembly time. This results in faster weapon reload and more damage from each projectile fired."
+3759,Pneumatic Launch Actuator,Utilizes a high-pressure air chamber to feed missiles through launch tubes at excessive velocities.
+3760,Phlogiston Launcher,Reaverized variant of more traditional launchers. Causes significant damage to any ship without sufficient defenses against Radioactive damage.
+3762,Radium Reserves,"This resevoir of liquidated Radium provides a ready source of Radioactive material, as well as a higher lethality for Radioactive weapons."
+3763,UAV Targeting Circuitry,"Extends a UAV's built-in camera system, allowing the UAV to detect and chain to targets further away. Due to the camera's enhanced scanning ability and resulitng targeting behavior, a UAV can now quickly identify enemy weak points, increasing the speed and damage dealt to the target."
+3767,Countermeasure Targeting,Increases accuracy and range of base turrets (range only affects countermeasures).
+3768,Eruption Pyre,An ignition system built by the Reavers that boosts splash and reload on their mortar turrets.
+3769,Alloy Panels CM,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against ballistic and penetrative damage.
+3770,Alloy Panels XM,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against explosive and penetrative damage.
+3771,Alloy Panels MR,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against radioactive and penetrative damage.
+3772,Frontline Platform Z-U,An added reloading mechanism that is adaptable to a wide variety of turrets. The platform is further reinforced with extra Deflections to provide more sustainability.
+3773,Zynthium Shells,Enables turrets to fire faster projectiles and deal more explosive damage over a larger area.
+3774,Cadmium Solar Panels,"Harnessing Scourge solar energy technology, this turret special increases the base's maximum power for each solar panel equipped, further unlocking a base's maximum potential."
+3783,G-COM Amalgam Armor,"Tailored specifically to Generalists, the G-COM Amalgam blends Penetrative and Corrosive damage into a single special."
+3784,Radon Breeder,"Clearly inspired by tech used before the ice caps were melted, the Reavers have engineered this to release a steady stream of highly radioactive components which can be rapidly formed into ammunition for Throwers.  Increases Radioactive Reload, as well as multi-shot and Shockwave Damage."
+3785,Concussive Belt,A force-feeding apparatus that delivers concussive rounds to a turret at lightning speed.
+3786,Fission Fuel Node,Launchers equipped with FF Nodes deliver more cohesive payloads resulting in more critical mass (and greater shockwaves) at the point of impact.
+3787,Streamlined Shells,These modified depth charge shells allow for increased splash range as well as periodic critical hits against foes caught in the blast range.
+3792,Caustic Catalyst,Poison-producing power presented perfectly in this reload and splash enhancer for your Adder Strike or other Corrosive turret.
+3793,Aft Razor Foils,Aerodynamic blades that increase the effectiveness of any paper-cutting weapons you own.
+3797,Sonic Targeting IV,An elite sonar detection system to locate and strike submarines with missile fire.
+3798,Vulcanized Barrels,"Go from throwing a book at your enemies to the whole encyclopedia set!  Increases Splash, Depth Charge Critical Chance, and Depth Charge Critical Damage."
+3799,Flanged Warheads,"These reconfigured rocket warheads provide improved aerodynamics, as well as releasing smaller charges that can cause additional damage."
+3800,Optimized Chaingun Loader,"Combining drum cartridges with belt loading technology, this special allows for increased Ballistic Damage and Ballistic Reload. Must be equipped to Generalist hulls only."
+3801,Mass Augmentation Nexus,Utilizing cutting edge technology to temporarily alter the density of projectiles fired has allowed for an increase in Splash range as well as enough energy for Ballistic weapons to periodically deal increased damage in the form of Critical Hits.
+3813,Radioactive Isotopes,Hypermatter studies have resulted in elements with more predictable chain reactions.
+3814,Deep Freeze Battery,A variant of the Cryo Battery designed in response to recent Conqueror incursions. Temporariliy reduces deflections with Cryo Fields.
+3818,Warhead Reloader,Modified reload technology allows savvy captains to capture some of the kinetic energy spent when firing rockets. This energy is then used to speed up reload of rocket weapons while simultaneously providing increased damage.
+3819,Multiplex Charge Doubler,"Advances in Draconian weapon augmentations has resulted in the creation of this special.  Increases Multi-Shot, Shockwave Damage, and Radioactive Damage."
+3835,Punch Drive System,"Keep your enemies on their toes, while you deliver blow after blow. This special provides bonuses to Combat Speed, Ballistic Damage, and Ballistic Reload.  Enemies will be hard pressed to stand against the beating you deliver with this equipped."
+3837,Hydroexplosive Casing,An extra layer of plating that allows projectiles to be fired at critical velocities.
+3838,Surgical Strike Warheads,A significant step in the growing ladder of missile deployment technology. Boosts Penetrative Damage and Reload.
+3839,Galea Defense System,"Constructed to guard Legion commanders, the Galea Defense System increases hull strength and countermeasure abilities."
+3841,Compound Armor D6-A,An improvement on the original Zynthium-based armor that provides additional protection bonuses from most types of surface weapons.
+3842,Fallout Armor IV,"A Draconian compound armor system originally built for protecting their ships for observing nuclear weapons tests at sea, retrofitted hastily for defending against the Reaver onslaught.  Provides extra defense against explosives and radiation."
+3851,Fallout Armor V,"A Draconian compound armor system originally built for protecting their ships for observing nuclear weapons tests at sea, retrofitted hastily for defending against the Reaver onslaught.  Provides extra defense against explosives and radiation."
+3852,Compound Armor D7-A,An improvement on the original Zynthium-based armor that provides additional protection bonuses from most types of surface weapons.
+3872,Siege Reloader II,"This latest installment of Forsaken siege tech provides reload bonuses for all damage types, as well as increased building and wall damage."
+3873,Radioactive Resistors,A radiologic tech advancement by the Forsaken that improves combat maneuverability while providing resistance to radioactive projectiles.
+3874,Ballistic Resistors,A Forsaken technological improvement that increases combat maneuverability while providing defense to ballistic projectiles.
+3875,Tactical Insulator,A Forsaken defensive advancement that increases tactical field resistance as well as an enhancement to evade.
+3876,High Explosive Shells IV,Increases Splash Range and Explosive Damage to equipped weapons. Great to use with both Mortars and Rockets.
+3877,RF-X Engine,"Draconian engineers have bundled specialized power regulation systems into this engine, allowing it to provide a bonus to Rocket Reload without heavy losses to speed."
+3879,Thermobaric Casing IV,This escalation on traditional designs features improved penetrative Damage as well as an increase to projectile speed.
+3884,Lowered Cannon Mount,"A Forsaken improvement to ballistic cannon mounts, this special greatly enhances ballistic damage and combat speed but at the cost of range. A handy special for close encounters."
+3885,UAV Frame,"The UAV Frame is a Forsaken special that adds additional rigidity to a drone and increases their weapons efficiency with improved damage, greater splash damage, and accelerated projectile speed."
+3888,Precision Missile System,"This special improves Penetrative Damage, Penetrative Accuracy, and Projectile Speed.  A solid addition to Conquerors or Defenders focused on using Missiles."
+3889,Lowered Explosive Mount,"A Forsaken modification to explosive weapon mounts, this special greatly enhances explosive and penetrative defenses and combat speed but at the cost of range. A handy special for close encounters."
+3890,Launcher System,"A launcher system that improves combat speed, supercharge rate, and shockwave damage of equipped launcher weapons."
+3892,Heavy Ballistic Shells,"This modified turret ammunition results in significantly higher damage, as well as projectile speed."
+3894,Blister Hot Blast Bay,A torpedo tube frame that injects additional fuel directly into the launch bay.
+3895,Advanced Concussive Payload II,This escalation on the original Advanced Concussive payload provides even greater bonuses to Concussive Reload and Concussive Damage.
+3898,Explosive Force,A powerful Conqueror and Defender special that decreases the range of explosive weaponry in exchange for extra explosive firepower.
+3899,CM-XM Reloader,"A Draconian special that improves the reload capability of Missile, Mortar, Rocket, and Countermeasure weaponry."
+3903,Corrosive Resistors,A Forsaken technological improvement that increases combat maneuverability while providing defense to corrosive projectiles.
+3904,Penetrative Resistors,A Forsaken technological improvement that increases combat maneuverability while providing defense to penetrative projectiles.
+3906,Explosive Scope,A powerful Conqueror and Defender special that increases the range of explosive weaponry in exchange for reduced explosive firepower.
+3907,Penetrative Force,A powerful Conqueror and Defender special that decreases the range of penetrative weaponry in exchange for extra penetrative firepower.
+3911,Penetrative Scope,A powerful Conqueror and Defender special that increases the range of penetrative weaponry in exchange for reduced penetrative firepower.
+3912,Ballistic Calibrator,"This Conqueror and Defender only special provides significant increases to Ballistic Accuracy, Ballistic Damage, and Projectile Speed."
+3915,Cannon System V,"Improvements in cannon technology have allowed Forsaken engineers to increase the Ballistic Damage and Splash range bonuses provided, while maintaining the same range increase.  All of this while reducing weight required significantly over previously available options."
+3916,Zynthium Shells II,"This escalation on Zynthium Shells provides greater bonuses to Splash, Explosive Damage, and Projectile Speed than the original."
+3918,Reinforced Chromium Armor,"A ship special that provides bonus Corrosive Defense, Ship Deflection, and Structure Deflection. A solid choice for ships needing additional deflection or when fighting against Assault target enemies."
+3919,Reinforced Reactive Armor,"A ship special that provides bonus Penetrative Defense, Ship Deflection, and Structure Deflection. A solid choice for ships needing additional deflection or when fighting against either Garrison or Assault target enemies."
+3920,Reinforced Ablative Armor,"A ship special that provides bonus Explosive Defense, Ship Deflection, and Structure Deflection. A solid choice for ships needing additional deflection, or when fighting against Garrison or Skirmish target enemies."
+3921,Reinforced Layered Armor,"A ship special that provides bonus Ballistic Defense, Ship Deflection, and Structure Deflection. A solid choice for ships needing additional deflection, or when fighting against Siege target enemies."
+3922,Hyper-10 Installation,"A full system streamline, the HI series provides increased Combat Speed, Splash Damage Reduction, Evade Bonus, and Projectile Speed."
+3923,Hyper-20 Installation,"A full system streamline, the HI series provides increased Combat Speed, Splash Damage Reduction, Evade Bonus, and Projectile Speed."
+3924,Hyper-30 Installation,"A full system streamline, the HI series provides increased Combat Speed, Splash Damage Reduction, Evade Bonus, and Projectile Speed."
+3925,Shielded Circuitry,"Provides comprehensive ECM protection with Slow Resistance, Stun Resistance, and Field Resistance."
+3927,Radioactive Ignition,"More than a nuclear reactor, the genius of the Ignition manifold lies in the flow and propulsion of weaponized nuclear waste."
+3932,Anti-Missile Proliferation System II,Missile tracking software 2.0 upgrades the already effective but dated software in the Anti-Missile Proliferation System I. Exceptional when paired with Missile/Countermeasure hybrid weapons.
+3933,Explosive Resistors,A Forsaken technological improvement that increases combat maneuverability while providing defense to explosive projectiles.
+3934,Wavediver Warheads,Wavediver warheads employ a unique strategy against hidden foes. Projectiles spread over a greater search area and transmit submerged enemy locations from beneath the surface before detonation.
+3935,Corrosive Casing,"This specialized delivery system allows for significantly more precise flow of caustic chemicals, resulting in a bonus to Scattergun Reload, Spread, and Splash."
+3936,Concussive Detonator,"Specialized sensors rigged to concussive weaponry allow them to trigger at the point of highest effect, resulting in an increase to Concussive Damage and Splash."
+3938,Zip Drive,"This Forsaken special offers bonuses to Concussive Damage, Concussive Reload, and Combat Speed.  May be stacked with traditional engines, but is restricted to Conquerors and Defenders."
+3941,Radioactive Scope,A powerful Conqueror and Defender special that increases the range of Radioactive weaponry in exchange for reduced Radioactive firepower.
+3942,Radioactive Force,A powerful Conqueror and Defender special that decreases the range of radioactive weaponry in exchange for extra radioactive firepower.
+3943,CM-CTCO Reloader,"A Draconian special that improves the reload capability of Concussive, Corrosive, and Countermeasure weaponry."
+3945,Concussive Scope,A powerful Conqueror and Defender special that increases the range of concussive weaponry in exchange for reduced concussive firepower.
+3946,Concussive Force,A powerful Conqueror and Defender special that decreases the range of concussive weaponry in exchange for extra concussive firepower.
+3947,Corrosive Scope,A powerful Conqueror and Defender special that increases the range of corrosive weaponry in exchange for reduced corrosive firepower.
+3948,Corrosive Force,A powerful Conqueror and Defender special that decreases the range of corrosive weaponry in exchange for extra corrosive firepower.
+3952,Damage Diffusion System,The Damage Diffusion System reduces damage from explosions by cushioning the kinetic force of the blast with magnetic dampeners.
+3955,Atom Absorption System,"The Atom Absorption System not only shields against radiation, but absorbs radioactive particles to power its own fission generator."
+3960,CM-CR Reloader,"This Legion special provides bonuses to reload for Ballistic, Radioactive, and Countermeasure weapons."
+3961,Ballistic Force,A powerful Conqueror and Defender special that decreases the range of ballistic weaponry in exchange for extra ballistic firepower.
+3962,Ballistic Scope,A powerful Conqueror and Defender special that increases the range of ballistic weaponry in exchange for reduced ballistic firepower.
+3965,Compressed Corrosion Canisters II,"Scourge technicians have combined the latest Corrosive weapon technology with existing Forsaken components.  This results in increases to Corrosive Damage and Splash, while also reducing Spread."
+3968,Deep Dive Warheads,Deep Dive Warheads utilize the Occam's Razortail's unique Deep Thinker technology to seek armor gaps and maximize area of effect.
+3969,Thunder Shell Casing,Another of Brennus' custom mods exclusively for the Brennus' Bat Ray. The Thunder Shell Casing uses overcharged cells to ratchet critical damage levels.
+3977,Insulated Charge Capacitor,"Though it takes up more room, the Insulated Charge Capacitor provides exceptional reload and super charge support for launcher weapons."
+3978,Welded Barrel System,Only the Reavers would attempt a high velocity adaptation without recoil dampeners.
+3988,Nuclear Accelerators III,"An advancement in Reaver cannon technology, this accelerator offers even more of everything a Reaver loves: destruction, speed, Speed, and MORE SPEED!"
+3989,Lowered Cannon Mount II,"Designed to improve automated combat, this version of the Lowered Cannon Mount trades range and movement speed for added defenses."
+3990,Alloy Armor CL-4,A cutting edge version of Draconian armor alloy designed to safeguard against radioactive fallout. The CL-4 provides top of the line protection from cannons and launchers.
+4028,Invasion Scanner,This Conqueror only special provides ample bonuses to the combat abilities of the host hull.
+4053,Multi-Pod Sonar System,"Increases Explosive Damage, Splash, and Sonar Range with aggressively placed instrumentation."
+4054,Advanced Concussive Payload III,Increases in hull weight give the freedom for some potent Concussive firepower upgrades.
+5007,High-Density Plating,
+5008,Low-Friction Coating,
+5009,Targeting Systems P-LR,
+5010,Fuel Injection Overrides,
+5011,Full Metal Casing,Dense plating results in deeper burrowing before detonation. Greatly increases the chances of damaging sensitive internal components.
+5028,Slipstream Fins,Allows the Strider to move faster and gain a tactical advantage.
+5029,Targeting Systems X-LR,Advanced Targeting System upgrades increase the range of the Strider's Volcano Mortar.
+5030,Grimplate,"Grimplate provides additional durability to the Bloodwing, allowing it to perform better in extended engagements."
+5031,Roar-tide Thrusters,"Roar-tide Thrusters increases the Bloodwing's agility on the water, allowing it to better approach and outflank slower opponents."
+5032,Escalation Eruption Pyre,This newer version of the Eruption Pyre improves upon the original design by correcting the reduced potency of explosive weaponry that plagued older models.
+5033,Zynthium Powercells,"Advances in UAV engineering have allowed the Forsaken to create powercells designed to fit defensive platforms, dramatically increasing the power of base defense UAVs."
+5034,Lion's Claw Warheads,Lion's Claw Warheads provide a dramatic increase in the effectiveness of Nemean secondary weaponry. This special is particularly useful in situations where the Nemeans may find themselves outmaneuvered.
+5035,Obliteration Launcher System,"The Obliteration Launcher System provides an increased rate of supercharge and shockwave damage compared to alternatives, while also managing to squeeze out extra combat speed."
+5036,Desolation Warheads,This Reaver spin on  High Explosive Shells produces higher damage and lower spread for explosive weaponry.
+5037,Venator Warhead,"These warheads, designed by Legion engineers, dramatically increase the effectiveness of Defense Platform based missile weaponry."
+5045,Panthera Engines,"The Panthera Engines greatly increase the maximum speed of Nemeans, while reducing their maneuverability somewhat. Good for captains who favor the pressure Nemeans can provide when in the right location."
+5600,Unstable Core I,An unstable power source that detonates with a fiery explosion when the ship is destroyed. This explosion will leave a patch of fire behind.
+5601,Unstable Core II,An unstable power source that detonates with a fiery explosion when the ship is destroyed. This explosion will leave a patch of fire behind.
+5602,Unstable Core III,An unstable power source that detonates with a fiery explosion when the ship is destroyed. This explosion will leave a patch of fire behind.
+5603,Reaver Scout Engine,Reaver modified ship engine that drastically increases speed at the cost of lowered range for all weapons. Any ship using this engine will detonate on destruction leaving a patch of fire behind.
+5616,Infernal Core,"An unstable power source that detonates with a fiery explosion when the ship is destroyed. This explosion scales up with damage taken during the battle, and will leave a patch of fire behind."
+5674,Drone Transmitter LV1,Drone Transmitter LV1
+5675,Drone Transmitter LV2,Drone Transmitter LV2
+5676,Drone Transmitter LV3,Drone Transmitter LV3
+5677,Drone Transmitter LV4,Drone Transmitter LV4
+8602,Trajectory Plotter,"An advanced firing computer module, the Trajectory Plotter reduces spread while increasing projectile speed, splash, and mortar reload."
+8607,Garrison Battery MK-X,"Iterates on the Siege Battery design, adding explosive damage. Retains most Turret Defense and building damage benefits."
+8634,Assault Battery MK-COM,The Assault Battery is an anti-fortification apparatus with bonus building damage and Turret Defense. Specializates in corrosive and penetrative damage.
+8637,Skirmish Battery MK-CTX,An integrated power cell that boosts a ship's active defenses against splash weapons and increases concussive and explosive damage done.
+8835,Alloy Panels COM,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against corrosive and penetrative damage.
+8838,Alloy Armor CoM-3,"An advanced Draconian armor alloy that has been designed for assault targets, providing additional protection from missile and corrosive weapons."
+8839,Advanced Optical Tracking,Windrider tracking system that improves the effectiveness of Missile weaponry.
+8840,UAV Upgrade,Windrider power cells that increase the chain count of equipped UAVs.
+8851,Alloy Armor CtX-1,"An advanced Draconian armor alloy that has been designed for skirmish targets, providing additional protection from concussive and explosive weapons."
+8852,Alloy Armor CtX-2,"An advanced Draconian armor alloy that has been designed for skirmish targets, providing additional protection from concussive and explosive weapons."
+8853,Alloy Armor CtX-3,"An advanced Draconian armor alloy that has been designed for skirmish targets, providing additional protection from concussive and explosive weapons."
+8854,PBX Payload,This Draconian special increases the critical strike chance of any Depth Charges equipped to the hull.
+8865,Advanced Torpedo Tubes,"Scourge modified torpedo tubes that improve concussive reload, and torpedo damage."
+8867,Alloy Panels CTX,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against concussive and explosive damage.
+8885,Alloy Panels CR,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against ballistic and radioactive damage.
+8886,Alloy Panels CTM,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against concussive and penetrative damage.
+8887,Alloy Panels XCO,Draconian alloy panels that are fortified with specialized material to better defend turret platforms against explosive and corrosive damage.
+8901,Scatter System,"A scattergun system that improves combat speed, scattergun reload, and the multishot of equipped scattergun weapons."
+9053,Alloy Armor CtX-4,"An advanced Draconian armor alloy that has been designed for skirmish targets, providing additional protection from concussive and explosive weapons."
+9071,Scorcher Turbine,Savvy Captains have reverse-engineered Reaver technology to juice engine power and boost weapon damage.
+9097,Scatter System II,"A breathtaking step in Scourge innovation, the Scatter System II is a pivotal component for Multi-Shot ship builds."
+9105,Signal Amplification Armor,Specially shaped armor panels amplify countermeasure tracking signals to boost range and accuracy.
+9126,Zip Drive X,"The Zip Drive X improves upon the offensive aspects of the original Zip Drive, providing greater boosts for concussive damage and reload."
+9258,Open Water Warfare Battery,"Despite surrounding conflicts, Brennus quietly developed this Forsaken improvement for Skirmish hulls from stolen Reaver Riot tech."
+9290,Full Focus Choke,The Full Focus Choke attempts to maximize hits by reducing scattershot spread and increasing projectile speed.
+9291,Twin Fang Feeder,The Twin Fang Feeder doubles down on corrosive damage by mounting two additional gun barrels to the weapon.
+9299,Corrosive Battery II,Efficient hardpoint mount allows weapons to be densely stacked.
+9305,Liberty Belt,Loads concussive rounds at breakneck speed. Let freedom ring!
+9306,Impact Overdrive,Harness the mechanical muscle of this magnificent mustang. Compatible with bored-out gatling gun barrels for high caliber rounds.
+9504,Thrusting Engine System,The Thrusting Engine System is a special that will boost the speed of the bayonet.
+9505,Isotop Energizer,A special that boosts the radioactive damage of the Bayonet
+40033,K-2 Bombardment System,Draconian mortar system that increases structure damage.
+40035,C-9 Capstone Engine,A Draconian design adapted for the Everest. Its ice water-cooled system is encapsulated by layers of protection and provides an overall power increase to the weapon and operating systems.
+40036,Ascension Mortar System,"Bringing mortar warfare to new heights, this draconian mortar system rains destruction upon enemies by increasing projectile speed, mortar reload, splash and reduced spread."
+40038,Mass Moment Stabilizers,Features gyroscopic sensors for open water wave compensation in real time.
+40039,Ballistic Battery II,Stacked cannon mounts for increasing weapon exposure and maximizing time-on-target.
+40040,Stone Cold Speed Engine,A Draconian design adapted for the Gladius. Water-cooled circuits improve onboard computers for more efficient fuel injection. The cooling system is covered by additional layers of protection.
+40041,FTL Engine,A Draconian design adapted for the Photon ECM. Water-cooled circuits improve onboard computers for more efficient fuel injection. The cooling system is covered by additional layers of protection.
+40042,Wave Pulse Warheads,Precise load timing allows for faster reload. Precise detonation timing maximizes damage.
+40043,Penetrative Battery II,Efficient hardpoint mount allows weapons to be densely stacked.
+40044,Laser Scope,A fundamental improvement to long range targeting systems.
+40045,Tactical Onslaught Engine,"Increases speed, evasion, and tactical field resistance for Conquest hulls  (Conquerors and Defenders)."
+40046,Shikoro Splash Shield,The Scourge have developed this comprehensive defensive solution in deep undersea labs.
+40047,Kenjutsu Countermeasure System,A Scourge targeting system that tracks incoming enemy projectiles in addition to the enemy's course.
+40048,Bushido Battery,A precisely balanced weapon mount with protective panels on the sides.
+40049,Saya Torpedo Bay,Extended launch tubes accelerate torpedoes to devastating velocities.
+40050,Nuclear Power Core,Safer housing and waste managment techniques have created opportunities for better utilization of nuclear power.
+40051,Radioactive Battery II,This Scourge modded battery enhances radioactive and building damage while providing some protection against turrets
+40052,Reactive Rod Loaders,Reactive Rod Loaders employ necessary safeguards for handling the highly volatile payload of the Refined Uranium Launcher.
+40053,Critical Compression System,"At the core of recycled uranium technology, the critical compression system condenses fuel flechettes into a tighter delivery unit."
+40057,Acid Effusion Shells,Create hull-gnawing corrosive deposits on impact.
+40058,Chaff Splitter System,A clever projectile deployment mechanism to provide more coverage.
+40059,Reforged Power Core,No warranty required. This engine runs hot!
+40060,Zynth Bolstered Bow,A thick layer of Zynth plating at the head of a ship is often enough to absorb most enemy fire.
+40061,Zip Drive Y,The Zip Drive Y improves upon the Zip Drive X and gives even further boost to Concussive Damage to Defenders.
+40062,Neural Network Engine,Optimizes fuel consumption with a sophisticated computer algorithm. Uses driving history data to adapt to various ocean water conditions.
+40063,Reckoning Ammunition Casings,Specially streamlined shells improve armor penetration to increase critical hit chance.
+40064,Damage Diffusion System II,The Damage Diffusion System II reduces damage from explosions with improved magnetic dampers.
+40065,Garrison Battery MK2-M,Scourge designed garrison battery increasing the power of the Lionfish's missile capabilities.
+40066,Pterois Defense System,Scourge designed defense system that also help boost penetrative reload.
+40067,Hydrophobic Warheads,"Scorge designed warhead that delivers superior reload , damage and projectile speeds."
+40068,Fin Ray Engine,A Scourge designed engine adapted for the Lionfish. Its fin inspired design provides an overall power increase to the weapon and operating systems.
+40069,Supercharged EM Rails IV,"This Forsaken turret component augments the electromagnetic rails of modern Forsaken railgun technology by supercharging the coils, increasing the chance of doing critical damage to a hull."
+40070,Holographic Targeting,"Drawing inspiration from her favored Rhino and Apollo hulls, Zoe commissioned this targeting system for base warfare."
+40071,Ares War Engine,"Like the god of its namesake this powerplant burst forth with fire and fury, leaving its foes shattered in its wake."
+40072,Ferox Rounds,Rounds specifically designed to deal massive amounts of damage to enemy structures with speed and accuracy.
+40073,Dromos Belt Fed Magazine,Like the war horses of long forgotten empires the shells from this magazine propel themselves towards their goal like unchained beasts.
+40074,Drone Battery,Brennus designed mount allows drone weapons to be densely stacked and easily deployed efficiently.
+40075,Hindwing Engine,"A Forsaken designed engine adapted for the Swallowtail Carrier, providing it with breakneck speed."
+40076,Buckeye UAV Targeting,Forsaken design UAV targeting systems built to improve range and damage
+40077,Pipevine UAV Circuitry,"Forsaken designed circuitry board to improve UAV chaining, reload, projectile speed and damage."
+40078,Stalwart Sentinel Engine,Allows defender hulls to remain stationary and hold their post. Anchors a ship in place with dual flow water current compensators.
+40079,Shadowstrike System,Strike from the shadows with increased concussive reload
+40080,Ambush Torpedo Bay,Hidden launch tubes that propels torpedoes to devastating velocities.
+40081,Nightwind Engine,"High-tech Legion submarine engine that runs extremely silent, letting its host sneak up on its enemies."
+40082,Invasion Scanner II,Combines the firepower of Siege Targeting IV with a tactical resistance field.
+40083,Defiled Reloader,"Engineered to greatly increase rocket fire rate, this reloading system also gives each rocket a chance to devastate its foes more than they could have been imagined."
+40084,Viscosity Regulator II,This Scourge modded Viscosity Regulator increases radioactive damage and splash
+40085,Charged Plasma Array,This Scourge designed array increases thrower damage and faster combat speed.
+40090,Sulfuric AP Rounds,A specially formulated acidic payload that increases overall armor piercing capability of the attached weapon systems.
+40091,Centrifugal Loading System,"The ultra-high RPMs that this system spins at holds rounds firmly in place using centrifugal force, allowing for common points of failure to be removed."
+40092,Stabilized Phosphorus Engine,Draconian chemists have discovered a process capable of capturing the powerful reaction between pure oxygen and white phosphorus.
+40093,Guttershute Exhaust,While it might look a bit grimey and cobbled together this exhaust system allows for some serious power in its recycled internals.
+40094,Blowback Assembly,Reusing the rapidly expanding gasses of every cartridge fired this upgraded blowback system allows your guns to cycle at insane speeds. For now.
+40095,Wave Splitter Engine,Split the waves and your enemies.
+40096,Garrison Battery MK2-X,Forsaken mechanics have retrofitted a captured Draconian Garrison battery and are ready to turn it on their enemies.
+40097,Ballistic Battery III,"A new, concentrated power source drastically improves the defensive capabilities, while also increasing anti-fortification damage."
+40098,Polaris Engine,"Using a state-of-the-art cooling system, the Polaris engine is an unstoppable force."
+40099,Cannon System VI,A newly discovered material found in the frigid North has allowed Draconian engineers to take the previous model and enhance its capabilities.
+40100,Obsession Missile Sensors,These sensors use an advanced AI algorithm to acquire targets beyond the capacity of human operators.
+40101,Penetrative Battery III,Increased capacity of hardpoint mounts allows you to boost your penetrative damage further than previously thought possible.
+40102,Sacrilege Engine,"A powerplant of occult Scourge design, its inner workings are a mystery to the uninitiated. Though our mechanics cannot reverse engineer it they have found a way to utilize it for our own purposes."
+40103,Turbocharged Engine C,Produces surplus energy to augment weapon power.
+40104,Turbocharged Engine M,Produces surplus energy to augment weapon power.
+40105,Turbocharged Engine X,Produces surplus energy to augment weapon power.
+40106,Turbocharged Engine CT,Produces surplus energy to augment weapon power.
+40107,Turbocharged Engine CO,Produces surplus energy to augment weapon power.
+40108,Turbocharged Engine R,Produces surplus energy to augment weapon power.
+40109,Stratagem Engine,This Forsaken engineered powerplant will give you the upper hand in any engagement.
+40110,Invasion Scanner III,Increases firepower and tactical field resistance.
+40111,UAV Battery MK2,Provides UAVs with superior damage and chaining range.
+40112,Star Tracker Guidance System,Vassagos robo-draconians have harnessed long dormant satalites to increase the targeting accuracy of their mechanized munitions.
+40113,Aeon Engine,Arm your hulls with a strengthened propulsion system combined with a new penetrative damage matrix.
+40114,Swift Strike Engine,"Swiftly glide across the waters, giving your foes no time to prepare."
+40115,Ironfeather Battery,"A menacing weapon mount that increases damage, provides increased protection and strikes fear into enemies, decreasing their morale."
+40116,Hyperscan System,"This device scans nearby enemies and finds their weak points, increasing the critical damage of the equipped hull."
+40117,Super Rot Shells,Upgrade your radioactive weapons with these grim munitions.
+40118,Infested Launcher Barrel,"Writhing with corrupted power, this upgraded launcher barrel can increase your radioactive damage output significantly."
+40119,Carrion Engine,Make your siege hulls even tougher targets with this new reaver engine.
+40120,Stalwart Sentinel Engine II,Allows defender hulls to remain stationary and hold their post. Anchors a ship in place with dual flow water current compensators.
+40121,Radiation Shield,"While a radiation field from the Tactical Radiation Dampener Omega Weapon will still inhibit a hull's ability to fire, the radiation shield leverages the energy to create a force field that makes the hull invulnerable and untargetable."
+40122,Corrosive Battery III,Advanced technology has allowed the Forsaken to make enhancements to the Corrosive Battery II.
+40123,Blackmane Engine,"Your enemies begin to tremble as the howl of this engine becomes louder, closer in the dead of the night."
+40124,Ironfur Plating,"Sensors embedded underneath the hulls armor communicate with navigation systems, allowing for automatic course correction."
+40125,Hexfire Gatling Barrels,Cast a spell on your foes that will bring them their ruination.
+40126,Haywire Speed Loader,"This loading system is known to become unstable at full speed, but its potency is well worth the risk."
+40127,Darklight Engine,"Since developing the tech to synthesize dark matter, Scourge engineers have access to a new, hyper-potent fuel source."
+40128,Conquest Battery II,The Legion have adapted the Draconian design of this conqueror staple to make it their own.
+40129,Fission Ignition,New fission fuel cells combine the accuracy of the fission fuel node with the firepower of the radioactive ignition.
+40130,Sarcina Engine,"The Sarcina Engine fulfills the demands for the Triarii’s purpose - a resilient, utilitarian workhorse drive core that can travel any distance and be ready to fight when it arrives."
+40131,Pallium Cloak,"A marvel of Legion engineering, dampening incoming blasts while accelerating outgoing projectiles."
+40132,Liquid Fire Warheads,"Loaded with an extremely volatile incendiary mixture, these specialised warheads are designed to set fires that burn for hours and are nearly impossible to extinguish."
+40133,Overpower Engine,A new Forsaken model that was stolen during shipment to a testing facility. Reavers will want to sleep with one eye open. Or at least draw an eye over their eyepatch.
+40134,Redline Switch,"Extra fine print says - Warning: May cause severe strain on the hull. Manufacturer not liable for potential death of crew, resulting from overuse."
+40135,Full-throttle Exhaust,This modified exhaust system gives a boost to damage and evasive capabilities.
+40136,Mandate Engine,"Deliver authority to whom stand in your way. Breaking away from its predecessor, this engine is fitted with a reinforced cylinder lining."
+40137,Wreath Targeting Console,Aim. Lock. Fire. Draconian's latest targeting system makes engulfing the enemy effortless with its Zynthium alloy circuitry.
+40138,Crown Thrusters,"With perfectly aligned manifolds and fitted adaptable piping, the Crown Thrusters administers justice to all who require discipline."
+40139,Letalis Reloader,"Precision Legion engineering creates a nearly frictionless surface within their loading tubes, allowing Triarii to unleash a truly prodigious hail of stunningly accurate rocket fire."
+40140,UAV Targeting Circuitry MKII,An updated targeting system that works better with UAVs that have a higher chain count.
+40141,Hellbrink Warheads,"Packed with highly volatile explosive compounds, these warheads are engineered to deliver total devastation across a wide range of targets."
+40142,Shimmerhaze Engine,"By capturing its own emissions and shunting them out through specialized exhaust ports, this engine helps to confuse enemy sensors to the ship's true location and heading."
+40143,Lateral Inhibition Drive,Keep your enemy's eye where you want it to be - they'll never see you coming.
+40144,Mirror Maze Defense System,"With this system active, the enemy won't even know what they're shooting at."
+40145,Exemplar Belt Loader,Increased ound capacity and higher velocity feeder mechanisms allow your Paragon fleets to deal even more devastation.
+40146,Orcus Engine,"The Orcus is adapted to digest a high pressure fuel mixture thanks to its dual pressurization chambers, achieving record breaking strengths known only to the Scourge."
+40147,Anima Battery,"Running on a bio-matter intricate control system, the Anima Battery decides the correct power output to maximize its full destruction."
+40148,Biomass Console,"Beneath the console's circuitry you'll find biomatter tissue exhibiting neuron responses, giving intelligent navigation capabilities."
+40149,Skulker Engine,"""A high-pitched whistle deafens the unexpected as the engine ignites, followed by an eerie humming that can barely be heard while standing next to it."" - An engine designed for special-ops infiltration missions."
+40150,Viscosity Regulator III,Modifications to the previous Viscosity Regulator has yielded an increased damage output.
+40154,Whisperwave Accelerator,"Accelerates fuel circulation throughout the hull, greatly reducing reload speed, increasing damage and combat speed."
+40155,Sightseeing Sensor,"Wrapped around the center of it's core lay optical nerve endings coupled to an intricate array of sensors, supplying  information on its target that would have been otherwise hidden."
+40156,Thousand Ships Engine,This beauty drives the will of the Legion forward.
+40157,Fellforge Rounds,Burns like the depths of Hades.
+40158,Odyssey Decoy System,A little misdirection can fool even a homer.
+40160,Vanquish Engine CO,Nano-kinetic power coils mated with the exhaust transfer excess energy to weapon systems.
+40161,Vanquish Engine CT,Nano-kinetic power coils mated with the exhaust transfer excess energy to weapon systems.
+40162,Vanquish Engine M,Nano-kinetic power coils mated with the exhaust transfer excess energy to weapon systems.
+40163,Vanquish Engine C,Nano-kinetic power coils mated with the exhaust transfer excess energy to weapon systems.
+40164,Vanquish Engine R,Nano-kinetic power coils mated with the exhaust transfer excess energy to weapon systems.
+40165,Vanquish Engine X,Nano-kinetic power coils mated with the exhaust transfer excess energy to weapon systems.
+40166,Stalwart Sentinel Engine III,Allows defender hulls to remain stationary and hold their post. Anchors a ship in place with dual flow water current compensators.
+40167,Conquest Battery III,Legion tech that has been redesigned by Reaver technicians to increase its capabilities.
+40168,Invasion Scanner IV,Increases firepower and tactical field resistance further than before.
+40170,CTX75 Engine,With a new state of the art weight distribution system this engine allows for stronger offset giving a competitive advantage over its counterparts.
+40171,CT60 Battery,"The CT60 Battery is fitted with a lighter chassis and carefully aligned barreling, contributing to a stronger output of firepower compared to its predecessor."
+40172,PDR10 Munition,With a new breakthrough in piercing tech has allowed for the PDR10 munition to have a reduction in lost power when piercing through multiple layers of materiel making it more affective against larger target sizes.
+40173,Ambrosia Zynthium Resonator,"The first iteration of the massive generators known as Zynthium Resonators, developed for the first wary forays into the deadly North by Dreadnought-class ships."
+40174,Elektra Fire Control Array,"Using accelerators powered by the new Resonator technology, this fire control system focuses the considerable power of a Dreadnought where it is needed most."
+40180,Carnage Belt Loader,Push your concussive weapon platforms beyond the limit of safe operating procedures in a manner that could only be designed by a maniacal Reaver technician.
+40181,Orestes Barrel Covers,"Heat-ablating sheaths educe over-heats, and as an added bonus, the heavy alloy covers protect gun emplacements, enhancing the hull's survivability."
+40182,Menelaos Hotshot Loader,"Pushing ammunition feed rates to dangerously high levels led to an unexpected side-effect: the heat generated by the friction actually increased round penetration, leading to the moniker ""hotshot rounds""."
+40183,Vanguard Belt System,Throughout it's well oiled internal chambering and precision cut machinery the Vanguard's simplistic construction and attention to detail cooks up the best recipe for a fast acting belt fed reload system.
+40184,Righteous Ire Engine,"The Righteous Ire Engine channels energy from the ship’s primary reactor into an advanced fusion chamber, where it superheats plasma to unprecedented levels."
+40185,B-13 Cassette Loader,"Unlike traditional single-shot Cannon systems, the B-13 employs a sophisticated cassette-based ammunition system, allowing for increased rate of fire."
+40186,R.V.N-g Cannon System,"Optimizes the charge levels of ballistic cannons. The projectiles are compressed to release fragmented ionized energy bursts, causing massive internal damage to enemy ships upon impact."
+40188,Sacrificial Cartridge,"Sealed with the blood of fallen brothers and sisters, these rounds will not be used sparingly."
+40189,Bloodtaker Engine,Thirsty for high octane and the blood of its next victims.
+40190,Boilbane Tactical Array,Connected brain tissues from past tacticians brings a un-conventional breakthrough for tactical computation.
+40191,Marrowspill Conduit,Spill the marrow from the bones of your enemy with ease.
+40192,ADMNT Exhaust,This triple-redundancy exhaust system boosts damage and maneuverability.
+40193,Soulgorge Engine,Engineered with the finest machined metal making for a masterpiece in precision based combustion.
+40194,Mindwire UAV Relay,Manufactured with a semiconductor material that has been held secret until now due to it's ability to surpass its predecessors drastically in computing power and manufacturing costs.
+40195,UAV Revitalization Bay,State of the art Revitalization Bay brings new life to fallen UAVs.
+40196,Skullclasp UAV Targeting,A fallen tactician is still useful in combat—just not in the most conventional way. Some minds never truly rest.
+40197,Pnakotic Resonator,"Utilising Scourge-developed Resonator technology, the engineers that service this arcane device must be continuously rotated as signs of madness inevitably begin to manifest amongst them."
+40198,Chthonian Array,"While in the presence of this strange device, crew members have reported hearing the faint sound of chanting, as if from afar."
+40199,Fathomless Reliquary,"Each one is said to contain, or perhaps even be powered by, a tiny fragment of the remains of a former Elder; it is handled with commensurate reverence."
+40200,Eibonian Denial System,This countermeasure guidance system contains forbidden algorithms that seem to predict the path of incoming munitions even before they are fired.
+40201,Chrono Reloader,The loading element uses refined subnuclear materials to create tiny pocket dimensions capable of transfering ammunition from storage into the barrel of a weapon instantaneously.
+40202,Astral Synchronizer,"Maneuverability can often be the deciding factor in an extended conflict. Don't get left behind, outfir your Gemini with this powerful movement special."
+40203,Tracker's Loadout,Unlock your predatory instincts by increasing the Bloodhouds offensive prowess.
+40204,Crimson Rush Module,"Blaze past your enemies with blinding speed, leave them seeing red."
+40205,Magnetic Targeting Link,Innovations in hull mounted magnetic target acquisition systems allows weapons operators to increase accuracy and stopping power of all weapons platforms.
+40210,Watchdog Engine M,Watchdog Engine M
+40218,Luxorion Engine,"At its core lies a densely packed array of photonic cells, meticulously engineered as its primary power source.."
+40219,Solaris Launcher System,"With its superior targeting efficiency, this newly instated Legion launcher system has been a key factor in the Legion's recent successes.."
+40223,Arcanum Array,"Captured solar cells aligned and fitted to a lightweight yet durable housing, outputting a far better power source for your weaponry."
+40224,Stalwart Sentinel Engine IV,Allows defender hulls to remain stationary and hold their post. Anchors a ship in place with dual flow water current compensators.
+40225,Conquest Battery IV,"Never satisfied with the status quo, Draconian engineers have pushed the envelope further than was thought possible."
+40226,Soul-Thread Battery,A wispy essence emanates from the battery.
+40227,Blackveil Matrix,A powerful system that improves submersion efficiency and mobility.
+40228,Scorchguard Coating,Applies a protective coating to the Junkernaut.
+40229,Rattling Turbo,An unsettling rattle can be heard as it quickly becomes red-hot.
+40230,Intrepid Drive,Agility and haste are key components in any victory. With the Intrepid drive your dreadnoughts pace will be truly unmatched.
+40231,Erasure Module,In combination with the Challenger Rocket this damage boosting special heightens the Defiance’s overall offensive capability.
+40232,Sagitta Shells,Crafted with one intent — devastation.
+40233,Explosive Battery II,"The Forsaken have modernized the Explosive Battery, replacing much of the outdated technology."
+40234,Fissure Warheads,Send waves of destruction at your enemies. These warheads increase Splash range and Explosive damage.
+40235,Flashbite Module,"Built for rapid strikes, the Flashbite Module sharpens reflexes and tightens reload cycles for relentless attacks."
+40236,Barnacode Processor,The Barnacode Processor enhances defense protocols and target retention.
+40237,Shellsurf Engine,"Engineered for momentum and defense, the Shellsurf Engine keeps the Snapjaw fast, steady, and hard to crack."
+40238,GT3 Mortar System,Unlock even more ruinous power from explosive conqueror hulls. Draconian engineers have cracked the code for increasing stability in mortar and rocket propulsion systems.
+40239,Frontline System FS-C,Power and survivability in a sleek package. Provides increased ballistic reload and armor.
+40240,Frontline System FS-CO,Power and survivability in a sleek package. Provides increased scattergun reload and armor.
+40241,Frontline System FS-CT,Power and survivability in a sleek package. Provides increased concussive reload and armor.
+40242,Frontline System FS-M,Power and survivability in a sleek package. Provides increased penetrative reload and armor.
+40243,Frontline System FS-X,Power and survivability in a sleek package. Provides increased explosive reload and armor.
+40244,Frontline System FS-R,Power and survivability in a sleek package. Provides increased radioactive reload and armor.
+40245,Shellscream Injector,Foes will cower in fear from the screams of venting weapons as they're powered by these injectors.
+40246,Wildblast Stockpile,Reaver grease monkeys have modified their stock of Zynthium shells by pumpimg them full of unstable materials.
+40247,Vitruvius UAV Battery,"Provides conqueror UAVs with superior accuracy, damage and chaining range."
+40248,Stalwart Sentinel Engine V,Allows defender hulls to remain stationary and hold their post. Anchors a ship in place with dual flow water current compensators.
+40249,Cataclysimic Warheads,"Detonates with apocalyptic fury, shattering all that stands to appose you."
+40250,Blight Battery,Designed to deliver raw destructive explosive power to your rockets with ease.
+40251,Devastation Drive,"Propel your vessel with relentless force, leaving only ruin in its wake."
+40252,Astrum Battery,"Harnessing the energy of the stars, the Astrum Battery empowers Aphelion hulls with relentless ballistic barrages, ensuring UAVs strike with unyielding force."
+40253,Cryocore Engine,"An engine of frostfire combustion, propelling the Wyvern in a haze of ice and flame."
+40254,Winter's Grasp Module,"Channels the bitter heart of winter, amplifying the Wyvern’s frostfire weaponry."
+40255,Eradication Feeder,Rain pure destruction from above!
+40256,Frostvein Injector,Push the Wyvern's weaponry to its limits with an enhanced fuel mixture.
+40257,Erebus Magazine,Unique mechanisms within the Erebus self loading magazine allow for lightning fast chambering of new rounds without sacrificing any muzzle velocity.
+40258,Wyvern's Siphon,"Draconian engineers have figured out how to refine the fuel flow to weapons, amplifying their damage output."
+40260,Rattletrap Resonator,"Designed to run on a mixture of unstable fuels and samples of contaminated Black Water bio mass, this resonator allows the Smogfather to skim through tainted waters unperturbed."
+40261,Gush-Wreck Battery,Explosive overdrive systems allow for increasingly powerful payloads while targeting stationary and slow moving hardpoints.
+40262,Arcforge Overloader,"The Arcforge Overloader pushes weapon conduits past standard limits, flooding them with stabilized arc energy. This controlled overload boosts damage output, accelerates reload cycles, and amplifies projectile count for maximum frontline devastation."
+40263,Nimbus Drive,"The Nimbus Drive combines magnetic impellers, pressure-tuned pistons, and a charge-reactive core to maximize propulsion efficiency."
+40264,Ionshield Calibrator,"The Ionshield Calibrator fine-tunes defensive ion fields, enhancing shield stability while improving the precision of countermeasure targeting systems."
+40265,Rhythm Core,Coordinates ship functions to maintain precise combat tempo.
+40266,DI/SC,Drop the needle and let the battlefield feel the beat-down.
+40267,Acrid Mantle,"Crude as the Reavers may be they're shockingly adept at refining chemical components, manipulating them to bolster defense while proving capable on offense as well."
+40268,Staticfront Disruptor,"Creates electromagnetic interference that fractures enemy targeting and sensor data, while also amplifying the effectiveness of corrosive weaponry."
+40269,Tattershred Shells,"Lax manufacturing practices amongst Reaver armourers result in a warhead that leaks all manner of volatile substances, making it extremely dangerous to everyone - loaders, gunners, and intended victims alike."
+40270,Persecutor Engine,This monstrously powerful engine was designed to output enough thrust to shift the Dominator's oppressive bulk.
+40271,Ballistic Battery IV,Forsaken scientists estimate that reverse-engineering this advanced power source could take the remainder of their natural lives. It's much better used in tearing down the enemy's defenses.
+40272,Free-Floating Barrel,"Suspended in a magnetic coil matrix for maximum stability, this configuration reduces friction and pressure from other parts of the weapon, ensuring consistent recoil and maximum velocity."
+40273,Overclocked Scanner,This unit comes with a dedicated subroutine that constantly monitors CPU temp to maintain peak efficiency at all times. Nothing escapes its sight.
+40274,Atmospheric Regulator,"Regulates atmospheric flow, ensuring optimal combat conditions."
+40275,Cosmic Shells,Annihilate enemies with weaponry powered by refined solar and lunar energies.
+40276,Soulburn Engine,"Whispers claim the engine runs on the souls of defeated enemies, but surely that can't be true right?"
+40277,Death Knell Amplifier,"Resonates with the sound of impending death, intensifying damage against those that have been marked."
+40278,Final Tempo Loader,"Pushes weapon systems beyond limits, boosting reload speed and increasing damage dealt."
+40282,Terminal Focus,Focuses weapon systems to increase damage output while reducing incoming splash damage.
+40283,Explosive Primer D-1,Prime your defender hulls to deliver increased exposive capability.
+40284,Mistral Propulsor,"Streamlined and powerful, these manoeuvring thrusters give the edge in any engagement where agility and speed are paramount."
+40285,Tailwind Resonator,"The Legion engineers were faced with an almost impossible task: make the Zephyr's Resonator both lighter and more powerful than any before it. Against all odds, they succeeded."
+40286,Coldfront Matrix,Advanced tactical matrices engineered to enhance combat effectiveness across the engagement zone.
+40287,Fogpiercer Drive,Specialized drive systems engineered for sustained maneuverability through dense atmospheric interference.
+40288,Frostbite Calibration,Dynamically calibrates weapons to bring them to their full potential against any type of enemy.
+40289,Jetstream Guidance Suite,"With faster lock-on times and more accurate targeting than any other system, it will never be a question who shoots first."
+40290,Penetrative Battery IV,"Boasting improved capacitors and more consistent power flow, this device ensures relentless damage on target."
+40291,Velocity Synchronizer,Keep up with the beat of the battle in any scenario.
+40292,Spotlight Focus,Time to take center stage and dominate the battlefield.
+40293,Avalanche Core,"Channels the crushing force of an avalanche, empowering its weapons with relentless firepower."
+40294,Ballistic Primer C-1,Prime your conqueror hulls to deliver increased ballistic capability.
+40295,Slagheart Engine,"Constantly in a state of near-meltdown while running at full power, only the cold ocean waters outside the hull keep it from turning itself into a heap of molten metal."
+40296,Turboram Loader,"It doesn't have to be elegant - sometimes, just slamming the rounds into the chamber does the job just as well."
+40297,Wreckfinder Torpedo Bay,"Tested on the remains of Grimshine's own fleet, the targeting systems built into this launch bay help its payload find the weakest points in an enemy hull."
+40298,Stalwart Sentinel Engine VI,Allows defender hulls to remain stationary and hold their post. Anchors a ship in place with dual flow water current compensators.
+40299,Crushwave System,Coordinates ballistic weapon systems to maximize damage and effective range.
+40300,Maelstride Protocol,"Optimizes ballistic weapon systems for faster reloads and more frequent, devastating critical strikes."
+40301,Spiralflow Engine,Internal spiraling currents drive the Nautilus forward with relentless momentum.
+40302,Apogee Protocol,Coordinates weapon systems to maintain peak combat efficiency.
+40303,Cosmic Accelerator,Accelerates the flow of energy throughout the ship for rapid combat response.
+40304,Sunderhold Matrix,Harnesses rotational energy to drive crushing impacts through reinforced enemy structures.
+40305,Invasion Scanner V,"Greatly increases firepower, resistances and tactical field resistance."
+40306,Blindfire Decoy Hopper,"More countermeasures equal fewer torpedoes in your hull, it's not really that important if they fly straight...right?"
+40311,Xanthus Drive,"With the swiftness of legend, no battlefield lies beyond its reach."
+40312,Athena's Favor,Combines tactical brilliance with advanced Legion technology to outmaneuver the enemy.
+40313,Golden Nexus,"Channels energy through an intricate golden core, amplifying the Arion's combat capabilities."
+40314,Zip Drive Z,"The Zip Drive Z improves upon previous Zip Drive specials, providing greater boosts for concussive damage and reload."
+45000,Close-Quarters Calibrator,Enhances rocket utilization to punish enemies who come too close.
+45001,Priority Targeting II,Augments radioactive weapons. Implements artificial intelligence to target enemy ships with the lowest current armor points.
+45002,Ferocity Propulsion System,High damage and splash while also covering greater area.
+45003,Headhunter Targeting,Focuses on the enemy with the greatest amount of armor.
+45004,Highdive Extender,This component stretches a weapon's firing range by adjusting to the optimal firing angle.
+45005,Radioactive Recycler,Can utilize radioactive waste. Increases firing throughput to expel material more quickly.
+45006,Wavehopper System,Propels depth charges in high velocity. They sometimes skip on the water if the angle of incidence is shallow enough.
+45007,Versatile Loading Unit,High grade tracking software also coordinates rapid missile loading.
+45008,Zynthium Powercells II,Expanded power cells increase damage potential over the original model.
+45010,Phantomcleave Core,Even the engineers who built the core don’t know why its burn refuses to die.
+45011,Ghostfeed Loading System,"Driven by a complex array of Omni-Move systems, it moves small but deadly scatter with careful precision."
+45012,Dusksplit Cartridge,"Designed to rupture in transit, scattering chaos before the enemy can react."
+45013,Gravethorn Sentry,Compact devastation with a taste for overkill.

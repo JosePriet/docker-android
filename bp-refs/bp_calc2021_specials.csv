@@ -1,0 +1,94 @@
+id,name,tag,tech,ship mods,weight,costs,unlock
+1000,Layered Armor I,LA1,0,Bal Defense 0.67; Armor Weight 0.05,0,"19600, 194100, 183317, 215667, 143778",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1001,Layered Armor II,LA2,0,Bal Defense 0.5; Armor Weight 0.1,0,"28600, 1474200, 1392300, 1638000, 1092000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1002,Layered Armor III,LA3,0,Bal Defense 0.34; Armor Weight 0.15,0,"37560, 3990000, 3768333, 4433333, 2955556",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1010,Reactive Armor I,RA1,0,Pen Defense 0.67; Armor Weight 0.05,0,"3400, 16950, 16008, 18833, 12556",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1011,Reactive Armor II,RA2,0,Pen Defense 0.5; Armor Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1012,Reactive Armor III,RA3,0,Pen Defense 0.34; Armor Weight 0.15,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1020,Ablative Armor I,AA1,0,Exp Defense 0.67; Armor Weight 0.05,0,"7000, 38250, 36125, 42500, 28333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1021,Ablative Armor II,AA2,0,Exp Defense 0.5; Armor Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1022,Ablative Armor III,AA3,0,Exp Defense 0.34; Armor Weight 0.15,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1100,Thrusters I,TH1,0,Turn Speed 1.39; Evade 0.96; Total Weight 0.02,0,"1600, 7500, 7083, 8333, 5556",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1101,Heavy Thrusters II,TH2,0,Turn Speed 2; Evade 0.92; Total Weight 0.04,0,"10600, 38400, 36267, 42667, 28444",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1102,Ion Thrusters III,TH3,0,Turn Speed 2.66; Evade 0.88; Total Weight 0.06,0,"21400, 384000, 362667, 426667, 284444",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1110,Guidance Scrambler I,GS1,0,Evade 0.8; Total Weight 0.04,0,"8800, 25500, 24083, 28333, 18889",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1111,Guidance Scrambler II,GS2,0,Evade 0.67; Total Weight 0.08,0,"14200, 86250, 81458, 95833, 63889",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1112,Guidance Scrambler III,GS3,0,Evade 0.6; Total Weight 0.12,0,"30400, 2325000, 2195833, 2583333, 1722222",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1120,Engine Upgrade I,Eng1,0,Map Speed 1.25; Combat Speed 1.3; Accuracy 0.9; Total Weight 0.05,0,"5200, 11250, 10625, 12500, 8333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1121,Engine Upgrade II,Eng2,0,Map Speed 1.33; Combat Speed 1.5; Accuracy 0.85; Total Weight 0.1,0,"26800, 2211300, 2088450, 2457000, 1638000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1122,Engine Upgrade III,Eng3,0,Map Speed 1.5; Combat Speed 1.8; Accuracy 0.8; Total Weight 0.15,0,"39400, 4155000, 3924157, 4616667, 3077778",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1310,Enhanced Warhead I,EW1,0,Pen Damage 1.14; Weapon Weight 0.06,0,"8800, 43500, 41083, 48333, 32222",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1311,Enhanced Warhead II,EW2,0,Pen Damage 1.21; Weapon Weight 0.09,0,"19600, 301500, 284750, 335000, 223333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1312,Enhanced Warhead III,EW3,0,Pen Damage 1.33; Weapon Weight 0.12,0,"32200, 2820000, 2663333, 3133333, 2088889",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1420,High Explosive Shells I,HE1,0,Splash 1.14; Weapon Weight 0.05,0,"12400, 42600, 40233, 47333, 31556",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1421,High Explosive Shells II,HE2,0,Splash 1.15; Weapon Weight 0.1,0,"23200, 337500, 318750, 375000, 250000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1422,High Explosive Shells III,HE3,0,Splash 1.5; Weapon Weight 0.14,0,"44760, 4515000, 4264167, 5016667, 3334444",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1300,Auto-loader I,AL1,0,Bal Reload 1.39; Weapon Weight 0.2,0,"12360, 57450, 54258, 63833, 42556",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1301,Auto-loader II,AL2,0,Bal Reload 1.75; Weapon Weight 0.4,0,"23160, 655200, 618800, 728000, 485333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1302,Auto-loader III,AL3,0,Bal Reload 2.1; Weapon Weight 0.6,0,"41200, 4320000, 4080000, 4800000, 3200000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1410,Laser Targeting I,LT1,0,Pen Accuracy 1.2; Retargetable True; Weapon Weight 0.03,0,"8800, 33000, 31167, 36667, 24444",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1411,Laser Targeting II,LT2,0,Pen Accuracy 1.4; Retargetable True; Weapon Weight 0.06,0,"16000, 78750, 74375, 87500, 58333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1412,Laser Targeting III,LT3,0,Pen Accuracy 1.6; Retargetable True; Weapon Weight 0.1,0,"23200, 356250, 336458, 396833, 263889",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2320,Cluster Warheads I,CW1,0,Rocket Reload 1.6; Weapon Weight 0.09,0,"9600, 42500, 39375, 46700, 52050",2 / Storm Warning / Quota Prize 1
+2321,Cluster Warheads II,CW2,0,Rocket Reload 2.1; Weapon Weight 0.17,0,"26000, 1275000, 1181250, 1401000, 1561500",2 / Storm Warning / Quota Prize 2
+2322,Cluster Warheads III,CW3,0,Rocket Reload 2.7; Weapon Weight 0.3,0,"42540, 4462500, 3543750, 3502500, 3903750",2 / Storm Warning / Quota Prize 3
+1200,Hardened Barrels I,HB1,0,Bal Range 1.25; Weapon Weight 0.2,0,"16000, 129300, 122117, 143667, 95778",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1201,Hardened Barrels II,HB2,0,Bal Range 1.35; Weapon Weight 0.4,0,"32200, 3316950, 3132675, 3685500, 2457000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1202,Hardened Barrels III,HB3,0,Bal Range 1.5; Weapon Weight 0.6,0,"43000, 4545000, 4292500, 5050000, 3366667",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1210,Solid Fuel Booster I,SF1,0,Pen Range 1.1; Weapon Weight 0.04,0,"11900, 43500, 41083, 48333, 32222",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1211,Solid Fuel Booster II,SF2,0,Pen Range 1.2; Weapon Weight 0.08,0,"24100, 675000, 637500, 750000, 500000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1212,Solid Fuel Booster III,SF3,0,Pen Range 1.3; Weapon Weight 0.12,0,"39000, 3975000, 3754167, 4416667, 2944444",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1220,Electronic Range Finder I,ERF1,0,Spread 0.91; Weapon Weight 0.03,0,"5200, 12000, 11333, 13333, 8889",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1221,Electronic Range Finder II,ERF2,0,Spread 0.81; Weapon Weight 0.06,0,"12400, 41400, 39100, 46000, 30667",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1222,Electronic Range Finder III,ERF3,0,Spread 0.7; Weapon Weight 0.09,0,"19600, 281250, 265625, 312500, 208333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1500,Cannon System I,CS1,0,Bal Range 1.1; Bal Reload 1.2; Weapon Weight 0.35,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1501,Cannon System II,CS2,0,Bal Range 1.2; Bal Reload 1.5; Weapon Weight 0.5,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1502,Cannon System III,CS3,0,Bal Range 1.35; Bal Reload 1.75; Weapon Weight 0.9,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1510,Missile System I,MS1,0,Pen Range 1.05; Pen Accuracy 1.1; Weapon Weight 0.06,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1511,Missile System II,MS2,0,Pen Range 1.1; Pen Accuracy 1.2; Weapon Weight 0.09,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1512,Missile System III,MS3,0,Pen Range 1.25; Pen Accuracy 1.4; Weapon Weight 0.15,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1520,Explosive System I,ES1,0,Splash 1.1; Spread 0.95; Weapon Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1521,Explosive System II,ES2,0,Splash 1.25; Spread 0.85; Weapon Weight 0.13,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1522,Explosive System III,ES3,0,Splash 1.35; Spread 0.81; Weapon Weight 0.19,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1600,Speed System I,SpS1,0,Map Speed 1.25; Combat Speed 1.2; Turn Speed 1.2; Evade 0.98; Accuracy 0.95; Total Weight 0.04,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1601,Speed System II,SpS2,0,Map Speed 1.33; Combat Speed 1.4; Turn Speed 1.8; Evade 0.94; Accuracy 0.9; Total Weight 0.06,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1602,Speed System III,SpS3,0,Map Speed 1.5; Combat Speed 1.6; Turn Speed 2.2; Evade 0.91; Accuracy 0.85; Total Weight 0.11,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1610,Strike System I,SkS1,0,Map Speed 1.25; Combat Speed 1.2; Pen Range 1.05; Total Weight 0.04,0,"26800, 2211300, 2088450, 2457000, 1638000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1611,Strike System II,SkS2,0,Map Speed 1.33; Combat Speed 1.4; Pen Range 1.1; Total Weight 0.06,0,"30090, 2893772, 2733007, 3215303, 2143535",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1612,Strike System III,SkS3,0,Map Speed 1.5; Combat Speed 1.6; Pen Range 1.25; Total Weight 0.11,0,"42552, 4155000, 3924167, 4616667, 3077778",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1530,Stealth Attack System I,SAS1,0,Cloak Time 1.1; Con Damage 1.06; Total Weight 0.09,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1531,Stealth Attack System II,SAS2,0,Cloak Time 1.19; Con Damage 1.17; Total Weight 0.18,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1532,Stealth Attack System III,SAS3,0,Cloak Time 1.27; Con Damage 1.21; Total Weight 0.3,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1130,Nautilus Battery I,NB1,0,Cloak Time 1.15; Total Weight 0.1,0,"18400, 327000, 308833, 363333, 242222",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1131,Nautilus Battery II,NB2,0,Cloak Time 1.27; Total Weight 0.19,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1132,Nautilus Battery III,NB3,0,Cloak Time 1.4; Total Weight 0.33,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1430,Caterpillar Drive I,CD1,0,Cloak Efficiency 0.8; Total Weight 0.05,0,"18700, 291750, 275542, 324167, 216111",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1431,Caterpillar Drive II,CD2,0,Cloak Efficiency 0.6; Total Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1432,Caterpillar Drive III,CD3,0,Cloak Efficiency 0.4; Total Weight 0.14,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1330,Concussion Warhead I,CW1,0,Con Damage 1.11; Weapon Weight 0.03,0,"16600, 93750, 88542, 104167, 69444",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1331,Concussion Warhead II,CW2,0,Con Damage 1.22; Weapon Weight 0.06,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1332,Concussion Warhead III,CW3,0,Con Damage 1.33; Weapon Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1230,Sonar Pod I,SP1,0,Detection Range 8; Total Weight 0.1,0,"16000, 121500, 114750, 135000, 90000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1231,Sonar Pod II,SP2,0,Detection Range 16; Total Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1232,Sonar Pod III,SP3,0,Detection Range 25; Total Weight 0.1,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+1260,Countermeasure Equipment I,CM1,0,Anti-Mort Range 1.1; Anti-Mort Accuracy 1.05; Anti-Miss Range 1.1; Anti-Miss Accuracy 1.2; Weapon Weight 0.03,0,"0, 0, 0, 0, 0",
+1261,Countermeasure Equipment II,CM2,0,Anti-Mort Range 1.3; Anti-Mort Accuracy 1.15; Anti-Miss Range 1.3; Anti-Miss Accuracy 1.3; Weapon Weight 0.06,0,"0, 0, 0, 0, 0",
+1262,Countermeasure Equipment III,CM3,0,Anti-Mort Range 1.5; Anti-Mort Accuracy 1.2; Anti-Miss Range 1.5; Anti-Miss Accuracy 1.4; Weapon Weight 0.09,0,"0, 0, 0, 0, 0",
+2000,Compound Armor D5-E,CA1,1,Bal Defense 0.89; Pen Defense 0.89; Exp Defense 0.89; Armor Weight 0.04,0,"7000, 38250, 36125, 42500, 28333",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2001,Compound Armor D5-M,CA2,1,Bal Defense 0.78; Pen Defense 0.78; Exp Defense 0.78; Armor Weight 0.06,0,"25000, 982800, 982800, 1092000, 728000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2002,Compound Armor D5-X,CA3,1,Bal Defense 0.67; Pen Defense 0.67; Exp Defense 0.67; Armor Weight 0.08,0,"37600, 3990000, 3768333, 4433333, 2955556",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2010,Alloy Armor MC-1,MC1,1,Bal Defense 0.85; Pen Defense 0.85; Armor Weight 0.04,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2011,Alloy Armor MC-2,MC2,1,Bal Defense 0.7; Pen Defense 0.7; Armor Weight 0.06,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2012,Alloy Armor MC-3,MC3,1,Bal Defense 0.55; Pen Defense 0.55; Armor Weight 0.12,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2020,Alloy Armor MX-1,MX1,1,Pen Defense 0.85; Exp Defense 0.85; Armor Weight 0.04,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2021,Alloy Armor MX-2,MX2,1,Pen Defense 0.7; Exp Defense 0.7; Armor Weight 0.06,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2022,Alloy Armor MX-3,MX3,1,Pen Defense 0.55; Exp Defense 0.55; Armor Weight 0.12,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2030,Alloy Armor CX-1,CX1,1,Bal Defense 0.85; Exp Defense 0.85; Armor Weight 0.04,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2031,Alloy Armor CX-2,CX2,1,Bal Defense 0.7; Exp Defense 0.7; Armor Weight 0.06,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2032,Alloy Armor CX-3,CX3,1,Bal Defense 0.55; Exp Defense 0.55; Armor Weight 0.12,0,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2100,Hull Streamlining I,HS1,1,msp_f 10,0,"3000, 75000, 60000, 60000, 56250",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2101,Hull Streamlining II,HS2,1,msp_f 17,0,"9000, 375000, 300000, 300000, 281250",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2102,Hull Streamlining III,HS3,1,msp_f 25,0,"27000, 1875000, 1500000, 1500000, 1406250",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2200,Small Cargo Hold I,CH1,1,Cargo 20000,50,"750, 50000, 40000, 40000, 200000",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2201,Medium Cargo Hold II,CH2,1,Cargo 100000,500,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
+2202,Large Cargo III,CH3,1,Cargo 500000,1000,"0, 0, 0, 0, 0",0 / 0 / r / 0 / 0 / 0 / 0 / 0
