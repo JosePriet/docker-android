@@ -202,3 +202,11 @@ Edited cover_imperator.png from 882fe3bc. Loaded work/modart/turret_autocannon_s
 ### Prompt
 
 Precise local hardware retouch of first image. Change ONLY the six tiny spiky balls along edges of large olive ship into actual black and yellow rotary autocannons like image 2. Keep exact count and locations: three along left edge at (825,345) (720,435) (660,535), three along right edge (1220,420) (1130,580) (1055,695). Each has flat dark round recessed socket base about 32px diameter (45% of the main gun), tiny yellow warning stripes, and a clearly visible elongated straight bundle of parallel gunmetal barrels with yellow collars projecting 40px horizontally OUTBOARD toward incoming missiles. Show barrels from SIDE, lying flat along the deck, no vertical spikes, no balls. Three left guns point LEFT, three right guns point RIGHT. Fine short white tracer bursts start at barrel tips intercepting missiles. Preserve the three big khaki twin guns, their orange trajectories and three targets exactly, foundry, asteroid field, lighting, camera, framing and dark left side. No text.
+
+## cover_bastille_v3.png
+
+Edited cover_bastille_v2.png from e575a44b. Four warm shield contacts and three sparking raider hits. Breach most visible on central raider. Fine detail varies from v2.
+
+### Prompt
+
+Precise local VFX touchup of this exact full resolution 16:9 game cover. Preserve all framing, ships, positions, camera, left negative space, darkness, blue portal, number and paths of violet beams and red dashed shots exactly. Modify only the seven small impact areas. THREE violet beam endpoints on small rust-red ships below at left (x425 y500), center (830,575), right (1310,585): each needs a clearly visible small ragged blackened breach rimmed with incandescent orange torn armor, little sparks, a few venting shards, hot charred gouges directly around the violet impact flash. Keep the violet light and the ships intact, no large explosions. FOUR incoming red dashed trails hit the blue honeycomb shield along the big purple ship's lower edge at x560,645,870,1135. At EACH blue ripple show a small faint amber scorch glow on metal immediately behind the thinning translucent blue shield. Retain bright cyan hexagonal ripples over these subtle embers. No other damage, no additional weapon fire, no text.
