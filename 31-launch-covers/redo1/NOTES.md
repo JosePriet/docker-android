@@ -253,3 +253,18 @@ Edited cover_imperator_v3.png from ed391ab4. Source v3 only. Three left rotary g
 ### Prompt
 
 Precise localized retouch of this exact wide 16:9 painting. Change ONLY the three small yellow-collared black rotary guns along the LEFT slanted edge of the large battleship and erase their white tracer bursts, left missile and smoke. All three must be SILENT and swiveled to face the same purple box freighter ABOVE at (825,210). Keep bases fixed. Upper small gun at (810,350) points straight UP toward freighter. Middle small gun (710,435) points UP and a little RIGHT. Lower small gun (650,535) points diagonally UP-RIGHT. All three short barrel bundles follow the sloping left deck edge toward top of picture, no horizontal leftward barrels. No muzzle flashes from these three. Left 40 percent empty dark space. Absolutely preserve all other details especially three big khaki main cannons firing existing orange salvos, the three right tiny cannons and their white tracers, targets, foundry, ship and framing. No added objects or text.
+
+## FINAL — owner approved 2026-12-18
+
+These ten files are final for launch. Earlier versions remain for reference.
+
+- [cover_bloodforge_v3.png](cover_bloodforge_v3.png)
+- [cover_monolith_v3.png](cover_monolith_v3.png)
+- [cover_leviathan.png](cover_leviathan.png)
+- [cover_throne.png](cover_throne.png)
+- [cover_moth.png](cover_moth.png)
+- [cover_imperator_v5.png](cover_imperator_v5.png)
+- [cover_bastille_v3.png](cover_bastille_v3.png)
+- [cover_tempest.png](cover_tempest.png)
+- [cover_pillager_v4.png](cover_pillager_v4.png)
+- [cover_wraith.png](cover_wraith.png)
