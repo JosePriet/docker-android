@@ -17,3 +17,6 @@ Next: the Change Cover picker shows, per owned ship, up to 3 "2.5D" angle images
 Sample first: Bloodforge (cap_reaver) _1.._3 for owner review. After the owner OKs the sample, do the other 9 cover ships in the cover order, then the remaining player-flyable faction hulls (titans, battleships, capitals first).
 
 Output: gpt-results `32-cover-angles/<ship>_<n>.png` + NOTES.md (inputs, prompt, known gaps).
+
+## Match rule (owner 2026-12-18 14:38 UTC)
+Attach the in-game sprite to every generation. If a render matches the in-game ship (silhouette, layout, colours, signature parts) by less than roughly 75%, regenerate it with the sprite as the main reference.
