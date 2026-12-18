@@ -22,3 +22,6 @@ Output: gpt-results `32-cover-angles/<ship>_<n>.png` + NOTES.md (inputs, prompt,
 Attach the in-game sprite to every generation. If a render matches the in-game ship (silhouette, layout, colours, signature parts) by less than roughly 75%, regenerate it with the sprite as the main reference.
 - No red/green navigation lights in picker renders (owner 2026-12-18 14:53 UTC).
 - Turrets match work/modart/hw_turret_cap_<faction>.webp closely (attach as close-up). Engine exhaust faces glow only when the camera sees the stern; never on front or low-front views.
+
+## Presentation (owner 2026-12-18 16:17 UTC)
+Owner confirmed the Battle Pirates loading-screen ship showcase is exactly the target look (refs in the PRIVATE repo global-assault-offline, space-corsair-refs/battle-pirates/loadingscreen/). `_1` = that showcase shot (high 3/4 diagonal, bow lower-right, hull fills frame, crisp studio light). `_2`/`_3`: Astra picks two other showcase angles in the same presentation. Transparent background 1024x1024. Style and camera only; never copy their ships.
