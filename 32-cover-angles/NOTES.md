@@ -4,6 +4,8 @@ ART-BRIEF-3.md at cbf1f295. Only cap_reaver. Three 1024×1024 RGB PNGs, resized 
 
 ## Inputs and match rule
 
+**All current and future cover-picker ships, every angle — no red/green navigation lights.** Omit the lamps and their halos even when present on game sprites. Retain functional engine, furnace and weapon lighting.
+
 Compare every final side by side with its game sprite before commit. Require roughly 75% visual correspondence or better across silhouette, layout, colours and signature parts. Regenerate below threshold with the matching sprite as primary input. Attach the sprite to every future generation. Use work/packart_stages/modart/<ship>_stage5.webp where present.
 
 Bloodforge has no separate cap_reaver_stage5.webp (404 at cbf1f295 and branch tip). ART-BRIEF-2 identifies work/modart/cap_reaver.webp as final. Verified that sprite, codex/onboarding/ref-scale-bloodforge.png and work/modart/hw_turret_cap_reaver.webp against cbf1f295. Selected Imperator v5 edit source supplied lighting only. Rear draft also referenced front draft. Final front and rear corrections used the game sprite first, then draft and scale reference. Belly used sprite, corrected front and scale reference.
@@ -66,3 +68,19 @@ Square 1024x1024 2.5D ship portrait. Image 1 authoritative game sprite. Image 2 
 
 Square 1024x1024 2.5D ship portrait. Image 1 authoritative game sprite. Image 2 exact Reaver twin turret close-up. Image 3 painting to edit. Retain rust-red worn armor, charcoal ribs, trident sawtooth bow, faint red halo on nearly black, single complete ship with 10% margin, no text or firing. Eight small guns in four dorsal pairs only, inside sockets diameter 8% ship length. Match image 2 closely: wide notched iron armored ring with many tiny orange vent slots around rim, pronounced boxy red breech block centered between TWO short dark barrels with amber coil bands. ORBIT camera underneath this vessel to a heroic low three quarter angle, BELOW and ahead of the bow. Look UP along the belly. Huge claw bow with central spike points toward viewer upper RIGHT. Rear recedes to left, engines hidden behind hull with NO exhaust glow. We see the UNDERSIDE and one thick flank. Match the exact dark red chipped broad sawtooth flank blades of images 1,3,4: a single sequence of four broad swept angular overlapping thick plates with jagged triangular tips pointing aft. Deep shadow between plates. Avoid tiled scales or thin fins. Underside has a dark armored central keel with four glowing orange rectangular louvered belly grilles and exposed heavy industrial ribs. All gun mounts are on far upper deck hidden from below except a few tips peeking above the silhouette. Absolutely no belly guns. Strong dimensional foreshortening, cinematic warm side rim and black shadows. Show entire vessel.
 
+
+## Bloodforge v3 — navigation lights removed
+
+Source images are the three corresponding v2 files at 7d4e4e8b. Each edit included work/modart/cap_reaver.webp and work/modart/hw_turret_cap_reaver.webp. Only the two local lamp repairs per view were composited onto the originals. Verified zero RGB differences beyond 35 px from each lamp center. All three 1024×1024 exports passed the side-by-side 75% visual match check. Dorsal mounts remain occluded in the belly view.
+
+### cap_reaver_1_v3.png prompt
+
+Precise retouch ONLY of image 1. Preserve registration exactly, same framing, angle, darkness, colors and scale. Erase the tiny bright red navigation bulb on the left rim near (218,416) and tiny lime green navigation bulb on the upper right rim near (653,312) on a 1024 square grid. Remove colored light halos and replace those two lamps with continuous worn dull rust metal matching adjacent plating and dark space. No navigation lights anywhere. Change nothing else. Keep every amber mechanical vent and grille. Images 2 and 3 are the ship sprite and turret references for identity only, ignore navigation lamps on them.
+
+### cap_reaver_2_v3.png prompt
+
+Precise retouch ONLY of image 1. Preserve registration exactly, same framing, angle, darkness, colors and scale. Erase the tiny bright red navigation bulb on the left rim near (293,619) and tiny lime green navigation bulb on the upper right rim near (614,341) on a 1024 square grid. Remove colored light halos and replace those two lamps with continuous worn dull rust metal matching adjacent plating and dark space. No navigation lights anywhere. Change nothing else. Keep every amber mechanical vent and grille. Images 2 and 3 are the ship sprite and turret references for identity only, ignore navigation lamps on them.
+
+### cap_reaver_3_v3.png prompt
+
+Precise retouch ONLY of image 1. Preserve registration exactly, same framing, angle, darkness, colors and scale. Erase the tiny bright red navigation bulb on the left rim near (166,542) and tiny lime green navigation bulb on the upper right rim near (595,233) on a 1024 square grid. Remove colored light halos and replace those two lamps with continuous worn dull rust metal matching adjacent plating and dark space. No navigation lights anywhere. Change nothing else. Keep every amber mechanical vent and grille. Images 2 and 3 are the ship sprite and turret references for identity only, ignore navigation lamps on them.
