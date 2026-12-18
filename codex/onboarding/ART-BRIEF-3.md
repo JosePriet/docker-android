@@ -20,3 +20,5 @@ Output: gpt-results `32-cover-angles/<ship>_<n>.png` + NOTES.md (inputs, prompt,
 
 ## Match rule (owner 2026-12-18 14:38 UTC)
 Attach the in-game sprite to every generation. If a render matches the in-game ship (silhouette, layout, colours, signature parts) by less than roughly 75%, regenerate it with the sprite as the main reference.
+- No red/green navigation lights in picker renders (owner 2026-12-18 14:53 UTC).
+- Turrets match work/modart/hw_turret_cap_<faction>.webp closely (attach as close-up). Engine exhaust faces glow only when the camera sees the stern; never on front or low-front views.
