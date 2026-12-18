@@ -245,3 +245,11 @@ Edited cover_imperator_v3.png from ed391ab4. Used hw_missile_wraith.webp. All th
 ### Prompt
 
 Local edit to the first image only. Preserve the exact wide composition and ALL ship hardware, guns, main orange trajectories, foundry, right hand combat and dark lighting. Add THREE individually visible incoming small purple and gold missiles in the black space immediately left of the big battleship, one for EACH of the three left edge rotary guns. Tiny Varn missile design image 2. Pointed noses facing RIGHT toward guns, small engine flame and faint vapor trail extending to LEFT. Each missile visibly being hit on its nose by a short bright white tracer stream from its own corresponding left edge gun, with a shower of orange sparks and small fiery impact. Three vertically separated intercepts. TOP gun x760 y345 shoots left to missile nose x640 y345. MIDDLE gun x660 y430 shoots left to missile nose x510 y430. BOTTOM gun x590 y535 shoots left to missile nose x440 y535. Connect every white tracer directly to its missile, leave missile bodies clearly visible behind sparks. Keep everything else identical, no text.
+
+## cover_imperator_v5.png
+
+Edited cover_imperator_v3.png from ed391ab4. Source v3 only. Three left rotary guns silent and trained on freighter. No left missiles or trails. Original stern still overlaps lower UI margin. Small surface variations from rendering.
+
+### Prompt
+
+Precise localized retouch of this exact wide 16:9 painting. Change ONLY the three small yellow-collared black rotary guns along the LEFT slanted edge of the large battleship and erase their white tracer bursts, left missile and smoke. All three must be SILENT and swiveled to face the same purple box freighter ABOVE at (825,210). Keep bases fixed. Upper small gun at (810,350) points straight UP toward freighter. Middle small gun (710,435) points UP and a little RIGHT. Lower small gun (650,535) points diagonally UP-RIGHT. All three short barrel bundles follow the sloping left deck edge toward top of picture, no horizontal leftward barrels. No muzzle flashes from these three. Left 40 percent empty dark space. Absolutely preserve all other details especially three big khaki main cannons firing existing orange salvos, the three right tiny cannons and their white tracers, targets, foundry, ship and framing. No added objects or text.
