@@ -45,3 +45,10 @@ Proposal stage; nothing here is coded yet unless a task says so.
 ## Research asks
 - Vega Conflict resistance display (find online).
 - BP: specials stats, point-defence behaviour, field-effect and DoT/applied-effect icons, damage formula, from public sources only (nothing encoded).
+
+## Addendum 00:49 UTC: BP client visual systems
+- Own weapon range arcs: OK shown all the time. They must not change gameplay or hide other effects. Avoid visual clutter: enemy and boss tells must stay readable over the player's own effects (lesson from Dungeon Fighter Online); offer degrade/opacity options.
+- Stack effects on the target (current/max stacks), vertical effect meters, cooldown overlays, special-ability icons: approved.
+- Hull damage-state sprite frames + separate shadow layers: worth implementing.
+- Remote targeting and off-screen markers: yes. Weapon charge-up pie: (listed, no objection).
+- NEW: a sonar-like detection system that counters cloak (Helion) and dimension shift (Kre'tari). One specialist faction gets a strong version (faction TBD). Every other faction gets a weak baseline version, too weak to beat cloak/dimension-shift factions on its own.
