@@ -1,11 +1,38 @@
 package fr.testudo.spacecorsair.mod;
 
 import fr.testudo.spacecorsair.business.loot.SpaceObjectType;
+import fr.testudo.spacecorsair.business.ennemis.EnnemisSpec;
+import fr.testudo.spacecorsair.business.ennemis.EnnemisSpecByLevel;
 import java.util.Arrays;
 import java.util.HashSet;
 
 /** JVM-only. Run stock repricing once in a fresh process, never write into a save. */
 public final class ExportCatalog {
+    static int raw(EnnemisSpec[] rows, int lv) {
+        return Math.round(rows[Math.min(lv, rows.length - 1)].xp * ModV34.curve(lv));
+    }
+
+    // Each column is an independent matched kill, starting with an empty bar.
+    private static void rewards() {
+        int[][] stock = new int[ModV34.CAP + 1][3];
+        int[][] matched = new int[stock.length][3];
+        int[][] proxy = new int[stock.length][3];
+        for (int lv = 0; lv < stock.length; lv++) {
+            int light = raw(EnnemisSpecByLevel.BasciEnnemisSpec, lv);
+            // BasicEnnemyShip.setElite multiplies XP by four after scale.
+            stock[lv] = new int[]{light, 4 * light, raw(EnnemisSpecByLevel.albatrosSpec, lv)};
+            for (int j = 0; j < 3; j++) {
+                int paid = stock[lv][j];
+                matched[lv][j] = paid + ModV34.progressionXp(lv, paid, lv, paid);
+                int estimate = (int) Math.round(7 * Math.pow(lv + 1, 1.5) * (j == 0 ? 1 : j == 1 ? 2 : 8));
+                proxy[lv][j] = estimate + ModV34.progressionXp(lv, estimate, lv, estimate);
+            }
+        }
+        System.out.println("stockXp\t" + Arrays.deepToString(stock));
+        System.out.println("matchedXp\t" + Arrays.deepToString(matched));
+        System.out.println("proxyXp\t" + Arrays.deepToString(proxy));
+    }
+
     private static void row(String id, int cls, int tech, int level, int price, String gate, String core) {
         int credits = 0;
         for (int n = 1; n <= ModV35.REFIT_MAX; n++) credits += ModV35.cost(n, price);
@@ -35,6 +62,7 @@ public final class ExportCatalog {
         System.out.println("coreChance\t" + ModV35.CORE_CHANCE);
         System.out.println("ccef\t" + ModCcef.REWARD_CREDITS);
         System.out.println("xp\t" + Arrays.toString(ModV34.xpCap()));
+        rewards();
         System.out.println("rareP\t" + Arrays.toString(ModV34.RARE_P));
         System.out.println("rareK\t" + Arrays.toString(ModV34.RARE_K));
         for (String[] pool : ModV35.CORE_POOL)

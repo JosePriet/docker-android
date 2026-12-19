@@ -299,7 +299,7 @@ public class ModQol {
             if (e == null || xp <= 0 || e.xp <= 0) return;
             if (ModPolice.isPolice(e)) { addCredits(ModPolice.CREDITS_PER_SHIP, e); return; }   // v42 owner: flat 1,000 cr, nothing else
             PlayerInfo pi = ObjectRegistry.INSTANCE.game.playerInfo;
-            int extra = ModV34.catchUpXp(pi.level, pi.curXp, e.getLevel(), xp);
+            int extra = ModV34.progressionXp(pi.level, pi.curXp, e.getLevel(), xp);
             if (extra > 0) {
                 try { pi.addXp(extra); }
                 catch (Throwable t) { ModFault.log("ModQol.catchUpXp", t); extra = 0; }

@@ -12,6 +12,7 @@ COOP_RATE = 1.5
 CLEAR_LEVEL = 20
 STEP = .02
 GEAR = .50
+MISSION_MULT = 3
 
 
 def route(data):
@@ -40,13 +41,13 @@ def rates(data, coop):
     units = sum(n * w for n, w in zip(kills, WEIGHTS))
     drops = sum(n * p for n, p in zip(kills, data['rareP']))
     salvage = sum(n*w*p*k for n, w, p, k in zip(kills, WEIGHTS, data['rareP'], data['rareK']))
-    gross = units + salvage + 1.5 * 3
+    gross = units + salvage + 1.5 * MISSION_MULT
     return dict(kills=units, salvage=salvage, drops=drops, bosses=kills[2],
                 parts=drops + .15*kills[1] + 2*kills[2], gross=gross,
                 net=gross - 3 * min(2, .05*gross))
 
 
-def simulate(data, coop=False, clear=False):
+def simulate(data, coop=False, clear=False, awards='matchedXp'):
     """A separate save fork for each first full refit. No later purchases on that fork."""
     r = rates(data, coop)
     rows = route(data)
@@ -79,7 +80,11 @@ def simulate(data, coop=False, clear=False):
         if all('full' in h for h in rows):
             return rows
         earned += STEP * data['bounty'][lv] * r['net']
-        xp += STEP * 7 * (lv+1)**1.5 * r['kills']
+        if awards == 'legacy':
+            xp += STEP * 7 * (lv+1)**1.5 * r['kills']
+        else:
+            xp += STEP * (COOP_RATE if coop else 1) * sum(
+                count * paid for count, paid in zip(KILLS, data[awards][lv]))
         while lv < len(data['xp'])-1 and xp >= data['xp'][lv]:
             xp -= data['xp'][lv]
             lv += 1
@@ -102,8 +107,20 @@ def report(data, path):
             for h in rows:
                 times = ' | '.join('%.2f' % h[k] for k in ('cash', 'fitted', 'unlock', 'buy', 'full'))
                 lines.append(f"| {label} | {h['cls']} ({h['name']}) | {h['price']:,} | {h['level']} | {times} | {TARGETS[h['cls']]} |")
+    lines += ['', '## Solo purchase sensitivity (hours)', '',
+              '| Kill XP | Cruiser | Battleship | Titan |', '|---|---:|---:|---:|']
+    for key, label in [('legacy', 'Original power law'), ('proxyXp', 'Power law rounded per kill + floor'),
+                       ('stockXp', 'Spec rows before'), ('matchedXp', 'Spec rows + floor')]:
+        times = ' | '.join('%.2f' % h['buy'] for h in simulate(data, awards=key))
+        lines.append(f'| {label} | {times} |')
+    # B2-04 validates event rewards against these machine-readable report lines.
+    coef = data['bounty'][0]
+    if any(abs(value / (coef * (lv + 1)**1.2) - 1) > 1e-5 for lv, value in enumerate(data['bounty'])):
+        raise ValueError('bounty curve changed, review event budgets')
+    lines += ['', '## Event reward inputs', '', '```', f'BOUNTY_COEF = {coef}', 'BOUNTY_EXP = 1.2',
+              f'MISSION_MULT = {MISSION_MULT}', '```']
     lines += ['', '## Assumptions and limits', '',
-              '- Each 0.02 h step uses the game XP table and bounty. Assume 40 normal, 4 elite and 0.3 boss kills/h, matched XP of 7 × (level + 1)^1.5 and 1/2/8 reward weights.',
+              '- Each 0.02 h step models 40 normal, 4 elite and 0.3 heavy kills/h. Matched XP uses Basic, elite Basic and an Albatros as the high-XP proxy. Credits still use 1/2/8. No mission XP on this farming route.',
               '- Assume 1.5 average missions/h worth three bounties each, three deaths/h costing two bounties each capped at 15% combined, no resale or other spending.',
               '- Co-op models a host at 1.5× kill throughput, shared XP and personal loot. No wallet pooling. This is a sensitivity estimate.',
               f"- CCEF means one successful clear at L{CLEAR_LEVEL} for {data['ccef']:,} credits and cores. Its timing is assumed. No repeat, hunt time or alien-credit conversion.",
