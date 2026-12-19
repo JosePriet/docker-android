@@ -13,7 +13,7 @@ Official = KIXEYE support FAQ. Everything else = player analysis (Forsaken Cove 
    - Stacks have a per-weapon/target cap (example: 135 stacks = 4,050 dmg/s actual). Build-up past the cap is wasted.
    - Ticks are a fixed amount per stack: no falloff with range, unlike splash. Supercharge multiplies the stack value (Styx x3 = 1,080 per hit).
    - In 2015 nothing resisted corrosive, so only evade (not being hit) countered it. Splash and fire pools ignore evade.
-   - Unknown: refresh rule (per-stack timers vs shared), per-tick deflection.
+   - Owner (played BP, 2026-12-19): a new hit refreshes ALL stacks, and they all expire together (one shared timer). Owner believes, unconfirmed, that DoT ticks ignore deflection.
    Sources: http://bpprof.blogspot.com/2015/10/death-from-below-prizes-what-to-get.html , http://bpprof.blogspot.com/2015/11/ , http://bpprof.blogspot.com/2015/09/the-scourge-what-do-we-know.html
    Not reached: KIXEYE forum "BP By the Numbers" (community.kixeye.com/discussion/522918). Blocked to automated fetch.
 
