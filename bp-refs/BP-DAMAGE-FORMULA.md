@@ -8,7 +8,14 @@ Official = KIXEYE support FAQ. Everything else = player analysis (Forsaken Cove 
 4. Pass-through (player 2018, summarising KIXEYE dev post): only when deflection zeroes the hit; the larger pass-through value applies, capped at the hit's damage.
 5. Survival (player 2019, replaced resistances): survival % values add; effective armour = armour x (1+survival). Points->% conversion per tier: T6 ~28, T7 ~32, T8 ~64 per 1%.
 6. Damage bonuses (player 2018): turret D = base x (1+specials) x (1+transformers) x (1+faction) x (1+fire support); ship bonuses add together.
-7. DoT: no public formula found.
+7. DoT / corrosive (player, BP Professor blog, Oct-Nov 2015, from Dark Alliance data tables):
+   - Each hit adds a stack. Each stack ticks 6 dmg every 0.2 s (30 dmg/s actual, 60/s on the blueprint, which shows doubled figures) for 6 s. One stack = 360 blueprint damage.
+   - Stacks have a per-weapon/target cap (example: 135 stacks = 4,050 dmg/s actual). Build-up past the cap is wasted.
+   - Ticks are a fixed amount per stack: no falloff with range, unlike splash. Supercharge multiplies the stack value (Styx x3 = 1,080 per hit).
+   - In 2015 nothing resisted corrosive, so only evade (not being hit) countered it. Splash and fire pools ignore evade.
+   - Unknown: refresh rule (per-stack timers vs shared), per-tick deflection.
+   Sources: http://bpprof.blogspot.com/2015/10/death-from-below-prizes-what-to-get.html , http://bpprof.blogspot.com/2015/11/ , http://bpprof.blogspot.com/2015/09/the-scourge-what-do-we-know.html
+   Not reached: KIXEYE forum "BP By the Numbers" (community.kixeye.com/discussion/522918). Blocked to automated fetch.
 
 Conflicts: order is evade -> resist -> deflection [2016] vs splash -> defence -> deflection [2018]. The FAQ's accuracy text says additive, but its example is multiplicative.
 
