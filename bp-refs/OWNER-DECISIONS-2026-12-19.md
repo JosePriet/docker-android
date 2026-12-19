@@ -63,3 +63,9 @@ Proposal stage; nothing here is coded yet unless a task says so.
 ## Game feel visuals (owner 2026-12-19 02:48 UTC)
 - Clutter rule clarified: "clutter" = effects that cover a HUGE part of the player's screen. Small local effects are fine.
 - APPROVED as good to implement: barrel + hull recoil on heavy weapons; camera push-in on charge skills and ease-out on release / boss kills; min/max range on the range arc; impact particles coloured by damage type; trails on heavy shells. Source: refs/videos/game-feel-slow-motion-candlesan.md.
+
+## Difficulty feel + boss HP (owner 2026-12-19 02:50 UTC)
+- Owner quoted the two difficulty-video ideas (once-per-N-seconds save at ~5% hull; slow-mo on a kill made at low hull); read as approved.
+- BOSS HP BAR: showing enemy HP gives a sense of time/effort spent and progress. Must be visible at all times: big enemies can be partly off screen, so selected enemies (bosses; likely capitals/flagships/titans) get their NAME + HP BAR at the TOP of the screen, going down live.
+- Damage numbers shown where each hit lands, for projectiles AND every other damage source (beams, DoT, drones, fields, explosions, doomsdays).
+- Existing code: only the prologue Bloodforge shows "name  NN%" text at the top (ModPrologue); ModQol has a Damage numbers option (coverage of non-projectile sources unchecked).
