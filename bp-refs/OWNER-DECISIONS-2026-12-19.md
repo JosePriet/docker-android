@@ -51,4 +51,4 @@ Proposal stage; nothing here is coded yet unless a task says so.
 - Stack effects on the target (current/max stacks), vertical effect meters, cooldown overlays, special-ability icons: approved.
 - Hull damage-state sprite frames + separate shadow layers: worth implementing.
 - Remote targeting and off-screen markers: yes. Weapon charge-up pie: (listed, no objection).
-- NEW: a sonar-like detection system that counters cloak (Helion) and dimension shift (Kre'tari). One specialist faction gets a strong version (faction TBD). Every other faction gets a weak baseline version, too weak to beat cloak/dimension-shift factions on its own.
+- NEW: a sonar-like detection system that counters cloak (Helion) and dimension shift (Kre'tari). Specialist = WARDEN (owner 00:54 UTC): strong version, tech-built hard counter to Helion cloak in particular. Every other faction gets a weak baseline version, too weak to beat cloak/dimension-shift factions on its own.
