@@ -43,7 +43,32 @@ public class ModStockSpawn {
 
     /** v57 (leveling P2) hooks57: stock missions carry stock levels; shown on the 0-40 scale like their sectors and targets. */
     public static void mission(Mission m) {
-        try { if (m != null) m.level = ModV34.lvl(m.level); } catch (Throwable t) { /* stock number */ }
+        if (m == null) return;
+        try {
+            m.level = ModV34.lvl(m.level);
+            if (m.reward != null)
+                m.reward.xpReward = storyXp(m.missionId, m.level, m.repeatable, m.reward.xpReward);
+        } catch (Throwable t) { /* stock number */ }
+    }
+
+    /** 2.25 bars at the listed mission level cover L25 even without repeatables.
+     * Only the one-time approach to Omicron. Award on normal turn-in, never on entry
+     * or in a save migration. The Omicron navigation reward arrives too late to help. */
+    static int storyXp(String id, int level, boolean repeatable, int xp) {
+        if (repeatable || xp <= 0 || id == null || level < 1 || level > ModV34.CAP) return xp;
+        switch (id) {
+            case "VENTOHIGH_RESCUE":
+            case "VENTOHIGH_GOTO_SPARTAN":
+            case "SPARTAN_DISCOVER_ARENA":
+            case "SPARTAN_DELIVERY_TRANSFORMER":
+            case "SPARTAN_DESTROY_GUARDIAN":
+            case "SPARTAN_DESTROY_WAVE_FRELON":
+            case "SPARTAN_BOUNTY_ALIVE":
+            case "SPARTAN_DESTROY_SENTRIES":
+                return Math.max(xp, (int) (ModV34.XP_V57[level] * 9 / 4));
+            default:
+                return xp;
+        }
     }
 
     public static Albatros newAlbatros(int l) { return EnnemisFactory.newAlbatros(L(l)); }

@@ -6,6 +6,13 @@ static void eq(String n,double got,double want,double tol){boolean ok=Math.abs(g
 public static void main(String[] a) throws Exception{
 long[] xp=ModV34.xpCap();eq("xp entries",xp.length,41,0);eq("xp L16 v57",xp[16],9400,0);eq("xp L17 v57",xp[17],10500,0);for(int i=1;i<40;i++)if(xp[i]<xp[i-1])eq("xp never drops L"+i,xp[i],xp[i-1],0);{long[] ra=ModV34.levelOf(ModV34.totalOf(14,0,ModV34.xpCapOld()),xp);eq("relevel old L14 -> 22",ra[0],22,0);long[] b=ModV34.levelOf(ModV34.totalOf(10,500,ModV34.xpCapOld()),xp);eq("relevel old L10 -> 16",b[0],16,0);long[] c=ModV34.levelOf(ModV34.totalOf(40,0,ModV34.xpCapOld()),xp);eq("relevel cap 40",c[0],40,0);eq("relevel cap xp 0",c[1],0,0);long[] d=ModV34.levelOf(ModV34.totalOf(0,0,ModV34.xpCapOld()),xp);eq("relevel new game 0",d[0],0,0);eq("relevel keeps xp",ModV34.totalOf((int)b[0],b[1],xp),ModV34.totalOf(10,500,ModV34.xpCapOld()),0);}
 long tot=0;for(int i=0;i<40;i++)tot+=xp[i];eq("xp total to L40 (v57 824,200)",tot,824200,0);
+eq("matched light",ModV34.progressionXp(0,10,0,10),140,0);
+eq("crossed bar",ModV34.progressionXp(1,0,0,10),140,0);
+eq("no award",ModV34.progressionXp(5,0,5,0),0,0);
+eq("five below",ModV34.progressionXp(10,9,5,9),0,0);
+eq("large base",ModV34.progressionXp(4,700,4,700),0,0);
+eq("cap",ModV34.progressionXp(40,75,40,75),0,0);
+eq("preserve catch-up",ModV34.progressionXp(16,536,34,536),91,0);
 // v94: the bounty hook receives the integer XP already credited by Ennemis.
 eq("L16 total",ModV34.totalOf(16,0,xp),60300,0);
 eq("L34 total",ModV34.totalOf(34,0,xp),463500,0);

@@ -75,6 +75,21 @@ public class ModV34 {
         return Math.max(0, floor - paid);
     }
 
+    /** Supplemental XP on the existing bounty path. Never change the base payment used for credits.
+     * A matched light kill earns at least 1/8 of an early bar. After the first cruiser,
+     * increase the number of kills smoothly to 48. Fade the supplement against weaker
+     * ships so that camping the start zone stops paying the bonus at a five-level gap. */
+    public static int progressionXp(int level, long remainder, int enemy, int paid) {
+        if (paid <= 0 || level >= CAP || enemy < 0) return 0;
+        int pilot = remainder < paid ? level - 1 : level;
+        if (pilot < 0) return 0;
+        int kills = Math.min(48, 8 + 5 * Math.max(0, pilot - 11));
+        int gap = enemy - pilot;
+        int percent = gap < 0 ? Math.max(0, 100 + 20 * gap) : 100 + 15 * Math.min(4, gap);
+        int floor = (int) ((XP_V57[pilot] * percent + 100 * kills - 1) / (100 * kills));
+        return Math.max(catchUpXp(level, remainder, enemy, paid), floor - paid);
+    }
+
     static final String RELEVEL_KEY = "v57_xp_relevel";
 
     /** {level, curXp} for a total XP on a table (level capped at CAP). */

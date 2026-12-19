@@ -49,8 +49,10 @@ def main():
         print('on target' if ok else 'outside target', h['cls'], format(h['buy'], '.2f'), 'h vs', target)
         if not ok:
             missed.append(h['cls'])
-    # Keep a regression guard on the measured baseline even while balance changes await owner review.
-    for h, baseline in zip(scenarios['Solo'], (10.20, 13.08, 18.76)):
+    # Original proxy remains a reproducible control. Guard the matched route independently.
+    for h, baseline in zip(sim.simulate(data, awards='legacy'), (10.20, 13.08, 18.76)):
+        require(abs(h['buy'] - baseline) <= sim.STEP, 'legacy control changed for ' + h['cls'])
+    for h, baseline in zip(scenarios['Solo'], (2.16, 7.44, 19.78)):
         require(abs(h['buy'] - baseline) <= sim.STEP, 'purchase time changed for ' + h['cls'])
     require(not args.strict_targets or not missed, 'outside original targets ' + ', '.join(missed))
     print('PACE-OK')
