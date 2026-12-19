@@ -1,0 +1,47 @@
+# Owner decisions on the BP review (2026-12-19 00:20 UTC)
+
+Proposal stage; nothing here is coded yet unless a task says so.
+
+## Armour, resistance, classes
+- Bigger/advanced ships should have more armour and shield, but NOT BP's 20x cliff. Spread the gain into functionality: visible multiplicative/additive resistances shown as percentages in the shipyard/refit screen (Vega Conflict style: resistances shown under the hull while building).
+- Apply the "+% per level" growth ACROSS SHIP CLASSES (frigate -> titan), not across tiers: gives players a reason to farm a bigger ship.
+- Simplified War Thunder / WoT Blitz armour: armour reduces incoming damage AND the chance a shot penetrates, scaled by the size gap between attacker and target class (a frigate's guns barely scratch a titan).
+- Combined resistance cap: needed before armour plates go in.
+- Armour slot plates (C1) MAY add extra hull, at a much lower rate than BP.
+- Fewer one-hit kills on enemies within the player's level -5/+5.
+- Slots: we are in the "more armour, more turrets" phase; any new hulls standardise slots per tier and class, then differentiate by skills/abilities.
+
+## Flagships
+- Flagship = stronger alternate version of an existing hull (BP family + hero variant), roughly one tier higher. Flagships sit at tier 4 (tier 3 strongest regular variant of a line). Only 1-2 hulls per class get a flagship variant.
+- Flagship aura: single stack, applies only to the player's own ship and its drones.
+- Co-op: if one player flies a flagship, the partner gets a small timed bonus, only when both use the same faction.
+- Built-in signature weapons (BP high tiers): give to tier 3, expand on tier 4.
+- Conditional abilities (move/stop/berserk/frenzy): make them faction-specific to push each faction's play style.
+- Flagship synergy can go further than C3; mine BP's ability list for more.
+
+## Combat feel
+- Proper destruction animations when enemy ships die and when the player's ship dies (BP and Vega both had them).
+- Aim assist: shot correction (not turret auto-aim) when aiming in the general direction of an in-range enemy; small; fast or evading targets still need manual leading. Missiles properly guided. Railguns 100% accurate.
+- B4 speed-vs-accuracy: OK to try (rails exempt).
+- B5 range: show enemy range while the enemy is inactive (or on the minimap); during combat a faint translucent range edge that does not affect play. Enemies with shorter range get higher base damage (punish YOLO rushing).
+- Pressure areas: boss fights and timed missions restrict the play area at the mission site: zoom out further than usual, red boxed mission zone, leaving it for 10 s fails a mission; boss arenas cannot be left (warped back in until the boss or the player dies).
+- Fields/stacking debuffs: a few more for the player, more often for enemies. DoT/applied effects need a visible indicator (active + fading).
+- C4 spotting: like BP: a hidden extended range beyond max range, dealing reduced damage outside real range.
+- C5 point defence: an equippable CIWS / point-defence special, faction-neutral, special slot, like BP's.
+- C6 volatile wreck fragment: maybe.
+- B1 matchup preview, B2 ability-milestone preview, B3 effect timers, B6 silhouette check: YES.
+
+## Warp slot (C2)
+- After the level gate, the in-game AI learns to warp without a warp drive. Keeping a warp drive (including the alien-credit one) then gives a significant boost to normal and boosted speed. Swapping it out turns the slot into a BP-style special slot (damage, defence, reload, resistances, etc.).
+
+## Economy and levels
+- 10 h to the first cruiser is far too high: re-test, and if still ~10 h, correct it.
+- A new player must not reach L10 in the first 15 minutes, but must be at least the recommended level when reaching Omicron Prime (the owner was underlevelled at Omicron HQ at L16).
+- Kill times are an estimate to work with, not a target.
+
+## Art (E)
+- Approved: symmetric layout, mirrored weapon pairs on the spine, machinery aft, silhouette by role, stages keep earlier additions, leader variant = one structural difference, must read at phone size without colour.
+
+## Research asks
+- Vega Conflict resistance display (find online).
+- BP: specials stats, point-defence behaviour, field-effect and DoT/applied-effect icons, damage formula, from public sources only (nothing encoded).
