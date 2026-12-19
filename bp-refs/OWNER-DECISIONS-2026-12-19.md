@@ -59,3 +59,7 @@ Proposal stage; nothing here is coded yet unless a task says so.
 - UI shows the Vega-style "% resistance" = rating/(rating+K) per damage type.
 - Sources that are already a % (temporary buffs, fields, shield passthrough) stack multiplicatively, 1-Π(1-r). Any cap is a safety net only.
 - Basis: refs/videos/armor-formula-candlesan.md (project files).
+
+## Game feel visuals (owner 2026-12-19 02:48 UTC)
+- Clutter rule clarified: "clutter" = effects that cover a HUGE part of the player's screen. Small local effects are fine.
+- APPROVED as good to implement: barrel + hull recoil on heavy weapons; camera push-in on charge skills and ease-out on release / boss kills; min/max range on the range arc; impact particles coloured by damage type; trails on heavy shells. Source: refs/videos/game-feel-slow-motion-candlesan.md.
