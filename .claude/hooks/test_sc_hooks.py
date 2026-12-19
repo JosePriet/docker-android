@@ -305,5 +305,50 @@ case("gh workflow run <numeric id>", "pre-bash", bash("gh workflow run 12345 --r
 case("commit message with #12 then push work branch", "pre-bash",
      bash('git commit -qm "fix #12" && git push origin sc-mod-workspace', repo), "allow")
 
+# --- owner's game-design rules (2026-12-19): session start digest + commit hold once per session per rule ---
+rules_f = os.path.join(T, "design-rules.md")
+write(rules_f, "# rules\nR1. LOOT rule text.\nR2. FAIR RANDOM rule text.\nR5. GAME FEEL rule text.\n")
+ENV["SC_HOOK_DESIGN"] = rules_f
+r = subprocess.run([sys.executable, HOOK, "start"], input="{}", capture_output=True, text=True, env=ENV)
+ok = "R2. FAIR RANDOM" in r.stdout and "R5. GAME FEEL" in r.stdout
+print("%s  session start shows design rules" % ("PASS" if ok else "FAIL"))
+if not ok:
+    fails.append("session start shows design rules")
+game = os.path.join(T, "game")
+sh("git", "init", "-q", "-b", "main", game)
+write(os.path.join(game, "README.md"), "x\n")
+sh("git", "add", ".", cwd=game); sh("git", "commit", "-qm", "init", cwd=game)
+write(os.path.join(game, "src/Mod.java"), "class Mod { boolean crit() { return Math.random() < 0.25; } }\n")
+sh("git", "add", ".", cwd=game)
+def bsid(cmd, cwd, sid):
+    d = bash(cmd, cwd); d["session_id"] = sid; return d
+case("design: staged Math.random held with R2", "pre-bash", bsid('git commit -qm "crit"', game, "s1"), "deny", "R2. FAIR RANDOM")
+case("design: same rule again in session passes", "pre-bash", bsid('git commit -qm "crit"', game, "s1"), "allow")
+case("design: other session held again", "pre-bash", bsid('git commit -qm "crit"', game, "s2"), "deny", "R2.")
+case("design: SC_HOOK_OK=1 skips", "pre-bash", bsid('SC_HOOK_OK=1 git commit -qm "crit"', game, "s3"), "allow")
+sh("git", "commit", "-qm", "c", cwd=game)
+write(os.path.join(game, "src/Fx.java"), "class Fx { void f() { ModQol.addShake(0.2f); } }\n")
+case("design: untracked file + git add in same command (R5)", "pre-bash",
+     bsid('git add -A && git commit -qm "fx"', game, "s4"), "deny", "R5. GAME FEEL")
+write(os.path.join(game, "tests/T.java"), "class T { double r = Math.random(); }\n")
+write(os.path.join(game, "notes.md"), "Math.random loot\n")
+sh("git", "add", "tests", "notes.md", cwd=game)
+case("design: tests/ and .md are not game code", "pre-bash", bsid('git commit -qm "t"', game, "s5"), "allow")
+case("design: a rule missing from the file is not shown (R3)", "pre-bash", bsid('git commit -qm "t"', game, "s5"), "allow")
+write(os.path.join(game, "src/Jit.java"), "class J { float a = (float) (Math.random() * 6.28); }\n")
+sh("git", "add", "src/Jit.java", cwd=game)
+case("design: cosmetic random jitter is not R2", "pre-bash", bsid('git commit -qm "j"', game, "s7"), "allow")
+sh("git", "commit", "-qm", "j", cwd=game)
+write(os.path.join(game, "src/Jit.java"), "class J { boolean d = Math.random() < 0.1; }\n")
+case("design: git commit -am counts unstaged edits", "pre-bash", bsid('git commit -am "d"', game, "s8"), "deny", "R2.")
+write(os.path.join(game, "src/a b.java"), "class AB { boolean d = Math.random() < 0.1; }\n")
+sh("git", "add", "src/a b.java", cwd=game)
+case("design: path with a space is scanned", "pre-bash", bsid('git commit -qm "ab"', game, "s9"), "deny", "R2.")
+ENV["SC_HOOK_DESIGN"] = os.path.join(T, "missing.md")
+sh("git", "reset", "-q", cwd=game)
+write(os.path.join(game, "src/L.java"), "class L { boolean loot = Math.random() < 0.5; }\n")
+sh("git", "add", "src/L.java", cwd=game)
+case("design: rules file missing fails open", "pre-bash", bsid('git commit -qm "l"', game, "s6"), "allow")
+
 print("\n%d failed" % len(fails) if fails else "\nall passed")
 sys.exit(1 if fails else 0)
