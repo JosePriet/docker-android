@@ -52,3 +52,10 @@ Proposal stage; nothing here is coded yet unless a task says so.
 - Hull damage-state sprite frames + separate shadow layers: worth implementing.
 - Remote targeting and off-screen markers: yes. Weapon charge-up pie: (listed, no objection).
 - NEW: a sonar-like detection system that counters cloak (Helion) and dimension shift (Kre'tari). Specialist = WARDEN (owner 00:54 UTC): strong version, tech-built hard counter to Helion cloak in particular. Every other faction gets a weak baseline version, too weak to beat cloak/dimension-shift factions on its own.
+
+## Decision 02:06 UTC: armour math (supersedes SPEC-DRAFT section 3's additive A + 45% cap)
+- Armour is a RATING per class and damage type. Damage taken = D x K/(K + effective rating). EHP grows linearly with rating; no hard cap is needed.
+- The class gap / penetration scales the effective rating the attacker sees (larger defender class means a higher rating vs that attacker; attacker penetration lowers it). No RNG penetration roll, no flat per-hit deflection (that would zero rapid-fire weapons and drones).
+- UI shows the Vega-style "% resistance" = rating/(rating+K) per damage type.
+- Sources that are already a % (temporary buffs, fields, shield passthrough) stack multiplicatively, 1-Π(1-r). Any cap is a safety net only.
+- Basis: refs/videos/armor-formula-candlesan.md (project files).
