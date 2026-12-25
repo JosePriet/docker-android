@@ -69,19 +69,25 @@
 
     move-result v2
 
-    if-nez v2, :cond_23
+    if-nez v2, :cond_29
 
     iget-object v2, v1, Lfr/testudo/spacecorsair/game/Game;->gameThread:Lfr/testudo/spacecorsair/engine/GameThread;
 
     iget-boolean v2, v2, Lfr/testudo/spacecorsair/engine/GameThread;->paused:Z
 
-    if-nez v2, :cond_23
+    if-nez v2, :cond_29
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+
+    move-result v2
+
+    if-nez v2, :cond_29
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5;->val$a:Lfr/testudo/spacecorsair/activity/Main;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/activity/Main;->currentDialog:Landroid/app/Dialog;
 
-    if-eqz v2, :cond_28
+    if-eqz v2, :cond_2e
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5;->val$a:Lfr/testudo/spacecorsair/activity/Main;
 
@@ -91,21 +97,21 @@
 
     move-result v2
 
-    if-eqz v2, :cond_28
+    if-eqz v2, :cond_2e
 
     .line 313
-    :cond_23
+    :cond_29
     const/4 v1, 0x0
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModVfx;->done(Z)V
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModVfx;->access$000(Z)V
 
     .line 349
-    :goto_27
+    :goto_2d
     return-void
 
     .line 316
-    :cond_28
+    :cond_2e
     # getter for: Lfr/testudo/spacecorsair/mod/ModVfx;->shown:[Z
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModVfx;->access$100()[Z
 
@@ -120,7 +126,7 @@
     .line 317
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5;->val$pause:Z
 
-    if-eqz v2, :cond_44
+    if-eqz v2, :cond_4a
 
     .line 318
     const/4 v2, 0x1
@@ -141,7 +147,7 @@
     iget-boolean v0, v1, Lfr/testudo/spacecorsair/engine/GameThread;->paused:Z
 
     .line 324
-    :cond_44
+    :cond_4a
     new-instance v2, Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-direct {v2}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
@@ -215,7 +221,7 @@
     .line 329
     iget-boolean v4, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5;->val$pause:Z
 
-    if-nez v4, :cond_a9
+    if-nez v4, :cond_af
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -246,7 +252,7 @@
     move-result-object v1
 
     .line 330
-    :cond_a9
+    :cond_af
     new-instance v4, Landroid/app/AlertDialog$Builder;
 
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModVfx$5;->val$a:Lfr/testudo/spacecorsair/activity/Main;
@@ -375,18 +381,18 @@
 
     .line 345
     invoke-virtual {v1}, Landroid/app/AlertDialog;->show()V
-    :try_end_12b
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_12b} :catch_12d
+    :try_end_131
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_131} :catch_133
 
-    goto/16 :goto_27
+    goto/16 :goto_2d
 
     .line 346
-    :catch_12d
+    :catch_133
     move-exception v1
 
     .line 347
     # invokes: Lfr/testudo/spacecorsair/mod/ModVfx;->done(Z)V
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModVfx;->access$000(Z)V
 
-    goto/16 :goto_27
+    goto/16 :goto_2d
 .end method

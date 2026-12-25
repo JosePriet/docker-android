@@ -57,7 +57,7 @@ ln -s "$PWD/work/modart" "$W/modart"
 ln -s "$PWD/work/packart_stages" "$W/packart_stages"
 TEST_CP="$W/game.jar:$PWD/tools/android-4.1.1.4.jar:$PWD/work/stubcls"
 tests=(V17b V17 V30 V34 V35 V37W V42 V44S
-       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI,VJournal,VDoom,VX0,VPrologue,VLaunch})
+       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI,VJournal,VDoom,VX0,VPrologue,VLaunch,VTestKit})
 sources=()
 for t in "${tests[@]}"; do sources+=("work/dtest/$t.java"); done
 javac -nowarn -cp "$TEST_CP" -d "$W/dtest" "${sources[@]}"
@@ -104,6 +104,8 @@ LABEL="mod $NAME (base 1.5.1)"
 SET_STRINGS="app_version=$LABEL" python3 -I es/add_locale.py "$BASE" i18n/values-es "$W/resources.arsc" es fr
 python3 -I src/set_version_code.py "$BASE" "$((1000 + V))" "$LABEL" "$W/AndroidManifest.xml"
 python3 -I src/add_permission.py "$W/AndroidManifest.xml" android.permission.REQUEST_INSTALL_PACKAGES
+# Dark start window without a title: Theme.Black.NoTitleBar.Fullscreen (ModEntry.window restores the menus' theme).
+python3 -I src/set_theme.py "$W/AndroidManifest.xml" .activity.Main 0x0103000a
 python3 -I src/rebuild.py "$BASE" "$W/unsigned.apk" "classes.dex=$W/classes.dex" \
     "resources.arsc=$W/resources.arsc" "AndroidManifest.xml=$W/AndroidManifest.xml" \
     "+assets/lang/es.json=$ES" "${assets[@]}"

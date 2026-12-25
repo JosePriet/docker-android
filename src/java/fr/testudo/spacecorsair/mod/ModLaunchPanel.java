@@ -123,7 +123,7 @@ class ModLaunchPanel extends Dialog implements android.app.Application.ActivityL
                 if (!live(id)) return;
                 long now = SystemClock.uptimeMillis();
                 if (!root.hasWindowFocus()) { last = 0; root.postDelayed(this, 150); return; }
-                if (last != 0) elapsed += Math.min(150L, now - last);
+                if (last != 0) elapsed = step(elapsed, (int) Math.min(150L, now - last));
                 last = now;
                 if (elapsed >= duration) { go(next); return; }
                 frame(elapsed, duration);
@@ -131,6 +131,8 @@ class ModLaunchPanel extends Dialog implements android.app.Application.ActivityL
             }
         });
     }
+    /** The page time after dt ms on screen. */
+    int step(int ms, int dt) { return ms + dt; }
     void frame(int ms, int duration) { }
     void art(final String name) {
         final int id = page;

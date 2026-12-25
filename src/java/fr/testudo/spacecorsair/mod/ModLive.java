@@ -655,6 +655,7 @@ public final class ModLive {
             out = ModPoliceTitan.overAbsorb(target, out);   // owner 2026-11-12: police titan overshield, before its shield
             float preShield = out;
             out = ModV34.shieldAbsorb(target, out, p);   // v37: big enemies' default shield
+            ModTestKit.shield(target, p, pre - out);   // dev test kit (test profile only): overshield + shield
             ModResolute.shieldTaken(target, preShield - out);   // v64: police Resolute trigger counts its shield
             out = ModPolice.hit(target, out, p);   // v42: police heat from player hits, police-only weapons on the player
             out = ModHornet.damageIn(target, out, p);   // v43a-16: Hornet s5 wing shields
@@ -682,6 +683,7 @@ public final class ModLive {
         } catch (Throwable t) {
             out = dmg;
         }
+        ModTestKit.ownShield(target, p, out);   // dev test kit (test profile only)
         ModQol.onHit(target, out, p);
         return out;
     }

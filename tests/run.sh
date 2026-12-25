@@ -80,6 +80,13 @@ case $GAME in
   # 2026-12-16 v48 release check: start from the released v47 (downloaded), v47 packs, then update in game to v48 + new packs
   # 2026-12-16 v49 release check: start from the released v48 (downloaded), v48 packs, then update in game to v49 + new packs
   # 2026-12-25 v50 release check: start from the released v49 (downloaded) on the live channel, then update in game to v50 + new packs
+  # 2026-12-25 MOV1: the v51 candidate, built on the runner by tests/mov1/prepare.sh (never downloaded, never uploaded)
+  sc51cand) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v51.apk; GAME=sc
+     sha256sum $APK | tee -a $OUT/progress.txt ;;
+  # 2026-12-25 MOV1: the released v50 itself (story movies, tests/mov1/README.md)
+  sc50rel) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v50.apk; GAME=sc
+     [ -s $APK ] || curl -sSL -o $APK https://github.com/JosePriet/docker-android/releases/download/v50/space-corsair-mod.apk
+     sha256sum $APK | tee -a $OUT/progress.txt ;;
   sc49rel) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v49.apk; GAME=sc
      [ -s $APK ] || curl -sSL -o $APK https://github.com/JosePriet/docker-android/releases/download/v49/space-corsair-mod.apk
      sha256sum $APK | tee -a $OUT/progress.txt ;;
@@ -101,6 +108,10 @@ esac
 timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
+if [ "$STAGE" = MOV1 ]; then   # its own launches, without any corsair_* test flag
+  a logcat -c; adb logcat -v time x86/PAT:S '*:I' > $OUT/logcat_live.txt 2>&1 & LC=$!
+  FR=""; . tests/mov1/mov1.sh; finish; exit 0
+fi
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
   NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ] || [ "$STAGE" = RELP ] || [ "$STAGE" = REL7 ] || [ "$STAGE" = REL8 ] || [ "$STAGE" = REL9 ] || [ "$STAGE" = REL10 ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull

@@ -51,7 +51,7 @@
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->preFrame()V
 
     .line 38
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->holding()Z
 
     move-result v2
 
@@ -74,6 +74,10 @@
     .line 41
     :cond_21
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModVfx;->warp(J)J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModTestSpeed;->scale(J)J
 
     move-result-wide v0
 
@@ -234,7 +238,7 @@
 
     if-nez v0, :cond_a
 
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->holding()Z
 
     move-result v0
 

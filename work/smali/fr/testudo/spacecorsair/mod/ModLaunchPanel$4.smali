@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 138
+    .line 140
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;->val$name:Ljava/lang/String;
@@ -57,7 +57,7 @@
     .registers 4
 
     .prologue
-    .line 140
+    .line 142
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
@@ -72,7 +72,7 @@
 
     move-result-object v0
 
-    .line 141
+    .line 143
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
@@ -83,6 +83,6 @@
 
     invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 144
+    .line 146
     return-void
 .end method

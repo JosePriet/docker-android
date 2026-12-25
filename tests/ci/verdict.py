@@ -1,4 +1,4 @@
-"""Fail closed on nonzero test status or incomplete REL7/REL9/REL10 evidence."""
+"""Fail closed on nonzero test status or incomplete REL7/REL9/REL10/MOV1 evidence."""
 import re
 import sys
 from pathlib import Path
@@ -100,10 +100,41 @@ def rel10(progress):
     require("START" in line("title after Later:"), "Later did not reach the title")
 
 
+MOV1 = """prelude movie on screen|prelude captions over the movie|prelude Skip button over the movie
+prelude sound track open|prelude player released|recovery movie on screen|recovery captions over the movie
+recovery Skip button over the movie|recovery sound track open|recovery player released|fight starts after the prelude
+game restarts by itself after the loss|full flight after the rescue|Skip ends the prelude|Skip ends the recovery
+fight starts after Skip|skip flight after the rescue|no pack: prelude slides with captions
+no pack: prelude picture is not the movie|no pack: recovery slides with captions
+no pack: recovery picture is not the movie|no pack: fight starts after the slides|slides flight after the rescue
+angle images in Change cover|no crash or ANR|no test flag left
+recording: no tutorial between the prelude and the fight|the fight opens before the 10 s limit
+no tutorial picture before the fight, full|no tutorial picture before the fight, quiet
+no tutorial picture before the fight, slides|no white window at a start|slow rescue movie plays to its end
+slow rescue captions follow the movie|rescue slide 2 is the broken Corvette
+fight starts after a prelude with Home and back|the slides go on while the media services are frozen|the slides go on while the services freeze at the opening
+the slides go on while the decoders are frozen|fight starts after a prelude with services frozen while it opens|fight starts after a prelude with frozen decoders
+fight starts after a prelude with frozen media services|hand-over not slower than in v50
+the fight stands still until it is shown|Home during the hand-over|Home during the warp|Skip right after Begin
+closed movies leave no file and no thread""".replace("\n", "|").split("|")
+
+
+def mov1(progress):
+    # tests/mov1/check.py judged the recordings and dumps; every named check must be there and pass.
+    require("versionName=mod v51 (base 1.5.1)" in read("install.txt") and
+            re.search(r"versionCode=1058\b", read("install.txt")), "wrong APK")
+    require("same as the candidate" in read("mov1_apk.txt"), "the runner built something else than the candidate")
+    require("scenario MOV1 complete" in progress, "scenario stopped early")
+    lines = read("mov1_checks.txt").splitlines()
+    print("\n".join(lines))
+    missed = [n for n in MOV1 if not any(s.startswith("PASS " + n + ":") for s in lines)]
+    require(not missed and not any(s.startswith("MISS") for s in lines), "MOV1 not proven: " + "; ".join(missed))
+
+
 def main(stage):
     status = read("test.exit").strip()
     require(status == "0", "emulator test exit " + status)
-    require(stage in ("REL7", "REL9", "REL10"), "missing scenario validator for " + stage)
+    require(stage in ("REL7", "REL9", "REL10", "MOV1"), "missing scenario validator for " + stage)
     progress = read("progress.txt")
     require("done; errors:" in progress, "scenario did not finish")
     require(not re.search(r"EMULATOR GONE|\bFAIL(?:ED)?\b", progress), "emulator or test failure")
@@ -112,7 +143,7 @@ def main(stage):
     require(not re.search(r"FATAL EXCEPTION|Fatal signal|ANR in fr\.testudo\.spacecorsair|"
                           r"java\.lang\.(?:VerifyError|OutOfMemoryError|NoSuchMethodError|NoSuchFieldError)", log),
             "runtime failure in logcat")
-    {"REL7": rel7, "REL9": rel9, "REL10": rel10}[stage](progress)
+    {"REL7": rel7, "REL9": rel9, "REL10": rel10, "MOV1": mov1}[stage](progress)
     print("EMULATOR " + stage + " OK")
 
 

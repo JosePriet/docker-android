@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 139
+    .line 151
     iput p1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ticket:I
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ui:Landroid/os/Handler;
@@ -61,7 +61,7 @@
 
     const/4 v0, 0x0
 
-    .line 143
+    .line 155
     iget v3, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ticket:I
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->watch:I
@@ -85,29 +85,29 @@
 
     if-eqz v3, :cond_1a
 
-    .line 178
+    .line 190
     :cond_19
     :goto_19
     return-void
 
-    .line 144
+    .line 156
     :cond_1a
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v4
 
-    .line 145
+    .line 157
     sget-object v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v3, v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->mainActivity:Lfr/testudo/spacecorsair/activity/Main;
 
-    .line 146
+    .line 158
     # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Lfr/testudo/spacecorsair/mod/ModBriefing;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$300()Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     move-result-object v6
 
-    .line 147
+    .line 159
     if-eqz v6, :cond_3e
 
     iget-object v7, v6, Lfr/testudo/spacecorsair/mod/ModBriefing;->a:Landroid/app/Activity;
@@ -126,17 +126,17 @@
 
     if-nez v7, :cond_3e
 
-    .line 148
+    .line 160
     :cond_38
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModPrologue;->dismissed(Lfr/testudo/spacecorsair/mod/ModBriefing;)V
 
-    .line 149
+    .line 161
     :try_start_3b
     invoke-virtual {v6}, Lfr/testudo/spacecorsair/mod/ModBriefing;->leave()V
     :try_end_3e
     .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_3e} :catch_b7
 
-    .line 151
+    .line 163
     :cond_3e
     :goto_3e
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
@@ -155,13 +155,13 @@
 
     if-eqz v6, :cond_5a
 
-    .line 152
+    .line 164
     :cond_4e
     iput-wide v8, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
-    .line 177
+    .line 189
     :cond_52
     :goto_52
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ui:Landroid/os/Handler;
@@ -172,7 +172,7 @@
 
     goto :goto_19
 
-    .line 154
+    .line 166
     :cond_5a
     iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
@@ -182,7 +182,7 @@
 
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
-    .line 155
+    .line 167
     :cond_62
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModDev;->noDialog(Ljava/lang/String;)Z
 
@@ -204,14 +204,14 @@
 
     if-eqz v6, :cond_7a
 
-    .line 156
+    .line 168
     :cond_76
     # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$202(Z)Z
 
     goto :goto_19
 
-    .line 159
+    .line 171
     :cond_7a
     iget-boolean v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
@@ -229,13 +229,13 @@
 
     move v0, v2
 
-    .line 160
+    .line 172
     :cond_88
     if-eqz v0, :cond_8c
 
     iput-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
-    .line 161
+    .line 173
     :cond_8c
     if-eqz v3, :cond_52
 
@@ -253,7 +253,7 @@
 
     if-eqz v0, :cond_52
 
-    .line 164
+    .line 176
     :cond_9c
     :try_start_9c
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModBriefing;
@@ -268,11 +268,11 @@
     :try_end_a7
     .catch Ljava/lang/RuntimeException; {:try_start_9c .. :try_end_a7} :catch_b9
 
-    .line 170
+    .line 182
     :try_start_a7
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModBriefing;->begin()V
 
-    .line 171
+    .line 183
     # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Lfr/testudo/spacecorsair/mod/ModBriefing;
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$302(Lfr/testudo/spacecorsair/mod/ModBriefing;)Lfr/testudo/spacecorsair/mod/ModBriefing;
     :try_end_ad
@@ -280,11 +280,11 @@
 
     goto :goto_52
 
-    .line 172
+    .line 184
     :catch_ae
     move-exception v1
 
-    .line 173
+    .line 185
     :goto_af
     if-eqz v0, :cond_52
 
@@ -300,13 +300,13 @@
 
     goto :goto_52
 
-    .line 149
+    .line 161
     :catch_b7
     move-exception v6
 
     goto :goto_3e
 
-    .line 172
+    .line 184
     :catch_b9
     move-exception v0
 

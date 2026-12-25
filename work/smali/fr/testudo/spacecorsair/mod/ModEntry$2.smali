@@ -43,7 +43,7 @@
     .end annotation
 
     .prologue
-    .line 58
+    .line 70
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModEntry$2;->val$gt:Lfr/testudo/spacecorsair/engine/GameThread;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModEntry$2;->val$image:I
@@ -69,7 +69,7 @@
     .registers 8
 
     .prologue
-    .line 60
+    .line 72
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModEntry$2;->val$gt:Lfr/testudo/spacecorsair/engine/GameThread;
 
     if-eqz v0, :cond_1f
@@ -84,7 +84,7 @@
 
     if-ne v0, v1, :cond_1f
 
-    .line 61
+    .line 73
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModEntry$2;->val$gt:Lfr/testudo/spacecorsair/engine/GameThread;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModEntry$2;->val$image:I
@@ -101,7 +101,7 @@
 
     invoke-virtual/range {v0 .. v6}, Lfr/testudo/spacecorsair/engine/GameThread;->showDialog(IIIIZLjava/lang/String;)V
 
-    .line 62
+    .line 74
     :cond_1f
     return-void
 .end method

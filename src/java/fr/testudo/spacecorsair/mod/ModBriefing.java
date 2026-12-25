@@ -2,7 +2,6 @@ package fr.testudo.spacecorsair.mod;
 
 import android.app.Activity;
 import android.graphics.*;
-import android.media.MediaPlayer;
 import android.view.*;
 import android.widget.*;
 import java.io.*;
@@ -15,13 +14,14 @@ final class ModBriefing extends ModLaunchPanel {
     // Last entry is the exclusive end, shared by video, slideshow and captions.
     private static final int[] PRELUDE_MS = {0,4500,9000,13500};
     private static final int[] RECOVERY_MS = {0,2500,5500,8000,11500,14500,18000,22000};
+    static final int HANDOVER_MS = 10000;   // longest wait for the fight's first frames after the warp
     final Runnable done;
+    final Follow follow = new Follow();
     final boolean recovery, replay, timeout;
     int shot = -1;
-    VideoView video;
+    ModMovie video;
     TextView caption;
-    File cache;
-    boolean playing;
+    boolean playing, away;
     int elapsed;
 
     ModBriefing(Activity a, int reason, Runnable done) {
@@ -48,8 +48,25 @@ final class ModBriefing extends ModLaunchPanel {
         if ("end".equals(key)) {
             stop();
             if (recovery) { leave(); done.run(); return; }
+            // The sector swap and its first frames take a second or two: they run under the warp and the dark page after
+            // it. The fight itself stands still until this page is gone (ModPrologue.holding).
+            done.run();
+            drawGame();
             warp("fly");
-        } else if ("fly".equals(key)) { leave(); done.run(); }
+        } else if ("fly".equals(key)) {
+            if (ModPrologue.entering()) animate(HANDOVER_MS, "fight"); else leave();
+        } else if ("fight".equals(key)) leave();
+    }
+
+    /** The GL thread draws only while the game's view was told it has window focus, and this dialog holds that focus.
+     *  Tell the view alone: touches, keys and Back still end here. */
+    private void drawGame() {
+        try {
+            ViewGroup main = (ViewGroup) a.findViewById(0x7f0a008a);   // Main.layMain
+            for (int i = 0; i < main.getChildCount(); i++)
+                if (main.getChildAt(i) instanceof fr.testudo.spacecorsair.engine.GLSurfaceView)
+                    main.getChildAt(i).onWindowFocusChanged(true);
+        } catch (RuntimeException e) { ModFault.log("ModBriefing.drawGame", e); }
     }
 
     static int duration(boolean recovery) {
@@ -62,6 +79,29 @@ final class ModBriefing extends ModLaunchPanel {
         int i = 0;
         while (i + 2 < times.length && ms >= times[i+1]) i++;
         return i;
+    }
+
+    /** Page time while a video plays: captions follow its position, and only its completion ends the page.
+     *  No Android calls, so VLaunch drives it. */
+    static final class Follow {
+        static final int STALL_MS = 4000;
+        private int top = -1, still;
+        /** A video that opens again starts below the last position. */
+        void restart() { top = -1; still = 0; }
+        /** The page time after dt ms on screen, or -1 once the position has stood still for STALL_MS. */
+        int step(int ms, int dt, int position, int end) {
+            if (position > top) { top = position; still = 0; }
+            else if ((still += dt) >= STALL_MS) return -1;
+            return Math.max(ms, Math.min(position, end - 1));
+        }
+    }
+
+    int step(int ms, int dt) {
+        if (!playing) return ms + dt;
+        int at = follow.step(ms, dt, video.position(), duration(recovery));
+        if (at >= 0) return at;
+        stop();   // frozen decoder: the timed slides finish the story from here
+        return ms;
     }
 
     void movie() {
@@ -87,8 +127,7 @@ final class ModBriefing extends ModLaunchPanel {
                 a.runOnUiThread(new Runnable() {
                     public void run() {
                         if (!live(id) || elapsed > 1500) { f.delete(); return; }
-                        cache = f;
-                        try { play(f); } catch (RuntimeException e) { stop(); }
+                        try { play(f); } catch (RuntimeException e) { stop(); f.delete(); }
                     }
                 });
             }
@@ -101,6 +140,8 @@ final class ModBriefing extends ModLaunchPanel {
             InputStream in = ModContent.open(a, recovery ? LOSS : PRE);
             if (in == null) return null;
             try {
+                File[] old = a.getCacheDir().listFiles();   // left by a process that was killed during a movie
+                if (old != null) for (File x : old) if (x.getName().startsWith("mission-")) x.delete();
                 f = File.createTempFile("mission-", ".mp4", a.getCacheDir());
                 FileOutputStream out = new FileOutputStream(f);
                 try {
@@ -117,49 +158,44 @@ final class ModBriefing extends ModLaunchPanel {
     }
 
     void play(File f) {
-        final VideoView v = new VideoView(a);
-        video = v;
-        root.addView(v, 1, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
-        v.setOnErrorListener(new MediaPlayer.OnErrorListener() {
-            public boolean onError(MediaPlayer p, int what, int extra) { if (v == video) stop(); return true; }
-        });
-        v.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
-            public void onPrepared(MediaPlayer p) {
-                if (v != video) return;
-                v.seekTo(elapsed);
-                if (root.hasWindowFocus()) v.start();
+        final int id = page;
+        video = new ModMovie(a, f, new ModMovie.Events() {
+            public void ready() {
+                follow.restart();
                 playing = true;
+                video.play(root.hasWindowFocus());
             }
+            public void ended() { if (live(id)) go("end"); }
+            public void failed() { stop(); }
         });
-        v.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-            public void onCompletion(MediaPlayer p) { if (v == video) stop(); }
-        });
-        v.setVideoPath(f.getAbsolutePath());
+        root.addView(video, 1, new FrameLayout.LayoutParams(-1, -1, Gravity.CENTER));
     }
 
     public void onWindowFocusChanged(boolean focus) {
         super.onWindowFocusChanged(focus);
-        if (playing && video != null) {
-            if (focus) video.start(); else video.pause();
-        }
+        if (playing) video.play(focus);
+        // The game lost its GL surface in the background. Load it again behind the movie, not after it.
+        if (focus && away && !recovery) drawGame();
+        away = !focus;
     }
 
+    /** Never waits for the media service: the movie lets go of the player and the file on its own thread. */
     void stop() {
         playing = false;
-        VideoView v = video; video = null;
-        if (v != null) { v.stopPlayback(); root.removeView(v); }
-        if (cache != null) { cache.delete(); cache = null; }
+        ModMovie v = video; video = null;
+        if (v != null) { v.close(); root.removeView(v); }
     }
     void closePage() { ModPrologue.dismissed(this); stop(); super.closePage(); }
 
     void frame(int ms, int duration) {
-        if (duration == 650) return;
+        if (duration == HANDOVER_MS && ModPrologue.onScreen()) { go("fight"); return; }
+        if (duration != duration(recovery)) return;   // warp and handover have no captions
         elapsed = ms;
         if (video != null && !playing && ms >= 1500) stop();
         int i = scene(recovery, ms);
         if (i == shot) return;
         shot = i;
-        String[] art = recovery ? new String[]{"cap_reaver","debris_sheet","poi_mining_1","poi_outpost_1","emblem_warden","poi_outpost_3","poi_outpost_2"}
+        String[] art = recovery ? new String[]{"cap_reaver","corvette_lost","poi_mining_1","poi_outpost_1","emblem_warden","poi_outpost_3","poi_outpost_2"}
             : new String[]{"poi_outpost_2","emblem_reaver","cap_reaver"};
         if (!recovery && i == 1) {
             caption.setTextColor(0xffff7969);
