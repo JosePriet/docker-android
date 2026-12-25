@@ -1,0 +1,10 @@
+#Space Corsair build
+#Fri Dec 25 04:49:28 UTC 2026
+apk_sha256=f36d9a05acc18c40e2fc146f46b70dcf88588c978d1bc2a3a8e000b8f7f7fec2
+dex_sha256=41ab2806656d4f11bb7ee5502a12c6d446a352e49c39adeab00f2a1ea96205d0
+signer_sha256=19f4639fe35f87c1f6a717a585330f796b9caeba51b066a923d958fcee6eb620
+size=74476064
+source_sha=713677ae9a571a1a0265273addce6c1551a4c215
+verified=true
+version=v50
+version_code=1057

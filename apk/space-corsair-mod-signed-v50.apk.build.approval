@@ -1,0 +1,8 @@
+apk_sha256=f36d9a05acc18c40e2fc146f46b70dcf88588c978d1bc2a3a8e000b8f7f7fec2
+source_sha=713677ae9a571a1a0265273addce6c1551a4c215
+version=v50
+version_code=1057
+emulator=PASS REL10 run https://github.com/JosePriet/docker-android/actions/runs/51733218768 (c15f6a00, active packs and credits verified)
+cross_review=PASS audits/v50-release-two-agent-check.md
+directive_audit=PASS audits/v50-release-directive-audit.md (Astra round 7 PASS)
+owner=PASS owner tapped "Release now" in project thread, 2026-12-25 06:31 UTC
