@@ -1,4 +1,4 @@
-"""Fail closed on nonzero test status or incomplete REL7/REL9 evidence."""
+"""Fail closed on nonzero test status or incomplete REL7/REL9/REL10 evidence."""
 import re
 import sys
 from pathlib import Path
@@ -15,7 +15,7 @@ def read(name):
     return path.read_text(errors="replace").replace("\r", "")
 
 
-BUILDS = {"48": "55", "49": "56"}
+BUILDS = {"48": "55", "49": "56", "50": "57"}
 
 
 def check_chain(line, release):
@@ -73,10 +73,32 @@ def rel9(progress):
     require("shot r49_flight2 ok" in progress, "missing final flight screenshot marker")
 
 
+def rel10(progress):
+    def line(label):
+        hits = [s for s in progress.splitlines() if "EVIDENCE " + label in s]
+        require(hits, "missing REL10 evidence: " + label)
+        return hits[-1]
+
+    require("versionName=mod v49 (base 1.5.1)" in line("start version:"), "wrong initial APK")
+    check_chain(line("v49 chain:"), "49")
+    installed = line("reinstall:").partition("now ")[2]
+    require("versionName=mod v50 (base 1.5.1)" in installed and
+            re.search(r"versionCode=1057\b", installed), "v50 install not confirmed")
+    require("Launch covers and loading screens" in line("v50 pack page:"), "covers pack not offered")
+    require("START" in line("title after packs:"), "title page not reached after the packs")
+    require(line("prompt after packs").strip().endswith(": 0"), "pack prompt still present")
+    require("<hierarchy" in read("ui_r50_after.xml"), "invalid final UI dump")
+    check_chain(line("chain live:"), "50")
+    require("NOTICE BOARD" in line("notices:"), "notice board not reached")
+    require(line("in flight").strip().endswith(": 0"), "launch pages still open")
+    require("<hierarchy" in read("ui_r50_flight.xml"), "invalid flight UI dump")
+    require("shot r50_flight2 ok" in progress, "missing final flight screenshot marker")
+
+
 def main(stage):
     status = read("test.exit").strip()
     require(status == "0", "emulator test exit " + status)
-    require(stage in ("REL7", "REL9"), "missing scenario validator for " + stage)
+    require(stage in ("REL7", "REL9", "REL10"), "missing scenario validator for " + stage)
     progress = read("progress.txt")
     require("done; errors:" in progress, "scenario did not finish")
     require(not re.search(r"EMULATOR GONE|\bFAIL(?:ED)?\b", progress), "emulator or test failure")
@@ -85,7 +107,7 @@ def main(stage):
     require(not re.search(r"FATAL EXCEPTION|Fatal signal|ANR in fr\.testudo\.spacecorsair|"
                           r"java\.lang\.(?:VerifyError|OutOfMemoryError|NoSuchMethodError|NoSuchFieldError)", log),
             "runtime failure in logcat")
-    (rel7 if stage == "REL7" else rel9)(progress)
+    {"REL7": rel7, "REL9": rel9, "REL10": rel10}[stage](progress)
     print("EMULATOR " + stage + " OK")
 
 

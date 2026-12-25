@@ -17,23 +17,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { game: sc46rel, gpu: swiftshader_indirect, build: "7425822", tag: sc-v47-update2, stage: REL7 }
+          - { game: sc49rel, gpu: swiftshader_indirect, build: "7425822", tag: sc-v50-update, stage: REL10 }
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fetch REL7 runner and expected pack manifests
+      - name: Fetch REL10 runner and expected pack manifests
         uses: actions/checkout@v4
         with:
-          ref: 59c8b3f113bd9669f67089897f4254312dfd73b7
+          ref: ${{ github.sha }}
           path: scenario
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tests/run.sh
             /tests/tap.py
-            /tests/rel46/manifest.txt
-            /tests/rel47/manifest.txt
+            /tests/rel49/manifest.txt
+            /tests/rel50/manifest.txt
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
