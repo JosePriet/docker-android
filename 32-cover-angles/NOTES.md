@@ -329,3 +329,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **crimson_throne** · v3 lifts the chevron core and staggers the black blades over blood-red claws.  
   Six twin guns aim toward the claws, with four red drives aft. The belly carries a plain black keel and deep pipe channels.
+
+- **secret_reaver** · v3 separates the serrated pincers and raises three twin guns on each side of the scale ridge.  
+  Six drives in two banks of three. The ventral ribs expose pipework, with some red scale overlap at the forward keel.
