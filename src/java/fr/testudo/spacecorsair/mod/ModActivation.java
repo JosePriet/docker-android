@@ -88,8 +88,11 @@ final class ModActivation {
     }
 
     static final long SAVE_ROOM = 4L << 20;
-    /** Written by this save (an open that failed leaves the old file) and complete. */
-    static boolean written(java.io.File f, long since) { return f.lastModified() >= since && whole(f); }
+    private static final long OLD = 1000000000000L;   // 2001: no save of this game carries it
+    /** Dates the current file back, so a save that never opened it cannot pass for a new one. */
+    static boolean age(java.io.File f) { return !f.exists() || f.setLastModified(OLD) && f.lastModified() == OLD; }
+    /** Written since age() and complete. */
+    static boolean written(java.io.File f) { return f.lastModified() != OLD && whole(f); }
 
     /** A stock save file that parses to its end (a cut-off write does not). */
     static boolean whole(java.io.File f) {
@@ -119,11 +122,14 @@ final class ModActivation {
                 // Stock storage truncates each file first and swallows write errors: never start without room, and never
                 // restart unless the files that hold credits, cargo and pilot read back whole.
                 if (app.getFilesDir().getUsableSpace() < SAVE_ROOM) return null;
-                long since = System.currentTimeMillis() - 2000;   // some file systems store whole seconds
-                ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);
+                java.io.File cargo = new java.io.File(app.getFilesDir(), "inventory");
+                java.io.File pilot = new java.io.File(app.getFilesDir(), "playerinfo");
+                // An unchanged inventory that reads back whole is left alone, as the stock save does.
+                boolean changed = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.isDirty() || !whole(cargo);
+                if (changed) ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);
+                if (changed && !age(cargo) || !age(pilot)) return null;
                 ObjectRegistry.INSTANCE.storageManager.save();
-                if (!written(new java.io.File(app.getFilesDir(), "inventory"), since)
-                        || !written(new java.io.File(app.getFilesDir(), "playerinfo"), since)) {
+                if (changed && !written(cargo) || !written(pilot)) {
                     ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);   // the next save writes it again
                     return null;
                 }

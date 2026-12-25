@@ -448,6 +448,7 @@ public final class ModPrologue {
         try {
             Context c = ObjectRegistry.INSTANCE.mainActivity.getApplicationContext();
             ModTestMode.store(c, backupDir(c));
+            ModTestMode.write(new java.io.File(backupDir(c), READY), "1");
             ModDev.ev("prologue", "pristine save copied aside");
         } catch (Throwable t) {
             ModDev.ev("prologue", "backup failed " + t);
@@ -464,7 +465,8 @@ public final class ModPrologue {
             if (!new java.io.File(d, "complete").exists()) { ModDev.ev("prologue", "no backup to restore"); return; }
             // load() clears the live save before copying: if it stops half way the next start copies the backup again.
             java.io.File open = new java.io.File(d, RESTORING);
-            try { ModTestMode.write(open, "1"); } catch (Exception full) { ModDev.ev("prologue", "no restore marker " + full); }
+            // The marker was written with the backup; renaming it needs no free space.
+            if (!open.exists() && !new java.io.File(d, READY).renameTo(open)) ModTestMode.write(open, "1");
             ModTestMode.load(c, d);
             open.delete();
             if (ending) ModEntry.markRecovery(c, replaying ? 3 : lastStand ? 2 : 1);
@@ -474,7 +476,7 @@ public final class ModPrologue {
         }
     }
 
-    private static final String RESTORING = "restoring";
+    private static final String READY = "ready", RESTORING = "restoring";
     /** The backup could not be put back: this session must not save over it, the next start tries again. */
     static boolean restoreFailed;
 

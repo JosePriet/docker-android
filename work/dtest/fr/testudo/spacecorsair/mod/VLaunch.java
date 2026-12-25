@@ -235,8 +235,16 @@ public final class VLaunch {
             out.write(bodies[i].getBytes("UTF-8")); out.close();
             check(ModActivation.whole(save) == (i == 0), "save read-back " + i);
         }
+        java.io.FileOutputStream full = new java.io.FileOutputStream(save);
+        full.write(json.getBytes("UTF-8")); full.close();
+        check(ModActivation.written(save), "new save accepted");
+        check(ModActivation.age(save) && !ModActivation.written(save), "save that never opened the file refused");
+        full = new java.io.FileOutputStream(save);
+        full.write(json.getBytes("UTF-8")); full.close();
+        check(ModActivation.written(save), "rewritten save accepted");
         save.delete();
         check(!ModActivation.whole(save), "missing save");
+        check(ModActivation.age(save), "first save has no old file");
         System.out.println("VLAUNCH VALUES-OK");
     }
 }

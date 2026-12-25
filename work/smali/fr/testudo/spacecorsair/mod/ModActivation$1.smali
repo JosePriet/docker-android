@@ -41,7 +41,7 @@
     .end annotation
 
     .prologue
-    .line 116
+    .line 119
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -60,7 +60,7 @@
     .end annotation
 
     .prologue
-    .line 116
+    .line 119
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModActivation$1;->call()Ljava/lang/String;
 
     move-result-object v0
@@ -72,13 +72,13 @@
     .registers 11
 
     .prologue
-    const/4 v8, 0x1
+    const/4 v3, 0x1
 
     const/4 v2, 0x0
 
     const/4 v0, 0x0
 
-    .line 118
+    .line 121
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModPrologue;->active:Z
 
     if-nez v1, :cond_b
@@ -87,12 +87,12 @@
 
     if-eqz v1, :cond_c
 
-    .line 133
+    .line 139
     :cond_b
     :goto_b
     return-object v0
 
-    .line 121
+    .line 124
     :cond_c
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
 
@@ -110,95 +110,138 @@
 
     if-ltz v1, :cond_b
 
-    .line 122
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v4
-
-    const-wide/16 v6, 0x7d0
-
-    sub-long/2addr v4, v6
-
-    .line 123
-    sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
-
-    iget-object v1, v1, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
-
-    invoke-virtual {v1, v8}, Lfr/testudo/spacecorsair/business/player/Inventory;->setDirty(Z)V
-
-    .line 124
-    sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->storageManager:Lfr/testudo/spacecorsair/storage/StorageManager;
-
-    invoke-virtual {v1}, Lfr/testudo/spacecorsair/storage/StorageManager;->save()V
-
     .line 125
-    new-instance v1, Ljava/io/File;
+    new-instance v4, Ljava/io/File;
 
-    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
 
-    invoke-virtual {v3}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+    invoke-virtual {v1}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
-    move-result-object v3
+    move-result-object v1
 
-    const-string v6, "inventory"
+    const-string v5, "inventory"
 
-    invoke-direct {v1, v3, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    invoke-static {v1, v4, v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;J)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_5a
-
-    new-instance v1, Ljava/io/File;
-
-    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
+    invoke-direct {v4, v1, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     .line 126
-    invoke-virtual {v3}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+    new-instance v5, Ljava/io/File;
 
-    move-result-object v3
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
+
+    invoke-virtual {v1}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
+
+    move-result-object v1
 
     const-string v6, "playerinfo"
 
-    invoke-direct {v1, v3, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+    invoke-direct {v5, v1, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    invoke-static {v1, v4, v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;J)Z
-
-    move-result v1
-
-    if-nez v1, :cond_64
-
-    .line 127
-    :cond_5a
+    .line 128
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
 
-    invoke-virtual {v1, v8}, Lfr/testudo/spacecorsair/business/player/Inventory;->setDirty(Z)V
+    invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/player/Inventory;->isDirty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_49
+
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->whole(Ljava/io/File;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_82
+
+    :cond_49
+    move v1, v3
+
+    .line 129
+    :goto_4a
+    if-eqz v1, :cond_55
+
+    sget-object v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v6, v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
+
+    iget-object v6, v6, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
+
+    invoke-virtual {v6, v3}, Lfr/testudo/spacecorsair/business/player/Inventory;->setDirty(Z)V
+
+    .line 130
+    :cond_55
+    if-eqz v1, :cond_5d
+
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_b
+
+    :cond_5d
+    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_b
+
+    .line 131
+    sget-object v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v6, v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->storageManager:Lfr/testudo/spacecorsair/storage/StorageManager;
+
+    invoke-virtual {v6}, Lfr/testudo/spacecorsair/storage/StorageManager;->save()V
+
+    .line 132
+    if-eqz v1, :cond_72
+
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_78
+
+    :cond_72
+    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_84
+
+    .line 133
+    :cond_78
+    sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
+
+    iget-object v1, v1, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
+
+    invoke-virtual {v1, v3}, Lfr/testudo/spacecorsair/business/player/Inventory;->setDirty(Z)V
 
     goto :goto_b
 
-    .line 130
-    :cond_64
+    :cond_82
+    move v1, v2
+
+    .line 128
+    goto :goto_4a
+
+    .line 136
+    :cond_84
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTestMode;->PREFS:[Ljava/lang/String;
 
     array-length v4, v3
 
     move v1, v2
 
-    :goto_68
-    if-ge v1, v4, :cond_89
+    :goto_88
+    if-ge v1, v4, :cond_a9
 
     aget-object v5, v3, v1
 
-    .line 131
+    .line 137
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
 
     invoke-virtual {v6, v5, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
@@ -211,7 +254,7 @@
 
     const-string v6, "v96_flush"
 
-    .line 132
+    .line 138
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
@@ -226,14 +269,14 @@
 
     if-eqz v5, :cond_b
 
-    .line 130
+    .line 136
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_68
+    goto :goto_88
 
-    .line 133
-    :cond_89
+    .line 139
+    :cond_a9
     const-string v0, "saved"
 
-    goto :goto_b
+    goto/16 :goto_b
 .end method
