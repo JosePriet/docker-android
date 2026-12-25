@@ -182,6 +182,7 @@ public final class ModPrologue {
 
     /** True while the prologue owns the game: StorageManager saves are dropped (hooks46). */
     public static boolean blockSave() {
+        if (restoreFailed) return true;
         if (!active) return false;
         ModDev.ev("prologue", "save blocked");
         return true;
@@ -448,6 +449,7 @@ public final class ModPrologue {
         try {
             Context c = ObjectRegistry.INSTANCE.mainActivity.getApplicationContext();
             ModTestMode.store(c, backupDir(c));
+            ModTestMode.write(new java.io.File(backupDir(c), READY), "1");
             ModDev.ev("prologue", "pristine save copied aside");
         } catch (Throwable t) {
             ModDev.ev("prologue", "backup failed " + t);
@@ -462,12 +464,33 @@ public final class ModPrologue {
             Context c = ObjectRegistry.INSTANCE.mainActivity.getApplicationContext();
             java.io.File d = backupDir(c);
             if (!new java.io.File(d, "complete").exists()) { ModDev.ev("prologue", "no backup to restore"); return; }
+            // load() clears the live save before copying: if it stops half way the next start copies the backup again.
+            java.io.File open = new java.io.File(d, RESTORING);
+            // The marker was written with the backup; renaming it needs no free space.
+            if (!open.exists() && !new java.io.File(d, READY).renameTo(open)) ModTestMode.write(open, "1");
             ModTestMode.load(c, d);
+            open.delete();
             if (ending) ModEntry.markRecovery(c, replaying ? 3 : lastStand ? 2 : 1);
             ModDev.ev("prologue", "pristine save restored");
         } catch (Throwable t) {
             ModDev.ev("prologue", "restore failed " + t);
         }
+    }
+
+    private static final String READY = "ready", RESTORING = "restoring";
+    /** The backup could not be put back: this session must not save over it, the next start tries again. */
+    static boolean restoreFailed;
+
+    /** Before the save is read: completes a restore that a full disk or a kill interrupted. */
+    static void finishRestore(Context c) {
+        try {
+            java.io.File d = backupDir(c), open = new java.io.File(d, RESTORING);
+            if (!open.exists() || !new java.io.File(d, "complete").exists()) return;
+            ModTestMode.load(c, d);
+            open.delete();
+            ModDev.ev("prologue", "interrupted restore completed");
+            restoreFailed = false;
+        } catch (Throwable t) { restoreFailed = true; ModDev.ev("prologue", "restore retry failed " + t); }
     }
 
     /** Puts the pristine save back, then relaunches the process: the game comes back in the tutorial. */

@@ -64,7 +64,7 @@
 
     if-nez v0, :cond_f
 
-    .line 201
+    .line 199
     :goto_e
     return-void
 
@@ -125,54 +125,37 @@
 
     move-result-object v0
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->content:Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;
+    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->game:Z
 
-    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
+    if-eqz v0, :cond_54
 
-    if-eqz v0, :cond_63
-
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$5;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->safeMode(Landroid/content/Context;)Z
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->offered:Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$400()Z
 
     move-result v0
 
-    if-nez v0, :cond_63
+    if-nez v0, :cond_54
 
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->notice:Ljava/lang/String;
+    const/4 v0, 0x1
 
-    if-nez v0, :cond_63
+    # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->offered:Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$402(Z)Z
 
-    .line 197
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$5;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    const/4 v1, 0x1
-
-    # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->required:Z
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$202(Lfr/testudo/spacecorsair/mod/ModLaunch;Z)Z
-
-    .line 198
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$5;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->choice(Z)V
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->offer()V
 
     goto :goto_e
 
-    .line 199
-    :cond_63
+    .line 197
+    :cond_54
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$5;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->preload()V
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->proceed()V
 
     goto :goto_e
 .end method

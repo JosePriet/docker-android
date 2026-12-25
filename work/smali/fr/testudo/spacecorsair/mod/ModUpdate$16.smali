@@ -18,14 +18,16 @@
 
 
 # instance fields
+.field final synthetic val$a:Landroid/app/Activity;
+
 .field final synthetic val$c:Landroid/content/Context;
 
-.field final synthetic val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
+.field final synthetic val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;)V
-    .registers 3
+.method constructor <init>(Landroid/app/Activity;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -33,10 +35,12 @@
     .end annotation
 
     .prologue
-    .line 823
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$c:Landroid/content/Context;
+    .line 827
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$a:Landroid/app/Activity;
 
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$c:Landroid/content/Context;
+
+    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,15 +53,15 @@
     .registers 4
 
     .prologue
-    .line 824
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$c:Landroid/content/Context;
+    .line 828
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$a:Landroid/app/Activity;
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$16;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$16$1;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkUrl:Ljava/lang/String;
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$16$1;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$16;)V
 
-    # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->openLink(Landroid/content/Context;Ljava/lang/String;)V
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1300(Landroid/content/Context;Ljava/lang/String;)V
+    # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->work(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$500(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
 
     return-void
 .end method

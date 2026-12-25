@@ -1,4 +1,4 @@
-.class Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;
+.class Lfr/testudo/spacecorsair/mod/ModUpdate$21$1;
 .super Ljava/lang/Object;
 .source "ModUpdate.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModUpdate$14;->onClick(Landroid/view/View;)V
+    value = Lfr/testudo/spacecorsair/mod/ModUpdate$21;->onClick(Landroid/view/View;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,16 +18,16 @@
 
 
 # instance fields
-.field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
+.field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$21;
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModUpdate$14;)V
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModUpdate$21;)V
     .registers 2
 
     .prologue
-    .line 816
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
+    .line 851
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$21;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,14 +45,14 @@
     .end annotation
 
     .prologue
-    .line 816
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
+    .line 851
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$21;
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$14;->val$c:Landroid/content/Context;
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$21;->val$c:Landroid/content/Context;
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$14$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$14;
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$21;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$14;->val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModUpdate$21;->val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
     const/4 v2, 0x0
 

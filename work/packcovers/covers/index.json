@@ -1,0 +1,306 @@
+{
+  "covers": [
+    {
+      "id": "cover_bloodforge",
+      "file": "covers/cover_bloodforge.webp",
+      "kind": "3d",
+      "faction": "reaver",
+      "ship": "cap_reaver",
+      "lore": {
+        "en": "The Bloodforge has burned hundreds of ships. Its furnace still hungers for glory and blood.",
+        "es": "La Bloodforge ha quemado cientos de naves. Su horno sigue sediento de gloria y sangre."
+      },
+      "unlock": "boot"
+    },
+    {
+      "id": "cover_leviathan",
+      "file": "covers/cover_leviathan.webp",
+      "kind": "3d",
+      "faction": "spartan",
+      "ship": "leviathan",
+      "lore": {
+        "en": "The last convoy clears the ring. Now the Lance can fire.",
+        "es": "El último convoy sale del anillo. Ahora la Lanza puede disparar."
+      },
+      "unlock": "owned_s5"
+    },
+    {
+      "id": "model_leviathan",
+      "file": "modart/leviathan_stage5.webp",
+      "kind": "2d",
+      "faction": "spartan",
+      "ship": "leviathan",
+      "lore": {
+        "en": "The last convoy clears the ring. Now the Lance can fire.",
+        "es": "El último convoy sale del anillo. Ahora la Lanza puede disparar."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/leviathan_angle1.webp",
+        "covers/leviathan_angle2.webp",
+        "covers/leviathan_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_throne",
+      "file": "covers/cover_throne.webp",
+      "kind": "3d",
+      "faction": "reaver",
+      "ship": "crimson_throne",
+      "lore": {
+        "en": "Each distress call brings another ship to feed the Throne.",
+        "es": "Cada llamada de auxilio trae otra nave para alimentar al Trono."
+      },
+      "unlock": "owned_s5"
+    },
+    {
+      "id": "model_crimson_throne",
+      "file": "modart/crimson_throne_stage5.webp",
+      "kind": "2d",
+      "faction": "reaver",
+      "ship": "crimson_throne",
+      "lore": {
+        "en": "Each distress call brings another ship to feed the Throne.",
+        "es": "Cada llamada de auxilio trae otra nave para alimentar al Trono."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/crimson_throne_angle1.webp",
+        "covers/crimson_throne_angle2.webp",
+        "covers/crimson_throne_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_monolith",
+      "file": "covers/cover_monolith.webp",
+      "kind": "3d",
+      "faction": "spartan",
+      "ship": "monolith",
+      "lore": {
+        "en": "After the broadside, even the swarm falls silent.",
+        "es": "Tras la andanada, hasta el enjambre guarda silencio."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_monolith",
+      "file": "modart/monolith_stage5.webp",
+      "kind": "2d",
+      "faction": "spartan",
+      "ship": "monolith",
+      "lore": {
+        "en": "After the broadside, even the swarm falls silent.",
+        "es": "Tras la andanada, hasta el enjambre guarda silencio."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/monolith_angle1.webp",
+        "covers/monolith_angle2.webp",
+        "covers/monolith_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_moth",
+      "file": "covers/cover_moth.webp",
+      "kind": "3d",
+      "faction": "varn",
+      "ship": "moth",
+      "lore": {
+        "en": "Its drones drift cold among the wrecks until a salvage crew draws near.",
+        "es": "Sus drones flotan apagados entre los restos hasta que se acerca un equipo de rescate."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_moth",
+      "file": "modart/moth_stage5.webp",
+      "kind": "2d",
+      "faction": "varn",
+      "ship": "moth",
+      "lore": {
+        "en": "Its drones drift cold among the wrecks until a salvage crew draws near.",
+        "es": "Sus drones flotan apagados entre los restos hasta que se acerca un equipo de rescate."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/moth_angle1.webp",
+        "covers/moth_angle2.webp",
+        "covers/moth_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_imperator",
+      "file": "covers/cover_imperator.webp",
+      "kind": "3d",
+      "faction": "ironclad",
+      "ship": "imperator",
+      "lore": {
+        "en": "Deep in the belt, the harvesters pick up a second heartbeat.",
+        "es": "En lo profundo del cinturón, las cosechadoras detectan un segundo latido."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_imperator",
+      "file": "modart/imperator_stage5.webp",
+      "kind": "2d",
+      "faction": "ironclad",
+      "ship": "imperator",
+      "lore": {
+        "en": "Deep in the belt, the harvesters pick up a second heartbeat.",
+        "es": "En lo profundo del cinturón, las cosechadoras detectan un segundo latido."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/imperator_angle1.webp",
+        "covers/imperator_angle2.webp",
+        "covers/imperator_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_bastille",
+      "file": "covers/cover_bastille.webp",
+      "kind": "3d",
+      "faction": "varn",
+      "ship": "bastille",
+      "lore": {
+        "en": "The gate has gone dark. The fortress still stands watch.",
+        "es": "El portal se apagó. La fortaleza sigue de guardia."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_bastille",
+      "file": "modart/bastille_stage5.webp",
+      "kind": "2d",
+      "faction": "varn",
+      "ship": "bastille",
+      "lore": {
+        "en": "The gate has gone dark. The fortress still stands watch.",
+        "es": "El portal se apagó. La fortaleza sigue de guardia."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/bastille_angle1.webp",
+        "covers/bastille_angle2.webp",
+        "covers/bastille_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_tempest",
+      "file": "covers/cover_tempest.webp",
+      "kind": "3d",
+      "faction": "ironclad",
+      "ship": "tempest",
+      "lore": {
+        "en": "By the time you see the flash, the salvo is already on your hull.",
+        "es": "Cuando ves el destello, la descarga ya golpeó tu casco."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_tempest",
+      "file": "modart/tempest_stage5.webp",
+      "kind": "2d",
+      "faction": "ironclad",
+      "ship": "tempest",
+      "lore": {
+        "en": "By the time you see the flash, the salvo is already on your hull.",
+        "es": "Cuando ves el destello, la descarga ya golpeó tu casco."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/tempest_angle1.webp",
+        "covers/tempest_angle2.webp",
+        "covers/tempest_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_pillager",
+      "file": "covers/cover_pillager.webp",
+      "kind": "3d",
+      "faction": "reaver",
+      "ship": "secret_reaver",
+      "lore": {
+        "en": "Three knocks on the airlock. The boarding party is inside.",
+        "es": "Tres golpes en la esclusa. Los asaltantes ya entraron."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_secret_reaver",
+      "file": "modart/secret_reaver_stage5.webp",
+      "kind": "2d",
+      "faction": "reaver",
+      "ship": "secret_reaver",
+      "lore": {
+        "en": "Three knocks on the airlock. The boarding party is inside.",
+        "es": "Tres golpes en la esclusa. Los asaltantes ya entraron."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/secret_reaver_angle1.webp",
+        "covers/secret_reaver_angle2.webp",
+        "covers/secret_reaver_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_wraith",
+      "file": "covers/cover_wraith.webp",
+      "kind": "3d",
+      "faction": "varn",
+      "ship": "wraith",
+      "lore": {
+        "en": "The convoy lost its escort in the mist. Something else took its place.",
+        "es": "El convoy perdió a su escolta en la niebla. Algo más ocupó su lugar."
+      },
+      "unlock": "owned"
+    },
+    {
+      "id": "model_wraith",
+      "file": "modart/wraith_stage5.webp",
+      "kind": "2d",
+      "faction": "varn",
+      "ship": "wraith",
+      "lore": {
+        "en": "The convoy lost its escort in the mist. Something else took its place.",
+        "es": "El convoy perdió a su escolta en la niebla. Algo más ocupó su lugar."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/wraith_angle1.webp",
+        "covers/wraith_angle2.webp",
+        "covers/wraith_angle3.webp"
+      ]
+    },
+    {
+      "id": "model_mantis",
+      "file": "modart/mantis_stage5.webp",
+      "kind": "2d",
+      "faction": "spartan",
+      "ship": "mantis",
+      "lore": {
+        "en": "Two blue scars across the dark mark the last course of a missing patrol.",
+        "es": "Dos cicatrices azules en la oscuridad marcan el último rumbo de una patrulla perdida."
+      },
+      "unlock": "owned",
+      "angles": [
+        "covers/mantis_angle1.webp",
+        "covers/mantis_angle2.webp",
+        "covers/mantis_angle3.webp"
+      ]
+    },
+    {
+      "id": "cover_mantis",
+      "file": "covers/cover_mantis.webp",
+      "kind": "3d",
+      "faction": "spartan",
+      "ship": "mantis",
+      "lore": {
+        "en": "Two blue scars across the dark mark the last course of a missing patrol.",
+        "es": "Dos cicatrices azules en la oscuridad marcan el último rumbo de una patrulla perdida."
+      },
+      "unlock": "owned"
+    }
+  ]
+}
