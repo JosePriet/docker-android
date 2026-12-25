@@ -25,8 +25,8 @@ import java.util.WeakHashMap;
  *   SLIDE   a part slides out (Reaver flagship centre nose spike). STATIC redraws a hull piece over a spinning part.
  * All 23 hulls of the review (owner picks 2026-12-15, PARTS-PLAN.md), on the art the page showed: form I hulls and
  * flagships, Crimson Throne base / s1 / s4-s5, the three new roster titans, Citadel form I and s2 (placed by hand: the page
- * art differs from the shipped art). Police copies (pol_*) share the geometry. Other refit stages: none (their art
- * differs). Kre'tari flagship tentacles keep their existing 8-frame appendage loop. Owner notes that add gameplay (extra
+ * art differs from the shipped art). Police copies (pol_*) share the geometry. Other refit stages: turret recoil only, at
+ * the pads of that stage (v50 stageRecoil); their other parts sit elsewhere on each stage's art. Kre'tari flagship tentacles keep their existing 8-frame appendage loop. Owner notes that add gameplay (extra
  * drones, Warden titan overcharge, missiles out of hatches, missile-rod reload) and the Varn tractor arm are not built.
  * Low quality: none. Large-only layer: skipped while ModVfx.largeOk() is false.
  */
@@ -413,10 +413,68 @@ public final class ModParts {
         if (p == null) {
             String k = art.startsWith(ModPoliceData.PREFIX) ? art.substring(ModPoliceData.PREFIX.length()) : art;
             p = T.get(k);
+            if (p == null) p = stageRecoil(k);
             if (p == null) p = NONE;
             RES.put(art, p);
         }
         return p.length == 0 ? null : p;
+    }
+
+    /** v50 (FX plan item 4 leftover): refit-stage art the review did not place by hand ("<base>_stage<N>") gets turret recoil
+     *  at the turret pads that stage really uses (ModV38 stage pads, else the hull's default mounts), sized like the base
+     *  hull's recoil rows. Hatches, nozzles and plates stay base-only: their positions differ on each stage's art. */
+    static float[] stageRecoil(String art) {
+        int i = art == null ? -1 : art.lastIndexOf("_stage");
+        if (i <= 0 || art.length() != i + 7) return null;
+        int stage = art.charAt(i + 6) - '0';
+        if (stage < 1 || stage > 5) return null;
+        String base = art.substring(0, i);
+        float[] b = T.get(base);
+        if (b == null) return null;
+        float hw = -1, hh = -1;
+        for (int o = 0; o + ROW <= b.length; o += ROW) if ((int) b[o] == RECOIL) { hw = b[o + 4]; hh = b[o + 5]; break; }
+        if (hw <= 0) return null;
+        float[] uv = mountsUv(base, stage);
+        if (uv == null || uv.length == 0) return null;
+        float[] out = new float[uv.length / 2 * ROW];
+        for (int m = 0; m < uv.length / 2; m++) {
+            float u = uv[2 * m], v = uv[2 * m + 1];
+            if (u - hw < 0 || u + hw > 1 || v - hh < 0 || v + hh > 1) return null;   // a pad outside the canvas: wrong table
+            int o = m * ROW;
+            out[o] = RECOIL; out[o + 1] = T_FIRE; out[o + 2] = u; out[o + 3] = v;
+            out[o + 4] = hw; out[o + 5] = hh; out[o + 6] = u; out[o + 7] = v;
+        }
+        return out;
+    }
+
+    /** Turret pad centres (u, v on the 1024 canvas) of a hull art at a stage, or null. */
+    static float[] mountsUv(String base, int stage) {
+        try {
+            for (ModShips.Hull h : ModShips.HULLS) {
+                if (h == null || !base.equals(h.art)) continue;
+                Vector2[] pads = ModV38.pads(h, stage);
+                float size = h.size;
+                int count;
+                if (pads != null) count = pads.length;
+                else {
+                    if (h.spec == null || h.spec.canonPos == null) return null;
+                    pads = h.spec.canonPos;
+                    count = Math.min(h.spec.canonCount, pads.length);
+                    size = h.spec.drawableSize;
+                }
+                if (size <= 0 || count <= 0) return null;
+                float[] uv = new float[count * 2];
+                for (int k = 0; k < count; k++) {
+                    if (pads[k] == null) return null;
+                    uv[2 * k] = 0.5f + pads[k].x / size;
+                    uv[2 * k + 1] = 0.5f + pads[k].y / size;
+                }
+                return uv;
+            }
+        } catch (Throwable t) {
+            // no hull table yet: no parts
+        }
+        return null;
     }
 
     private static float[] glowOf(String art) {
