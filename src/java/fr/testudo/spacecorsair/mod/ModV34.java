@@ -126,7 +126,12 @@ public class ModV34 {
                 try { PlayerShip.instance().level = pi.level; } catch (Throwable t) { /* ship not built yet: init() at spawn */ }
                 try { fr.testudo.spacecorsair.game.achievements.AchievementEventListener.onLevelUp(pi.level); } catch (Throwable t) { /* achievements catch up on the next level */ }
                 // The flag above is already on disk: a pack restart at launch never reaches the normal save.
-                fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE.storageManager.getPlayerInfoStorage().save();
+                // Inventory first: refundIndustrials may just have moved hulls out of the pilot and credits into it.
+                fr.testudo.spacecorsair.storage.StorageManager sm = fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE.storageManager;
+                if (!ModPrologue.blockSave()) {
+                    sm.getInventoryStorage().save();
+                    sm.getPlayerInfoStorage().save();
+                }
                 ModQol.post(ModLang.fmt("New leveling curve: your XP now puts you at level {0} (was {1}).", pi.level, old));
             }
         } catch (Throwable t) {

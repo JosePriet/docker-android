@@ -182,6 +182,7 @@ public final class ModPrologue {
 
     /** True while the prologue owns the game: StorageManager saves are dropped (hooks46). */
     public static boolean blockSave() {
+        if (restoreFailed) return true;
         if (!active) return false;
         ModDev.ev("prologue", "save blocked");
         return true;
@@ -463,7 +464,7 @@ public final class ModPrologue {
             if (!new java.io.File(d, "complete").exists()) { ModDev.ev("prologue", "no backup to restore"); return; }
             // load() clears the live save before copying: if it stops half way the next start copies the backup again.
             java.io.File open = new java.io.File(d, RESTORING);
-            ModTestMode.write(open, "1");
+            try { ModTestMode.write(open, "1"); } catch (Exception full) { ModDev.ev("prologue", "no restore marker " + full); }
             ModTestMode.load(c, d);
             open.delete();
             if (ending) ModEntry.markRecovery(c, replaying ? 3 : lastStand ? 2 : 1);
@@ -474,6 +475,8 @@ public final class ModPrologue {
     }
 
     private static final String RESTORING = "restoring";
+    /** The backup could not be put back: this session must not save over it, the next start tries again. */
+    static boolean restoreFailed;
 
     /** Before the save is read: completes a restore that a full disk or a kill interrupted. */
     static void finishRestore(Context c) {
@@ -483,7 +486,8 @@ public final class ModPrologue {
             ModTestMode.load(c, d);
             open.delete();
             ModDev.ev("prologue", "interrupted restore completed");
-        } catch (Throwable t) { ModDev.ev("prologue", "restore retry failed " + t); }
+            restoreFailed = false;
+        } catch (Throwable t) { restoreFailed = true; ModDev.ev("prologue", "restore retry failed " + t); }
     }
 
     /** Puts the pristine save back, then relaunches the process: the game comes back in the tutorial. */

@@ -88,6 +88,9 @@ final class ModActivation {
     }
 
     static final long SAVE_ROOM = 4L << 20;
+    /** Written by this save (an open that failed leaves the old file) and complete. */
+    static boolean written(java.io.File f, long since) { return f.lastModified() >= since && whole(f); }
+
     /** A stock save file that parses to its end (a cut-off write does not). */
     static boolean whole(java.io.File f) {
         try {
@@ -116,8 +119,11 @@ final class ModActivation {
                 // Stock storage truncates each file first and swallows write errors: never start without room, and never
                 // restart unless the files that hold credits, cargo and pilot read back whole.
                 if (app.getFilesDir().getUsableSpace() < SAVE_ROOM) return null;
+                long since = System.currentTimeMillis() - 2000;   // some file systems store whole seconds
+                ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);
                 ObjectRegistry.INSTANCE.storageManager.save();
-                if (!whole(new java.io.File(app.getFilesDir(), "inventory")) || !whole(new java.io.File(app.getFilesDir(), "playerinfo"))) {
+                if (!written(new java.io.File(app.getFilesDir(), "inventory"), since)
+                        || !written(new java.io.File(app.getFilesDir(), "playerinfo"), since)) {
                     ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);   // the next save writes it again
                     return null;
                 }

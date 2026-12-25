@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 780
+    .line 779
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$13;->val$j:Lfr/testudo/spacecorsair/mod/ModUpdate$Job;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$13;->val$a:Landroid/app/Activity;
@@ -49,7 +49,7 @@
     .registers 5
 
     .prologue
-    .line 782
+    .line 781
     :try_start_0
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$13;->val$j:Lfr/testudo/spacecorsair/mod/ModUpdate$Job;
 
@@ -57,14 +57,14 @@
     :try_end_5
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_5} :catch_12
 
-    .line 783
+    .line 782
     :goto_5
     const/4 v0, 0x0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->busy:Z
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1102(Z)Z
 
-    .line 784
+    .line 783
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$13$1;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$13$1;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$13;)V
@@ -72,10 +72,10 @@
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->post(Ljava/lang/Runnable;)V
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$300(Ljava/lang/Runnable;)V
 
-    .line 789
+    .line 788
     return-void
 
-    .line 782
+    .line 781
     :catch_12
     move-exception v0
 

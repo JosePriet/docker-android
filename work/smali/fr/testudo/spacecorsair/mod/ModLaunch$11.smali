@@ -41,7 +41,7 @@
     .end annotation
 
     .prologue
-    .line 467
+    .line 483
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->val$app:Landroid/content/Context;
@@ -73,33 +73,33 @@
 
     const/4 v8, 0x1
 
-    .line 469
+    .line 485
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->val$app:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModCovers;->load(Landroid/content/Context;)Lfr/testudo/spacecorsair/mod/ModCovers;
 
     move-result-object v3
 
-    .line 470
+    .line 486
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->val$app:Landroid/content/Context;
 
     invoke-virtual {v3, v0}, Lfr/testudo/spacecorsair/mod/ModCovers;->selected(Landroid/content/Context;)Lfr/testudo/spacecorsair/mod/ModCovers$Item;
 
     move-result-object v4
 
-    .line 471
+    .line 487
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->val$scene:Lfr/testudo/spacecorsair/mod/ModScene;
 
     invoke-virtual {v3, v0}, Lfr/testudo/spacecorsair/mod/ModCovers;->loading(Lfr/testudo/spacecorsair/mod/ModScene;)Lfr/testudo/spacecorsair/mod/ModCovers$Item;
 
     move-result-object v2
 
-    .line 472
+    .line 488
     if-nez v2, :cond_58
 
     move-object v0, v1
 
-    .line 473
+    .line 489
     :goto_19
     iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
@@ -111,12 +111,12 @@
 
     invoke-virtual {v5, v6}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 480
+    .line 496
     if-ne v4, v2, :cond_5f
 
     move-object v5, v0
 
-    .line 481
+    .line 497
     :goto_28
     if-eqz v5, :cond_6a
 
@@ -126,37 +126,37 @@
 
     move v6, v8
 
-    .line 482
+    .line 498
     :goto_2f
     if-nez v5, :cond_32
 
     move-object v4, v1
 
-    .line 483
+    .line 499
     :cond_32
     if-eqz v5, :cond_6c
 
     :goto_34
     move v2, v8
 
-    .line 484
+    .line 500
     :goto_35
     if-gt v2, v11, :cond_9d
 
-    .line 485
+    .line 501
     if-ne v2, v8, :cond_77
 
     if-eqz v5, :cond_77
 
     move v0, v8
 
-    .line 487
+    .line 503
     :goto_3c
     const/4 v1, 0x2
 
     if-ne v2, v1, :cond_79
 
-    .line 488
+    .line 504
     :try_start_3f
     const-string v1, "map_border"
 
@@ -172,7 +172,7 @@
     :goto_47
     move v7, v0
 
-    .line 498
+    .line 514
     :goto_48
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
@@ -186,12 +186,12 @@
 
     invoke-virtual {v10, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 484
+    .line 500
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_35
 
-    .line 472
+    .line 488
     :cond_58
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
@@ -201,7 +201,7 @@
 
     goto :goto_19
 
-    .line 480
+    .line 496
     :cond_5f
     if-nez v4, :cond_63
 
@@ -221,10 +221,10 @@
     :cond_6a
     move v6, v9
 
-    .line 481
+    .line 497
     goto :goto_2f
 
-    .line 483
+    .line 499
     :cond_6c
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->val$app:Landroid/content/Context;
 
@@ -241,16 +241,16 @@
     :cond_77
     move v0, v9
 
-    .line 485
+    .line 501
     goto :goto_3c
 
-    .line 489
+    .line 505
     :cond_79
     const/4 v1, 0x3
 
     if-ne v2, v1, :cond_8f
 
-    .line 490
+    .line 506
     :try_start_7c
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
@@ -260,7 +260,7 @@
 
     move-result-object v1
 
-    .line 491
+    .line 507
     if-eqz v1, :cond_47
 
     iget-object v7, v1, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->art:Ljava/lang/String;
@@ -273,11 +273,11 @@
 
     goto :goto_47
 
-    .line 492
+    .line 508
     :cond_8f
     if-ne v2, v11, :cond_47
 
-    .line 493
+    .line 509
     const-string v1, "cap_reaver"
 
     const-string v7, "hw_turret_cap_reaver"
@@ -290,7 +290,7 @@
 
     goto :goto_47
 
-    .line 495
+    .line 511
     :catch_9a
     move-exception v1
 
@@ -298,7 +298,7 @@
 
     goto :goto_48
 
-    .line 510
+    .line 526
     :cond_9d
     return-void
 .end method

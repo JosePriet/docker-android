@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 784
+    .line 783
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$13$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$13;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,20 +40,20 @@
     .registers 2
 
     .prologue
-    .line 785
+    .line 784
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshPanel()V
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$1200()V
 
-    .line 786
+    .line 785
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshLabel()V
 
-    .line 787
+    .line 786
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$13$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$13;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$13;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModActivation;->deliver(Landroid/app/Activity;)V
 
-    .line 788
+    .line 787
     return-void
 .end method

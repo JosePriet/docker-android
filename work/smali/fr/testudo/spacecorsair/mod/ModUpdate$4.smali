@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 578
+    .line 577
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$4;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$4;->val$shown:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
@@ -56,7 +56,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 580
+    .line 579
     :try_start_1
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$4;->val$a:Landroid/app/Activity;
 
@@ -73,16 +73,16 @@
     :try_end_d
     .catchall {:try_start_1 .. :try_end_d} :catchall_13
 
-    .line 581
+    .line 580
     sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModUpdate;->transferring:Z
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->launching:Z
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$602(Z)Z
 
-    .line 582
+    .line 581
     return-void
 
-    .line 581
+    .line 580
     :catchall_13
     move-exception v0
 

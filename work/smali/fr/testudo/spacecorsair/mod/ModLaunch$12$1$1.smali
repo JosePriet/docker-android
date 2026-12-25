@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 604
+    .line 622
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->val$b:Landroid/graphics/Bitmap;
@@ -49,7 +49,7 @@
     .registers 5
 
     .prologue
-    .line 606
+    .line 624
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -68,11 +68,11 @@
 
     if-nez v0, :cond_13
 
-    .line 613
+    .line 631
     :goto_12
     return-void
 
-    .line 607
+    .line 625
     :cond_13
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
@@ -102,7 +102,7 @@
     # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->previewWide:Z
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$1302(Lfr/testudo/spacecorsair/mod/ModLaunch;Z)Z
 
-    .line 608
+    .line 626
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->val$b:Landroid/graphics/Bitmap;
 
     if-nez v0, :cond_45
@@ -125,7 +125,7 @@
 
     goto :goto_12
 
-    .line 609
+    .line 627
     :cond_45
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
@@ -145,7 +145,7 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModLaunch;->picture(Landroid/graphics/Bitmap;Z)V
 
-    .line 610
+    .line 628
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -158,7 +158,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setAlpha(F)V
 
-    .line 611
+    .line 629
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -181,7 +181,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
-    .line 612
+    .line 630
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;

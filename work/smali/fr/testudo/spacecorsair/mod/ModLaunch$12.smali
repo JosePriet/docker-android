@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 598
+    .line 616
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12;->val$id:I
@@ -57,7 +57,7 @@
     .registers 4
 
     .prologue
-    .line 600
+    .line 618
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12;->val$id:I
@@ -68,11 +68,11 @@
 
     if-nez v0, :cond_b
 
-    .line 617
+    .line 635
     :goto_a
     return-void
 
-    .line 601
+    .line 619
     :cond_b
     new-instance v0, Ljava/lang/Thread;
 
@@ -84,7 +84,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 616
+    .line 634
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
     goto :goto_a

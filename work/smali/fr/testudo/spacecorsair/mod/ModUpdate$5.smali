@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 599
+    .line 598
     iput-wide p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$5;->val$before:J
 
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$5;->val$p:Lfr/testudo/spacecorsair/mod/ModUpdate$Pack;
@@ -49,7 +49,7 @@
     .registers 8
 
     .prologue
-    .line 601
+    .line 600
     sput-wide p1, Lfr/testudo/spacecorsair/mod/ModUpdate;->packDone:J
 
     iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$5;->val$before:J
@@ -58,7 +58,7 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->allDone:J
 
-    .line 602
+    .line 601
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -122,6 +122,6 @@
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->setStatus(Ljava/lang/String;)V
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$700(Ljava/lang/String;)V
 
-    .line 603
+    .line 602
     return-void
 .end method

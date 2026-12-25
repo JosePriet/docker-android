@@ -564,8 +564,7 @@ public final class ModUpdate {
     static void launchGame(final Activity a, final Plan shown) {
         final Context c = a.getApplicationContext();
         show(a);
-        final Plan now = last != null && last.game ? last : shown;   // a retry after a failed try re-plans
-        work(a, new Job() { public void run() throws Exception { execute(c, now, true); } });
+        work(a, new Job() { public void run() throws Exception { execute(c, shown, true); } });
     }
 
     static void launchDownload(final Activity a, final Plan shown) {

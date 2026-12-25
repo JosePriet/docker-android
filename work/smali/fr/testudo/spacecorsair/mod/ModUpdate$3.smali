@@ -20,7 +20,7 @@
 # instance fields
 .field final synthetic val$c:Landroid/content/Context;
 
-.field final synthetic val$now:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+.field final synthetic val$shown:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
 
 # direct methods
@@ -33,10 +33,10 @@
     .end annotation
 
     .prologue
-    .line 568
+    .line 567
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$3;->val$c:Landroid/content/Context;
 
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$3;->val$now:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$3;->val$shown:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -54,10 +54,10 @@
     .end annotation
 
     .prologue
-    .line 568
+    .line 567
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$3;->val$c:Landroid/content/Context;
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$3;->val$now:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$3;->val$shown:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
     const/4 v2, 0x1
 

@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 473
+    .line 489
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$1;->val$background:Landroid/graphics/Bitmap;
@@ -49,7 +49,7 @@
     .registers 4
 
     .prologue
-    .line 475
+    .line 491
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
@@ -64,11 +64,11 @@
 
     if-nez v0, :cond_f
 
-    .line 478
+    .line 494
     :goto_e
     return-void
 
-    .line 476
+    .line 492
     :cond_f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$1;->val$background:Landroid/graphics/Bitmap;
 
@@ -86,7 +86,7 @@
 
     goto :goto_e
 
-    .line 477
+    .line 493
     :cond_1e
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 

@@ -71,7 +71,7 @@
     .registers 4
 
     .prologue
-    .line 101
+    .line 104
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModActivation;->owner:Ljava/lang/ref/WeakReference;
 
     if-eqz v0, :cond_26
@@ -90,7 +90,7 @@
 
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch;->activationPage:I
 
-    .line 102
+    .line 105
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->live(I)Z
 
     move-result v0
@@ -111,12 +111,12 @@
 
     if-eqz v0, :cond_27
 
-    .line 130
+    .line 136
     :cond_26
     :goto_26
     return-void
 
-    .line 103
+    .line 106
     :cond_27
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModActivation;->handoff:Lfr/testudo/spacecorsair/mod/ModActivation$Handoff;
 
@@ -132,12 +132,12 @@
 
     move-result-object v0
 
-    .line 104
+    .line 107
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModActivation$Handoff$Action;->WAIT:Lfr/testudo/spacecorsair/mod/ModActivation$Handoff$Action;
 
     if-eq v0, v1, :cond_26
 
-    .line 105
+    .line 108
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModActivation$Handoff$Action;->FAILED:Lfr/testudo/spacecorsair/mod/ModActivation$Handoff$Action;
 
     if-ne v0, v1, :cond_41
@@ -146,13 +146,13 @@
 
     goto :goto_26
 
-    .line 106
+    .line 109
     :cond_41
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModActivation$Handoff$Action;->RESTART:Lfr/testudo/spacecorsair/mod/ModActivation$Handoff$Action;
 
     if-ne v0, v1, :cond_56
 
-    .line 107
+    .line 110
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch;->a:Landroid/app/Activity;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModActivation;->restart(Landroid/app/Activity;)Z
@@ -169,7 +169,7 @@
 
     goto :goto_26
 
-    .line 110
+    .line 113
     :cond_56
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch;->a:Landroid/app/Activity;
 
@@ -177,7 +177,7 @@
 
     move-result-object v0
 
-    .line 113
+    .line 116
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModActivation$1;
 
     invoke-direct {v1, v0}, Lfr/testudo/spacecorsair/mod/ModActivation$1;-><init>(Landroid/content/Context;)V
@@ -377,19 +377,19 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 133
+    .line 139
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v1
 
     if-eqz v1, :cond_8
 
-    .line 151
+    .line 157
     :cond_7
     :goto_7
     return v0
 
-    .line 137
+    .line 143
     :cond_8
     :try_start_8
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->installedChain(Landroid/content/Context;)Ljava/util/List;
@@ -400,7 +400,7 @@
 
     move-result-object v1
 
-    .line 138
+    .line 144
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v2
@@ -413,7 +413,7 @@
 
     move-result-object v2
 
-    .line 139
+    .line 145
     if-eqz v2, :cond_7
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -436,46 +436,46 @@
 
     if-eqz v1, :cond_7
 
-    .line 140
+    .line 146
     const v1, 0x10018000
 
     invoke-virtual {v2, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 141
+    .line 147
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->plannedExit()V
 
-    .line 143
+    .line 149
     invoke-virtual {p0, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 144
+    .line 150
     const/4 v1, 0x0
 
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModActivation;->pending:Z
 
-    .line 145
+    .line 151
     invoke-static {}, Landroid/os/Process;->myPid()I
 
     move-result v1
 
     invoke-static {v1}, Landroid/os/Process;->killProcess(I)V
 
-    .line 146
+    .line 152
     const/4 v1, 0x0
 
     invoke-static {v1}, Ljava/lang/System;->exit(I)V
     :try_end_4c
     .catch Ljava/lang/RuntimeException; {:try_start_8 .. :try_end_4c} :catch_4e
 
-    .line 147
+    .line 153
     const/4 v0, 0x1
 
     goto :goto_7
 
-    .line 148
+    .line 154
     :catch_4e
     move-exception v1
 
-    .line 149
+    .line 155
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
@@ -492,7 +492,7 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 150
+    .line 156
     const-string v2, "launch.activate"
 
     invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -585,7 +585,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 94
+    .line 97
     :try_start_1
     new-instance v2, Ljava/io/InputStreamReader;
 
@@ -600,7 +600,7 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_d} :catch_23
     .catch Ljava/lang/StackOverflowError; {:try_start_1 .. :try_end_d} :catch_26
 
-    .line 95
+    .line 98
     :try_start_d
     new-instance v0, Lcom/google/gson/JsonParser;
 
@@ -619,11 +619,11 @@
     :try_start_1a
     invoke-virtual {v2}, Ljava/io/Reader;->close()V
 
-    .line 97
+    .line 100
     :goto_1d
     return v0
 
-    .line 95
+    .line 98
     :catchall_1e
     move-exception v0
 
@@ -634,7 +634,7 @@
     .catch Ljava/lang/Exception; {:try_start_1a .. :try_end_23} :catch_23
     .catch Ljava/lang/StackOverflowError; {:try_start_1a .. :try_end_23} :catch_26
 
-    .line 96
+    .line 99
     :catch_23
     move-exception v0
 
@@ -642,11 +642,41 @@
 
     goto :goto_1d
 
-    .line 97
+    .line 100
     :catch_26
     move-exception v0
 
     move v0, v1
 
     goto :goto_1d
+.end method
+
+.method static written(Ljava/io/File;J)Z
+    .registers 6
+
+    .prologue
+    .line 92
+    invoke-virtual {p0}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v0
+
+    cmp-long v0, v0, p1
+
+    if-ltz v0, :cond_10
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModActivation;->whole(Ljava/io/File;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    const/4 v0, 0x1
+
+    :goto_f
+    return v0
+
+    :cond_10
+    const/4 v0, 0x0
+
+    goto :goto_f
 .end method
