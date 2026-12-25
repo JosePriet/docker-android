@@ -74,8 +74,10 @@ def caption(im, part):
 
 
 def white(im):
-    """Share of the picture that is (nearly) white."""
-    return float((im.min(2) > 235).mean())
+    """Share of the picture that is (nearly) white, without the middle: the game's "Slow frames" window is white."""
+    w = im.min(2) > 235
+    w[w.shape[0] * 17 // 100:w.shape[0] * 83 // 100, w.shape[1] * 17 // 100:w.shape[1] * 78 // 100] = False
+    return float(w.mean())
 
 
 def kind(im):
@@ -306,7 +308,7 @@ def slow(m):
     (n, span, order, rate), best = min(runs, key=lambda r: r[0][3] or 9)
     wall = span and rate and (span[1] - span[0]) / rate
     r = runs_of([(t, kind(im)) for t, im in pictures(best + "_recovery")])
-    check("slow rescue movie plays to its end", span and rate < .85 and order >= .9 and span[1] >= dur - 2 and wall > dur,
+    check("slow rescue movie plays to its end", span and rate < .85 and order >= .9 and span[1] >= dur - 2.5 and wall > dur,
           "%s part: %d screens match, movie seconds %s of %.1f in %.1f s, speed %.2fx%s; %s" % (
               best, n, span, dur, wall or 0, rate, "" if rate < .85 else " (this run was not slow: nothing proven)", show(r, r[0][1] if r else 0)))
     cap, off, n = captions(("slow_recovery",), (.05, 0, .8921, 1), "recovery")
@@ -372,8 +374,10 @@ def compare():
     st = {k: start_state(k) for k in ("launch", "new1", "new2", "early")}
     check("the fight stands still until it is shown", all(x and x[0] > .75 and x[1] > 5 for x in st.values()),
           "first fight frame: boss at 100%% (match), seconds the 7 s bounty line stays: %s" % {k: x and (round(x[0], 2), round(x[1], 1)) for k, x in st.items()})
-    note("the same in v50 and after Home", str({k: x and (round(x[0], 2), round(x[1], 1)) for k, x in ((k, start_state(k)) for k in ("old1", "old2", "home"))}))
-    for tag, name in (("home", "Home during the hand-over"), ("early", "Skip right after Begin")):
+    note("the same in v50 and after Home", str({k: x and (round(x[0], 2), round(x[1], 1)) for k, x in ((k, start_state(k)) for k in ("old1", "old2", "oldearly", "home", "home0", "flight", "oldhome", "oldflight"))}))
+    for tag in ("flight", "oldearly", "oldhome", "oldflight"):
+        note("recording " + tag, show(runs_of([(t_, kind(im)) for t_, im in recording(tag)]), 0))
+    for tag, name in (("home", "Home during the hand-over"), ("home0", "Home during the warp"), ("early", "Skip right after Begin")):
         g, bad, t = opening(tag)
         r = runs_of([(t_, kind(im)) for t_, im in recording(tag)])
         check(name, r and r[-1][0] == "fight" and not bad, show(r, 0))

@@ -106,16 +106,16 @@ frozen() {    # the media services stop for 12 s: after 4 s the timed slides mus
 }
 MEDIA='$(pidof mediaserver) $(pgrep -f swcode[c]) $(pgrep -f media.om[x])'
 left() { a shell "echo $1: files \$(ls $DD/cache | grep -c mission-) threads \$(cat /proc/\$(pidof $PKG)/task/*/comm | grep -c story-movie)" >> $OUT/mov1_left.txt; }   # what a closed movie leaves behind
-home() {      # Home half a second after Skip, so during the warp or the dark page
-  to_begin home || return 1
-  rec home; sleep 2; mark "home begin"; a shell input tap $BEGIN; sleep 3; mark "home skip"
-  a shell "input tap $XY; sleep 0.5; input keyevent KEYCODE_HOME"; mark "home home"; sleep 5; mark "home return"; start
-  wait_fight home 40; sleep 16; unrec; shot home_fight; left home; mark "home end"
+home() {      # PART DELAY: Home DELAY seconds after Skip: during the warp, on the dark page or some seconds into the fight
+  to_begin $1 || return 1
+  rec $1; sleep 2; mark "$1 begin"; a shell input tap $BEGIN; sleep 3; mark "$1 skip"
+  a shell "input tap $XY; sleep $2; input keyevent KEYCODE_HOME"; mark "$1 home"; sleep 5; mark "$1 return"; start
+  wait_fight $1 40; sleep 22; unrec; shot $1_fight; left $1; mark "$1 end"
 }
 early() {     # Skip while the movie is being copied or prepared
-  to_begin early || return 1
-  rec early; sleep 2; mark "early begin"; a shell "input tap $BEGIN; input tap $XY; sleep 0.2; input tap $XY"
-  wait_fight early 40; sleep 12; unrec; shot early_fight; left early; mark "early end"
+  to_begin $1 || return 1
+  rec $1; sleep 2; mark "$1 begin"; a shell "input tap $BEGIN; input tap $XY; sleep 0.2; input tap $XY"
+  wait_fight $1 40; sleep 12; unrec; shot $1_fight; left $1; mark "$1 end"
 }
 compare() {   # PART APK BUILD
   a uninstall $PKG >/dev/null; timeout 240 adb install -r $2 2>&1 | tail -1 >> $OUT/mov1_state.txt; fresh $1; pack_in $3; to_begin $1 || return 1
@@ -148,9 +148,14 @@ fresh slow; pack_in; slow; need slow
 fresh slides; watched slides; need slides
 fresh back; pack_in; back; need back
 fresh frozen; pack_in; frozen; need frozen
-fresh home; pack_in; home; need home
-fresh early; pack_in; early; need early
-compare old1 tests/apks/space-corsair-v50.apk 57; compare new1 $APK 58; compare old2 tests/apks/space-corsair-v50.apk 57; compare new2 $APK 58; need compare
+fresh home; pack_in; home home 0.5; need home
+fresh home0; pack_in; home home0 0; need home
+fresh flight; pack_in; home flight 8; need home
+fresh early; pack_in; early early; need early
+compare new1 $APK 58; compare old1 tests/apks/space-corsair-v50.apk 57
+# what v50 does with the same taps
+fresh oldearly; pack_in 57; early oldearly; fresh oldhome; pack_in 57; home oldhome 0.5; fresh oldflight; pack_in 57; home oldflight 8
+compare new2 $APK 58; compare old2 tests/apks/space-corsair-v50.apk 57; need compare
 a shell dumpsys media.metrics > $OUT/mov1_metrics.txt 2>&1
 a shell "ls /data/local/tmp" > $OUT/flags.txt
 timeout 400 adb pull $MV $OUT/mov1 > $OUT/pull.txt 2>&1; rm -f $OUT/mov1/pack.zip
