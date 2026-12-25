@@ -683,6 +683,7 @@ public final class ModLive {
             out = dmg;
         }
         ModQol.onHit(target, out, p);
+        ModTestKit.onHit(target, dmg, out, p);   // dev test kit: damage meter (test profile only)
         return out;
     }
 }
