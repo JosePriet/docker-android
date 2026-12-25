@@ -93,6 +93,9 @@ def rel10(progress):
     require(line("in flight").strip().endswith(": 0"), "launch pages still open")
     require("<hierarchy" in read("ui_r50_flight.xml"), "invalid flight UI dump")
     require("shot r50_flight2 ok" in progress, "missing final flight screenshot marker")
+    require("NEW GAME VERSION" in line("next version offer:") and "v51" in line("next version offer:"),
+            "next game version not offered at start")
+    require("START" in line("title after Later:"), "Later did not reach the title")
 
 
 def main(stage):

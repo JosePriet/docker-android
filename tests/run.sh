@@ -537,6 +537,12 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     tap_text "^Continue( |$)" r50_enter
     sleep 20; shot r50_flight1; sleep 15; dump r50_flight; shot r50_flight2
     log "EVIDENCE in flight (launch pages gone, expect 0): $(grep -cE 'text="(START|NOTICE BOARD|ART PACKS)' $OUT/last.xml)"
+    # a newer game version on the channel (rel51: manifest only, seq 5006, no payload): the launch flow must offer it, and
+    # Later must reach the title
+    a shell "echo https://raw.githubusercontent.com/JosePriet/docker-android/claude/project-thread-cbznwf/tests/rel51/ > $T/corsair_upd_url; chmod 644 $T/corsair_*"
+    a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+    page r51_offer 'text="NEW GAME VERSION'; shot r51_offer; log "EVIDENCE next version offer: $(texts)"
+    tap_text "^Later( |$)" r51_later; page r51_title 'text="START' 20; shot r51_title; log "EVIDENCE title after Later: $(texts)"
     files final
     grep -E "ModTest.*: (update|content)|ModFault|FATAL|AndroidRuntime: |OutOfMemory" $LG > $OUT/rel10_events.txt
     a shell "rm -f $T/corsair_upd_url"

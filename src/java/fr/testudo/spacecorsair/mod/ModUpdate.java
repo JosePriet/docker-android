@@ -560,6 +560,14 @@ public final class ModUpdate {
         }
     }
 
+    /** From the launch page: the Updates panel shows progress and errors, then the system installer opens. */
+    static void launchGame(final Activity a, final Plan shown) {
+        final Context c = a.getApplicationContext();
+        show(a);
+        final Plan now = last != null && last.game ? last : shown;   // a retry after a failed try re-plans
+        work(a, new Job() { public void run() throws Exception { execute(c, now, true); } });
+    }
+
     static void launchDownload(final Activity a, final Plan shown) {
         if (busy) return;
         launching = true;

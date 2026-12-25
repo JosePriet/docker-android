@@ -193,10 +193,8 @@ final class ModLaunch extends ModLaunchPanel {
                             else preload();
                         } else {
                             plan = found;
-                            if (plan.content.changed && !ModContent.safeMode(app) && ModContent.notice == null) {
-                                required = true;
-                                choice(false);
-                            } else preload();
+                            if (plan.game && !offered) { offered = true; offer(); }
+                            else proceed();
                         }
                     }
                 });
@@ -221,6 +219,25 @@ final class ModLaunch extends ModLaunchPanel {
     long space() {
         File f = ModContent.dir(a);
         return f == null ? -1 : f.getUsableSpace();
+    }
+
+    /** A newer game version is offered once per start, before its packs (v49 did this with a dialog). Never mandatory. */
+    private static boolean offered;
+    void offer() {
+        reset();
+        art("cap_spartan");
+        line(tr("NEW GAME VERSION","NUEVA VERSIÓN DEL JUEGO") + "   " + plan.manifest.apkVersion, 23, GOLD);
+        line(ModUpdate.quote(plan.bytes, plan.space), 16, BLUE);
+        if (metered()) line(tr("Mobile data charges may apply.","Tu operador podría cobrar por los datos móviles."), 15, WHITE);
+        action("game", tr("Update the game","Actualizar el juego"), true);
+        action("later", tr("Later","Más tarde"), false);
+    }
+
+    void proceed() {
+        if (plan.content.changed && !ModContent.safeMode(a) && ModContent.notice == null) {
+            required = true;
+            choice(false);
+        } else preload();
     }
 
     void choice(boolean failed) {
@@ -311,6 +328,11 @@ final class ModLaunch extends ModLaunchPanel {
         else if ("low".equals(key) && insufficient(space(), plan.content.space)) preload();
         else if ("low".equals(key) || "recheck".equals(key)) choice(false);
         else if ("pause".equals(key)) ModUpdate.pauseTransfer();
+        else if ("game".equals(key)) ModUpdate.launchGame(a, plan);
+        else if ("later".equals(key)) {
+            if (ModUpdate.working()) ModUpdate.show(a);   // the installer download still runs
+            else { if (ModUpdate.last != null) plan = ModUpdate.last; proceed(); }
+        }
         else if ("download".equals(key) && metered() && plan.content.bytes > 0) {
             reset();
             line(tr("Use mobile data? ","¿Usar datos móviles? ") + ModUpdate.mb(plan.content.bytes), 19, WHITE);

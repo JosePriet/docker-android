@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 578
+    .line 600
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->val$b:Landroid/graphics/Bitmap;
@@ -49,7 +49,7 @@
     .registers 5
 
     .prologue
-    .line 580
+    .line 602
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -68,11 +68,11 @@
 
     if-nez v0, :cond_13
 
-    .line 587
+    .line 609
     :goto_12
     return-void
 
-    .line 581
+    .line 603
     :cond_13
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
@@ -83,7 +83,7 @@
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->val$b:Landroid/graphics/Bitmap;
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->previewArt:Landroid/graphics/Bitmap;
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$1102(Lfr/testudo/spacecorsair/mod/ModLaunch;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$1202(Lfr/testudo/spacecorsair/mod/ModLaunch;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
@@ -100,9 +100,9 @@
     iget-boolean v1, v1, Lfr/testudo/spacecorsair/mod/ModCovers$Item;->wide:Z
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->previewWide:Z
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$1202(Lfr/testudo/spacecorsair/mod/ModLaunch;Z)Z
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$1302(Lfr/testudo/spacecorsair/mod/ModLaunch;Z)Z
 
-    .line 582
+    .line 604
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->val$b:Landroid/graphics/Bitmap;
 
     if-nez v0, :cond_45
@@ -125,7 +125,7 @@
 
     goto :goto_12
 
-    .line 583
+    .line 605
     :cond_45
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
@@ -145,7 +145,7 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModLaunch;->picture(Landroid/graphics/Bitmap;Z)V
 
-    .line 584
+    .line 606
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -158,7 +158,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setAlpha(F)V
 
-    .line 585
+    .line 607
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -181,7 +181,7 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/view/ViewPropertyAnimator;->setDuration(J)Landroid/view/ViewPropertyAnimator;
 
-    .line 586
+    .line 608
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1$1;->this$2:Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$12$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$12;
@@ -201,7 +201,7 @@
     iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModLaunch$12;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->current:Lfr/testudo/spacecorsair/mod/ModCovers$Item;
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$800(Lfr/testudo/spacecorsair/mod/ModLaunch;)Lfr/testudo/spacecorsair/mod/ModCovers$Item;
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$900(Lfr/testudo/spacecorsair/mod/ModLaunch;)Lfr/testudo/spacecorsair/mod/ModCovers$Item;
 
     move-result-object v2
 

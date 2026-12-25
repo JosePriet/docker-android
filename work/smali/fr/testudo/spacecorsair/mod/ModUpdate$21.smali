@@ -3,12 +3,12 @@
 .source "ModUpdate.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModUpdate;->restart(Landroid/app/Activity;)Z
+    value = Lfr/testudo/spacecorsair/mod/ModUpdate;->fill(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/app/AlertDialog;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,12 +17,31 @@
 .end annotation
 
 
+# instance fields
+.field final synthetic val$a:Landroid/app/Activity;
+
+.field final synthetic val$c:Landroid/content/Context;
+
+.field final synthetic val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+
+
 # direct methods
-.method constructor <init>()V
-    .registers 1
+.method constructor <init>(Landroid/app/Activity;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .prologue
-    .line 877
+    .line 851
+    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21;->val$a:Landroid/app/Activity;
+
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21;->val$c:Landroid/content/Context;
+
+    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21;->val$plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,16 +49,19 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 2
+.method public onClick(Landroid/view/View;)V
+    .registers 4
 
     .prologue
-    .line 877
-    invoke-static {}, Landroid/os/Process;->myPid()I
+    .line 852
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$21;->val$a:Landroid/app/Activity;
 
-    move-result v0
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$21$1;
 
-    invoke-static {v0}, Landroid/os/Process;->killProcess(I)V
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModUpdate$21$1;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$21;)V
+
+    # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->work(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$500(Landroid/app/Activity;Lfr/testudo/spacecorsair/mod/ModUpdate$Job;)V
 
     return-void
 .end method
