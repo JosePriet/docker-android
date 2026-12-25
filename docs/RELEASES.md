@@ -29,6 +29,8 @@ Owner-only, never published. After the public APK exists, from the same source c
 the release's directive audit, then attach it to the release thread for the owner's phone.
 Do not stage it in git, a GitHub Release or the update channel, and do not copy it to the PC.
 
+v50 candidate (NOT released, waits for the owner): build 57, source 713677ae, record `audits/v50-release-changes.md`.
+
 Latest DEV twin: v49 build 56, `d6d9b5d7f830dfadf86d15517e53b0f024329f097506ac832b81adbb000921ba` (source 87bbbee5).
 
 ## In v49 (released 2026-12-16)

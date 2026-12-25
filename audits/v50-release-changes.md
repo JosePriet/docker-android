@@ -3,9 +3,10 @@
 Owner 2026-12-25 03:22 UTC approved the work order that lists "Space Corsair v50: an emulator run of the merged fixes, a
 covers pack so the loading slides show, then the release and the DEV build". Publishing itself waits for the owner's tap.
 
-Build: v50, build 57 (versionCode 1057), public APK (no DEV key), source `sc-mod-workspace` f4b4a16b.
-Candidate `space-corsair-mod-signed-v57.apk` (staged as `space-corsair-mod-signed-v50.apk`), 74,471,968 bytes
-(limit 90,000,000), sha256 c5beeb3c5ebbb1aa75f65e828e457c47a0069af0d70fbbf35686d9b2c181a2c1, signer pin 19f4639f...
+Build: v50, build 57 (versionCode 1057), public APK (no DEV key), source 713677ae on `claude/project-thread-cbznwf`
+(`sc-mod-workspace` f4b4a16b + the fixes below). `space-corsair-mod-signed-v57.apk` (staged as
+`space-corsair-mod-signed-v50.apk`), 74,476,064 bytes (limit 90,000,000), sha256
+f36d9a05acc18c40e2fc146f46b70dcf88588c978d1bc2a3a8e000b8f7f7fec2, signer pin 19f4639f...
 `MODVER_NAME=v50 bash scripts/check.sh 57` PASS. Previous public release: v49 (build 56, 87bbbee5).
 
 ## What is in v50 (merged into sc-mod-workspace since v49 87bbbee5; every merge was the owner's tap)
@@ -19,22 +20,27 @@ Candidate `space-corsair-mod-signed-v57.apk` (staged as `space-corsair-mod-signe
 
 The final GPT art batch needed nothing: it already shipped in v48.
 
-## What this thread changed (no game code; the APK is f4b4a16b exactly)
+## What this thread changed
 | # | Change | Tag |
 |---|---|---|
-| 1 | `work/packcovers/`: the 10 owner-approved final 3D covers as lossless WebP (pixel-identical to launch-covers/redo1/final/), `covers/index.json`, `loading/sequence.json` (both unchanged from codex/onboarding) | asked |
-| 2 | `tools/updates/pack_build.py`: accepts `covers/` and `loading/` in build-specific packs with the same name rules as `ModContent.safeName`; build-0 packs still refuse them | asked (the covers pack could not be built without it) |
-| 3 | REL10 emulator scenario and its verdict | asked (release process) |
-| 4 | This file, two-agent check, directive audit, docs/RELEASES.md | asked (release process) |
+| 1 | `work/packcovers/`: the 10 owner-approved final 3D covers as lossless WebP (pixel-identical to launch-covers/redo1/final/), `covers/index.json`, `loading/sequence.json` (refit tip reworded, ES title "Mejoras") | asked; wording = audit fix |
+| 2 | `tools/updates/pack_build.py`: accepts `covers/`, `loading/`, the two briefing video names and `ui/splash_emblem.webp` in build-specific packs; build-0 packs still refuse them | asked (covers pack; video names asked by the launch-flow thread) |
+| 3 | Launch page offers a newer game version first, with size, later pack size, mobile-data confirmation and Later (`ModLaunch`, `ModUpdate.launchGame`); v96 had stopped announcing versions | audit fix |
+| 4 | Pack activation restarts only after the save is proven on disk: free-space check, fresh and complete `inventory`/`playerinfo`, no restart while a committed wallet image waits; Keep playing when it fails in flight (`ModActivation`, `ModJournal.open`) | audit fix |
+| 5 | Prologue: an interrupted restore of the save is finished at the next start; while it cannot finish, saving and test-profile switches wait and the title says so (`ModPrologue`, `ModTestMode`) | audit fix |
+| 6 | Old-save level conversion saves the inventory, then the pilot (`ModV34`) | audit fix |
+| 7 | Game queue drains in the map view; title shows when a pack was turned off (`ModIntro`, `ModLaunch`) | audit fix |
+| 8 | REL10 emulator scenario and its verdict | asked (release process) |
+| 9 | This file, two-agent check, directive audit, docs/RELEASES.md | asked (release process) |
 
 ## Asset packs and patches (releases branch, channel-stable seq 6)
 Chain kept: every v49 entry. New:
-- `covers-57-1` (build 57): 10 covers + index + slide list, 17,054,676 bytes. "Launch covers and loading screens" /
+- `covers-57-1` (build 57): 10 covers + index + slide list, 17,054,667 bytes. "Launch covers and loading screens" /
   "Portadas de inicio y pantallas de carga".
 - `wrecks-57-1` (build 57): Crimson Throne v2 overlay re-shipped (same 4 files as wrecks-56-1), 2,050,744 bytes.
-- Patches: v49->v50 2,227,246, v48->v50 2,311,041, v47->v50 6,412,206 bytes. v46 is no longer patched (last three
+- Patches: v49->v50 2,313,090, v48->v50 2,313,091, v47->v50 6,330,713 bytes. v46 is no longer patched (last three
   releases rule); a v46 phone gets the full APK.
-- A v49 phone with its packs downloads about 2.2 MB, then 19.1 MB.
+- A v49 phone with its packs downloads about 2.3 MB, then 19.1 MB.
 
 ## Not in the pack yet
 - `cover_mantis` and all `*_angle<N>` ship renders do not exist or are not approved (Bloodforge v4 awaits the owner's
@@ -48,3 +54,9 @@ Chain kept: every v49 entry. New:
   pillager_v4, wraith.
 - Slides never add waiting time; no pack = built-in art; missing files skip the row.
 
+## Known and left open
+- Ordinary alien-credit purchases debit both wallets (stock 1.5.1 behaviour).
+- The prologue warning is accepted by itself after 6 s if its card cannot open, so a player is never trapped.
+- Slide faction colours in the status line; Later is not offered while the installer download runs.
+- "Undo last update" is overridden at the next online launch.
+- Replay of the prologue with a save error before the backup can restore the previous backup (already in v49).
