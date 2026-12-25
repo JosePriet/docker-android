@@ -5,6 +5,10 @@ texture on a slab. In the owner's words: "add depth and height to the ship, some
 perspective, meaning they don't need to be a flat texture, after all some parts of the ship clearly sit above or extend
 beyond visually". ART-BRIEF-4 still holds for look, references, counts, lights and margins.
 
+**Depth reference (owner pick):** gpt-results `32-cover-angles/cap_reaver_3.png` (the first Bloodforge belly view). The owner
+remembered this one as having "the right look": plates stand off the hull with gaps under them, vents are sunk in, ribs and
+pipes sit deep below the armour. Attach it to every generation as the target for relief.
+
 ## Depth, all ships
 - Build the ship in at least four height levels: a deep lower hull, the main deck, raised armour tiers, and a tall central
   spine or bridge. The height must change the **outline**, not only the shading.
