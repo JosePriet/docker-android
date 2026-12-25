@@ -2,8 +2,10 @@
 #   python3 -I tools/updates/pack_build.py SRC_DIR OUT.zip --id content-53-1 --build 53 [--api 1] [--remove modart/name ...]
 # WebP/PNG/OGG are stored (already compressed), JSON/TXT deflated. Paths outside the allowed folders are refused.
 # music/ and data/ (tune.txt, text.json) need build 53 or later (phase 2); data files are checked here.
-import argparse, json, os, sys, zipfile
-ALLOWED = ('modart/', 'modsfx/', 'lang/', 'music/', 'data/'); EXTS = ('.webp', '.png', '.ogg', '.json', '.txt')
+import argparse, json, os, re, sys, zipfile
+ALLOWED = ('modart/', 'modsfx/', 'lang/', 'music/', 'data/', 'covers/', 'loading/'); EXTS = ('.webp', '.png', '.ogg', '.json', '.txt')
+# v50 launch art (ModContent.safeName): covers/index.json + covers/<name>.webp, loading/sequence.json + loading/<name>.webp
+LAUNCH = {'covers/': ('covers/index.json', r'covers/[a-z0-9_]{1,64}\.webp'), 'loading/': ('loading/sequence.json', r'loading/[a-z0-9_]{1,64}\.webp')}
 DATA = {'data/tune.txt', 'data/text.json'}
 TABLES = ('ModFactionData.', 'ModV30Data.', 'ModRepData.')
 LOCKED = {'KEYS', 'SITE_SECTOR', 'SITE_HULLS', 'SECRET_SHIP', 'SECRET_WEAPON'}
@@ -40,6 +42,10 @@ for root, _, fs in os.walk(a.src):
         p = os.path.join(root, f); rel = os.path.relpath(p, a.src).replace(os.sep, '/')
         if not rel.startswith(ALLOWED) or not rel.lower().endswith(EXTS) or '..' in rel: sys.exit('not allowed in a pack: ' + rel)
         if rel.startswith('data/'): check_data(rel, p)
+        for folder, (index, art) in LAUNCH.items():
+            if rel.startswith(folder):
+                if rel != index and not re.fullmatch(art, rel): sys.exit('bad launch-art name (%s or %s): %s' % (index, art, rel))
+                if rel == index: json.load(open(p, encoding='utf-8'))
         if rel.startswith('music/') and not rel.endswith('.ogg'): sys.exit('music must be .ogg named like res/raw: ' + rel)
         files.append((rel, p))
 if any(rel.startswith('modart/') for rel, _ in files):   # review p2-assets: no art pack while a hull's layers disagree

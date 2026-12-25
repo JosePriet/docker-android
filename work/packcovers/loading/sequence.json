@@ -1,0 +1,426 @@
+{
+ "slides": [
+  {
+   "id": "scene_bloodforge",
+   "type": "scene",
+   "bg": "covers/cover_bloodforge.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "first": true,
+   "unlock": "always",
+   "title": {
+    "en": "Bloodforge",
+    "es": "Bloodforge"
+   },
+   "lore": {
+    "en": "The Bloodforge has burned hundreds of ships. Its furnace still hungers for glory and blood.",
+    "es": "La Bloodforge ha quemado cientos de naves. Su horno sigue sediento de gloria y sangre."
+   }
+  },
+  {
+   "id": "scene_leviathan",
+   "type": "scene",
+   "bg": "covers/cover_leviathan.webp",
+   "faction": "spartan",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Leviathan",
+    "es": "Leviathan"
+   },
+   "lore": {
+    "en": "The last convoy clears the ring. Now the Lance can fire.",
+    "es": "El último convoy sale del anillo. Ahora la Lanza puede disparar."
+   }
+  },
+  {
+   "id": "scene_throne",
+   "type": "scene",
+   "bg": "covers/cover_throne.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Crimson Throne",
+    "es": "Crimson Throne"
+   },
+   "lore": {
+    "en": "Each distress call brings another ship to feed the Throne.",
+    "es": "Cada llamada de auxilio trae otra nave para alimentar al Trono."
+   }
+  },
+  {
+   "id": "scene_monolith",
+   "type": "scene",
+   "bg": "covers/cover_monolith.webp",
+   "faction": "spartan",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Monolith",
+    "es": "Monolith"
+   },
+   "lore": {
+    "en": "After the broadside, even the swarm falls silent.",
+    "es": "Tras la andanada, hasta el enjambre guarda silencio."
+   }
+  },
+  {
+   "id": "scene_moth",
+   "type": "scene",
+   "bg": "covers/cover_moth.webp",
+   "faction": "varn",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Nebula Moth",
+    "es": "Nebula Moth"
+   },
+   "lore": {
+    "en": "Its drones drift cold among the wrecks until a salvage crew draws near.",
+    "es": "Sus drones flotan apagados entre los restos hasta que se acerca un equipo de rescate."
+   }
+  },
+  {
+   "id": "scene_imperator",
+   "type": "scene",
+   "bg": "covers/cover_imperator.webp",
+   "faction": "ironclad",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Imperator",
+    "es": "Imperator"
+   },
+   "lore": {
+    "en": "Deep in the belt, the harvesters pick up a second heartbeat.",
+    "es": "En lo profundo del cinturón, las cosechadoras detectan un segundo latido."
+   }
+  },
+  {
+   "id": "scene_bastille",
+   "type": "scene",
+   "bg": "covers/cover_bastille.webp",
+   "faction": "varn",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Bastille",
+    "es": "Bastille"
+   },
+   "lore": {
+    "en": "The gate has gone dark. The fortress still stands watch.",
+    "es": "El portal se apagó. La fortaleza sigue de guardia."
+   }
+  },
+  {
+   "id": "scene_tempest",
+   "type": "scene",
+   "bg": "covers/cover_tempest.webp",
+   "faction": "ironclad",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Tempest",
+    "es": "Tempest"
+   },
+   "lore": {
+    "en": "By the time you see the flash, the salvo is already on your hull.",
+    "es": "Cuando ves el destello, la descarga ya golpeó tu casco."
+   }
+  },
+  {
+   "id": "scene_pillager",
+   "type": "scene",
+   "bg": "covers/cover_pillager.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Pillager's Due",
+    "es": "Pillager's Due"
+   },
+   "lore": {
+    "en": "Three knocks on the airlock. The boarding party is inside.",
+    "es": "Tres golpes en la esclusa. Los asaltantes ya entraron."
+   }
+  },
+  {
+   "id": "scene_wraith",
+   "type": "scene",
+   "bg": "covers/cover_wraith.webp",
+   "faction": "varn",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Wraith",
+    "es": "Wraith"
+   },
+   "lore": {
+    "en": "The convoy lost its escort in the mist. Something else took its place.",
+    "es": "El convoy perdió a su escolta en la niebla. Algo más ocupó su lugar."
+   }
+  },
+  {
+   "id": "scene_mantis",
+   "type": "scene",
+   "bg": "covers/cover_mantis.webp",
+   "faction": "spartan",
+   "seconds": 6,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Mantis",
+    "es": "Mantis"
+   },
+   "lore": {
+    "en": "Two blue scars across the dark mark the last course of a missing patrol.",
+    "es": "Dos cicatrices azules en la oscuridad marcan el último rumbo de una patrulla perdida."
+   }
+  },
+  {
+   "id": "ship_leviathan",
+   "type": "ship",
+   "fg": "covers/leviathan_angle1.webp",
+   "faction": "spartan",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Leviathan",
+    "es": "Leviathan"
+   },
+   "lore": {
+    "en": "A continuous shield cage and overlapping graphite armor enclose the command spine. The Republic rebuilds its anchor so the line can keep taking orders through sustained fire.",
+    "es": "Un armazón de escudo continuo y blindaje de grafito superpuesto cubren la espina de mando. La República reconstruye su nave de anclaje para dirigir la línea bajo fuego sostenido."
+   }
+  },
+  {
+   "id": "ship_crimson_throne",
+   "type": "ship",
+   "fg": "covers/crimson_throne_angle1.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Crimson Throne",
+    "es": "Crimson Throne"
+   },
+   "lore": {
+    "en": "Blood-red ribs and black armor form a shell around the deck from crown to stern. The pirates rebuild their flagship to keep it at the front during sustained convoy battles.",
+    "es": "Nervaduras rojo sangre y blindaje negro envuelven la cubierta desde la corona hasta la popa. Los piratas rehacen el buque insignia para mantenerlo al frente en combates prolongados."
+   }
+  },
+  {
+   "id": "ship_monolith",
+   "type": "ship",
+   "fg": "covers/monolith_angle1.webp",
+   "faction": "spartan",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Monolith",
+    "es": "Monolith"
+   },
+   "lore": {
+    "en": "Articulated gold and platinum feathers form a mechanical phoenix around the spine. The Republic rebuilds a few flagships so the living shield can follow the moving plates under fire.",
+    "es": "Plumas articuladas de oro y platino forman un fénix mecánico alrededor de la espina. La República reconstruye unos pocos buques para que el escudo vivo siga las placas móviles bajo fuego."
+   }
+  },
+  {
+   "id": "ship_moth",
+   "type": "ship",
+   "fg": "covers/moth_angle1.webp",
+   "faction": "varn",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Nebula Moth",
+    "es": "Nebula Moth"
+   },
+   "lore": {
+    "en": "A reinforced crown and stepped banks frame the paired arrays of mouths. Varn rebuilds the Moth after the previous wing roots deform under full loads from both banks.",
+    "es": "Una corona reforzada y bancadas escalonadas enmarcan las bocas recolectoras. Varn reconstruye el Moth cuando las raíces de las alas se deforman con ambas bancadas a plena carga."
+   }
+  },
+  {
+   "id": "ship_imperator",
+   "type": "ship",
+   "fg": "covers/imperator_angle1.webp",
+   "faction": "ironclad",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Imperator",
+    "es": "Imperator"
+   },
+   "lore": {
+    "en": "Stepped bastion plates enclose the flanks from shoulder to stern. Ironclad rebuilds the hull after flanking fire finds the seams behind its forward battery deck.",
+    "es": "Placas escalonadas cierran los flancos desde los hombros hasta la popa. Ironclad reconstruye el casco tras detectar que el fuego lateral alcanza las uniones detrás de las baterías."
+   }
+  },
+  {
+   "id": "ship_bastille",
+   "type": "ship",
+   "fg": "covers/bastille_angle1.webp",
+   "faction": "varn",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Bastille",
+    "es": "Bastille"
+   },
+   "lore": {
+    "en": "The enlarged side banks stack armored bays around the central cockpit. The cartel rebuilds the Bastille to keep bulk collection moving when a damaged bay has to be sealed off.",
+    "es": "Bancadas laterales ensanchadas apilan bodegas blindadas alrededor de la cabina. El cartel rehace el Bastille para seguir recolectando a granel si debe sellar una bodega dañada."
+   }
+  },
+  {
+   "id": "ship_tempest",
+   "type": "ship",
+   "fg": "covers/tempest_angle1.webp",
+   "faction": "ironclad",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Tempest",
+    "es": "Tempest"
+   },
+   "lore": {
+    "en": "Stepped outer armor and reinforced stern blocks form a single shell around the deck. Ironclad rebuilds the Tempest to keep the gun crews covered through a prolonged siege.",
+    "es": "Placas exteriores escalonadas y bloques de popa reforzados forman una coraza continua. Ironclad rehace el Tempest para proteger a los artilleros durante un asedio prolongado."
+   }
+  },
+  {
+   "id": "ship_secret_reaver",
+   "type": "ship",
+   "fg": "covers/secret_reaver_angle1.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Pillager's Due",
+    "es": "Pillager's Due"
+   },
+   "lore": {
+    "en": "Blood-red spines overlap black armor all the way to the drive row. The raiders rebuild the prototype after simultaneous hits expose the deck through separate plate seams.",
+    "es": "Espinas rojo sangre se superponen sobre blindaje negro hasta la hilera de motores. Los piratas rehacen el prototipo tras sufrir impactos simultáneos por distintas uniones."
+   }
+  },
+  {
+   "id": "ship_wraith",
+   "type": "ship",
+   "fg": "covers/wraith_angle1.webp",
+   "faction": "varn",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Wraith",
+    "es": "Wraith"
+   },
+   "lore": {
+    "en": "Ribbed shoulders and a continuous stern frame enclose the gear. Varn rebuilds the Wraith to keep its service bays aligned when a rough recovery shifts the load.",
+    "es": "Hombros acanalados y un bastidor continuo de popa envuelven el equipo. Varn rehace el Wraith para mantener alineadas las bodegas cuando una recuperación brusca desplaza la carga."
+   }
+  },
+  {
+   "id": "ship_mantis",
+   "type": "ship",
+   "fg": "covers/mantis_angle1.webp",
+   "faction": "spartan",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Mantis",
+    "es": "Mantis"
+   },
+   "lore": {
+    "en": "Dense gold-edged blades gather around a compact blue spine. The Republic rebuilds the Mantis for intercepts through tight formation gaps after the wider blades prove too exposed.",
+    "es": "Hojas densas con bordes dorados rodean una espina azul compacta. La República rehace el Mantis para interceptar entre naves en formación tras detectar que las hojas anchas quedan expuestas."
+   }
+  },
+  {
+   "id": "tip_refits",
+   "type": "tip",
+   "seconds": 7,
+   "first": true,
+   "unlock": "always",
+   "title": {
+    "en": "Refits",
+    "es": "Refits"
+   },
+   "lore": {
+    "en": "Ten refits take a hull to Stage V. Its shape changes along the way, and Stages IV and V each add a turret.",
+    "es": "Diez mejoras llevan una nave a la Etapa V. Su forma cambia por el camino, y las etapas IV y V añaden una torreta cada una."
+   }
+  },
+  {
+   "id": "tip_skull",
+   "type": "tip",
+   "seconds": 7,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Red skull",
+    "es": "Calavera roja"
+   },
+   "lore": {
+    "en": "A red skull on an enemy's level tag and radar dot means it is five or more levels above you.",
+    "es": "Una calavera roja en el nivel y el punto de radar de un enemigo indica que te supera en cinco niveles o más."
+   }
+  },
+  {
+   "id": "tip_chain",
+   "type": "tip",
+   "seconds": 7,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Kill chain",
+    "es": "Cadena de bajas"
+   },
+   "lore": {
+    "en": "Destroy enemies within six seconds of each other: every link adds 10% to the bounty, up to 50%.",
+    "es": "Destruye enemigos con menos de seis segundos entre cada uno: cada eslabón suma un 10% a la recompensa por la baja, hasta un 50%."
+   }
+  },
+  {
+   "id": "tip_faction",
+   "type": "tip",
+   "seconds": 7,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Faction guns",
+    "es": "Armas de facción"
+   },
+   "lore": {
+    "en": "Every hull fights best with its own faction's weapon family. Off-faction guns hit for less.",
+    "es": "Cada nave rinde mejor con la familia de armas de su facción. Las armas de otra facción causan menos daño."
+   }
+  },
+  {
+   "id": "tip_packs",
+   "type": "tip",
+   "seconds": 7,
+   "first": false,
+   "unlock": "always",
+   "title": {
+    "en": "Art packs",
+    "es": "Paquetes gráficos"
+   },
+   "lore": {
+    "en": "Ship forms, wrecks and effects arrive as art packs from Updates. The game always plays offline with its built-in art.",
+    "es": "Las formas de las naves, los restos y los efectos llegan como paquetes gráficos desde Actualizaciones. El juego siempre se puede jugar sin conexión con sus gráficos básicos."
+   }
+  }
+ ]
+}
