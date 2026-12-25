@@ -41,3 +41,12 @@ silhouette, layout, colours and signature parts. In `_3` the deck guns may be hi
 ## Output
 gpt-results `32-cover-angles/<ship>_<n>.png`, prompts and known gaps appended to NOTES.md. Commit after each ship.
 Order: leviathan, crimson_throne, then monolith, secret_reaver, moth, bastille, wraith, imperator, tempest.
+
+## Added 2026-12-25: Mantis (the cover index and loading slides already list it, its art is missing)
+- Angles `mantis_1.png`, `mantis_2.png`, `mantis_3.png`: same look and rules as above. Reference
+  `codex/onboarding/angle-refs/mantis.png`. Spartan, 3 main turrets: one front, two aft. Compact ship, dense gold-edged blade
+  wings around a blue spine, count the engines on the sheet.
+- Scene cover `cover_mantis.png`, same format, size and painted 3D look as the other ten finals (gpt-results
+  `31-launch-covers/redo1/`): the Mantis slips through a tight gap in an enemy formation, two blue drive scars across the
+  dark behind it, turrets on different targets. Lore: "Two blue scars across the dark mark the last course of a missing
+  patrol." Match the sheet, no pure side view, all Spartan fire blue, no fire toward its own side.
