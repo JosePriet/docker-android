@@ -33,8 +33,13 @@ jobs:
             /tests/run.sh
             /tests/tap.py
             /tests/mov1/
+      - uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: '3.13'
+          update-environment: false
       - name: Build the candidate, the movies and the test pack
-        run: bash tests/mov1/prepare.sh
+        run: BUILD_PY=${{ steps.py.outputs.python-path }} bash tests/mov1/prepare.sh
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

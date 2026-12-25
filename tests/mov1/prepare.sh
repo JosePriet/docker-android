@@ -16,13 +16,16 @@ sha256sum "$O"/src/video/*.mp4 "$O/movies-58-1.zip" | tee out/mov1_media.txt
 # The candidate itself must not become public (this repository is), so the runner builds it. As in
 # scripts/test-build-integrity.sh the test key and its pin exist only in a disposable clone. The APK stays outside out/.
 B=$O/build; [ -n "${JAVA_HOME_21_X64:-}" ] && export JAVA_HOME=$JAVA_HOME_21_X64 PATH=$JAVA_HOME_21_X64/bin:$PATH
-python3 -c 'import PIL' 2>/dev/null || sudo python3 -m pip install -q --break-system-packages pillow
+# tools/sim/pace_check.py does not start on the runner's Python 3.14 ("25%" in an argparse help text): BUILD_PY is a 3.13.
+P=$(dirname "${BUILD_PY:-$(command -v python3)}"); export LD_LIBRARY_PATH=$P/../lib
+"$P/python3" -c 'import PIL' 2>/dev/null || "$P/python3" -m pip install -q pillow
 git clone --quiet --no-local "$PWD" "$B"
-( cd "$B"
+( cd "$B"; export PATH=$P:$PATH; python3 --version
   keytool -genkeypair -keystore work/key.p12 -storetype PKCS12 -storepass android -keypass android -alias fixture \
     -keyalg RSA -keysize 2048 -dname CN=Disposable -validity 30 2>/dev/null
   keytool -exportcert -keystore work/key.p12 -storepass android -alias fixture 2>/dev/null | sha256sum | cut -d' ' -f1 >scripts/release-cert.sha256
   MODVER_NAME=v51 bash scripts/check.sh 58 )
+unset LD_LIBRARY_PATH
 mkdir -p scenario/tests/apks; A=scenario/tests/apks/space-corsair-v51.apk
 cp "$B/out/space-corsair-mod-signed-v58.apk" $A
 # Same content as the candidate out/space-corsair-mod-signed-v58.apk (sha256 d19bce94...) apart from the signature:
