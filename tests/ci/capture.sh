@@ -7,6 +7,6 @@ rm -f out/{test.exit,progress.txt,install.txt,ui_r47_after.xml,ui_r49_after.xml,
 ln -s "$PWD/out" scenario/out
 cd scenario
 rc=0
-timeout --kill-after=15s 1800 bash tests/run.sh "$1" || rc=$?
+timeout --kill-after=15s "${SCENARIO_LIMIT:-1800}" bash tests/run.sh "$1" || rc=$?
 printf '%d\n' "$rc" >out/test.exit
 echo "Emulator scenario $STAGE exited $rc"

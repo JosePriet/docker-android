@@ -107,13 +107,19 @@ game restarts by itself after the loss|full flight after the rescue|Skip ends th
 fight starts after Skip|skip flight after the rescue|no pack: prelude slides with captions
 no pack: prelude picture is not the movie|no pack: recovery slides with captions
 no pack: recovery picture is not the movie|no pack: fight starts after the slides|slides flight after the rescue
-angle images in Change cover|no crash or ANR|no test flag left""".replace("\n", "|").split("|")
+angle images in Change cover|no crash or ANR|no test flag left
+recording: no tutorial between the prelude and the fight|the fight opens before the 6 s limit
+no tutorial picture before the fight, full|no tutorial picture before the fight, quiet
+no tutorial picture before the fight, slides|no white window at a start|slow rescue movie plays to its end
+slow rescue captions follow the movie|rescue slide 2 is the broken Corvette
+fight starts after a prelude with Home and back|fight starts after a prelude with a frozen decoder""".replace("\n", "|").split("|")
 
 
 def mov1(progress):
     # tests/mov1/check.py judged the recordings and dumps; every named check must be there and pass.
-    require("versionName=mod v50 (base 1.5.1)" in read("install.txt") and
-            re.search(r"versionCode=1057\b", read("install.txt")), "wrong APK")
+    require("versionName=mod v51 (base 1.5.1)" in read("install.txt") and
+            re.search(r"versionCode=1058\b", read("install.txt")), "wrong APK")
+    require("same as the candidate" in read("mov1_apk.txt"), "the runner built something else than the candidate")
     require("scenario MOV1 complete" in progress, "scenario stopped early")
     lines = read("mov1_checks.txt").splitlines()
     print("\n".join(lines))

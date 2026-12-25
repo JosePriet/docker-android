@@ -1,6 +1,11 @@
 #!/system/bin/sh
-# On the device: sh watch.sh ui|media|shots TAG SECONDS PKG. Each sample carries the device time. Ends early on DIR/stop_TAG.
+# On the device: sh watch.sh ui|media|shots|throttle TAG SECONDS PKG. Each sample carries the device time. Ends early on DIR/stop_TAG.
 D=/data/local/tmp/mov; K=$1; TAG=$2; P=$4; end=$(( $(date +%s) + $3 )); i=0
+if [ $K = throttle ]; then   # a slow phone: the software codec service runs 0.6 s of every 2 s. Never left stopped.
+  C=$(pgrep -f 'swcode[c]'); trap 'kill -CONT $C' EXIT INT TERM HUP; echo "swcodec $C"
+  while [ $(date +%s) -lt $end ] && [ ! -f $D/stop_$TAG ]; do kill -STOP $C; sleep 1.4; kill -CONT $C; sleep 0.6; done
+  exit
+fi
 while [ $(date +%s) -lt $end ] && [ ! -f $D/stop_$TAG ]; do
   i=$((i+1)); s=$(date +%s.%N)
   if [ $K = ui ]; then

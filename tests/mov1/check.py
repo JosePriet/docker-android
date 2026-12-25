@@ -15,13 +15,20 @@ PRE = ["Distress call detected", "AMBUSH", "Corvette exiting warp"]
 REC = [("Hull breach", "Reaver reinforcements"), "The Corsair is lost", "Escape pod", "Genesis Salvage recovered",
        "Demoted", "Savings seized", "Back to your first ship"]
 MOVIES = {"prelude": ("prologue_prelude.mp4", 13.5, PRE), "recovery": ("genesis_recovery.mp4", 22.0, REC)}
+ENDS = {"prelude": [4.5, 9, 13.5], "recovery": [2.5, 5.5, 8, 11.5, 14.5, 18, 22]}   # ModBriefing's shot times
 FPS, TW, TH = 12, 160, 90
+HERE = Path(__file__).resolve().parent
 out = Path(sys.argv[1])
 results = []
 
 
 def check(name, ok, detail):
     results.append("%s %s: %s" % ("PASS" if ok else "MISS", name, detail))
+
+
+def note(name, detail):
+    """Reported, not judged."""
+    results.append("NOTE %s: %s" % (name, detail))
 
 
 def text(name):
@@ -36,10 +43,79 @@ def movie_frames(name):
     return np.frombuffer(raw[:n * TW * TH], np.uint8).reshape(n, TH, TW).astype(np.float32)
 
 
-def screens(tag, box):
-    """Raw screencaps of a part (header: width, height, format, colour space) -> times and grey VideoView crops.
-    The raws are replaced by JPEGs."""
-    ts, fr = [], []
+# Small texts of the game at the size MOV1 runs in (1140x540): crops of the v50 run, place of the top left corner.
+LABELS = {"bay": (908, 216), "tutorial": (920, 216), "skip": (970, 22),
+          "pre1": (292, 496), "pre2": (207, 496), "pre3": (292, 496), "rec1": (469, 496), "rec2": (339, 496), "rec3": (385, 496),
+          "rec4": (321, 496), "rec5": (352, 496), "rec6": (357, 496), "rec7": (354, 496)}
+
+
+def ink(im, name):
+    """The colour of a text alone, so the background does not matter: green sector name, gold Skip, bright caption."""
+    b, g, r = [c.astype(np.float32) for c in cv2.split(im)]
+    f = g - np.maximum(r, b) if name in ("bay", "tutorial") else np.minimum(r, g) - b if name == "skip" else np.maximum(r, g)
+    return np.maximum(f, 0)
+
+
+def label(im, name, _t={}):
+    """How well a text shows at its place, 0..1."""
+    if name not in _t:
+        _t[name] = ink(cv2.imread(str(HERE / "text" / (name + ".webp"))), name)
+    t, (x, y) = _t[name], LABELS[name]
+    a = ink(im[y - 4:y + t.shape[0] + 4, x - 5:x + t.shape[1] + 5], name)
+    if a.max() < 40:
+        return 0.
+    return float(cv2.matchTemplate(a, t, cv2.TM_CCOEFF_NORMED).max())
+
+
+def caption(im, part):
+    """Index of the caption line on a picture, or None."""
+    k = [label(im, part[:3] + str(i + 1)) for i in range(len(ENDS[part]))]
+    return int(np.argmax(k)) if max(k) > .85 else None
+
+
+def white(im):
+    """Share of the picture that is (nearly) white."""
+    return float((im.min(2) > 235).mean())
+
+
+def kind(im):
+    if white(im) > .1:
+        return "WHITE"
+    if im.shape[:2] != (540, 1140):
+        return "other"
+    if label(im, "skip") > .8:
+        return "movie"
+    t, b = label(im, "tutorial"), label(im, "bay")
+    if max(t, b) > .6:
+        return "TUTORIAL" if t > b else "fight"
+    return "dark" if im[:, :1070].mean() < 14 else "page"   # without the navigation bar; the empty launch page is 0x050b16
+
+
+def runs_of(frames):
+    """[(time, kind)] -> [(kind, first time, last time, pictures)]"""
+    res = []
+    for t, k in frames:
+        if res and res[-1][0] == k:
+            res[-1][2] = t
+            res[-1][3] += 1
+        else:
+            res.append([k, t, t, 1])
+    return res
+
+
+def recording(tag):
+    """Every frame of a screen recording: (seconds, picture). The recorder writes a frame whenever the screen changes."""
+    v = cv2.VideoCapture(str(out / "mov1" / ("rec_%s.mp4" % tag)))
+    while True:
+        ok, im = v.read()
+        if not ok:
+            return
+        yield v.get(cv2.CAP_PROP_POS_MSEC) / 1000, im
+
+
+def pictures(tag):
+    """The raw screencaps of a part (header: width, height, format, colour space): (time, picture). The raws are
+    replaced by JPEGs."""
     for line in text("mov1/shots_%s.idx" % tag).splitlines():
         t, name = line.split()
         raw, jpg = out / "mov1" / name, (out / "mov1" / name).with_suffix(".jpg")
@@ -55,10 +131,17 @@ def screens(tag, box):
             im = cv2.imread(str(jpg))
         else:
             continue
+        yield float(t), im
+
+
+def screens(tag, box):
+    """Times and grey VideoView crops of the screencaps of a part."""
+    ts, fr = [], []
+    for t, im in pictures(tag):
         h, w = im.shape[:2]
         x0, y0, x1, y1 = box
         crop = cv2.cvtColor(im[round(y0 * h):round(y1 * h), round(x0 * w):round(x1 * w)], cv2.COLOR_BGR2GRAY)
-        ts.append(float(t))
+        ts.append(t)
         fr.append(cv2.resize(crop, (TW, TH), interpolation=cv2.INTER_AREA).astype(np.float32))
     return ts, np.array(fr, np.float32).reshape(-1, TH, TW)
 
@@ -71,14 +154,19 @@ def norm(f):
     return f / (np.linalg.norm(f, axis=1, keepdims=True) + 1e-3)
 
 
-def match(tag, box, name):
-    """Screens that show the movie: count, first and last movie second, share in order, movie seconds per real second."""
+def hits(tag, box, name):
+    """[(time, movie second)] of the screens that show the movie."""
     ts, rec = screens(tag, box)
     movie = movie_frames(name)
     if not len(rec) or not len(movie):
-        return 0, None, 0., 0.
+        return []
     c = norm(rec) @ norm(movie).T
-    hit = [(t, int(r.argmax()) / FPS) for t, r in zip(ts, c) if r.max() > .93]
+    return [(t, int(r.argmax()) / FPS) for t, r in zip(ts, c) if r.max() > .93]
+
+
+def match(tag, box, name):
+    """Screens that show the movie: count, first and last movie second, share in order, movie seconds per real second."""
+    hit = hits(tag, box, name)
     if len(hit) < 4:
         return len(hit), None, 0., 0.
     steps = [b[1] - a[1] for a, b in zip(hit, hit[1:])]
@@ -144,6 +232,130 @@ def seen(xmls, lines):
     return got
 
 
+def captions(tags, box, part):
+    """Lines seen over the movie, pictures whose line does not belong to their movie second (0.7 s of play), pictures."""
+    cap, off, n = set(), [], 0
+    for tag in tags:
+        at = dict(hits(tag, box or (.05, 0, .9, 1), MOVIES[part][0]))
+        for t, im in pictures(tag):
+            if t not in at:
+                continue
+            i, s = caption(im, part), at[t]
+            n += 1
+            cap |= {i} - {None}
+            starts = [0] + ENDS[part][:-1]
+            if i is None or not starts[i] - .7 <= s <= ENDS[part][i] + .7:
+                off.append((tag, round(s, 1), i is not None and i + 1))
+    return sorted(cap), off, n
+
+
+def show(r, zero):
+    return ", ".join("%s %.2f-%.2f (%d)" % (k, a - zero, b - zero, n) for k, a, b, n in r)
+
+
+def handover(m):
+    """v99: the screen between the prelude and the fight, and every start window."""
+    film = [(t, kind(im)) for t, im in recording("launch")]
+    r = runs_of(film)
+    print("launch recording: " + show(r, 0))
+    fight = next((x for x in r if x[0] == "fight"), None)
+    movie = [x for x in r if x[0] == "movie" and fight and x[2] < fight[1]]
+    ok = fight and movie
+    gap = [x for x in r if ok and movie[-1][2] <= x[1] < fight[1] and x[0] != "movie"]
+    after = [x for x in r if ok and x[1] > fight[1] and x[0] != "fight"]
+    check("recording: no tutorial between the prelude and the fight", ok and gap and not any(x[0] == "TUTORIAL" for x in gap + after),
+          "after Skip: " + show(gap + [fight], movie[-1][2]) if ok else "no prelude and fight on it: " + show(r, 0))
+    if ok:
+        hold = fight[1] - movie[-1][2]
+        check("the fight opens before the 6 s limit", hold < 6, "%.2f s from the last prelude frame to the first fight frame (warp 0.65 s, limit 6 s)" % hold)
+        note("tutorial sector before the emergency card", show([x for x in r if x[0] == "TUTORIAL" and x[1] < movie[0][1]], movie[0][1]) or "none")
+    else:
+        check("the fight opens before the 6 s limit", False, "not seen")
+    for tag in ("full_prelude", "quiet_prelude", "slides_prelude"):
+        r = runs_of([(t, kind(im)) for t, im in pictures(tag)])
+        a = next((x[1] for x in r if x[0] == "movie"), 0)
+        bad = [x for x in r if x[0] == "TUTORIAL" and x[1] > a]
+        print(tag + ": " + show(r, a))
+        check("no tutorial picture before the fight, " + tag[:-8], a and r[-1][0] == "fight" and not bad, show(r, a))
+    # start windows: the recorded cold start and restart, and all screencaps
+    peak, n = {}, 0
+    for tag in ("launch", "loss"):
+        w = [(white(im), t) for t, im in recording(tag)]
+        n += len(w)
+        peak["recording " + tag] = max(w, default=(1., 0.))
+    for idx in sorted((out / "mov1").glob("shots_*.idx")):
+        w = [(white(im), t) for t, im in pictures(idx.stem[6:])]
+        n += len(w)
+        peak[idx.stem[6:]] = max(w, default=(1., 0.))
+    r = runs_of([(t, kind(im)) for t, im in recording("loss")])
+    print("loss recording: " + show(r, 0))
+    lost = [x for x in r if x[0] == "fight"]
+    back = [x for x in r if lost and x[0] == "movie" and x[1] > lost[-1][2]]
+    top = max(peak.items(), key=lambda x: x[1][0])
+    check("no white window at a start", lost and back and top[1][0] < .1, "%d pictures, largest white share %.1f%% (%s, %.2f s); restart: %s" % (
+        n, 100 * top[1][0], top[0], top[1][1], show([x for x in r if lost and back and lost[-1][2] <= x[1] <= back[0][1]], lost[-1][2]) if lost and back else show(r, 0)))
+
+
+def slow(m):
+    """v99: the rescue movie while the software decoders are stopped most of the time."""
+    name, dur, lines = MOVIES["recovery"]
+    n, span, order, rate = match("slow_recovery", (.05, 0, .8921, 1), name)
+    a, b = when(m, "slow movie open"), when(m, "slow movie closed")
+    r = runs_of([(t, kind(im)) for t, im in pictures("slow_recovery")])
+    check("slow rescue movie plays to its end", span and rate < .85 and order >= .9 and span[1] >= dur - 2 and a and b and b - a > dur + 3,
+          "%d screens match, movie seconds %s of %.1f, speed %.2fx, open for %s s; %s" % (n, span, dur, rate, a and b and round(b - a, 1), show(r, a or 0)))
+    cap, off, n = captions(("slow_recovery",), (.05, 0, .8921, 1), "recovery")
+    check("slow rescue captions follow the movie", len(cap) >= 5 and not off, "lines %s on %d pictures, out of step: %s" % ([i + 1 for i in cap], n, off))
+
+
+def slide2():
+    """v99: rescue slide 2 is the broken Corvette (ModLaunchArt.lost drawn here with the same numbers), not the debris sheet."""
+    src = Path(__file__).resolve().parents[2] / "src/java/fr/testudo/spacecorsair/mod/ModLaunchArt.java"
+    code = src.read_text()
+    num = lambda s: [float(x) for x in re.findall(r"-?\d*\.?\d+", s)]
+    breaks = [np.array(num(g)).reshape(-1, 2) for g in re.findall(r"\{([^{}]+)\}", code.partition("BREAKS = {")[2].partition("};")[0])]
+    drift = [num(g) for g in re.findall(r"\{([^{}]+)\}", code.partition("DRIFT = {")[2].partition("};")[0])]
+    hull = cv2.resize(cv2.imread(str(src.parents[6] / "work/modart/orig_player_ship_corvette.webp"), cv2.IMREAD_UNCHANGED), (512, 512), interpolation=cv2.INTER_AREA)
+    want = np.zeros((768, 768), np.float32)
+    seen_ = np.zeros((768, 768), np.float32)
+    for xy, (dx, dy, deg) in zip(breaks, drift):
+        cut = np.zeros((512, 512), np.uint8)
+        cv2.fillPoly(cut, [np.round(xy * 512).astype(np.int32)], 255)
+        a = hull[..., 3].astype(np.float32) / 255 * (cut > 0)
+        q = cv2.getRotationMatrix2D((384, 384), -deg, 1.)   # Android turns clockwise, OpenCV the other way
+        q = q @ np.array([[1, 0, 128], [0, 1, 128], [0, 0, 1.]])
+        q[:, 2] += dx, dy
+        a, g = [cv2.warpAffine(x, q, (768, 768)) for x in (a, cv2.cvtColor(hull[..., :3], cv2.COLOR_BGR2GRAY).astype(np.float32) * a)]
+        want, seen_ = want * (1 - a) + g, np.maximum(seen_, a)
+    want, seen_ = [cv2.resize(x, (540, 540), interpolation=cv2.INTER_AREA)[:480] for x in (want, seen_)]   # above the caption
+    best = (0., None, 0.)
+    for t, im in pictures("slides_recovery"):
+        if caption(im, "recovery") != 1:
+            continue
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        x0 = (1070 - 540) // 2
+        on = seen_ > .9
+        for dx in range(-8, 9):
+            c = g[:480, x0 + dx:x0 + dx + 540]
+            k = float(np.corrcoef(c[on], want[on])[0, 1])
+            if k > best[0]:
+                glow = im[200:280, x0 + 230:x0 + 310].reshape(-1, 3).mean(0)
+                best = (k, t, float(glow[2] - glow[0]))
+    check("rescue slide 2 is the broken Corvette", best[0] > .85 and best[2] > 40, "match %.3f with the expected drawing, fire glow (red - blue) %.0f" % (best[0], best[2]))
+
+
+def lifecycle(m):
+    """v99: Home and back, and a frozen decoder, during the prelude."""
+    for tag in ("back", "frozen"):
+        r = runs_of([(t, kind(im)) for t, im in pictures(tag + "_prelude")])
+        z = when(m, tag + " begin") or 0
+        at = [(round(t - z, 1), round(s, 1)) for t, s in hits(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0])]
+        ev = {k[len(tag) + 1:]: round(t - z, 1) for k, t in m.items() if k.startswith(tag + " ")}
+        check("fight starts after a prelude with " + ("Home and back" if tag == "back" else "a frozen decoder"),
+              when(m, tag + " fight") and r and r[-1][0] == "fight" and not any(x[0] in ("TUTORIAL", "WHITE") for x in r if x[1] > z),
+              "marks %s; movie seconds (time, second) %s; %s" % (ev, at, show(r, z)))
+
+
 def full(m):
     box = None
     for part, (name, dur, lines) in MOVIES.items():
@@ -157,8 +369,10 @@ def full(m):
         (n, span, order, rate), best = min(runs, key=lambda r: abs(1 - r[0][3]))
         check(part + " movie on screen", span and n >= dur * .4 and span[0] <= 2.5 and span[1] >= dur - 2 and order >= .9 and .8 <= rate <= 1.25,
               "%s part: %d screens match, movie seconds %s of %.1f, in order %.0f%%, speed %.2fx, box %s" % (best, n, span, dur, order * 100, rate, box))
-        cap = seen(movie_xml, lines)
-        check(part + " captions over the movie", len(cap) >= (2 if part == "prelude" else 4), "lines %s of %d" % ([i + 1 for i in cap], len(lines)))
+        # the UI tree is sampled every 5 s at best: the captions are read from the pictures, each against the movie second it shows
+        cap, off, n = captions(("full_" + part, "quiet_" + part), box, part)
+        check(part + " captions over the movie", len(cap) >= len(lines) - 1 and not off, "lines %s of %d on %d pictures of the movie, out of step: %s; UI tree: %s" % (
+            [i + 1 for i in cap], len(lines), n, off, [i + 1 for i in seen(movie_xml, lines)]))
         check(part + " Skip button over the movie", any('text="Skip"' in x for x in movie_xml), "%d trees with the movie" % len(movie_xml))
         md = media(tag)
         on = [(t, l) for t, l in md if playing(l)]
@@ -241,6 +455,10 @@ def main():
     after("skip", m)
     slides(m)
     after("slides", m)
+    handover(m)
+    slow(m)
+    slide2()
+    lifecycle(m)
     covers()
     log = text("logcat_live.txt") + text("crash.txt")
     bad = re.findall(r"FATAL EXCEPTION.*|Fatal signal.*|ANR in fr\.testudo.*", log)

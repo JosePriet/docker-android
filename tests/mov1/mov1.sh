@@ -1,5 +1,7 @@
-# Sourced by tests/run.sh (STAGE=MOV1) after the install of the released v50 APK. Collects evidence only; check.py judges.
-# Five parts: full (both movies to the end), quiet (the same without UI and service dumps), skip (Skip on both), slides (no pack: timed slides), covers (angle images).
+# Sourced by tests/run.sh (STAGE=MOV1) after the install of the v51 candidate. Collects evidence only; check.py judges.
+# Parts: full (both movies to the end), quiet (the same without UI and service dumps), skip (Skip on both, with a screen
+# recording of the cold start, the hand-over to the fight and the restart), covers (angle images), slow (rescue movie with
+# a starved decoder), slides (no pack: timed slides), back (Home during the prelude), frozen (decoder stops for 9 s).
 LG=$OUT/logcat_live.txt; T=/data/local/tmp; DD=/data/data/$PKG; MV=$T/mov
 # as in run.sh, but never the tree of an earlier page when uiautomator fails
 dump() { rm -f $OUT/last.xml; timeout 12 adb shell "rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml" >/dev/null 2>&1 && timeout 10 adb pull /sdcard/ui.xml "$OUT/ui_$1.xml" >/dev/null 2>&1 && cp "$OUT/ui_$1.xml" $OUT/last.xml; }
@@ -9,6 +11,10 @@ texts() { grep -o 'text="[^"]*"' $OUT/last.xml 2>/dev/null | grep -v 'text=""' |
 page() { for k in $(seq 1 ${3:-20}); do dump $1; grep -qE "$2" $OUT/last.xml 2>/dev/null && return 0; sleep 2; done; shot $1; log "page $1: '$2' not seen; $(texts)"; return 1; }
 start() { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; }
 watch() { a shell "rm -f $MV/stop_$2"; timeout 300 adb shell "sh $MV/watch.sh $1 $2 $3 $PKG" >/dev/null 2>&1 & }
+rec() { timeout 200 adb shell "screenrecord --size 1140x540 --bit-rate 6000000 --time-limit 175 $MV/rec_$1.mp4" >/dev/null 2>&1 & }   # one frame per screen change, so nothing short is missed
+unrec() { a shell "pkill -2 screenrecord"; sleep 3; }
+movie_open() { for k in $(seq 1 $2); do a shell "ls $DD/cache" | grep -q mission- && { mark "$1 movie open"; return 0; }; sleep 0.3; done; mark "$1 no movie"; return 1; }
+movie_closed() { for k in $(seq 1 $2); do a shell "ls $DD/cache" | grep -q mission- || { mark "$1 movie closed"; return 0; }; sleep 0.7; done; mark "$1 movie still open"; return 1; }
 unwatch() { a shell "touch $MV/stop_$1"; }
 prologue_done() { a shell cat $DD/shared_prefs/modqol.xml 2>/dev/null | grep -q 'v46_prologue_done" value="true"'; }
 state() { { echo "== $1"; a shell "ls -l $DD/cache; cat $DD/shared_prefs/corsair_launch.xml; cat $DD/app_content/active.txt; dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity'"; echo "pid $(pid)"; } >> $OUT/mov1_state.txt 2>&1; }
@@ -16,7 +22,7 @@ state() { { echo "== $1"; a shell "ls -l $DD/cache; cat $DD/shared_prefs/corsair
 pack_in() {   # as ModUpdate leaves it: app_content/packs/ID.zip and active.txt, owned by the app
   sum=$(sha256sum "$MOV1_PACK" | cut -d' ' -f1)
   timeout 90 adb push "$MOV1_PACK" $MV/pack.zip >/dev/null
-  a shell "u=\$(stat -c %u $DD); c=\$(ls -Zd $DD | cut -d' ' -f1); mkdir -p $DD/app_content/packs && cp $MV/pack.zip $DD/app_content/packs/movies-57-1.zip && echo movies-57-1 $sum > $DD/app_content/active.txt && chown -R \$u:\$u $DD/app_content && chmod -R 771 $DD/app_content && chcon -R \$c $DD/app_content; ls -lZR $DD/app_content" | tee -a $OUT/mov1_pack.txt
+  a shell "u=\$(stat -c %u $DD); c=\$(ls -Zd $DD | cut -d' ' -f1); mkdir -p $DD/app_content/packs && cp $MV/pack.zip $DD/app_content/packs/movies-58-1.zip && echo movies-58-1 $sum > $DD/app_content/active.txt && chown -R \$u:\$u $DD/app_content && chmod -R 771 $DD/app_content && chcon -R \$c $DD/app_content; ls -lZR $DD/app_content" | tee -a $OUT/mov1_pack.txt
 }
 fresh() {     # a new player: no save, no pack, no network, no test flag
   a shell am force-stop $PKG; a shell pm clear $PKG; a shell "rm -f $T/corsair_*"; mark "fresh $1"
@@ -51,7 +57,7 @@ watched() {   # both sequences to their own end, tag full (movies) or slides (fa
   to_begin $1 || return 1
   watch shots $1_prelude 60; watch media $1_prelude 60; watch ui $1_prelude 60; sleep 1
   mark "$1 begin"; a shell input tap $BEGIN
-  wait_fight $1 90; sleep 2; unwatch $1_prelude; shot $1_fight; state "$1 fight"
+  wait_fight $1 90; sleep 8; unwatch $1_prelude; shot $1_fight; state "$1 fight"
   a shell dumpsys media.metrics > $OUT/mov1_metrics_$1_prelude.txt 2>&1
   wait_loss $1; watch shots $1_recovery 100; watch media $1_recovery 100; watch ui $1_recovery 100
   for k in $(seq 1 60); do sleep 1; [ "$(a shell "ls $MV/ui_$1_recovery.idx >/dev/null 2>&1 && grep -l 'Skip' $MV/w_$1_recovery_*.xml 2>/dev/null | wc -l" | tr -d '\r')" -ge 1 ] 2>/dev/null && break; done
@@ -60,20 +66,41 @@ watched() {   # both sequences to their own end, tag full (movies) or slides (fa
 quiet() {     # both movies again with pictures only: the UI and service dumps slow the emulator down
   to_begin quiet || return 1
   watch shots quiet_prelude 60; sleep 1; mark "quiet begin"; a shell input tap $BEGIN
-  wait_fight quiet 90; unwatch quiet_prelude; a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet_prelude.txt 2>&1
+  wait_fight quiet 90; sleep 8; unwatch quiet_prelude; a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet_prelude.txt 2>&1
   wait_loss quiet; watch shots quiet_recovery 60; sleep 50; unwatch quiet_recovery
   a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet.txt 2>&1; ending quiet
 }
 skipped() {
-  to_begin skip || return 1
+  rec launch; sleep 2; mark "skip cold start"
+  to_begin skip || { unrec; return 1; }
   # the button's place comes from the full part: a dump takes seconds, and the tap must fall inside the 13.5 s
   a shell "cat $MV/w_full_prelude_*.xml" > $OUT/skip_button.xml; XY=$(python3 tests/tap.py $OUT/skip_button.xml "^Skip( |$)"); log "Skip at '$XY'"
   watch media skip_prelude 40; sleep 1; mark "skip begin"; a shell input tap $BEGIN
   sleep 4; shot skip_prelude
-  mark "skip tap1"; a shell input tap $XY; wait_fight skip 40; sleep 2; shot skip_fight; unwatch skip_prelude
+  mark "skip tap1"; a shell input tap $XY; wait_fight skip 40; sleep 8; unrec; shot skip_fight; unwatch skip_prelude
+  ( sleep 62; rec loss; wait ) &
   wait_loss skip; watch media skip_recovery 100
   page skip_rescue 'text="Skip"' 15; mark "skip rescue seen"; sleep 1; shot skip_rescue; XY=$(python3 tests/tap.py $OUT/last.xml "^Skip( |$)"); log "Skip at '$XY'"
-  mark "skip tap2"; a shell input tap $XY; sleep 5; unwatch skip_recovery; ending skip
+  mark "skip tap2"; a shell input tap $XY; sleep 5; unrec; unwatch skip_recovery; ending skip
+}
+slow() {      # the rescue on a slow phone: the page must follow the movie, not the clock
+  to_begin slow || return 1
+  a shell input tap $BEGIN; sleep 4; a shell input tap $XY; wait_fight slow 40; wait_loss slow
+  watch shots slow_recovery 150; movie_open slow 60 || { unwatch slow_recovery; return 1; }
+  sleep 1.5; watch throttle slow_throttle 120; mark "slow throttle"
+  movie_closed slow 110; unwatch slow_throttle; sleep 6; unwatch slow_recovery; ending slow
+}
+back() {      # Home during the prelude, then back into the game
+  to_begin back || return 1
+  watch shots back_prelude 90; sleep 1; mark "back begin"; a shell input tap $BEGIN; movie_open back 20; sleep 4
+  mark "back home"; a shell input keyevent KEYCODE_HOME; sleep 6; mark "back return"; start
+  wait_fight back 90; sleep 8; unwatch back_prelude; shot back_fight; mark "back end"
+}
+frozen() {    # the decoder service stops for 9 s: after 4 s the timed slides must take over, without a hang
+  to_begin frozen || return 1
+  watch shots frozen_prelude 90; sleep 1; mark "frozen begin"; a shell input tap $BEGIN; movie_open frozen 20; sleep 3
+  a shell 'kill -STOP $(pgrep -f swcode[c])'; mark "frozen stop"; sleep 9; a shell 'kill -CONT $(pgrep -f swcode[c])'; mark "frozen go on"
+  wait_fight frozen 90; sleep 8; unwatch frozen_prelude; shot frozen_fight; mark "frozen end"
 }
 covers() {    # every hull through the emulator-only gift switch, then the cover picker with two angle images installed
   a shell "touch $T/corsair_titans; chmod 644 $T/corsair_titans"
@@ -98,8 +125,11 @@ fresh full; pack_in; watched full; need full
 a shell dumpsys media.metrics > $OUT/mov1_metrics_full.txt 2>&1
 fresh quiet; pack_in; quiet; need quiet
 fresh skip; pack_in; skipped; need skip; covers; need covers
+fresh slow; pack_in; slow; need slow
 fresh slides; watched slides; need slides
+fresh back; pack_in; back; need back
+fresh frozen; pack_in; frozen; need frozen
 a shell dumpsys media.metrics > $OUT/mov1_metrics.txt 2>&1
 a shell "ls /data/local/tmp" > $OUT/flags.txt
-timeout 200 adb pull $MV $OUT/mov1 > $OUT/pull.txt 2>&1; rm -f $OUT/mov1/pack.zip
+timeout 400 adb pull $MV $OUT/mov1 > $OUT/pull.txt 2>&1; rm -f $OUT/mov1/pack.zip
 log "scenario MOV1 complete"

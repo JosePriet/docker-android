@@ -80,6 +80,9 @@ case $GAME in
   # 2026-12-16 v48 release check: start from the released v47 (downloaded), v47 packs, then update in game to v48 + new packs
   # 2026-12-16 v49 release check: start from the released v48 (downloaded), v48 packs, then update in game to v49 + new packs
   # 2026-12-25 v50 release check: start from the released v49 (downloaded) on the live channel, then update in game to v50 + new packs
+  # 2026-12-25 MOV1: the v51 candidate, built on the runner by tests/mov1/prepare.sh (never downloaded, never uploaded)
+  sc51cand) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v51.apk; GAME=sc
+     sha256sum $APK | tee -a $OUT/progress.txt ;;
   # 2026-12-25 MOV1: the released v50 itself (story movies, tests/mov1/README.md)
   sc50rel) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v50.apk; GAME=sc
      [ -s $APK ] || curl -sSL -o $APK https://github.com/JosePriet/docker-android/releases/download/v50/space-corsair-mod.apk
