@@ -6,12 +6,12 @@ launch movies. Candidate only: not signed, not in the channel, not committed. No
 | What | Files |
 |---|---|
 | 27 ship angles (9 ships x 3, 1024x1024, lossless, bytes unchanged) | work/packcovers/covers/`<ship>`_angle1..3.webp |
-| Bloodforge v3 front and rear (owner pick), PNG to lossless WebP, pixels compared equal | work/packcovers/covers/cap_reaver_angle1.webp, _angle2.webp |
-| Two Bloodforge slides, black `bg` on every ship slide | work/packcovers/loading/sequence.json, loading/bg_black.webp (30 bytes) |
+| Bloodforge owner picks: v3 front and rear, v1 from below; PNG to lossless WebP, pixels compared equal | work/packcovers/covers/cap_reaver_angle1..3.webp |
+| Three Bloodforge slides, black `bg` on every ship slide | work/packcovers/loading/sequence.json, loading/bg_black.webp (30 bytes) |
 | Movies, bytes unchanged | work/packcovers/video/prologue_prelude.mp4, genesis_recovery.mp4 |
 
-Zip: `/mnt/project-files/space-corsair/packs-candidate/covers-57-2/covers-57-2.zip`, 33 files + pack.txt, 37,600,402 bytes,
-SHA-256 `0f38fb2ea6f353b0a5301bb35331c59a9308b0a7262d6aec04fc2f00648bc787`.
+Zip: `/mnt/project-files/space-corsair/packs-candidate/covers-57-2/covers-57-2.zip`, 34 files + pack.txt, 38,329,928 bytes,
+SHA-256 `e512128a51e377e38c0a66a11c00760e4d95f487f8f2e57f8eaf3d5ca1daeca1` (the checks below ran on the previous zip without the third Bloodforge slide).
 Rebuild: `python3 -I make.py` in that folder (copies the inputs, stages only what differs from the live covers-57-1.zip, runs
 `tools/updates/pack_build.py`; same inputs give the same SHA-256). work/packcovers stays the one full source.
 
