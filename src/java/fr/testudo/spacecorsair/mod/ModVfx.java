@@ -309,7 +309,7 @@ public final class ModVfx {
                     fr.testudo.spacecorsair.game.Game g = ObjectRegistry.INSTANCE.game;
                     // another window (story dialog, reward, menu) already paused or covers the game: try again later,
                     // so our resume never unpauses under someone else's window
-                    if (a.isFinishing() || g.gameThread.paused || (a.currentDialog != null && a.currentDialog.isShowing())) {
+                    if (a.isFinishing() || g.gameThread.paused || ModPrologue.visible() || (a.currentDialog != null && a.currentDialog.isShowing())) {
                         done(false);
                         return;
                     }

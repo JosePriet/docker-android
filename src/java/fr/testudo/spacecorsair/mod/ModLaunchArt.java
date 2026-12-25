@@ -47,7 +47,8 @@ final class ModLaunchArt {
 
     static Bitmap model(Context c, String art) {
         try {
-            if (art.startsWith("poi_") || art.startsWith("emblem_") || art.equals("debris_sheet"))
+            if (art.equals("corvette_lost")) return lost(c);
+            if (art.startsWith("poi_") || art.startsWith("emblem_"))
                 return ModArt.decode(c, art, 768);
             boolean flagship = art.startsWith("cap_");
             String faction = flagship ? art.substring(4) : "spartan";
@@ -76,6 +77,42 @@ final class ModLaunchArt {
             return out;
         } catch (RuntimeException e) { return null; }
         catch (OutOfMemoryError low) { return null; }
+    }
+
+    // The breaks of the rescue movie (tools/cinematic/render.py CRACK), in parts of the hull image.
+    private static final float[][] BREAKS = {
+        {0,0, 1,0, 1,.36f, .62f,.40f, .55f,.46f, .44f,.41f, .36f,.47f, 0,.43f},
+        {0,.43f, .36f,.47f, .44f,.41f, .55f,.46f, .62f,.40f, 1,.36f, 1,1, .56f,1, .50f,.82f, .45f,.74f, .40f,.60f, .30f,.62f, 0,.55f},
+        {0,.55f, .30f,.62f, .40f,.60f, .45f,.74f, .50f,.82f, .56f,1, 0,1}};
+    private static final float[][] DRIFT = {{18,-70,9}, {52,40,-8}, {-60,52,12}};   // x, y, degrees
+
+    /** Rescue slide 2: the shipped Corvette in three pieces over a fire glow. */
+    private static Bitmap lost(Context c) {
+        Bitmap hull = ModArt.decode(c, "orig_player_ship_corvette", 512);
+        if (hull == null) return null;
+        Bitmap out = Bitmap.createBitmap(768, 768, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(out);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        p.setShader(new RadialGradient(384, 384, 360, new int[]{0xffffe6b0, 0xe6ff8a2c, 0x70c83210, 0x00c83210},
+            new float[]{0, .28f, .62f, 1}, Shader.TileMode.CLAMP));
+        canvas.drawCircle(384, 384, 360, p);
+        p.setShader(new BitmapShader(hull, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        float w = hull.getWidth(), h = hull.getHeight();
+        for (int i = 0; i < BREAKS.length; i++) {
+            float[] xy = BREAKS[i], d = DRIFT[i];
+            Path piece = new Path();
+            piece.moveTo(xy[0] * w, xy[1] * h);
+            for (int k = 2; k < xy.length; k += 2) piece.lineTo(xy[k] * w, xy[k+1] * h);
+            piece.close();
+            canvas.save();
+            canvas.translate(d[0], d[1]);
+            canvas.rotate(d[2], 384, 384);
+            canvas.translate(128, 128);
+            canvas.scale(512 / w, 512 / h);
+            canvas.drawPath(piece, p);
+            canvas.restore();
+        }
+        return out;
     }
 
     static Bitmap slot(Context c, String path, int limit) {

@@ -157,7 +157,45 @@ public final class VLaunch {
         check(ModSlides.join(ModSlides.split("b,a,,c")).equals("a,b,c"), "slides: seen list round trip");
     }
 
+    /** v99: the page time follows the video, whatever the wall clock says. */
+    static void follow() {
+        int end = ModBriefing.duration(true), stall = ModBriefing.Follow.STALL_MS;
+        check(ModBriefing.HANDOVER_MS != end && ModBriefing.HANDOVER_MS != ModBriefing.duration(false)
+            && ModBriefing.HANDOVER_MS >= 3000 && ModBriefing.HANDOVER_MS <= 10000, "handover timeout");
+        // A slow device plays at 0.4x: 55 s of wall time, never cut, captions in step with the picture.
+        ModBriefing.Follow f = new ModBriefing.Follow();
+        int ms = 0, wall = 0;
+        for (int at = 0; at < end; at += 40, wall += 100) {
+            ms = f.step(ms, 100, at, end);
+            check(ms == at && ModBriefing.scene(true, ms) == ModBriefing.scene(true, at), "slow video " + at);
+        }
+        check(wall > 2 * end && ms < end, "only completion ends the page");
+        check(f.step(ms, 32, end + 500, end) == end - 1, "position past the end");
+        // Slides ran for 1.4 s before the video opened at 0: the page time never goes back.
+        f = new ModBriefing.Follow();
+        check(f.step(1400, 32, 0, end) == 1400 && f.step(1400, 32, 900, end) == 1400
+            && f.step(1400, 32, 1450, end) == 1450, "late start");
+        // Frozen decoder: given up after STALL_MS on screen, short hiccups are fine.
+        f = new ModBriefing.Follow();
+        check(f.step(0, 100, 5000, end) == 5000, "running");
+        for (int t = 100; t < stall; t += 100) check(f.step(5000, 100, 5000, end) == 5000, "hiccup " + t);
+        check(f.step(5000, 100, 5001, end) == 5001, "recovers");
+        int waited = 0;
+        while (f.step(5001, 100, 5001, end) >= 0) waited += 100;
+        check(waited == stall - 100, "stall guard " + waited);
+        // Back from the background the video opens again at the key frame before the last position.
+        f = new ModBriefing.Follow();
+        ms = f.step(0, 32, 9000, end);
+        for (int t = 0; t < 2000; t += 100) ms = f.step(ms, 100, 0, end); // surface still opening
+        f.restart();
+        for (int at = 8000; at <= 12000; at += 100) {
+            ms = f.step(ms, 100, at, end);
+            check(ms == Math.max(9000, at), "resume " + at);
+        }
+    }
+
     public static void main(String[] args) throws Exception {
+        follow();
         slides();
         activationHandoff();
         settlement();

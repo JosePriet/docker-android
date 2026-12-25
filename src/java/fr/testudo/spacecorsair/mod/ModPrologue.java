@@ -68,6 +68,8 @@ public final class ModPrologue {
     private static int watch;
     /** True from the first frame of the prologue until the process restarts: saves are blocked and jumps refused. */
     public static volatile boolean active;
+    /** HUD frames drawn since the player bay became the current level (counted up to 3); -1 before that. */
+    static volatile int bayFrames = -1;
     private static boolean ending, finished;
     private static int left, briefMs, endMs;
     private static long enteredAt;
@@ -120,6 +122,16 @@ public final class ModPrologue {
     static boolean visible() { return cardOwner != null; }
 
     static boolean ownsScreen() { return active || (pending && (accepted || visible())); }
+
+    /** Accepted, and the fight is loading or running. */
+    static boolean entering() { return accepted && (pending || active); }
+
+    /** The fight is on screen. The first frame after the swap can still carry the old sector's sprites, and a frame
+     *  shows only after its draw call, so the third draw means the second one is up. */
+    static boolean onScreen() { return active && bayFrames >= 3; }
+
+    /** Game time stands still and the ship takes no touches: a launch page is up, or the bay is not on screen yet. */
+    static boolean holding() { return visible() || (active && bayFrames < 3); }
 
     static void dismissed(ModBriefing b) {
         if (cardOwner == b) cardOwner = null;
@@ -244,7 +256,7 @@ public final class ModPrologue {
     public static float damage(PlayerShip ps, float amount) {
         if (!active) return ModLan.duelFloor(ps, amount);   // v49: LAN duel rounds end at 1 hull
         if (ps == null || amount <= 0) return amount;
-        if (ending) return 0f;
+        if (ending || holding()) return 0f;
         try {
             float room = ps.life - ps.maxLife * HULL_FLOOR;
             return room <= 0 ? 0f : Math.min(amount, room);
@@ -312,6 +324,7 @@ public final class ModPrologue {
             // back from the byte copy before the restart, so clearing it here costs nothing.
             try { ObjectRegistry.INSTANCE.currentMission = null; } catch (Throwable t) { /* nothing to clear */ }
             LevelBuilder.jumpToLevel(LevelId.FFA_THE_PLAYER_PAY.levelName, "VECTOR00_GATE");
+            bayFrames = 0;
             left = FIGHT_MS;
             briefMs = BRIEF_MS;
             enteredAt = SystemClock.uptimeMillis();
@@ -523,6 +536,7 @@ public final class ModPrologue {
     /** Called at the end of the frame from ModIntro.draw (hooks45 draw point: the last thing drawn). */
     public static void draw(GL10 gl) {
         if (!active || finished) return;
+        if (bayFrames >= 0 && bayFrames < 3) bayFrames++;
         try {
             int mx = GameRenderer.screenMidWidthX, my = GameRenderer.screenMidWidthY;
             if (ending) {
