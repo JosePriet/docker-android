@@ -45,7 +45,7 @@
     .end annotation
 
     .prologue
-    .line 1163
+    .line 1164
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$act:Landroid/app/Activity;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$bt:Landroid/widget/Button;
@@ -58,12 +58,12 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1164
+    .line 1165
     const/4 v0, 0x0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->lastText:Ljava/lang/String;
 
-    .line 1165
+    .line 1166
     const/4 v0, -0x1
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->lastKind:I
@@ -85,7 +85,7 @@
 
     const/4 v0, 0x0
 
-    .line 1169
+    .line 1170
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$act:Landroid/app/Activity;
 
     invoke-virtual {v2}, Landroid/app/Activity;->isFinishing()Z
@@ -114,12 +114,12 @@
 
     if-eq v2, v3, :cond_21
 
-    .line 1202
+    .line 1203
     :cond_20
     :goto_20
     return-void
 
-    .line 1172
+    .line 1173
     :cond_21
     :try_start_21
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModTitan;->show:Z
@@ -148,7 +148,7 @@
 
     move v4, v1
 
-    .line 1173
+    .line 1174
     :goto_39
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$bt:Landroid/widget/Button;
 
@@ -172,11 +172,11 @@
     :goto_49
     invoke-virtual {v3, v2}, Landroid/widget/Button;->setVisibility(I)V
 
-    .line 1174
+    .line 1175
     :cond_4c
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->label:Ljava/lang/String;
 
-    .line 1175
+    .line 1176
     if-eqz v4, :cond_61
 
     if-eqz v2, :cond_61
@@ -189,15 +189,15 @@
 
     if-nez v3, :cond_61
 
-    .line 1176
+    .line 1177
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$bt:Landroid/widget/Button;
 
     invoke-virtual {v3, v2}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1177
+    .line 1178
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->lastText:Ljava/lang/String;
 
-    .line 1179
+    .line 1180
     :cond_61
     # getter for: Lfr/testudo/spacecorsair/mod/ModTitan;->state:I
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTitan;->access$100()I
@@ -208,11 +208,11 @@
 
     move v3, v1
 
-    .line 1180
+    .line 1181
     :goto_68
     sget v5, Lfr/testudo/spacecorsair/mod/ModTitan;->uiKind:I
 
-    .line 1181
+    .line 1182
     if-eqz v4, :cond_114
 
     const/4 v2, 0x3
@@ -221,7 +221,7 @@
 
     move v2, v1
 
-    .line 1182
+    .line 1183
     :goto_70
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$forms:Landroid/widget/Button;
 
@@ -234,7 +234,7 @@
     :goto_78
     if-eq v1, v2, :cond_8e
 
-    .line 1183
+    .line 1184
     if-eqz v2, :cond_87
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$forms:Landroid/widget/Button;
@@ -247,7 +247,7 @@
 
     invoke-virtual {v1, v6}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 1184
+    .line 1185
     :cond_87
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$forms:Landroid/widget/Button;
 
@@ -256,7 +256,7 @@
     :goto_8b
     invoke-virtual {v1, v0}, Landroid/widget/Button;->setVisibility(I)V
 
-    .line 1186
+    .line 1187
     :cond_8e
     if-eqz v4, :cond_fe
 
@@ -268,7 +268,7 @@
 
     if-eq v3, v0, :cond_fe
 
-    .line 1187
+    .line 1188
     :cond_98
     # getter for: Lfr/testudo/spacecorsair/mod/ModTitan;->COL:[[F
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTitan;->access$200()[[F
@@ -289,7 +289,7 @@
 
     aget-object v1, v0, v1
 
-    .line 1188
+    .line 1189
     const/4 v0, 0x0
 
     aget v0, v1, v0
@@ -318,12 +318,12 @@
 
     move-result v0
 
-    .line 1189
+    .line 1190
     new-instance v2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1190
+    .line 1191
     const/high16 v4, 0x41000000    # 8.0f
 
     iget v6, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$d:F
@@ -332,7 +332,7 @@
 
     invoke-virtual {v2, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1191
+    .line 1192
     if-eqz v3, :cond_11e
 
     const/16 v4, 0xd2
@@ -368,7 +368,7 @@
     :goto_df
     invoke-virtual {v2, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1192
+    .line 1193
     const/high16 v1, 0x40000000    # 2.0f
 
     iget v4, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$d:F
@@ -382,12 +382,12 @@
     :goto_ea
     invoke-virtual {v2, v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1193
+    .line 1194
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$bt:Landroid/widget/Button;
 
     invoke-virtual {v0, v2}, Landroid/widget/Button;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1194
+    .line 1195
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$bt:Landroid/widget/Button;
 
     if-eqz v3, :cond_126
@@ -397,15 +397,15 @@
     :goto_f7
     invoke-virtual {v1, v0}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 1195
+    .line 1196
     iput v5, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->lastKind:I
 
-    .line 1196
+    .line 1197
     iput-boolean v3, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->lastReady:Z
     :try_end_fe
     .catch Ljava/lang/Throwable; {:try_start_21 .. :try_end_fe} :catch_12a
 
-    .line 1201
+    .line 1202
     :cond_fe
     :goto_fe
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModTitan$3;->val$h:Landroid/os/Handler;
@@ -419,13 +419,13 @@
     :cond_107
     move v4, v0
 
-    .line 1172
+    .line 1173
     goto/16 :goto_39
 
     :cond_10a
     move v2, v0
 
-    .line 1173
+    .line 1174
     goto/16 :goto_42
 
     :cond_10d
@@ -436,46 +436,46 @@
     :cond_111
     move v3, v0
 
-    .line 1179
+    .line 1180
     goto/16 :goto_68
 
     :cond_114
     move v2, v0
 
-    .line 1181
+    .line 1182
     goto/16 :goto_70
 
     :cond_117
     move v1, v0
 
-    .line 1182
+    .line 1183
     goto/16 :goto_78
 
-    .line 1184
+    .line 1185
     :cond_11a
     const/16 v0, 0x8
 
     goto/16 :goto_8b
 
-    .line 1191
+    .line 1192
     :cond_11e
     const v1, -0x5fefe7e0
 
     goto :goto_df
 
-    .line 1192
+    .line 1193
     :cond_122
     const v0, -0xb5aaa0
 
     goto :goto_ea
 
-    .line 1194
+    .line 1195
     :cond_126
     const v0, -0x554b42
 
     goto :goto_f7
 
-    .line 1198
+    .line 1199
     :catch_12a
     move-exception v0
 

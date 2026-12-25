@@ -98,6 +98,8 @@ public final class ModScars {
     // ------------------------------------------------------------------ the hook
     /** Smali hook (hooks60_scars) at the start of Element.applyDamage(f, sender, projectile). Never changes the damage. */
     public static void damage(Element e, float f, Element sender, Projectile p) {
+        ModTestKit.damage(e, f, sender, p);   // dev test kit (test profile only): damage meter
+        ModTestKit.guard(e, f);               // and the test range dummy
         try {
             if (f <= 0 || p == null || e == null || e.removed || e.life <= 0) return;
             if (e instanceof ModWreck || e instanceof Projectile || e.isParticule) return;

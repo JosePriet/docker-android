@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 257
+    .line 354
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$s:Ljava/lang/String;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$a:Landroid/app/Activity;
@@ -53,13 +53,13 @@
 
     const/high16 v6, 0x40800000    # 4.0f
 
-    .line 260
+    .line 357
     :try_start_4
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$s:Ljava/lang/String;
 
     if-nez v0, :cond_25
 
-    .line 261
+    .line 358
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     if-eqz v0, :cond_21
@@ -84,22 +84,32 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 262
+    .line 359
     :cond_21
     const/4 v0, 0x0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
-    .line 284
+    .line 381
     :cond_24
     :goto_24
     return-void
 
-    .line 265
+    .line 362
     :cond_25
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
-    if-eqz v0, :cond_31
+    if-eqz v0, :cond_3b
+
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$a:Landroid/app/Activity;
+
+    if-ne v0, v1, :cond_3b
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
@@ -107,10 +117,10 @@
 
     move-result-object v0
 
-    if-nez v0, :cond_99
+    if-nez v0, :cond_a3
 
-    .line 266
-    :cond_31
+    .line 363
+    :cond_3b
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$a:Landroid/app/Activity;
 
     const v1, 0x1020002
@@ -121,10 +131,10 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 267
+    .line 364
     if-eqz v0, :cond_24
 
-    .line 268
+    .line 365
     new-instance v1, Landroid/widget/TextView;
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$a:Landroid/app/Activity;
@@ -133,7 +143,7 @@
 
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
-    .line 269
+    .line 366
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     const/4 v2, 0x2
@@ -142,28 +152,28 @@
 
     invoke-virtual {v1, v2, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 270
+    .line 367
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     const/4 v2, -0x1
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 271
+    .line 368
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     const/high16 v2, -0x67000000
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setBackgroundColor(I)V
 
-    .line 272
+    .line 369
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     sget-object v2, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 273
+    .line 370
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$a:Landroid/app/Activity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
@@ -176,7 +186,7 @@
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
 
-    .line 274
+    .line 371
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     mul-float v3, v5, v1
@@ -197,7 +207,7 @@
 
     invoke-virtual {v2, v3, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 275
+    .line 372
     new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v3, -0x2
@@ -208,7 +218,7 @@
 
     invoke-direct {v2, v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 277
+    .line 374
     const/high16 v3, 0x41000000    # 8.0f
 
     mul-float/2addr v3, v1
@@ -227,28 +237,28 @@
 
     invoke-virtual {v2, v3, v1, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 278
+    .line 375
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     invoke-virtual {v0, v1, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 280
-    :cond_99
+    .line 377
+    :cond_a3
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestKit;->view:Landroid/widget/TextView;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModTestKit$1;->val$s:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    :try_end_a0
-    .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_a0} :catch_a1
+    :try_end_aa
+    .catch Ljava/lang/Throwable; {:try_start_4 .. :try_end_aa} :catch_ac
 
-    goto :goto_24
+    goto/16 :goto_24
 
-    .line 281
-    :catch_a1
+    .line 378
+    :catch_ac
     move-exception v0
 
-    .line 282
+    .line 379
     const-string v1, "ModTestKit"
 
     new-instance v2, Ljava/lang/StringBuilder;

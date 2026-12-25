@@ -301,7 +301,7 @@ public final class ModTitan {
     static volatile boolean show;
     static volatile int uiKind;
     static volatile long lastTick;
-    private static LaserBeam doomShot;
+    static LaserBeam doomShot;
     private static float novaRadius;
     private static int coolSec = -1;
     private static String coolLabel;
@@ -598,7 +598,7 @@ public final class ModTitan {
         ModShips.Hull h = s == null ? null : ModShips.hullFor(s);
         return h != null && "leviathan".equals(h.art);
     }
-    private static LaserBeam guestShot;
+    static LaserBeam guestShot;
     private static int guestShotId = Integer.MIN_VALUE;
     private static final java.util.Map<Element, Float> guestDealt = new java.util.WeakHashMap<Element, Float>();
     private static final ArrayList<Element> guestTargets = new ArrayList<Element>();
@@ -807,6 +807,7 @@ public final class ModTitan {
             if (e.life - slice > 1) {                    // straight off the hull: no resistances, no shield
                 e.life -= slice;
                 creditSlice(doomShot.sender, slice);
+                ModTestKit.slice(doomShot.sender, e, slice);   // dev test kit (test profile only)
                 ModReaver.slice(doomShot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
                 e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
                 if (e.lifeBar != null) e.lifeBar.setValue(e.lifeInPourc);

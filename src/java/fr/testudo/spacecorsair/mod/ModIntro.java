@@ -37,7 +37,7 @@ public final class ModIntro {
         ModPrologue.preFrame();
         if (ModPrologue.visible()) return 0L;
         ModLan.preFrame();   // audit E8: guest back to its own missions
-        return ModVfx.warp(elapsed);
+        return ModTestSpeed.scale(ModVfx.warp(elapsed));   // dev test kit: battle test speed (test profile only)
     }
 
     public static boolean touch(MotionEvent e) { return ModEntry.hold || ModPrologue.visible(); }

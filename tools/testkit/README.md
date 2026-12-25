@@ -1,34 +1,36 @@
-# SC test tools (dev only, feature freeze safe)
+# SC test tools (dev only)
 
-Iron Saga-style test tools for Space Corsair. In-game parts run only on the test profile
-(`ModTestMode.on`: 10 taps on the "Cheater" achievement, LOGIN); on a normal save they do nothing.
+The in-game parts run only on the test profile (10 taps on the "Killed by the dev" achievement, LOGIN), never on a normal
+save and never in co-op. The classes are compiled into the APK like the rest of test mode.
 
-| Tool | Where | State |
-|---|---|---|
-| Crash-safe test queue | `tools/testkit/queue.py` | done, tested locally |
-| Damage meter overlay | `ModTestKit` (hook end of `ModLive.hit`, tick in `Mod.tick`) | built, `check.sh` PASS, needs emulator run |
-| Test range (immortal dummy) | `ModTestKit` `dummy <faction> <lvl>` | built, needs emulator run |
-| Fast battle test | `ModTestKit` `boss <faction> <lvl>` + `tools/testkit/sc_battle.sh` | built, needs emulator run |
+| Tool | Where |
+|---|---|
+| Battle test and test range, from adb | `sc_battle.sh`, in game `ModTestKit`, `ModTestRange`, `ModTestSpeed` |
+| Damage meter overlay | `ModTestKit` |
+| Crash-safe queue | `queue.py` |
 
 ## Commands
-Written to `/sdcard/Android/data/fr.testudo.spacecorsair/files/testkit/cmd` (one per line; read every 0.5 s, then deleted):
-- `meter on|off`: overlay top left: DPS (5 s window), average, peak, dealt, taken, hits, biggest hit as % of target
-  max hull (doomsday cap check), target hull %, share per weapon family.
-- `dummy <faction key|index> <level> [distance]`: faction flagship next to the player, hull refilled at 5% (never dies).
-- `boss <faction key|index> <level> [distance]`: flagship boss fight; `result.json` written on win / loss / timeout.
-- `timeout <s>` (default 180), `reset`, `dump` (write current numbers), `clear` (drop the dummy).
-
-Results: `testkit/result.json` in the same dir, also logcat tag `ModTestKit`.
-
-## Batch example
 ```
-# battles.txt
-bash tools/testkit/sc_battle.sh boss 0 30 120
-bash tools/testkit/sc_battle.sh boss 1 30 120
-python3 tools/testkit/queue.py battles.txt   # rerun after a crash: resumes at the first unfinished fight
+sc_battle.sh boss  [class] <faction|index> <level> [timeout_s] [speed]   exit 0 win, 1 not won, 2 no result
+sc_battle.sh dummy [class] <faction|index> <level>                       target that never dies
+sc_battle.sh cmd "reset | meter on|off | speed <1-4> | dump | clear"
+queue.py battles.txt [--retry-failed] [--timeout SEC]                    one command per line; rerun resumes
 ```
+Classes: frigate destroyer cruiser battlecruiser battleship capital titan; none = the faction's flagship.
+Factions: spartan reaver kretari varn ironclad helion warden (0-6).
+Files: `/sdcard/Android/data/fr.testudo.spacecorsair/files/testkit/` (`cmd` in; `result.json`, `dump.json` out). Log tag `ModTestKit`.
 
-## Not done
-- No time acceleration (game speed-up for faster fights).
-- Spawns faction flagships only (ModCapitals.spawnBoss); other hull classes as targets need a spawn helper.
-- Not run on an emulator yet.
+## Reading the numbers
+- `hull` = hull damage by the player and their drones, all sources, no overkill. `shield` = absorbed by enemy shields.
+  DPS = both. `taken` = incoming to the player before its own shield.
+- `maxDoomPct` = biggest share of the target's hull one capped doomsday took (the 7/10/15% caps). `oneShots` = hits that
+  would have killed a dummy at full hull.
+- `seconds` is game time, `speed` the speed really reached: one step never exceeds the game's own 100 ms, so a slow device
+  gets less than asked.
+- **Balance numbers: speed 1 only.** Shield recharge and some cooldowns run on the wall clock and do not speed up.
+- Spartan, Varn, Ironclad, Helion and Warden class targets (and Reaver cruiser / capital) are police hulls, the only class
+  by class ships the game has for them: elite, 25% less damage taken, no faction counters. Compare like with like.
+
+## Checks
+`VTestKit` (JVM, part of `scripts/check.sh`); emulator: `.github/workflows/testkit.yml` + `tests/testkit/run.sh`, runs on a
+push that changes `tests/testkit/**`.

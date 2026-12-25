@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 1150
+    .line 1151
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModTitan$2;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,12 +45,12 @@
     .registers 4
 
     .prologue
-    .line 1152
+    .line 1153
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->currentShip()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
 
-    .line 1153
+    .line 1154
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModX0;->isDev(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
 
     move-result v1
@@ -67,7 +67,7 @@
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModRefitPanel;->forms(Landroid/app/Activity;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)V
 
-    .line 1154
+    .line 1155
     :cond_15
     return-void
 .end method

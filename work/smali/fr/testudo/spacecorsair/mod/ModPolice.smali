@@ -148,7 +148,7 @@
 
 .field private static heatRose:Z
 
-.field private static here:Lfr/testudo/spacecorsair/game/levels/LevelId;
+.field static here:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
 .field private static hostHeat:I
 
