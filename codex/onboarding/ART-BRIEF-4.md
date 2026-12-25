@@ -28,11 +28,11 @@ turret count, position and size. Then the v3 style reference. For `_2` and `_3` 
 | monolith | Monolith | Spartan | 3 across the front | white and gold phoenix, two feathered wings, feathered tail, blue seams |
 | crimson_throne | Crimson Throne | Reaver | 6, three per side | black and blood red, claw bow, bristling side spines, red chevron core, 4 engines |
 | secret_reaver | Pillager's Due | Reaver | 6, three per side | wide oval hull, two long pincers at the bow, red scale plates, 6 engines |
-| moth | Nebula Moth | Varn | 3 along the spine | violet and gold moth, three open hangar bays per wing, glowing spine, slender tail |
+| moth | Nebula Moth | Varn | 3 along the spine | violet and gold moth, three open hangar bays per wing, glowing spine, slender tail, 6 engines |
 | bastille | Bastille | Varn | 3: one front, two aft | broad violet and grey camouflage hull, amber canopy, 2 engines |
 | wraith | Wraith | Varn | 3: one front, two aft | spade-shaped violet and grey hull, long needle bow, two square rear doors, 2 engines |
-| imperator | Imperator | Ironclad | 3: one front, two behind it, plus 6 sub-turrets | olive slab armour, antenna crown at the bow, ragged side plates |
-| tempest | Tempest | Ironclad | 3: one front, two aft, plus 6 sub-turrets | olive wedge, open amber lattice spine, amber side lamps |
+| imperator | Imperator | Ironclad | 3: one front, two behind it, plus 6 sub-turrets | olive slab armour, antenna crown at the bow, ragged side plates, 4 engine grilles |
+| tempest | Tempest | Ironclad | 3: one front, two aft, plus 6 sub-turrets | olive wedge, open amber lattice spine, amber side lamps, 6 engine vents |
 
 ## Check before commit
 Compare side by side with the reference. Count turrets and engines. Regenerate anything under roughly 75% match in

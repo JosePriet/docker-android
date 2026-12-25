@@ -23,6 +23,7 @@ Not tested: playback in the game or on a phone, and the sound by ear.
 
 - `tools/cinematic/render.py`: new sound mix for `genesis_recovery.mp4` (`recovery_sound()`), built from the game's stock
   sounds. `--sound` replaces only the audio track of an existing master; the picture is untouched. Needs scipy.
-  Measured -15.6 LUFS, peak -1.3 dBFS. Not checked by ear.
+  Measured -15.6 LUFS, peak -0.9 dBFS. Not checked by ear. Verifier findings fixed: beacon beeps moved onto the light
+  flashes (4.4, 9.25, 10.25 s), leftover wav removed after `--sound`, engine counts added to the brief.
 - `codex/onboarding/ART-BRIEF-4.md`: angle renders for the other nine ships in the Bloodforge v3 look (owner pick).
 - No game code, APK or pack change.

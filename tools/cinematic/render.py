@@ -669,7 +669,7 @@ def recovery_sound(dur, out):
     put_(2.5, load('explosion3', .62), .95, 0, .35); put_(2.5, load('m:titan_blast', .75), .6, 0, .3); put_(2.5, boomlow(2.6, 95, 26), 1.1, 0, 0); put_(2.72, load('explosion', .7, 900), .5, -.4, .4); put_(2.95, load('explosion2', .7, 700), .45, .4, .4)
     for t, p in ((3.5, .3), (4.1, -.5), (4.75, .1)): put_(t, load('impact_astero', .6, 420), .4, p, .5)
     # beacon pulses land on the amber light
-    for t, g in ((4.3, .1), (6.2, .4), (7.2, .4), (8.95, .16), (9.95, .16)): put_(t - .04, load('sonar_beep', .9), g, .1, .8)
+    for t, g in ((4.4, .1), (6.2, .4), (7.2, .4), (9.25, .16), (10.25, .16)): put_(t - .04, load('sonar_beep', .9), g, .1, .8)
     # searchlight, docking arms, two latches
     put_(8.15, load('electric_spark', .55), .3, .3, .3); put_(8.2, cut(load('gate_loading', .6, 500), 3.1, .5), .22, .3, .1)
     for i, t in enumerate((10.55, 10.85)): put_(t, servo(.26, 210 + 30 * i, 330 + 40 * i), .16, .15, .25); put_(t + .27, clunk(172 - 24 * i), .75, .15, .5)
@@ -711,7 +711,7 @@ def main():
             else: sound(kind, T[-1], f'{out}/{name}.wav')
             if '--sound' in sys.argv:  # new sound on the existing picture
                 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/{name}.mp4', '-i', f'{out}/{name}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', f'{out}/{name}_new.mp4'], check=True)
-                os.replace(f'{out}/{name}_new.mp4', f'{out}/{name}.mp4'); continue
+                os.replace(f'{out}/{name}_new.mp4', f'{out}/{name}.mp4'); os.remove(f'{out}/{name}.wav'); continue
             p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/{name}.wav',
                                   '-c:v', 'libx264', '-profile:v', 'baseline', '-level', '3.1', '-pix_fmt', 'yuv420p', '-g', str(FPS), '-preset', 'slow', '-b:v', '2500k', '-maxrate', '4500k', '-bufsize', '5000k',
                                   '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', f'{out}/{name}.mp4'], stdin=subprocess.PIPE)
