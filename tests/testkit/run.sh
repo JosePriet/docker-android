@@ -52,6 +52,13 @@ sys.exit(0 if eval(sys.argv[2],{"j":j}) else 1)' "$1" "$2" 2>/dev/null; }
 attack() { # DRAG_TO SECONDS
   a shell input motionevent DOWN 1930 862; sleep 0.2; a shell input motionevent MOVE ${1:-2060 862}; sleep ${2:-6}
 }
+# inspace: a ship that drifted into the station is docked and takes no commands; leave the station screen
+inspace() {
+  for _ in 1 2 3; do
+    a shell dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity' | grep -q StationActivity || return 0
+    log "docked: leaving the station"; a shell input keyevent KEYCODE_BACK; sleep 4; noexit
+  done
+}
 cease() { a shell input motionevent UP 2060 862; }
 
 # ---- install, first start on the main profile
@@ -88,12 +95,33 @@ log "adb user: $(a shell id -un | tr -d '\r')"
 ok=; for _ in 1 2 3 4; do kit cmd "reset" && { ok=1; break; }; sleep 5; done
 [ $ok ] && pass "command read" || die "command not read through the adb shell (see sc_battle.txt)"
 
-# ---- 1 and 4: dummies (flagship, then by class), damage meter, dump
 put corsair_reaver god   # the player cannot die while the meter is measured (Reaver hull)
+
+# ---- doomsday reach: Crimson Throne's nova against a flagship and against ordinary hulls, all inside the ring.
+# First, while the ship is still where it spawned: during the turret test it can drift into the station and dock.
+nova() { # TAG COMMAND
+  inspace; b=$(marks "spawned"); kit cmd "$2"; waitmark "spawned" $b 15 || { fail "nova $1: no target"; return; }
+  sleep 2; a shell input tap 1073 866; sleep 3; shot nova_$1; sleep 9
+  getdump nova_$1 || { fail "nova $1: no dump"; return; }
+  log "nova $1: $(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print({k:j[k] for k in ("hull","shield","hits","oneShots","maxDoomPct")})' $OUT/results/dump_nova_$1.json)"
+}
+recharge() { kit cmd "speed 4"; sleep 75; kit cmd "speed 1"; }   # 75 s of game time
+nova frigate "dummy frigate 1 20 500"
+recharge
+nova flagship "dummy 0 20 500"
+recharge
+nova capital "dummy capital 1 20 500"
+kit cmd clear
+json $OUT/results/dump_nova_frigate.json 'j["oneShots"]>0' && pass "doomsday kills count on a dummy" || fail "doomsday kills not counted"
+for t in flagship capital; do   # the nova's cap on both is 10% of the hull, all of it for a target inside the ring from the start
+  json $OUT/results/dump_nova_$t.json '9.9<=j["maxDoomPct"]<=10.1' && pass "nova takes its full 10% of a $t" || fail "nova share of a $t is not 10%"
+done
+
+# ---- 1 and 4: dummies (flagship, then by class), damage meter, dump
 DEALT=0
 range() { # TAG LABEL_WORD COMMAND...
   tag=$1; word=$2; shift 2
-  b=$(marks "spawned"); kit "$@"
+  inspace; b=$(marks "spawned"); kit "$@"
   waitmark "spawned" $b 15 && pass "$tag spawned: $(grep 'ModTestKit.*spawned' $LG | tail -1 | sed 's/.*spawned//')" || { fail "$tag did not spawn"; shot no_$tag; return; }
   b=$(marks "cmd meter on"); kit cmd "meter on"; sleep 2; shot ${tag}_meter
   for dir in "2060 862" "2052 912" "2052 812"; do
@@ -111,27 +139,8 @@ range class_dummy cruiser cmd "dummy cruiser 0 20 500"
 [ $DEALT = 1 ] && pass "meter counts player damage" || fail "no player damage counted on any dummy"
 b=$(marks "cmd clear"); kit cmd "clear"; waitmark "cmd clear" $b 10; a shell "rm -f $T/corsair_reaver"; sleep 3; shot cleared
 
-# ---- doomsday reach: Crimson Throne's nova against a flagship and against ordinary hulls, all inside the ring
-nova() { # TAG COMMAND
-  b=$(marks "spawned"); kit cmd "$2"; waitmark "spawned" $b 15 || { fail "nova $1: no target"; return; }
-  sleep 2; a shell input tap 1073 866; sleep 3; shot nova_$1; sleep 9
-  getdump nova_$1 || { fail "nova $1: no dump"; return; }
-  log "nova $1: $(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print({k:j[k] for k in ("hull","shield","hits","oneShots","maxDoomPct")})' $OUT/results/dump_nova_$1.json)"
-}
-recharge() { kit cmd "speed 4"; sleep 75; kit cmd "speed 1"; }   # 75 s of game time
-nova frigate "dummy frigate 1 20 500"
-recharge
-nova flagship "dummy 0 20 500"
-recharge
-nova capital "dummy capital 1 20 500"
-kit cmd clear
-json $OUT/results/dump_nova_frigate.json 'j["oneShots"]>0' && pass "doomsday kills count on a dummy" || fail "doomsday kills not counted"
-for t in flagship capital; do   # the nova's cap on both is 10% of the hull, all of it for a target inside the ring from the start
-  json $OUT/results/dump_nova_$t.json '9.9<=j["maxDoomPct"]<=10.1' && pass "nova takes its full 10% of a $t" || fail "nova share of a $t is not 10%"
-done
-
 # ---- a fight that is won: the nova kills a frigate
-recharge
+recharge; inspace
 OUT=$OUT/results/win timeout 150 bash tools/testkit/sc_battle.sh boss frigate reaver 1 60 > $OUT/results/win.txt 2>&1 & FP=$!
 sleep 6; a shell input tap 1073 866; sleep 3; shot win_fight; wait $FP; rc=$?
 log "win fight exit $rc: $(grep '^{' $OUT/results/win.txt)"
@@ -139,7 +148,7 @@ log "win fight exit $rc: $(grep '^{' $OUT/results/win.txt)"
 
 # ---- 2 and 3: a boss fight to its result, then one at speed 4
 fight() { # TAG SPEED
-  log "fight $1"
+  inspace; log "fight $1"
   OUT=$OUT/results/$1 timeout 260 bash tools/testkit/sc_battle.sh boss 0 1 90 $2 > $OUT/results/$1.txt 2>&1 & FP=$!
   sleep 8; shot $1_start; k=0
   while kill -0 $FP 2>/dev/null; do attack "2060 862" 8; cease; k=$((k+1)); [ $k = 2 ] && shot $1_mid; done
