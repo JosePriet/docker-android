@@ -53,3 +53,9 @@ No additional six-second explosion or duplicate salvage caption. Allow 120 ms of
 | 9–13.5 s · 216–323 | Follow the dark Corvette through the warp streaks. Reveal the split furnace prow of the vastly larger Bloodforge waiting beyond the exit. Match orig_player_ship_corvette and cap_reaver at gameplay scale. | Corvette exiting warp · Bloodforge ahead — Corvette saliendo del salto · Bloodforge al frente |
 
 Recovery keeps the seven timings above. Shot 2 adds Mission failed / Misión fallida. Shot 5 opens with Demoted / Rango reducido before revocation. Shot 7 explicitly returns to the first ship. ModBriefing owns all overlays.
+
+## Delivered masters (2026-12-25, launch-flow leftovers)
+
+`tools/cinematic/render.py` renders both movies, frame-exact to `ModBriefing.PRELUDE_MS` / `RECOVERY_MS`. No generated ships: hulls, turrets (at the game's mounts), stations, emblem, debris, planet, nebulae and explosion, smoke, spark and shield sprites are the game's files. The script draws the rest: rocks, stars, shots, lance, engine flames, warp streaks, lifepod, docking arms, searchlight, waypoint and the letterless consoles. Owner notes of 2026-12-17 applied to the ambush: the Bloodforge stays at long range, hides behind the asteroid and is uncovered as the player closes in, the Corvette shows three turrets at its base-game mounts (the mod's autocannon art), and its shield takes every hit.
+
+Masters: project files `space-corsair/cinematic/video/{prologue_prelude,genesis_recovery}.mp4`. They wait for the owner's review, then ship as `video/` in a build-specific content pack; without that pack the game shows the timed slides. The ambush hull alarm is played by `ModBriefing`, so the movie leaves it out.
