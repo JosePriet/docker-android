@@ -57,7 +57,7 @@ ln -s "$PWD/work/modart" "$W/modart"
 ln -s "$PWD/work/packart_stages" "$W/packart_stages"
 TEST_CP="$W/game.jar:$PWD/tools/android-4.1.1.4.jar:$PWD/work/stubcls"
 tests=(V17b V17 V30 V34 V35 V37W V42 V44S
-       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI,VJournal,VDoom,VX0,VPrologue,VLaunch})
+       "$MOD"/{V49,V60U,VScar,VKret,VElite,VReso,VDrone,VIron,VVent,VFx1,VFx2,VParts,VBudget,VDim,VReav,VHeli,VCCEF,B2ArenaAI,VJournal,VDoom,VX0,VPrologue,VLaunch,VTestKit})
 sources=()
 for t in "${tests[@]}"; do sources+=("work/dtest/$t.java"); done
 javac -nowarn -cp "$TEST_CP" -d "$W/dtest" "${sources[@]}"

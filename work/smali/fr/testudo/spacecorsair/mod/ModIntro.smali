@@ -77,6 +77,10 @@
 
     move-result-wide v0
 
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModTestSpeed;->scale(J)J
+
+    move-result-wide v0
+
     goto :goto_9
 .end method
 

@@ -254,6 +254,7 @@ public final class ModPrologue {
      *  one Bloodforge salvo between two frames would run the stock death screen, credit penalty and achievements.
      *  While the prologue runs the hull can never be driven below the floor, and the end beat is fully immune. */
     public static float damage(PlayerShip ps, float amount) {
+        ModTestKit.taken(amount);   // dev test kit (test profile only)
         if (!active) return ModLan.duelFloor(ps, amount);   // v49: LAN duel rounds end at 1 hull
         if (ps == null || amount <= 0) return amount;
         if (ending || holding()) return 0f;

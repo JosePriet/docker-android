@@ -127,7 +127,7 @@
     .end annotation
 .end field
 
-.field private static doomShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
+.field static doomShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
 
 .field private static doomShotSeq:I
 
@@ -186,7 +186,7 @@
     .end annotation
 .end field
 
-.field private static guestShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
+.field static guestShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
 
 .field private static guestShotId:I
 
@@ -558,21 +558,21 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->doomDealt:Ljava/util/Map;
 
-    .line 1019
+    .line 1020
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
-    .line 1020
+    .line 1021
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtName:Ljava/util/ArrayList;
 
-    .line 1021
+    .line 1022
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -902,7 +902,7 @@
 
     const/high16 v5, 0x40c00000    # 6.0f
 
-    .line 1118
+    .line 1119
     :try_start_4
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -920,12 +920,12 @@
 
     if-nez v0, :cond_15
 
-    .line 1207
+    .line 1208
     :cond_14
     :goto_14
     return-void
 
-    .line 1119
+    .line 1120
     :cond_15
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->btn:Ljava/lang/ref/WeakReference;
 
@@ -951,7 +951,7 @@
 
     if-eq v0, p0, :cond_14
 
-    .line 1120
+    .line 1121
     :cond_2d
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
@@ -963,29 +963,29 @@
 
     iget v4, v0, Landroid/util/DisplayMetrics;->density:F
 
-    .line 1121
+    .line 1122
     new-instance v2, Landroid/widget/Button;
 
     invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    .line 1122
+    .line 1123
     const/4 v0, 0x0
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    .line 1123
+    .line 1124
     const/4 v0, 0x2
 
     const/high16 v1, 0x41500000    # 13.0f
 
     invoke-virtual {v2, v0, v1}, Landroid/widget/Button;->setTextSize(IF)V
 
-    .line 1124
+    .line 1125
     const/4 v0, -0x1
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 1125
+    .line 1126
     mul-float v0, v3, v4
 
     float-to-int v0, v0
@@ -1004,39 +1004,39 @@
 
     invoke-virtual {v2, v0, v1, v3, v5}, Landroid/widget/Button;->setPadding(IIII)V
 
-    .line 1126
+    .line 1127
     const/4 v0, 0x0
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinWidth(I)V
 
-    .line 1127
+    .line 1128
     const/4 v0, 0x0
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinimumWidth(I)V
 
-    .line 1128
+    .line 1129
     const/4 v0, 0x0
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinHeight(I)V
 
-    .line 1129
+    .line 1130
     const/4 v0, 0x0
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setMinimumHeight(I)V
 
-    .line 1130
+    .line 1131
     const/16 v0, 0x8
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setVisibility(I)V
 
-    .line 1131
+    .line 1132
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModTitan$1;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModTitan$1;-><init>()V
 
     invoke-virtual {v2, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1134
+    .line 1135
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/4 v1, -0x2
@@ -1047,7 +1047,7 @@
 
     invoke-direct {v0, v1, v3, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 1136
+    .line 1137
     const/high16 v1, 0x42800000    # 64.0f
 
     mul-float/2addr v1, v4
@@ -1056,32 +1056,32 @@
 
     iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 1137
+    .line 1138
     invoke-virtual {p0, v2, v0}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1139
+    .line 1140
     new-instance v3, Landroid/widget/Button;
 
     invoke-direct {v3, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    .line 1140
+    .line 1141
     const/4 v0, 0x0
 
     invoke-virtual {v3, v0}, Landroid/widget/Button;->setAllCaps(Z)V
 
-    .line 1141
+    .line 1142
     const/4 v0, 0x2
 
     const/high16 v1, 0x41500000    # 13.0f
 
     invoke-virtual {v3, v0, v1}, Landroid/widget/Button;->setTextSize(IF)V
 
-    .line 1142
+    .line 1143
     const/4 v0, -0x1
 
     invoke-virtual {v3, v0}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 1143
+    .line 1144
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -1092,24 +1092,24 @@
 
     invoke-virtual {v3, v0, v1, v5, v6}, Landroid/widget/Button;->setPadding(IIII)V
 
-    .line 1144
+    .line 1145
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 1145
+    .line 1146
     const/high16 v1, 0x41000000    # 8.0f
 
     mul-float/2addr v1, v4
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 1146
+    .line 1147
     const v1, -0x2fefcfd8
 
     invoke-virtual {v0, v1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 1147
+    .line 1148
     const/high16 v1, 0x40000000    # 2.0f
 
     mul-float/2addr v1, v4
@@ -1120,22 +1120,22 @@
 
     invoke-virtual {v0, v1, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 1148
+    .line 1149
     invoke-virtual {v3, v0}, Landroid/widget/Button;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 1149
+    .line 1150
     const/16 v0, 0x8
 
     invoke-virtual {v3, v0}, Landroid/widget/Button;->setVisibility(I)V
 
-    .line 1150
+    .line 1151
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModTitan$2;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModTitan$2;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v3, v0}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 1156
+    .line 1157
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     const/high16 v1, 0x42c00000    # 96.0f
@@ -1154,7 +1154,7 @@
 
     invoke-direct {v0, v1, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 1158
+    .line 1159
     const/high16 v1, 0x41200000    # 10.0f
 
     mul-float/2addr v1, v4
@@ -1163,24 +1163,24 @@
 
     iput v1, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    .line 1159
+    .line 1160
     invoke-virtual {p0, v3, v0}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 1160
+    .line 1161
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->btn:Ljava/lang/ref/WeakReference;
 
-    .line 1161
+    .line 1162
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p0}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->uiAct:Ljava/lang/ref/WeakReference;
 
-    .line 1162
+    .line 1163
     new-instance v5, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -1189,7 +1189,7 @@
 
     invoke-direct {v5, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    .line 1163
+    .line 1164
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModTitan$3;
 
     move-object v1, p0
@@ -1202,7 +1202,7 @@
 
     goto/16 :goto_14
 
-    .line 1204
+    .line 1205
     :catch_105
     move-exception v0
 
@@ -1320,7 +1320,7 @@
     .registers 6
 
     .prologue
-    .line 1248
+    .line 1249
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTitan;->loc()Ljava/util/Locale;
 
     move-result-object v0
@@ -1331,12 +1331,12 @@
 
     check-cast v0, Ljava/text/DecimalFormat;
 
-    .line 1249
+    .line 1250
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/text/DecimalFormat;->setGroupingUsed(Z)V
 
-    .line 1250
+    .line 1251
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
     move-result v1
@@ -1353,7 +1353,7 @@
 
     invoke-virtual {v0, v1}, Ljava/text/DecimalFormat;->setDecimalFormatSymbols(Ljava/text/DecimalFormatSymbols;)V
 
-    .line 1251
+    .line 1252
     :cond_20
     invoke-virtual {v0, p0, p1}, Ljava/text/DecimalFormat;->format(J)Ljava/lang/String;
 
@@ -2155,7 +2155,7 @@
     .registers 21
 
     .prologue
-    .line 847
+    .line 848
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -2166,19 +2166,19 @@
 
     move/from16 v16, v0
 
-    .line 848
+    .line 849
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->COL:[[F
 
     aget-object v17, v2, p1
 
-    .line 849
+    .line 850
     const/4 v2, 0x2
 
     move/from16 v0, p1
 
     if-ne v0, v2, :cond_ac
 
-    .line 851
+    .line 852
     const v2, 0x3dcccccd    # 0.1f
 
     const v3, 0x3eb33333    # 0.35f
@@ -2189,7 +2189,7 @@
 
     mul-float v8, v16, v2
 
-    .line 852
+    .line 853
     const-string v2, "fx_core"
 
     move-object/from16 v0, p0
@@ -2234,7 +2234,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 853
+    .line 854
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -2245,7 +2245,7 @@
 
     if-gez v2, :cond_ab
 
-    .line 854
+    .line 855
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -2258,12 +2258,12 @@
 
     mul-double/2addr v4, v2
 
-    .line 855
+    .line 856
     const v2, 0x3f666666    # 0.9f
 
     mul-float v2, v2, v16
 
-    .line 856
+    .line 857
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2296,7 +2296,7 @@
 
     add-float v4, v6, v2
 
-    .line 857
+    .line 858
     const-string v2, "fx_fire"
 
     move-object/from16 v0, p0
@@ -2343,12 +2343,12 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 882
+    .line 883
     :cond_ab
     :goto_ab
     return-void
 
-    .line 860
+    .line 861
     :cond_ac
     move-object/from16 v0, p0
 
@@ -2370,7 +2370,7 @@
 
     invoke-static {v2, v3, v4, v5, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 861
+    .line 862
     const v2, 0x3d4ccccd    # 0.05f
 
     const v3, 0x3e99999a    # 0.3f
@@ -2381,7 +2381,7 @@
 
     mul-float v8, v16, v2
 
-    .line 862
+    .line 863
     const-string v2, "fx_core"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2426,7 +2426,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 864
+    .line 865
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -2437,7 +2437,7 @@
 
     if-gez v2, :cond_15e
 
-    .line 865
+    .line 866
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -2450,7 +2450,7 @@
 
     mul-double/2addr v4, v2
 
-    .line 866
+    .line 867
     const v2, 0x3ecccccd    # 0.4f
 
     const v3, 0x3f4ccccd    # 0.8f
@@ -2461,7 +2461,7 @@
 
     mul-float v2, v2, v16
 
-    .line 867
+    .line 868
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -2490,7 +2490,7 @@
 
     add-float v4, v6, v2
 
-    .line 868
+    .line 869
     const-string v2, "fx_spark"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2539,18 +2539,18 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 869
+    .line 870
     const v2, 0x3d4ccccd    # 0.05f
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModFx;->lastStretch(F)V
 
-    .line 872
+    .line 873
     :cond_15e
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModCaps;->profile(Lfr/testudo/spacecorsair/business/player/PlayerShip;)Lfr/testudo/spacecorsair/mod/ModCaps$Profile;
 
     move-result-object v2
 
-    .line 873
+    .line 874
     iget v3, v2, Lfr/testudo/spacecorsair/mod/ModCaps$Profile;->data:I
 
     if-ltz v3, :cond_ab
@@ -2565,14 +2565,14 @@
 
     if-gez v3, :cond_ab
 
-    .line 874
+    .line 875
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModFxData;->LIGHTS:[[F
 
     iget v2, v2, Lfr/testudo/spacecorsair/mod/ModCaps$Profile;->data:I
 
     aget-object v2, v3, v2
 
-    .line 875
+    .line 876
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v4
@@ -2589,14 +2589,14 @@
 
     mul-int/lit8 v3, v3, 0x5
 
-    .line 876
+    .line 877
     add-int/lit8 v4, v3, 0x1
 
     array-length v5, v2
 
     if-ge v4, v5, :cond_ab
 
-    .line 877
+    .line 878
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2617,7 +2617,7 @@
 
     invoke-static {v4, v5, v6, v2, v3}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 878
+    .line 879
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->b:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -3668,7 +3668,7 @@
     .registers 6
 
     .prologue
-    .line 1244
+    .line 1245
     invoke-static {p0}, Ljava/lang/Math;->round(F)I
 
     move-result v0
@@ -3977,7 +3977,7 @@
     :goto_24
     cmpl-float v0, v1, v2
 
-    if-lez v0, :cond_c3
+    if-lez v0, :cond_c9
 
     .line 802
     invoke-interface {p4, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4007,7 +4007,7 @@
 
     if-gtz v3, :cond_6e
 
-    .line 835
+    .line 836
     :cond_3e
     :goto_3e
     return-void
@@ -4114,7 +4114,7 @@
 
     cmpl-float v1, v1, v3
 
-    if-lez v1, :cond_bb
+    if-lez v1, :cond_c1
 
     .line 808
     iget v1, p0, Lfr/testudo/spacecorsair/business/Element;->life:F
@@ -4131,14 +4131,19 @@
     .line 810
     iget-object v1, p3, Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;->sender:Lfr/testudo/spacecorsair/business/Element;
 
-    invoke-static {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModReaver;->slice(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;F)V
+    invoke-static {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModTestKit;->slice(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;F)V
 
     .line 811
+    iget-object v1, p3, Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;->sender:Lfr/testudo/spacecorsair/business/Element;
+
+    invoke-static {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModReaver;->slice(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;F)V
+
+    .line 812
     iget v0, p0, Lfr/testudo/spacecorsair/business/Element;->maxLife:F
 
     cmpl-float v0, v0, v2
 
-    if-lez v0, :cond_a5
+    if-lez v0, :cond_aa
 
     const/high16 v0, 0x42c80000    # 100.0f
 
@@ -4150,13 +4155,13 @@
 
     div-float v2, v0, v1
 
-    :cond_a5
+    :cond_aa
     iput v2, p0, Lfr/testudo/spacecorsair/business/Element;->lifeInPourc:F
 
-    .line 812
+    .line 813
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/Element;->lifeBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
-    if-eqz v0, :cond_b2
+    if-eqz v0, :cond_b7
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/Element;->lifeBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
@@ -4164,20 +4169,20 @@
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;->setValue(F)V
 
-    .line 813
-    :cond_b2
+    .line 814
+    :cond_b7
     const v0, 0x3a83126f    # 0.001f
 
     iput v0, p3, Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;->damage:F
 
-    .line 834
-    :goto_b7
+    .line 835
+    :goto_bc
     invoke-virtual {p0, p3}, Lfr/testudo/spacecorsair/business/Element;->applyProjectileHit(Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
-    goto :goto_3e
+    goto/16 :goto_3e
 
-    .line 815
-    :cond_bb
+    .line 816
+    :cond_c1
     iget v0, p0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
     iget v1, p0, Lfr/testudo/spacecorsair/business/Element;->maxLife:F
@@ -4186,28 +4191,28 @@
 
     iput v0, p3, Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;->damage:F
 
-    goto :goto_b7
+    goto :goto_bc
 
-    .line 821
-    :cond_c3
+    .line 822
+    :cond_c9
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-nez v0, :cond_d3
+    if-nez v0, :cond_d9
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLan;->isProxy(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    if-nez v0, :cond_d3
+    if-nez v0, :cond_d9
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLan;->isAlly(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_dd
+    if-eqz v0, :cond_e3
 
-    .line 823
-    :cond_d3
+    .line 824
+    :cond_d9
     int-to-float v0, p2
 
     mul-float/2addr v0, v7
@@ -4216,13 +4221,13 @@
 
     iput v0, p3, Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;->damage:F
 
-    .line 824
+    .line 825
     invoke-virtual {p0, p3}, Lfr/testudo/spacecorsair/business/Element;->applyProjectileHit(Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
     goto/16 :goto_3e
 
-    .line 827
-    :cond_dd
+    .line 828
+    :cond_e3
     int-to-float v0, p2
 
     mul-float/2addr v0, v7
@@ -4239,13 +4244,13 @@
 
     iput v0, p3, Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;->damage:F
 
-    .line 828
+    .line 829
     iget v0, p0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
-    .line 829
+    .line 830
     invoke-virtual {p0, p3}, Lfr/testudo/spacecorsair/business/Element;->applyProjectileHit(Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
-    .line 831
+    .line 832
     iget v1, p0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
     cmpg-float v0, v1, v0
@@ -4267,7 +4272,7 @@
 
     const/4 v5, 0x0
 
-    .line 1028
+    .line 1029
     if-eqz p1, :cond_c
 
     :try_start_5
@@ -4277,11 +4282,11 @@
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtPlace(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 1029
+    .line 1030
     :cond_c
     sput-boolean p1, Lfr/testudo/spacecorsair/mod/ModTitan;->dtOn:Z
 
-    .line 1030
+    .line 1031
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
@@ -4290,12 +4295,12 @@
 
     if-eqz v0, :cond_17
 
-    .line 1049
+    .line 1050
     :cond_16
     :goto_16
     return-void
 
-    .line 1031
+    .line 1032
     :cond_17
     sget v0, Lfr/testudo/spacecorsair/mod/ModTitan;->state:I
 
@@ -4305,7 +4310,7 @@
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtFired:Z
 
-    .line 1032
+    .line 1033
     :cond_1e
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtFired:Z
 
@@ -4319,7 +4324,7 @@
 
     if-eq v0, v4, :cond_16
 
-    .line 1034
+    .line 1035
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
@@ -4328,7 +4333,7 @@
 
     move v2, v5
 
-    .line 1035
+    .line 1036
     :goto_31
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
@@ -4338,7 +4343,7 @@
 
     if-ge v7, v0, :cond_bd
 
-    .line 1036
+    .line 1037
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v7}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -4347,7 +4352,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 1037
+    .line 1038
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
     if-nez v1, :cond_4c
@@ -4363,7 +4368,7 @@
     :cond_4c
     move v6, v4
 
-    .line 1038
+    .line 1039
     :goto_4d
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitan;->dtWant:Ljava/util/ArrayList;
 
@@ -4381,7 +4386,7 @@
 
     move v3, v4
 
-    .line 1039
+    .line 1040
     :goto_5c
     if-eqz v3, :cond_61
 
@@ -4389,7 +4394,7 @@
 
     move v2, v1
 
-    .line 1040
+    .line 1041
     :cond_61
     const/16 v1, 0x20
 
@@ -4425,7 +4430,7 @@
     :goto_7f
     invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 1035
+    .line 1036
     add-int/lit8 v0, v7, 0x1
 
     move v7, v0
@@ -4435,16 +4440,16 @@
     :cond_86
     move v6, v5
 
-    .line 1037
+    .line 1038
     goto :goto_4d
 
     :cond_88
     move v3, v5
 
-    .line 1038
+    .line 1039
     goto :goto_5c
 
-    .line 1040
+    .line 1041
     :cond_8a
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -4499,7 +4504,7 @@
 
     goto :goto_7f
 
-    .line 1042
+    .line 1043
     :cond_bd
     const-string v1, "v90doom"
 
@@ -4558,7 +4563,7 @@
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1043
+    .line 1044
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
@@ -4571,7 +4576,7 @@
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 1044
+    .line 1045
     const/4 v0, 0x0
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtFired:Z
@@ -4580,11 +4585,11 @@
 
     goto/16 :goto_16
 
-    .line 1046
+    .line 1047
     :catch_10b
     move-exception v0
 
-    .line 1047
+    .line 1048
     const-string v1, "v90doom"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -4609,7 +4614,7 @@
 
     goto/16 :goto_16
 
-    .line 1042
+    .line 1043
     :cond_126
     :try_start_126
     const-string v0, " FAIL"
@@ -4623,7 +4628,7 @@
     .registers 36
 
     .prologue
-    .line 985
+    .line 986
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -4634,7 +4639,7 @@
 
     move/from16 v23, v0
 
-    .line 986
+    .line 987
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModTitan;->growLen(I)F
 
     move-result v4
@@ -4645,7 +4650,7 @@
 
     move-result v21
 
-    .line 987
+    .line 988
     const/high16 v4, 0x40000000    # 2.0f
 
     move-object/from16 v0, p0
@@ -4660,7 +4665,7 @@
 
     mul-float/2addr v5, v4
 
-    .line 988
+    .line 989
     const-string v4, "vfx_lance_core"
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModFx;->tex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
@@ -4673,13 +4678,13 @@
 
     move/from16 v20, v4
 
-    .line 989
+    .line 990
     :goto_2b
     const v4, 0x3f0ccccd    # 0.55f
 
     mul-float v24, v5, v4
 
-    .line 990
+    .line 991
     const-wide/32 v4, 0x186a0
 
     rem-long v4, p6, v4
@@ -4696,7 +4701,7 @@
 
     mul-float v25, v4, v5
 
-    .line 991
+    .line 992
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitan;->b:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
@@ -4723,10 +4728,10 @@
 
     sub-float v26, v4, v5
 
-    .line 992
+    .line 993
     const/16 v27, 0x1c
 
-    .line 993
+    .line 994
     const/4 v4, 0x0
 
     move/from16 v22, v4
@@ -4738,7 +4743,7 @@
 
     if-gt v0, v1, :cond_170
 
-    .line 994
+    .line 995
     move/from16 v0, v22
 
     move/from16 v1, v27
@@ -4780,7 +4785,7 @@
 
     move v15, v4
 
-    .line 995
+    .line 996
     :goto_82
     sub-float v4, v15, v17
 
@@ -4790,7 +4795,7 @@
 
     if-gez v4, :cond_99
 
-    .line 993
+    .line 994
     :goto_8a
     add-int/lit8 v4, v22, 0x1
 
@@ -4798,7 +4803,7 @@
 
     goto :goto_5b
 
-    .line 988
+    .line 989
     :cond_8f
     const/4 v4, 0x0
 
@@ -4809,7 +4814,7 @@
     :cond_93
     move/from16 v17, v21
 
-    .line 994
+    .line 995
     goto :goto_72
 
     :cond_96
@@ -4817,7 +4822,7 @@
 
     goto :goto_82
 
-    .line 996
+    .line 997
     :cond_99
     const/high16 v4, 0x40000000    # 2.0f
 
@@ -4837,7 +4842,7 @@
 
     mul-float v19, v4, v5
 
-    .line 997
+    .line 998
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -4886,7 +4891,7 @@
 
     add-float/2addr v8, v4
 
-    .line 998
+    .line 999
     const-string v4, "fx_beam"
 
     const v9, 0x3ff33333    # 1.9f
@@ -4915,7 +4920,7 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 999
+    .line 1000
     const-string v4, "fx_lance"
 
     const/4 v9, 0x0
@@ -4964,10 +4969,10 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 1000
+    .line 1001
     if-eqz v20, :cond_158
 
-    .line 1002
+    .line 1003
     const/high16 v4, 0x40800000    # 4.0f
 
     mul-float v4, v4, v24
@@ -4984,7 +4989,7 @@
 
     add-float v18, v25, v4
 
-    .line 1003
+    .line 1004
     const-string v4, "vfx_lance_core"
 
     add-float/2addr v5, v7
@@ -5029,7 +5034,7 @@
 
     goto/16 :goto_8a
 
-    .line 1005
+    .line 1006
     :cond_158
     const-string v4, "fx_lance"
 
@@ -5053,7 +5058,7 @@
 
     goto/16 :goto_8a
 
-    .line 1008
+    .line 1009
     :cond_170
     const v4, 0x3df5c28f    # 0.12f
 
@@ -5081,7 +5086,7 @@
 
     move-result v8
 
-    .line 1009
+    .line 1010
     const-string v4, "fx_core"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5116,7 +5121,7 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 1010
+    .line 1011
     const-string v4, "fx_streak"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5151,7 +5156,7 @@
 
     invoke-static/range {v4 .. v14}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 1011
+    .line 1012
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v4
@@ -5162,14 +5167,14 @@
 
     if-gez v4, :cond_224
 
-    .line 1012
+    .line 1013
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v4
 
     double-to-float v6, v4
 
-    .line 1013
+    .line 1014
     const-string v4, "fx_glow"
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5246,7 +5251,7 @@
 
     invoke-static/range {v4 .. v17}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 1015
+    .line 1016
     :cond_224
     return-void
 .end method
@@ -5255,7 +5260,7 @@
     .registers 28
 
     .prologue
-    .line 922
+    .line 923
     sget v2, Lfr/testudo/spacecorsair/mod/ModTitan;->state:I
 
     const/4 v3, 0x2
@@ -5268,21 +5273,21 @@
 
     if-eq v2, v3, :cond_b
 
-    .line 980
+    .line 981
     :cond_a
     :goto_a
     return-void
 
-    .line 923
+    .line 924
     :cond_b
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModTitan;->kind(Lfr/testudo/spacecorsair/mod/ModCaps$Profile;)I
 
     move-result v3
 
-    .line 924
+    .line 925
     if-eqz v3, :cond_a
 
-    .line 925
+    .line 926
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -5293,24 +5298,24 @@
 
     move/from16 v24, v0
 
-    .line 926
+    .line 927
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->COL:[[F
 
     aget-object v25, v2, v3
 
-    .line 927
+    .line 928
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v20
 
-    .line 928
+    .line 929
     sget v2, Lfr/testudo/spacecorsair/mod/ModTitan;->state:I
 
     const/4 v4, 0x1
 
     if-ne v2, v4, :cond_ee
 
-    .line 930
+    .line 931
     const/4 v2, 0x0
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -5339,7 +5344,7 @@
 
     move-result v6
 
-    .line 931
+    .line 932
     const-wide/32 v4, 0x186a0
 
     rem-long v4, v20, v4
@@ -5356,7 +5361,7 @@
 
     mul-float v7, v2, v4
 
-    .line 932
+    .line 933
     const v2, 0x3f666666    # 0.9f
 
     const v4, 0x3dcccccd    # 0.1f
@@ -5379,12 +5384,12 @@
 
     add-float/2addr v2, v4
 
-    .line 933
+    .line 934
     const/4 v4, 0x2
 
     if-ne v3, v4, :cond_97
 
-    .line 934
+    .line 935
     const v3, 0x3f19999a    # 0.6f
 
     const v4, 0x3f666666    # 0.9f
@@ -5397,7 +5402,7 @@
 
     mul-float v5, v3, v2
 
-    .line 935
+    .line 936
     const-string v2, "vfx_doomsday_charge"
 
     move-object/from16 v0, p0
@@ -5434,7 +5439,7 @@
 
     goto/16 :goto_a
 
-    .line 937
+    .line 938
     :cond_97
     move-object/from16 v0, p0
 
@@ -5454,7 +5459,7 @@
 
     invoke-static {v4, v5, v8, v3, v9}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 938
+    .line 939
     const/high16 v3, 0x3e800000    # 0.25f
 
     const v4, 0x3f266666    # 0.65f
@@ -5467,7 +5472,7 @@
 
     mul-float v5, v3, v2
 
-    .line 939
+    .line 940
     const-string v2, "vfx_doomsday_charge"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5530,13 +5535,13 @@
 
     goto/16 :goto_a
 
-    .line 943
+    .line 944
     :cond_ee
     const/4 v2, 0x2
 
     if-ne v3, v2, :cond_163
 
-    .line 945
+    .line 946
     const/high16 v2, 0x3f800000    # 1.0f
 
     sget v3, Lfr/testudo/spacecorsair/mod/ModTitan;->timer:I
@@ -5551,14 +5556,14 @@
 
     move-result v13
 
-    .line 946
+    .line 947
     sget v2, Lfr/testudo/spacecorsair/mod/ModTitan;->novaRadius:F
 
     const/high16 v3, 0x40000000    # 2.0f
 
     mul-float v5, v2, v3
 
-    .line 947
+    .line 948
     const-string v2, "vfx_nova_ring"
 
     move-object/from16 v0, p0
@@ -5601,7 +5606,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 948
+    .line 949
     const-string v2, "vfx_nova_ring"
 
     move-object/from16 v0, p0
@@ -5656,7 +5661,7 @@
 
     goto/16 :goto_a
 
-    .line 951
+    .line 952
     :cond_163
     move-object/from16 v0, p0
 
@@ -5676,7 +5681,7 @@
 
     invoke-static {v2, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 952
+    .line 953
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->b:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const/4 v4, 0x0
@@ -5697,7 +5702,7 @@
 
     invoke-virtual {v2, v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;->applyRotatation(D)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 953
+    .line 954
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModTitan;->levSeq:Z
 
     if-eqz v2, :cond_1de
@@ -5734,13 +5739,13 @@
 
     mul-float v5, v2, v4
 
-    .line 955
+    .line 956
     :goto_1a8
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->REACH:[F
 
     aget v7, v2, v3
 
-    .line 956
+    .line 957
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -5765,7 +5770,7 @@
 
     add-float v12, v2, v4
 
-    .line 957
+    .line 958
     const v2, 0x3f666666    # 0.9f
 
     invoke-static {}, Ljava/lang/Math;->random()D
@@ -5780,7 +5785,7 @@
 
     add-float v6, v2, v4
 
-    .line 958
+    .line 959
     const/4 v2, 0x3
 
     if-ne v3, v2, :cond_1fe
@@ -5795,7 +5800,7 @@
 
     goto/16 :goto_a
 
-    .line 954
+    .line 955
     :cond_1de
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -5835,13 +5840,13 @@
 
     goto :goto_1a8
 
-    .line 959
+    .line 960
     :cond_1fe
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->beamWidth(Lfr/testudo/spacecorsair/business/player/PlayerShip;)F
 
     move-result v2
 
-    .line 961
+    .line 962
     const-string v8, "fx_beam"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5878,7 +5883,7 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 962
+    .line 963
     const-string v8, "fx_lance"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -5935,7 +5940,7 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 963
+    .line 964
     const-string v3, "vfx_lance_core"
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModFx;->tex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
@@ -5944,19 +5949,19 @@
 
     if-eqz v3, :cond_36a
 
-    .line 965
+    .line 966
     const v3, 0x3f0ccccd    # 0.55f
 
     mul-float/2addr v3, v2
 
-    .line 966
+    .line 967
     const/high16 v4, 0x40800000    # 4.0f
 
     mul-float/2addr v4, v3
 
     div-float v4, v7, v4
 
-    .line 967
+    .line 968
     const-wide/32 v8, 0x186a0
 
     rem-long v8, v20, v8
@@ -5973,7 +5978,7 @@
 
     mul-float v20, v8, v9
 
-    .line 968
+    .line 969
     sget-object v8, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v8, v8, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
@@ -6004,7 +6009,7 @@
 
     sub-float v13, v8, v9
 
-    .line 969
+    .line 970
     const-string v8, "vfx_lance_core"
 
     sget-object v9, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -6053,7 +6058,7 @@
 
     invoke-static/range {v8 .. v23}, Lfr/testudo/spacecorsair/mod/ModFx;->sprUV(Ljava/lang/String;FFFFFFFFFZFFFFZ)V
 
-    .line 973
+    .line 974
     :goto_2c6
     const-string v8, "fx_core"
 
@@ -6097,7 +6102,7 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 974
+    .line 975
     const-string v8, "fx_streak"
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -6132,7 +6137,7 @@
 
     invoke-static/range {v8 .. v18}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 976
+    .line 977
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -6143,14 +6148,14 @@
 
     if-gez v2, :cond_a
 
-    .line 977
+    .line 978
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
 
     double-to-float v4, v2
 
-    .line 978
+    .line 979
     const-string v2, "fx_glow"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -6229,7 +6234,7 @@
 
     goto/16 :goto_a
 
-    .line 971
+    .line 972
     :cond_36a
     const-string v8, "fx_lance"
 
@@ -6795,7 +6800,7 @@
     .registers 5
 
     .prologue
-    .line 1106
+    .line 1107
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -6806,7 +6811,7 @@
 
     invoke-interface {v0, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 1107
+    .line 1108
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -6823,7 +6828,7 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 1108
+    .line 1109
     return-void
 .end method
 
@@ -6831,7 +6836,7 @@
     .registers 7
 
     .prologue
-    .line 1093
+    .line 1094
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     neg-float v1, p2
@@ -6848,7 +6853,7 @@
 
     move-result-object v0
 
-    .line 1094
+    .line 1095
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitan;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/engine/Vector2;->add(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
@@ -6862,7 +6867,7 @@
     .registers 8
 
     .prologue
-    .line 1098
+    .line 1099
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-static {p1, p2, p3}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtAt(FFF)Lfr/testudo/spacecorsair/engine/Vector2;
@@ -6871,16 +6876,16 @@
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/engine/Vector2;->set(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 1099
+    .line 1100
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->updateSapCoords()V
 
-    .line 1100
+    .line 1101
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->setIaDisabled()V
 
-    .line 1101
+    .line 1102
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->addToCurrentLevel()V
 
-    .line 1102
+    .line 1103
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -6897,7 +6902,7 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 1103
+    .line 1104
     return-void
 .end method
 
@@ -6905,12 +6910,12 @@
     .registers 10
 
     .prologue
-    .line 1052
+    .line 1053
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->kind(Lfr/testudo/spacecorsair/business/player/PlayerShip;)I
 
     move-result v0
 
-    .line 1053
+    .line 1054
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->clear()V
@@ -6927,7 +6932,7 @@
 
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModTitan;->dtFired:Z
 
-    .line 1054
+    .line 1055
     if-eqz v0, :cond_1b
 
     const/4 v1, 0x2
@@ -6957,11 +6962,11 @@
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1090
+    .line 1091
     :goto_33
     return-void
 
-    .line 1055
+    .line 1056
     :cond_34
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitan;->span(Lfr/testudo/spacecorsair/business/player/PlayerShip;)F
 
@@ -6975,7 +6980,7 @@
 
     iget v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->spin:F
 
-    .line 1056
+    .line 1057
     iget-object v3, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const/4 v4, 0x0
@@ -6988,7 +6993,7 @@
 
     invoke-static {v3, v1, v4, v2, v5}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 1057
+    .line 1058
     const/4 v2, 0x1
 
     sget-object v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
@@ -7003,14 +7008,14 @@
 
     move-result v7
 
-    .line 1058
+    .line 1059
     const/high16 v2, 0x43160000    # 150.0f
 
     invoke-static {p0, v0, v2}, Lfr/testudo/spacecorsair/mod/ModTitan;->beamHalfAt(Lfr/testudo/spacecorsair/business/player/PlayerShip;IF)F
 
     move-result v8
 
-    .line 1059
+    .line 1060
     const-string v2, "v90doom"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -7085,7 +7090,7 @@
 
     aget v4, v4, v0
 
-    .line 1060
+    .line 1061
     invoke-static {p0, v0, v4}, Lfr/testudo/spacecorsair/mod/ModTitan;->beamHalfAt(Lfr/testudo/spacecorsair/business/player/PlayerShip;IF)F
 
     move-result v4
@@ -7120,17 +7125,17 @@
 
     move-result-object v0
 
-    .line 1059
+    .line 1060
     invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 1061
+    .line 1062
     add-int/lit8 v0, v7, 0xc
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/business/ennemis/EnnemisFactory;->newDefensor(I)Lfr/testudo/spacecorsair/business/ennemis/DefensorShip;
 
     move-result-object v0
 
-    .line 1062
+    .line 1063
     const/4 v2, 0x0
 
     const/high16 v3, 0x442f0000    # 700.0f
@@ -7141,12 +7146,12 @@
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtEnemy(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;FFFLjava/lang/String;Z)V
 
-    .line 1063
+    .line 1064
     invoke-static {v7}, Lfr/testudo/spacecorsair/business/ennemis/EnnemisFactory;->newAlbatros(I)Lfr/testudo/spacecorsair/business/ennemis/Albatros;
 
     move-result-object v0
 
-    .line 1064
+    .line 1065
     const v2, 0x3ec28f5c    # 0.38f
 
     mul-float/2addr v2, v6
@@ -7159,12 +7164,12 @@
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtEnemy(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;FFFLjava/lang/String;Z)V
 
-    .line 1065
+    .line 1066
     invoke-static {v7}, Lfr/testudo/spacecorsair/business/ennemis/EnnemisFactory;->newAlbatros(I)Lfr/testudo/spacecorsair/business/ennemis/Albatros;
 
     move-result-object v0
 
-    .line 1066
+    .line 1067
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModTitan;->radiusOf(Lfr/testudo/spacecorsair/business/Element;)F
 
     move-result v2
@@ -7175,7 +7180,7 @@
 
     add-float/2addr v2, v3
 
-    .line 1067
+    .line 1068
     const/high16 v3, 0x43160000    # 150.0f
 
     const-string v4, "enemy_beside_muzzle"
@@ -7184,12 +7189,12 @@
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtEnemy(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;FFFLjava/lang/String;Z)V
 
-    .line 1068
+    .line 1069
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newBigAsteroid()Lfr/testudo/spacecorsair/business/world/BigAsteroid;
 
     move-result-object v0
 
-    .line 1069
+    .line 1070
     neg-float v2, v6
 
     const v3, 0x3dcccccd    # 0.1f
@@ -7214,19 +7219,19 @@
 
     invoke-virtual {v0, v2, v3, v4}, Lfr/testudo/spacecorsair/business/world/BigAsteroid;->init(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;F)Lfr/testudo/spacecorsair/business/world/BigAsteroid;
 
-    .line 1070
+    .line 1071
     const-string v2, "big_asteroid"
 
     const/4 v3, 0x1
 
     invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtAdd(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;Z)V
 
-    .line 1071
+    .line 1072
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newAsteroid()Lfr/testudo/spacecorsair/business/world/Asteroid;
 
     move-result-object v0
 
-    .line 1072
+    .line 1073
     const v2, 0x3e4ccccd    # 0.2f
 
     mul-float/2addr v2, v6
@@ -7249,14 +7254,14 @@
 
     invoke-virtual {v0, v2, v3, v4}, Lfr/testudo/spacecorsair/business/world/Asteroid;->init(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;F)Lfr/testudo/spacecorsair/business/world/Asteroid;
 
-    .line 1073
+    .line 1074
     const-string v2, "asteroid"
 
     const/4 v3, 0x1
 
     invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtAdd(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;Z)V
 
-    .line 1074
+    .line 1075
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newMine()Lfr/testudo/spacecorsair/business/world/Mine;
 
     move-result-object v0
@@ -7265,7 +7270,7 @@
 
     const v3, 0x44bb8000    # 1500.0f
 
-    .line 1075
+    .line 1076
     invoke-static {v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtAt(FFF)Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-result-object v2
@@ -7286,19 +7291,19 @@
 
     move-result-object v0
 
-    .line 1076
+    .line 1077
     const-string v2, "mine"
 
     const/4 v3, 0x1
 
     invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->dtAdd(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;Z)V
 
-    .line 1077
+    .line 1078
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModWreck;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModWreck;-><init>()V
 
-    .line 1078
+    .line 1079
     const/4 v2, 0x0
 
     iput-object v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->tex:Lfr/testudo/spacecorsair/display/Texture;
@@ -7307,7 +7312,7 @@
 
     iput-object v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->art:Ljava/lang/String;
 
-    .line 1079
+    .line 1080
     const/high16 v2, 0x435c0000    # 220.0f
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->w:F
@@ -7332,7 +7337,7 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->v1:F
 
-    .line 1080
+    .line 1081
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModWreck;->getPhysicDimension()Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-result-object v2
@@ -7343,7 +7348,7 @@
 
     invoke-virtual {v2, v3, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 1081
+    .line 1082
     const v2, 0x47435000    # 50000.0f
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->maxLife:F
@@ -7358,7 +7363,7 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->srcClass:I
 
-    .line 1082
+    .line 1083
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const v3, 0x3dcccccd    # 0.1f
@@ -7373,7 +7378,7 @@
 
     invoke-virtual {v2, v1}, Lfr/testudo/spacecorsair/engine/Vector2;->set(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 1083
+    .line 1084
     iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModWreck;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const/4 v2, 0x0
@@ -7382,10 +7387,10 @@
 
     invoke-virtual {v1, v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 1084
+    .line 1085
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModWreck;->add(Lfr/testudo/spacecorsair/mod/ModWreck;)V
 
-    .line 1085
+    .line 1086
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitan;->dtSet:Ljava/util/ArrayList;
 
     invoke-virtual {v1, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
@@ -7406,7 +7411,7 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 1087
+    .line 1088
     sget v0, Lfr/testudo/spacecorsair/mod/ModTitan;->state:I
 
     const/4 v1, 0x3
@@ -7417,13 +7422,13 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModTitan;->timer:I
 
-    .line 1088
+    .line 1089
     :cond_1d5
     const/4 v0, 0x0
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModTitan;->state:I
 
-    .line 1089
+    .line 1090
     const/4 v0, 0x1
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModTitan;->request:Z
@@ -7435,7 +7440,7 @@
     .registers 5
 
     .prologue
-    .line 1259
+    .line 1260
     const/4 v0, 0x0
 
     :goto_1
@@ -7477,7 +7482,7 @@
 
     goto :goto_1
 
-    .line 1260
+    .line 1261
     :cond_26
     return-object p0
 .end method
@@ -7535,7 +7540,7 @@
     .registers 19
 
     .prologue
-    .line 897
+    .line 898
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -7544,19 +7549,19 @@
 
     int-to-float v2, v2
 
-    .line 898
+    .line 899
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitan;->COL:[[F
 
     aget-object v2, v2, p1
 
-    .line 899
+    .line 900
     const/4 v2, 0x2
 
     move/from16 v0, p1
 
     if-ne v0, v2, :cond_13b
 
-    .line 901
+    .line 902
     const/4 v2, 0x0
 
     move/from16 v16, v2
@@ -7568,7 +7573,7 @@
 
     if-ge v0, v2, :cond_83
 
-    .line 902
+    .line 903
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -7581,7 +7586,7 @@
 
     mul-double v6, v2, v4
 
-    .line 903
+    .line 904
     sget v2, Lfr/testudo/spacecorsair/mod/ModTitan;->novaRadius:F
 
     const v3, 0x3f59999a    # 0.85f
@@ -7594,7 +7599,7 @@
 
     mul-float/2addr v2, v3
 
-    .line 904
+    .line 905
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -7627,7 +7632,7 @@
 
     add-float/2addr v4, v2
 
-    .line 905
+    .line 906
     invoke-static {v6, v7}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v8
@@ -7650,7 +7655,7 @@
 
     mul-float/2addr v6, v2
 
-    .line 906
+    .line 907
     const-string v2, "fx_fire"
 
     const v7, 0x44228000    # 650.0f
@@ -7679,14 +7684,14 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 901
+    .line 902
     add-int/lit8 v2, v16, 0x1
 
     move/from16 v16, v2
 
     goto :goto_13
 
-    .line 908
+    .line 909
     :cond_83
     const/4 v2, 0x0
 
@@ -7699,7 +7704,7 @@
 
     if-ge v0, v2, :cond_df
 
-    .line 909
+    .line 910
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -7712,7 +7717,7 @@
 
     mul-double/2addr v4, v2
 
-    .line 910
+    .line 911
     sget v2, Lfr/testudo/spacecorsair/mod/ModTitan;->novaRadius:F
 
     const v3, 0x3e4ccccd    # 0.2f
@@ -7725,7 +7730,7 @@
 
     mul-float v6, v2, v3
 
-    .line 911
+    .line 912
     const-string v2, "fx_fire"
 
     move-object/from16 v0, p0
@@ -7784,14 +7789,14 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 908
+    .line 909
     add-int/lit8 v2, v16, 0x1
 
     move/from16 v16, v2
 
     goto :goto_86
 
-    .line 913
+    .line 914
     :cond_df
     const-string v2, "fx_shock"
 
@@ -7839,7 +7844,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 914
+    .line 915
     const-string v2, "fx_glow"
 
     move-object/from16 v0, p0
@@ -7886,7 +7891,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 916
+    .line 917
     :cond_13b
     return-void
 .end method
@@ -8668,7 +8673,7 @@
 
     const/4 v1, 0x0
 
-    .line 1212
+    .line 1213
     :try_start_2
     invoke-static {}, Lfr/testudo/spacecorsair/utils/SplashscreenDisplayer;->isDisplaying()Z
 
@@ -8676,23 +8681,23 @@
 
     if-eqz v2, :cond_9
 
-    .line 1217
+    .line 1218
     :cond_8
     :goto_8
     return v1
 
-    .line 1213
+    .line 1214
     :cond_9
     sget-boolean v2, Lfr/testudo/spacecorsair/utils/MenuDisplayer;->isMenuDisplaying:Z
 
     if-nez v2, :cond_8
 
-    .line 1214
+    .line 1215
     sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
 
-    .line 1215
+    .line 1216
     if-eqz v2, :cond_1f
 
     iget-boolean v3, v2, Lfr/testudo/spacecorsair/game/Game;->started:Z
@@ -8717,13 +8722,13 @@
 
     goto :goto_1d
 
-    .line 1216
+    .line 1217
     :catch_21
     move-exception v1
 
     move v1, v0
 
-    .line 1217
+    .line 1218
     goto :goto_8
 .end method
 
@@ -9178,14 +9183,14 @@
 
     const/4 v8, 0x1
 
-    .line 1225
+    .line 1226
     const-string v0, "<b>Titan</b>: +{0}% laser damage, +{1}% shield capacity, heavy turrets ({2}x damage per shot), {3} siege-missile tubes ({4}x damage, {5}% wider blast, slower reload)."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1226
+    .line 1227
     const/4 v0, 0x6
 
     new-array v3, v0, [Ljava/lang/String;
@@ -9238,7 +9243,7 @@
 
     aput-object v0, v3, v10
 
-    .line 1227
+    .line 1228
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
     if-nez v0, :cond_15a
@@ -9274,19 +9279,19 @@
 
     aput-object v4, v3, v0
 
-    .line 1226
+    .line 1227
     invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->fill(Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 1228
+    .line 1229
     const-string v2, "<b>Doomsday Lance</b> (DOOMSDAY button): immobilizes the titan and disables its weapons for a {0} s charge, then fires a {1} s lance ({2} range, {3}% of hull width) that destroys everything in its path, taking up to {4}% of a titan\'s hull and {5}% of a capital\'s, flagship\'s or mission boss\'s hull per shot (ignores resistances); any other ship, asteroid, mine or wreck it touches is destroyed. While firing, turn speed is limited to {6} deg/s; afterward, movement resumes, but weapons stay offline for {7} s while the titan vents. Cooldown: {8} s."
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1229
+    .line 1230
     const/16 v3, 0x9
 
     new-array v3, v3, [Ljava/lang/String;
@@ -9337,7 +9342,7 @@
 
     const/high16 v4, 0x41200000    # 10.0f
 
-    .line 1230
+    .line 1231
     invoke-static {v4}, Ljava/lang/Math;->round(F)I
 
     move-result v4
@@ -9366,7 +9371,7 @@
 
     const/high16 v5, 0x40a00000    # 5.0f
 
-    .line 1231
+    .line 1232
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dec(F)Ljava/lang/String;
 
     move-result-object v5
@@ -9397,19 +9402,19 @@
 
     aput-object v5, v3, v4
 
-    .line 1229
+    .line 1230
     invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitan;->fill(Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 1232
+    .line 1233
     const-string v3, "<b>Anchor Stance</b> (passive): after {0} s at a complete stop, the titan anchors and raises a hex shield wall across its bow, blocking enemy shots and protecting ships behind it. The wall has a separate shield ({1}% of the equipped shield\'s capacity, takes {2}% less damage) that recharges in {3} s only while the wall is down; hold the stick for {4} s to lift the anchor, and the wall folds {5} s later."
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 1233
+    .line 1234
     const/4 v4, 0x6
 
     new-array v4, v4, [Ljava/lang/String;
@@ -9448,7 +9453,7 @@
 
     const-wide/16 v6, 0x19
 
-    .line 1234
+    .line 1235
     invoke-static {v6, v7}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
 
     move-result-object v5
@@ -9473,12 +9478,12 @@
 
     aput-object v5, v4, v1
 
-    .line 1233
+    .line 1234
     invoke-static {v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitan;->fill(Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1235
+    .line 1236
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -9543,7 +9548,7 @@
 
     return-object v0
 
-    .line 1227
+    .line 1228
     :cond_15a
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
@@ -9556,7 +9561,7 @@
     .registers 3
 
     .prologue
-    .line 1240
+    .line 1241
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
     move-result v0
@@ -10408,20 +10413,20 @@
     .prologue
     const/high16 v0, 0x42200000    # 40.0f
 
-    .line 839
+    .line 840
     :try_start_2
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/Element;->getPhysicDimension()Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-result-object v1
 
-    .line 840
+    .line 841
     if-nez v1, :cond_9
 
-    .line 842
+    .line 843
     :goto_8
     return v0
 
-    .line 840
+    .line 841
     :cond_9
     iget v2, v1, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
@@ -10439,7 +10444,7 @@
 
     goto :goto_8
 
-    .line 841
+    .line 842
     :catch_15
     move-exception v1
 
@@ -10491,7 +10496,7 @@
     .prologue
     const-wide/16 v4, 0x3e8
 
-    .line 1255
+    .line 1256
     rem-long v0, p0, v4
 
     const-wide/16 v2, 0x0
@@ -11939,8 +11944,8 @@
     .registers 14
 
     .prologue
-    .line 885
     .line 886
+    .line 887
     const/4 v2, 0x1
 
     move v8, v2
@@ -11954,14 +11959,14 @@
 
     if-gt v8, v2, :cond_5f
 
-    .line 887
+    .line 888
     int-to-float v2, v8
 
     const/high16 v3, 0x40c00000    # 6.0f
 
     div-float v3, v2, v3
 
-    .line 888
+    .line 889
     sub-float v2, p2, p0
 
     mul-float/2addr v2, v3
@@ -11983,7 +11988,7 @@
     :goto_1c
     add-float/2addr v2, v4
 
-    .line 889
+    .line 890
     sub-float v4, p3, p1
 
     mul-float/2addr v3, v4
@@ -12005,7 +12010,7 @@
     :goto_2d
     add-float/2addr v3, v4
 
-    .line 890
+    .line 891
     const/4 v4, 0x0
 
     aget v4, p4, v4
@@ -12046,7 +12051,7 @@
 
     invoke-static/range {v0 .. v7}, Lfr/testudo/spacecorsair/mod/ModFx;->line(FFFFFFFF)V
 
-    .line 886
+    .line 887
     add-int/lit8 v4, v8, 0x1
 
     move v8, v4
@@ -12057,19 +12062,19 @@
 
     goto :goto_4
 
-    .line 888
+    .line 889
     :cond_5b
     const/4 v2, 0x0
 
     goto :goto_1c
 
-    .line 889
+    .line 890
     :cond_5d
     const/4 v3, 0x0
 
     goto :goto_2d
 
-    .line 894
+    .line 895
     :cond_5f
     return-void
 .end method

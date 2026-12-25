@@ -371,6 +371,7 @@ public final class ModIronclad {
     /** Smali hook (hooks68b) in PlayerShip.onDestroyed: the local player's ship blew up. */
     public static void playerDestroyed(PlayerShip ps) {
         try {
+            if (ps != null && ps == ObjectRegistry.INSTANCE.playerShip) ModTestKit.playerDied();   // dev test kit (test profile only)
             if (ps != null && ps == ObjectRegistry.INSTANCE.playerShip) playerDied();
         } catch (Throwable t) {
             // ModCaps.tick still tries

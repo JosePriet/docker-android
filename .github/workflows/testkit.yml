@@ -1,0 +1,75 @@
+# Emulator proof for the dev test kit (tests/testkit/run.sh). Builds the APK from this commit and signs it with a key
+# made on the runner and thrown away with it, so no release key is needed and the APK can never be released:
+# the matching pin exists only in this checkout. Results are a workflow artifact; nothing is pushed.
+name: testkit
+on:
+  push:
+    branches: [claude/project-thread-uo5se3]
+    paths: ['tests/testkit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testkit
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Build with a throwaway signer
+        shell: bash
+        run: |
+          set -euo pipefail
+          pip install -q pillow numpy
+          keytool -genkeypair -keystore work/key.p12 -storetype PKCS12 -storepass android \
+            -keypass android -alias fixture -keyalg RSA -keysize 2048 -dname CN=Disposable -validity 2
+          keytool -exportcert -keystore work/key.p12 -storepass android -alias fixture |
+            sha256sum | cut -d' ' -f1 > scripts/release-cert.sha256
+          MODVER_NAME=v50-testkit bash scripts/check.sh 57
+          rm -f work/key.p12
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the test kit
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: default
+          profile: pixel_4
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-build: "7425822"
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          emulator-boot-timeout: 600
+          script: bash tests/testkit/run.sh out/space-corsair-mod-signed-v57.apk
+      - name: Collect evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          cp -r out/. evidence/ || true
+          find evidence -name '*.apk' -delete
+          rm -rf evidence/.candidate.*
+          echo "sha ${{ github.sha }}" > evidence/RUN.txt
+          tail -40 evidence/progress.txt >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testkit
+          path: evidence
+          if-no-files-found: error
+      - name: Require the pass marker
+        if: always()
+        run: grep -q 'RESULT TESTKIT-OK' out/progress.txt
