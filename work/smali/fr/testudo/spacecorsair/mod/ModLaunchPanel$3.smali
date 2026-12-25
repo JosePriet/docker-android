@@ -114,11 +114,11 @@
 
     cmp-long v2, v2, v4
 
-    if-eqz v2, :cond_3c
+    if-eqz v2, :cond_40
 
-    iget v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->elapsed:I
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
-    int-to-long v2, v2
+    iget v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->elapsed:I
 
     iget-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->last:J
 
@@ -128,14 +128,16 @@
 
     move-result-wide v4
 
-    add-long/2addr v2, v4
+    long-to-int v4, v4
 
-    long-to-int v2, v2
+    invoke-virtual {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->step(II)I
+
+    move-result v2
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->elapsed:I
 
     .line 127
-    :cond_3c
+    :cond_40
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->last:J
 
     .line 128
@@ -143,7 +145,7 @@
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->val$duration:I
 
-    if-lt v0, v1, :cond_4c
+    if-lt v0, v1, :cond_50
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
@@ -154,7 +156,7 @@
     goto :goto_e
 
     .line 129
-    :cond_4c
+    :cond_50
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$3;->elapsed:I

@@ -52,6 +52,22 @@ public final class VPrologue {
             && !ModPrologue.blockSave(), "menu remains usable until briefing is visible");
         check(!ModPrologue.expired(2999, false) && ModPrologue.expired(3000, false)
             && !ModPrologue.expired(5999, true) && ModPrologue.expired(6000, true), "retry and fallback");
+        // Handover: the launch panel stays up until the bay itself has been drawn.
+        check(ModPrologue.entering() && !ModPrologue.onScreen(), "accepted (no UI here), fight still loading");
+        ModPrologue.active = true;
+        for (int i = 0; i < 5; i++) ModPrologue.draw(null);
+        check(!ModPrologue.onScreen(), "old sector frames do not count");
+        check(ModPrologue.holding() && ModIntro.dt(40) == 0 && ModIntro.touch(null), "fight stands still while loading");
+        ModPrologue.bayFrames = 0; // enter() after the level swap
+        ModPrologue.draw(null);
+        ModPrologue.draw(null);
+        check(!ModPrologue.onScreen() && ModIntro.dt(40) == 0, "second bay frame not shown yet");
+        ModPrologue.draw(null);
+        check(ModPrologue.onScreen() && !ModPrologue.holding() && !ModIntro.touch(null), "bay on screen, controls live");
+        for (int i = 0; i < 5; i++) ModPrologue.draw(null);
+        check(ModPrologue.onScreen() && ModPrologue.bayFrames == 3, "count stops");
+        ModPrologue.active = false;
+        check(!ModPrologue.onScreen() && !ModPrologue.holding(), "no fight, no handover");
         System.out.println("VPROLOGUE VALUES-OK");
     }
 }

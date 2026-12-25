@@ -51,7 +51,7 @@
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->preFrame()V
 
     .line 38
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->holding()Z
 
     move-result v2
 
@@ -238,7 +238,7 @@
 
     if-nez v0, :cond_a
 
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->holding()Z
 
     move-result v0
 

@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 87
+    .line 127
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->val$f:Ljava/io/File;
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 89
+    .line 129
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing$1;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
@@ -79,22 +79,13 @@
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 92
+    .line 131
     :goto_1d
     return-void
 
-    .line 90
+    .line 130
     :cond_1e
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
-
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing$1;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
-
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->val$f:Ljava/io/File;
-
-    iput-object v1, v0, Lfr/testudo/spacecorsair/mod/ModBriefing;->cache:Ljava/io/File;
-
-    .line 91
-    :try_start_26
+    :try_start_1e
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing$1;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
@@ -102,12 +93,12 @@
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->val$f:Ljava/io/File;
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModBriefing;->play(Ljava/io/File;)V
-    :try_end_2f
-    .catch Ljava/lang/RuntimeException; {:try_start_26 .. :try_end_2f} :catch_30
+    :try_end_27
+    .catch Ljava/lang/RuntimeException; {:try_start_1e .. :try_end_27} :catch_28
 
     goto :goto_1d
 
-    :catch_30
+    :catch_28
     move-exception v0
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
@@ -115,6 +106,10 @@
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing$1;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModBriefing;->stop()V
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->val$f:Ljava/io/File;
+
+    invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
     goto :goto_1d
 .end method

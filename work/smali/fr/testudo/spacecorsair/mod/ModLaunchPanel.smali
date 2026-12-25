@@ -292,17 +292,17 @@
     .registers 6
 
     .prologue
-    .line 136
+    .line 138
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->page:I
 
-    .line 137
+    .line 139
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->artRequest:I
 
     add-int/lit8 v1, v1, 0x1
 
     iput v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->artRequest:I
 
-    .line 138
+    .line 140
     new-instance v2, Ljava/lang/Thread;
 
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;
@@ -313,10 +313,10 @@
 
     invoke-direct {v2, v3, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 145
+    .line 147
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
 
-    .line 146
+    .line 148
     return-void
 .end method
 
@@ -408,7 +408,7 @@
     .registers 3
 
     .prologue
-    .line 134
+    .line 136
     return-void
 .end method
 
@@ -770,21 +770,31 @@
     return-void
 .end method
 
+.method step(II)I
+    .registers 4
+
+    .prologue
+    .line 135
+    add-int v0, p1, p2
+
+    return v0
+.end method
+
 .method warp(Ljava/lang/String;)V
     .registers 6
 
     .prologue
-    .line 149
+    .line 151
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->reset()V
 
-    .line 150
+    .line 152
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
 
     invoke-direct {v0, v1}, Landroid/graphics/Paint;-><init>(I)V
 
-    .line 151
+    .line 153
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->root:Landroid/widget/FrameLayout;
 
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;
@@ -795,11 +805,11 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
 
-    .line 167
+    .line 169
     const/16 v0, 0x28a
 
     invoke-virtual {p0, v0, p1}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->animate(ILjava/lang/String;)V
 
-    .line 168
+    .line 170
     return-void
 .end method

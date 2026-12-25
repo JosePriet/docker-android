@@ -35,13 +35,13 @@ public final class ModIntro {
     public static long dt(long elapsed) {
         if (ModEntry.hold) { ModNotice.capture(); return 0; }
         ModPrologue.preFrame();
-        if (ModPrologue.visible()) return 0L;
+        if (ModPrologue.holding()) return 0L;
         ModLan.preFrame();   // audit E8: guest back to its own missions
         if (fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE.game.mapMode) ModGameQueue.drain();   // the map skips ModCaps.tick
         return ModTestSpeed.scale(ModVfx.warp(elapsed));   // dev test kit: battle test speed (test profile only)
     }
 
-    public static boolean touch(MotionEvent e) { return ModEntry.hold || ModPrologue.visible(); }
+    public static boolean touch(MotionEvent e) { return ModEntry.hold || ModPrologue.holding(); }
 
     public static boolean holdDialog(GameThread gt, int image, int charName, int text, int delay, boolean force, String post) {
         return ModPrologue.waiting() || ModPrologue.active || ModEntry.defer(gt, image, charName, text, delay, force, post);

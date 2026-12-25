@@ -21,7 +21,19 @@ final class ModEntry {
         prefs(c).edit().putInt("recovery", cause).putBoolean("test", ModTestMode.on).commit();
     }
 
+    /** The manifest gives Main a black, title-less theme (src/set_theme.py), so the start window is dark. The menus and
+     *  dialogs opened from Main keep the system default theme they always had, now over a dark window background.
+     *  Runs before the window has any view. */
+    private static void window(Activity a) {
+        try {
+            a.setTheme(android.os.Build.VERSION.SDK_INT < 24 ? android.R.style.Theme_DeviceDefault
+                : android.R.style.Theme_DeviceDefault_Light_DarkActionBar);
+            a.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(ModLaunchPanel.INK));
+        } catch (RuntimeException e) { ModFault.log("ModEntry.window", e); }
+    }
+
     static boolean attach(final Activity a) {
+        window(a);
         SharedPreferences p = prefs(a);
         if (p.contains("recovery")) {
             recovery = p.getInt("recovery", 0);

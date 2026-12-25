@@ -68,21 +68,24 @@
 
     const/4 v1, 0x0
 
-    .line 25
+    .line 36
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModEntry;->window(Landroid/app/Activity;)V
+
+    .line 37
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
 
-    .line 26
+    .line 38
     const-string v3, "recovery"
 
     invoke-interface {v2, v3}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_2c
+    if-eqz v3, :cond_2f
 
-    .line 27
+    .line 39
     const-string v3, "recovery"
 
     invoke-interface {v2, v3, v1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
@@ -91,7 +94,7 @@
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModEntry;->recovery:I
 
-    .line 28
+    .line 40
     const-string v3, "test"
 
     invoke-interface {v2, v3, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -100,7 +103,7 @@
 
     sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModEntry;->test:Z
 
-    .line 29
+    .line 41
     invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object v2
@@ -113,64 +116,64 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 31
-    :cond_2c
+    .line 43
+    :cond_2f
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModEntry;->completed:Z
 
-    if-eqz v2, :cond_31
+    if-eqz v2, :cond_34
 
-    .line 52
-    :goto_30
+    .line 64
+    :goto_33
     return v0
 
-    .line 32
-    :cond_31
+    .line 44
+    :cond_34
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModDev;->noDialog(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_40
+    if-eqz v2, :cond_43
 
     sget v2, Lfr/testudo/spacecorsair/mod/ModEntry;->recovery:I
 
-    if-eqz v2, :cond_3e
+    if-eqz v2, :cond_41
 
-    :goto_3b
+    :goto_3e
     sput v1, Lfr/testudo/spacecorsair/mod/ModEntry;->recovery:I
 
-    goto :goto_30
+    goto :goto_33
 
-    :cond_3e
+    :cond_41
     move v0, v1
 
-    goto :goto_3b
+    goto :goto_3e
 
-    .line 33
-    :cond_40
+    .line 45
+    :cond_43
     const-class v1, Lfr/testudo/spacecorsair/mod/ModEntry;
 
     monitor-enter v1
 
     const/4 v2, 0x0
 
-    :try_start_44
+    :try_start_47
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModEntry;->welcome:Ljava/lang/Runnable;
 
     monitor-exit v1
-    :try_end_47
-    .catchall {:try_start_44 .. :try_end_47} :catchall_61
+    :try_end_4a
+    .catchall {:try_start_47 .. :try_end_4a} :catchall_64
 
-    .line 34
+    .line 46
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModEntry;->hold:Z
 
-    .line 35
+    .line 47
     sget v1, Lfr/testudo/spacecorsair/mod/ModEntry;->generation:I
 
     add-int/lit8 v1, v1, 0x1
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModEntry;->generation:I
 
-    .line 37
+    .line 49
     new-instance v2, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -185,16 +188,16 @@
 
     invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    goto :goto_30
+    goto :goto_33
 
-    .line 33
-    :catchall_61
+    .line 45
+    :catchall_64
     move-exception v0
 
-    :try_start_62
+    :try_start_65
     monitor-exit v1
-    :try_end_63
-    .catchall {:try_start_62 .. :try_end_63} :catchall_61
+    :try_end_66
+    .catchall {:try_start_65 .. :try_end_66} :catchall_64
 
     throw v0
 .end method
@@ -203,7 +206,7 @@
     .registers 16
 
     .prologue
-    .line 57
+    .line 69
     const-class v8, Lfr/testudo/spacecorsair/mod/ModEntry;
 
     monitor-enter v8
@@ -217,13 +220,13 @@
 
     const/4 v0, 0x0
 
-    .line 64
+    .line 76
     :goto_8
     monitor-exit v8
 
     return v0
 
-    .line 58
+    .line 70
     :cond_a
     :try_start_a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModEntry;->welcome:Ljava/lang/Runnable;
@@ -252,13 +255,13 @@
     :try_end_1c
     .catchall {:try_start_a .. :try_end_1c} :catchall_1e
 
-    .line 64
+    .line 76
     :cond_1c
     const/4 v0, 0x1
 
     goto :goto_8
 
-    .line 57
+    .line 69
     :catchall_1e
     move-exception v0
 
@@ -271,7 +274,7 @@
     .registers 3
 
     .prologue
-    .line 68
+    .line 80
     const-class v1, Lfr/testudo/spacecorsair/mod/ModEntry;
 
     monitor-enter v1
@@ -281,25 +284,25 @@
     :try_start_4
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModEntry;->completed:Z
 
-    .line 69
+    .line 81
     const/4 v0, 0x0
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModEntry;->recovery:I
 
-    .line 70
+    .line 82
     const/4 v0, 0x0
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModEntry;->hold:Z
 
-    .line 71
+    .line 83
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModEntry;->welcome:Ljava/lang/Runnable;
 
-    .line 72
+    .line 84
     const/4 v2, 0x0
 
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModEntry;->welcome:Ljava/lang/Runnable;
 
-    .line 73
+    .line 85
     if-eqz v0, :cond_1c
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->waiting()Z
@@ -312,13 +315,13 @@
     :try_end_1c
     .catchall {:try_start_4 .. :try_end_1c} :catchall_1e
 
-    .line 74
+    .line 86
     :cond_1c
     monitor-exit v1
 
     return-void
 
-    .line 68
+    .line 80
     :catchall_1e
     move-exception v0
 
@@ -374,4 +377,57 @@
     move-result-object v0
 
     return-object v0
+.end method
+
+.method private static window(Landroid/app/Activity;)V
+    .registers 4
+
+    .prologue
+    .line 29
+    :try_start_0
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x18
+
+    if-ge v0, v1, :cond_1c
+
+    const v0, 0x1030128
+
+    :goto_9
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->setTheme(I)V
+
+    .line 31
+    invoke-virtual {p0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
+
+    move-result-object v0
+
+    new-instance v1, Landroid/graphics/drawable/ColorDrawable;
+
+    const v2, -0xfaf4ea
+
+    invoke-direct {v1, v2}, Landroid/graphics/drawable/ColorDrawable;-><init>(I)V
+
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
+    :try_end_1b
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_1b} :catch_20
+
+    .line 33
+    :goto_1b
+    return-void
+
+    .line 30
+    :cond_1c
+    const v0, 0x103013f
+
+    goto :goto_9
+
+    .line 32
+    :catch_20
+    move-exception v0
+
+    const-string v1, "ModEntry.window"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_1b
 .end method

@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 141
+    .line 143
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4$1;->val$b:Landroid/graphics/Bitmap;
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 142
+    .line 144
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;
 
     iget v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$4;->val$request:I

@@ -18,3 +18,12 @@ Timing, format and size passed, and so did the owner's notes for the ambush. Def
 console log and emblem cut at the left edge; Bloodforge and an alarm lamp under the Skip button; docking arms floating; account screen emptying in one frame at 18 s; wreck without its turrets and Bloodforge jumping to the corner at 2.5 s; Corvette turrets snapping; lance entering the caption area; near-white warp flash; wrong statement here about what is drawn by code.
 
 Not tested: playback in the game or on a phone, and the sound by ear.
+
+## Follow-up 2026-12-25: rescue sound and nine-ship brief
+
+- `tools/cinematic/render.py`: new sound mix for `genesis_recovery.mp4` (`recovery_sound()`), built from the game's stock
+  sounds. `--sound` replaces only the audio track of an existing master; the picture is untouched. Needs scipy.
+  Measured -15.6 LUFS, peak -0.9 dBFS. Not checked by ear. Verifier findings fixed: beacon beeps moved onto the light
+  flashes (4.4, 9.25, 10.25 s), leftover wav removed after `--sound`, engine counts added to the brief.
+- `codex/onboarding/ART-BRIEF-4.md`: angle renders for the other nine ships in the Bloodforge v3 look (owner pick).
+- No game code, APK or pack change.
