@@ -29,10 +29,10 @@
     .registers 2
 
     .prologue
-    .line 76
+    .line 86
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 78
+    .line 88
     const/4 v0, -0x1
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;->top:I
@@ -46,7 +46,7 @@
     .registers 2
 
     .prologue
-    .line 80
+    .line 90
     const/4 v0, -0x1
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;->top:I
@@ -62,7 +62,7 @@
     .registers 7
 
     .prologue
-    .line 83
+    .line 93
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;->top:I
 
     if-le p3, v0, :cond_14
@@ -73,7 +73,7 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;->still:I
 
-    .line 85
+    .line 95
     :cond_9
     add-int/lit8 v0, p4, -0x1
 
@@ -88,7 +88,7 @@
     :goto_13
     return v0
 
-    .line 84
+    .line 94
     :cond_14
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;->still:I
 

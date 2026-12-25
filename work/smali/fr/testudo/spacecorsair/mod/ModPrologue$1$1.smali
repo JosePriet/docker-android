@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 173
+    .line 176
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModPrologue$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;->val$a:Landroid/app/Activity;
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 175
+    .line 178
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModPrologue$1;
 
     iget v0, v0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ticket:I
@@ -77,13 +77,13 @@
 
     if-nez v0, :cond_1e
 
-    .line 176
+    .line 179
     const/4 v0, 0x1
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$202(Z)Z
 
-    .line 177
+    .line 180
     :cond_1e
     return-void
 .end method

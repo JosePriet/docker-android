@@ -130,6 +130,9 @@ public final class ModPrologue {
      *  shows only after its draw call, so the third draw means the second one is up. */
     static boolean onScreen() { return active && bayFrames >= 3; }
 
+    /** Game time stands still and the ship takes no touches: a launch page is up, or the bay is not on screen yet. */
+    static boolean holding() { return visible() || (active && bayFrames < 3); }
+
     static void dismissed(ModBriefing b) {
         if (cardOwner == b) cardOwner = null;
     }
@@ -253,7 +256,7 @@ public final class ModPrologue {
     public static float damage(PlayerShip ps, float amount) {
         if (!active) return ModLan.duelFloor(ps, amount);   // v49: LAN duel rounds end at 1 hull
         if (ps == null || amount <= 0) return amount;
-        if (ending) return 0f;
+        if (ending || holding()) return 0f;
         try {
             float room = ps.life - ps.maxLife * HULL_FLOOR;
             return room <= 0 ? 0f : Math.min(amount, room);
