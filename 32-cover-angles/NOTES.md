@@ -317,3 +317,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **leviathan** · v3 raises the amber spine and separates the gold rails from the stepped gun decks.  
   Six twins face the bow. Three blue drive housings sit above an independent ribbed keel.
+
+- **monolith** · v3 spreads both articulated wings in all views using the flight cover, with a raised fork and tiered tail.  
+  Three twin guns aim forward. In the rear view short cylindrical stubs remain behind the breeches.
