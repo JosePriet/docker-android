@@ -332,3 +332,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **secret_reaver** · v3 separates the serrated pincers and raises three twin guns on each side of the scale ridge.  
   Six drives in two banks of three. The ventral ribs expose pipework, with some red scale overlap at the forward keel.
+
+- **imperator** · v3 stacks projecting riveted slabs over pistons, with an antenna crown, three twins, six rotaries and four grilles.  
+  Rear rotaries turned locally toward the bow. Their yellow muzzle rings remain visible from behind.
