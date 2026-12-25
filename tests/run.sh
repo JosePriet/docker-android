@@ -496,6 +496,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     waitdl() { for k in $(seq 1 40); do sleep 10; dump $1_$k; grep -qiE 'Restart the game|refused|failed|damaged|not enough' $OUT/last.xml && break; done; shot $1
       log "EVIDENCE $1 ($((k*10)) s): $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Restart|Content|refused|fail|space|damaged' | tr '\n' ' ')"; }
     restart() { tap_text "^(Restart the game now|RESTART THE GAME NOW)" $1 || { log "restart: force-stop + relaunch"; a shell am force-stop $PKG; sleep 3; }; sleep 30; [ -z "$(timeout 5 adb shell pidof $PKG)" ] && { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 25; }; need $1; }
+    credits() { log "EVIDENCE credits $1: $(a shell cat /data/data/$PKG/files/inventory | grep -oE '"(credit|inapCredit)":[0-9.E]+' | tr '\n' ' ')"; }
     texts() { grep -o 'text="[^"]*"' $OUT/last.xml 2>/dev/null | grep -v 'text=""' | tr '\n' ' ' | cut -c1-600; }
     # poll the launch pages until the pattern shows
     page() { for k in $(seq 1 ${3:-20}); do dump $1; grep -qE "$2" $OUT/last.xml 2>/dev/null && return 0; sleep 3; done; log "page $1: '$2' not seen; $(texts)"; return 1; }
@@ -513,7 +514,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     tap_text "^(Install|INSTALL|Update|UPDATE)( |$)" r50_install; sleep 40; shot r50_installed
     a shell dumpsys package $PKG | grep -E "lastUpdateTime" > $OUT/upd_after.txt
     log "EVIDENCE reinstall: before $(tr -d ' ' < $OUT/upd_before.txt) after $(tr -d ' ' < $OUT/upd_after.txt); now $(a shell dumpsys package $PKG | grep -E 'versionName|versionCode' | tr -s ' ' | tr '\n' ' ')"
-    files after_game_update
+    files after_game_update; credits before_v50
     a shell "rm -f $T/corsair_nodialog"   # this flag also skips the v96 launch flow (ModEntry.attach)
     a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
     page r50_packs 'text="ART PACKS"'; need r50_packs; shot r50_packs
@@ -529,7 +530,9 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     for k in 1 2 3 4 5 6 7 8 9 10; do shot r50_slide_$k; sleep 1; done
     page r50_after 'text="START' 20; need r50_after; shot r50_after
     log "EVIDENCE prompt after packs (expect none): $(grep -cE 'Update available|ART PACKS' $OUT/last.xml)"
-    log "EVIDENCE chain live: $(grep -E 'ModTest.*: content' $LG | tail -4 | sed 's/^.*): //' | tr '\n' ' ')"
+    # without corsair_nodialog the game writes no ModTest lines: read the chain the running game booted with
+    log "EVIDENCE chain live: content chain $(a shell cat /data/data/$PKG/app_content/active.txt | tr -d '\r' | awk 'NF{printf "%s%s:%s", (n++ ? "," : ""), $1, substr($2,1,16)} END{printf " (%d active packs)", n}')"
+    credits after_packs
     tap_text "^Change cover( |$)" r50_covers; page r50_cover_1 '(Use cover|In use|No covers)'; sleep 3; dump r50_cover_1; shot r50_cover_1
     log "EVIDENCE cover picker: $(texts)"
     for k in 2 3 4 5; do tap_text "^Next( |$)" r50_next_$k; sleep 4; dump r50_cover_$k; shot r50_cover_$k; log "cover $k: $(texts)"; done
@@ -544,7 +547,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
     page r51_offer 'text="NEW GAME VERSION'; shot r51_offer; log "EVIDENCE next version offer: $(texts)"
     tap_text "^Later( |$)" r51_later; page r51_title 'text="START' 20; shot r51_title; log "EVIDENCE title after Later: $(texts)"
-    files final
+    files final; credits final
     grep -E "ModTest.*: (update|content)|ModFault|FATAL|AndroidRuntime: |OutOfMemory" $LG > $OUT/rel10_events.txt
     a shell "rm -f $T/corsair_upd_url"
     finish; exit 0

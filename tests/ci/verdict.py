@@ -21,7 +21,7 @@ BUILDS = {"48": "55", "49": "56", "50": "57"}
 def check_chain(line, release):
     # ModContent.keyOf logs active pack IDs and their 16-digit digest prefixes.
     manifest = Path("scenario/tests", "rel" + release, "manifest.txt").read_text()
-    actual = re.findall(r"content chain ([^ ]+) \([1-9][0-9]* files\)", line)
+    actual = re.findall(r"content chain ([^ ]+) \([1-9][0-9]* (?:files|active packs)\)", line)
     require(actual, "missing live content chain for v" + release)
     expected = []
     for row in manifest.splitlines():
@@ -89,6 +89,8 @@ def rel10(progress):
     require(line("prompt after packs").strip().endswith(": 0"), "pack prompt still present")
     require("<hierarchy" in read("ui_r50_after.xml"), "invalid final UI dump")
     check_chain(line("chain live:"), "50")
+    saved = [line("credits " + s + ":").partition(s + ":")[2].split() for s in ("before_v50", "after_packs", "final")]
+    require(saved[0] and saved[0] == saved[1] == saved[2], "saved credits changed across the update")
     require("NOTICE BOARD" in line("notices:"), "notice board not reached")
     require(line("in flight").strip().endswith(": 0"), "launch pages still open")
     require("<hierarchy" in read("ui_r50_flight.xml"), "invalid flight UI dump")
