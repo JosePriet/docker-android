@@ -106,6 +106,13 @@ public class VFx1 {
         prior.record(1, 2, -300);
         is("negative monotonic origin", prior.value[0] == ModShipFx.HEAT_STEP);
         is("emergency light only under 25%", ModShipFx.emergency(0.3f, 0, 0) == null && ModShipFx.emergency(0.2f, 0, 0) != null);
+        // v50 boost tint: eases in over 300 ms, out the same, a long frame never snaps it
+        float bk = 0;
+        for (int i = 0; i < 3; i++) bk = ModShipFx.boostStep(bk, true, 50);
+        is("boost tint half way at 150 ms", Math.abs(bk - 0.5f) < 1e-4f);
+        is("boost tint full and capped", ModShipFx.boostStep(ModShipFx.boostStep(bk, true, 100), true, 100) == 1f);
+        is("long frame clamped", Math.abs(ModShipFx.boostStep(0, true, 5000) - 100f / 300f) < 1e-4f);
+        is("boost tint fades out", ModShipFx.boostStep(ModShipFx.boostStep(0.2f, false, 100), false, 100) == 0f);
 
         System.out.println(bad == 0 ? "VFX1 VALUES-OK" : "VFX1 FAILED " + bad);
         if (bad != 0) throw new AssertionError(bad);
