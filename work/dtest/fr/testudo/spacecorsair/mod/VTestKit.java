@@ -71,6 +71,15 @@ public class VTestKit {
         is("dummy survives a lethal hit", d.life > 0 && d.life <= d.maxLife * 1.01f && ModTestKit.wouldKill == 1);
         is("lethal hit counts one hull", near(ModTestKit.dealt, 5500));
 
+        boolean again = false;
+        for (int i = 1; i < 2000; i++) { d.life = d.maxLife = 100003f * i / 7f; float was = d.life; hit(d, was * (2 + i % 98), me); again |= d.life < was; }
+        is("a lethal hit never leaves the dummy below its old hull (rounding)", !again);
+        fresh();
+        ModTestKit.target = d;
+        hit(foe = ship(1000), 100, me);
+        ModTestKit.slice(me, foe, 70);
+        is("with a target up nothing else counts", ModTestKit.dealt == 0 && ModTestKit.maxHitPct == 0 && ModTestKit.maxDoomPct == 0);
+
         fresh();
         ModTestKit.target = foe = ship(1000);
         hit(foe, 2000, me);

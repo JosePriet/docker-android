@@ -1,7 +1,6 @@
 package fr.testudo.spacecorsair.mod;
 
 import android.app.Activity;
-import android.content.Context;
 import android.graphics.Color;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -9,13 +8,13 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import fr.testudo.spacecorsair.business.Element;
+import fr.testudo.spacecorsair.business.ennemis.FrelonShip;
 import fr.testudo.spacecorsair.business.player.PlayerShip;
 import fr.testudo.spacecorsair.business.projectiles.Projectile;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
 import fr.testudo.spacecorsair.engine.Vector2;
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.util.ArrayList;
 
@@ -28,13 +27,15 @@ import java.util.ArrayList;
  *     skills, burns, lances; drones credited to the player), capped doomsday slices from {@link #slice}, and what enemy
  *     shields absorbed from {@link #shield}. Overkill is not counted.</li>
  * <li>Test range: {@code dummy} spawns a target that never dies (refilled before the hit that would kill it).</li>
- * <li>Fast battle test: {@code boss} spawns a fight; result.json is written on win / loss / timeout / aborted.</li>
+ * <li>Fast battle test: {@code boss} spawns a fight; the result is logged on win / loss / timeout / aborted.</li>
  * </ul>
  * All rates use game time (the frame delta), so pauses do not count and {@code speed} does not inflate DPS. Shield
  * recharge and some mod cooldowns run on the wall clock: take balance numbers at speed 1.
  *
- * Commands: testkit/cmd in the external app dir (internal files dir without external storage), one per line, claimed by
- * rename and deleted. {@code tools/testkit/sc_battle.sh} drives it. Logcat tag {@code ModTestKit}.
+ * Commands: /data/local/tmp/corsair_testkit (like the other corsair_* test files; adb can always write there, unlike
+ * Android/data), first line an id, then one command per line. Each id runs once; the sender deletes the file.
+ * {@code tools/testkit/sc_battle.sh} drives it. Answers go to logcat, tag {@code ModTestKit}: {@code claimed <id>},
+ * {@code dump|result|error <id> <json>}.
  */
 public final class ModTestKit {
     private ModTestKit() {}
@@ -58,7 +59,7 @@ public final class ModTestKit {
     static double peakDps;
 
     static Element target;        // battle / dummy target
-    static boolean dummy, running, died, targetDown;
+    static boolean dummy, running, targetDown;
     static PlayerShip pilot;
     static Object level;          // the level the fight started in
     static String label = "";
@@ -75,7 +76,7 @@ public final class ModTestKit {
 
     /** ModScars.damage, first (every Element.applyDamage): f = hull damage about to be taken, sender already the credited killer. */
     static void damage(Element e, float f, Element sender, Projectile p) {
-        if (!active() || e == null || f <= 0 || e.removed || e.invincible || e.life <= 0 || e.isPlayer) return;
+        if (!active() || e == null || f <= 0 || e.removed || e.invincible || e.life <= 0 || e.isPlayer || other(e)) return;
         try {
             boolean mine = e == target;
             boolean kill = f >= e.life;
@@ -100,12 +101,13 @@ public final class ModTestKit {
     /** Element.applyDamage subtracts right after the hooks, so a dummy gets the room for the whole hit here (last hook). */
     static void guard(Element e, float f) {
         if (e == null || e != target || !dummy || !active()) return;
-        if (e.life - f <= e.maxLife * 0.05f) e.life = e.maxLife + f;
+        // a little over full: rounding must never leave it below its hull of before the hit (ModTitan.finish would hit again)
+        if (e.life - f <= e.maxLife * 0.05f) e.life = e.maxLife * 1.001f + f;
     }
 
     /** ModTitan.doomHit: a capped doomsday slice taken straight off the hull. */
     static void slice(Element sender, Element e, float slice) {
-        if (!active() || sender == null || !sender.isPlayer || e == null || slice <= 0) return;
+        if (!active() || sender == null || !sender.isPlayer || e == null || slice <= 0 || other(e)) return;
         if (e.maxLife > 0) {
             if (clock - doomAt > DOOM_GAP_MS) doomPct = 0;           // a new shot
             doomAt = clock;
@@ -118,20 +120,33 @@ public final class ModTestKit {
 
     /** ModLive.hit: what an enemy's shield took of a player hit. */
     static void shield(Element e, Projectile p, float absorbed) {
-        if (!active() || absorbed <= 0 || e == null || e.isPlayer || p == null) return;
+        if (!active() || absorbed <= 0 || e == null || e.isPlayer || p == null || other(e)) return;
         Element src = Mod.creditKiller(p.sender);
         if (src == null || !src.isPlayer) return;
         shield += absorbed;
         bucket(absorbed);
     }
 
+    /** ModLive.hit, last: a FrelonShip (police cruisers, Kre'tari cruisers) has a shield of its own, taken in its applyDamage. */
+    static void ownShield(Element e, Projectile p, float f) {
+        if (!active() || !(e instanceof FrelonShip) || ((FrelonShip) e).shield == null) return;
+        shield(e, p, Math.min(f, ((FrelonShip) e).shield.currentValue));
+    }
+
+    /** With a target up only the target counts: no rocks, missiles or escorts. */
+    private static boolean other(Element e) { return target != null && e != target; }
+
     /** ModPrologue.damage (PlayerShip.applyDamage, before the player's shield). */
     static void taken(float f) {
         if (active() && f > 0) { begin(); taken += f; }
     }
 
-    /** ModCaps.tick: the player just died. */
-    static void playerDied() { died = true; }
+    /** ModIronclad.playerDestroyed (PlayerShip.onDestroyed): written here, the ship's ticks stop with it. */
+    static void playerDied() {
+        if (!running || !active()) return;
+        running = false;          // the target stays until the sector is rebuilt or the next command
+        report("loss");
+    }
 
     private static boolean doom(Projectile p) { return p != null && (p == ModTitan.doomShot || p == ModTitan.guestShot); }
 
@@ -174,43 +189,33 @@ public final class ModTestKit {
     private static void follow(PlayerShip ps) {
         if (running) {
             if (targetDown || target.life <= 0) finish("win");
-            else if (died || ps != pilot || ps.life <= 0) finish("loss");
+            else if (ps != pilot || ps.life <= 0) finish("loss");
             else if (target.removed || ObjectRegistry.INSTANCE.game.currentLevel != level || ModLan.connected) finish("aborted");
             else if (clock - start > timeoutMs) finish("timeout");
             return;
         }
-        if (target.removed || ObjectRegistry.INSTANCE.game.currentLevel != level) { target = null; dummy = false; return; }
+        if (target.removed || ModLan.connected || ObjectRegistry.INSTANCE.game.currentLevel != level) { clearTarget(); return; }
         if (dummy && target.life > target.maxLife) target.life = target.maxLife;
     }
 
     // ------------------------------------------------------------------ commands
 
-    /** The external app dir first: adb can write it without run-as (release builds are not debuggable). */
-    static File dir() {
-        if (dir != null) return dir;
-        File base = null;
-        try { base = ctx().getExternalFilesDir(null); } catch (Throwable e) { /* no external storage */ }
-        if (base == null) base = ctx().getFilesDir();
-        File d = new File(base, "testkit");
-        if (!d.isDirectory() && !d.mkdirs()) android.util.Log.w(TAG, "cannot create " + d);
-        android.util.Log.i(TAG, "dir " + d);
-        return dir = d;
-    }
-
-    static Context ctx() { return ObjectRegistry.INSTANCE.mainActivity.getApplicationContext(); }
+    static final File CMD = new File("/data/local/tmp/corsair_testkit");
+    static String lastId = "", id = "", fightId = "";
 
     static void poll(PlayerShip ps) {
-        File f = new File(dir(), "cmd"), mine = new File(dir(), "cmd.run");
-        if (!f.exists() || !f.renameTo(mine)) return;      // claimed: a command sent from now on makes a new file
+        if (!CMD.exists()) return;
         ArrayList<String> lines = new ArrayList<String>();
         try {
-            BufferedReader r = new BufferedReader(new FileReader(mine));
+            BufferedReader r = new BufferedReader(new FileReader(CMD));
             try { for (String l; (l = r.readLine()) != null; ) if (l.trim().length() > 0) lines.add(l.trim()); } finally { r.close(); }
         } catch (Throwable e) {
-            android.util.Log.w(TAG, "cmd read " + e);
+            return;      // deleted meanwhile
         }
-        mine.delete();
-        for (String l : lines) run(ps, l);
+        if (lines.isEmpty() || lines.get(0).equals(lastId)) return;
+        lastId = id = lines.get(0);
+        android.util.Log.i(TAG, "claimed " + id);
+        for (int i = 1; i < lines.size(); i++) run(ps, lines.get(i));
     }
 
     static void run(PlayerShip ps, String line) {
@@ -221,14 +226,13 @@ public final class ModTestKit {
             if (c.equals("reset")) reset();
             else if (c.equals("meter")) { meter = a.length < 2 || !a[1].equals("off"); if (!meter) show(null); }
             else if (c.equals("timeout")) timeoutMs = Math.max(1, Long.parseLong(a[1])) * 1000L;
-            else if (c.equals("dump")) atomic("dump.json", json(running ? "running" : "dump"));
+            else if (c.equals("dump")) android.util.Log.i(TAG, "dump " + id + " " + json(running ? "running" : "dump"));
             else if (c.equals("speed")) ModTestSpeed.cmd(a);
             else if (c.equals("clear")) clearTarget();
             else if (c.equals("boss") || c.equals("dummy")) spawn(ps, c.equals("dummy"), a);
             else throw new IllegalArgumentException("unknown command");
         } catch (Throwable e) {
-            android.util.Log.w(TAG, "cmd " + line + " " + e);
-            atomic("result.json", "{\"result\":\"error\",\"cmd\":" + quote(line) + ",\"error\":" + quote(String.valueOf(e)) + "}");
+            android.util.Log.w(TAG, "error " + id + " " + "{\"result\":\"error\",\"cmd\":" + quote(line) + ",\"error\":" + quote(String.valueOf(e)) + "}");
         }
     }
 
@@ -254,9 +258,10 @@ public final class ModTestKit {
         target = t;
         dummy = asDummy;
         running = !asDummy;
-        died = targetDown = false;
+        targetDown = false;
         pilot = ps;
         level = ObjectRegistry.INSTANCE.game.currentLevel;
+        fightId = id;
         label = a[0].toLowerCase(java.util.Locale.US) + " " + (cls >= 0 ? a[1].toLowerCase(java.util.Locale.US) : "flagship") + " " + ModCapitals.FACTIONS[f].key + " L" + lvl;
         meter = true;
         if (running) begin();     // a fight is timed from the spawn, a dummy from the first hit
@@ -264,7 +269,8 @@ public final class ModTestKit {
     }
 
     static void clearTarget() {
-        if (target != null && !target.removed) target.remove();
+        // ships are pooled: after a sector change this object may already be somebody else
+        if (target != null && !target.removed && ObjectRegistry.INSTANCE.game.currentLevel == level) target.remove();
         target = null;
         running = dummy = false;
         label = "";
@@ -284,10 +290,12 @@ public final class ModTestKit {
 
     static void finish(String result) {
         running = false;
-        String s = json(result);
-        android.util.Log.i(TAG, "result " + s);
-        atomic("result.json", s);
+        report(result);
         if (result.equals("win")) target = null; else clearTarget();
+    }
+
+    private static void report(String result) {
+        android.util.Log.i(TAG, "result " + fightId + " " + json(result));
     }
 
     // ------------------------------------------------------------------ output
@@ -335,17 +343,6 @@ public final class ModTestKit {
 
     static String quote(String s) {
         return '"' + s.replace('\\', '/').replace('"', '\'').replaceAll("[\\x00-\\x1f]", " ") + '"';
-    }
-
-    static void atomic(String name, String s) {
-        try {
-            File tmp = new File(dir(), name + ".tmp");
-            FileOutputStream o = new FileOutputStream(tmp);
-            try { o.write(s.getBytes("UTF-8")); o.getFD().sync(); } finally { o.close(); }
-            if (!tmp.renameTo(new File(dir(), name))) android.util.Log.w(TAG, "rename failed " + name);
-        } catch (Throwable e) {
-            android.util.Log.w(TAG, "write " + e);
-        }
     }
 
     static void show(final String s) {

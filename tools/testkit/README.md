@@ -18,13 +18,13 @@ queue.py battles.txt [--retry-failed] [--timeout SEC]                    one com
 ```
 Classes: frigate destroyer cruiser battlecruiser battleship capital titan; none = the faction's flagship.
 Factions: spartan reaver kretari varn ironclad helion warden (0-6).
-Files: `/sdcard/Android/data/fr.testudo.spacecorsair/files/testkit/` (`cmd` in; `result.json`, `dump.json` out). Log tag `ModTestKit`.
+Commands go in through `/data/local/tmp/corsair_testkit`; answers come back in logcat, tag `ModTestKit`. No root needed.
 
 ## Reading the numbers
 - `hull` = hull damage by the player and their drones, all sources, no overkill. `shield` = absorbed by enemy shields.
   DPS = both. `taken` = incoming to the player before its own shield.
 - `maxDoomPct` = biggest share of the target's hull one capped doomsday took (the 7/10/15% caps). `oneShots` = hits that
-  would have killed a dummy at full hull.
+  would have killed a dummy at full hull. With a target up only the target counts, otherwise everything the player hits.
 - `seconds` is game time, `speed` the speed really reached: one step never exceeds the game's own 100 ms, so a slow device
   gets less than asked.
 - **Balance numbers: speed 1 only.** Shield recharge and some cooldowns run on the wall clock and do not speed up.

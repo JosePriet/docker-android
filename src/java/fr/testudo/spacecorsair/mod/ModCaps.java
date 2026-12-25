@@ -146,7 +146,7 @@ public final class ModCaps {
         ModV34.settleElites();  // audit F16: the game's own elite factors come back off
         // audit B7/B13: player death empties the drone bay; respawn resets the alert sounds
         boolean deadNow = ps == null || ps.removed || ps.life <= 0;
-        if (deadNow && !deadSeen) { deadSeen = true; Mod.dronesOnDeath(); ModTestKit.playerDied(); ModCcef.playerDied(); ModIronclad.playerDied(); }   // CCEF: death ends the hunt; v68: Ironclad armour comes back
+        if (deadNow && !deadSeen) { deadSeen = true; Mod.dronesOnDeath(); ModCcef.playerDied(); ModIronclad.playerDied(); }   // CCEF: death ends the hunt; v68: Ironclad armour comes back
         else if (!deadNow && deadSeen) { deadSeen = false; ModAlerts.reset(); }
         now += j;
         if (ps.shipSpec == null || ps.removed) return;

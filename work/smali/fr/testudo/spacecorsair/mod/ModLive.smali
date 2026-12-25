@@ -2659,7 +2659,7 @@
 
     move/from16 p1, v3
 
-    .line 687
+    .line 688
     :goto_14
     return p1
 
@@ -2810,9 +2810,9 @@
     .line 668
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
-    if-eqz v2, :cond_e4
+    if-eqz v2, :cond_eb
 
-    if-eqz p2, :cond_e4
+    if-eqz p2, :cond_eb
 
     .line 669
     move-object v0, p0
@@ -2891,7 +2891,7 @@
 
     invoke-static {v2, v3, v14}, Lfr/testudo/spacecorsair/mod/ModMonolith;->hit(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
     :try_end_dd
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_dd} :catch_140
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_dd} :catch_147
 
     :cond_dd
     :goto_dd
@@ -2899,12 +2899,19 @@
 
     .line 686
     :goto_df
+    move-object/from16 v0, p2
+
+    move/from16 v1, p1
+
+    invoke-static {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModTestKit;->ownShield(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;F)V
+
+    .line 687
     invoke-static/range {p0 .. p2}, Lfr/testudo/spacecorsair/mod/ModQol;->onHit(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
     goto/16 :goto_14
 
     .line 676
-    :cond_e4
+    :cond_eb
     if-eqz p2, :cond_dd
 
     cmpl-float v2, p1, v3
@@ -2912,7 +2919,7 @@
     if-lez v2, :cond_dd
 
     .line 677
-    :try_start_ea
+    :try_start_f1
     move-object/from16 v0, p2
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/projectiles/Projectile;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2995,13 +3002,13 @@
     const/4 v13, 0x1
 
     invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
-    :try_end_13f
-    .catch Ljava/lang/Throwable; {:try_start_ea .. :try_end_13f} :catch_140
+    :try_end_146
+    .catch Ljava/lang/Throwable; {:try_start_f1 .. :try_end_146} :catch_147
 
     goto :goto_dd
 
     .line 683
-    :catch_140
+    :catch_147
     move-exception v2
 
     goto :goto_df

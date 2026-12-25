@@ -683,6 +683,7 @@ public final class ModLive {
         } catch (Throwable t) {
             out = dmg;
         }
+        ModTestKit.ownShield(target, p, out);   // dev test kit (test profile only)
         ModQol.onHit(target, out, p);
         return out;
     }

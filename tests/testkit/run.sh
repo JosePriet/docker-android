@@ -6,7 +6,7 @@
 APK=${1:?apk}
 PKG=fr.testudo.spacecorsair
 OUT=out; mkdir -p $OUT/results
-T=/data/local/tmp; D=/sdcard/Android/data/$PKG/files/testkit; PROF=/data/data/$PKG/app_corsair_profiles
+T=/data/local/tmp; PROF=/data/data/$PKG/app_corsair_profiles
 LG=$OUT/logcat_live.txt; : > $LG; LC=
 FAILS=0; T0=$(date +%s)
 log() { echo "[$(( $(date +%s) - T0 ))s] $*" | tee -a $OUT/progress.txt; }
@@ -28,8 +28,6 @@ waitmark() { for _ in $(seq 1 $3); do [ "$(marks "$1")" -gt "$2" ] && return 0; 
 finish() {
   a shell "rm -f $T/corsair_*"
   timeout 30 adb logcat -d -b crash > $OUT/crash.txt 2>&1
-  a shell "ls -laZ $D" > $OUT/testkit_dir.txt 2>&1
-  timeout 30 adb pull $D $OUT/results/device >/dev/null 2>&1
   sleep 2; kill $LC 2>/dev/null
   grep "ModTestKit" $LG > $OUT/modtestkit.txt
   grep -E "FATAL EXCEPTION|AndroidRuntime|VerifyError|NoSuchMethod|NoSuchField|ClassNotFound|ANR in|Fatal signal" $LG > $OUT/errors.txt
@@ -41,14 +39,10 @@ finish() {
 die() { fail "$*"; shot died; finish; }
 
 kit() { OUT=$OUT/results timeout 40 bash tools/testkit/sc_battle.sh "$@" >> $OUT/sc_battle.txt 2>&1; }
-# getdump TAG: `dump` command, then the fresh dump.json as out/results/dump_TAG.json
+# getdump TAG: the meter as out/results/dump_TAG.json
 getdump() {
-  a shell "rm -f $D/dump.json"; kit cmd "dump"
-  for _ in $(seq 1 15); do
-    sleep 1; timeout 10 adb shell "cat $D/dump.json 2>/dev/null" | tr -d '\r' > $OUT/results/dump_$1.json
-    [ -s $OUT/results/dump_$1.json ] && { log "dump $1: $(cat $OUT/results/dump_$1.json)"; return 0; }
-  done
-  return 1
+  OUT=$OUT/results timeout 40 bash tools/testkit/sc_battle.sh cmd dump > $OUT/results/dump_$1.json 2>> $OUT/sc_battle.txt
+  log "dump $1: $(cat $OUT/results/dump_$1.json)"; [ -s $OUT/results/dump_$1.json ]
 }
 # json FILE EXPR: true when the python expression over j holds (malformed or missing JSON = false)
 json() { python3 -I -c 'import json,sys
@@ -73,7 +67,7 @@ a logcat -c; startlog
 launch; sleep 30; shot main_first
 [ -n "$(a shell pidof $PKG)" ] || die "game not running after the first start"
 a shell input keyevent KEYCODE_BACK; sleep 3; noexit; sleep 8; shot main_flight
-a shell "ls -d $D" >/dev/null 2>&1 && fail "kit ran on the normal save (testkit dir exists)" || pass "kit silent on the normal save"
+kit cmd "meter on" && fail "kit ran on the normal save" || pass "kit silent on the normal save"
 
 # ---- TEST profile: same marker ModTestMode.switchTo writes; the game does the swap at its next start
 a shell input keyevent KEYCODE_HOME; sleep 5; a shell am force-stop $PKG; sleep 2
@@ -89,14 +83,11 @@ if grep -q 'text="Crimson Throne"' $OUT/last.xml 2>/dev/null; then
 else log "hull: starter (page not found)"; a shell input keyevent KEYCODE_BACK; sleep 3; noexit; fi
 put corsair_weapon modArtilleryL15; sleep 3
 
-for _ in $(seq 1 60); do a shell "ls -d $D" >/dev/null 2>&1 && break; sleep 1; done
-a shell "ls -d $D" >/dev/null 2>&1 || die "no testkit dir: not in space or the kit is not ticking"
-
 # ---- from here the plain adb shell, as on a phone
 kill $LC 2>/dev/null; timeout 20 adb unroot >/dev/null 2>&1; sleep 4; timeout 60 adb wait-for-device; startlog -T 1
 log "adb user: $(a shell id -un | tr -d '\r')"
-b=$(marks "cmd reset"); kit cmd "reset"
-waitmark "cmd reset" $b 15 && pass "command read" || die "command not read through the adb shell (see testkit_dir.txt)"
+ok=; for _ in 1 2 3 4; do kit cmd "reset" && { ok=1; break; }; sleep 5; done
+[ $ok ] && pass "command read" || die "command not read through the adb shell (see sc_battle.txt)"
 
 # ---- 1 and 4: dummies (flagship, then by class), damage meter, dump
 put corsair_reaver god   # the player cannot die while the meter is measured (Reaver hull)
