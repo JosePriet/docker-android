@@ -37,6 +37,7 @@ public final class ModIntro {
         ModPrologue.preFrame();
         if (ModPrologue.visible()) return 0L;
         ModLan.preFrame();   // audit E8: guest back to its own missions
+        if (fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE.game.mapMode) ModGameQueue.drain();   // the map skips ModCaps.tick
         return ModVfx.warp(elapsed);
     }
 

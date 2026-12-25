@@ -227,6 +227,16 @@ public final class VLaunch {
         check(ModIntro.dt(40) == 0 && ModIntro.touch(null), "launch inputs");
         ModEntry.finish();
         check(!ModIntro.touch(null), "released");
+        java.io.File save = java.io.File.createTempFile("inventory", null);
+        String json = "{\"content\":{\"a\":{\"q\":3}},\"credit\":120}";
+        String[] bodies = {json, json.substring(0, 20), ""};
+        for (int i = 0; i < bodies.length; i++) {
+            java.io.FileOutputStream out = new java.io.FileOutputStream(save);
+            out.write(bodies[i].getBytes("UTF-8")); out.close();
+            check(ModActivation.whole(save) == (i == 0), "save read-back " + i);
+        }
+        save.delete();
+        check(!ModActivation.whole(save), "missing save");
         System.out.println("VLAUNCH VALUES-OK");
     }
 }

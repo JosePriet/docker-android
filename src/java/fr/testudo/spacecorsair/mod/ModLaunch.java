@@ -346,6 +346,7 @@ final class ModLaunch extends ModLaunchPanel {
             activationPage = page;
             ModActivation.activate(this);
         } else if ("retryActivation".equals(key)) apply();
+        else if ("keepPlaying".equals(key)) { ModActivation.pending = false; leave(); }
         else if ("covers".equals(key)) browse(0);
         else if ("prev".equals(key)) browse(preview - 1);
         else if ("next".equals(key)) browse(preview + 1);
@@ -436,6 +437,8 @@ final class ModLaunch extends ModLaunchPanel {
         reset();
         line(tr("Could not load the new content.","No se pudo cargar el contenido nuevo."),16,WHITE);
         action("retryActivation",tr("Retry","Reintentar"),true);
+        // In flight the new content can wait for the next start. At launch there is no game to go back to yet.
+        if (!ModEntry.hold) action("keepPlaying",tr("Keep playing","Seguir jugando"),false);
     }
     void apply() {
         activationPage = -1;
@@ -545,6 +548,7 @@ final class ModLaunch extends ModLaunchPanel {
             line(scene.label(), 15, scene.tint());
             line(tr(scene.en,scene.es), 14, 0xffb5c5db);
         }
+        if (ModContent.notice != null) line(ModLang.tr(ModContent.notice), 14, GOLD);   // a failed pack was turned off
         String route = ModPrologue.waiting() ? tr("New game","Nueva partida") : tr("Continue","Continuar");
         if (!ModPrologue.waiting()) try {
             fr.testudo.spacecorsair.engine.ObjectRegistry reg = fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE;

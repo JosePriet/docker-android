@@ -72,6 +72,7 @@ public final class ModTestMode {
         }
         try {
             Context c = ObjectRegistry.INSTANCE.mainActivity.getApplicationContext();
+            ModPrologue.finishRestore(c);
             File r = root(c);
             if (ModSave.strictInputs) {
                 restoreChecked(c, r);

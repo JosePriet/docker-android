@@ -87,6 +87,16 @@ final class ModActivation {
         return matches(key, ModContent.chainKey(c), ModContent.safeMode(c), ModContent.notice != null);
     }
 
+    static final long SAVE_ROOM = 4L << 20;
+    /** A stock save file that parses to its end (a cut-off write does not). */
+    static boolean whole(java.io.File f) {
+        try {
+            java.io.Reader in = new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8");
+            try { return new com.google.gson.JsonParser().parse(in).isJsonObject(); } finally { in.close(); }
+        } catch (Exception broken) { return false; }
+        catch (StackOverflowError broken) { return false; }
+    }
+
     static void activate(ModLaunch panel) {
         if (owner == null || owner.get() != panel || !panel.activating
                 || !panel.live(panel.activationPage) || panel.gone() || panel.a.isChangingConfigurations()) return;
@@ -103,7 +113,14 @@ final class ModActivation {
         ModGameQueue.submit(new java.util.concurrent.Callable<String>() {
             public String call() {
                 if (ModPrologue.active || ModTestMode.profileUncertain) return null;
+                // Stock storage truncates each file first and swallows write errors: never start without room, and never
+                // restart unless the files that hold credits, cargo and pilot read back whole.
+                if (app.getFilesDir().getUsableSpace() < SAVE_ROOM) return null;
                 ObjectRegistry.INSTANCE.storageManager.save();
+                if (!whole(new java.io.File(app.getFilesDir(), "inventory")) || !whole(new java.io.File(app.getFilesDir(), "playerinfo"))) {
+                    ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);   // the next save writes it again
+                    return null;
+                }
                 for (String file : ModTestMode.PREFS)
                     if (!app.getSharedPreferences(file,0).edit()
                         .putLong("v96_flush",System.currentTimeMillis()).commit()) return null;

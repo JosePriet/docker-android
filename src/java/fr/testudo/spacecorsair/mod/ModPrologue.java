@@ -461,12 +461,29 @@ public final class ModPrologue {
             Context c = ObjectRegistry.INSTANCE.mainActivity.getApplicationContext();
             java.io.File d = backupDir(c);
             if (!new java.io.File(d, "complete").exists()) { ModDev.ev("prologue", "no backup to restore"); return; }
+            // load() clears the live save before copying: if it stops half way the next start copies the backup again.
+            java.io.File open = new java.io.File(d, RESTORING);
+            ModTestMode.write(open, "1");
             ModTestMode.load(c, d);
+            open.delete();
             if (ending) ModEntry.markRecovery(c, replaying ? 3 : lastStand ? 2 : 1);
             ModDev.ev("prologue", "pristine save restored");
         } catch (Throwable t) {
             ModDev.ev("prologue", "restore failed " + t);
         }
+    }
+
+    private static final String RESTORING = "restoring";
+
+    /** Before the save is read: completes a restore that a full disk or a kill interrupted. */
+    static void finishRestore(Context c) {
+        try {
+            java.io.File d = backupDir(c), open = new java.io.File(d, RESTORING);
+            if (!open.exists() || !new java.io.File(d, "complete").exists()) return;
+            ModTestMode.load(c, d);
+            open.delete();
+            ModDev.ev("prologue", "interrupted restore completed");
+        } catch (Throwable t) { ModDev.ev("prologue", "restore retry failed " + t); }
     }
 
     /** Puts the pristine save back, then relaunches the process: the game comes back in the tutorial. */
