@@ -11,3 +11,10 @@ Request: launch-flow leftovers, item 3 of the 2026-12-25 work order. Visuals onl
 Replaces the Gemini clip 2 approach: its ships did not match the game, and the Bloodforge sat close by, beside the asteroid.
 
 The movies are not in git and not in any pack. They wait for the owner's review. The v50 branch claude/project-thread-cbznwf already allows exactly these two names in tools/updates/pack_build.py, for build-specific packs.
+
+## Verifier (one Claude subagent, 2026-12-25, on aec54e1a)
+
+Timing, format and size passed, and so did the owner's notes for the ambush. Defects found and fixed in the next commit, then checked on the new frames by the implementer:
+console log and emblem cut at the left edge; Bloodforge and an alarm lamp under the Skip button; docking arms floating; account screen emptying in one frame at 18 s; wreck without its turrets and Bloodforge jumping to the corner at 2.5 s; Corvette turrets snapping; lance entering the caption area; near-white warp flash; wrong statement here about what is drawn by code.
+
+Not tested: playback in the game or on a phone, and the sound by ear.

@@ -196,7 +196,7 @@ def corvette_sprite():
     return img('orig_player_ship_corvette')
 
 
-def corvette(f, x, y, w, rot, aim=None, thrust=1., a=1., t=0.):
+def corvette(f, x, y, w, rot, aim=None, thrust=1., a=1., t=0., track=1.):
     fl = thrust * (.85 + .15 * math.sin(t * 47))
     for ex in (-.0605, .0566):  # ModFxData CORVETTE nozzles
         for L, wd, c, k in ((.5, .11, (.2, .5, 1), .9), (.28, .055, (.8, .95, 1), 1.)):
@@ -206,7 +206,7 @@ def corvette(f, x, y, w, rot, aim=None, thrust=1., a=1., t=0.):
     for g in ('e', 'l'): put(f, img('orig_player_ship_corvette_glow_' + g), x, y, w, rot, (.4 if g == 'e' else .15) * a, None, True)
     for my in CORV:
         px, py = turn(0, my * w, rot)
-        put(f, img('turret_autocannon_l'), x + px, y + py, w * .15, bearing(x + px, y + py, *aim) if aim else rot, a, (1.2,) * 3)
+        put(f, img('turret_autocannon_l'), x + px, y + py, w * .15, mix(rot, bearing(x + px, y + py, *aim), track) if aim else rot, a, (1.2,) * 3)
 
 
 def shield(f, x, y, w, t, hits, a=1.):
@@ -241,6 +241,11 @@ def poly(f, pts, c, a=1., th=2, closed=True):
     if th < 0: cv2.fillPoly(k, [p], 255, cv2.LINE_AA, 3)
     else: cv2.polylines(k, [p], closed, 255, th, cv2.LINE_AA, 3)
     f += (k.astype(np.float32) / 255)[..., None] * rgb(c) * a
+
+
+def solid(f, pts, c):
+    k = np.zeros((H, W), np.uint8); cv2.fillPoly(k, [(np.array(pts) * 8).astype(np.int32)], 255, cv2.LINE_AA, 3)
+    m = (k.astype(np.float32) / 255)[..., None]; f[:] = f * (1 - m) + m * rgb(c)
 
 
 def ring(f, x, y, r, c, a=1., th=2, a0=0, a1=360):
@@ -279,20 +284,20 @@ def console(t, red):
     """Prelude shots 1-2: AI log left, scope right."""
     f = panel().copy(); u = t - 4.5; C = tuple(mix(np.array((.25, .75, 1)), np.array(RED), red))
     pulse = (.5 + .5 * math.cos(u * 10.5)) if red else 0
-    screen(f, 90, 60, 500, 560, C); screen(f, 540, 60, 1190, 560, C)
+    screen(f, 90, 60, 500, 540, C); screen(f, 540, 60, 1190, 540, C)
     r = np.random.default_rng(7); off = 640 * ease(t / 3.2)
     lines = [(r.integers(90, 330), r.random() < .2) for _ in range(40)]
     for i, (w, hot) in enumerate(lines):
         y = 90 + i * 32 - off
-        if not 74 < y < 538: continue
-        a = .4 * clamp(min(y - 74, 538 - y) / 30)
+        if not 74 < y < 518: continue
+        a = .4 * clamp(min(y - 74, 518 - y) / 30)
         rect(f, 118, y, 126, y + 8, AMBER if hot else C, a * 1.6); x = 142
         rr = np.random.default_rng(i)
         while x < 142 + w: k = int(rr.integers(14, 58)); rect(f, x, y, min(x + k, 470), y + 8, C, a); x += k + 9
     if t > 3 and not red:
         k = ramp(t, 3, 3.3); y = 282; b = .6 + .4 * math.sin(t * 9)
         rect(f, 108, y - 14, 482, y + 26, AMBER, .22 * k * b); poly(f, [(108, y - 14), (482, y - 14), (482, y + 26), (108, y + 26)], AMBER, k, 2)
-    cx, cy, R = 865, 310, 215
+    cx, cy, R = 865, 335, 188
     jam = red * (1 if u < .5 else .35)
     for q in (.33, .66, 1): ring(f, cx, cy, R * q, C, .3, 1)
     for q in range(0, 180, 30):
@@ -300,7 +305,7 @@ def console(t, red):
     sw = t * 110 % 360
     for i in range(26):
         d = math.radians(sw - i * 1.6); poly(f, [(cx, cy), (cx + math.cos(d) * R, cy + math.sin(d) * R)], C, .22 * (1 - i / 26), 2, False)
-    ox, oy = cx + 86, cy - 62
+    ox, oy = cx + 76, cy - 56
     put(f, corvette_sprite(), cx, cy, 50, 45, .9, (.6, 1.5, 2.) if not red else (2, .7, .6)); glow(f, cx, cy, 70, C, .3)
     vis = ramp(t, .8, 1.6)
     sig = 1 if not red else clamp(1 - u / .7) * (1 if int(u * 24) % 3 else .2)
@@ -326,21 +331,21 @@ def console(t, red):
                 d = mix(R * .6, 50, n); glow(f, cx + math.cos(q) * d, cy + math.sin(q) * d, 30, (1, .6, .3), 1.2)
         # the raider's mark comes up over the log
         k = ramp(u, .3, 1.) * (1 if int(u * 24) % 11 else .5)
-        f[70:552, 98:492] *= 1 - .85 * ramp(u, .3, .9)
+        f[70:532, 98:492] *= 1 - .85 * ramp(u, .3, .9)
         put(f, img('emblem_reaver'), 295, 290, 300, 0, k, (1.1, .5, .45)); glow(f, 295, 290, 520, RED, .16 + .2 * pulse * k)
         # three alarm lamps: radar, lock, fire
         for i in range(3):
             on = ramp(u, .1 + i * 1.05, .2 + i * 1.05); x = 640 + i * 225
-            poly(f, clip_box(x - 88, 88, x + 88, 100, 5), RED, on * (.5 + .9 * pulse), -1); glow(f, x, 94, 260, RED, on * .25 * (.4 + pulse))
+            poly(f, clip_box(x - 88, 118, x + 88, 130, 5), RED, on * (.5 + .9 * pulse), -1); glow(f, x, 124, 200, RED, on * .25 * (.4 + pulse))
         f += rgb(RED) * .035 * pulse
         if jam:
             q = np.random.default_rng(int(t * FPS)); n = q.random((H // 6, 1)).astype(np.float32)
             for _ in range(int(9 * jam)):
-                y = int(q.integers(70, 530)); h = int(q.integers(3, 22)); f[y:y + h, 540:1190] = np.roll(f[y:y + h, 540:1190], int(q.normal() * 34), 1)
+                y = int(q.integers(70, 510)); h = int(q.integers(3, 22)); f[y:y + h, 540:1190] = np.roll(f[y:y + h, 540:1190], int(q.normal() * 34), 1)
     scan(f, t)
-    z = mix(1, 1.16, ease(t / 4.5)) if not red else 1.16 + .02 * math.sin(u * 1.5)
-    k = ramp(t, .4, 4.5); X, Y = mix(560, 760, k), 300
-    return cv2.warpAffine(f, np.float32([[z, 0, W / 2 - z * X + (1 - k) * 0], [0, z, 300 - z * Y]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    z = mix(1, 1.07, ease(t / 4.5)) if not red else 1.07 + .008 * math.sin(u * 1.5)
+    X, Y = 640, 300
+    return cv2.warpAffine(f, np.float32([[z, 0, W / 2 - z * X], [0, z, 300 - z * Y]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
 def ambush(u, total=4.5):
@@ -354,7 +359,7 @@ def ambush(u, total=4.5):
             streak(f, x, y, x + L, y, 2 + 5 * b, mix(np.array((.25, .5, 1)), np.array((.8, .95, 1)), b), .7)
         glow(f, W * .9, H * .42, 900, (.3, .6, 1), .35 + .5 * u)
         corvette(f, mix(330, 390, u), 330 + 3 * math.sin(u * 50), 170, 90, None, 1.5, 1, u)
-        f += clamp((u - .86) / .14) ** 2 * 1.6 * rgb((.7, .85, 1)); return f
+        f += clamp((u - .86) / .14) ** 2 * .8 * rgb((.7, .85, 1)); return f
     v = u - out; T = total - out
     cam = 900 * (1 - (1 - clamp(v / T)) ** 2.4)  # hard brake, then drift
     z = mix(1.12, 1., ease(v / 1.4)); f = sky(cam, 0, 1)
@@ -378,10 +383,10 @@ def ambush(u, total=4.5):
         if 0 <= q < 1:
             hx, hy = mix(m[0], cx + ex, q), mix(m[1], cy + ey, q); p = max(0, q - .16)
             streak(f, mix(m[0], cx + ex, p), mix(m[1], cy + ey, p), hx, hy, 17, RED, 1.5); glow(f, hx, hy, 46, FIRE, 1.1); glow(f, hx, hy, 14, (1, .9, .8), 1.3)
-    corvette(f, cx, cy, 128 * z, 90 - 6 * ramp(v, .2, 1.2), (bx, by) if v > 1.2 else None, 1.15 - .5 * ramp(v, 0, 1.), 1, u)
+    corvette(f, cx, cy, 128 * z, 90 - 6 * ramp(v, .2, 1.2), (bx, by), 1.15 - .5 * ramp(v, 0, 1.), 1, u, ramp(v, 1., 1.7))
     shield(f, cx, cy, 190 * z, u, hit, ramp(v, .7, 1.2))
     if v < .5:
-        k = 1 - v / .5; glow(f, cx - 60, cy, 1100, (.4, .7, 1), k * .9); f += k ** 3 * 1.3 * rgb((.7, .85, 1))
+        k = 1 - v / .5; glow(f, cx - 60, cy, 1100, (.4, .7, 1), k * .9); f += k ** 3 * .75 * rgb((.7, .85, 1))
         put(f, img('fx_ring'), cx - 40, cy, 200 + 900 * (1 - k), 0, k * .7, (.4, .7, 1), True)
     return f
 
@@ -394,12 +399,14 @@ CRACK = [[(0, 0), (1, 0), (1, .36), (.62, .40), (.55, .46), (.44, .41), (.36, .4
 
 @memo
 def shard(i):
-    s = corvette_sprite().copy(); n = s.shape[0]; m = np.zeros((n, n), np.uint8)
+    full = corvette_sprite()[..., 3]; n = full.shape[0]; c = np.zeros((n, n, 3), np.float32); put(c, corvette_sprite(), n / 2, n / 2, n)
+    for my in CORV: put(c, img('turret_autocannon_l'), n / 2, n * (.5 + my), n * .15)
+    s = np.dstack([c * (full > 0)[..., None], full]); m = np.zeros((n, n), np.uint8)
     p = np.array(CRACK[i]) * n; r = np.random.default_rng(4)
     cv2.fillPoly(m, [p.astype(np.int32)], 255, cv2.LINE_AA)
     s *= (m.astype(np.float32) / 255)[..., None]; a = s[..., 3]
     ed = cv2.GaussianBlur(255 - m, (0, 0), 5).astype(np.float32) / 255 * (a > .3)
-    full = corvette_sprite()[..., 3]; ed *= cv2.erode((full > .5).astype(np.uint8), np.ones((9, 9))).astype(np.float32)
+    ed *= cv2.erode((full > .5).astype(np.uint8), np.ones((9, 9))).astype(np.float32)
     hot = np.dstack([ed * 1.6, ed * .55, ed * .12, ed * 0])
     return s, hot.astype(np.float32)
 
@@ -437,8 +444,8 @@ def debris(f, x, y, t, n, seed, spread, a=1., size=26):
 
 def loss_a(u):
     f = sky(u * 30, -u * 20); field(f, u * 60, -u * 40, 1, .4, 22, 31, 10, 44, u, .5)
-    z = 1 + .05 * ease(u / 2.5); cx, cy = 330 + u * 6, 450 - u * 16; bx, by = 985 - u * 26, 205
-    mz = bloodforge(f, bx, by, 470 * z, -128, (cx, cy + 40), u, 1, 1)
+    z = 1 + .05 * ease(u / 2.5); cx, cy = 290 + u * 6, 440 - u * 10; bx, by = 905 + u * 6, 292 - u * 10
+    mz = bloodforge(f, bx, by, 440 * z, -108, (cx, cy + 40), u, 1, 1)
     corvette(f, cx, cy, 150 * z, 8 + 5 * ramp(u, 1.1, 2.4), (bx, by), .9 * (1 - ramp(u, 1.1, 1.5)) + .1 * (int(u * 24) % 3 == 0), 1, u)
     sx, sy = cx - 8, cy + 48
     for i, s in enumerate((.25, .5)):  # the shield is already gone: two shots land, then the lance
@@ -447,7 +454,7 @@ def loss_a(u):
         boom(f, cx + 24 - i * 40, cy - 20 + i * 26, 90, u - s - .4, .6)
     if 1.0 < u < 1.75:
         k = min(1, (u - 1) / .06) * (1 - ramp(u, 1.5, 1.75)); m = mz[2]; dx, dy = sx - m[0], sy - m[1]
-        beam(f, m[0], m[1], m[0] + dx * 1.9, m[1] + dy * 1.9, 11 * k + 1, RED, k); glow(f, *m, 150, FIRE, k)
+        beam(f, m[0], m[1], m[0] + dx, m[1] + dy, 11 * k + 1, RED, k); glow(f, *m, 150, FIRE, k)
         glow(f, sx, sy, 170, FIRE, k); put(f, cell('fx_sparks_sheet', 4, int(u * 24) % 9), sx, sy, 190, u * 400, k, (1, .7, .4), True)
     if u > 1.3:
         for i in range(5):
@@ -460,13 +467,13 @@ def loss_a(u):
 def loss_b(u):
     z = mix(1.3, 1., ease(u / 3)); f = sky(40 + u * 10, -30, 1); X = lambda x: W / 2 + (x - W / 2) * z; Y = lambda y: 300 + (y - 300) * z
     field(f, 80 + u * 14, 0, 1, .4, 20, 31, 10, 44, u, .45)
-    bloodforge(f, X(1180), Y(60), 250 * z, -118, None, u, 1, .45)
+    bloodforge(f, 1125, 330, 190, -108, (640, 330), u, 1, .5)
     k = u ** .85; w = 330 * z
     pos = [((640 + 26 * k, 296 - 40 * k), 9 + 5 * u), ((646 + 52 * k, 330 + 34 * k), 9 + 15 * u), ((628 - 82 * k, 338 + 34 * k), 9 - 24 * u)]  # bow, stern, port fin
-    P = (X(640 + 26 + 118 * max(0, u - .7)), Y(292 - 30 * u))
+    P = (X(640 + 26 + 118 * max(0, u - .5)), Y(292 - 30 * u))
     heat = clamp(1.25 - u * .42)
     for i in (0, 1, 2):
-        if i == 1 and u > .7: pod(f, P[0], P[1], 46 * z, -14, u + 5.5)
+        if i == 1 and u > .5: pod(f, P[0], P[1], 46 * z * mix(.25, 1, ramp(u, .5, 1.)), -14, u + 5.5)
         (x, y), rot = pos[i]; s, hot = shard(i); put(f, s, X(x), Y(y), w, rot, 1, (1.1,) * 3); put(f, hot, X(x), Y(y), w, rot, heat, None, True)
     debris(f, X(640), Y(330), u, 34, 6, 420 * z)
     boom(f, X(640), Y(345), 640 * z, u, 1.5); boom(f, X(610), Y(370), 260 * z, u - .22, .9, rot=70); boom(f, X(675), Y(300), 200 * z, u - .45, .8, rot=140)
@@ -503,8 +510,10 @@ def rescue(u):
     put(f, cone(), lx + c * L / 2, ly + s * L / 2, L, b, .55 * q * (1 - .6 * ramp(u, 2.6, 3.1)), CYAN, True, h=L * .5); glow(f, lx, ly, 90, CYAN, q)
     pod(f, px, py, 74 * z, mix(-24, 0, ease(u / 2.2)), u, max(0, math.sin(u * 6.28)) ** 6)
     for i, sg in enumerate((-1, 1)):  # padded clamps, one latch each
-        k = ramp(u, 2.55 + i * .3, 2.8 + i * .3); y = py + sg * mix(62, 21, k) * z
-        poly(f, [(px - 26 * z, y), (px + 26 * z, y), (px + 34 * z, y + sg * 11 * z), (px - 34 * z, y + sg * 11 * z)], (.3, .36, .42), 1.1 * ramp(u, 1.7, 2.2), -1)
+        k = ramp(u, 2.55 + i * .3, 2.8 + i * .3); y = oy + sg * mix(47, 19, k) * z; q = oy + sg * 50 * z
+        if k <= 0: continue
+        solid(f, [(grab - 7 * z, q), (grab + 7 * z, q), (grab + 7 * z, y), (grab - 7 * z, y)], (.2, .24, .3))
+        solid(f, [(grab - 24 * z, y), (grab + 24 * z, y), (grab + 19 * z, y + sg * 9 * z), (grab - 19 * z, y + sg * 9 * z)], (.4, .47, .56))
         glow(f, px, y, 90, CYAN, .9 * math.exp(-((u - 2.82 - i * .3) / .09) ** 2))
     return f
 
@@ -578,7 +587,7 @@ def loaner(u):
         glow(f, wx, wy, 90 + 30 * p, AMBER, .6 * w); poly(f, [(wx, wy - 17), (wx + 17, wy), (wx, wy + 17), (wx - 17, wy)], AMBER, w, 3); ring(f, wx, wy, 26 + 12 * ((u * 1.2) % 1), AMBER, w * (1 - (u * 1.2) % 1), 2)
     d = ramp(u, 0, .9) * (H + 60)
     if d < H:
-        t = zoom(term(), 1.065); d = int(d); f[d:] = t[:H - d]
+        t = savings(3.5); d = int(d); f[d:] = t[:H - d]
         if d: f[max(0, d - 3):d] = rgb((.2, .5, .7)); f[d:d + 40] *= .6
     return f
 
