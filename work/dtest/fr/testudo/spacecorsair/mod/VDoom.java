@@ -111,11 +111,14 @@ public class VDoom {
 
     /** Owner caps (2026-11-03): one shot takes 7 / 10% of a titan, 10 / 15% of a flagship. They were never reached: not in the target list. */
     static void checkFlagships() throws Exception {
-        Element foe = new ModWreck();
+        Element foe = new ModWreck(), pirate = new ModWreck();
+        foe.isPlayer = true;
         Element hostile = flagship(false, foe), police = flagship(true, null), gone = flagship(true, null), calm = flagship(false, null);
+        Element busy = flagship(false, pirate);
         gone.removed = true;
         java.util.List<Element> out = new java.util.ArrayList<Element>();
-        ModCapitals.hostilesInto(java.util.Arrays.asList(foe, hostile, police, gone, calm), out);
+        ModCapitals.hostilesInto(java.util.Arrays.asList(foe, hostile, police, gone, calm, busy), out);
+        is("doomsday spares a flagship that fights pirates", !out.contains(busy));
         is("doomsday targets: hostile flagship and police titan", out.contains(hostile) && out.contains(police));
         is("doomsday spares neutral and removed flagships, and wrecks", out.size() == 2);
     }

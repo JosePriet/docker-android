@@ -110,7 +110,10 @@ public final class ModCapitals {
         for (int i = 0; i < level.size(); i++) {
             Element e = level.get(i);
             Cap c = cap(e);
-            if (c != null && !e.removed && (c.police || ModLive.titanHostile((GuardianCivilShip) e, c))) out.add(e);
+            if (c == null || e.removed) continue;
+            Element prey = ((GuardianCivilShip) e).chasseTarget;   // busy with pirates = not a target (as ModMissile.hostile)
+            if (c.police || (ModLive.titanHostile((GuardianCivilShip) e, c)
+                    && (prey == null || prey.isPlayer || ModLan.isProxy(prey)))) out.add(e);
         }
     }
 
