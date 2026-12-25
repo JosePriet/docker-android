@@ -7,7 +7,7 @@ echo "f36d9a05acc18c40e2fc146f46b70dcf88588c978d1bc2a3a8e000b8f7f7fec2  $O/v50.a
 unzip -qo "$O/v50.apk" 'res/drawable-nodpi-v4/*' 'res/raw/*' -d "$O/apk"
 sudo apt-get update -qq || true
 sudo apt-get install -y -qq ffmpeg >/dev/null
-python3 -m pip install -q --break-system-packages numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.1.0.95
+sudo python3 -m pip install -q --break-system-packages numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.1.0.95
 python3 -I tools/cinematic/render.py "$PWD" "$O/apk/res/drawable-nodpi-v4" "$O/src/video"
 cp tests/mov1/covers/*.webp work/packcovers/covers/index.json "$O/src/covers/"
 python3 -I tools/updates/pack_build.py "$O/src" "$O/movies-57-1.zip" --id movies-57-1 --build 57
