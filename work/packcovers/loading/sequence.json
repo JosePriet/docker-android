@@ -188,9 +188,44 @@
    }
   },
   {
+   "id": "ship_bloodforge_front",
+   "type": "ship",
+   "fg": "covers/cap_reaver_angle1.webp",
+   "bg": "loading/bg_black.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Bloodforge",
+    "es": "Bloodforge"
+   },
+   "lore": {
+    "en": "A rust-red titan armored in scavenged black plate, its furnace lights burning like a warning across the hull.",
+    "es": "Un titán rojo óxido blindado con placas negras recuperadas. Las luces de su horno arden como una advertencia por todo el casco."
+   }
+  },
+  {
+   "id": "ship_bloodforge_rear",
+   "type": "ship",
+   "fg": "covers/cap_reaver_angle2.webp",
+   "bg": "loading/bg_black.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Bloodforge",
+    "es": "Bloodforge"
+   },
+   "lore": {
+    "en": "Its harpoons drag a target into close range. Then it charges forward in a furnace-powered ram.",
+    "es": "Sus arpones arrastran al objetivo a corta distancia. Después carga hacia delante en una embestida impulsada por el horno."
+   }
+  },
+  {
    "id": "ship_leviathan",
    "type": "ship",
    "fg": "covers/leviathan_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "spartan",
    "seconds": 6,
    "unlock": "always",
@@ -207,6 +242,7 @@
    "id": "ship_crimson_throne",
    "type": "ship",
    "fg": "covers/crimson_throne_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "reaver",
    "seconds": 6,
    "unlock": "always",
@@ -223,6 +259,7 @@
    "id": "ship_monolith",
    "type": "ship",
    "fg": "covers/monolith_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "spartan",
    "seconds": 6,
    "unlock": "always",
@@ -239,6 +276,7 @@
    "id": "ship_moth",
    "type": "ship",
    "fg": "covers/moth_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "varn",
    "seconds": 6,
    "unlock": "always",
@@ -255,6 +293,7 @@
    "id": "ship_imperator",
    "type": "ship",
    "fg": "covers/imperator_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "ironclad",
    "seconds": 6,
    "unlock": "always",
@@ -271,6 +310,7 @@
    "id": "ship_bastille",
    "type": "ship",
    "fg": "covers/bastille_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "varn",
    "seconds": 6,
    "unlock": "always",
@@ -287,6 +327,7 @@
    "id": "ship_tempest",
    "type": "ship",
    "fg": "covers/tempest_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "ironclad",
    "seconds": 6,
    "unlock": "always",
@@ -303,6 +344,7 @@
    "id": "ship_secret_reaver",
    "type": "ship",
    "fg": "covers/secret_reaver_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "reaver",
    "seconds": 6,
    "unlock": "always",
@@ -319,6 +361,7 @@
    "id": "ship_wraith",
    "type": "ship",
    "fg": "covers/wraith_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "varn",
    "seconds": 6,
    "unlock": "always",
@@ -335,6 +378,7 @@
    "id": "ship_mantis",
    "type": "ship",
    "fg": "covers/mantis_angle1.webp",
+   "bg": "loading/bg_black.webp",
    "faction": "spartan",
    "seconds": 6,
    "unlock": "always",
