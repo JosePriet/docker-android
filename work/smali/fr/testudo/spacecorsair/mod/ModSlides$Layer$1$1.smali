@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 253
+    .line 262
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1$1;->val$f:Landroid/graphics/Bitmap;
@@ -53,7 +53,7 @@
     .registers 5
 
     .prologue
-    .line 255
+    .line 264
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;
 
     iget v0, v0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->val$request:I
@@ -84,12 +84,12 @@
 
     if-nez v0, :cond_1f
 
-    .line 257
+    .line 266
     :cond_1e
     :goto_1e
     return-void
 
-    .line 256
+    .line 265
     :cond_1f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;
 

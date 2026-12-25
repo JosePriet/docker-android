@@ -50,6 +50,17 @@
 
 .field final paint:Landroid/graphics/Paint;
 
+.field pending:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set",
+            "<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field final rng:Ljava/util/Random;
 
 .field final seen:Ljava/util/Set;
@@ -70,7 +81,7 @@
 
 # direct methods
 .method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunchPanel;Ljava/util/List;)V
-    .registers 7
+    .registers 9
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -87,19 +98,19 @@
 
     const/4 v1, 0x0
 
-    .line 229
+    .line 233
     iget-object v2, p1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
 
     invoke-direct {p0, v2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 220
+    .line 224
     new-instance v2, Ljava/util/Random;
 
     invoke-direct {v2}, Ljava/util/Random;-><init>()V
 
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->rng:Ljava/util/Random;
 
-    .line 221
+    .line 225
     new-instance v2, Landroid/graphics/Paint;
 
     const/4 v3, 0x3
@@ -108,49 +119,66 @@
 
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
-    .line 222
+    .line 226
     new-instance v2, Landroid/text/TextPaint;
 
     invoke-direct {v2, v0}, Landroid/text/TextPaint;-><init>(I)V
 
     iput-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
-    .line 230
+    .line 234
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->page:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
-    .line 231
+    .line 235
     iget v2, p1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->page:I
 
     iput v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->pageId:I
 
-    .line 232
+    .line 236
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->list:Ljava/util/List;
 
-    .line 233
-    iget-object v2, p1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
+    .line 237
+    const-class v2, Lfr/testudo/spacecorsair/mod/ModSlides;
 
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    monitor-enter v2
 
-    move-result-object v2
+    .line 238
+    :try_start_28
+    # getter for: Lfr/testudo/spacecorsair/mod/ModSlides;->sessionSeen:Ljava/util/Set;
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModSlides;->access$000()Ljava/util/Set;
 
-    .line 234
-    const-string v3, "slidesFirstDone"
+    move-result-object v3
 
-    invoke-interface {v2, v3, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    if-nez v3, :cond_4f
 
-    move-result v3
+    .line 239
+    iget-object v3, p1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
 
-    if-nez v3, :cond_47
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    :goto_33
-    iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->firstBoot:Z
+    move-result-object v3
 
-    .line 235
+    .line 240
+    const-string v4, "slidesFirstDone"
+
+    const/4 v5, 0x0
+
+    invoke-interface {v3, v4, v5}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v4
+
+    if-nez v4, :cond_60
+
+    :goto_3d
+    # setter for: Lfr/testudo/spacecorsair/mod/ModSlides;->sessionFirst:Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModSlides;->access$102(Z)Z
+
+    .line 241
     const-string v0, "slidesSeen"
 
     const-string v1, ""
 
-    invoke-interface {v2, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-interface {v3, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -158,19 +186,53 @@
 
     move-result-object v0
 
+    # setter for: Lfr/testudo/spacecorsair/mod/ModSlides;->sessionSeen:Ljava/util/Set;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModSlides;->access$002(Ljava/util/Set;)Ljava/util/Set;
+
+    .line 243
+    :cond_4f
+    monitor-exit v2
+    :try_end_50
+    .catchall {:try_start_28 .. :try_end_50} :catchall_62
+
+    .line 244
+    # getter for: Lfr/testudo/spacecorsair/mod/ModSlides;->sessionFirst:Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModSlides;->access$100()Z
+
+    move-result v0
+
+    iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->firstBoot:Z
+
+    .line 245
+    # getter for: Lfr/testudo/spacecorsair/mod/ModSlides;->sessionSeen:Ljava/util/Set;
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModSlides;->access$000()Ljava/util/Set;
+
+    move-result-object v0
+
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
 
-    .line 236
+    .line 246
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->advance()V
 
-    .line 237
+    .line 247
     return-void
 
-    :cond_47
+    :cond_60
     move v0, v1
 
-    .line 234
-    goto :goto_33
+    .line 240
+    goto :goto_3d
+
+    .line 243
+    :catchall_62
+    move-exception v0
+
+    :try_start_63
+    monitor-exit v2
+    :try_end_64
+    .catchall {:try_start_63 .. :try_end_64} :catchall_62
+
+    throw v0
 .end method
 
 
@@ -179,76 +241,45 @@
     .registers 6
 
     .prologue
-    .line 242
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->list:Ljava/util/List;
+    .line 252
+    new-instance v0, Ljava/util/HashSet;
 
-    iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->firstBoot:Z
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
 
-    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
+    invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
+
+    .line 253
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->list:Ljava/util/List;
+
+    iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->firstBoot:Z
 
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->cur:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->rng:Ljava/util/Random;
 
-    invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModSlides;->next(Ljava/util/List;ZLjava/util/Set;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Ljava/util/Random;)Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
+    invoke-static {v1, v2, v0, v3, v4}, Lfr/testudo/spacecorsair/mod/ModSlides;->next(Ljava/util/List;ZLjava/util/Set;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Ljava/util/Random;)Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 243
-    if-nez v0, :cond_11
+    .line 254
+    if-nez v1, :cond_16
 
-    .line 261
-    :goto_10
+    .line 270
+    :goto_15
     return-void
 
-    .line 245
-    :cond_11
-    :try_start_11
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->page:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
+    .line 255
+    :cond_16
+    iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->pending:Ljava/util/Set;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
+    .line 256
+    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->loading:I
 
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    add-int/lit8 v0, v0, 0x1
 
-    move-result-object v1
+    iput v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->loading:I
 
-    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v1
-
-    const-string v2, "slidesFirstDone"
-
-    const/4 v3, 0x1
-
-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v1
-
-    const-string v2, "slidesSeen"
-
-    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
-
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModSlides;->join(Ljava/util/Set;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-interface {v1, v2, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
-    :try_end_33
-    .catch Ljava/lang/Throwable; {:try_start_11 .. :try_end_33} :catch_51
-
-    .line 247
-    :goto_33
-    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->loading:I
-
-    add-int/lit8 v1, v1, 0x1
-
-    iput v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->loading:I
-
-    .line 248
+    .line 257
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->page:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
@@ -257,328 +288,304 @@
 
     move-result-object v2
 
-    .line 249
+    .line 258
     new-instance v3, Ljava/lang/Thread;
 
     new-instance v4, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;
 
-    invoke-direct {v4, p0, v0, v2, v1}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;-><init>(Lfr/testudo/spacecorsair/mod/ModSlides$Layer;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Landroid/content/Context;I)V
+    invoke-direct {v4, p0, v1, v2, v0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;-><init>(Lfr/testudo/spacecorsair/mod/ModSlides$Layer;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Landroid/content/Context;I)V
 
     const-string v0, "launch-slide"
 
     invoke-direct {v3, v4, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 260
+    .line 269
     invoke-virtual {v3}, Ljava/lang/Thread;->start()V
 
-    goto :goto_10
-
-    .line 246
-    :catch_51
-    move-exception v1
-
-    goto :goto_33
+    goto :goto_15
 .end method
 
 .method drawSlide(Landroid/graphics/Canvas;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;I)V
     .registers 20
 
     .prologue
-    .line 290
+    .line 309
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->getWidth()I
 
-    move-result v7
+    move-result v9
 
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->getHeight()I
 
-    move-result v8
+    move-result v10
 
-    .line 291
-    int-to-float v1, v7
+    .line 310
+    int-to-float v1, v9
 
     const v2, 0x3f266666    # 0.65f
 
-    mul-float/2addr v2, v1
+    mul-float v11, v1, v2
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->page:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
-    iget v11, v1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->density:F
+    iget v12, v1, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->density:F
 
-    .line 292
+    .line 311
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
     move/from16 v0, p5
 
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 293
-    if-eqz p4, :cond_64
+    .line 312
+    if-eqz p4, :cond_65
 
-    .line 294
+    .line 313
     invoke-virtual/range {p4 .. p4}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v1
 
     int-to-float v1, v1
 
-    div-float v1, v2, v1
+    div-float v1, v11, v1
 
-    int-to-float v3, v8
+    int-to-float v2, v10
 
     invoke-virtual/range {p4 .. p4}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    div-float/2addr v3, v4
-
-    invoke-static {v1, v3}, Ljava/lang/Math;->max(FF)F
-
-    move-result v1
-
-    .line 295
-    invoke-virtual/range {p4 .. p4}, Landroid/graphics/Bitmap;->getWidth()I
 
     move-result v3
 
     int-to-float v3, v3
 
-    mul-float/2addr v3, v1
+    div-float/2addr v2, v3
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(FF)F
+
+    move-result v1
+
+    .line 314
+    invoke-virtual/range {p4 .. p4}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    mul-float/2addr v2, v1
 
     invoke-virtual/range {p4 .. p4}, Landroid/graphics/Bitmap;->getHeight()I
 
-    move-result v4
+    move-result v3
 
-    int-to-float v4, v4
+    int-to-float v3, v3
 
-    mul-float/2addr v1, v4
+    mul-float/2addr v1, v3
 
-    .line 296
+    .line 315
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 297
+    .line 316
+    const/4 v3, 0x0
+
     const/4 v4, 0x0
 
-    const/4 v5, 0x0
+    int-to-float v5, v10
 
-    int-to-float v6, v8
+    invoke-virtual {p1, v3, v4, v11, v5}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    invoke-virtual {p1, v4, v5, v2, v6}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
+    .line 317
+    const/4 v3, 0x0
 
-    .line 298
-    const/4 v4, 0x0
+    new-instance v4, Landroid/graphics/RectF;
 
-    new-instance v5, Landroid/graphics/RectF;
+    sub-float v5, v11, v2
 
-    sub-float v6, v2, v3
+    const/high16 v6, 0x40000000    # 2.0f
 
-    const/high16 v9, 0x40000000    # 2.0f
+    div-float/2addr v5, v6
 
-    div-float/2addr v6, v9
+    int-to-float v6, v10
 
-    int-to-float v9, v8
+    sub-float/2addr v6, v1
 
-    sub-float/2addr v9, v1
+    const/high16 v7, 0x40000000    # 2.0f
 
-    const/high16 v10, 0x40000000    # 2.0f
+    div-float/2addr v6, v7
 
-    div-float/2addr v9, v10
+    add-float/2addr v2, v11
 
-    add-float/2addr v3, v2
+    const/high16 v7, 0x40000000    # 2.0f
 
-    const/high16 v10, 0x40000000    # 2.0f
+    div-float/2addr v2, v7
 
-    div-float/2addr v3, v10
+    int-to-float v7, v10
 
-    int-to-float v10, v8
+    add-float/2addr v1, v7
 
-    add-float/2addr v1, v10
+    const/high16 v7, 0x40000000    # 2.0f
 
-    const/high16 v10, 0x40000000    # 2.0f
+    div-float/2addr v1, v7
 
-    div-float/2addr v1, v10
-
-    invoke-direct {v5, v6, v9, v3, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v4, v5, v6, v2, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
     move-object/from16 v0, p4
 
-    invoke-virtual {p1, v0, v4, v5, v1}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v3, v4, v1}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 299
+    .line 318
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 301
-    :cond_64
-    if-eqz p3, :cond_b9
+    .line 320
+    :cond_65
+    if-eqz p3, :cond_ba
 
-    .line 302
+    .line 321
     const v1, 0x3f1eb852    # 0.62f
 
-    mul-float/2addr v1, v2
+    mul-float/2addr v1, v11
 
-    int-to-float v3, v8
+    int-to-float v2, v10
 
-    const v4, 0x3f5c28f6    # 0.86f
+    const v3, 0x3f5c28f6    # 0.86f
 
-    mul-float/2addr v3, v4
+    mul-float/2addr v2, v3
 
-    invoke-static {v1, v3}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
 
-    .line 303
+    .line 322
     invoke-virtual/range {p3 .. p3}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    div-float v2, v1, v2
+
+    invoke-virtual/range {p3 .. p3}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v3
 
     int-to-float v3, v3
 
-    div-float v3, v1, v3
+    div-float/2addr v1, v3
 
-    invoke-virtual/range {p3 .. p3}, Landroid/graphics/Bitmap;->getHeight()I
-
-    move-result v4
-
-    int-to-float v4, v4
-
-    div-float/2addr v1, v4
-
-    invoke-static {v3, v1}, Ljava/lang/Math;->min(FF)F
+    invoke-static {v2, v1}, Ljava/lang/Math;->min(FF)F
 
     move-result v1
 
-    .line 304
+    .line 323
     invoke-virtual/range {p3 .. p3}, Landroid/graphics/Bitmap;->getWidth()I
+
+    move-result v2
+
+    int-to-float v2, v2
+
+    mul-float/2addr v2, v1
+
+    invoke-virtual/range {p3 .. p3}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v3
 
     int-to-float v3, v3
 
-    mul-float/2addr v3, v1
+    mul-float/2addr v1, v3
 
-    invoke-virtual/range {p3 .. p3}, Landroid/graphics/Bitmap;->getHeight()I
+    const v3, 0x3f23d70a    # 0.64f
 
-    move-result v4
+    mul-float/2addr v3, v11
 
-    int-to-float v4, v4
+    int-to-float v4, v10
 
-    mul-float/2addr v1, v4
+    const/high16 v5, 0x3f000000    # 0.5f
 
-    const v4, 0x3f23d70a    # 0.64f
+    mul-float/2addr v4, v5
 
-    mul-float/2addr v4, v2
+    .line 324
+    const/4 v5, 0x0
 
-    int-to-float v5, v8
+    new-instance v6, Landroid/graphics/RectF;
 
-    const/high16 v6, 0x3f000000    # 0.5f
+    const/high16 v7, 0x40000000    # 2.0f
 
-    mul-float/2addr v5, v6
+    div-float v7, v2, v7
 
-    .line 305
-    const/4 v6, 0x0
+    sub-float v7, v3, v7
 
-    new-instance v9, Landroid/graphics/RectF;
+    const/high16 v8, 0x40000000    # 2.0f
 
-    const/high16 v10, 0x40000000    # 2.0f
+    div-float v8, v1, v8
 
-    div-float v10, v3, v10
-
-    sub-float v10, v4, v10
-
-    const/high16 v12, 0x40000000    # 2.0f
-
-    div-float v12, v1, v12
-
-    sub-float v12, v5, v12
+    sub-float v8, v4, v8
 
     const/high16 v13, 0x40000000    # 2.0f
 
-    div-float/2addr v3, v13
+    div-float/2addr v2, v13
 
-    add-float/2addr v3, v4
+    add-float/2addr v2, v3
 
-    const/high16 v4, 0x40000000    # 2.0f
+    const/high16 v3, 0x40000000    # 2.0f
 
-    div-float/2addr v1, v4
+    div-float/2addr v1, v3
 
-    add-float/2addr v1, v5
+    add-float/2addr v1, v4
 
-    invoke-direct {v9, v10, v12, v3, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
+    invoke-direct {v6, v7, v8, v2, v1}, Landroid/graphics/RectF;-><init>(FFFF)V
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
     move-object/from16 v0, p3
 
-    invoke-virtual {p1, v0, v6, v9, v1}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
+    invoke-virtual {p1, v0, v5, v6, v1}, Landroid/graphics/Canvas;->drawBitmap(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V
 
-    .line 308
-    :cond_b9
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+    .line 327
+    :cond_ba
+    iget-object v13, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
-    const v3, -0xffaf4ea
+    new-instance v1, Landroid/graphics/LinearGradient;
 
-    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
+    const/4 v2, 0x0
 
-    .line 309
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
-
-    const/16 v3, 0xff
-
-    move/from16 v0, p5
-
-    mul-int/lit16 v4, v0, 0xf0
-
-    div-int/lit16 v4, v4, 0xff
-
-    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
-
-    move-result v3
-
-    invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setAlpha(I)V
-
-    .line 310
     const/4 v3, 0x0
 
-    int-to-float v4, v7
+    int-to-float v4, v9
 
-    int-to-float v5, v8
+    const v5, 0x3f0ccccd    # 0.55f
 
-    iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+    mul-float/2addr v4, v5
 
-    move-object v1, p1
+    const/4 v5, 0x0
 
-    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+    const v6, -0x1ffaf4ea
 
-    .line 311
-    invoke-virtual/range {p2 .. p2}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->tint()I
+    const v7, 0x50b16
 
-    move-result v9
+    sget-object v8, Landroid/graphics/Shader$TileMode;->CLAMP:Landroid/graphics/Shader$TileMode;
 
-    .line 312
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+    invoke-direct/range {v1 .. v8}, Landroid/graphics/LinearGradient;-><init>(FFFFIILandroid/graphics/Shader$TileMode;)V
 
-    invoke-virtual {v1, v9}, Landroid/graphics/Paint;->setColor(I)V
+    invoke-virtual {v13, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 313
+    .line 328
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
     move/from16 v0, p5
 
     invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 314
+    .line 329
+    const/4 v2, 0x0
+
     const/4 v3, 0x0
 
-    const/high16 v1, 0x40000000    # 2.0f
+    int-to-float v1, v9
 
-    mul-float/2addr v1, v11
+    const v4, 0x3f0ccccd    # 0.55f
 
-    add-float v4, v2, v1
+    mul-float/2addr v4, v1
 
-    int-to-float v5, v8
+    int-to-float v5, v10
 
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
 
@@ -586,43 +593,125 @@
 
     invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 315
+    .line 330
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
+
+    .line 332
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    const v2, -0xffaf4ea
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 333
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    const/16 v2, 0xff
+
+    move/from16 v0, p5
+
+    mul-int/lit16 v3, v0, 0xf0
+
+    div-int/lit16 v3, v3, 0xff
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setAlpha(I)V
+
+    .line 334
+    const/4 v3, 0x0
+
+    int-to-float v4, v9
+
+    int-to-float v5, v10
+
+    iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    move-object v1, p1
+
+    move v2, v11
+
+    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    .line 335
+    invoke-virtual/range {p2 .. p2}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->tint()I
+
+    move-result v7
+
+    .line 336
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    invoke-virtual {v1, v7}, Landroid/graphics/Paint;->setColor(I)V
+
+    .line 337
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    move/from16 v0, p5
+
+    invoke-virtual {v1, v0}, Landroid/graphics/Paint;->setAlpha(I)V
+
+    .line 338
+    const/4 v3, 0x0
+
+    const/high16 v1, 0x40000000    # 2.0f
+
+    mul-float/2addr v1, v12
+
+    add-float v4, v11, v1
+
+    int-to-float v5, v10
+
+    iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->paint:Landroid/graphics/Paint;
+
+    move-object v1, p1
+
+    move v2, v11
+
+    invoke-virtual/range {v1 .. v6}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
+
+    .line 339
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
-    move-result v12
+    move-result v13
 
-    .line 316
+    .line 340
     const/high16 v1, 0x41900000    # 18.0f
 
-    mul-float/2addr v1, v11
+    mul-float/2addr v1, v12
 
-    add-float v4, v2, v1
+    add-float v4, v11, v1
 
-    int-to-float v1, v7
+    int-to-float v1, v9
 
     sub-float/2addr v1, v4
 
     const/high16 v2, 0x41800000    # 16.0f
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v12
 
     sub-float v6, v1, v2
 
-    .line 317
+    .line 341
     const/high16 v1, 0x42200000    # 40.0f
 
-    mul-float/2addr v1, v11
+    mul-float/2addr v1, v12
 
     cmpg-float v1, v6, v1
 
-    if-gez v1, :cond_110
+    if-gez v1, :cond_148
 
-    .line 336
-    :goto_10f
+    .line 360
+    :goto_147
     return-void
 
-    .line 318
-    :cond_110
+    .line 342
+    :cond_148
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     const-string v2, "sans-serif-condensed"
@@ -635,35 +724,35 @@
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 319
+    .line 343
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     const/high16 v2, 0x41500000    # 13.0f
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v12
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 320
+    .line 344
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     const/16 v2, -0x3197
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 321
+    .line 345
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     move/from16 v0, p5
 
     invoke-virtual {v1, v0}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    .line 322
+    .line 346
     const/high16 v1, 0x41e00000    # 28.0f
 
-    mul-float/2addr v1, v11
+    mul-float/2addr v1, v12
 
-    int-to-float v2, v8
+    int-to-float v2, v10
 
     const v3, 0x3e23d70a    # 0.16f
 
@@ -673,69 +762,69 @@
 
     move-result v1
 
-    .line 323
+    .line 347
     const-string v2, "SPACE CORSAIR"
 
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     invoke-virtual {p1, v2, v4, v1, v3}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 324
+    .line 348
     const/high16 v2, 0x41f00000    # 30.0f
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v12
 
     add-float v5, v1, v2
 
-    .line 325
+    .line 349
     move-object/from16 v0, p2
 
-    invoke-virtual {v0, v12}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->factionName(Z)Ljava/lang/String;
+    invoke-virtual {v0, v13}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->factionName(Z)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 326
+    .line 350
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
     move-result v2
 
-    if-lez v2, :cond_18b
+    if-lez v2, :cond_1c3
 
-    .line 327
+    .line 351
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     const-string v3, "sans-serif-condensed"
 
-    const/4 v7, 0x0
+    const/4 v8, 0x0
 
-    invoke-static {v3, v7}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+    invoke-static {v3, v8}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
 
     move-result-object v3
 
     invoke-virtual {v2, v3}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 328
+    .line 352
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     const/high16 v3, 0x41400000    # 12.0f
 
-    mul-float/2addr v3, v11
+    mul-float/2addr v3, v12
 
     invoke-virtual {v2, v3}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 329
+    .line 353
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
-    invoke-virtual {v2, v9}, Landroid/text/TextPaint;->setColor(I)V
+    invoke-virtual {v2, v7}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 330
+    .line 354
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     move/from16 v0, p5
 
     invoke-virtual {v2, v0}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    .line 331
+    .line 355
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     sget-object v3, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
@@ -752,18 +841,18 @@
 
     invoke-virtual {p1, v1, v4, v5, v2}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 332
+    .line 356
     const/high16 v1, 0x41000000    # 8.0f
 
-    mul-float/2addr v1, v11
+    mul-float/2addr v1, v12
 
     add-float/2addr v5, v1
 
-    .line 334
-    :cond_18b
+    .line 358
+    :cond_1c3
     move-object/from16 v0, p2
 
-    invoke-virtual {v0, v12}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->title(Z)Ljava/lang/String;
+    invoke-virtual {v0, v13}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->title(Z)Ljava/lang/String;
 
     move-result-object v3
 
@@ -785,14 +874,14 @@
 
     const/high16 v2, 0x41200000    # 10.0f
 
-    mul-float/2addr v2, v11
+    mul-float/2addr v2, v12
 
     add-float v5, v1, v2
 
-    .line 335
+    .line 359
     move-object/from16 v0, p2
 
-    invoke-virtual {v0, v12}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->lore(Z)Ljava/lang/String;
+    invoke-virtual {v0, v13}, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->lore(Z)Ljava/lang/String;
 
     move-result-object v3
 
@@ -810,14 +899,14 @@
 
     invoke-virtual/range {v1 .. v10}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->para(Landroid/graphics/Canvas;Ljava/lang/String;FFFIIII)F
 
-    goto/16 :goto_10f
+    goto/16 :goto_147
 .end method
 
 .method live()Z
     .registers 3
 
     .prologue
-    .line 239
+    .line 249
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->page:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->pageId:I
@@ -853,23 +942,23 @@
 
     const/high16 v7, 0x3f800000    # 1.0f
 
-    .line 280
+    .line 299
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->cur:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
     if-nez v0, :cond_8
 
-    .line 287
+    .line 306
     :cond_7
     :goto_7
     return-void
 
-    .line 281
+    .line 300
     :cond_8
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 282
+    .line 301
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->fadeFrom:J
 
     const-wide/16 v4, 0x0
@@ -880,7 +969,7 @@
 
     move v6, v7
 
-    .line 283
+    .line 302
     :goto_15
     cmpg-float v0, v6, v7
 
@@ -904,7 +993,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->drawSlide(Landroid/graphics/Canvas;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;I)V
 
-    .line 285
+    .line 304
     :goto_2a
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->cur:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
@@ -924,7 +1013,7 @@
 
     invoke-virtual/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->drawSlide(Landroid/graphics/Canvas;Lfr/testudo/spacecorsair/mod/ModSlides$Slide;Landroid/graphics/Bitmap;Landroid/graphics/Bitmap;I)V
 
-    .line 286
+    .line 305
     cmpg-float v0, v6, v7
 
     if-gez v0, :cond_7
@@ -935,7 +1024,7 @@
 
     goto :goto_7
 
-    .line 282
+    .line 301
     :cond_43
     iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->fadeFrom:J
 
@@ -955,7 +1044,7 @@
 
     goto :goto_15
 
-    .line 284
+    .line 303
     :cond_50
     iput-object v8, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->oldBg:Landroid/graphics/Bitmap;
 
@@ -970,7 +1059,7 @@
     .registers 19
 
     .prologue
-    .line 339
+    .line 363
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     const-string v2, "sans-serif-condensed"
@@ -983,7 +1072,7 @@
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 340
+    .line 364
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     int-to-float v2, p6
@@ -996,21 +1085,21 @@
 
     invoke-virtual {v1, v2}, Landroid/text/TextPaint;->setTextSize(F)V
 
-    .line 341
+    .line 365
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     move/from16 v0, p7
 
     invoke-virtual {v1, v0}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 342
+    .line 366
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
 
     move/from16 v0, p9
 
     invoke-virtual {v1, v0}, Landroid/text/TextPaint;->setAlpha(I)V
 
-    .line 343
+    .line 367
     new-instance v1, Landroid/text/StaticLayout;
 
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->text:Landroid/text/TextPaint;
@@ -1029,7 +1118,7 @@
 
     invoke-direct/range {v1 .. v8}, Landroid/text/StaticLayout;-><init>(Ljava/lang/CharSequence;Landroid/text/TextPaint;ILandroid/text/Layout$Alignment;FFZ)V
 
-    .line 344
+    .line 368
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->getHeight()I
 
     move-result v2
@@ -1050,13 +1139,13 @@
 
     float-to-int v2, v2
 
-    .line 345
+    .line 369
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
-    .line 346
+    .line 370
     invoke-virtual {p1, p3, p4}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 347
+    .line 371
     const/4 v3, 0x0
 
     const/4 v4, 0x0
@@ -1071,13 +1160,13 @@
 
     invoke-virtual {p1, v3, v4, p5, v5}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 348
+    .line 372
     invoke-virtual {v1, p1}, Landroid/text/StaticLayout;->draw(Landroid/graphics/Canvas;)V
 
-    .line 349
+    .line 373
     invoke-virtual {p1}, Landroid/graphics/Canvas;->restore()V
 
-    .line 350
+    .line 374
     invoke-virtual {v1}, Landroid/text/StaticLayout;->getHeight()I
 
     move-result v1
@@ -1103,7 +1192,125 @@
     .registers 10
 
     .prologue
-    .line 264
+    const/4 v3, 0x0
+
+    const/4 v2, 0x1
+
+    .line 273
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->pending:Ljava/util/Set;
+
+    if-eqz v0, :cond_61
+
+    .line 274
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
+
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    .line 275
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
+
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->pending:Ljava/util/Set;
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    .line 276
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->pending:Ljava/util/Set;
+
+    .line 278
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->list:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    move v1, v2
+
+    :goto_1c
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_39
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
+
+    iget-boolean v5, v0, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->first:Z
+
+    if-eqz v5, :cond_9f
+
+    iget-object v5, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->id:Ljava/lang/String;
+
+    invoke-interface {v5, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9f
+
+    move v0, v3
+
+    :goto_37
+    move v1, v0
+
+    goto :goto_1c
+
+    .line 280
+    :cond_39
+    :try_start_39
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->page:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->a:Landroid/app/Activity;
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v4, "slidesFirstDone"
+
+    if-nez v1, :cond_4d
+
+    iget-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->firstBoot:Z
+
+    if-nez v1, :cond_4e
+
+    :cond_4d
+    move v3, v2
+
+    :cond_4e
+    invoke-interface {v0, v4, v3}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    const-string v1, "slidesSeen"
+
+    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->seen:Ljava/util/Set;
+
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModSlides;->join(Ljava/util/Set;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-interface {v0, v1, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_61
+    .catch Ljava/lang/Throwable; {:try_start_39 .. :try_end_61} :catch_9d
+
+    .line 283
+    :cond_61
+    :goto_61
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->cur:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->old:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
@@ -1116,44 +1323,42 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->oldBg:Landroid/graphics/Bitmap;
 
-    .line 265
+    .line 284
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->cur:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->fg:Landroid/graphics/Bitmap;
 
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->bg:Landroid/graphics/Bitmap;
 
-    .line 266
+    .line 285
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    move-result-wide v2
+    move-result-wide v4
 
-    .line 267
+    .line 286
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->old:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
-    if-nez v0, :cond_3b
+    if-nez v0, :cond_9b
 
     const-wide/16 v0, 0x0
 
-    :goto_1c
+    :goto_7d
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->fadeFrom:J
 
-    .line 268
-    iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->shownAt:J
+    .line 287
+    iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->shownAt:J
 
-    .line 269
+    .line 288
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->invalidate()V
 
-    .line 270
+    .line 289
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->list:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
     move-result v0
 
-    const/4 v1, 0x1
-
-    if-le v0, v1, :cond_3a
+    if-le v0, v2, :cond_9a
 
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$2;
 
@@ -1169,13 +1374,24 @@
 
     invoke-virtual {p0, v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 277
-    :cond_3a
+    .line 296
+    :cond_9a
     return-void
 
-    :cond_3b
-    move-wide v0, v2
+    :cond_9b
+    move-wide v0, v4
 
-    .line 267
-    goto :goto_1c
+    .line 286
+    goto :goto_7d
+
+    .line 281
+    :catch_9d
+    move-exception v0
+
+    goto :goto_61
+
+    :cond_9f
+    move v0, v1
+
+    goto :goto_37
 .end method

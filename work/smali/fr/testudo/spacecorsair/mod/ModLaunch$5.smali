@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 183
+    .line 184
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
@@ -53,12 +53,12 @@
     .registers 4
 
     .prologue
-    .line 185
+    .line 186
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
-    .line 186
+    .line 187
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->online(Landroid/content/Context;)Z
@@ -73,7 +73,7 @@
 
     move-result-object v0
 
-    .line 187
+    .line 188
     :goto_13
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
@@ -85,10 +85,10 @@
 
     invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 202
+    .line 203
     return-void
 
-    .line 186
+    .line 187
     :cond_20
     const/4 v0, 0x0
 

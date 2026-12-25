@@ -32,6 +32,19 @@
 
 .field static final TYPES:[Ljava/lang/String;
 
+.field private static sessionFirst:Z
+
+.field private static sessionSeen:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set",
+            "<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -74,6 +87,46 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
+.end method
+
+.method static synthetic access$000()Ljava/util/Set;
+    .registers 1
+
+    .prologue
+    .line 18
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModSlides;->sessionSeen:Ljava/util/Set;
+
+    return-object v0
+.end method
+
+.method static synthetic access$002(Ljava/util/Set;)Ljava/util/Set;
+    .registers 1
+
+    .prologue
+    .line 18
+    sput-object p0, Lfr/testudo/spacecorsair/mod/ModSlides;->sessionSeen:Ljava/util/Set;
+
+    return-object p0
+.end method
+
+.method static synthetic access$100()Z
+    .registers 1
+
+    .prologue
+    .line 18
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModSlides;->sessionFirst:Z
+
+    return v0
+.end method
+
+.method static synthetic access$102(Z)Z
+    .registers 1
+
+    .prologue
+    .line 18
+    sput-boolean p0, Lfr/testudo/spacecorsair/mod/ModSlides;->sessionFirst:Z
+
+    return p0
 .end method
 
 .method static artPath(Ljava/lang/String;)Z

@@ -211,12 +211,16 @@ final class ModSlides {
     /** Draws the current slide: art over the left 65% (scene full-bleed under it, ship render over its background) and a dark
      *  panel on the right 35% with the game name, the slide title and one lore line. Status and progress stay in the page's
      *  own text column. Rotates while its page is live; the page change (reset) removes it. */
+    private static Set<String> sessionSeen;
+    private static boolean sessionFirst;
+
     static final class Layer extends View {
         final ModLaunchPanel page;
         final int pageId;
         final List<Slide> list;
         final Set<String> seen;
         final boolean firstBoot;
+        Set<String> pending;
         final Random rng = new Random();
         final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         final TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -230,20 +234,25 @@ final class ModSlides {
             this.page = page;
             this.pageId = page.page;
             this.list = list;
-            SharedPreferences p = ModEntry.prefs(page.a);
-            firstBoot = !p.getBoolean(PREF_FIRST, false);
-            seen = split(p.getString(PREF_SEEN, ""));
+            synchronized (ModSlides.class) {   // one read per process: boot and preload layers share the first-boot order
+                if (sessionSeen == null) {
+                    SharedPreferences p = ModEntry.prefs(page.a);
+                    sessionFirst = !p.getBoolean(PREF_FIRST, false);
+                    sessionSeen = split(p.getString(PREF_SEEN, ""));
+                }
+            }
+            firstBoot = sessionFirst;
+            seen = sessionSeen;
             advance();
         }
 
         boolean live() { return page.live(pageId) && getParent() != null; }
 
         void advance() {
-            final Slide s = next(list, firstBoot, seen, cur, rng);
+            final Set<String> after = new HashSet<String>(seen);   // marked seen only once it is actually shown
+            final Slide s = next(list, firstBoot, after, cur, rng);
             if (s == null) return;
-            try {
-                ModEntry.prefs(page.a).edit().putBoolean(PREF_FIRST, true).putString(PREF_SEEN, join(seen)).apply();
-            } catch (Throwable t) { /* rotation still works this boot */ }
+            pending = after;
             final int request = ++loading;
             final Context app = page.a.getApplicationContext();
             new Thread(new Runnable() {
@@ -261,6 +270,16 @@ final class ModSlides {
         }
 
         void show(Slide s, Bitmap f, Bitmap b) {
+            if (pending != null) {
+                seen.clear();
+                seen.addAll(pending);
+                pending = null;
+                boolean allFirst = true;   // the first-boot order lasts until every "first" slide was shown
+                for (Slide x : list) if (x.first && !seen.contains(x.id)) allFirst = false;
+                try {
+                    ModEntry.prefs(page.a).edit().putBoolean(PREF_FIRST, allFirst || !firstBoot).putString(PREF_SEEN, join(seen)).apply();
+                } catch (Throwable t) { /* rotation still works this boot */ }
+            }
             old = cur; oldFg = fg; oldBg = bg;
             cur = s; fg = f; bg = b;
             long now = android.os.SystemClock.uptimeMillis();
@@ -304,6 +323,11 @@ final class ModSlides {
                 float fw = f.getWidth() * sc, fh = f.getHeight() * sc, cx = artW * 0.64f, cy = h * 0.5f;
                 c.drawBitmap(f, null, new RectF(cx - fw / 2, cy - fh / 2, cx + fw / 2, cy + fh / 2), paint);
             }
+            // fade under the page's status column (the layer sits above the page shade)
+            paint.setShader(new LinearGradient(0, 0, w * 0.55f, 0, 0xe0050b16, 0x00050b16, Shader.TileMode.CLAMP));
+            paint.setAlpha(alpha);
+            c.drawRect(0, 0, w * 0.55f, h, paint);
+            paint.setShader(null);
             // side panel
             paint.setColor(0xf0050b16);
             paint.setAlpha(Math.min(255, alpha * 240 / 255));

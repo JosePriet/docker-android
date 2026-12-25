@@ -54,3 +54,13 @@ VX0, VDoom, VLaunch, VParts, VFx1). Not emulator-tested; phone test still due.
 ## Needs in-game
 Slide layer layout on 16:9 and 19.5:9, crossfade, Spanish fit; X-0 bay at 320 dp; recoil look on stage art; boost tint
 strength; achievements progress after a doomsday kill.
+
+## Verifier (one Sonnet subagent, read-only; Astra not reachable from this session)
+Findings fixed: (1) slide layer sat under the backdrop shade (panel dimmed): now inserted just under the status column,
+with its own fade under the column; (2) first-boot order lost when preload replaced the boot layer: first/seen state is
+read once per process and the first-boot flag is saved only after every `first` slide was shown; (3) slides were marked
+seen before showing: now marked in show(); (4) boost forced light alpha to 0.55 at any tint and ignored the Leviathan
+power-down: now eased with the tint and scaled by ModLevDoom.lightMul; (5) doomsday credit on an invincible target is 0.
+No bugs found in inLance, drawForms/Genesis labels, stageRecoil, achDamage registers.
+Checks after the fixes: check.sh PASS. One earlier run failed V60U "patch is smaller than the new file" (random fixture
+gave a 138-byte larger patch; untouched update code); the rerun passed.

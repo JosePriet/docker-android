@@ -451,7 +451,10 @@ public final class ModLive {
         float bk = !alien && e.isPlayer && e instanceof fr.testudo.spacecorsair.business.player.PlayerShip
             ? ModShipFx.boostTint(((fr.testudo.spacecorsair.business.player.PlayerShip) e).isBoosterEnabled, t) : 0;
         if (bk > 0.01f) {   // v50 (FX plan item 4 EVE touch): under boost the hull warms red all over, lights shift toward red
-            if (em == null) { lg = lg - (lg - 0.35f) * bk; lb = lb - (lb - 0.25f) * bk; la = Math.max(la, 0.55f + 0.3f * bk); }
+            if (em == null) {   // smooth with the ease; the Leviathan power-down still dims it
+                lg = lg - (lg - 0.35f) * bk; lb = lb - (lb - 0.25f) * bk;
+                la += Math.max(0, 0.85f - la) * 0.4f * bk * ModLevDoom.lightMul();
+            }
             if (ModVfx.quality() != ModVfx.LOW) {
                 boolean was = ModFx.cosmetic;
                 ModFx.cosmetic = true;

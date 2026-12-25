@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 270
+    .line 289
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$2;->this$0:Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 5
 
     .prologue
-    .line 272
+    .line 291
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$2;->this$0:Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;->live()Z
@@ -49,11 +49,11 @@
 
     if-nez v0, :cond_9
 
-    .line 275
+    .line 294
     :goto_8
     return-void
 
-    .line 273
+    .line 292
     :cond_9
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$2;->this$0:Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
 
@@ -71,7 +71,7 @@
 
     goto :goto_8
 
-    .line 274
+    .line 293
     :cond_19
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$2;->this$0:Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
 

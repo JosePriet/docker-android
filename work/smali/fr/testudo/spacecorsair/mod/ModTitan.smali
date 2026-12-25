@@ -720,22 +720,37 @@
     .registers 5
 
     .prologue
-    .line 749
-    if-eqz p2, :cond_17
-
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->doomShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
-
-    if-eq p2, v0, :cond_a
-
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModTitan;->guestShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
-
-    if-ne p2, v0, :cond_17
-
-    :cond_a
-    if-eqz p0, :cond_17
-
     const/4 v0, 0x0
 
+    .line 749
+    if-eqz p2, :cond_12
+
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitan;->doomShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
+
+    if-eq p2, v1, :cond_b
+
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitan;->guestShot:Lfr/testudo/spacecorsair/business/projectiles/LaserBeam;
+
+    if-ne p2, v1, :cond_12
+
+    :cond_b
+    if-eqz p0, :cond_12
+
+    iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
+
+    if-eqz v1, :cond_14
+
+    :goto_11
+    move p1, v0
+
+    .line 750
+    :cond_12
+    float-to-int v0, p1
+
+    return v0
+
+    .line 749
+    :cond_14
     iget v1, p0, Lfr/testudo/spacecorsair/business/Element;->life:F
 
     invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
@@ -744,13 +759,9 @@
 
     invoke-static {p1, v0}, Ljava/lang/Math;->min(FF)F
 
-    move-result p1
+    move-result v0
 
-    .line 750
-    :cond_17
-    float-to-int v0, p1
-
-    return v0
+    goto :goto_11
 .end method
 
 .method static anchorRelease(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V

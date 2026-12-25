@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 249
+    .line 258
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->this$0:Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->val$s:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
@@ -59,7 +59,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 251
+    .line 260
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->val$s:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModSlides$Slide;->bg:Ljava/lang/String;
@@ -68,7 +68,7 @@
 
     move-object v0, v1
 
-    .line 252
+    .line 261
     :goto_8
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->val$s:Lfr/testudo/spacecorsair/mod/ModSlides$Slide;
 
@@ -76,7 +76,7 @@
 
     if-nez v2, :cond_2a
 
-    .line 253
+    .line 262
     :goto_e
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->this$0:Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
 
@@ -90,10 +90,10 @@
 
     invoke-virtual {v2, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 259
+    .line 268
     return-void
 
-    .line 251
+    .line 260
     :cond_1d
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->val$app:Landroid/content/Context;
 
@@ -109,7 +109,7 @@
 
     goto :goto_8
 
-    .line 252
+    .line 261
     :cond_2a
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModSlides$Layer$1;->val$app:Landroid/content/Context;
 

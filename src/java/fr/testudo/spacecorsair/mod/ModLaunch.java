@@ -150,7 +150,8 @@ final class ModLaunch extends ModLaunchPanel {
                     public void run() {
                         if (!live(id)) return;
                         try {
-                            root.addView(new ModSlides.Layer(ModLaunch.this, list), Math.min(1, root.getChildCount()),
+                            int at = root.indexOfChild(scroll);   // above the backdrop shade, under the status column
+                            root.addView(new ModSlides.Layer(ModLaunch.this, list), at < 0 ? root.getChildCount() : at,
                                 new android.widget.FrameLayout.LayoutParams(-1, -1));
                             image.setVisibility(View.INVISIBLE);
                             if (caption != null) caption.setVisibility(View.GONE);

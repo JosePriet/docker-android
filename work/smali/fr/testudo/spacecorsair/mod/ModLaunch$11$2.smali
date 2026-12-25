@@ -43,7 +43,7 @@
     .end annotation
 
     .prologue
-    .line 472
+    .line 473
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->val$done:I
@@ -69,7 +69,7 @@
     .registers 4
 
     .prologue
-    .line 474
+    .line 475
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
@@ -84,11 +84,11 @@
 
     if-nez v0, :cond_f
 
-    .line 481
+    .line 482
     :goto_e
     return-void
 
-    .line 475
+    .line 476
     :cond_f
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->val$done:I
 
@@ -96,7 +96,7 @@
 
     if-ne v0, v1, :cond_38
 
-    .line 476
+    .line 477
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$11;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
@@ -133,7 +133,7 @@
     # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->panoramic:Z
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$1002(Lfr/testudo/spacecorsair/mod/ModLaunch;Z)Z
 
-    .line 478
+    .line 479
     :cond_38
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->val$warmed:Z
 
@@ -147,7 +147,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->incrementProgressBy(I)V
 
-    .line 479
+    .line 480
     :cond_45
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->val$done:I
 
@@ -176,7 +176,7 @@
 
     goto :goto_e
 
-    .line 480
+    .line 481
     :cond_5e
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$11$2;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$11;
 

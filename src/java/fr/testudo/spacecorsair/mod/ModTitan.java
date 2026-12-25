@@ -746,7 +746,7 @@ public final class ModTitan {
      *  after level mitigation). A doomsday shot carries a lethal overkill (up to 100x the hull) or a 0.001 marker on capped
      *  targets, so it credits at most the hull the target still has. Every other shot keeps the stock credit. */
     public static int achDamage(Element e, float dmg, fr.testudo.spacecorsair.business.projectiles.Projectile p) {
-        if (p != null && (p == doomShot || p == guestShot) && e != null) dmg = Math.min(dmg, Math.max(0f, e.life));
+        if (p != null && (p == doomShot || p == guestShot) && e != null) dmg = e.invincible ? 0 : Math.min(dmg, Math.max(0f, e.life));
         return (int) dmg;
     }
 

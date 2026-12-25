@@ -39,7 +39,7 @@
     .end annotation
 
     .prologue
-    .line 388
+    .line 389
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->val$id:I
@@ -59,7 +59,7 @@
     .registers 5
 
     .prologue
-    .line 391
+    .line 392
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->val$id:I
@@ -70,11 +70,11 @@
 
     if-nez v0, :cond_b
 
-    .line 395
+    .line 396
     :goto_a
     return-void
 
-    .line 392
+    .line 393
     :cond_b
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->val$note:Lfr/testudo/spacecorsair/mod/ModNotice;
 
@@ -92,7 +92,7 @@
 
     goto :goto_a
 
-    .line 393
+    .line 394
     :cond_1b
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->attempts:I
 
@@ -114,7 +114,7 @@
 
     goto :goto_a
 
-    .line 394
+    .line 395
     :cond_2f
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$8;->val$local:Landroid/widget/TextView;
 
