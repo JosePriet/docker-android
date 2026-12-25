@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModLaunch;->preload()V
+    value = Lfr/testudo/spacecorsair/mod/ModLaunch;->onWindowFocusChanged(Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 409
+    .line 405
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$9;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$9;->val$id:I
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 410
+    .line 406
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$9;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$9;->val$id:I
@@ -58,16 +58,12 @@
 
     move-result v0
 
-    if-eqz v0, :cond_12
+    if-eqz v0, :cond_f
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$9;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch;->scroll:Landroid/widget/ScrollView;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModActivation;->activate(Lfr/testudo/spacecorsair/mod/ModLaunch;)V
 
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Landroid/widget/ScrollView;->setVisibility(I)V
-
-    :cond_12
+    :cond_f
     return-void
 .end method

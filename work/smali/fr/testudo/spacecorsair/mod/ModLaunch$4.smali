@@ -24,10 +24,12 @@
 
 .field final synthetic val$id:I
 
+.field final synthetic val$scene:Lfr/testudo/spacecorsair/mod/ModScene;
+
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch;Landroid/content/Context;I)V
-    .registers 4
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch;Landroid/content/Context;Lfr/testudo/spacecorsair/mod/ModScene;I)V
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -35,12 +37,14 @@
     .end annotation
 
     .prologue
-    .line 155
+    .line 173
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$app:Landroid/content/Context;
 
-    iput p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$id:I
+    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$scene:Lfr/testudo/spacecorsair/mod/ModScene;
+
+    iput p4, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$id:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,47 +54,65 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 5
 
     .prologue
-    .line 157
+    .line 175
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$app:Landroid/content/Context;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$scene:Lfr/testudo/spacecorsair/mod/ModScene;
 
-    .line 158
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$app:Landroid/content/Context;
+    invoke-virtual {v1}, Lfr/testudo/spacecorsair/mod/ModScene;->file()Ljava/lang/String;
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->online(Landroid/content/Context;)Z
+    move-result-object v1
 
-    move-result v0
+    const/16 v2, 0x960
 
-    if-eqz v0, :cond_20
-
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$app:Landroid/content/Context;
-
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->fetch(Landroid/content/Context;)Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    invoke-static {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModLaunchArt;->slot(Landroid/content/Context;Ljava/lang/String;I)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 159
+    .line 176
+    if-eqz v0, :cond_20
+
+    const/4 v1, 0x1
+
+    .line 177
+    :goto_11
+    if-eqz v1, :cond_22
+
+    .line 178
     :goto_13
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModLaunch;->a:Landroid/app/Activity;
+    iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModLaunch;->a:Landroid/app/Activity;
 
-    new-instance v2, Lfr/testudo/spacecorsair/mod/ModLaunch$4$1;
+    new-instance v3, Lfr/testudo/spacecorsair/mod/ModLaunch$4$1;
 
-    invoke-direct {v2, p0, v0}, Lfr/testudo/spacecorsair/mod/ModLaunch$4$1;-><init>(Lfr/testudo/spacecorsair/mod/ModLaunch$4;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
+    invoke-direct {v3, p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch$4$1;-><init>(Lfr/testudo/spacecorsair/mod/ModLaunch$4;Landroid/graphics/Bitmap;Z)V
 
-    invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+    invoke-virtual {v2, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 174
+    .line 181
     return-void
 
-    .line 158
+    .line 176
     :cond_20
-    const/4 v0, 0x0
+    const/4 v1, 0x0
+
+    goto :goto_11
+
+    .line 177
+    :cond_22
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$app:Landroid/content/Context;
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$4;->val$scene:Lfr/testudo/spacecorsair/mod/ModScene;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModScene;->art:Ljava/lang/String;
+
+    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModLaunchArt;->model(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Bitmap;
+
+    move-result-object v0
 
     goto :goto_13
 .end method

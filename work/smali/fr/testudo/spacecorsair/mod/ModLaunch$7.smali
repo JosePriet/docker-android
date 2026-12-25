@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModLaunch;->notices(Z)V
+    value = Lfr/testudo/spacecorsair/mod/ModLaunch;->transfer()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,20 +18,22 @@
 
 
 # instance fields
-.field attempts:I
-
 .field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+.field tick:I
 
 .field final synthetic val$id:I
 
-.field final synthetic val$local:Landroid/widget/TextView;
+.field final synthetic val$pause:Landroid/widget/TextView;
 
-.field final synthetic val$note:Lfr/testudo/spacecorsair/mod/ModNotice;
+.field final synthetic val$tip:Landroid/widget/TextView;
+
+.field final synthetic val$total:Landroid/widget/TextView;
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch;ILfr/testudo/spacecorsair/mod/ModNotice;Landroid/widget/TextView;)V
-    .registers 5
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch;ILandroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
+    .registers 6
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -39,14 +41,16 @@
     .end annotation
 
     .prologue
-    .line 360
+    .line 273
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$id:I
 
-    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$note:Lfr/testudo/spacecorsair/mod/ModNotice;
+    iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$tip:Landroid/widget/TextView;
 
-    iput-object p4, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$local:Landroid/widget/TextView;
+    iput-object p4, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$pause:Landroid/widget/TextView;
+
+    iput-object p5, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$total:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -56,77 +60,364 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 7
 
     .prologue
-    .line 363
+    const/4 v2, 0x0
+
+    const/4 v1, 0x1
+
+    .line 276
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$id:I
+    iget v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$id:I
 
-    invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->live(I)Z
+    invoke-virtual {v0, v3}, Lfr/testudo/spacecorsair/mod/ModLaunch;->live(I)Z
 
     move-result v0
 
-    if-nez v0, :cond_b
+    if-nez v0, :cond_d
 
-    .line 367
-    :goto_a
+    .line 299
+    :goto_c
     return-void
 
-    .line 364
-    :cond_b
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$note:Lfr/testudo/spacecorsair/mod/ModNotice;
+    .line 277
+    :cond_d
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->downloading()Z
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModNotice;->text:Ljava/lang/String;
+    move-result v0
 
-    if-eqz v0, :cond_1b
+    if-nez v0, :cond_51
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$local:Landroid/widget/TextView;
+    .line 278
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->installed()Z
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$note:Lfr/testudo/spacecorsair/mod/ModNotice;
+    move-result v0
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModNotice;->text:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    goto :goto_a
-
-    .line 365
-    :cond_1b
-    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->attempts:I
-
-    add-int/lit8 v0, v0, 0x1
-
-    iput v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->attempts:I
-
-    const/16 v1, 0xc
-
-    if-ge v0, v1, :cond_2f
+    if-eqz v0, :cond_1f
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch;->root:Landroid/widget/FrameLayout;
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->apply()V
 
-    const-wide/16 v2, 0x50
+    goto :goto_c
 
-    invoke-virtual {v0, p0, v2, v3}, Landroid/widget/FrameLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+    .line 279
+    :cond_1f
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    goto :goto_a
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->last:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
-    .line 366
-    :cond_2f
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$local:Landroid/widget/TextView;
+    # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$302(Lfr/testudo/spacecorsair/mod/ModLaunch;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
-    const-string v1, "Local feed unavailable."
+    .line 280
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    const-string v2, "Bolet\u00edn local no disponible."
+    # setter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->required:Z
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$202(Lfr/testudo/spacecorsair/mod/ModLaunch;Z)Z
 
-    invoke-static {v1, v2}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .line 281
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$300(Lfr/testudo/spacecorsair/mod/ModLaunch;)Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+
+    move-result-object v0
+
+    if-nez v0, :cond_39
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->retry()V
+
+    goto :goto_c
+
+    .line 282
+    :cond_39
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->plan:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$300(Lfr/testudo/spacecorsair/mod/ModLaunch;)Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
+
+    move-result-object v0
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->content:Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;
+
+    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;->changed:Z
+
+    if-eqz v0, :cond_4b
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->choice(Z)V
+
+    goto :goto_c
+
+    .line 283
+    :cond_4b
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->preload()V
+
+    goto :goto_c
+
+    .line 286
+    :cond_51
+    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->tick:I
+
+    add-int/lit8 v3, v0, 0x1
+
+    iput v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->tick:I
+
+    rem-int/lit8 v0, v0, 0x24
+
+    if-nez v0, :cond_7a
+
+    .line 287
+    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->tick:I
+
+    rem-int/lit8 v0, v0, 0x48
+
+    if-ne v0, v1, :cond_f7
+
+    move v0, v1
+
+    .line 288
+    :goto_62
+    iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    if-eqz v0, :cond_fa
+
+    const-string v3, "crimson_throne"
+
+    :goto_68
+    invoke-virtual {v4, v3}, Lfr/testudo/spacecorsair/mod/ModLaunch;->art(Ljava/lang/String;)V
+
+    .line 289
+    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$tip:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_fe
+
+    const-string v0, "Reavers steal hull with every hit."
+
+    const-string v4, "Los Reaver recuperan casco con cada impacto."
+
+    invoke-static {v0, v4}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_77
+    invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 292
+    :cond_7a
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$pause:Landroid/widget/TextView;
+
+    sget-boolean v3, Lfr/testudo/spacecorsair/mod/ModUpdate;->transferring:Z
+
+    if-eqz v3, :cond_108
+
+    sget-boolean v3, Lfr/testudo/spacecorsair/mod/ModUpdate;->pauseDownload:Z
+
+    if-nez v3, :cond_108
+
+    :goto_84
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
+
+    .line 293
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->progress:Landroid/widget/TextView;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$400(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModUpdate;->pauseDownload:Z
+
+    if-eqz v0, :cond_10b
+
+    const-string v0, "Pausing\u2026"
+
+    const-string v2, "Pausando\u2026"
+
+    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    :goto_99
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 295
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->packBar:Landroid/widget/ProgressBar;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$500(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/ProgressBar;
+
+    move-result-object v0
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->packDone:J
+
+    sget-wide v4, Lfr/testudo/spacecorsair/mod/ModUpdate;->packTotal:J
+
+    invoke-static {v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModLaunch;->percent(JJ)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 296
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->val$total:Landroid/widget/TextView;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Total   "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->allDone:J
+
+    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->mb(J)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, " / "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->allTotal:J
+
+    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->mb(J)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    goto :goto_a
+    .line 297
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->totalBar:Landroid/widget/ProgressBar;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$600(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/ProgressBar;
+
+    move-result-object v0
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->allDone:J
+
+    sget-wide v4, Lfr/testudo/spacecorsair/mod/ModUpdate;->allTotal:J
+
+    invoke-static {v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModLaunch;->percent(JJ)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 298
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$7;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch;->root:Landroid/widget/FrameLayout;
+
+    const-wide/16 v2, 0xfa
+
+    invoke-virtual {v0, p0, v2, v3}, Landroid/widget/FrameLayout;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    goto/16 :goto_c
+
+    :cond_f7
+    move v0, v2
+
+    .line 287
+    goto/16 :goto_62
+
+    .line 288
+    :cond_fa
+    const-string v3, "cap_spartan"
+
+    goto/16 :goto_68
+
+    .line 290
+    :cond_fe
+    const-string v0, "Circle the Aegis to avoid its frontal shield."
+
+    const-string v4, "Rodea la Aegis para evitar su escudo frontal."
+
+    invoke-static {v0, v4}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_77
+
+    :cond_108
+    move v1, v2
+
+    .line 292
+    goto/16 :goto_84
+
+    .line 294
+    :cond_10b
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->currentPack:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, "  "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->packDone:J
+
+    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->mb(J)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, " / "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget-wide v2, Lfr/testudo/spacecorsair/mod/ModUpdate;->packTotal:J
+
+    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModUpdate;->mb(J)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    goto/16 :goto_99
 .end method

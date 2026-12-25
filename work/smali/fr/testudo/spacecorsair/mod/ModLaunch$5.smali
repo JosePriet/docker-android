@@ -20,12 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
+.field final synthetic val$app:Landroid/content/Context;
+
 .field final synthetic val$id:I
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch;I)V
-    .registers 3
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch;Landroid/content/Context;I)V
+    .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -33,10 +35,12 @@
     .end annotation
 
     .prologue
-    .line 176
+    .line 183
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    iput p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$id:I
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
+
+    iput p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$id:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,46 +50,47 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 4
 
     .prologue
-    .line 178
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+    .line 185
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
 
-    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$id:I
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
-    invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunch;->live(I)Z
+    .line 186
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
 
-    move-result v0
-
-    if-eqz v0, :cond_22
-
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
-
-    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->required:Z
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$000(Lfr/testudo/spacecorsair/mod/ModLaunch;)Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->online(Landroid/content/Context;)Z
 
     move-result v0
 
-    if-nez v0, :cond_22
+    if-eqz v0, :cond_20
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->val$app:Landroid/content/Context;
 
-    const-string v1, "offline"
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->fetch(Landroid/content/Context;)Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
-    const-string v2, "Play offline"
+    move-result-object v0
 
-    const-string v3, "Jugar sin conexi\u00f3n"
+    .line 187
+    :goto_13
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    invoke-static {v2, v3}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel;->tr(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModLaunch;->a:Landroid/app/Activity;
 
-    move-result-object v2
+    new-instance v2, Lfr/testudo/spacecorsair/mod/ModLaunch$5$1;
 
-    const/4 v3, 0x0
+    invoke-direct {v2, p0, v0}, Lfr/testudo/spacecorsair/mod/ModLaunch$5$1;-><init>(Lfr/testudo/spacecorsair/mod/ModLaunch$5;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
 
-    invoke-virtual {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModLaunch;->action(Ljava/lang/String;Ljava/lang/String;Z)Landroid/widget/TextView;
+    invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 179
-    :cond_22
+    .line 202
     return-void
+
+    .line 186
+    :cond_20
+    const/4 v0, 0x0
+
+    goto :goto_13
 .end method

@@ -20,14 +20,12 @@
 # instance fields
 .field final synthetic this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
 
-.field final synthetic val$art:Landroid/graphics/Bitmap;
-
-.field final synthetic val$wide:Z
+.field final synthetic val$list:Ljava/util/List;
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch$3;Landroid/graphics/Bitmap;Z)V
-    .registers 4
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModLaunch$3;Ljava/util/List;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -35,12 +33,10 @@
     .end annotation
 
     .prologue
-    .line 150
+    .line 149
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
 
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->val$art:Landroid/graphics/Bitmap;
-
-    iput-boolean p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->val$wide:Z
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->val$list:Ljava/util/List;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,7 +46,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 7
 
     .prologue
     .line 151
@@ -66,18 +62,131 @@
 
     move-result v0
 
-    if-eqz v0, :cond_19
+    if-nez v0, :cond_f
+
+    .line 159
+    :cond_e
+    :goto_e
+    return-void
+
+    .line 153
+    :cond_f
+    :try_start_f
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch;->root:Landroid/widget/FrameLayout;
+
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->val$list:Ljava/util/List;
+
+    invoke-direct {v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModSlides$Layer;-><init>(Lfr/testudo/spacecorsair/mod/ModLaunchPanel;Ljava/util/List;)V
+
+    const/4 v2, 0x1
+
+    iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v3, v3, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    iget-object v3, v3, Lfr/testudo/spacecorsair/mod/ModLaunch;->root:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v3}, Landroid/widget/FrameLayout;->getChildCount()I
+
+    move-result v3
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v4, -0x1
+
+    const/4 v5, -0x1
+
+    invoke-direct {v3, v4, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    .line 155
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch;->image:Landroid/widget/ImageView;
+
+    const/4 v1, 0x4
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    .line 156
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->caption:Landroid/widget/TextView;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$000(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_5a
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->val$art:Landroid/graphics/Bitmap;
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->caption:Landroid/widget/TextView;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$000(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/TextView;
 
-    iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->val$wide:Z
+    move-result-object v0
 
-    invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/mod/ModLaunch;->picture(Landroid/graphics/Bitmap;Z)V
+    const/16 v1, 0x8
 
-    :cond_19
-    return-void
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 157
+    :cond_5a
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->captionLore:Landroid/widget/TextView;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$100(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_e
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunch$3$1;->this$1:Lfr/testudo/spacecorsair/mod/ModLaunch$3;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLaunch$3;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunch;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModLaunch;->captionLore:Landroid/widget/TextView;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLaunch;->access$100(Lfr/testudo/spacecorsair/mod/ModLaunch;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
+    :try_end_71
+    .catch Ljava/lang/RuntimeException; {:try_start_f .. :try_end_71} :catch_72
+
+    goto :goto_e
+
+    .line 158
+    :catch_72
+    move-exception v0
+
+    const-string v1, "ModLaunch.slides"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_e
 .end method
