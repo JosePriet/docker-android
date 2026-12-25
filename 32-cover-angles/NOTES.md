@@ -320,3 +320,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **monolith** · v3 spreads both articulated wings in all views using the flight cover, with a raised fork and tiered tail.  
   Three twin guns aim forward. In the rear view short cylindrical stubs remain behind the breeches.
+
+- **wraith** · v3 raises the shoulders and banded canopy high above the long silver needle bow.  
+  Three twins point forward above two square doors and two drives. A projecting keel divides the pipe vaults.
