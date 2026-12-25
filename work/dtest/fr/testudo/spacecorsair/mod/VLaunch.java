@@ -157,7 +157,7 @@ public final class VLaunch {
         check(ModSlides.join(ModSlides.split("b,a,,c")).equals("a,b,c"), "slides: seen list round trip");
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         slides();
         activationHandoff();
         settlement();
