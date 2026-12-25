@@ -128,7 +128,8 @@ final class ModActivation {
                 boolean changed = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.isDirty() || !whole(cargo);
                 if (changed) ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);
                 long cargoTime = cargo.lastModified();
-                if (changed && !age(cargo) || !age(pilot)) return null;
+                if (!age(pilot)) return null;
+                if (changed && !age(cargo)) { cargo.setLastModified(cargoTime); return null; }   // never left dated back
                 ObjectRegistry.INSTANCE.storageManager.save();
                 if (changed && !written(cargo) || !written(pilot)) {
                     if (cargo.lastModified() == OLD) cargo.setLastModified(cargoTime);   // ModJournal compares this date

@@ -87,7 +87,7 @@
 
     if-eqz v1, :cond_c
 
-    .line 141
+    .line 142
     :cond_b
     :goto_b
     return-object v0
@@ -153,7 +153,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_99
+    if-nez v1, :cond_6b
 
     :cond_49
     move v1, v3
@@ -177,15 +177,6 @@
     move-result-wide v6
 
     .line 131
-    if-eqz v1, :cond_61
-
-    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_b
-
-    :cond_61
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
 
     move-result v8
@@ -193,30 +184,50 @@
     if-eqz v8, :cond_b
 
     .line 132
+    if-eqz v1, :cond_6d
+
+    invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_6d
+
+    invoke-virtual {v4, v6, v7}, Ljava/io/File;->setLastModified(J)Z
+
+    goto :goto_b
+
+    :cond_6b
+    move v1, v2
+
+    .line 128
+    goto :goto_4a
+
+    .line 133
+    :cond_6d
     sget-object v8, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v8, v8, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->storageManager:Lfr/testudo/spacecorsair/storage/StorageManager;
 
     invoke-virtual {v8}, Lfr/testudo/spacecorsair/storage/StorageManager;->save()V
 
-    .line 133
-    if-eqz v1, :cond_76
+    .line 134
+    if-eqz v1, :cond_7c
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_7c
+    if-eqz v8, :cond_82
 
-    :cond_76
+    :cond_7c
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;)Z
 
     move-result v5
 
-    if-nez v5, :cond_9b
+    if-nez v5, :cond_9f
 
-    .line 134
-    :cond_7c
+    .line 135
+    :cond_82
     invoke-virtual {v4}, Ljava/io/File;->lastModified()J
 
     move-result-wide v8
@@ -225,12 +236,12 @@
 
     cmp-long v2, v8, v10
 
-    if-nez v2, :cond_8c
+    if-nez v2, :cond_92
 
     invoke-virtual {v4, v6, v7}, Ljava/io/File;->setLastModified(J)Z
 
-    .line 135
-    :cond_8c
+    .line 136
+    :cond_92
     if-eqz v1, :cond_b
 
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
@@ -243,26 +254,20 @@
 
     goto/16 :goto_b
 
-    :cond_99
-    move v1, v2
-
-    .line 128
-    goto :goto_4a
-
-    .line 138
-    :cond_9b
+    .line 139
+    :cond_9f
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTestMode;->PREFS:[Ljava/lang/String;
 
     array-length v4, v3
 
     move v1, v2
 
-    :goto_9f
-    if-ge v1, v4, :cond_c0
+    :goto_a3
+    if-ge v1, v4, :cond_c4
 
     aget-object v5, v3, v1
 
-    .line 139
+    .line 140
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
 
     invoke-virtual {v6, v5, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
@@ -275,7 +280,7 @@
 
     const-string v6, "v96_flush"
 
-    .line 140
+    .line 141
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
@@ -290,13 +295,13 @@
 
     if-eqz v5, :cond_b
 
-    .line 138
+    .line 139
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_9f
+    goto :goto_a3
 
-    .line 141
-    :cond_c0
+    .line 142
+    :cond_c4
     const-string v0, "saved"
 
     goto/16 :goto_b
