@@ -47,6 +47,29 @@ public class VX0 {
             is("resync form " + f, dev.spec.canonCount == counts[f] && dev.spec.canonPos.length == counts[f]
                 && dev.spec.laserCount == counts[f] && !ModV38.setStage(dev, ModX0.stageOf(f)));
         }
+        // v50 (Astra v49 #7): every form's stage maps back to that form; stage 0 is Genesis
+        for (int f = 1; f <= ModX0.FORMS; f++) is("stage of form " + f + " maps back", ModX0.formOfStage(ModX0.stageOf(f)) == f);
+        is("stage 0 = Genesis", ModX0.formOfStage(0) == 1 && ModX0.label(1).startsWith("I "));
+        // v50 (Astra v49 #4): a doomsday overkill credits only the hull left; other shots keep the stock credit
+        java.lang.reflect.Field ds = ModTitan.class.getDeclaredField("doomShot");
+        ds.setAccessible(true);
+        Object savedShot = ds.get(null);
+        try {
+            fr.testudo.spacecorsair.business.projectiles.LaserBeam doom = (fr.testudo.spacecorsair.business.projectiles.LaserBeam)
+                ((sun.misc.Unsafe) u.get(null)).allocateInstance(fr.testudo.spacecorsair.business.projectiles.LaserBeam.class);
+            fr.testudo.spacecorsair.business.projectiles.LaserBeam other = (fr.testudo.spacecorsair.business.projectiles.LaserBeam)
+                ((sun.misc.Unsafe) u.get(null)).allocateInstance(fr.testudo.spacecorsair.business.projectiles.LaserBeam.class);
+            ds.set(null, doom);
+            ps.life = 2500;
+            is("doom overkill capped at hull", ModTitan.achDamage(ps, 5.0e7f, doom) == 2500);
+            is("doom small hit unchanged", ModTitan.achDamage(ps, 400f, doom) == 400);
+            is("other shot unchanged", ModTitan.achDamage(ps, 5.0e7f, other) == 50000000);
+            ps.life = -3;
+            is("dead target credits nothing", ModTitan.achDamage(ps, 1.0e5f, doom) == 0);
+        } finally {
+            ds.set(null, savedShot);
+            ps.life = 10;
+        }
         if (bad == 0) System.out.println("VX0 FLIGHT-OK");
 
         is("form I = refit 0, stage 0", ModX0.levelOf(1) == 0 && ModX0.stageOf(1) == 0);

@@ -333,7 +333,9 @@ public final class ModRefitScreen {
                 float bt = stageAnim ? (t - 0.72f) / 0.28f : (t - 0.45f) / 0.55f;
                 if (bt > 0) {
                     float a = bt < 0.2f ? bt / 0.2f : bt > 0.8f ? (1 - bt) / 0.2f : 1;
-                    String s = stageAnim ? ModLang.tr("NEW FORM: STAGE ") + ROMAN[Math.min(5, animStage)] : ModLang.tr("REFIT LEVEL ") + animLevel;
+                    String s = !stageAnim ? ModLang.tr("REFIT LEVEL ") + animLevel
+                        : ModX0.isDev(hull) ? ModLang.tr("NEW FORM: ") + ModX0.label(ModX0.formOfStage(animStage))   // v50: never "STAGE 0" for Genesis
+                        : ModLang.tr("NEW FORM: STAGE ") + ROMAN[Math.min(5, animStage)];
                     tp.setTextSize(stageAnim ? 26 * dp : 20 * dp);
                     tp.setColor(stageAnim ? GOLD : CYAN);
                     tp.setAlpha((int) (255 * Math.max(0, Math.min(1, a))));
@@ -730,9 +732,15 @@ public final class ModRefitScreen {
         void drawForms(Canvas c, RectF r, float x, float y, float w, float pad, long now) {
             int cur = ModX0.form(), acc = accent();
             text(c, ModLang.tr("FORMS: switch for free anywhere"), x, y + 9 * dp, 9, DIM);
+            float headY = y;
             y += 18 * dp;
-            float bottom = r.bottom - pad - 30 * dp;
-            float rh = Math.max(40 * dp, Math.min(62 * dp, (bottom - y) / ModX0.FORMS - 4 * dp));
+            boolean lore = hull != null && ModStageLore.has(hull.art);
+            // v50 (Astra v49 #5): on short screens (~320 dp) five 40 dp cards ran into the HISTORY link. When they do not fit
+            // above it, HISTORY moves to the header line and the cards take the whole height, shrinking to 30 dp if needed.
+            boolean tight = lore && y + ModX0.FORMS * (44 * dp) > r.bottom - pad - 30 * dp;
+            float bottom = r.bottom - pad - (lore && !tight ? 30 * dp : 2 * dp);
+            float rh = Math.max(30 * dp, Math.min(62 * dp, (bottom - y) / ModX0.FORMS - 4 * dp));
+            boolean compact = rh < 40 * dp;
             int[] plan = ModV38.turretPlan(hull);
             for (int f = 1; f <= ModX0.FORMS; f++) {
                 RectF b = new RectF(x, y, x + w, y + rh);
@@ -757,12 +765,32 @@ public final class ModRefitScreen {
                 text(c, tt, b.right - 8 * dp - tp.measureText(tt), b.top + 16 * dp, 9, on ? GOLD : CYAN);
                 tp.setTextSize(8 * dp);
                 String pt = android.text.TextUtils.ellipsize(ModX0.profileText(f), tp, b.right - tx - 8 * dp, android.text.TextUtils.TruncateAt.END).toString();
-                text(c, pt, tx, b.top + 31 * dp, 8, DIM);
-                if (on) text(c, ModLang.tr("ACTIVE"), tx, b.top + Math.min(rh - 6 * dp, 44 * dp), 8, GOLD);
+                if (compact) {   // one profile line under the name; ACTIVE is shown by the gold frame and name
+                    text(c, pt, tx, Math.min(b.bottom - 4 * dp, b.top + 28 * dp), 8, on ? GOLD : DIM);
+                } else {
+                    text(c, pt, tx, b.top + 31 * dp, 8, DIM);
+                    if (on) text(c, ModLang.tr("ACTIVE"), tx, b.top + Math.min(rh - 6 * dp, 44 * dp), 8, GOLD);
+                }
                 y += rh + 4 * dp;
             }
-            if (status != null && now < statusUntil) para(c, status, x, y + 10 * dp, w, 10, status.startsWith(ModLang.tr("Form set: ")) ? GOLD : RED);
-            if (hull != null && ModStageLore.has(hull.art)) {
+            if (status != null && now < statusUntil) {
+                int sc = status.startsWith(ModLang.tr("Form set: ")) ? GOLD : RED;
+                if (y + 10 * dp < r.bottom - pad) para(c, status, x, y + 10 * dp, w, 10, sc);
+                else {   // no room under the cards: show it on the header line instead of over the fifth card
+                    p.setStyle(Paint.Style.FILL);
+                    p.setColor(BG);
+                    c.drawRect(x, headY - 2 * dp, x + w * 0.72f, headY + 14 * dp, p);
+                    tp.setTextSize(10 * dp);
+                    text(c, android.text.TextUtils.ellipsize(status, tp, w * 0.72f, android.text.TextUtils.TruncateAt.END).toString(), x, headY + 10 * dp, 10, sc);
+                }
+            }
+            if (lore && tight) {
+                String hs = ModLang.tr("HISTORY") + " \u203a";
+                tp.setTextSize(9 * dp);
+                float hx = x + w - tp.measureText(hs) - 4 * dp, hy = headY + 9 * dp;
+                text(c, hs, hx, hy, 9, CYAN);
+                historyBtn.set(hx - 12 * dp, headY - 6 * dp, x + w, headY + 16 * dp);
+            } else if (lore) {
                 float hy = r.bottom - pad - 8 * dp;
                 text(c, ModLang.tr("HISTORY") + " \u203a", x, hy, 9, CYAN);
                 historyBtn.set(x, hy - 20 * dp, x + 120 * dp, hy + 8 * dp);
@@ -837,7 +865,8 @@ public final class ModRefitScreen {
                 String line = ModStageLore.line(hull.art, fs[k], es);
                 if (line.length() == 0) line = ModLang.tr("No record for this form yet.");
                 y += 10 * dp;
-                text(c, ModLang.tr("Form") + " " + ROMAN[fs[k]] + "  (" + tag[k] + ")", x, y, 9, k == 1 ? GOLD : col[k]);
+                String fl = ModX0.isDev(hull) ? ModX0.label(ModX0.formOfStage(fs[k])) : ModLang.tr("Form") + " " + ROMAN[fs[k]];   // v50: Genesis, not Form 0
+                text(c, fl + "  (" + tag[k] + ")", x, y, 9, k == 1 ? GOLD : col[k]);
                 y = para(c, line, x, y + 14 * dp, w, 10, col[k]) + 2 * dp;
             }
             c.restore();

@@ -112,6 +112,12 @@ public final class ModX0 {
         }
     }
 
+    /** Pure: the X-0 form (1..5) shown by a visual stage; stage 0 is Genesis (form I), not "stage 0" (Astra v49 #7). */
+    static int formOfStage(int stage) {
+        for (int f = FORMS; f >= 1; f--) if (stageOf(f) <= stage) return f;
+        return 1;
+    }
+
     static String label(int f) {
         int c = clamp(f);
         return ROMAN[c] + " " + ModLang.tr(NAME[c]);
