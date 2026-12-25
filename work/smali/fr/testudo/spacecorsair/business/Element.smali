@@ -1544,7 +1544,9 @@
 
     .line 704
     :goto_4e
-    float-to-int v3, v0
+    invoke-static {p0, v0, p1}, Lfr/testudo/spacecorsair/mod/ModTitan;->achDamage(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)I
+
+    move-result v3
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/game/achievements/AchievementEventListener;->addDamageMadeByPlayer(I)V
 

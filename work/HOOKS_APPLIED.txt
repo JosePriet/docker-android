@@ -40,3 +40,4 @@ hooks64_resolute 2026-12-03: PlayerShip.applyDamage -> ModResolute.playerDamage 
 hooks66_helion 2026-12-07: PlayerShip.applyDamage -> ModHelion.playerDamage before ModResolute; Element/PlayerShip.applyColide -> ModHelion.passes (asteroids pass a veiled ship); Ennemis.initAttackTarget/initChase -> ModHelion.blocks; CivilShip.setAtackPlayerMode/attackPlayerIfItNotTheCaseAlready -> ModHelion.blocksCivil (v66 Helion cloak)
 hooks68_ironclad 2026-12-07: Element.applyDamage -> ModIronclad.damage after ModResolute.enemyDamage, before ModScars.damage (v68 Ironclad armour: 75% of each hull hit to armour)
 hooks68b_ironclad_death 2026-12-08: PlayerShip.onDestroyed -> ModIronclad.playerDestroyed after the removed check (v68 Ironclad armour restored on death; ModCaps.tick never sees the dead frame)
+hooks97_achdmg 2026-12-25: Element.applyProjectileHit damage-achievement credit -> ModTitan.achDamage (doomsday shots credit at most the target's remaining hull; Astra v49 #4)

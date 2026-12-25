@@ -739,6 +739,24 @@ public final class ModTitan {
         return e.removed || e.life <= 0;
     }
 
+    /** v50 (Astra v49 #4, hooks97_achdmg): damage-dealt achievement credit for one projectile hit (Element.applyProjectileHit,
+     *  after level mitigation). A doomsday shot carries a lethal overkill (up to 100x the hull) or a 0.001 marker on capped
+     *  targets, so it credits at most the hull the target still has. Every other shot keeps the stock credit. */
+    public static int achDamage(Element e, float dmg, fr.testudo.spacecorsair.business.projectiles.Projectile p) {
+        if (p != null && (p == doomShot || p == guestShot) && e != null) dmg = Math.min(dmg, Math.max(0f, e.life));
+        return (int) dmg;
+    }
+
+    /** Achievement credit for hull a capped doomsday slice takes straight off the target (bypasses applyProjectileHit). */
+    private static void creditSlice(Element sender, float slice) {
+        try {
+            if (sender != null && sender.isPlayer && slice > 0)
+                fr.testudo.spacecorsair.game.achievements.AchievementEventListener.addDamageMadeByPlayer((int) slice);
+        } catch (Throwable t) {
+            ModFault.log("ModTitan.creditSlice", t);
+        }
+    }
+
     /** Last resort after a lethal projectile hit: a target still alive (not invincible) takes its whole hull directly. */
     private static void finish(Element e, LaserBeam shot) {
         try {
@@ -785,6 +803,7 @@ public final class ModTitan {
             float slice = e.maxLife * step * ModCcef.doomScale(e);   // CCEF: half of the capped share
             if (e.life - slice > 1) {                    // straight off the hull: no resistances, no shield
                 e.life -= slice;
+                creditSlice(doomShot.sender, slice);
                 ModReaver.slice(doomShot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
                 e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
                 if (e.lifeBar != null) e.lifeBar.setValue(e.lifeInPourc);
