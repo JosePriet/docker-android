@@ -9,4 +9,7 @@
   A target hit by the whole shot now loses the full cap: nova 6.4% -> 10% of a flagship or capital, other lances 9.1% -> 10%, X-0 6.8% -> 10%
   (titans: up to 7%). Same for bosses and for a co-op guest's shots. The cap percentages themselves are unchanged.
 - `tests/testkit/run.sh` now requires the nova to take 10% of a flagship and of a capital; `testkit.yml` also runs on this branch, one queue per branch.
-- Checked by `VDoom` (JVM) and the testkit emulator workflow.
+- The testkit run fires the nova before the turret test, taps until it goes off, leaves the station after an accidental docking, and counts
+  the nova's damage for "meter counts player damage" (a turret miss is now a warning).
+- Checked by `VDoom` (JVM) and the testkit emulator workflow (run 51816238011, all pass): Furnace Nova takes 88,000 of a flagship's 880,000 hull.
+  The lance numbers are from the JVM check only.
