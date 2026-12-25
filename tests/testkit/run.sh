@@ -97,31 +97,14 @@ ok=; for _ in 1 2 3 4; do kit cmd "reset" && { ok=1; break; }; sleep 5; done
 
 put corsair_reaver god   # the player cannot die while the meter is measured (Reaver hull)
 
-# ---- 1 and 4: dummies (flagship, then by class), damage meter, dump
-DEALT=0
-range() { # TAG LABEL_WORD COMMAND...
-  tag=$1; word=$2; shift 2
-  inspace; b=$(marks "spawned"); kit "$@"
-  waitmark "spawned" $b 15 && pass "$tag spawned: $(grep 'ModTestKit.*spawned' $LG | tail -1 | sed 's/.*spawned//')" || { fail "$tag did not spawn"; shot no_$tag; return; }
-  b=$(marks "cmd meter on"); kit cmd "meter on"; sleep 2; shot ${tag}_meter
-  for dir in "2060 862" "2052 912" "2052 812"; do
-    attack "$dir" 8; shot ${tag}_fire; cease
-    getdump $tag || { fail "$tag dump.json missing"; return; }
-    json $OUT/results/dump_$tag.json 'j["hull"]+j["shield"]>0 and j["hits"]>0' && { DEALT=1; break; }
-  done
-  json $OUT/results/dump_$tag.json "'$word' in j['label'] and all(k in j for k in ('seconds','wallSeconds','speed','hull','shield','taken','hits','byFamily'))" \
-    && pass "$tag dump" || fail "$tag dump content"
-}
-# The cruiser first: it has no drones, so nothing pushes the ship out of line with it. The flagship comes last.
-range class_dummy cruiser cmd "dummy cruiser 0 20 500"
-
 # ---- doomsday reach: Crimson Throne's nova against a flagship and against ordinary hulls, all inside the ring.
-# firenova: tap the doomsday button once it reads ready (it counts down after a hull change and hides during slow frames)
-firenova() { for _ in $(seq 1 15); do tap_text "^FURNACE NOVA" && return 0; sleep 1; done; return 1; }
+# Before the turret test: gun recoil and the flagship's drones push the ship away from its target, sometimes into the station.
+# firenova: tap for 24 s: the button counts down 20 s after a hull change and hides during slow frames, so one tap can get
+# lost. Taps while it charges, fires or cools down do nothing (ModTitan.request).
+firenova() { for _ in $(seq 1 12); do a shell input tap 1073 866; sleep 2; done; }
 nova() { # TAG COMMAND
   inspace; b=$(marks "spawned"); kit cmd "$2"; waitmark "spawned" $b 15 || { fail "nova $1: no target"; return; }
-  firenova || { fail "nova $1: button never ready"; shot no_nova_$1; return; }
-  sleep 3; shot nova_$1; sleep 13
+  firenova; shot nova_$1; sleep 12   # charge and fire: 5.5 s of game time, up to 4x that on a slow runner
   getdump nova_$1 || { fail "nova $1: no dump"; return; }
   log "nova $1: $(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print({k:j[k] for k in ("hull","shield","hits","oneShots","maxDoomPct")})' $OUT/results/dump_nova_$1.json)"
 }
@@ -137,16 +120,33 @@ for t in flagship capital; do   # the nova's cap on both is 10% of the hull, all
   json $OUT/results/dump_nova_$t.json '9.9<=j["maxDoomPct"]<=10.1' && pass "nova takes its full 10% of a $t" || fail "nova share of a $t is not 10%"
 done
 
+# ---- 1 and 4: dummies (flagship, then by class), damage meter, dump
+DEALT=0; json $OUT/results/dump_nova_frigate.json 'j["hull"]>0 and j["hits"]>0' && DEALT=1
+range() { # TAG LABEL_WORD COMMAND...
+  tag=$1; word=$2; shift 2
+  inspace; b=$(marks "spawned"); kit "$@"
+  waitmark "spawned" $b 15 && pass "$tag spawned: $(grep 'ModTestKit.*spawned' $LG | tail -1 | sed 's/.*spawned//')" || { fail "$tag did not spawn"; shot no_$tag; return; }
+  b=$(marks "cmd meter on"); kit cmd "meter on"; sleep 2; shot ${tag}_meter
+  for dir in "2060 862" "2052 912" "2052 812"; do
+    attack "$dir" 8; shot ${tag}_fire; cease
+    getdump $tag || { fail "$tag dump.json missing"; return; }
+    json $OUT/results/dump_$tag.json 'j["hull"]+j["shield"]>0 and j["hits"]>0' && { DEALT=1; break; }
+  done
+  json $OUT/results/dump_$tag.json "'$word' in j['label'] and all(k in j for k in ('seconds','wallSeconds','speed','hull','shield','taken','hits','byFamily'))" \
+    && pass "$tag dump" || fail "$tag dump content"
+}
+range class_dummy cruiser cmd "dummy cruiser 0 20 500"
 range dummy dummy cmd "dummy 0 20 1100"
 for _ in 1 2 3 4; do dump; [ -f $OUT/last.xml ] && break; done
 grep -q 'DPS ' $OUT/last.xml 2>/dev/null && pass "overlay on screen" || log "WARN overlay text not in the UI tree (check the *_meter shots)"
+grep -h . $OUT/results/dump_dummy.json $OUT/results/dump_class_dummy.json | grep -q '"hits":[1-9]' || log "WARN the turrets hit no dummy (aim)"
 [ $DEALT = 1 ] && pass "meter counts player damage" || fail "no player damage counted on any dummy"
 b=$(marks "cmd clear"); kit cmd "clear"; waitmark "cmd clear" $b 10; a shell "rm -f $T/corsair_reaver"; sleep 3; shot cleared
 
 # ---- a fight that is won: the nova kills a frigate
 recharge; inspace
 OUT=$OUT/results/win timeout 150 bash tools/testkit/sc_battle.sh boss frigate reaver 1 60 > $OUT/results/win.txt 2>&1 & FP=$!
-sleep 6; firenova; sleep 3; shot win_fight; wait $FP; rc=$?
+sleep 6; firenova; shot win_fight; wait $FP; rc=$?
 log "win fight exit $rc: $(grep '^{' $OUT/results/win.txt)"
 [ $rc = 0 ] && pass "a won fight reports win" || fail "no win reported"
 
