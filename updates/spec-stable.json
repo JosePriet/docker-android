@@ -1,23 +1,23 @@
 {
- "seq": 5,
+ "seq": 6,
  "apk": {
-  "version": "v49",
-  "build": 56,
-  "path": "apk/space-corsair-mod-signed-v49.apk",
-  "url": "https://github.com/JosePriet/docker-android/releases/download/v49/space-corsair-mod.apk"
+  "version": "v50",
+  "build": 57,
+  "path": "apk/space-corsair-mod-signed-v50.apk",
+  "url": "https://github.com/JosePriet/docker-android/releases/download/v50/space-corsair-mod.apk"
  },
  "patches": [
   {
-   "path": "updates/channel-stable/patch-v48-v49.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v48-v49.scp"
+   "path": "updates/channel-stable/patch-v49-v50.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v49-v50.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v47-v49.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v47-v49.scp"
+   "path": "updates/channel-stable/patch-v48-v50.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v48-v50.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v46-v49.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v46-v49.scp"
+   "path": "updates/channel-stable/patch-v47-v50.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v47-v50.scp"
   }
  ],
  "packs": [
@@ -119,6 +119,24 @@
    "api": 1,
    "en": "DEV Prototype X-0 forms",
    "es": "Formas del Prototipo DEV X-0"
+  },
+  {
+   "path": "updates/channel-stable/wrecks-57-1.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/wrecks-57-1.zip",
+   "id": "wrecks-57-1",
+   "build": 57,
+   "api": 1,
+   "en": "Crimson Throne wreck redraw",
+   "es": "Restos redibujados del Crimson Throne"
+  },
+  {
+   "path": "updates/channel-stable/covers-57-1.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/covers-57-1.zip",
+   "id": "covers-57-1",
+   "build": 57,
+   "api": 1,
+   "en": "Launch covers and loading screens",
+   "es": "Portadas de inicio y pantallas de carga"
   }
  ],
  "revoked": [

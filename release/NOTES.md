@@ -1,6 +1,10 @@
-Space Corsair mod v49 (build 56, source 87bbbee5). Install over v48; your save is kept. v46, v47 and v48 players can also update inside the game (flight menu, Updates: a 1.9-10.9 MB patch). Both multiplayer players need v49 and the same downloaded packs.
+Space Corsair mod v50 (build 57, source 713677ae). Install over v49; your save is kept. v47, v48 and v49 players can also update inside the game (flight menu, Updates: a 2.3-6.3 MB patch). Both multiplayer players need v50 and the same downloaded packs.
 
-After installing, the game offers the new downloads (flight menu, Updates, or the prompt at start). From v48 with its packs: about 4.7 MB. Without them ships show their first form and the plain effects; everything else works offline.
+After installing, the game offers the new downloads at start. From v49 with its packs: about 19 MB.
 
-- Doomsday weapons now destroy ordinary ships, asteroids, mines and wrecks in the beam; titans, capitals, flagships and bosses keep their damage caps.
-- Developer prototype: five switchable forms with a new stages art pack.
+- New launch screens: loading slides, title page, cover picker with 10 battle covers, notice board.
+- New prologue briefing. The daily faction and weekly alien market offers are new too.
+- Early levels go faster: the first cruiser comes much sooner.
+- New game versions are offered at start, before you fly.
+- Updating is safer: the game restarts for new content only after your save is confirmed on disk.
+- Developer prototype: free form changes in flight.
