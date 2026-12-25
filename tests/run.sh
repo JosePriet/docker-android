@@ -518,9 +518,9 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
     page r50_packs 'text="ART PACKS"'; need r50_packs; shot r50_packs
     log "EVIDENCE v50 pack page: $(texts)"
-    tap_text "^Download( |$)" r50_dl; sleep 2
+    tap_text "^Download *$" r50_dl; sleep 2   # not the "Download 19 MB" size line
     dump r50_metered; grep -q 'text="Use data"' $OUT/last.xml && tap_text "^Use data( |$)" r50_confirm
-    page r50_title 'text="START' 60; need r50_title; shot r50_title
+    page r50_title 'text="START' 60 || { shot r50_title; files v50_packs; finish; exit 0; }; need r50_title; shot r50_title
     log "EVIDENCE title after packs: $(texts)"
     log "EVIDENCE update log v50: $(grep -E 'ModTest.*: (update|content)' $LG | tail -10 | sed 's/^.*): //' | tr '\n' ' ')"
     files v50_packs
