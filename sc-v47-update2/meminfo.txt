@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 538134 Realtime: 538134
+
+** MEMINFO in pid 5188 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    32250    32176        0        0    34676    58016    51867     2222
+  Dalvik Heap    17980    17852        0        0    21880    19611     9806     9805
+ Dalvik Other     1360     1136        0        0     2332                           
+        Stack      740      740        0        0      756                           
+       Ashmem     7460     7272        0        0     7936                           
+    Other dev      132        0      132        0      340                           
+     .so mmap     4475      256      488        0    44084                           
+    .jar mmap     1436        0       24        0    22180                           
+    .apk mmap     1076        0       32        0    24752                           
+    .ttf mmap       35        0        0        0      248                           
+    .dex mmap     3150       12     3124        0     3276                           
+    .oat mmap     1020        0        0        0    16080                           
+    .art mmap     1664     1024        4        0    19964                           
+   Other mmap      428       36      176        0     2564                           
+      Unknown      415      396        0        0      840                           
+        TOTAL    73621    60900     3980        0    73621    77627    61673    12027
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    18880                          41844
+         Native Heap:    32176                          34676
+                Code:     3944                         111108
