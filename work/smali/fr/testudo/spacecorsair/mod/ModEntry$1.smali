@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 37
+    .line 49
     iput p1, p0, Lfr/testudo/spacecorsair/mod/ModEntry$1;->val$id:I
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModEntry$1;->val$a:Landroid/app/Activity;
@@ -49,7 +49,7 @@
     .registers 5
 
     .prologue
-    .line 39
+    .line 51
     # getter for: Lfr/testudo/spacecorsair/mod/ModEntry;->generation:I
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModEntry;->access$000()I
 
@@ -67,12 +67,12 @@
 
     if-eqz v0, :cond_11
 
-    .line 50
+    .line 62
     :cond_10
     :goto_10
     return-void
 
-    .line 41
+    .line 53
     :cond_11
     :try_start_11
     # getter for: Lfr/testudo/spacecorsair/mod/ModEntry;->recovery:I
@@ -82,7 +82,7 @@
 
     if-nez v0, :cond_27
 
-    .line 42
+    .line 54
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModLaunch;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModEntry$1;->val$a:Landroid/app/Activity;
@@ -95,7 +95,7 @@
 
     goto :goto_10
 
-    .line 49
+    .line 61
     :catch_22
     move-exception v0
 
@@ -103,7 +103,7 @@
 
     goto :goto_10
 
-    .line 45
+    .line 57
     :cond_27
     :try_start_27
     # getter for: Lfr/testudo/spacecorsair/mod/ModEntry;->test:Z
@@ -124,7 +124,7 @@
 
     goto :goto_10
 
-    .line 46
+    .line 58
     :cond_37
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModBriefing;
 
@@ -141,7 +141,7 @@
 
     invoke-direct {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModBriefing;-><init>(Landroid/app/Activity;ILjava/lang/Runnable;)V
 
-    .line 48
+    .line 60
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModBriefing;->begin()V
     :try_end_4a
     .catch Ljava/lang/RuntimeException; {:try_start_27 .. :try_end_4a} :catch_22

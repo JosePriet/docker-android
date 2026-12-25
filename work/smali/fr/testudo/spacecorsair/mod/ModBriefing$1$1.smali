@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 87
+    .line 117
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->val$f:Ljava/io/File;
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 89
+    .line 119
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing$1;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
@@ -79,11 +79,11 @@
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 92
+    .line 122
     :goto_1d
     return-void
 
-    .line 90
+    .line 120
     :cond_1e
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 
@@ -93,7 +93,7 @@
 
     iput-object v1, v0, Lfr/testudo/spacecorsair/mod/ModBriefing;->cache:Ljava/io/File;
 
-    .line 91
+    .line 121
     :try_start_26
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$1$1;->this$1:Lfr/testudo/spacecorsair/mod/ModBriefing$1;
 

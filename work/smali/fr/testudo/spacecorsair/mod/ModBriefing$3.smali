@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 126
+    .line 157
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->val$v:Landroid/widget/VideoView;
@@ -49,7 +49,7 @@
     .registers 4
 
     .prologue
-    .line 128
+    .line 159
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->val$v:Landroid/widget/VideoView;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
@@ -58,12 +58,18 @@
 
     if-eq v0, v1, :cond_9
 
-    .line 132
+    .line 164
     :goto_8
     return-void
 
-    .line 129
+    .line 160
     :cond_9
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
+
+    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing;->playing:Z
+
+    if-eqz v0, :cond_18
+
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->val$v:Landroid/widget/VideoView;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
@@ -72,7 +78,15 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/VideoView;->seekTo(I)V
 
-    .line 130
+    .line 161
+    :cond_18
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing;->follow:Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModBriefing$Follow;->restart()V
+
+    .line 162
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModBriefing;->root:Landroid/widget/FrameLayout;
@@ -81,14 +95,14 @@
 
     move-result v0
 
-    if-eqz v0, :cond_21
+    if-eqz v0, :cond_2e
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->val$v:Landroid/widget/VideoView;
 
     invoke-virtual {v0}, Landroid/widget/VideoView;->start()V
 
-    .line 131
-    :cond_21
+    .line 163
+    :cond_2e
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$3;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     const/4 v1, 0x1

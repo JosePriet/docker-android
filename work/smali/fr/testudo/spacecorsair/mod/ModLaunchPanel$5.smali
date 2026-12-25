@@ -27,14 +27,14 @@
     .registers 6
 
     .prologue
-    .line 151
+    .line 153
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
 
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->val$p:Landroid/graphics/Paint;
 
     invoke-direct {p0, p2}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 165
+    .line 167
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -56,7 +56,7 @@
 
     const/high16 v8, 0x3f800000    # 1.0f
 
-    .line 153
+    .line 155
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
@@ -75,7 +75,7 @@
 
     move-result v7
 
-    .line 154
+    .line 156
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->getWidth()I
 
     move-result v0
@@ -94,7 +94,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->translate(FF)V
 
-    .line 155
+    .line 157
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->val$p:Landroid/graphics/Paint;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->this$0:Lfr/testudo/spacecorsair/mod/ModLaunchPanel;
@@ -109,7 +109,7 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeWidth(F)V
 
-    .line 156
+    .line 158
     const/4 v0, 0x0
 
     move v6, v0
@@ -119,7 +119,7 @@
 
     if-ge v6, v0, :cond_8a
 
-    .line 157
+    .line 159
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->getWidth()I
 
     move-result v0
@@ -148,7 +148,7 @@
 
     mul-float/2addr v1, v0
 
-    .line 158
+    .line 160
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->val$p:Landroid/graphics/Paint;
 
     rem-int/lit8 v0, v6, 0x7
@@ -160,7 +160,7 @@
     :goto_57
     invoke-virtual {v3, v0}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 159
+    .line 161
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->val$p:Landroid/graphics/Paint;
 
     const/high16 v3, 0x435c0000    # 220.0f
@@ -173,7 +173,7 @@
 
     invoke-virtual {v0, v3}, Landroid/graphics/Paint;->setAlpha(I)V
 
-    .line 160
+    .line 162
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->getWidth()I
 
     move-result v0
@@ -200,25 +200,25 @@
 
     invoke-virtual/range {v0 .. v5}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 161
+    .line 163
     const v0, 0x43098000    # 137.5f
 
     invoke-virtual {p1, v0}, Landroid/graphics/Canvas;->rotate(F)V
 
-    .line 156
+    .line 158
     add-int/lit8 v0, v6, 0x1
 
     move v6, v0
 
     goto :goto_33
 
-    .line 158
+    .line 160
     :cond_86
     const v0, -0x8b2901
 
     goto :goto_57
 
-    .line 163
+    .line 165
     :cond_8a
     cmpg-float v0, v7, v8
 
@@ -228,7 +228,7 @@
 
     invoke-virtual {p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModLaunchPanel$5;->postInvalidateDelayed(J)V
 
-    .line 164
+    .line 166
     :cond_93
     return-void
 .end method

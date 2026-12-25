@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 123
+    .line 154
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$2;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$2;->val$v:Landroid/widget/VideoView;
@@ -49,7 +49,7 @@
     .registers 6
 
     .prologue
-    .line 124
+    .line 155
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$2;->val$v:Landroid/widget/VideoView;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModBriefing$2;->this$0:Lfr/testudo/spacecorsair/mod/ModBriefing;

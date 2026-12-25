@@ -104,6 +104,8 @@ LABEL="mod $NAME (base 1.5.1)"
 SET_STRINGS="app_version=$LABEL" python3 -I es/add_locale.py "$BASE" i18n/values-es "$W/resources.arsc" es fr
 python3 -I src/set_version_code.py "$BASE" "$((1000 + V))" "$LABEL" "$W/AndroidManifest.xml"
 python3 -I src/add_permission.py "$W/AndroidManifest.xml" android.permission.REQUEST_INSTALL_PACKAGES
+# Dark start window without a title: Theme.Black.NoTitleBar.Fullscreen (ModEntry.window restores the menus' theme).
+python3 -I src/set_theme.py "$W/AndroidManifest.xml" .activity.Main 0x0103000a
 python3 -I src/rebuild.py "$BASE" "$W/unsigned.apk" "classes.dex=$W/classes.dex" \
     "resources.arsc=$W/resources.arsc" "AndroidManifest.xml=$W/AndroidManifest.xml" \
     "+assets/lang/es.json=$ES" "${assets[@]}"

@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 46
+    .line 58
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModEntry$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModEntry$1;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 3
 
     .prologue
-    .line 47
+    .line 59
     # getter for: Lfr/testudo/spacecorsair/mod/ModEntry;->generation:I
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModEntry;->access$000()I
 
