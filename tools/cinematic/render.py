@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Renders the two launch-flow movies from the game's own sprites (codex/onboarding/CINEMATIC.md).
 
-  python3 -I render.py REPO STOCK_DRAWABLES OUTDIR [prelude|recovery] [--stills]
+  python3 -I render.py REPO STOCK_DRAWABLES OUTDIR [prelude|recovery] [--stills | --sound]
 
 STOCK_DRAWABLES: res/drawable-nodpi-v4 from any built APK (asteroids and star backdrops).
-Needs numpy, opencv-python-headless and ffmpeg. Captions and Skip are native (ModBriefing): nothing here
+Its sibling ../raw holds the stock sounds.
+Needs numpy, scipy, opencv-python-headless and ffmpeg. Captions and Skip are native (ModBriefing): nothing here
 is lettered, and the lower fifth stays free of plot action. Shot times equal ModBriefing's.
 """
 import math, os, subprocess, sys
@@ -614,10 +615,7 @@ def frame(kind, n):
 # (seconds, modsfx name, gain, speed). hull_alarm at 4.5 s of the prelude is played by ModBriefing, so it is left out here.
 SFX = {'prelude': [(.3, 'comms_click', .7, 1), (1.2, 'comms_click', .5, 1), (3., 'comms_click', .9, 1), (3.1, 'all_clear', .35, 1.5), (3.8, 'all_clear', .3, 1.5),
                    (5.3, 'elite_siren', .35, 1), (6.6, 'combat_start', .5, 1), (8.2, 'warp_in', .5, .8), (9.85, 'warp_in', 1, 1), (9.95, 'titan_dev', .5, .7), (10.6, 'flagship_horn', .7, .9),
-                   *[(9 + 2 + k - .42, 'gun_heavy', .5, 1) for k in (.95, 1.5, 2.05)], *[(9 + 2 + k, 'wpn_blast', .5, 1) for k in (.95, 1.07, 1.5, 1.62, 2.05, 2.17)]],
-       'recovery': [(.05, 'hull_alarm', .6, 1), (.25, 'gun_heavy', .4, 1), (.65, 'hull_breach', .7, 1), (.9, 'hull_breach', .6, 1), (1., 'wpn_disint', 1, .8), (1.7, 'hull_alarm', .6, 1), (2.4, 'titan_blast', 1, .8),
-                    (6.2, 'comms_click', .7, .8), (7.2, 'comms_click', .7, .8), (8.2, 'comms_click', .8, 1), (10.8, 'repair', .35, 1.4), (11.1, 'comms_click', 1, .5),
-                    (12.5, 'mission_fail', .7, 1), (14.9, 'shield_down', .5, .8), (19.4, 'comms_click', 1, .5), (19.7, 'bay_launch', .8, 1), (20.7, 'all_clear', .3, 1)]}
+                   *[(9 + 2 + k - .42, 'gun_heavy', .5, 1) for k in (.95, 1.5, 2.05)], *[(9 + 2 + k, 'wpn_blast', .5, 1) for k in (.95, 1.07, 1.5, 1.62, 2.05, 2.17)]]}
 
 
 def sound(kind, dur, out):
@@ -632,6 +630,66 @@ def sound(kind, dur, out):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', out], input=m.astype(np.float32).tobytes(), check=True)
 
 
+def recovery_sound(dur, out):
+    """Layered mix for the loss and rescue: game sounds, pitched, muffled and placed, plus a few synthesised parts."""
+    from scipy.signal import butter, fftconvolve, sosfilt
+    sr = 48000; N = int(dur * sr); dry = np.zeros((N + sr * 10, 2), np.float32); wet = np.zeros_like(dry); rng = np.random.default_rng(8)
+    raw, mod = f'{STOCK}/../raw', f'{ART}/../modsfx'
+
+    def filt(x, f, kind='low'): return sosfilt(butter(2, f, kind, fs=sr, output='sos'), x, axis=0).astype(np.float32)
+
+    def load(n, sp=1., lp=0, rev=False):
+        d = mod if n.startswith('m:') else raw
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{d}/{n[2:] if n.startswith("m:") else n}.ogg', '-af', f'aresample={sr},asetrate={int(sr * sp)},aresample={sr}', '-ac', '2', '-f', 'f32le', '-'], check=True, capture_output=True).stdout, np.float32).reshape(-1, 2)
+        x = x / max(.05, np.abs(x).max()); x = filt(x, lp) if lp else x; return x[::-1] if rev else x
+
+    def put_(at, x, g=1., pan=0., send=.15):
+        x = np.asarray(x, np.float32); x = np.repeat(x[:, None], 2, 1) if x.ndim == 1 else x
+        i = int(at * sr); x = x[:len(dry) - i] * g * np.float32([min(1, 1 - pan), min(1, 1 + pan)]); dry[i:i + len(x)] += x; wet[i:i + len(x)] += x * send
+
+    def T(d): return np.arange(int(d * sr)) / sr
+    def cut(x, d, fo=.08): x = x[:int(d * sr)].copy(); k = min(len(x), int(fo * sr)); x[-k:] *= np.linspace(1, 0, k)[:, None]; return x
+    def boomlow(d, f0, f1): t = T(d); f = f1 + (f0 - f1) * np.exp(-t * 5); return np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 2.2 / d * 1.6) * np.minimum(1, t / .004)
+    def clunk(f): t = T(.7); return (sum(np.sin(2 * np.pi * f * k * t + k) * np.exp(-t * (9 + 5 * k)) / k ** .7 for k in (1, 2.31, 3.86, 5.47)) * .4 + np.sin(2 * np.pi * 62 * t) * np.exp(-t * 16) * .9 + filt(rng.normal(0, 1, len(t)), 2500) * np.exp(-t * 90) * .5) * np.minimum(1, t / .001)
+    def servo(d, f0, f1): t = T(d); f = np.linspace(f0, f1, len(t)); ph = 2 * np.pi * np.cumsum(f) / sr; return filt(np.sin(ph) * .5 + np.sin(ph * 2.02) * .3 + rng.normal(0, .12, len(t)), 2200) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** .4
+    def whoosh(d, lo, hi, peak=.5): t = T(d); x = rng.normal(0, 1, len(t)); e = np.where(t / d < peak, t / d / peak, (1 - t / d) / (1 - peak)) ** 2; return filt(filt(x, hi), lo, 'high') * e
+    # beds: hull rumble until the blast, then an eerie drift, then the calm of Genesis
+    tt = np.arange(N) / sr; loop = lambda x: np.tile(x, (N // len(x) + 1, 1))[:N]
+    put_(0, loop(load('m:engine_rumble', .5, 300)) * np.interp(tt, (0, 2.45, 2.7, 3.2), (.5, .6, .1, 0))[:, None], .7, 0, 0)
+    put_(0, loop(load('loop_etrange', .75, 1800)) * np.interp(tt, (0, 3.2, 5.5, 11.3, 11.8, 17, 18.2), (0, 0, .34, .34, .2, .2, 0))[:, None], 1, 0, .2)
+    put_(17.2, loop(load('loop_serenity', 1, 3500))[:int(4.8 * sr)] * np.interp(np.arange(int(4.8 * sr)) / sr, (0, 1.4, 4.8), (0, .4, .45))[:, None], 1, 0, .1)
+    # the last hits
+    for t in (.05, .85, 1.65): put_(t, load('m:hull_alarm'), .3, 0, .1)
+    for t, p in ((.25, .6), (.5, .6)): put_(t, load('m:gun_heavy', .9, 2500), .35, p, .3)
+    for t, p in ((.65, -.4), (.9, -.45)): put_(t, load('explosion2', .85), .5, p, .25); put_(t, boomlow(.6, 110, 42), .6, 0, 0)
+    put_(1., cut(load('m:lev_doom_fire', 1.1), .8, .2), .6, 0, .3); put_(1., cut(load('m:wpn_disint', .6), .8, .2), .5, -.2, .2); put_(1.02, boomlow(1.2, 80, 38), .7, 0, 0)
+    for t in (1.25, 1.6, 1.95, 2.2): put_(t, load('electric_spark', .9 + .1 * t), .22, -.45, .3)
+    x = load('explosion3', .7, 3000, True); x = x[-int(1.1 * sr):]; put_(2.5 - len(x) / sr, x * np.linspace(0, 1, len(x))[:, None] ** 2, .45, -.2, .1)
+    # the hull goes, then vacuum: everything after it is muffled
+    put_(2.5, load('explosion3', .62), .95, 0, .35); put_(2.5, load('m:titan_blast', .75), .6, 0, .3); put_(2.5, boomlow(2.6, 95, 26), 1.1, 0, 0); put_(2.72, load('explosion', .7, 900), .5, -.4, .4); put_(2.95, load('explosion2', .7, 700), .45, .4, .4)
+    for t, p in ((3.5, .3), (4.1, -.5), (4.75, .1)): put_(t, load('impact_astero', .6, 420), .4, p, .5)
+    # beacon pulses land on the amber light
+    for t, g in ((4.3, .1), (6.2, .4), (7.2, .4), (8.95, .16), (9.95, .16)): put_(t - .04, load('sonar_beep', .9), g, .1, .8)
+    # searchlight, docking arms, two latches
+    put_(8.15, load('electric_spark', .55), .3, .3, .3); put_(8.2, cut(load('gate_loading', .6, 500), 3.1, .5), .22, .3, .1)
+    for i, t in enumerate((10.55, 10.85)): put_(t, servo(.26, 210 + 30 * i, 330 + 40 * i), .16, .15, .25); put_(t + .27, clunk(172 - 24 * i), .75, .15, .5)
+    # licence: stroke, then the two-tone rejection
+    put_(12.38, whoosh(.3, 500, 6000, .85), .55, -.2, .15); put_(12.64, clunk(98), .6, -.2, .3); put_(12.66, load('mission_failure', .95), .5, 0, .25)
+    # savings: ticks fall in pitch with the bar, then an empty thud
+    for i in range(30):
+        k = i / 29; t = T(.05); f = 1900 - 1300 * k; put_(14.88 + 1.1 * (1 - math.sqrt(1 - k)) * .5 + .55 * k, np.sin(2 * np.pi * f * t) * np.exp(-t * 90) + .4 * np.sin(4.2 * np.pi * f * t) * np.exp(-t * 140), .2 * (1 - .4 * k), .5 - k, .2)
+    put_(16.02, boomlow(1., 90, 36), .8, 0, .2); put_(16.02, load('m:shield_down', .7, 1200), .35, 0, .3)
+    # terminal drops, clamps let go, the loaner leaves
+    put_(18., whoosh(1., 80, 900, .45), .7, 0, .2); put_(18.92, clunk(74), .4, 0, .4)
+    put_(19.38, clunk(150), .6, 0, .4); put_(19.42, whoosh(.7, 1800, 9000, .06), .3, 0, .3)
+    x = loop(load('m:engine_rumble', .8, 900))[:int(2.4 * sr)]; put_(19.6, x * np.interp(np.arange(len(x)) / sr, (0, .5, 1.4, 2.4), (0, .7, .4, .15))[:, None], .5, 0, .1); put_(19.7, load('m:bay_launch', .8), .5, 0, .3); put_(20.72, load('sonar_beep', 1.25), .3, 0, .6)
+    ir = rng.normal(0, 1, (int(2.4 * sr), 2)).astype(np.float32) * np.exp(-np.arange(int(2.4 * sr)) / sr * 2.6)[:, None]; ir = filt(ir, 2600); ir /= np.sqrt((ir ** 2).sum(0))
+    m = (dry + np.stack([fftconvolve(wet[:, c], ir[:, c])[:len(dry)] for c in (0, 1)], 1) * .8)[:N]; m = filt(m, 24, 'high')
+    e = np.sqrt(filt((m ** 2).max(1), 6)).clip(1e-4); m *= np.minimum(1, (.3 / e) ** .55)[:, None]  # glue: tame the blast, keep the quiet parts
+    m = np.tanh(m * 1.15) * .86; m[:480] *= np.linspace(0, 1, 480)[:, None]; k = int(.7 * sr); m[-k:] *= np.linspace(1, 0, k)[:, None]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', out], input=m.astype(np.float32).tobytes(), check=True)
+
+
 def job(a):
     global ART, STOCK
     kind, n, ART, STOCK = a
@@ -639,7 +697,7 @@ def job(a):
 
 
 def main():
-    repo, stock, out = map(os.path.abspath, sys.argv[1:4]); art = repo + '/work/modart'; global ART; ART = art
+    repo, stock, out = map(os.path.abspath, sys.argv[1:4]); art = repo + '/work/modart'; global ART, STOCK; ART, STOCK = art, stock
     names = {'prelude': ('prologue_prelude', PRELUDE), 'recovery': ('genesis_recovery', RECOVERY)}
     for kind in ([sys.argv[4]] if len(sys.argv) > 4 and sys.argv[4] in names else names):
         name, T = names[kind]; N = int(T[-1] * FPS); os.makedirs(out, exist_ok=True)
@@ -649,7 +707,11 @@ def main():
                 fr = [cv2.resize(np.frombuffer(b, np.uint8).reshape(H, W, 3), (640, 360), interpolation=cv2.INTER_AREA) for b in ex.map(job, [(kind, n, art, stock) for n in pick])]
                 rows = [np.hstack(fr[i:i + 3]) for i in range(0, len(fr), 3)]; cv2.imwrite(f'{out}/{name}_stills.jpg', np.vstack(rows)[..., ::-1]); continue
             ex.submit(int).result()  # fork the workers before ffmpeg, or they hold its stdin open
-            sound(kind, T[-1], f'{out}/{name}.wav')
+            if kind == 'recovery': recovery_sound(T[-1], f'{out}/{name}.wav')
+            else: sound(kind, T[-1], f'{out}/{name}.wav')
+            if '--sound' in sys.argv:  # new sound on the existing picture
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{out}/{name}.mp4', '-i', f'{out}/{name}.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', f'{out}/{name}_new.mp4'], check=True)
+                os.replace(f'{out}/{name}_new.mp4', f'{out}/{name}.mp4'); continue
             p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/{name}.wav',
                                   '-c:v', 'libx264', '-profile:v', 'baseline', '-level', '3.1', '-pix_fmt', 'yuv420p', '-g', str(FPS), '-preset', 'slow', '-b:v', '2500k', '-maxrate', '4500k', '-bufsize', '5000k',
                                   '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', f'{out}/{name}.mp4'], stdin=subprocess.PIPE)
