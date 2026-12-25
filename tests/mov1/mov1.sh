@@ -1,8 +1,9 @@
 # Sourced by tests/run.sh (STAGE=MOV1) after the install of the v51 candidate. Collects evidence only; check.py judges.
 # Parts: full (both movies to the end), quiet (the same without UI and service dumps), skip (Skip on both, with a screen
 # recording of the cold start, the hand-over to the fight and the restart), covers (angle images), slow (rescue movie with
-# a starved decoder), slides (no pack: timed slides), back (Home during the prelude), frozen (decoder stops for 9 s),
-# old1 new1 old2 (prelude of the released v50, the candidate and v50 again: what the runner itself does to speed and hand-over).
+# a starved decoder), slides (no pack: timed slides), back (Home during the prelude), home (Home during the hand-over), early
+# (Skip right after Begin), frozen (the media services stop for 12 s), old1 new1 old2 new2 (hand-over after Skip in the
+# released v50 and the candidate on the same runner). All hand-overs after Skip are recorded.
 LG=$OUT/logcat_live.txt; T=/data/local/tmp; DD=/data/data/$PKG; MV=$T/mov
 # as in run.sh, but never the tree of an earlier page when uiautomator fails
 dump() { rm -f $OUT/last.xml; timeout 12 adb shell "rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml" >/dev/null 2>&1 && timeout 10 adb pull /sdcard/ui.xml "$OUT/ui_$1.xml" >/dev/null 2>&1 && cp "$OUT/ui_$1.xml" $OUT/last.xml; }
@@ -58,11 +59,11 @@ watched() {   # both sequences to their own end, tag full (movies) or slides (fa
   to_begin $1 || return 1
   watch shots $1_prelude 60; watch media $1_prelude 60; watch ui $1_prelude 60; sleep 1
   mark "$1 begin"; a shell input tap $BEGIN
-  wait_fight $1 90; sleep 8; unwatch $1_prelude; shot $1_fight; state "$1 fight"
+  wait_fight $1 90; sleep 8; unwatch $1_prelude; shot $1_fight; state "$1 fight"; left $1_prelude
   a shell dumpsys media.metrics > $OUT/mov1_metrics_$1_prelude.txt 2>&1
   wait_loss $1; watch shots $1_recovery 120; watch media $1_recovery 120; watch ui $1_recovery 120
   for k in $(seq 1 60); do sleep 1; [ "$(a shell "ls $MV/ui_$1_recovery.idx >/dev/null 2>&1 && grep -l 'Skip' $MV/w_$1_recovery_*.xml 2>/dev/null | wc -l" | tr -d '\r')" -ge 1 ] 2>/dev/null && break; done
-  mark "$1 rescue seen"; if [ $1 = slides ]; then sleep 28; else movie_closed $1 120; sleep 4; fi; unwatch $1_recovery; sleep 4; ending $1
+  mark "$1 rescue seen"; if [ $1 = slides ]; then sleep 28; else movie_closed $1 120; sleep 4; fi; unwatch $1_recovery; sleep 4; left $1_recovery; ending $1
 }
 quiet() {     # both movies again with pictures only: the UI and service dumps slow the emulator down
   to_begin quiet || return 1
@@ -78,11 +79,11 @@ skipped() {
   a shell "cat $MV/w_full_prelude_*.xml" > $OUT/skip_button.xml; XY=$(python3 tests/tap.py $OUT/skip_button.xml "^Skip( |$)"); log "Skip at '$XY'"
   watch media skip_prelude 40; sleep 1; mark "skip begin"; a shell input tap $BEGIN
   sleep 4; shot skip_prelude
-  mark "skip tap1"; a shell input tap $XY; wait_fight skip 40; sleep 8; unrec; shot skip_fight; unwatch skip_prelude
+  mark "skip tap1"; a shell input tap $XY; wait_fight skip 40; sleep 12; unrec; left skip_prelude; shot skip_fight; unwatch skip_prelude
   ( sleep 62; rec loss; wait ) &
   wait_loss skip; watch media skip_recovery 100
   page skip_rescue 'text="Skip"' 15; mark "skip rescue seen"; sleep 1; shot skip_rescue; XY=$(python3 tests/tap.py $OUT/last.xml "^Skip( |$)"); log "Skip at '$XY'"
-  mark "skip tap2"; a shell input tap $XY; sleep 5; unrec; unwatch skip_recovery; ending skip
+  mark "skip tap2"; a shell input tap $XY; sleep 5; unrec; unwatch skip_recovery; left skip_recovery; ending skip
 }
 slow() {      # the rescue on a slow phone: the page must follow the movie, not the clock
   to_begin slow || return 1
@@ -95,17 +96,30 @@ back() {      # Home during the prelude, then back into the game
   to_begin back || return 1
   watch shots back_prelude 90; sleep 1; mark "back begin"; a shell input tap $BEGIN; movie_open back 20; sleep 4
   mark "back home"; a shell input keyevent KEYCODE_HOME; sleep 6; mark "back return"; start
-  wait_fight back 90; sleep 20; unwatch back_prelude; shot back_fight; mark "back end"
+  wait_fight back 90; sleep 20; unwatch back_prelude; shot back_fight; left back; mark "back end"
 }
-frozen() {    # the decoder service stops for 9 s: after 4 s the timed slides must take over, without a hang
+frozen() {    # the media services stop for 12 s: after 4 s the timed slides must take over at once
   to_begin frozen || return 1
   watch shots frozen_prelude 90; sleep 1; mark "frozen begin"; a shell input tap $BEGIN; movie_open frozen 20; sleep 3
-  a shell 'kill -STOP $(pgrep -f swcode[c])'; mark "frozen stop"; sleep 9; a shell 'kill -CONT $(pgrep -f swcode[c])'; mark "frozen go on"
-  wait_fight frozen 90; sleep 8; unwatch frozen_prelude; shot frozen_fight; mark "frozen end"
+  a shell "kill -STOP $MEDIA"; mark "frozen stop"; sleep 12; left frozen_still; a shell "kill -CONT $MEDIA"; mark "frozen go on"
+  wait_fight frozen 90; sleep 8; unwatch frozen_prelude; shot frozen_fight; left frozen; mark "frozen end"
+}
+MEDIA='$(pidof mediaserver) $(pgrep -f swcode[c]) $(pgrep -f media.om[x])'
+left() { a shell "echo $1: files \$(ls $DD/cache | grep -c mission-) threads \$(cat /proc/\$(pidof $PKG)/task/*/comm | grep -c story-movie)" >> $OUT/mov1_left.txt; }   # what a closed movie leaves behind
+home() {      # Home half a second after Skip, so during the warp or the dark page
+  to_begin home || return 1
+  rec home; sleep 2; mark "home begin"; a shell input tap $BEGIN; sleep 3; mark "home skip"
+  a shell "input tap $XY; sleep 0.5; input keyevent KEYCODE_HOME"; mark "home home"; sleep 5; mark "home return"; start
+  wait_fight home 40; sleep 16; unrec; shot home_fight; left home; mark "home end"
+}
+early() {     # Skip while the movie is being copied or prepared
+  to_begin early || return 1
+  rec early; sleep 2; mark "early begin"; a shell "input tap $BEGIN; input tap $XY; sleep 0.2; input tap $XY"
+  wait_fight early 40; sleep 12; unrec; shot early_fight; left early; mark "early end"
 }
 compare() {   # PART APK BUILD
   a uninstall $PKG >/dev/null; timeout 240 adb install -r $2 2>&1 | tail -1 >> $OUT/mov1_state.txt; fresh $1; pack_in $3; to_begin $1 || return 1
-  watch shots $1_prelude 90; sleep 1; mark "$1 begin"; a shell input tap $BEGIN; wait_fight $1 90; sleep 9; unwatch $1_prelude; sleep 1
+  rec $1; sleep 2; mark "$1 begin"; a shell input tap $BEGIN; sleep 4; mark "$1 skip"; a shell input tap $XY; wait_fight $1 90; sleep 12; unrec
 }
 covers() {    # every hull through the emulator-only gift switch, then the cover picker with two angle images installed
   a shell "touch $T/corsair_titans; chmod 644 $T/corsair_titans"
@@ -134,7 +148,9 @@ fresh slow; pack_in; slow; need slow
 fresh slides; watched slides; need slides
 fresh back; pack_in; back; need back
 fresh frozen; pack_in; frozen; need frozen
-compare old1 tests/apks/space-corsair-v50.apk 57; compare new1 $APK 58; compare old2 tests/apks/space-corsair-v50.apk 57; need compare
+fresh home; pack_in; home; need home
+fresh early; pack_in; early; need early
+compare old1 tests/apks/space-corsair-v50.apk 57; compare new1 $APK 58; compare old2 tests/apks/space-corsair-v50.apk 57; compare new2 $APK 58; need compare
 a shell dumpsys media.metrics > $OUT/mov1_metrics.txt 2>&1
 a shell "ls /data/local/tmp" > $OUT/flags.txt
 timeout 400 adb pull $MV $OUT/mov1 > $OUT/pull.txt 2>&1; rm -f $OUT/mov1/pack.zip

@@ -7,33 +7,39 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: emulator-test
-  cancel-in-progress: true
+  group: emulator-mov1   # temporary (MOV1): never cancels a workspace run
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 80
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { game: sc46rel, gpu: swiftshader_indirect, build: "7425822", tag: sc-v47-update2, stage: REL7 }
+          - { game: sc51cand, gpu: swiftshader_indirect, build: "7425822", tag: sc-v51-movies, stage: MOV1 }
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fetch REL7 runner and expected pack manifests
+      - name: Fetch MOV1 runner
         uses: actions/checkout@v4
         with:
-          ref: 59c8b3f113bd9669f67089897f4254312dfd73b7
+          ref: ${{ github.sha }}
           path: scenario
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tests/run.sh
             /tests/tap.py
-            /tests/rel46/manifest.txt
-            /tests/rel47/manifest.txt
+            /tests/mov1/
+      - uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: '3.13'
+          update-environment: false
+      - name: Build the candidate, the movies and the test pack
+        run: BUILD_PY=${{ steps.py.outputs.python-path }} bash tests/mov1/prepare.sh
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -50,10 +56,10 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           emulator-build: ${{ matrix.build }}
-          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot -feature -HardwareDecoder
           disable-animations: true
           emulator-boot-timeout: 600
-          script: STAGE=${{ matrix.stage }} bash tests/ci/capture.sh ${{ matrix.game }}
+          script: STAGE=${{ matrix.stage }} MOV1_PACK=${{ github.workspace }}/mov1/movies-58-1.zip SCENARIO_LIMIT=2700 bash tests/ci/capture.sh ${{ matrix.game }}
       - name: Build video from frames
         if: always()
         run: |
@@ -66,6 +72,9 @@ jobs:
           if [ -s out/video.mp4 ]; then rm -rf out/frames; fi
           rm -f out/.stop out/last.xml
           ls -la out
+      - name: Compare the recordings with the movies
+        if: always()
+        run: python3 -I tests/mov1/check.py out || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -75,21 +84,3 @@ jobs:
       - name: Check exit status and scenario evidence
         if: always()
         run: python3 tests/ci/verdict.py "${{ matrix.stage }}"
-  publish:
-    permissions:
-      contents: write
-    needs: run
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: out
-      - name: Push results to the emulator-results branch
-        run: |
-          cd out
-          echo "run ${{ github.run_number }} sha ${{ github.sha }} $(date -u)" > RUN.txt
-          git init -q -b emulator-results
-          git config user.name "emulator-bot"; git config user.email "emulator-bot@users.noreply.github.com"
-          git add -A && git commit -qm "results run ${{ github.run_number }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" emulator-results

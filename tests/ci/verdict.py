@@ -108,11 +108,14 @@ fight starts after Skip|skip flight after the rescue|no pack: prelude slides wit
 no pack: prelude picture is not the movie|no pack: recovery slides with captions
 no pack: recovery picture is not the movie|no pack: fight starts after the slides|slides flight after the rescue
 angle images in Change cover|no crash or ANR|no test flag left
-recording: no tutorial between the prelude and the fight|the fight opens before the 6 s limit
+recording: no tutorial between the prelude and the fight|the fight opens before the 10 s limit
 no tutorial picture before the fight, full|no tutorial picture before the fight, quiet
 no tutorial picture before the fight, slides|no white window at a start|slow rescue movie plays to its end
 slow rescue captions follow the movie|rescue slide 2 is the broken Corvette
-fight starts after a prelude with Home and back|fight starts after a prelude with a frozen decoder""".replace("\n", "|").split("|")
+fight starts after a prelude with Home and back|the slides go on while the media services are frozen
+fight starts after a prelude with frozen media services|hand-over not slower than in v50
+the fight stands still until it is shown|Home during the hand-over|Skip right after Begin
+closed movies leave no file and no thread""".replace("\n", "|").split("|")
 
 
 def mov1(progress):

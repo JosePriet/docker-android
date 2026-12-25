@@ -44,7 +44,7 @@ def movie_frames(name):
 
 
 # Small texts of the game at the size MOV1 runs in (1140x540): crops of the v50 run, place of the top left corner.
-LABELS = {"bay": (908, 216), "tutorial": (920, 216), "skip": (970, 22),
+LABELS = {"boss100": (708, 102), "bounty": (293, 200), "bay": (908, 216), "tutorial": (920, 216), "skip": (970, 22),
           "pre1": (292, 496), "pre2": (207, 496), "pre3": (292, 496), "rec1": (469, 496), "rec2": (339, 496), "rec3": (385, 496),
           "rec4": (321, 496), "rec5": (352, 496), "rec6": (357, 496), "rec7": (354, 496)}
 
@@ -52,7 +52,7 @@ LABELS = {"bay": (908, 216), "tutorial": (920, 216), "skip": (970, 22),
 def ink(im, name):
     """The colour of a text alone, so the background does not matter: green sector name, gold Skip, bright caption."""
     b, g, r = [c.astype(np.float32) for c in cv2.split(im)]
-    f = g - np.maximum(r, b) if name in ("bay", "tutorial") else np.minimum(r, g) - b if name == "skip" else np.maximum(r, g)
+    f = g - np.maximum(r, b) if name in ("bay", "tutorial") else np.minimum(r, g) - b if name in ("skip", "bounty") else r - b if name == "boss100" else np.maximum(r, g)
     return np.maximum(f, 0)
 
 
@@ -213,8 +213,10 @@ def playing(lines):
 
 
 def video_box(xmls):
+    """The movie view (a VideoView in v50, a plain 16:9 view of its own in v51) as shares of the screen."""
     for x in xmls:
-        m = re.search(r'class="android\.widget\.VideoView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        m = next((m for m in re.finditer(r'class="android\.(?:view\.\w+|widget\.VideoView)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+                  if int(m[4]) - int(m[2]) > 300 and abs((int(m[3]) - int(m[1])) / (int(m[4]) - int(m[2])) - 16 / 9) < .02), None)
         r = (list(re.finditer(r"(\d{3,4})x(\d{3,4})", text("mov1_size.txt"))) or [None])[-1]   # the whole screen: the dialog leaves out the navigation bar
         if m and r:
             h, w = sorted(map(int, r.groups()))
@@ -265,12 +267,12 @@ def handover(m):
     after = [x for x in r if ok and x[1] > fight[1] and x[0] != "fight"]
     check("recording: no tutorial between the prelude and the fight", ok and gap and not any(x[0] == "TUTORIAL" for x in gap + after),
           "after Skip: " + show(gap + [fight], movie[-1][2]) if ok else "no prelude and fight on it: " + show(r, 0))
-    if ok:
+    if ok:   # ModBriefing.HANDOVER_MS
         hold = fight[1] - movie[-1][2]
-        check("the fight opens before the 6 s limit", hold < 6, "%.2f s from the last prelude frame to the first fight frame (warp 0.65 s, limit 6 s)" % hold)
+        check("the fight opens before the 10 s limit", hold < 10, "%.2f s from the last prelude frame to the first fight frame (warp 0.65 s, limit 10 s)" % hold)
         note("tutorial sector before the emergency card", show([x for x in r if x[0] == "TUTORIAL" and x[1] < movie[0][1]], movie[0][1]) or "none")
     else:
-        check("the fight opens before the 6 s limit", False, "not seen")
+        check("the fight opens before the 10 s limit", False, "not seen")
     for tag in ("full_prelude", "quiet_prelude", "slides_prelude"):
         r = runs_of([(t, kind(im)) for t, im in pictures(tag)])
         a = next((x[1] for x in r if x[0] == "movie"), 0)
@@ -347,23 +349,72 @@ def slide2():
     check("rescue slide 2 is the broken Corvette", best[0] > .85 and best[2] > 40, "match %.3f with the expected drawing, fire glow (red - blue) %.0f" % (best[0], best[2]))
 
 
+def frozen(m):
+    """v99: with the media services stopped, the timed slides take over after 4 s, while the services are still stopped."""
+    a, b = when(m, "frozen stop"), when(m, "frozen go on")
+    seen_ = dict(hits("frozen_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0]))
+    rows = [(round(t - a, 1), caption(im, "prelude"), t in seen_) for t, im in pictures("frozen_prelude") if a and b and a < t < b and kind(im) == "movie"]
+    slides_ = [(t, c) for t, c, hit in rows if not hit and c is not None]
+    check("the slides go on while the media services are frozen", slides_ and slides_[0][0] < 7.5 and slides_[-1][1] >= 1,
+          "first slide %s s after the stop, services back after %s s; (time, line, movie picture): %s" % (slides_ and slides_[0][0], a and b and round(b - a, 1), rows))
+
+
 def compare():
-    """The released v50 and the candidate on one runner. v50 ends its page after 13.5 s whatever the movie shows."""
-    for tag, name in (("old1", "v50"), ("new1", "candidate"), ("old2", "v50 again")):
-        r = runs_of([(t, kind(im)) for t, im in pictures(tag + "_prelude")])
-        a = next((x[1] for x in r if x[0] == "movie"), 0)
-        n, span, order, rate = match(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0])
-        note("same runner, prelude of " + name, "%d screens match, movie seconds %s, speed %.2fx; %s" % (n, span, rate, show(r, a)))
+    """The released v50 and the candidate on one runner, and the other recorded hand-overs."""
+    gap = {}
+    for tag in ("old1", "new1", "old2", "new2"):
+        gap[tag], bad, text_ = opening(tag)
+        note("hand-over after Skip, " + ("v50 " if tag[0] == "o" else "candidate ") + tag, text_)
+        gap[tag + " bad"] = bad
+    old, new = [[gap[k + i] for i in "12"] for k in ("old", "new")]
+    check("hand-over not slower than in v50", None not in old + new and max(new) <= max(old) + .5 and not gap["new1 bad"] + gap["new2 bad"],
+          "last prelude frame to first fight frame: candidate %s s, v50 %s s" % (new, old))
+    st = {k: start_state(k) for k in ("launch", "new1", "new2", "early")}
+    check("the fight stands still until it is shown", all(x and x[0] > .75 and x[1] > 5 for x in st.values()),
+          "first fight frame: boss at 100%% (match), seconds the 7 s bounty line stays: %s" % {k: x and (round(x[0], 2), round(x[1], 1)) for k, x in st.items()})
+    note("the same in v50 and after Home", str({k: x and (round(x[0], 2), round(x[1], 1)) for k, x in ((k, start_state(k)) for k in ("old1", "old2", "home"))}))
+    for tag, name in (("home", "Home during the hand-over"), ("early", "Skip right after Begin")):
+        g, bad, t = opening(tag)
+        r = runs_of([(t_, kind(im)) for t_, im in recording(tag)])
+        check(name, r and r[-1][0] == "fight" and not bad, show(r, 0))
+    rows = [x.split() for x in text("mov1_left.txt").splitlines()]
+    rows = [x for x in rows if len(x) == 5]
+    check("closed movies leave no file and no thread", len(rows) >= 9 and not any((x[2], x[4]) != ("0", "0") for x in rows if x[0] != "frozen_still:"),
+          ", ".join("%s %s/%s" % (x[0], x[2], x[4]) for x in rows))
+
+
+def opening(tag):
+    """A recorded hand-over: seconds from the last movie frame to the first fight frame, bad frames in it, all runs."""
+    r = runs_of([(t, kind(im)) for t, im in recording(tag)])
+    fight = next((x for x in r if x[0] == "fight"), None)
+    movie = [x for x in r if x[0] == "movie" and fight and x[2] < fight[1]]
+    if not movie:
+        return None, [x[0] for x in r if x[0] in ("TUTORIAL", "WHITE")], show(r, 0)
+    z = movie[-1][2]
+    return round(fight[1] - z, 2), [x[0] for x in r if x[0] in ("TUTORIAL", "WHITE") and x[1] > z], show([x for x in r if x[1] >= movie[-1][1]], z)
+
+
+def start_state(tag):
+    """First fight frame of a recording: match of the boss line at 100%, and how long the bounty line (7 s of game time) stays."""
+    first, state, last = None, 0., 0.
+    for t, im in recording(tag):
+        if first is None and kind(im) == "fight":
+            first = t
+        if first is not None and t - first < .7:   # the first pictures after a dark one are blurred by the recorder
+            state = max(state, label(im, "boss100"))
+        if first is not None and label(im, "bounty") > .7:
+            last = t
+    return None if first is None else (state, max(0., last - first))
 
 
 def lifecycle(m):
-    """v99: Home and back, and a frozen decoder, during the prelude."""
+    """v99: Home and back, and frozen media services, during the prelude."""
     for tag in ("back", "frozen"):
         r = runs_of([(t, kind(im)) for t, im in pictures(tag + "_prelude")])
         z = when(m, tag + " begin") or 0
         at = [(round(t - z, 1), round(s, 1)) for t, s in hits(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0])]
         ev = {k[len(tag) + 1:]: round(t - z, 1) for k, t in m.items() if k.startswith(tag + " ")}
-        check("fight starts after a prelude with " + ("Home and back" if tag == "back" else "a frozen decoder"),
+        check("fight starts after a prelude with " + ("Home and back" if tag == "back" else "frozen media services"),
               when(m, tag + " fight") and r and r[-1][0] == "fight" and not any(x[0] in ("TUTORIAL", "WHITE") for x in r if x[1] > z),
               "marks %s; movie seconds (time, second) %s; %s" % (ev, at, show(r, z)))
 
@@ -373,7 +424,7 @@ def full(m):
     for part, (name, dur, lines) in MOVIES.items():
         tag = "full_" + part
         s = [x for _, x in samples(tag)]
-        movie_xml = [x for x in s if "android.widget.VideoView" in x]
+        movie_xml = [x for x in s if 'text="Skip"' in x]
         box = video_box(movie_xml) or box
         runs = [(match(t, box or (.05, 0, .9, 1), name), t) for t in (tag, "quiet_" + part)]
         for (n, span, order, rate), t in runs:
@@ -390,8 +441,8 @@ def full(m):
         md = media(tag)
         on = [(t, l) for t, l in md if playing(l)]
         body = "\n".join("\n".join(l) for _, l in on)
-        # the movie's own player (VideoView = CONTENT_TYPE_MOVIE) counted as an active sound source, and an AAC track decoded
-        loud = sum(any("android.media.MediaPlayer" in y and "state:started" in y and "CONTENT_TYPE_MOVIE" in y for y in l) for _, l in on)
+        # the movie's own player (VideoView = CONTENT_TYPE_MOVIE, ModMovie = CONTENT_TYPE_MUSIC; the game's own music has none) counted as an active sound source, and an AAC track decoded
+        loud = sum(any("android.media.MediaPlayer" in y and "state:started" in y and ("CONTENT_TYPE_MOVIE" in y or "content=CONTENT_TYPE_MUSIC" in y) for y in l) for _, l in on)
         aac = re.search(r"mediaplayer\.audio\.mime=audio/mp4a-latm[^}]*durationMs=%d\d\d[^}]*video/avc" % dur, "".join(text(p.name) for p in sorted(out.glob("mov1_metrics*.txt"))))
         f = re.findall(r"numFramesTotal\((\d+)\), numFramesDropped\((\d+)\)", body)
         check(part + " sound track open", loud >= 3 and aac, "started in %d of %d samples, AAC decoded: %s; video frames (total, dropped) %s" % (loud, len(on), bool(aac), f[-1:]))
@@ -406,7 +457,7 @@ def full(m):
 
 def after(tag, m):
     x = text("ui_%s_after.xml" % tag)
-    ok = "<hierarchy" in x and 'package="fr.testudo.spacecorsair"' in x and 'text="Skip"' not in x and "VideoView" not in x
+    ok = "<hierarchy" in x and 'package="fr.testudo.spacecorsair"' in x and 'text="Skip"' not in x and not video_box([x])
     block = text("mov1_state.txt").partition("== %s after" % tag)[2].partition("== ")[0]
     pid = re.search(r"^pid (\d+)", block, re.M)
     check(tag + " flight after the rescue", ok and when(m, tag + " restarted") and "spacecorsair" in block and pid and when(m, tag + " end"),
@@ -430,7 +481,7 @@ def slides(m):
         s = [x for _, x in samples(tag)]
         cap = seen([x for x in s if 'text="Skip"' in x], lines)
         md = media(tag)
-        none = md and not any(playing(l) or any(y.startswith("CACHE ") for y in l) for _, l in md) and not any("VideoView" in x for x in s)
+        none = md and not any(playing(l) or any(y.startswith("CACHE ") for y in l) for _, l in md) and not video_box(s)
         check("no pack: %s slides with captions" % part, len(cap) >= (2 if part == "prelude" else 4) and none, "lines %s, no movie opened: %s" % ([i + 1 for i in cap], bool(none)))
         n = match(tag, (.05, 0, .8921, 1), name)[0]
         check("no pack: %s picture is not the movie" % part, len(text("mov1/shots_%s.idx" % tag).splitlines()) >= 8 and n <= 2, "%d screens match" % n)
@@ -472,6 +523,7 @@ def main():
     slow(m)
     slide2()
     lifecycle(m)
+    frozen(m)
     compare()
     covers()
     log = text("logcat_live.txt") + text("crash.txt")

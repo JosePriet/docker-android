@@ -29,13 +29,13 @@ git clone --quiet --no-local "$PWD" "$B"
 unset LD_LIBRARY_PATH
 mkdir -p scenario/tests/apks; A=scenario/tests/apks/space-corsair-v51.apk
 cp "$B/out/space-corsair-mod-signed-v58.apk" $A; mv "$O/v50.apk" scenario/tests/apks/space-corsair-v50.apk
-# Same content as the candidate out/space-corsair-mod-signed-v58.apk (sha256 d19bce94...) apart from the signature:
+# Same content as the candidate out/space-corsair-mod-signed-v58.apk (sha256 379ed87d...) apart from the signature:
 # every other file byte for byte, and the disassembled code.
 unzip -p $A classes.dex >"$O/c.dex"
 ( cd "$B"; java -cp "$(cat tools/cp.txt)" org.jf.baksmali.Main d "$O/c.dex" -o "$O/smali" )
 code=$(cd "$O/smali" && find . -name '*.smali' | LC_ALL=C sort | xargs cat | sha256sum | cut -d' ' -f1)
 { grep -vE '^#' "$B/out/space-corsair-mod-signed-v58.apk.build"; echo "files $(python3 -I tests/mov1/apk_digest.py $A)"; echo "code $code"; } | tee out/mov1_apk.txt
 if grep -qx 'files 4467eccfc7205803188a167f6e47881331c90e51453aad5b03a25b66547fb2f3 1132 entries' out/mov1_apk.txt &&
-   grep -qx 'code 0486187e8e080791e044925f539b6a68846759cef348a8b114a4cea78977f4bf' out/mov1_apk.txt; then echo "same as the candidate"
+   grep -qx 'code c1fd0eca96654dba2c77b0cea3eaab5ca44f3723ac1e088895ffce647a258353' out/mov1_apk.txt; then echo "same as the candidate"
 else echo "NOT the candidate"; git -C "$B" diff --stat | tail -30; fi | tee -a out/mov1_apk.txt   # verdict.py requires the first
 mkdir -p out/movies && cp "$O"/src/video/*.mp4 out/movies/
