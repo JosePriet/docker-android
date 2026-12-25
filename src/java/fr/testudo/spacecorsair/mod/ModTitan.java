@@ -533,6 +533,7 @@ public final class ModTitan {
         doomShot.alterationSpecs = fr.testudo.spacecorsair.business.loot.stuff.alteration.AlterationSpecs.DEFAULT;
         doomShot.resolveAlteration();
         Mod.enemiesInto(targets);
+        ModCapitals.hostilesInto(ObjectRegistry.INSTANCE.game.currentLevel.elements, targets);
         float sz = ps.shipSpec.drawableSize;
         if (k == THRONE) {
             for (int i = 0; i < targets.size(); i++) {
@@ -621,6 +622,7 @@ public final class ModTitan {
         guestShot.resolveAlteration();
         float base = DMG[k] + level * DMG_LVL[k];
         Mod.enemiesInto(guestTargets);
+        ModCapitals.hostilesInto(ObjectRegistry.INSTANCE.game.currentLevel.elements, guestTargets);
         int n = 0;
         if (k == THRONE) {
             float r = Math.max(0, Math.min(REACH[k], nova));
