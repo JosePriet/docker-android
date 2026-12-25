@@ -24,7 +24,7 @@
     .end annotation
 
     .prologue
-    .line 242
+    .line 244
     invoke-direct {p0, p1}, Ljava/io/ObjectInputStream;-><init>(Ljava/io/InputStream;)V
 
     return-void
@@ -52,12 +52,12 @@
     .end annotation
 
     .prologue
-    .line 244
+    .line 246
     invoke-virtual {p1}, Ljava/io/ObjectStreamClass;->getName()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 245
+    .line 247
     const-string v1, "java.util.HashMap"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -84,7 +84,7 @@
 
     const-string v1, "java.lang.Number"
 
-    .line 246
+    .line 248
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -109,7 +109,7 @@
 
     const-string v1, "java.lang.Integer"
 
-    .line 247
+    .line 249
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v1
@@ -132,7 +132,7 @@
 
     if-eqz v0, :cond_51
 
-    .line 248
+    .line 250
     :cond_4c
     invoke-super {p0, p1}, Ljava/io/ObjectInputStream;->resolveClass(Ljava/io/ObjectStreamClass;)Ljava/lang/Class;
 
@@ -140,7 +140,7 @@
 
     return-object v0
 
-    .line 249
+    .line 251
     :cond_51
     new-instance v0, Ljava/io/InvalidClassException;
 
@@ -170,7 +170,7 @@
     .end annotation
 
     .prologue
-    .line 252
+    .line 254
     new-instance v0, Ljava/io/InvalidClassException;
 
     const-string v1, "unexpected preference value type"

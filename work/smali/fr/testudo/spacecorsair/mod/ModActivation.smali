@@ -113,7 +113,7 @@
 
     if-eqz v0, :cond_27
 
-    .line 142
+    .line 144
     :cond_26
     :goto_26
     return-void
@@ -418,19 +418,19 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 145
+    .line 147
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
 
     move-result v1
 
     if-eqz v1, :cond_8
 
-    .line 163
+    .line 165
     :cond_7
     :goto_7
     return v0
 
-    .line 149
+    .line 151
     :cond_8
     :try_start_8
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->installedChain(Landroid/content/Context;)Ljava/util/List;
@@ -441,7 +441,7 @@
 
     move-result-object v1
 
-    .line 150
+    .line 152
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v2
@@ -454,7 +454,7 @@
 
     move-result-object v2
 
-    .line 151
+    .line 153
     if-eqz v2, :cond_7
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -477,46 +477,46 @@
 
     if-eqz v1, :cond_7
 
-    .line 152
+    .line 154
     const v1, 0x10018000
 
     invoke-virtual {v2, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 153
+    .line 155
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModContent;->plannedExit()V
 
-    .line 155
+    .line 157
     invoke-virtual {p0, v2}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 156
+    .line 158
     const/4 v1, 0x0
 
     sput-boolean v1, Lfr/testudo/spacecorsair/mod/ModActivation;->pending:Z
 
-    .line 157
+    .line 159
     invoke-static {}, Landroid/os/Process;->myPid()I
 
     move-result v1
 
     invoke-static {v1}, Landroid/os/Process;->killProcess(I)V
 
-    .line 158
+    .line 160
     const/4 v1, 0x0
 
     invoke-static {v1}, Ljava/lang/System;->exit(I)V
     :try_end_4c
     .catch Ljava/lang/RuntimeException; {:try_start_8 .. :try_end_4c} :catch_4e
 
-    .line 159
+    .line 161
     const/4 v0, 0x1
 
     goto :goto_7
 
-    .line 160
+    .line 162
     :catch_4e
     move-exception v1
 
-    .line 161
+    .line 163
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModEntry;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
@@ -533,7 +533,7 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 162
+    .line 164
     const-string v2, "launch.activate"
 
     invoke-static {v2, v1}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V

@@ -80,7 +80,9 @@ public final class ModTestMode {
                 return;
             }
             String active = read(new File(r, "active"), "main");
-            String pending = read(new File(r, "pending"), null);
+            // A failed prologue restore keeps the profile as it is: its retry belongs to this one. The switch waits.
+            boolean held = ModPrologue.restoreFailed;
+            String pending = held ? null : read(new File(r, "pending"), null);
             if (pending != null && !pending.equals(active) && ("main".equals(pending) || "test".equals(pending))) {
                 File from = new File(r, active);
                 if ("test".equals(active)) {
@@ -96,7 +98,7 @@ public final class ModTestMode {
                 android.util.Log.i("ModTestMode", "switched " + active + " -> " + pending);
                 active = pending;
             }
-            new File(r, "pending").delete();
+            if (!held) new File(r, "pending").delete();
             on = "test".equals(active);
             ModDev.ev("v40test", "profile " + active + (pending != null ? " (pending was " + pending + ")" : ""));
         } catch (Throwable t) {

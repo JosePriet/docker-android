@@ -69,7 +69,7 @@
 .end method
 
 .method public call()Ljava/lang/String;
-    .registers 11
+    .registers 13
 
     .prologue
     const/4 v3, 0x1
@@ -87,7 +87,7 @@
 
     if-eqz v1, :cond_c
 
-    .line 139
+    .line 141
     :cond_b
     :goto_b
     return-object v0
@@ -153,7 +153,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_82
+    if-nez v1, :cond_99
 
     :cond_49
     move v1, v3
@@ -172,46 +172,67 @@
 
     .line 130
     :cond_55
-    if-eqz v1, :cond_5d
+    invoke-virtual {v4}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v6
+
+    .line 131
+    if-eqz v1, :cond_61
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
 
-    move-result v6
+    move-result v8
 
-    if-eqz v6, :cond_b
+    if-eqz v8, :cond_b
 
-    :cond_5d
+    :cond_61
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->age(Ljava/io/File;)Z
 
-    move-result v6
+    move-result v8
 
-    if-eqz v6, :cond_b
-
-    .line 131
-    sget-object v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v6, v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->storageManager:Lfr/testudo/spacecorsair/storage/StorageManager;
-
-    invoke-virtual {v6}, Lfr/testudo/spacecorsair/storage/StorageManager;->save()V
+    if-eqz v8, :cond_b
 
     .line 132
-    if-eqz v1, :cond_72
+    sget-object v8, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v8, v8, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->storageManager:Lfr/testudo/spacecorsair/storage/StorageManager;
+
+    invoke-virtual {v8}, Lfr/testudo/spacecorsair/storage/StorageManager;->save()V
+
+    .line 133
+    if-eqz v1, :cond_76
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;)Z
 
-    move-result v1
+    move-result v8
 
-    if-eqz v1, :cond_78
+    if-eqz v8, :cond_7c
 
-    :cond_72
+    :cond_76
     invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModActivation;->written(Ljava/io/File;)Z
 
-    move-result v1
+    move-result v5
 
-    if-nez v1, :cond_84
+    if-nez v5, :cond_9b
 
-    .line 133
-    :cond_78
+    .line 134
+    :cond_7c
+    invoke-virtual {v4}, Ljava/io/File;->lastModified()J
+
+    move-result-wide v8
+
+    const-wide v10, 0xe8d4a51000L
+
+    cmp-long v2, v8, v10
+
+    if-nez v2, :cond_8c
+
+    invoke-virtual {v4, v6, v7}, Ljava/io/File;->setLastModified(J)Z
+
+    .line 135
+    :cond_8c
+    if-eqz v1, :cond_b
+
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -220,28 +241,28 @@
 
     invoke-virtual {v1, v3}, Lfr/testudo/spacecorsair/business/player/Inventory;->setDirty(Z)V
 
-    goto :goto_b
+    goto/16 :goto_b
 
-    :cond_82
+    :cond_99
     move v1, v2
 
     .line 128
     goto :goto_4a
 
-    .line 136
-    :cond_84
+    .line 138
+    :cond_9b
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTestMode;->PREFS:[Ljava/lang/String;
 
     array-length v4, v3
 
     move v1, v2
 
-    :goto_88
-    if-ge v1, v4, :cond_a9
+    :goto_9f
+    if-ge v1, v4, :cond_c0
 
     aget-object v5, v3, v1
 
-    .line 137
+    .line 139
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModActivation$1;->val$app:Landroid/content/Context;
 
     invoke-virtual {v6, v5, v2}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
@@ -254,7 +275,7 @@
 
     const-string v6, "v96_flush"
 
-    .line 138
+    .line 140
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
@@ -269,13 +290,13 @@
 
     if-eqz v5, :cond_b
 
-    .line 136
+    .line 138
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_88
+    goto :goto_9f
 
-    .line 139
-    :cond_a9
+    .line 141
+    :cond_c0
     const-string v0, "saved"
 
     goto/16 :goto_b

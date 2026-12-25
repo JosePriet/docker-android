@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 572
+    .line 574
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModTestMode$3;->val$sw:Landroid/widget/Button;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 5
 
     .prologue
-    .line 573
+    .line 575
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModTestMode$3;->val$sw:Landroid/widget/Button;
 
     new-instance v1, Ljava/lang/StringBuilder;

@@ -127,10 +127,12 @@ final class ModActivation {
                 // An unchanged inventory that reads back whole is left alone, as the stock save does.
                 boolean changed = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.isDirty() || !whole(cargo);
                 if (changed) ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);
+                long cargoTime = cargo.lastModified();
                 if (changed && !age(cargo) || !age(pilot)) return null;
                 ObjectRegistry.INSTANCE.storageManager.save();
                 if (changed && !written(cargo) || !written(pilot)) {
-                    ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);   // the next save writes it again
+                    if (cargo.lastModified() == OLD) cargo.setLastModified(cargoTime);   // ModJournal compares this date
+                    if (changed) ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);   // the next save writes it again
                     return null;
                 }
                 for (String file : ModTestMode.PREFS)
