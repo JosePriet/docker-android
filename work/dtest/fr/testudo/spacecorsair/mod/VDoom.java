@@ -86,6 +86,10 @@ public class VDoom {
         float mit = fr.testudo.spacecorsair.business.player.XpBuilder.getMitigedDamage(1, 40, ModTitan.lethal(enemyHp(500000f)));
         is("game mitigation at 39 levels under still kills 500k", mit > 1e6f);
 
+        // the % cap is split over the ticks each doomsday really fires (was 22 for all: the nova stopped at 14/22 of its cap)
+        is("shot ticks: Leviathan 22, other lances 20, nova 14, X-0 15", ModTitan.shotTicks(ModTitan.LEVIATHAN, true) == 22
+            && ModTitan.shotTicks(ModTitan.LEVIATHAN, false) == 20 && ModTitan.shotTicks(ModTitan.THRONE, false) == 14
+            && ModTitan.shotTicks(ModTitan.DEV, false) == 15);
         checkFlagships();
         System.out.println(bad == 0 ? "VDOOM VALUES-OK" : "VDOOM FAILED " + bad);
         if (bad != 0) System.exit(1);

@@ -126,7 +126,9 @@ recharge
 nova capital "dummy capital 1 20 500"
 kit cmd clear
 json $OUT/results/dump_nova_frigate.json 'j["oneShots"]>0' && pass "doomsday kills count on a dummy" || fail "doomsday kills not counted"
-json $OUT/results/dump_nova_capital.json 'j["maxDoomPct"]>0' && pass "capped doomsday measured" || fail "capped doomsday not measured"
+for t in flagship capital; do   # the nova's cap on both is 10% of the hull, all of it for a target inside the ring from the start
+  json $OUT/results/dump_nova_$t.json '9.9<=j["maxDoomPct"]<=10.1' && pass "nova takes its full 10% of a $t" || fail "nova share of a $t is not 10%"
+done
 
 # ---- a fight that is won: the nova kills a frigate
 recharge
