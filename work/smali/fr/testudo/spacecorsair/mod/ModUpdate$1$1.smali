@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 360
+    .line 379
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->this$0:Lfr/testudo/spacecorsair/mod/ModUpdate$1;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
@@ -49,13 +49,13 @@
     .registers 3
 
     .prologue
-    .line 361
+    .line 380
     const-wide/16 v0, 0x0
 
     # setter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->waitUntil:J
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$102(J)J
 
-    .line 362
+    .line 381
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;->val$m:Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;
 
     if-eqz v0, :cond_11
@@ -68,16 +68,16 @@
 
     if-nez v0, :cond_12
 
-    .line 365
+    .line 384
     :cond_11
     :goto_11
     return-void
 
-    .line 363
+    .line 382
     :cond_12
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->refreshLabel()V
 
-    .line 364
+    .line 383
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->ownsScreen()Z
 
     move-result v0

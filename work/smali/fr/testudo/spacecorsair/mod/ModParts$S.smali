@@ -47,17 +47,17 @@
     .prologue
     const-wide/32 v0, -0x1869f
 
-    .line 480
+    .line 538
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 481
+    .line 539
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->firedAt:J
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->launchAt:J
 
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->shieldUpAt:J
 
-    .line 482
+    .line 540
     const/high16 v0, 0x7fc00000    # Float.NaN
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModParts$S;->spin:F

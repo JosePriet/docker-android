@@ -235,6 +235,27 @@ public final class ModShipFx {
         return EMG;
     }
 
+    // ================================================================== 4 boost tint (EVE touch, PARTS-PLAN "hull tint shifts under boost")
+    /** Ease time of the boost tint, ms (in and out). */
+    static final float BOOST_TINT_MS = 300f;
+    private static float boostK;
+    private static long boostT;
+
+    /** v50: 0..1 boost tint of the player's hull, easing toward 1 while the booster burns and back to 0 after. Pure step (tested). */
+    static float boostStep(float k, boolean on, long dtMs) {
+        float d = Math.max(0, Math.min(100, dtMs)) / BOOST_TINT_MS;
+        k += on ? d : -d;
+        return k < 0 ? 0 : k > 1 ? 1 : k;
+    }
+
+    /** Draw thread: the player's current boost tint (one call per frame from ModLive.layers). */
+    static float boostTint(boolean on, long t) {
+        long dt = boostT == 0 ? 0 : t - boostT;
+        boostT = t;
+        boostK = boostStep(boostK, on, dt);
+        return boostK;
+    }
+
     /** Families whose hits make heat (burn marks): rail, artillery, blaster, disintegrator, laser, missile, lance. */
     static boolean heat(int fam) {
         return fam >= 0 && fam < ModScars.NFAM && ModScars.HOT_MS[fam] > 0 && fam != ModScars.SPINES;

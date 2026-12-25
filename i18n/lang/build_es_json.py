@@ -50,5 +50,6 @@ for k, v in json.load(open(S + '/i18n/gpt/v90_doomsday_es.json', encoding='utf-8
 with open(S + '/i18n/gpt/v80_hails_es.json', encoding='utf-8') as hails:
     d.update(json.load(hails))
 for k, v in json.load(open(S + '/i18n/gpt/v91_x0_forms_es.json', encoding='utf-8')).items(): d[k] = v   # v91 X-0 forms (Claude ES 2026-12-16)
+for k, v in json.load(open(S + '/i18n/gpt/v97_fixes_es.json', encoding='utf-8')).items(): d[k] = v   # v50 open-item fixes (Claude ES 2026-12-25)
 json.dump(d, open(S + '/i18n/lang/es_full.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 print('entries', len(d))

@@ -99,13 +99,20 @@
 .end method
 
 .method public static mission(Lfr/testudo/spacecorsair/business/mission/Mission;)V
-    .registers 2
+    .registers 6
 
     .prologue
     .line 46
-    if-eqz p0, :cond_a
+    if-nez p0, :cond_3
 
-    :try_start_2
+    .line 52
+    :cond_2
+    :goto_2
+    return-void
+
+    .line 48
+    :cond_3
+    :try_start_3
     iget v0, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->level:I
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV34;->lvl(I)I
@@ -113,26 +120,47 @@
     move-result v0
 
     iput v0, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->level:I
-    :try_end_a
-    .catch Ljava/lang/Throwable; {:try_start_2 .. :try_end_a} :catch_b
 
-    .line 47
-    :cond_a
-    :goto_a
-    return-void
+    .line 49
+    iget-object v0, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->reward:Lfr/testudo/spacecorsair/business/mission/MissionReward;
 
-    .line 46
-    :catch_b
+    if-eqz v0, :cond_2
+
+    .line 50
+    iget-object v0, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->reward:Lfr/testudo/spacecorsair/business/mission/MissionReward;
+
+    iget-object v1, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->missionId:Ljava/lang/String;
+
+    iget v2, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->level:I
+
+    iget-boolean v3, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->repeatable:Z
+
+    iget-object v4, p0, Lfr/testudo/spacecorsair/business/mission/Mission;->reward:Lfr/testudo/spacecorsair/business/mission/MissionReward;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/business/mission/MissionReward;->xpReward:I
+
+    invoke-static {v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->storyXp(Ljava/lang/String;IZI)I
+
+    move-result v1
+
+    iput v1, v0, Lfr/testudo/spacecorsair/business/mission/MissionReward;->xpReward:I
+    :try_end_21
+    .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_21} :catch_22
+
+    goto :goto_2
+
+    .line 51
+    :catch_22
     move-exception v0
 
-    goto :goto_a
+    goto :goto_2
 .end method
 
 .method public static newAlbatros(I)Lfr/testudo/spacecorsair/business/ennemis/Albatros;
     .registers 2
 
     .prologue
-    .line 49
+    .line 74
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -148,7 +176,7 @@
     .registers 4
 
     .prologue
-    .line 50
+    .line 75
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -168,7 +196,7 @@
     .registers 4
 
     .prologue
-    .line 51
+    .line 76
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -188,7 +216,7 @@
     .registers 2
 
     .prologue
-    .line 52
+    .line 77
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -204,7 +232,7 @@
     .registers 2
 
     .prologue
-    .line 53
+    .line 78
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -220,7 +248,7 @@
     .registers 4
 
     .prologue
-    .line 54
+    .line 79
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -240,7 +268,7 @@
     .registers 2
 
     .prologue
-    .line 55
+    .line 80
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -256,7 +284,7 @@
     .registers 4
 
     .prologue
-    .line 56
+    .line 81
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -276,7 +304,7 @@
     .registers 5
 
     .prologue
-    .line 57
+    .line 82
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -296,7 +324,7 @@
     .registers 2
 
     .prologue
-    .line 58
+    .line 83
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -312,7 +340,7 @@
     .registers 4
 
     .prologue
-    .line 59
+    .line 84
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -332,7 +360,7 @@
     .registers 2
 
     .prologue
-    .line 60
+    .line 85
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -348,7 +376,7 @@
     .registers 4
 
     .prologue
-    .line 61
+    .line 86
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -368,7 +396,7 @@
     .registers 4
 
     .prologue
-    .line 62
+    .line 87
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -388,7 +416,7 @@
     .registers 4
 
     .prologue
-    .line 63
+    .line 88
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -408,7 +436,7 @@
     .registers 4
 
     .prologue
-    .line 64
+    .line 89
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStockSpawn;->L(I)I
 
     move-result v0
@@ -422,4 +450,196 @@
     move-result-object v0
 
     return-object v0
+.end method
+
+.method static storyXp(Ljava/lang/String;IZI)I
+    .registers 8
+
+    .prologue
+    const/4 v1, 0x1
+
+    .line 58
+    if-nez p2, :cond_d
+
+    if-lez p3, :cond_d
+
+    if-eqz p0, :cond_d
+
+    if-lt p1, v1, :cond_d
+
+    const/16 v0, 0x28
+
+    if-le p1, v0, :cond_e
+
+    .line 70
+    :cond_d
+    :goto_d
+    return p3
+
+    .line 59
+    :cond_e
+    const/4 v0, -0x1
+
+    invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
+
+    move-result v2
+
+    sparse-switch v2, :sswitch_data_7a
+
+    :cond_16
+    :goto_16
+    packed-switch v0, :pswitch_data_9c
+
+    goto :goto_d
+
+    .line 68
+    :pswitch_1a
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModV34;->XP_V57:[J
+
+    aget-wide v0, v0, p1
+
+    const-wide/16 v2, 0x9
+
+    mul-long/2addr v0, v2
+
+    const-wide/16 v2, 0x4
+
+    div-long/2addr v0, v2
+
+    long-to-int v0, v0
+
+    invoke-static {p3, v0}, Ljava/lang/Math;->max(II)I
+
+    move-result p3
+
+    goto :goto_d
+
+    .line 59
+    :sswitch_2a
+    const-string v1, "VENTOHIGH_RESCUE"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x0
+
+    goto :goto_16
+
+    :sswitch_34
+    const-string v2, "VENTOHIGH_GOTO_SPARTAN"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_16
+
+    move v0, v1
+
+    goto :goto_16
+
+    :sswitch_3e
+    const-string v1, "SPARTAN_DISCOVER_ARENA"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x2
+
+    goto :goto_16
+
+    :sswitch_48
+    const-string v1, "SPARTAN_DELIVERY_TRANSFORMER"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x3
+
+    goto :goto_16
+
+    :sswitch_52
+    const-string v1, "SPARTAN_DESTROY_GUARDIAN"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x4
+
+    goto :goto_16
+
+    :sswitch_5c
+    const-string v1, "SPARTAN_DESTROY_WAVE_FRELON"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x5
+
+    goto :goto_16
+
+    :sswitch_66
+    const-string v1, "SPARTAN_BOUNTY_ALIVE"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x6
+
+    goto :goto_16
+
+    :sswitch_70
+    const-string v1, "SPARTAN_DESTROY_SENTRIES"
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_16
+
+    const/4 v0, 0x7
+
+    goto :goto_16
+
+    :sswitch_data_7a
+    .sparse-switch
+        -0x7ce134e6 -> :sswitch_34
+        -0x7b94d3aa -> :sswitch_2a
+        -0x72a7aca3 -> :sswitch_3e
+        -0x6711fb32 -> :sswitch_70
+        -0x61b2489b -> :sswitch_66
+        -0xd8dee5e -> :sswitch_52
+        0x542471e7 -> :sswitch_5c
+        0x76d4247a -> :sswitch_48
+    .end sparse-switch
+
+    :pswitch_data_9c
+    .packed-switch 0x0
+        :pswitch_1a
+        :pswitch_1a
+        :pswitch_1a
+        :pswitch_1a
+        :pswitch_1a
+        :pswitch_1a
+        :pswitch_1a
+        :pswitch_1a
+    .end packed-switch
 .end method

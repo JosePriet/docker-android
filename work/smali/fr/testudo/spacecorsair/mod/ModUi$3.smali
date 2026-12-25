@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 192
+    .line 193
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUi$3;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 6
 
     .prologue
-    .line 194
+    .line 195
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$3;->val$activity:Landroid/app/Activity;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUi;->activeKey(Landroid/app/Activity;)Ljava/lang/String;
@@ -53,14 +53,14 @@
 
     move-result-object v1
 
-    .line 195
+    .line 196
     if-nez v1, :cond_9
 
-    .line 200
+    .line 201
     :goto_8
     return-void
 
-    .line 196
+    .line 197
     :cond_9
     # getter for: Lfr/testudo/spacecorsair/mod/ModUi;->sorts:Ljava/util/Map;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUi;->access$500()Ljava/util/Map;
@@ -73,7 +73,7 @@
 
     check-cast v0, Ljava/lang/Integer;
 
-    .line 197
+    .line 198
     # getter for: Lfr/testudo/spacecorsair/mod/ModUi;->sorts:Ljava/util/Map;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUi;->access$500()Ljava/util/Map;
 
@@ -101,13 +101,13 @@
 
     invoke-interface {v2, v1, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 198
+    .line 199
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$3;->val$activity:Landroid/app/Activity;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUi;->refresh(Landroid/app/Activity;)V
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUi;->access$300(Landroid/app/Activity;)V
 
-    .line 199
+    .line 200
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$3;->val$activity:Landroid/app/Activity;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUi;->update(Landroid/app/Activity;)V
@@ -115,7 +115,7 @@
 
     goto :goto_8
 
-    .line 197
+    .line 198
     :cond_34
     invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 

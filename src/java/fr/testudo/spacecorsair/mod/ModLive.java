@@ -448,6 +448,20 @@ public final class ModLive {
         if (!enemy && e.isPlayer) la *= ModLevDoom.lightMul();   // v38: Leviathan doomsday power-down / reboot
         float[] em = alien ? null : ModShipFx.emergency(hp, t, ph);   // FX batch 1 #3: red emergency lighting under 25%
         if (em != null) { lr = em[0]; lg = em[1]; lb = em[2]; la = Math.min(la, em[3]); }
+        float bk = !alien && e.isPlayer && e instanceof fr.testudo.spacecorsair.business.player.PlayerShip
+            ? ModShipFx.boostTint(((fr.testudo.spacecorsair.business.player.PlayerShip) e).isBoosterEnabled, t) : 0;
+        if (bk > 0.01f) {   // v50 (FX plan item 4 EVE touch): under boost the hull warms red all over, lights shift toward red
+            if (em == null) {   // smooth with the ease; the Leviathan power-down still dims it
+                lg = lg - (lg - 0.35f) * bk; lb = lb - (lb - 0.25f) * bk;
+                la += Math.max(0, 0.85f - la) * 0.4f * bk * ModLevDoom.lightMul();
+            }
+            if (ModVfx.quality() != ModVfx.LOW) {
+                boolean was = ModFx.cosmetic;
+                ModFx.cosmetic = true;
+                ModFx.sprR(art, x, y, w, w, sp, 1.0f, 0.28f, 0.16f, 0.2f * bk, true);
+                ModFx.cosmetic = was;
+            }
+        }
         ModParts.draw(e, art, x, y, w, sp, t);   // FX item 4: moving parts (under the light layer)
         ModFx.sprR(nm[0], x, y, w, w, sp, lr, lg, lb, la, true);
         if (ModVents.has(art)) ModVents.draw(e, art, x, y, w, sp, thrust, enemy, rel, t, ph);   // v73: Crucible stern vents

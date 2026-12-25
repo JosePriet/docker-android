@@ -245,7 +245,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 419
+    .line 426
     if-eqz p0, :cond_b
 
     const-string v1, ".."
@@ -256,12 +256,12 @@
 
     if-eqz v1, :cond_c
 
-    .line 421
+    .line 428
     :cond_b
     :goto_b
     return v0
 
-    .line 420
+    .line 427
     :cond_c
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModContent;->FOLDERS:[Ljava/lang/String;
 
@@ -304,7 +304,7 @@
     .registers 3
 
     .prologue
-    .line 426
+    .line 433
     const/16 v0, 0x2f
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(I)I
@@ -317,7 +317,7 @@
 
     move-result v1
 
-    .line 427
+    .line 434
     if-le v1, v0, :cond_13
 
     const/4 v0, 0x0
@@ -345,7 +345,7 @@
     .end annotation
 
     .prologue
-    .line 296
+    .line 297
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
     new-instance v0, Ljava/util/ArrayList;
@@ -373,7 +373,7 @@
     .registers 2
 
     .prologue
-    .line 306
+    .line 307
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->dir:Ljava/io/File;
@@ -1289,12 +1289,12 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 494
+    .line 501
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 495
+    .line 502
     array-length v3, p0
 
     move v0, v1
@@ -1328,7 +1328,7 @@
 
     goto :goto_8
 
-    .line 496
+    .line 503
     :cond_23
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1352,7 +1352,7 @@
     .end annotation
 
     .prologue
-    .line 312
+    .line 313
     :try_start_0
     new-instance v0, Ljava/io/File;
 
@@ -1443,12 +1443,12 @@
 
     const/4 v5, 0x1
 
-    .line 438
+    .line 445
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 439
+    .line 446
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -1466,7 +1466,7 @@
 
     check-cast v0, [Ljava/lang/String;
 
-    .line 440
+    .line 447
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
     move-result v3
@@ -1477,7 +1477,7 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 441
+    .line 448
     :cond_24
     aget-object v3, v0, v6
 
@@ -1528,7 +1528,7 @@
 
     goto :goto_41
 
-    .line 443
+    .line 450
     :cond_4e
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1541,10 +1541,10 @@
     .registers 4
 
     .prologue
-    .line 300
+    .line 301
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->ensure(Landroid/content/Context;)V
 
-    .line 301
+    .line 302
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->dir:Ljava/io/File;
 
     if-eqz v0, :cond_19
@@ -1565,7 +1565,7 @@
 
     const-string v0, "built-in (safe mode)"
 
-    .line 302
+    .line 303
     :goto_18
     return-object v0
 
@@ -2391,7 +2391,7 @@
     .registers 6
 
     .prologue
-    .line 308
+    .line 309
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/io/File;
@@ -2436,14 +2436,14 @@
     .end annotation
 
     .prologue
-    .line 431
+    .line 438
     const-string v0, "pack.txt"
 
     invoke-virtual {p0, v0}, Ljava/util/zip/ZipFile;->getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry;
 
     move-result-object v0
 
-    .line 432
+    .line 439
     if-eqz v0, :cond_13
 
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getSize()J
@@ -2461,17 +2461,17 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    .line 434
+    .line 441
     :goto_16
     return-object v0
 
-    .line 433
+    .line 440
     :cond_17
     invoke-virtual {p0, v0}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
 
     move-result-object v1
 
-    .line 434
+    .line 441
     :try_start_1b
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModContent;->readLines(Ljava/io/InputStream;)[Ljava/lang/String;
     :try_end_1e
@@ -2495,7 +2495,7 @@
     .registers 3
 
     .prologue
-    .line 483
+    .line 490
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -2514,6 +2514,18 @@
     move-exception v0
 
     goto :goto_8
+.end method
+
+.method static plannedExit()V
+    .registers 1
+
+    .prologue
+    .line 295
+    const-string v0, "paused"
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->guard(Ljava/lang/String;)V
+
+    return-void
 .end method
 
 .method static prune(Ljava/io/File;IJ)I
@@ -2965,12 +2977,12 @@
 
     const/4 v1, 0x0
 
-    .line 447
+    .line 454
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 448
+    .line 455
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->readLines(Ljava/io/File;)[Ljava/lang/String;
 
     move-result-object v3
@@ -2984,7 +2996,7 @@
 
     aget-object v5, v3, v0
 
-    .line 449
+    .line 456
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
@@ -2995,7 +3007,7 @@
 
     move-result-object v5
 
-    .line 450
+    .line 457
     array-length v6, v5
 
     if-lt v6, v9, :cond_34
@@ -3020,13 +3032,13 @@
 
     invoke-interface {v2, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 448
+    .line 455
     :cond_34
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_e
 
-    .line 452
+    .line 459
     :cond_37
     return-object v2
 .end method
@@ -3040,7 +3052,7 @@
     .end annotation
 
     .prologue
-    .line 462
+    .line 469
     invoke-virtual {p0}, Ljava/io/File;->isFile()Z
 
     move-result v0
@@ -3051,17 +3063,17 @@
 
     new-array v0, v0, [Ljava/lang/String;
 
-    .line 464
+    .line 471
     :goto_9
     return-object v0
 
-    .line 463
+    .line 470
     :cond_a
     new-instance v1, Ljava/io/FileInputStream;
 
     invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 464
+    .line 471
     :try_start_f
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModContent;->readLines(Ljava/io/InputStream;)[Ljava/lang/String;
     :try_end_12
@@ -3090,7 +3102,7 @@
     .end annotation
 
     .prologue
-    .line 468
+    .line 475
     new-instance v0, Ljava/io/BufferedReader;
 
     new-instance v1, Ljava/io/InputStreamReader;
@@ -3101,12 +3113,12 @@
 
     invoke-direct {v0, v1}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
 
-    .line 469
+    .line 476
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 470
+    .line 477
     :cond_11
     :goto_11
     invoke-virtual {v0}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
@@ -3133,7 +3145,7 @@
 
     goto :goto_11
 
-    .line 471
+    .line 478
     :cond_29
     const/4 v0, 0x0
 
@@ -3259,88 +3271,123 @@
 .end method
 
 .method private static safeDir(Ljava/lang/String;)Z
-    .registers 6
+    .registers 7
 
     .prologue
-    const/4 v0, 0x0
+    const/4 v0, 0x1
 
-    .line 413
-    const-string v1, ".."
+    const/4 v1, 0x0
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    .line 419
+    const-string v2, "video/"
 
-    move-result v1
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-nez v1, :cond_19
+    move-result v2
 
-    const-string v1, "/"
+    if-nez v2, :cond_22
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    const-string v2, "ui/"
 
-    move-result v1
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-nez v1, :cond_19
+    move-result v2
 
-    const/16 v1, 0x5c
+    if-nez v2, :cond_22
 
-    invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
+    const-string v2, "covers/"
 
-    move-result v1
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    if-ltz v1, :cond_1a
+    move-result v2
 
-    .line 415
-    :cond_19
-    :goto_19
+    if-nez v2, :cond_22
+
+    const-string v2, "loading/"
+
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_23
+
+    .line 422
+    :cond_22
+    :goto_22
     return v0
 
-    .line 414
-    :cond_1a
-    sget-object v1, Lfr/testudo/spacecorsair/mod/ModContent;->FOLDERS:[Ljava/lang/String;
+    .line 420
+    :cond_23
+    const-string v2, ".."
 
-    array-length v2, v1
+    invoke-virtual {p0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    :goto_1d
-    if-ge v0, v2, :cond_32
+    move-result v2
 
-    aget-object v3, v1, v0
+    if-nez v2, :cond_3b
 
-    invoke-virtual {p0, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const-string v2, "/"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_3b
+
+    const/16 v2, 0x5c
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v2
+
+    if-ltz v2, :cond_3d
+
+    :cond_3b
+    move v0, v1
+
+    goto :goto_22
+
+    .line 421
+    :cond_3d
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModContent;->FOLDERS:[Ljava/lang/String;
+
+    array-length v3, v2
+
+    :goto_40
+    if-ge v1, v3, :cond_53
+
+    aget-object v4, v2, v1
+
+    invoke-virtual {p0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_22
+
+    invoke-virtual {v4, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v4
 
-    if-nez v4, :cond_2d
+    if-nez v4, :cond_22
 
-    invoke-virtual {v3, p0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    add-int/lit8 v1, v1, 0x1
 
-    move-result v3
+    goto :goto_40
 
-    if-eqz v3, :cond_2f
-
-    :cond_2d
-    const/4 v0, 0x1
-
-    goto :goto_19
-
-    :cond_2f
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_1d
-
-    .line 415
-    :cond_32
+    .line 422
+    :cond_53
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->allowedFolder(Ljava/lang/String;)Z
 
     move-result v0
 
-    goto :goto_19
+    goto :goto_22
 .end method
 
 .method static safeMode(Landroid/content/Context;)Z
     .registers 4
 
     .prologue
-    .line 340
+    .line 341
     new-instance v0, Ljava/io/File;
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->dir(Landroid/content/Context;)Ljava/io/File;
@@ -3362,11 +3409,11 @@
     .registers 8
 
     .prologue
-    const/4 v0, 0x1
+    const/4 v1, 0x1
 
-    const/4 v1, 0x0
+    const/4 v0, 0x0
 
-    .line 404
+    .line 406
     if-eqz p0, :cond_2c
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -3407,54 +3454,150 @@
 
     move-result v2
 
-    if-ltz v2, :cond_2e
+    if-ltz v2, :cond_2d
 
+    .line 415
     :cond_2c
-    move v0, v1
-
-    .line 409
-    :cond_2d
-    :goto_2d
+    :goto_2c
     return v0
 
-    .line 405
-    :cond_2e
+    .line 407
+    :cond_2d
     const-string v2, "pack.txt"
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :cond_2d
+    if-eqz v2, :cond_37
 
-    .line 406
+    move v0, v1
+
+    goto :goto_2c
+
+    .line 408
+    :cond_37
+    const-string v2, "ui/splash_emblem.webp"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_41
+
+    move v0, v1
+
+    goto :goto_2c
+
+    .line 409
+    :cond_41
+    const-string v2, "covers/"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5b
+
+    const-string v2, "covers/index.json"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_59
+
+    const-string v2, "covers/[a-z0-9_]{1,64}\\.webp"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2c
+
+    :cond_59
+    move v0, v1
+
+    goto :goto_2c
+
+    .line 410
+    :cond_5b
+    const-string v2, "loading/"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_75
+
+    const-string v2, "loading/sequence.json"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_73
+
+    const-string v2, "loading/[a-z0-9_]{1,64}\\.webp"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2c
+
+    :cond_73
+    move v0, v1
+
+    goto :goto_2c
+
+    .line 411
+    :cond_75
+    const-string v2, "video/prologue_prelude.mp4"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_85
+
+    const-string v2, "video/genesis_recovery.mp4"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_87
+
+    :cond_85
+    move v0, v1
+
+    goto :goto_2c
+
+    .line 412
+    :cond_87
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->allowedFolder(Ljava/lang/String;)Z
 
     move-result v2
 
-    if-nez v2, :cond_3e
+    if-eqz v2, :cond_2c
 
-    move v0, v1
-
-    goto :goto_2d
-
-    .line 407
-    :cond_3e
+    .line 413
     sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {p0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 408
+    .line 414
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModContent;->EXTS:[Ljava/lang/String;
 
     array-length v5, v4
 
-    move v2, v1
+    move v2, v0
 
-    :goto_48
-    if-ge v2, v5, :cond_55
+    :goto_97
+    if-ge v2, v5, :cond_2c
 
     aget-object v6, v4, v2
 
@@ -3462,17 +3605,16 @@
 
     move-result v6
 
-    if-nez v6, :cond_2d
+    if-eqz v6, :cond_a3
 
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_48
-
-    :cond_55
     move v0, v1
 
-    .line 409
-    goto :goto_2d
+    goto :goto_2c
+
+    :cond_a3
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_97
 .end method
 
 .method static declared-synchronized setChain(Landroid/content/Context;Ljava/util/List;)V
@@ -3497,7 +3639,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 317
+    .line 318
     const-class v2, Lfr/testudo/spacecorsair/mod/ModContent;
 
     monitor-enter v2
@@ -3507,7 +3649,7 @@
 
     move-result-object v3
 
-    .line 318
+    .line 319
     new-instance v0, Ljava/io/File;
 
     const-string v4, "active.txt"
@@ -3518,7 +3660,7 @@
 
     move-result-object v0
 
-    .line 319
+    .line 320
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->keyOf(Ljava/util/List;)Ljava/lang/String;
 
     move-result-object v4
@@ -3541,7 +3683,7 @@
 
     invoke-static {v4, v0}, Lfr/testudo/spacecorsair/mod/ModContent;->writeChain(Ljava/io/File;Ljava/util/List;)V
 
-    .line 320
+    .line 321
     :cond_2b
     new-instance v0, Ljava/io/File;
 
@@ -3551,12 +3693,12 @@
 
     invoke-static {v0, p1}, Lfr/testudo/spacecorsair/mod/ModContent;->writeChain(Ljava/io/File;Ljava/util/List;)V
 
-    .line 321
+    .line 322
     new-instance v4, Ljava/util/HashSet;
 
     invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 322
+    .line 323
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -3602,7 +3744,7 @@
 
     goto :goto_3e
 
-    .line 317
+    .line 318
     :catchall_64
     move-exception v0
 
@@ -3610,7 +3752,7 @@
 
     throw v0
 
-    .line 323
+    .line 324
     :cond_67
     :try_start_67
     new-instance v0, Ljava/io/File;
@@ -3666,7 +3808,7 @@
 
     goto :goto_76
 
-    .line 324
+    .line 325
     :cond_9c
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->chainIds:Ljava/util/List;
 
@@ -3709,7 +3851,7 @@
 
     goto :goto_a2
 
-    .line 325
+    .line 326
     :cond_c5
     new-instance v0, Ljava/io/File;
 
@@ -3721,7 +3863,7 @@
 
     move-result-object v3
 
-    .line 326
+    .line 327
     if-eqz v3, :cond_f4
 
     array-length v5, v3
@@ -3764,7 +3906,7 @@
 
     goto :goto_d4
 
-    .line 327
+    .line 328
     :cond_f4
     monitor-exit v2
 
@@ -3780,7 +3922,7 @@
     .end annotation
 
     .prologue
-    .line 343
+    .line 344
     new-instance v0, Ljava/io/File;
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModContent;->dir(Landroid/content/Context;)Ljava/io/File;
@@ -3791,18 +3933,18 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 344
+    .line 345
     if-eqz p1, :cond_13
 
     const-string v1, "1"
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModContent;->writeText(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 345
+    .line 346
     :goto_12
     return-void
 
-    .line 344
+    .line 345
     :cond_13
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
@@ -3818,19 +3960,19 @@
     .end annotation
 
     .prologue
-    .line 487
+    .line 494
     const-string v0, "SHA-256"
 
     invoke-static {v0}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
 
     move-result-object v0
 
-    .line 488
+    .line 495
     new-instance v1, Ljava/io/FileInputStream;
 
     invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 489
+    .line 496
     const/high16 v2, 0x10000
 
     :try_start_d
@@ -3861,7 +4003,7 @@
     :cond_1f
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 490
+    .line 497
     invoke-virtual {v0}, Ljava/security/MessageDigest;->digest()[B
 
     move-result-object v0
@@ -3882,7 +4024,7 @@
     .end annotation
 
     .prologue
-    .line 508
+    .line 515
     const-class v1, Lfr/testudo/spacecorsair/mod/ModContent;
 
     monitor-enter v1
@@ -3904,13 +4046,13 @@
 
     if-eqz v0, :cond_14
 
-    .line 512
+    .line 519
     :goto_12
     monitor-exit v1
 
     return-void
 
-    .line 509
+    .line 516
     :cond_14
     :try_start_14
     new-instance v0, Ljava/io/File;
@@ -3925,10 +4067,10 @@
 
     move-result-object v0
 
-    .line 510
+    .line 517
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->load(Ljava/util/List;)V
 
-    .line 511
+    .line 518
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModContent;->keyOf(Ljava/util/List;)Ljava/lang/String;
 
     move-result-object v0
@@ -3939,7 +4081,7 @@
 
     goto :goto_12
 
-    .line 508
+    .line 515
     :catchall_2b
     move-exception v0
 
@@ -3952,7 +4094,7 @@
     .registers 4
 
     .prologue
-    .line 501
+    .line 508
     const-class v1, Lfr/testudo/spacecorsair/mod/ModContent;
 
     monitor-enter v1
@@ -3992,7 +4134,7 @@
 
     goto :goto_9
 
-    .line 502
+    .line 509
     :cond_1b
     :try_start_1b
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->zips:Ljava/util/List;
@@ -4019,7 +4161,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModContent;->notice:Ljava/lang/String;
 
-    .line 503
+    .line 510
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModContent;->dir:Ljava/io/File;
 
     if-eqz p0, :cond_3f
@@ -4031,18 +4173,18 @@
     :try_end_3d
     .catchall {:try_start_1b .. :try_end_3d} :catchall_41
 
-    .line 504
+    .line 511
     monitor-exit v1
 
     return-void
 
-    .line 503
+    .line 510
     :cond_3f
     const/4 v0, 0x0
 
     goto :goto_3b
 
-    .line 501
+    .line 508
     :catchall_41
     move-exception v0
 
@@ -4060,7 +4202,7 @@
     .end annotation
 
     .prologue
-    .line 331
+    .line 332
     const-class v1, Lfr/testudo/spacecorsair/mod/ModContent;
 
     monitor-enter v1
@@ -4070,7 +4212,7 @@
 
     move-result-object v0
 
-    .line 332
+    .line 333
     new-instance v2, Ljava/io/File;
 
     const-string v3, "previous.txt"
@@ -4081,7 +4223,7 @@
 
     move-result-object v2
 
-    .line 333
+    .line 334
     new-instance v3, Ljava/io/File;
 
     const-string v4, "active.txt"
@@ -4092,7 +4234,7 @@
 
     move-result-object v3
 
-    .line 334
+    .line 335
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModContent;->keyOf(Ljava/util/List;)Ljava/lang/String;
 
     move-result-object v4
@@ -4111,13 +4253,13 @@
 
     const/4 v0, 0x0
 
-    .line 337
+    .line 338
     :goto_2c
     monitor-exit v1
 
     return v0
 
-    .line 335
+    .line 336
     :cond_2e
     :try_start_2e
     new-instance v4, Ljava/io/File;
@@ -4128,7 +4270,7 @@
 
     invoke-static {v4, v2}, Lfr/testudo/spacecorsair/mod/ModContent;->writeChain(Ljava/io/File;Ljava/util/List;)V
 
-    .line 336
+    .line 337
     new-instance v2, Ljava/io/File;
 
     const-string v4, "previous.txt"
@@ -4139,12 +4281,12 @@
     :try_end_42
     .catchall {:try_start_2e .. :try_end_42} :catchall_44
 
-    .line 337
+    .line 338
     const/4 v0, 0x1
 
     goto :goto_2c
 
-    .line 331
+    .line 332
     :catchall_44
     move-exception v0
 
@@ -4157,25 +4299,25 @@
     .registers 16
 
     .prologue
-    .line 352
+    .line 353
     const/4 v2, 0x0
 
-    .line 354
+    .line 355
     :try_start_1
     new-instance v1, Ljava/util/zip/ZipFile;
 
     invoke-direct {v1, p0}, Ljava/util/zip/ZipFile;-><init>(Ljava/io/File;)V
     :try_end_6
-    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_6} :catch_280
-    .catchall {:try_start_1 .. :try_end_6} :catchall_271
-
-    .line 355
-    const-wide/16 v4, 0x0
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_6} :catch_299
+    .catchall {:try_start_1 .. :try_end_6} :catchall_28a
 
     .line 356
-    const/4 v0, 0x0
+    const-wide/16 v4, 0x0
 
     .line 357
+    const/4 v0, 0x0
+
+    .line 358
     :try_start_9
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
 
@@ -4183,28 +4325,28 @@
 
     move v2, v0
 
-    .line 358
+    .line 359
     :cond_e
     :goto_e
     invoke-interface {v3}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v0
 
-    if-eqz v0, :cond_a6
+    if-eqz v0, :cond_bf
 
-    .line 359
+    .line 360
     invoke-interface {v3}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/zip/ZipEntry;
 
-    .line 360
+    .line 361
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
 
     move-result-object v6
 
-    .line 361
+    .line 362
     const-string v7, "pack.txt"
 
     invoke-virtual {v6, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -4219,7 +4361,7 @@
 
     goto :goto_e
 
-    .line 362
+    .line 363
     :cond_29
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
@@ -4249,25 +4391,25 @@
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     :try_end_47
-    .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_47} :catch_244
-    .catchall {:try_start_9 .. :try_end_47} :catchall_27e
+    .catch Ljava/lang/Throwable; {:try_start_9 .. :try_end_47} :catch_25d
+    .catchall {:try_start_9 .. :try_end_47} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
     :try_start_4a
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
     :try_end_4d
-    .catch Ljava/lang/Throwable; {:try_start_4a .. :try_end_4d} :catch_279
+    .catch Ljava/lang/Throwable; {:try_start_4a .. :try_end_4d} :catch_292
 
-    .line 397
+    .line 399
     :cond_4d
     :goto_4d
     return-object v0
 
-    .line 363
+    .line 364
     :cond_4e
     :try_start_4e
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModContent;->safeName(Ljava/lang/String;)Z
@@ -4292,12 +4434,12 @@
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     :try_end_66
-    .catch Ljava/lang/Throwable; {:try_start_4e .. :try_end_66} :catch_244
-    .catchall {:try_start_4e .. :try_end_66} :catchall_27e
+    .catch Ljava/lang/Throwable; {:try_start_4e .. :try_end_66} :catch_25d
+    .catchall {:try_start_4e .. :try_end_66} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
     :try_start_69
@@ -4312,20 +4454,57 @@
 
     goto :goto_4d
 
-    .line 364
+    .line 365
     :cond_6f
     :try_start_6f
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getSize()J
 
     move-result-wide v8
 
-    .line 365
+    .line 366
+    const-string v0, "video/"
+
+    invoke-virtual {v6, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8c
+
+    const-wide/32 v10, 0x895440
+
+    cmp-long v0, v8, v10
+
+    if-lez v0, :cond_8c
+
+    const-string v0, "movie too large"
+    :try_end_84
+    .catch Ljava/lang/Throwable; {:try_start_6f .. :try_end_84} :catch_25d
+    .catchall {:try_start_6f .. :try_end_84} :catchall_297
+
+    .line 401
+    if-eqz v1, :cond_4d
+
+    :try_start_86
+    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
+    :try_end_89
+    .catch Ljava/lang/Throwable; {:try_start_86 .. :try_end_89} :catch_8a
+
+    goto :goto_4d
+
+    :catch_8a
+    move-exception v1
+
+    goto :goto_4d
+
+    .line 367
+    :cond_8c
     const-wide/16 v10, 0x0
 
     cmp-long v0, v8, v10
 
-    if-gez v0, :cond_94
+    if-gez v0, :cond_ad
 
+    :try_start_92
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -4341,92 +4520,92 @@
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    :try_end_8b
-    .catch Ljava/lang/Throwable; {:try_start_6f .. :try_end_8b} :catch_244
-    .catchall {:try_start_6f .. :try_end_8b} :catchall_27e
+    :try_end_a4
+    .catch Ljava/lang/Throwable; {:try_start_92 .. :try_end_a4} :catch_25d
+    .catchall {:try_start_92 .. :try_end_a4} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_8e
+    :try_start_a7
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_91
-    .catch Ljava/lang/Throwable; {:try_start_8e .. :try_end_91} :catch_92
+    :try_end_aa
+    .catch Ljava/lang/Throwable; {:try_start_a7 .. :try_end_aa} :catch_ab
 
     goto :goto_4d
 
-    :catch_92
+    :catch_ab
     move-exception v1
 
     goto :goto_4d
 
-    .line 366
-    :cond_94
+    .line 368
+    :cond_ad
     add-long/2addr v4, v8
 
-    .line 367
+    .line 369
     const-wide/32 v6, 0x12c00000
 
     cmp-long v0, v4, v6
 
     if-lez v0, :cond_e
 
-    :try_start_9c
+    :try_start_b5
     const-string v0, "pack too large"
-    :try_end_9e
-    .catch Ljava/lang/Throwable; {:try_start_9c .. :try_end_9e} :catch_244
-    .catchall {:try_start_9c .. :try_end_9e} :catchall_27e
+    :try_end_b7
+    .catch Ljava/lang/Throwable; {:try_start_b5 .. :try_end_b7} :catch_25d
+    .catchall {:try_start_b5 .. :try_end_b7} :catchall_297
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_a0
+    :try_start_b9
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_a3
-    .catch Ljava/lang/Throwable; {:try_start_a0 .. :try_end_a3} :catch_a4
+    :try_end_bc
+    .catch Ljava/lang/Throwable; {:try_start_b9 .. :try_end_bc} :catch_bd
 
     goto :goto_4d
 
-    :catch_a4
+    :catch_bd
     move-exception v1
 
     goto :goto_4d
 
-    .line 369
-    :cond_a6
-    if-nez v2, :cond_b2
+    .line 371
+    :cond_bf
+    if-nez v2, :cond_cb
 
-    :try_start_a8
+    :try_start_c1
     const-string v0, "no pack.txt"
-    :try_end_aa
-    .catch Ljava/lang/Throwable; {:try_start_a8 .. :try_end_aa} :catch_244
-    .catchall {:try_start_a8 .. :try_end_aa} :catchall_27e
+    :try_end_c3
+    .catch Ljava/lang/Throwable; {:try_start_c1 .. :try_end_c3} :catch_25d
+    .catchall {:try_start_c1 .. :try_end_c3} :catchall_297
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_ac
+    :try_start_c5
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_af
-    .catch Ljava/lang/Throwable; {:try_start_ac .. :try_end_af} :catch_b0
+    :try_end_c8
+    .catch Ljava/lang/Throwable; {:try_start_c5 .. :try_end_c8} :catch_c9
 
     goto :goto_4d
 
-    :catch_b0
+    :catch_c9
     move-exception v1
 
     goto :goto_4d
 
-    .line 370
-    :cond_b2
-    :try_start_b2
+    .line 372
+    :cond_cb
+    :try_start_cb
     new-instance v2, Ljava/util/HashMap;
 
     invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
 
-    .line 371
+    .line 373
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModContent;->packInfo(Ljava/util/zip/ZipFile;)[Ljava/lang/String;
 
     move-result-object v3
@@ -4435,8 +4614,8 @@
 
     const/4 v0, 0x0
 
-    :goto_bd
-    if-ge v0, v4, :cond_e6
+    :goto_d6
+    if-ge v0, v4, :cond_ff
 
     aget-object v5, v3, v0
 
@@ -4446,7 +4625,7 @@
 
     move-result v6
 
-    if-lez v6, :cond_e3
+    if-lez v6, :cond_fc
 
     const-string v7, "remove="
 
@@ -4454,7 +4633,7 @@
 
     move-result v7
 
-    if-nez v7, :cond_e3
+    if-nez v7, :cond_fc
 
     const/4 v7, 0x0
 
@@ -4474,13 +4653,13 @@
 
     invoke-interface {v2, v7, v5}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    :cond_e3
+    :cond_fc
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_bd
+    goto :goto_d6
 
-    .line 372
-    :cond_e6
+    .line 374
+    :cond_ff
     const-string v0, "id"
 
     invoke-interface {v2, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4491,31 +4670,31 @@
 
     move-result v0
 
-    if-nez v0, :cond_fe
+    if-nez v0, :cond_117
 
     const-string v0, "pack id differs"
-    :try_end_f4
-    .catch Ljava/lang/Throwable; {:try_start_b2 .. :try_end_f4} :catch_244
-    .catchall {:try_start_b2 .. :try_end_f4} :catchall_27e
+    :try_end_10d
+    .catch Ljava/lang/Throwable; {:try_start_cb .. :try_end_10d} :catch_25d
+    .catchall {:try_start_cb .. :try_end_10d} :catchall_297
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_f6
+    :try_start_10f
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_f9
-    .catch Ljava/lang/Throwable; {:try_start_f6 .. :try_end_f9} :catch_fb
+    :try_end_112
+    .catch Ljava/lang/Throwable; {:try_start_10f .. :try_end_112} :catch_114
 
     goto/16 :goto_4d
 
-    :catch_fb
+    :catch_114
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 373
-    :cond_fe
-    :try_start_fe
+    .line 375
+    :cond_117
+    :try_start_117
     const-string v0, "build"
 
     invoke-interface {v2, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4530,37 +4709,37 @@
 
     move-result v0
 
-    .line 374
-    if-eq v0, p2, :cond_11b
+    .line 376
+    if-eq v0, p2, :cond_134
 
-    if-eqz v0, :cond_11b
+    if-eqz v0, :cond_134
 
     const-string v0, "pack is for another game build"
-    :try_end_111
-    .catch Ljava/lang/Throwable; {:try_start_fe .. :try_end_111} :catch_244
-    .catchall {:try_start_fe .. :try_end_111} :catchall_27e
+    :try_end_12a
+    .catch Ljava/lang/Throwable; {:try_start_117 .. :try_end_12a} :catch_25d
+    .catchall {:try_start_117 .. :try_end_12a} :catchall_297
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_113
+    :try_start_12c
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_116
-    .catch Ljava/lang/Throwable; {:try_start_113 .. :try_end_116} :catch_118
+    :try_end_12f
+    .catch Ljava/lang/Throwable; {:try_start_12c .. :try_end_12f} :catch_131
 
     goto/16 :goto_4d
 
-    :catch_118
+    :catch_131
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 375
-    :cond_11b
-    if-nez v0, :cond_1a3
+    .line 377
+    :cond_134
+    if-nez v0, :cond_1bc
 
-    .line 376
-    :try_start_11d
+    .line 378
+    :try_start_136
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModContent;->packInfo(Ljava/util/zip/ZipFile;)[Ljava/lang/String;
 
     move-result-object v3
@@ -4569,8 +4748,8 @@
 
     const/4 v0, 0x0
 
-    :goto_123
-    if-ge v0, v4, :cond_154
+    :goto_13c
+    if-ge v0, v4, :cond_16d
 
     aget-object v5, v3, v0
 
@@ -4580,7 +4759,7 @@
 
     move-result v6
 
-    if-eqz v6, :cond_151
+    if-eqz v6, :cond_16a
 
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -4603,61 +4782,61 @@
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    :try_end_146
-    .catch Ljava/lang/Throwable; {:try_start_11d .. :try_end_146} :catch_244
-    .catchall {:try_start_11d .. :try_end_146} :catchall_27e
+    :try_end_15f
+    .catch Ljava/lang/Throwable; {:try_start_136 .. :try_end_15f} :catch_25d
+    .catchall {:try_start_136 .. :try_end_15f} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_149
+    :try_start_162
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_14c
-    .catch Ljava/lang/Throwable; {:try_start_149 .. :try_end_14c} :catch_14e
+    :try_end_165
+    .catch Ljava/lang/Throwable; {:try_start_162 .. :try_end_165} :catch_167
 
     goto/16 :goto_4d
 
-    :catch_14e
+    :catch_167
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 376
-    :cond_151
+    .line 378
+    :cond_16a
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_123
+    goto :goto_13c
 
-    .line 377
-    :cond_154
-    :try_start_154
+    .line 379
+    :cond_16d
+    :try_start_16d
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
 
     move-result-object v3
 
-    .line 378
-    :cond_158
+    .line 380
+    :cond_171
     invoke-interface {v3}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v0
 
-    if-eqz v0, :cond_1a3
+    if-eqz v0, :cond_1bc
 
-    .line 379
+    .line 381
     invoke-interface {v3}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/zip/ZipEntry;
 
-    .line 380
+    .line 382
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v4
 
-    if-nez v4, :cond_158
+    if-nez v4, :cond_171
 
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
 
@@ -4669,7 +4848,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_158
+    if-nez v4, :cond_171
 
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getName()Ljava/lang/String;
 
@@ -4681,7 +4860,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_158
+    if-nez v4, :cond_171
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4702,30 +4881,30 @@
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    :try_end_198
-    .catch Ljava/lang/Throwable; {:try_start_154 .. :try_end_198} :catch_244
-    .catchall {:try_start_154 .. :try_end_198} :catchall_27e
+    :try_end_1b1
+    .catch Ljava/lang/Throwable; {:try_start_16d .. :try_end_1b1} :catch_25d
+    .catchall {:try_start_16d .. :try_end_1b1} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_19b
+    :try_start_1b4
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_19e
-    .catch Ljava/lang/Throwable; {:try_start_19b .. :try_end_19e} :catch_1a0
+    :try_end_1b7
+    .catch Ljava/lang/Throwable; {:try_start_1b4 .. :try_end_1b7} :catch_1b9
 
     goto/16 :goto_4d
 
-    :catch_1a0
+    :catch_1b9
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 383
-    :cond_1a3
-    :try_start_1a3
+    .line 385
+    :cond_1bc
+    :try_start_1bc
     const-string v0, "api"
 
     invoke-interface {v2, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -4740,81 +4919,81 @@
 
     move-result v0
 
-    if-eq v0, p3, :cond_1be
+    if-eq v0, p3, :cond_1d7
 
     const-string v0, "pack is for another content version"
-    :try_end_1b4
-    .catch Ljava/lang/Throwable; {:try_start_1a3 .. :try_end_1b4} :catch_244
-    .catchall {:try_start_1a3 .. :try_end_1b4} :catchall_27e
+    :try_end_1cd
+    .catch Ljava/lang/Throwable; {:try_start_1bc .. :try_end_1cd} :catch_25d
+    .catchall {:try_start_1bc .. :try_end_1cd} :catchall_297
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_1b6
+    :try_start_1cf
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_1b9
-    .catch Ljava/lang/Throwable; {:try_start_1b6 .. :try_end_1b9} :catch_1bb
+    :try_end_1d2
+    .catch Ljava/lang/Throwable; {:try_start_1cf .. :try_end_1d2} :catch_1d4
 
     goto/16 :goto_4d
 
-    :catch_1bb
+    :catch_1d4
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 385
-    :cond_1be
-    :try_start_1be
+    .line 387
+    :cond_1d7
+    :try_start_1d7
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->entries()Ljava/util/Enumeration;
 
     move-result-object v4
 
-    .line 386
+    .line 388
     const v0, 0x8000
 
     new-array v5, v0, [B
 
-    .line 387
-    :cond_1c7
+    .line 389
+    :cond_1e0
     invoke-interface {v4}, Ljava/util/Enumeration;->hasMoreElements()Z
 
     move-result v0
 
-    if-eqz v0, :cond_266
+    if-eqz v0, :cond_27f
 
-    .line 388
+    .line 390
     invoke-interface {v4}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Ljava/util/zip/ZipEntry;
 
-    .line 389
+    .line 391
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->isDirectory()Z
 
     move-result v2
 
-    if-nez v2, :cond_1c7
+    if-nez v2, :cond_1e0
 
-    .line 390
+    .line 392
     invoke-virtual {v1, v0}, Ljava/util/zip/ZipFile;->getInputStream(Ljava/util/zip/ZipEntry;)Ljava/io/InputStream;
-    :try_end_1dc
-    .catch Ljava/lang/Throwable; {:try_start_1be .. :try_end_1dc} :catch_244
-    .catchall {:try_start_1be .. :try_end_1dc} :catchall_27e
+    :try_end_1f5
+    .catch Ljava/lang/Throwable; {:try_start_1d7 .. :try_end_1f5} :catch_25d
+    .catchall {:try_start_1d7 .. :try_end_1f5} :catchall_297
 
     move-result-object v6
 
-    .line 391
+    .line 393
     const-wide/16 v2, 0x0
 
-    .line 392
-    :cond_1df
-    :try_start_1df
+    .line 394
+    :cond_1f8
+    :try_start_1f8
     invoke-virtual {v6, v5}, Ljava/io/InputStream;->read([B)I
 
     move-result v7
 
-    if-lez v7, :cond_213
+    if-lez v7, :cond_22c
 
     int-to-long v8, v7
 
@@ -4826,7 +5005,7 @@
 
     cmp-long v7, v2, v8
 
-    if-lez v7, :cond_1df
+    if-lez v7, :cond_1f8
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4847,45 +5026,45 @@
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    :try_end_205
-    .catchall {:try_start_1df .. :try_end_205} :catchall_23f
+    :try_end_21e
+    .catchall {:try_start_1f8 .. :try_end_21e} :catchall_258
 
     move-result-object v0
 
-    :try_start_206
+    :try_start_21f
     invoke-virtual {v6}, Ljava/io/InputStream;->close()V
-    :try_end_209
-    .catch Ljava/lang/Throwable; {:try_start_206 .. :try_end_209} :catch_244
-    .catchall {:try_start_206 .. :try_end_209} :catchall_27e
+    :try_end_222
+    .catch Ljava/lang/Throwable; {:try_start_21f .. :try_end_222} :catch_25d
+    .catchall {:try_start_21f .. :try_end_222} :catchall_297
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_20b
+    :try_start_224
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_20e
-    .catch Ljava/lang/Throwable; {:try_start_20b .. :try_end_20e} :catch_210
+    :try_end_227
+    .catch Ljava/lang/Throwable; {:try_start_224 .. :try_end_227} :catch_229
 
     goto/16 :goto_4d
 
-    :catch_210
+    :catch_229
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 392
-    :cond_213
-    :try_start_213
+    .line 394
+    :cond_22c
+    :try_start_22c
     invoke-virtual {v6}, Ljava/io/InputStream;->close()V
 
-    .line 393
+    .line 395
     invoke-virtual {v0}, Ljava/util/zip/ZipEntry;->getSize()J
 
     move-result-wide v6
 
     cmp-long v2, v2, v6
 
-    if-eqz v2, :cond_1c7
+    if-eqz v2, :cond_1e0
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4906,46 +5085,46 @@
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    :try_end_234
-    .catch Ljava/lang/Throwable; {:try_start_213 .. :try_end_234} :catch_244
-    .catchall {:try_start_213 .. :try_end_234} :catchall_27e
+    :try_end_24d
+    .catch Ljava/lang/Throwable; {:try_start_22c .. :try_end_24d} :catch_25d
+    .catchall {:try_start_22c .. :try_end_24d} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_237
+    :try_start_250
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_23a
-    .catch Ljava/lang/Throwable; {:try_start_237 .. :try_end_23a} :catch_23c
+    :try_end_253
+    .catch Ljava/lang/Throwable; {:try_start_250 .. :try_end_253} :catch_255
 
     goto/16 :goto_4d
 
-    :catch_23c
+    :catch_255
     move-exception v1
 
     goto/16 :goto_4d
 
-    .line 392
-    :catchall_23f
+    .line 394
+    :catchall_258
     move-exception v0
 
-    :try_start_240
+    :try_start_259
     invoke-virtual {v6}, Ljava/io/InputStream;->close()V
 
     throw v0
-    :try_end_244
-    .catch Ljava/lang/Throwable; {:try_start_240 .. :try_end_244} :catch_244
-    .catchall {:try_start_240 .. :try_end_244} :catchall_27e
+    :try_end_25d
+    .catch Ljava/lang/Throwable; {:try_start_259 .. :try_end_25d} :catch_25d
+    .catchall {:try_start_259 .. :try_end_25d} :catchall_297
 
-    .line 396
-    :catch_244
+    .line 398
+    :catch_25d
     move-exception v0
 
-    .line 397
-    :goto_245
-    :try_start_245
+    .line 399
+    :goto_25e
+    :try_start_25e
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -4965,86 +5144,86 @@
     move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-    :try_end_25b
-    .catchall {:try_start_245 .. :try_end_25b} :catchall_27e
+    :try_end_274
+    .catchall {:try_start_25e .. :try_end_274} :catchall_297
 
     move-result-object v0
 
-    .line 399
+    .line 401
     if-eqz v1, :cond_4d
 
-    :try_start_25e
+    :try_start_277
     invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_261
-    .catch Ljava/lang/Throwable; {:try_start_25e .. :try_end_261} :catch_263
-
-    goto/16 :goto_4d
-
-    :catch_263
-    move-exception v1
-
-    goto/16 :goto_4d
-
-    .line 395
-    :cond_266
-    const/4 v0, 0x0
-
-    .line 399
-    if-eqz v1, :cond_4d
-
-    :try_start_269
-    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_26c
-    .catch Ljava/lang/Throwable; {:try_start_269 .. :try_end_26c} :catch_26e
-
-    goto/16 :goto_4d
-
-    :catch_26e
-    move-exception v1
-
-    goto/16 :goto_4d
-
-    :catchall_271
-    move-exception v0
-
-    move-object v1, v2
-
-    :goto_273
-    if-eqz v1, :cond_278
-
-    :try_start_275
-    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
-    :try_end_278
-    .catch Ljava/lang/Throwable; {:try_start_275 .. :try_end_278} :catch_27c
-
-    .line 400
-    :cond_278
-    :goto_278
-    throw v0
-
-    .line 399
-    :catch_279
-    move-exception v1
+    :try_end_27a
+    .catch Ljava/lang/Throwable; {:try_start_277 .. :try_end_27a} :catch_27c
 
     goto/16 :goto_4d
 
     :catch_27c
     move-exception v1
 
-    goto :goto_278
+    goto/16 :goto_4d
 
-    :catchall_27e
-    move-exception v0
+    .line 397
+    :cond_27f
+    const/4 v0, 0x0
 
-    goto :goto_273
+    .line 401
+    if-eqz v1, :cond_4d
 
-    .line 396
-    :catch_280
+    :try_start_282
+    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
+    :try_end_285
+    .catch Ljava/lang/Throwable; {:try_start_282 .. :try_end_285} :catch_287
+
+    goto/16 :goto_4d
+
+    :catch_287
+    move-exception v1
+
+    goto/16 :goto_4d
+
+    :catchall_28a
     move-exception v0
 
     move-object v1, v2
 
-    goto :goto_245
+    :goto_28c
+    if-eqz v1, :cond_291
+
+    :try_start_28e
+    invoke-virtual {v1}, Ljava/util/zip/ZipFile;->close()V
+    :try_end_291
+    .catch Ljava/lang/Throwable; {:try_start_28e .. :try_end_291} :catch_295
+
+    .line 402
+    :cond_291
+    :goto_291
+    throw v0
+
+    .line 401
+    :catch_292
+    move-exception v1
+
+    goto/16 :goto_4d
+
+    :catch_295
+    move-exception v1
+
+    goto :goto_291
+
+    :catchall_297
+    move-exception v0
+
+    goto :goto_28c
+
+    .line 398
+    :catch_299
+    move-exception v0
+
+    move-object v1, v2
+
+    goto :goto_25e
 .end method
 
 .method static writeChain(Ljava/io/File;Ljava/util/List;)V
@@ -5067,12 +5246,12 @@
     .end annotation
 
     .prologue
-    .line 456
+    .line 463
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 457
+    .line 464
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -5118,7 +5297,7 @@
 
     goto :goto_9
 
-    .line 458
+    .line 465
     :cond_2f
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -5126,7 +5305,7 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModContent;->writeText(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 459
+    .line 466
     return-void
 .end method
 
@@ -5139,7 +5318,7 @@
     .end annotation
 
     .prologue
-    .line 476
+    .line 483
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -5166,12 +5345,12 @@
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 477
+    .line 484
     new-instance v1, Ljava/io/FileOutputStream;
 
     invoke-direct {v1, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 478
+    .line 485
     :try_start_21
     const-string v2, "UTF-8"
 
@@ -5191,7 +5370,7 @@
 
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
 
-    .line 479
+    .line 486
     invoke-virtual {v0, p0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     move-result v1
@@ -5230,7 +5409,7 @@
 
     throw v0
 
-    .line 478
+    .line 485
     :catchall_5c
     move-exception v0
 
@@ -5238,7 +5417,7 @@
 
     throw v0
 
-    .line 480
+    .line 487
     :cond_61
     return-void
 .end method

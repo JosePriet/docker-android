@@ -23,7 +23,7 @@
     .registers 3
 
     .prologue
-    .line 517
+    .line 552
     invoke-static {}, Lfr/testudo/spacecorsair/textengine/TextSize;->values()[Lfr/testudo/spacecorsair/textengine/TextSize;
 
     move-result-object v0

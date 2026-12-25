@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 357
+    .line 376
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 3
 
     .prologue
-    .line 359
+    .line 378
     # getter for: Lfr/testudo/spacecorsair/mod/ModUpdate;->app:Landroid/content/Context;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$000()Landroid/content/Context;
 
@@ -44,7 +44,7 @@
 
     move-result-object v0
 
-    .line 360
+    .line 379
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;
 
     invoke-direct {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModUpdate$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModUpdate$1;Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;)V
@@ -52,6 +52,6 @@
     # invokes: Lfr/testudo/spacecorsair/mod/ModUpdate;->post(Ljava/lang/Runnable;)V
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModUpdate;->access$300(Ljava/lang/Runnable;)V
 
-    .line 366
+    .line 385
     return-void
 .end method

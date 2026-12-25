@@ -695,6 +695,9 @@ public final class ModTitan {
      *  half-width h0 at the muzzle widening linearly to h1 at distance grow, then h1 out to reach (h0 = h1: a straight band). */
     static boolean inLance(float dx, float dy, float fx, float fy, float r, float reach, float h0, float h1, float grow) {
         float u = dx * fx + dy * fy, v = Math.abs(dx * fy - dy * fx);
+        // v50 (Astra v49 #6): a straight band (Leviathan, Throne, guest lances) keeps its pre-v90 reach exactly: centre no
+        // further than reach, edges padded by the target radius. Only the X-0 cone uses the exact polygon test below.
+        if (grow <= 0 && h0 == h1) return u >= -r && u <= reach && v <= h1 + r;
         if (u < -r || u > reach + r || v > Math.max(h0, h1) + r) return false;
         float g = Math.max(0, Math.min(reach, grow));
         // Astra review: exact circle vs the (convex, mirrored) lance polygon, not the half-width at the centre's distance
@@ -737,6 +740,24 @@ public final class ModTitan {
         try { e.applyProjectileHit(doomShot); } catch (Throwable t) { ModFault.log("ModTitan.doomBreak", t); }
         finish(e, doomShot);
         return e.removed || e.life <= 0;
+    }
+
+    /** v50 (Astra v49 #4, hooks97_achdmg): damage-dealt achievement credit for one projectile hit (Element.applyProjectileHit,
+     *  after level mitigation). A doomsday shot carries a lethal overkill (up to 100x the hull) or a 0.001 marker on capped
+     *  targets, so it credits at most the hull the target still has. Every other shot keeps the stock credit. */
+    public static int achDamage(Element e, float dmg, fr.testudo.spacecorsair.business.projectiles.Projectile p) {
+        if (p != null && (p == doomShot || p == guestShot) && e != null) dmg = e.invincible ? 0 : Math.min(dmg, Math.max(0f, e.life));
+        return (int) dmg;
+    }
+
+    /** Achievement credit for hull a capped doomsday slice takes straight off the target (bypasses applyProjectileHit). */
+    private static void creditSlice(Element sender, float slice) {
+        try {
+            if (sender != null && sender.isPlayer && slice > 0)
+                fr.testudo.spacecorsair.game.achievements.AchievementEventListener.addDamageMadeByPlayer((int) slice);
+        } catch (Throwable t) {
+            ModFault.log("ModTitan.creditSlice", t);
+        }
     }
 
     /** Last resort after a lethal projectile hit: a target still alive (not invincible) takes its whole hull directly. */
@@ -785,6 +806,7 @@ public final class ModTitan {
             float slice = e.maxLife * step * ModCcef.doomScale(e);   // CCEF: half of the capped share
             if (e.life - slice > 1) {                    // straight off the hull: no resistances, no shield
                 e.life -= slice;
+                creditSlice(doomShot.sender, slice);
                 ModReaver.slice(doomShot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
                 e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
                 if (e.lifeBar != null) e.lifeBar.setValue(e.lifeInPourc);

@@ -29,7 +29,7 @@
     .registers 6
 
     .prologue
-    .line 777
+    .line 805
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay$2;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;
 
     iput p3, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay$2;->val$sBefore:I
@@ -49,7 +49,7 @@
     .registers 6
 
     .prologue
-    .line 779
+    .line 807
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay$2;->this$0:Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->dlg:Landroid/app/Dialog;
@@ -70,7 +70,7 @@
 
     invoke-virtual {v0, v1, v2, v3, p1}, Lfr/testudo/spacecorsair/mod/ModRefitScreen$Bay;->finishForm(ILandroid/graphics/Bitmap;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 780
+    .line 808
     :cond_15
     return-void
 .end method

@@ -26,8 +26,12 @@ public class VParts {
         is("rows well formed", rows);
         is("part rectangles inside the canvas", inside);
         is("police copy shares the parts", ModParts.parts("pol_monolith") == ModParts.parts("monolith"));
-        is("other refit stages have none", ModParts.parts("monolith_stage2") == null && ModParts.parts("crimson_throne_stage2") == null
-            && ModParts.parts(null) == null);
+        // v50: other refit stages get recoil rows only (at their turret pads), nothing else
+        float[] m2 = ModParts.parts("monolith_stage2"), t2 = ModParts.parts("crimson_throne_stage2");
+        boolean onlyRecoil = m2 != null && t2 != null;
+        for (float[] st : new float[][] {m2, t2})
+            for (int q = 0; st != null && q < st.length; q += ModParts.ROW) onlyRecoil &= (int) st[q] == ModParts.RECOIL;
+        is("other refit stages get recoil only", onlyRecoil && ModParts.parts(null) == null);
         is("one cutout name per SPIN row", ModParts.CUT.get("cap_ironclad").length == 4 && ModParts.CUT.get("cap_helion").length == 2
             && ModParts.CUT.get("warden_titan_1").length == 2 && "cap_helion_part1".equals(ModParts.CUT.get("cap_helion")[1])
             && ModParts.CUT.get("monolith") == null);
@@ -49,6 +53,27 @@ public class VParts {
         is("gimbal still when flying straight", ModParts.gimbal(0) == 0);
         is("wrap", Math.abs(ModParts.wrap(350) + 10) < 1e-4f && Math.abs(ModParts.wrap(-350) - 10) < 1e-4f);
         is("dilate pulse fades", ModParts.pulse(0) == 1 && ModParts.pulse(ModParts.DILATE_MS) == 0);
+        // v50 stage recoil: the pad mapping lands on the hand-placed base recoil rows (form I), so stage pads use the same canvas
+        for (String art : ModParts.T.keySet()) {
+            if (art.contains("_stage") || art.startsWith("cap_")) continue;
+            float[] uv = ModParts.mountsUv(art, 0), tab = ModParts.T.get(art);
+            if (uv == null) continue;
+            int matched = 0, rec = 0;
+            for (int q = 0; q < tab.length; q += ModParts.ROW) {
+                if ((int) tab[q] != ModParts.RECOIL) continue;
+                rec++;
+                for (int m = 0; m < uv.length; m += 2)
+                    if (Math.abs(uv[m] - tab[q + 2]) < 0.03f && Math.abs(uv[m + 1] - tab[q + 3]) < 0.03f) { matched++; break; }
+            }
+            if (!"leviathan".equals(art)) is("pads match base recoil " + art, matched == Math.min(rec, uv.length / 2));   // Leviathan recoils its gun rings, not pads
+        }
+        float[] ms3 = ModParts.parts("monolith_stage3"), ms5 = ModParts.parts("monolith_stage5");
+        is("monolith s3 recoil on its 2 pads", ms3 != null && ms3.length == 2 * ModParts.ROW && (int) ms3[0] == ModParts.RECOIL
+            && Math.abs(ms3[2] - 373.5f / 1024f) < 1e-4f && Math.abs(ms3[3] - 574.5f / 1024f) < 1e-4f);
+        is("monolith s5 recoil on its 3 pads", ms5 != null && ms5.length == 3 * ModParts.ROW);
+        is("hand-placed stage tables win", ModParts.parts("crimson_throne_stage5") == ModParts.T.get("crimson_throne_stage5"));
+        is("no base table = no stage parts", ModParts.parts("mantis_stage3") == null && ModParts.stageRecoil("x_stage9") == null
+            && ModParts.stageRecoil("monolith_stage3_armoured") == null);
         System.out.println(bad == 0 ? "VPARTS VALUES-OK" : "VPARTS FAILED " + bad);
         if (bad != 0) System.exit(1);
     }

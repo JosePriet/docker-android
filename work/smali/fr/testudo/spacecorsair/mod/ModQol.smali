@@ -598,7 +598,7 @@
 
     move-result v4
 
-    invoke-static {v0, v2, v3, v4, p1}, Lfr/testudo/spacecorsair/mod/ModV34;->catchUpXp(IJII)I
+    invoke-static {v0, v2, v3, v4, p1}, Lfr/testudo/spacecorsair/mod/ModV34;->progressionXp(IJII)I
     :try_end_2e
     .catch Ljava/lang/Throwable; {:try_start_b .. :try_end_2e} :catch_1b
 

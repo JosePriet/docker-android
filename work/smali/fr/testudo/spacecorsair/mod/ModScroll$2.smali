@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 68
+    .line 69
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModScroll$2;->val$decor:Landroid/view/View;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -47,7 +47,7 @@
     .registers 5
 
     .prologue
-    .line 71
+    .line 72
     :try_start_0
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModScroll$2;->val$decor:Landroid/view/View;
 
@@ -74,12 +74,12 @@
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_17} :catch_18
 
-    .line 72
+    .line 73
     :cond_17
     :goto_17
     return-void
 
-    .line 71
+    .line 72
     :catch_18
     move-exception v0
 
