@@ -118,13 +118,22 @@ nova() { # TAG COMMAND
   getdump nova_$1 || { fail "nova $1: no dump"; return; }
   log "nova $1: $(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print({k:j[k] for k in ("hull","shield","hits","oneShots","maxDoomPct")})' $OUT/results/dump_nova_$1.json)"
 }
-recharge() { kit cmd "speed 4"; sleep 50; kit cmd "speed 1"; }   # up to 90 s of game time
+recharge() { kit cmd "speed 4"; sleep 75; kit cmd "speed 1"; }   # 75 s of game time
 nova frigate "dummy frigate 1 20 500"
 recharge
 nova flagship "dummy 0 20 500"
 recharge
 nova capital "dummy capital 1 20 500"
 kit cmd clear
+json $OUT/results/dump_nova_frigate.json 'j["oneShots"]>0' && pass "doomsday kills count on a dummy" || fail "doomsday kills not counted"
+json $OUT/results/dump_nova_capital.json 'j["maxDoomPct"]>0' && pass "capped doomsday measured" || fail "capped doomsday not measured"
+
+# ---- a fight that is won: the nova kills a frigate
+recharge
+OUT=$OUT/results/win timeout 150 bash tools/testkit/sc_battle.sh boss frigate reaver 1 60 > $OUT/results/win.txt 2>&1 & FP=$!
+sleep 6; a shell input tap 1073 866; sleep 3; shot win_fight; wait $FP; rc=$?
+log "win fight exit $rc: $(grep '^{' $OUT/results/win.txt)"
+[ $rc = 0 ] && pass "a won fight reports win" || fail "no win reported"
 
 # ---- 2 and 3: a boss fight to its result, then one at speed 4
 fight() { # TAG SPEED

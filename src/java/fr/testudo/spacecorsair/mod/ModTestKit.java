@@ -11,6 +11,7 @@ import fr.testudo.spacecorsair.business.Element;
 import fr.testudo.spacecorsair.business.ennemis.FrelonShip;
 import fr.testudo.spacecorsair.business.player.PlayerShip;
 import fr.testudo.spacecorsair.business.projectiles.Projectile;
+import fr.testudo.spacecorsair.business.world.civil.GuardianCivilShip;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
 import fr.testudo.spacecorsair.engine.Vector2;
 import java.io.BufferedReader;
@@ -268,7 +269,13 @@ public final class ModTestKit {
         android.util.Log.i(TAG, "spawned " + label + " hull " + Math.round(t.maxLife));
     }
 
+    /** A flagship's rail drones outlive it and would shoot into the next fight. */
+    private static void escorts() {
+        if (target instanceof GuardianCivilShip) ModAegisDrones.drop((GuardianCivilShip) target);
+    }
+
     static void clearTarget() {
+        escorts();
         // ships are pooled: after a sector change this object may already be somebody else
         if (target != null && !target.removed && ObjectRegistry.INSTANCE.game.currentLevel == level) target.remove();
         target = null;
@@ -291,6 +298,7 @@ public final class ModTestKit {
     static void finish(String result) {
         running = false;
         report(result);
+        escorts();
         if (result.equals("win")) target = null; else clearTarget();
     }
 
