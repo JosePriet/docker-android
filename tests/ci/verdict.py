@@ -112,7 +112,8 @@ recording: no tutorial between the prelude and the fight|the fight opens before 
 no tutorial picture before the fight, full|no tutorial picture before the fight, quiet
 no tutorial picture before the fight, slides|no white window at a start|slow rescue movie plays to its end
 slow rescue captions follow the movie|rescue slide 2 is the broken Corvette
-fight starts after a prelude with Home and back|the slides go on while the media services are frozen
+fight starts after a prelude with Home and back|the slides go on while the media services are frozen|the slides go on while the services freeze at the opening
+the slides go on while the decoders are frozen|fight starts after a prelude with services frozen while it opens|fight starts after a prelude with frozen decoders
 fight starts after a prelude with frozen media services|hand-over not slower than in v50
 the fight stands still until it is shown|Home during the hand-over|Home during the warp|Skip right after Begin
 closed movies leave no file and no thread""".replace("\n", "|").split("|")

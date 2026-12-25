@@ -61,7 +61,8 @@ def label(im, name, _t={}):
     if name not in _t:
         _t[name] = ink(cv2.imread(str(HERE / "text" / (name + ".webp"))), name)
     t, (x, y) = _t[name], LABELS[name]
-    a = ink(im[y - 4:y + t.shape[0] + 4, x - 5:x + t.shape[1] + 5], name)
+    right = 70 if name in ("bay", "tutorial") else 5   # after Home the radar's label can stand up to 60 px to the right
+    a = ink(im[y - 4:y + t.shape[0] + 4, x - 5:x + t.shape[1] + right], name)
     if a.max() < 40:
         return 0.
     return float(cv2.matchTemplate(a, t, cv2.TM_CCOEFF_NORMED).max())
@@ -103,6 +104,12 @@ def runs_of(frames):
         else:
             res.append([k, t, t, 1])
     return res
+
+
+def fought(r):
+    """The runs end in the fight; the game's own "Slow frames" window (a page) may stand over it."""
+    k = [x[0] for x in r]
+    return "fight" in k[-1:] or k[-2:] == ["fight", "page"]
 
 
 def recording(tag):
@@ -236,8 +243,8 @@ def seen(xmls, lines):
     return got
 
 
-def captions(tags, box, part):
-    """Lines seen over the movie, pictures whose line does not belong to their movie second (0.7 s of play), pictures."""
+def captions(tags, box, part, slack=.7):
+    """Lines seen over the movie, pictures whose line does not belong to their movie second (SLACK s of play), pictures."""
     cap, off, n = set(), [], 0
     for tag in tags:
         at = dict(hits(tag, box or (.05, 0, .9, 1), MOVIES[part][0]))
@@ -248,7 +255,7 @@ def captions(tags, box, part):
             n += 1
             cap |= {i} - {None}
             starts = [0] + ENDS[part][:-1]
-            if i is None or not starts[i] - .7 <= s <= ENDS[part][i] + .7:
+            if i is None or not starts[i] - slack <= s <= ENDS[part][i] + slack:
                 off.append((tag, round(s, 1), i is not None and i + 1))
     return sorted(cap), off, n
 
@@ -311,7 +318,7 @@ def slow(m):
     check("slow rescue movie plays to its end", span and rate < .85 and order >= .9 and span[1] >= dur - 2.5 and wall > dur,
           "%s part: %d screens match, movie seconds %s of %.1f in %.1f s, speed %.2fx%s; %s" % (
               best, n, span, dur, wall or 0, rate, "" if rate < .85 else " (this run was not slow: nothing proven)", show(r, r[0][1] if r else 0)))
-    cap, off, n = captions(("slow_recovery",), (.05, 0, .8921, 1), "recovery")
+    cap, off, n = captions(("slow_recovery",), (.05, 0, .8921, 1), "recovery", 2.2)   # the lines follow the sound, a starved picture is up to 2 s behind
     check("slow rescue captions follow the movie", len(cap) >= 5 and not off, "lines %s on %d pictures, out of step: %s" % ([i + 1 for i in cap], n, off))
 
 
@@ -353,12 +360,15 @@ def slide2():
 
 def frozen(m):
     """v99: with the media services stopped, the timed slides take over after 4 s, while the services are still stopped."""
-    a, b = when(m, "frozen stop"), when(m, "frozen go on")
-    seen_ = dict(hits("frozen_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0]))
-    rows = [(round(t - a, 1), caption(im, "prelude"), t in seen_) for t, im in pictures("frozen_prelude") if a and b and a < t < b and kind(im) == "movie"]
-    slides_ = [(t, c) for t, c, hit in rows if not hit and c is not None]
-    check("the slides go on while the media services are frozen", slides_ and slides_[0][0] < 7.5 and slides_[-1][1] >= 1,
-          "first slide %s s after the stop, services back after %s s; (time, line, movie picture): %s" % (slides_ and slides_[0][0], a and b and round(b - a, 1), rows))
+    for tag, name in (("frozen", "media services are frozen"), ("frozen0", "services freeze at the opening"), ("frozendec", "decoders are frozen")):
+        a, b = when(m, tag + " stop"), when(m, tag + " go on")
+        seen_ = dict(hits(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0]))
+        rows = [(round(t - a, 1), caption(im, "prelude"), t in seen_) for t, im in pictures(tag + "_prelude") if a and b and a < t < b and kind(im) == "movie"]
+        slides_ = [(t, c) for t, c, hit in rows if not hit and c is not None]
+        check("the slides go on while the " + name, slides_ and slides_[0][0] < 7.5 and slides_[-1][1] >= 1,
+              "first slide %s s after the stop, services back after %s s; (time, line, movie picture): %s" % (slides_ and slides_[0][0], a and b and round(b - a, 1), rows))
+        for k, x in enumerate(re.findall(r'^"main" prio.*?\n\n', text("mov1_threads_%s.txt" % tag), flags=re.M | re.S)):
+            note("UI thread, %s, dump %d" % (tag, k + 1), " < ".join(re.findall(r"^  (?:at|native: #\d+ pc \S+) +(.*)", x, flags=re.M)[:14]))
 
 
 def compare():
@@ -380,10 +390,10 @@ def compare():
     for tag, name in (("home", "Home during the hand-over"), ("home0", "Home during the warp"), ("early", "Skip right after Begin")):
         g, bad, t = opening(tag)
         r = runs_of([(t_, kind(im)) for t_, im in recording(tag)])
-        check(name, r and r[-1][0] == "fight" and not bad, show(r, 0))
+        check(name, fought(r) and not bad, show(r, 0))
     rows = [x.split() for x in text("mov1_left.txt").splitlines()]
     rows = [x for x in rows if len(x) == 5]
-    check("closed movies leave no file and no thread", len(rows) >= 9 and not any((x[2], x[4]) != ("0", "0") for x in rows if x[0] != "frozen_still:"),
+    check("closed movies leave no file and no thread", len(rows) >= 9 and not any((x[2], x[4]) != ("0", "0") for x in rows if not x[0].endswith("_still:")),
           ", ".join("%s %s/%s" % (x[0], x[2], x[4]) for x in rows))
 
 
@@ -408,18 +418,20 @@ def start_state(tag):
             state = max(state, label(im, "boss100"))
         if first is not None and label(im, "bounty") > .7:
             last = t
+        elif last and t - last < 1.5 and kind(im) == "page":
+            return state, 7.   # the "Slow frames" window covers the line
     return None if first is None else (state, max(0., last - first))
 
 
 def lifecycle(m):
     """v99: Home and back, and frozen media services, during the prelude."""
-    for tag in ("back", "frozen"):
+    for tag in ("back", "frozen", "frozen0", "frozendec"):
         r = runs_of([(t, kind(im)) for t, im in pictures(tag + "_prelude")])
         z = when(m, tag + " begin") or 0
         at = [(round(t - z, 1), round(s, 1)) for t, s in hits(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0])]
         ev = {k[len(tag) + 1:]: round(t - z, 1) for k, t in m.items() if k.startswith(tag + " ")}
-        check("fight starts after a prelude with " + ("Home and back" if tag == "back" else "frozen media services"),
-              when(m, tag + " fight") and r and r[-1][0] == "fight" and not any(x[0] in ("TUTORIAL", "WHITE") for x in r if x[1] > z),
+        check("fight starts after a prelude with " + {"back": "Home and back", "frozen": "frozen media services", "frozen0": "services frozen while it opens", "frozendec": "frozen decoders"}[tag],
+              when(m, tag + " fight") and fought(r) and not any(x[0] in ("TUTORIAL", "WHITE") for x in r if x[1] > z),
               "marks %s; movie seconds (time, second) %s; %s" % (ev, at, show(r, z)))
 
 

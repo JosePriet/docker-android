@@ -2,7 +2,8 @@
 # Parts: full (both movies to the end), quiet (the same without UI and service dumps), skip (Skip on both, with a screen
 # recording of the cold start, the hand-over to the fight and the restart), covers (angle images), slow (rescue movie with
 # a starved decoder), slides (no pack: timed slides), back (Home during the prelude), home (Home during the hand-over), early
-# (Skip right after Begin), frozen (the media services stop for 12 s), old1 new1 old2 new2 (hand-over after Skip in the
+# (Skip right after Begin), frozen (the media services stop for 12 s,
+# frozen0 while the movie opens, frozendec the decoders alone), old1 new1 old2 new2 (hand-over after Skip in the
 # released v50 and the candidate on the same runner). All hand-overs after Skip are recorded.
 LG=$OUT/logcat_live.txt; T=/data/local/tmp; DD=/data/data/$PKG; MV=$T/mov
 # as in run.sh, but never the tree of an earlier page when uiautomator fails
@@ -98,13 +99,15 @@ back() {      # Home during the prelude, then back into the game
   mark "back home"; a shell input keyevent KEYCODE_HOME; sleep 6; mark "back return"; start
   wait_fight back 90; sleep 20; unwatch back_prelude; shot back_fight; left back; mark "back end"
 }
-frozen() {    # the media services stop for 12 s: after 4 s the timed slides must take over at once
-  to_begin frozen || return 1
-  watch shots frozen_prelude 90; sleep 1; mark "frozen begin"; a shell input tap $BEGIN; movie_open frozen 20; sleep 3
-  a shell "kill -STOP $MEDIA"; mark "frozen stop"; sleep 12; left frozen_still; a shell "kill -CONT $MEDIA"; mark "frozen go on"
-  wait_fight frozen 90; sleep 8; unwatch frozen_prelude; shot frozen_fight; left frozen; mark "frozen end"
+frozen() {    # PART DELAY SERVICES: the media services stop for 12 s: after 4 s the timed slides must take over at once
+  to_begin $1 || return 1
+  watch shots $1_prelude 90; sleep 1; mark "$1 begin"; a shell input tap $BEGIN; movie_open $1 20; sleep $2
+  # three thread dumps (/data/anr) show what a page that hangs is waiting for
+  a shell "rm -rf /data/anr/*; kill -STOP $3"; mark "$1 stop"; for k in 1 2 3; do sleep 3; a shell "kill -3 \$(pidof $PKG)"; done; sleep 3
+  left $1_still; a shell "kill -CONT $3"; mark "$1 go on"; a shell "cat /data/anr/*" > $OUT/mov1_threads_$1.txt 2>&1
+  wait_fight $1 90; sleep 8; unwatch $1_prelude; shot $1_fight; left $1; mark "$1 end"
 }
-MEDIA='$(pidof mediaserver) $(pgrep -f swcode[c]) $(pgrep -f media.om[x])'
+DEC='$(pgrep -f swcode[c]) $(pgrep -f media.om[x])'; MEDIA='$(pidof mediaserver) '$DEC
 left() { a shell "echo $1: files \$(ls $DD/cache | grep -c mission-) threads \$(cat /proc/\$(pidof $PKG)/task/*/comm | grep -c story-movie)" >> $OUT/mov1_left.txt; }   # what a closed movie leaves behind
 home() {      # PART DELAY: Home DELAY seconds after Skip: during the warp, on the dark page or some seconds into the fight
   to_begin $1 || return 1
@@ -147,7 +150,9 @@ fresh skip; pack_in; skipped; need skip; covers; need covers
 fresh slow; pack_in; slow; need slow
 fresh slides; watched slides; need slides
 fresh back; pack_in; back; need back
-fresh frozen; pack_in; frozen; need frozen
+fresh frozen; pack_in; frozen frozen 3 "$MEDIA"; need frozen
+fresh frozen0; pack_in; frozen frozen0 0 "$MEDIA"; need frozen
+fresh frozendec; pack_in; frozen frozendec 3 "$DEC"; need frozen
 fresh home; pack_in; home home 0.5; need home
 fresh home0; pack_in; home home0 0; need home
 fresh flight; pack_in; home flight 8; need home
