@@ -222,6 +222,23 @@
    }
   },
   {
+   "id": "ship_bloodforge_below",
+   "type": "ship",
+   "fg": "covers/cap_reaver_angle3.webp",
+   "bg": "loading/bg_black.webp",
+   "faction": "reaver",
+   "seconds": 6,
+   "unlock": "always",
+   "title": {
+    "en": "Bloodforge",
+    "es": "Bloodforge"
+   },
+   "lore": {
+    "en": "A huge hull does the work of a shield. The Reavers would rather bleed than hide.",
+    "es": "Un casco enorme hace el trabajo del escudo. Los Reavers prefieren sangrar antes que esconderse."
+   }
+  },
+  {
    "id": "ship_leviathan",
    "type": "ship",
    "fg": "covers/leviathan_angle1.webp",
