@@ -323,3 +323,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **wraith** · v3 raises the shoulders and banded canopy high above the long silver needle bow.  
   Three twins point forward above two square doors and two drives. A projecting keel divides the pipe vaults.
+
+- **bastille** · v3 stacks fortress tiers around the amber canopy and cuts two open cargo wells into the stern.  
+  Three forward twins and two close amber drives. Layered ribs and pipes flank the stepped keel.
