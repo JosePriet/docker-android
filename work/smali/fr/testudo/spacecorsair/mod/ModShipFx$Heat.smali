@@ -33,10 +33,10 @@
     .prologue
     const/4 v1, 0x4
 
-    .line 372
+    .line 393
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 373
+    .line 394
     new-array v0, v1, [F
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->x:[F
@@ -49,7 +49,7 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->value:[F
 
-    .line 374
+    .line 395
     new-array v0, v1, [J
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->at:[J
@@ -65,23 +65,23 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 382
+    .line 403
     const/4 v4, -0x1
 
-    .line 383
+    .line 404
     const/high16 v2, 0x44610000    # 900.0f
 
     move v0, v1
 
     move v3, v1
 
-    .line 384
+    .line 405
     :goto_6
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->used:I
 
     if-ge v0, v1, :cond_2d
 
-    .line 385
+    .line 406
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->x:[F
 
     aget v1, v1, v0
@@ -100,14 +100,14 @@
 
     add-float/2addr v1, v5
 
-    .line 386
+    .line 407
     cmpg-float v5, v1, v2
 
     if-gez v5, :cond_60
 
     move v4, v0
 
-    .line 387
+    .line 408
     :goto_1c
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->at:[J
 
@@ -123,7 +123,7 @@
 
     move v3, v0
 
-    .line 384
+    .line 405
     :cond_29
     add-int/lit8 v0, v0, 0x1
 
@@ -131,13 +131,13 @@
 
     goto :goto_6
 
-    .line 389
+    .line 410
     :cond_2d
     if-ltz v4, :cond_52
 
     move v3, v4
 
-    .line 390
+    .line 411
     :cond_30
     :goto_30
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->value:[F
@@ -163,25 +163,25 @@
     :goto_43
     aput v0, v1, v3
 
-    .line 391
+    .line 412
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->x:[F
 
     aput p1, v0, v3
 
-    .line 392
+    .line 413
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->y:[F
 
     aput p2, v0, v3
 
-    .line 393
+    .line 414
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->at:[J
 
     aput-wide p3, v0, v3
 
-    .line 394
+    .line 415
     return-void
 
-    .line 389
+    .line 410
     :cond_52
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->used:I
 
@@ -197,7 +197,7 @@
 
     goto :goto_30
 
-    .line 390
+    .line 411
     :cond_5e
     const/4 v0, 0x0
 
@@ -213,7 +213,7 @@
     .registers 10
 
     .prologue
-    .line 378
+    .line 399
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShipFx$Heat;->value:[F
 
     aget v0, v0, p1
