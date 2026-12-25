@@ -326,3 +326,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **bastille** · v3 stacks fortress tiers around the amber canopy and cuts two open cargo wells into the stern.  
   Three forward twins and two close amber drives. Layered ribs and pipes flank the stepped keel.
+
+- **crimson_throne** · v3 lifts the chevron core and staggers the black blades over blood-red claws.  
+  Six twin guns aim toward the claws, with four red drives aft. The belly carries a plain black keel and deep pipe channels.
