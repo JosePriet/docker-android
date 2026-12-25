@@ -38,6 +38,12 @@ public class VDoom {
         is("straight band (Leviathan) same width everywhere",
             ModTitan.inLance(299, -10, 0, -1, 0, 2800, 300, 300, 0) && ModTitan.inLance(299, -2700, 0, -1, 0, 2800, 300, 300, 0)
             && !ModTitan.inLance(320, -2700, 0, -1, 10, 2800, 300, 300, 0));
+        // v50 (Astra v49 #6): the band keeps the pre-v90 end caps: centre past the reach misses even if its radius overlaps,
+        // square corners count (edge padded by radius at the far end and just behind the muzzle)
+        is("straight band: centre past reach misses", !ModTitan.inLance(0, -2810, 0, -1, 40, 2800, 300, 300, 0));
+        is("straight band: far corner hits", ModTitan.inLance(330, -2800, 0, -1, 40, 2800, 300, 300, 0));
+        is("straight band: corner behind muzzle hits", ModTitan.inLance(330, 30, 0, -1, 40, 2800, 300, 300, 0));
+        is("straight band: behind radius misses", !ModTitan.inLance(0, 50, 0, -1, 40, 2800, 300, 300, 0));
         // Astra review boundary cases (X-0 span 949.2, asteroid radius 26.5): exact circle vs cone polygon
         float xs = 949.2f, xh0 = ModTitan.coneHalf(xs, 0, grow), xh1 = ModTitan.coneHalf(xs, grow, grow);
         is("circle overlapping the sloped edge hits", ModTitan.inLance(254, -260, 0, -1, 26.5f, reach, xh0, xh1, grow));

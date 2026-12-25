@@ -695,6 +695,9 @@ public final class ModTitan {
      *  half-width h0 at the muzzle widening linearly to h1 at distance grow, then h1 out to reach (h0 = h1: a straight band). */
     static boolean inLance(float dx, float dy, float fx, float fy, float r, float reach, float h0, float h1, float grow) {
         float u = dx * fx + dy * fy, v = Math.abs(dx * fy - dy * fx);
+        // v50 (Astra v49 #6): a straight band (Leviathan, Throne, guest lances) keeps its pre-v90 reach exactly: centre no
+        // further than reach, edges padded by the target radius. Only the X-0 cone uses the exact polygon test below.
+        if (grow <= 0 && h0 == h1) return u >= -r && u <= reach && v <= h1 + r;
         if (u < -r || u > reach + r || v > Math.max(h0, h1) + r) return false;
         float g = Math.max(0, Math.min(reach, grow));
         // Astra review: exact circle vs the (convex, mirrored) lance polygon, not the half-width at the centre's distance
