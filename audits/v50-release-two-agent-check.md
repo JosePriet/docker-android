@@ -14,3 +14,14 @@ Agents: Claude verifiers (Sonnet, read-only, one after the other) alongside Chat
 
 Also checked by script: each patch applied to the released v47, v48 and v49 APK gives this APK byte for byte
 (`applyall.py`, independent of the patch maker); manifest signature valid.
+
+## Emulator (REL10, this exact APK): PASS
+Run https://github.com/JosePriet/docker-android/actions/runs/51733218768 (branch commit c15f6a00), Android 11, "EMULATOR REL10".
+Released v49 with its live packs, in-game update to v50 through the patch, ART PACKS page, 19.11 MB download, automatic
+restart, loading slide, title, cover picker (3D covers), notice board, flight, then a v51 test offer and Later. The 10 packs
+of seq 6 for build 57 were active (wrecks-56-1 dropped), credits 985,200 before the update, after the packs and at the end,
+no fatal exception. Screenshots were checked by eye.
+Earlier runs failed on the test script, not the game: 51723046863 (older candidate; the `corsair_nodialog` test flag skips the
+launch flow), 51727458752 (tapped the size line instead of Download), 51730760652 (read the pack list from a log that the
+same flag turns off).
+Not covered: a real phone, mobile-data confirmation, a full disk, Spanish on the launch pages.

@@ -21,4 +21,5 @@ release (87bbbee5..f4b4a16b and the packs); each later round covered the diff si
 | 6 | 6b6a83d6 | FAIL | Blocker: the same after a kill between two calls | Fixed (no activation while a wallet image waits) |
 | 7 | 713677ae | PASS | "The Round 6 blocker is resolved. No new regression relative to v49 identified in this diff." | - |
 
-All rounds were static reviews. The release also depends on the REL10 emulator run (see the two-agent check).
+All rounds were static reviews. The REL10 emulator run on this APK passed
+(run 51733218768, see the two-agent check).
