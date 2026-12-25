@@ -19,6 +19,11 @@ branch, then `workflow_dispatch` on that branch (own concurrency group, no push 
   crops of captions and sector names (v50 run, 1140x540), so every picture is sorted into movie, dark, tutorial or fight.
   On the v50 evidence (run 51749728265) the new checks fail as they should. `NOTE` lines are reported, not judged.
 
+Runs of the v51 candidate 9ea0678d (2026-12-25): 51756819628 and 51761227889 both fail on the hand-over to the fight. The game's
+GL thread draws only while its window has the focus, so no fight frame is counted under the launch page: it closes on its 6 s
+limit and the old tutorial frame shows. Start window, slow movie and slide 2 pass (the slow movie in the first run only: the
+second runner played at full speed). 51756030346 stopped before the emulator started (Python 3.14 on the runner).
+
 For another build change the build number, name and the two digests in `prepare.sh`, the pack id in `mov1.sh` and `verdict.py`.
 
 Emulator limits met here: the goldfish H.264 decoder drops half the frames (run with `-feature -HardwareDecoder`), software
