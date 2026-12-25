@@ -355,11 +355,11 @@
    "unlock": "always",
    "title": {
     "en": "Refits",
-    "es": "Refits"
+    "es": "Mejoras"
    },
    "lore": {
-    "en": "Ten refits take a hull to Stage V. Its shape changes along the way, and Stages IV and V each add a turret.",
-    "es": "Diez mejoras llevan una nave a la Etapa V. Su forma cambia por el camino, y las etapas IV y V añaden una torreta cada una."
+    "en": "Ten refits take a hull to Stage V. Its shape changes along the way, and the last stages add turrets.",
+    "es": "Diez mejoras llevan una nave a la Etapa V. Su forma cambia por el camino, y las últimas etapas añaden torretas."
    }
   },
   {

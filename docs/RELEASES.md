@@ -6,13 +6,14 @@ One place for "what is live, what is merged but not released". Update it in the 
 
 | Version | Build | Date | Source | APK SHA-256 | Size |
 |---|---|---|---|---|---|
+| v50 | 57 | 2026-12-25 | `sc-mod-workspace` f4b4a16b + #100 (713677ae) | `f36d9a05acc18c40e2fc146f46b70dcf88588c978d1bc2a3a8e000b8f7f7fec2` | 74,476,064 bytes |
 | v49 | 56 | 2026-12-16 | `sc-mod-workspace` 87bbbee5 (#89, #90, #91) | `c37e34a16ad051fff67ad39eece873c9ba136255001dbdc5eda3c31e4e9cb25d` | 74,431,008 bytes |
 | v48 | 55 | 2026-12-16 | `claude/project-thread-slbveu` c369913d (sc-mod-workspace 0e97a1e3 + v48 art and audit fixes) | `52d5b64d1d330f2035e1b7a4d97da7bd7fb5f3e2bce91753e2ac206cbd432fa7` | 74,418,720 bytes |
 | v47 | 54 | 2026-12-12 | `sc-mod-workspace` c88513ed | `cc7bb2bac4c1944bc5c9aae2df76c518246774a5d034fe451bc99af5be12d556` | 73,290,365 bytes |
 
-Download: `https://github.com/JosePriet/docker-android/releases/download/v49/space-corsair-mod.apk`
+Download: `https://github.com/JosePriet/docker-android/releases/download/v50/space-corsair-mod.apk`
 
-Update channel `channel-stable`, sequence 5. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only), art-2, stages-2, stages-3, art-3, wrecks-55-1 (build 55 only), stages-4, wrecks-56-1 (build 56, Throne v2 overlay), stages-5 (build 0, X-0 forms). Patches v46/v47/v48 to v49. Release record: `audits/v49-release-changes.md`. The next build must re-ship the Throne overlay as wrecks-<build>-1.
+Update channel `channel-stable`, sequence 6. Pack chain: art-1, wrecks-2 (build 0), wrecks-54-1 (build 54 only), art-2, stages-2, stages-3, art-3, wrecks-55-1 (build 55 only), stages-4, wrecks-56-1 (build 56 only), stages-5 (build 0), wrecks-57-1 (build 57, Throne v2 overlay), covers-57-1 (build 57, launch covers and loading slides). Patches v47/v48/v49 to v50. Release record: `audits/v50-release-changes.md`. The next build must re-ship the Throne overlay and the covers pack (`work/packcovers`) as wrecks-<build>-1 and covers-<build>-1.
 
 Keep the seven-file `wrecks-54-1` entry for build 54. Use the revisioned
 common pack for newer readers, a build-specific Throne overlay and a refreshed
@@ -29,7 +30,17 @@ Owner-only, never published. After the public APK exists, from the same source c
 the release's directive audit, then attach it to the release thread for the owner's phone.
 Do not stage it in git, a GitHub Release or the update channel, and do not copy it to the PC.
 
-Latest DEV twin: v49 build 56, `d6d9b5d7f830dfadf86d15517e53b0f024329f097506ac832b81adbb000921ba` (source 87bbbee5).
+Latest DEV twin: v50 build 57, `68d49e7bcd08ee5566f36b4ff8f895ae7750e95bb98ac39472dd7d4348aa36e3` (source 713677ae).
+
+## In v50 (released 2026-12-25, phone test pending)
+
+| PR | What | Audit |
+|---|---|---|
+| #93 | X-0 free form swaps in flight, catch-up XP | `audits/v94-x0-anywhere-changes.md` |
+| #94 | Launch flow, prologue briefing, daily and weekly market offers | `audits/v96-launch-flow-changes.md` |
+| #95 | Faster early leveling | PR #95 |
+| #98 | v49 audit items, loading slides, turret recoil, boost tint | `audits/v97-open-items-slides-fx-changes.md` |
+| #100 | Covers and slides pack, update offer, save-safety fixes, REL10 | `audits/v50-release-changes.md` |
 
 ## In v49 (released 2026-12-16)
 

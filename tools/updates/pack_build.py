@@ -2,8 +2,12 @@
 #   python3 -I tools/updates/pack_build.py SRC_DIR OUT.zip --id content-53-1 --build 53 [--api 1] [--remove modart/name ...]
 # WebP/PNG/OGG are stored (already compressed), JSON/TXT deflated. Paths outside the allowed folders are refused.
 # music/ and data/ (tune.txt, text.json) need build 53 or later (phase 2); data files are checked here.
-import argparse, json, os, sys, zipfile
-ALLOWED = ('modart/', 'modsfx/', 'lang/', 'music/', 'data/'); EXTS = ('.webp', '.png', '.ogg', '.json', '.txt')
+import argparse, json, os, re, sys, zipfile
+ALLOWED = ('modart/', 'modsfx/', 'lang/', 'music/', 'data/', 'covers/', 'loading/'); EXTS = ('.webp', '.png', '.ogg', '.json', '.txt')
+# v50 launch art (ModContent.safeName): covers/index.json + covers/<name>.webp, loading/sequence.json + loading/<name>.webp
+LAUNCH = {'covers/': ('covers/index.json', r'covers/[a-z0-9_]{1,64}\.webp'), 'loading/': ('loading/sequence.json', r'loading/[a-z0-9_]{1,64}\.webp')}
+VIDEO = {'video/prologue_prelude.mp4', 'video/genesis_recovery.mp4'}; VIDEO_MAX = 9000000   # ModBriefing.PRE / LOSS
+SINGLE = VIDEO | {'ui/splash_emblem.webp'}   # exact names ModContent.safeName accepts outside the folders above
 DATA = {'data/tune.txt', 'data/text.json'}
 TABLES = ('ModFactionData.', 'ModV30Data.', 'ModRepData.')
 LOCKED = {'KEYS', 'SITE_SECTOR', 'SITE_HULLS', 'SECRET_SHIP', 'SECRET_WEAPON'}
@@ -38,8 +42,15 @@ files = []
 for root, _, fs in os.walk(a.src):
     for f in fs:
         p = os.path.join(root, f); rel = os.path.relpath(p, a.src).replace(os.sep, '/')
+        if rel in SINGLE:
+            if rel in VIDEO and os.path.getsize(p) > VIDEO_MAX: sys.exit('video over %d bytes: %s' % (VIDEO_MAX, rel))
+            files.append((rel, p)); continue
         if not rel.startswith(ALLOWED) or not rel.lower().endswith(EXTS) or '..' in rel: sys.exit('not allowed in a pack: ' + rel)
         if rel.startswith('data/'): check_data(rel, p)
+        for folder, (index, art) in LAUNCH.items():
+            if rel.startswith(folder):
+                if rel != index and not re.fullmatch(art, rel): sys.exit('bad launch-art name (%s or %s): %s' % (index, art, rel))
+                if rel == index: json.load(open(p, encoding='utf-8'))
         if rel.startswith('music/') and not rel.endswith('.ogg'): sys.exit('music must be .ogg named like res/raw: ' + rel)
         files.append((rel, p))
 if any(rel.startswith('modart/') for rel, _ in files):   # review p2-assets: no art pack while a hull's layers disagree
@@ -83,5 +94,5 @@ info = 'id=%s\nbuild=%d\napi=%d\n' % (a.id, a.build, a.api) + ''.join('remove=%s
 with zipfile.ZipFile(a.out, 'w') as z:
     z.writestr(zipfile.ZipInfo('pack.txt'), info, zipfile.ZIP_DEFLATED)
     for rel, p in sorted(files):
-        z.write(p, rel, zipfile.ZIP_STORED if rel.lower().endswith(('.webp', '.png', '.ogg')) else zipfile.ZIP_DEFLATED)
+        z.write(p, rel, zipfile.ZIP_STORED if rel.lower().endswith(('.webp', '.png', '.ogg', '.mp4')) else zipfile.ZIP_DEFLATED)
 print('%s: %d files, %d bytes' % (a.out, len(files), os.path.getsize(a.out)))

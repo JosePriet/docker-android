@@ -87,6 +87,22 @@ final class ModActivation {
         return matches(key, ModContent.chainKey(c), ModContent.safeMode(c), ModContent.notice != null);
     }
 
+    static final long SAVE_ROOM = 4L << 20;
+    private static final long OLD = 1000000000000L;   // 2001: no save of this game carries it
+    /** Dates the current file back, so a save that never opened it cannot pass for a new one. */
+    static boolean age(java.io.File f) { return !f.exists() || f.setLastModified(OLD) && f.lastModified() == OLD; }
+    /** Written since age() and complete. */
+    static boolean written(java.io.File f) { return f.lastModified() != OLD && whole(f); }
+
+    /** A stock save file that parses to its end (a cut-off write does not). */
+    static boolean whole(java.io.File f) {
+        try {
+            java.io.Reader in = new java.io.InputStreamReader(new java.io.FileInputStream(f), "UTF-8");
+            try { return new com.google.gson.JsonParser().parse(in).isJsonObject(); } finally { in.close(); }
+        } catch (Exception broken) { return false; }
+        catch (StackOverflowError broken) { return false; }
+    }
+
     static void activate(ModLaunch panel) {
         if (owner == null || owner.get() != panel || !panel.activating
                 || !panel.live(panel.activationPage) || panel.gone() || panel.a.isChangingConfigurations()) return;
@@ -103,7 +119,24 @@ final class ModActivation {
         ModGameQueue.submit(new java.util.concurrent.Callable<String>() {
             public String call() {
                 if (ModPrologue.active || ModTestMode.profileUncertain) return null;
+                // Stock storage truncates each file first and swallows write errors: never start without room, and never
+                // restart unless the files that hold credits, cargo and pilot read back whole.
+                if (app.getFilesDir().getUsableSpace() < SAVE_ROOM) return null;
+                if (ModJournal.open()) return null;   // the next start installs it, and the packs with it
+                java.io.File cargo = new java.io.File(app.getFilesDir(), "inventory");
+                java.io.File pilot = new java.io.File(app.getFilesDir(), "playerinfo");
+                // An unchanged inventory that reads back whole is left alone, as the stock save does.
+                boolean changed = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.isDirty() || !whole(cargo);
+                if (changed) ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);
+                long cargoTime = cargo.lastModified();
+                if (!age(pilot)) return null;
+                if (changed && !age(cargo)) { cargo.setLastModified(cargoTime); return null; }   // never left dated back
                 ObjectRegistry.INSTANCE.storageManager.save();
+                if (changed && !written(cargo) || !written(pilot)) {
+                    if (cargo.lastModified() == OLD) cargo.setLastModified(cargoTime);   // ModJournal compares this date
+                    if (changed) ObjectRegistry.INSTANCE.game.playerCurrentShipInventory.setDirty(true);   // the next save writes it again
+                    return null;
+                }
                 for (String file : ModTestMode.PREFS)
                     if (!app.getSharedPreferences(file,0).edit()
                         .putLong("v96_flush",System.currentTimeMillis()).commit()) return null;
