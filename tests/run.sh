@@ -493,7 +493,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     files() { a shell "ls -laR /data/data/$PKG/app_content 2>/dev/null | grep -vE '^total|^$' | head -40" > $OUT/files_$1.txt 2>&1; log "EVIDENCE files $1: $(tr -s ' ' < $OUT/files_$1.txt | cut -d' ' -f5,9 | tr '\n' ' ' | cut -c1-700)"; }
     boot() { a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; for k in $(seq 1 10); do sleep 8; dump $1_$k; grep -q 'Update available' $OUT/last.xml && break; done; need $1; shot $1
       log "EVIDENCE $1 prompt: $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Update available|version|Download update|Later|art|Size|•' | tr '\n' ' ')"; }
-    waitdl() { for k in $(seq 1 40); do sleep 10; dump $1_$k; grep -qiE 'Restart the game now|refused|failed|damaged|not enough' $OUT/last.xml && break; done; shot $1
+    waitdl() { for k in $(seq 1 40); do sleep 10; dump $1_$k; grep -qiE 'Restart the game|refused|failed|damaged|not enough' $OUT/last.xml && break; done; shot $1
       log "EVIDENCE $1 ($((k*10)) s): $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Restart|Content|refused|fail|space|damaged' | tr '\n' ' ')"; }
     restart() { tap_text "^(Restart the game now|RESTART THE GAME NOW)" $1 || { log "restart: force-stop + relaunch"; a shell am force-stop $PKG; sleep 3; }; sleep 30; [ -z "$(timeout 5 adb shell pidof $PKG)" ] && { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 25; }; need $1; }
     texts() { grep -o 'text="[^"]*"' $OUT/last.xml 2>/dev/null | grep -v 'text=""' | tr '\n' ' ' | cut -c1-600; }
@@ -514,6 +514,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     a shell dumpsys package $PKG | grep -E "lastUpdateTime" > $OUT/upd_after.txt
     log "EVIDENCE reinstall: before $(tr -d ' ' < $OUT/upd_before.txt) after $(tr -d ' ' < $OUT/upd_after.txt); now $(a shell dumpsys package $PKG | grep -E 'versionName|versionCode' | tr -s ' ' | tr '\n' ' ')"
     files after_game_update
+    a shell "rm -f $T/corsair_nodialog"   # this flag also skips the v96 launch flow (ModEntry.attach)
     a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
     page r50_packs 'text="ART PACKS"'; need r50_packs; shot r50_packs
     log "EVIDENCE v50 pack page: $(texts)"
