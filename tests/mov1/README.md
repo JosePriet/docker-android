@@ -11,5 +11,6 @@ the workflow of the commit named in the audit or thread (`git log --grep MOV1 --
 - `device_watch.sh`: runs on the device, samples the UI tree or the media services with timestamps.
 - `check.py`: turns the evidence into `out/mov1_checks.txt`; `tests/ci/verdict.py MOV1` requires every check.
 
-Emulator limits met here: the goldfish H.264 decoder drops half the frames (run with `-feature -HardwareDecoder`), and the
+Emulator limits met here: the goldfish H.264 decoder drops half the frames (run with `-feature -HardwareDecoder`), software
+GL plays a movie at about 0.4x while other tools sample the device (hence the small screen and the quiet part), and the
 game's own "Slow frames" window pauses the fight (the scenario answers it).

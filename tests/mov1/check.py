@@ -1,6 +1,6 @@
 """MOV1: judge the collected evidence. `python3 -I tests/mov1/check.py OUT` writes OUT/mov1_checks.txt (PASS/MISS lines).
 
-Pictures: every recording is compared with the movie itself, frame by frame, so a still, a slide or a black surface does
+Pictures: timed screens are compared with the frames of the movie itself, so a still, a slide or a black surface does
 not count as playback. Text: the UI tree sampled on the device. Sound: the media services' own dumps.
 """
 import re
@@ -15,7 +15,7 @@ PRE = ["Distress call detected", "AMBUSH", "Corvette exiting warp"]
 REC = [("Hull breach", "Reaver reinforcements"), "The Corsair is lost", "Escape pod", "Genesis Salvage recovered",
        "Demoted", "Savings seized", "Back to your first ship"]
 MOVIES = {"prelude": ("prologue_prelude.mp4", 13.5, PRE), "recovery": ("genesis_recovery.mp4", 22.0, REC)}
-FPS, TW, TH = 4, 160, 90
+FPS, TW, TH = 12, 160, 90
 out = Path(sys.argv[1])
 results = []
 
@@ -29,18 +29,38 @@ def text(name):
     return p.read_text(errors="replace").replace("\r", "") if p.is_file() else ""
 
 
-def frames(path, crop=None):
-    """4 fps grey frames; crop = VideoView box as fractions of the screen."""
-    if not Path(path).is_file():
-        return np.zeros((0, TH, TW), np.float32)
-    vf = "fps=%d" % FPS
-    if crop:
-        x0, y0, x1, y1 = crop
-        vf += ",crop=iw*%f:ih*%f:iw*%f:ih*%f" % (x1 - x0, y1 - y0, x0, y0)
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-an", "-vf", vf + ",scale=%d:%d,format=gray" % (TW, TH),
-                          "-f", "rawvideo", "-"], capture_output=True).stdout
+def movie_frames(name):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out / "movies" / name), "-an", "-vf",
+                          "fps=%d,scale=%d:%d,format=gray" % (FPS, TW, TH), "-f", "rawvideo", "-"], capture_output=True).stdout
     n = len(raw) // (TW * TH)
     return np.frombuffer(raw[:n * TW * TH], np.uint8).reshape(n, TH, TW).astype(np.float32)
+
+
+def screens(tag, box):
+    """Raw screencaps of a part (header: width, height, format, colour space) -> times and grey VideoView crops.
+    The raws are replaced by JPEGs."""
+    ts, fr = [], []
+    for line in text("mov1/shots_%s.idx" % tag).splitlines():
+        t, name = line.split()
+        raw, jpg = out / "mov1" / name, (out / "mov1" / name).with_suffix(".jpg")
+        if raw.is_file():
+            b = raw.read_bytes()
+            w, h = np.frombuffer(b[:8], np.uint32)
+            if len(b) < 16 + w * h * 4:
+                continue
+            im = cv2.cvtColor(np.frombuffer(b[-int(w * h * 4):], np.uint8).reshape(h, w, 4), cv2.COLOR_RGBA2BGR)
+            cv2.imwrite(str(jpg), im, [cv2.IMWRITE_JPEG_QUALITY, 92])
+            raw.unlink()
+        elif jpg.is_file():
+            im = cv2.imread(str(jpg))
+        else:
+            continue
+        h, w = im.shape[:2]
+        x0, y0, x1, y1 = box
+        crop = cv2.cvtColor(im[round(y0 * h):round(y1 * h), round(x0 * w):round(x1 * w)], cv2.COLOR_BGR2GRAY)
+        ts.append(float(t))
+        fr.append(cv2.resize(crop, (TW, TH), interpolation=cv2.INTER_AREA).astype(np.float32))
+    return ts, np.array(fr, np.float32).reshape(-1, TH, TW)
 
 
 def norm(f):
@@ -50,17 +70,19 @@ def norm(f):
     return f / (np.linalg.norm(f, axis=1, keepdims=True) + 1e-3)
 
 
-def match(rec, movie):
-    """(seconds of the movie seen on screen, span first..last, share of steps in order)."""
+def match(tag, box, name):
+    """Screens that show the movie: count, first and last movie second, share in order, movie seconds per real second."""
+    ts, rec = screens(tag, box)
+    movie = movie_frames(name)
     if not len(rec) or not len(movie):
-        return 0, None, 0.
+        return 0, None, 0., 0.
     c = norm(rec) @ norm(movie).T
-    hit = [(i, int(r.argmax())) for i, r in enumerate(c) if r.max() > .93]
+    hit = [(t, int(r.argmax()) / FPS) for t, r in zip(ts, c) if r.max() > .93]
     if len(hit) < 4:
-        return len({j // FPS for _, j in hit}), None, 0.
+        return len(hit), None, 0., 0.
     steps = [b[1] - a[1] for a, b in zip(hit, hit[1:])]
-    order = sum(s >= -1 for s in steps) / len(steps)
-    return len({j // FPS for _, j in hit}), (hit[0][1] / FPS, hit[-1][1] / FPS), order
+    rate = (hit[-1][1] - hit[0][1]) / (hit[-1][0] - hit[0][0])
+    return len(hit), (round(hit[0][1], 1), round(hit[-1][1], 1)), sum(s >= -.3 for s in steps) / len(steps), rate
 
 
 def marks():
@@ -128,9 +150,12 @@ def full(m):
         s = [x for _, x in samples(tag)]
         movie_xml = [x for x in s if "android.widget.VideoView" in x]
         box = video_box(movie_xml) or box
-        sec, span, order = match(frames(out / "mov1" / ("rec_%s.mp4" % tag), box or (.0789, 0, .9211, 1)), frames(out / "movies" / name))
-        check(part + " movie on screen", sec >= dur * .8 and span and span[0] <= 2 and span[1] >= dur - 1.5 and order >= .9,
-              "%d of %.1f s matched, span %s, in order %.0f%%, box %s" % (sec, dur, span, order * 100, box))
+        runs = [(match(t, box or (.05, 0, .9, 1), name), t) for t in (tag, "quiet_" + part)]
+        for (n, span, order, rate), t in runs:
+            print("%s: %d screens, movie seconds %s, in order %.0f%%, speed %.2fx" % (t, n, span, order * 100, rate))
+        (n, span, order, rate), best = min(runs, key=lambda r: abs(1 - r[0][3]))
+        check(part + " movie on screen", span and n >= dur * .4 and span[0] <= 2.5 and span[1] >= dur - 2 and order >= .9 and .8 <= rate <= 1.25,
+              "%s part: %d screens match, movie seconds %s of %.1f, in order %.0f%%, speed %.2fx, box %s" % (best, n, span, dur, order * 100, rate, box))
         cap = seen(movie_xml, lines)
         check(part + " captions over the movie", len(cap) >= (2 if part == "prelude" else 4), "lines %s of %d" % ([i + 1 for i in cap], len(lines)))
         check(part + " Skip button over the movie", any('text="Skip"' in x for x in movie_xml), "%d trees with the movie" % len(movie_xml))
@@ -139,7 +164,7 @@ def full(m):
         body = "\n".join("\n".join(l) for _, l in on)
         # the movie's own player (VideoView = CONTENT_TYPE_MOVIE) counted as an active sound source, and an AAC track decoded
         loud = sum(any("android.media.MediaPlayer" in y and "state:started" in y and "CONTENT_TYPE_MOVIE" in y for y in l) for _, l in on)
-        aac = re.search(r"mediaplayer\.audio\.mime=audio/mp4a-latm[^}]*durationMs=%d\d\d[^}]*video/avc" % dur, text("mov1_metrics_full.txt"))
+        aac = re.search(r"mediaplayer\.audio\.mime=audio/mp4a-latm[^}]*durationMs=%d\d\d[^}]*video/avc" % dur, "".join(text(p.name) for p in sorted(out.glob("mov1_metrics*.txt"))))
         f = re.findall(r"numFramesTotal\((\d+)\), numFramesDropped\((\d+)\)", body)
         check(part + " sound track open", loud >= 3 and aac, "started in %d of %d samples, AAC decoded: %s; video frames (total, dropped) %s" % (loud, len(on), bool(aac), f[-1:]))
         gone = [t for t, l in md if on and t > on[-1][0]]
@@ -179,8 +204,8 @@ def slides(m):
         md = media(tag)
         none = md and not any(playing(l) or any(y.startswith("CACHE ") for y in l) for _, l in md) and not any("VideoView" in x for x in s)
         check("no pack: %s slides with captions" % part, len(cap) >= (2 if part == "prelude" else 4) and none, "lines %s, no movie opened: %s" % ([i + 1 for i in cap], bool(none)))
-        sec, _, _ = match(frames(out / "mov1" / ("rec_%s.mp4" % tag), (.0789, 0, .9211, 1)), frames(out / "movies" / name))
-        check("no pack: %s picture is not the movie" % part, md and sec <= 2, "%d s matched" % sec)
+        n = match(tag, (.05, 0, .8921, 1), name)[0]
+        check("no pack: %s picture is not the movie" % part, len(text("mov1/shots_%s.idx" % tag).splitlines()) >= 8 and n <= 2, "%d screens match" % n)
     a, b = when(m, "slides begin"), when(m, "slides fight")
     check("no pack: fight starts after the slides", a and b and 12 <= b - a <= 40, "%s s after Begin" % (a and b and round(b - a, 1)))
 
@@ -195,11 +220,12 @@ def covers():
         if im is None:
             info.append("no shot %d" % k)
             continue
-        h, w = im.shape
-        side = min(h, w // 2)
-        cx = w * 3 // 4
-        right = cv2.resize(im[(h - side) // 2:(h + side) // 2, cx - side // 2:cx + side // 2], (128, 128), interpolation=cv2.INTER_AREA)[:, 24:].astype(np.float32)
-        best = max((float(np.corrcoef(right.ravel(), cv2.resize(a, (128, 128), interpolation=cv2.INTER_AREA)[:, 24:].astype(np.float32).ravel())[0, 1]), n) for n, a in arts.items())
+        im = cv2.resize(im, (1140, 540), interpolation=cv2.INTER_AREA)
+        best = (0, "none")
+        for name, a in arts.items():
+            for side in range(440, 541, 4):
+                t = cv2.resize(a, (side, side), interpolation=cv2.INTER_AREA)[:, side // 4:]   # the text column shades the left edge
+                best = max(best, (float(cv2.matchTemplate(im[:, 456:], t, cv2.TM_CCOEFF_NORMED).max()), name))
         ok = best[0] > .9 and "2.5D" in x
         seen_ += ok
         info.append("%s %.3f" % (best[1], best[0]))

@@ -106,7 +106,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$STAGE" = MOV1 ]; then   # its own launches, without any corsair_* test flag
-  a logcat -c; adb logcat -v time x86/PAT:S '*:V' > $OUT/logcat_live.txt 2>&1 & LC=$!
+  a logcat -c; adb logcat -v time x86/PAT:S '*:I' > $OUT/logcat_live.txt 2>&1 & LC=$!
   FR=""; . tests/mov1/mov1.sh; finish; exit 0
 fi
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then

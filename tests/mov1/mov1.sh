@@ -1,6 +1,8 @@
 # Sourced by tests/run.sh (STAGE=MOV1) after the install of the released v50 APK. Collects evidence only; check.py judges.
-# Four parts: full (both movies to the end), skip (Skip on both), slides (no pack: timed slides), covers (angle images).
-LG=$OUT/logcat_live.txt; T=/data/local/tmp; DD=/data/data/$PKG; MV=$T/mov; REC=""
+# Five parts: full (both movies to the end), quiet (the same without UI and service dumps), skip (Skip on both), slides (no pack: timed slides), covers (angle images).
+LG=$OUT/logcat_live.txt; T=/data/local/tmp; DD=/data/data/$PKG; MV=$T/mov
+# as in run.sh, but never the tree of an earlier page when uiautomator fails
+dump() { rm -f $OUT/last.xml; timeout 12 adb shell "rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml" >/dev/null 2>&1 && timeout 10 adb pull /sdcard/ui.xml "$OUT/ui_$1.xml" >/dev/null 2>&1 && cp "$OUT/ui_$1.xml" $OUT/last.xml; }
 mark() { t=$(a shell "log -t MOV1 '$1'; date +%s.%N" | tr -d '\r'); echo "$t $1" >> $OUT/mov1_marks.txt; log "mark $1"; }
 pid() { timeout 5 adb shell pidof $PKG | tr -d '\r'; }
 texts() { grep -o 'text="[^"]*"' $OUT/last.xml 2>/dev/null | grep -v 'text=""' | tr '\n' ' ' | cut -c1-600; }
@@ -8,8 +10,6 @@ page() { for k in $(seq 1 ${3:-20}); do dump $1; grep -qE "$2" $OUT/last.xml 2>/
 start() { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; }
 watch() { a shell "rm -f $MV/stop_$2"; timeout 300 adb shell "sh $MV/watch.sh $1 $2 $3 $PKG" >/dev/null 2>&1 & }
 unwatch() { a shell "touch $MV/stop_$1"; }
-record() { timeout 200 adb shell screenrecord --size 1140x540 --bit-rate 3000000 --time-limit $2 $MV/rec_$1.mp4 >/dev/null 2>&1 & REC=$!; }
-stoprec() { a shell pkill -INT screenrecord; wait $REC 2>/dev/null; REC=""; }
 prologue_done() { a shell cat $DD/shared_prefs/modqol.xml 2>/dev/null | grep -q 'v46_prologue_done" value="true"'; }
 state() { { echo "== $1"; a shell "ls -l $DD/cache; cat $DD/shared_prefs/corsair_launch.xml; cat $DD/app_content/active.txt; dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity'"; echo "pid $(pid)"; } >> $OUT/mov1_state.txt 2>&1; }
 
@@ -49,12 +49,20 @@ ending() {    # the page after the rescue
 
 watched() {   # both sequences to their own end, tag full (movies) or slides (fallback)
   to_begin $1 || return 1
-  record $1_prelude 60; sleep 1.5; watch media $1_prelude 60; watch ui $1_prelude 60
+  watch shots $1_prelude 60; watch media $1_prelude 60; watch ui $1_prelude 60; sleep 1
   mark "$1 begin"; a shell input tap $BEGIN
-  wait_fight $1 90; sleep 2; unwatch $1_prelude; shot $1_fight; state "$1 fight"; sleep 3; stoprec
-  wait_loss $1; record $1_recovery 120; watch media $1_recovery 100; watch ui $1_recovery 100
+  wait_fight $1 90; sleep 2; unwatch $1_prelude; shot $1_fight; state "$1 fight"
+  a shell dumpsys media.metrics > $OUT/mov1_metrics_$1_prelude.txt 2>&1
+  wait_loss $1; watch shots $1_recovery 100; watch media $1_recovery 100; watch ui $1_recovery 100
   for k in $(seq 1 60); do sleep 1; [ "$(a shell "ls $MV/ui_$1_recovery.idx >/dev/null 2>&1 && grep -l 'Skip' $MV/w_$1_recovery_*.xml 2>/dev/null | wc -l" | tr -d '\r')" -ge 1 ] 2>/dev/null && break; done
-  mark "$1 rescue seen"; sleep 28; unwatch $1_recovery; sleep 4; stoprec; ending $1
+  mark "$1 rescue seen"; sleep 28; unwatch $1_recovery; sleep 4; ending $1
+}
+quiet() {     # both movies again with pictures only: the UI and service dumps slow the emulator down
+  to_begin quiet || return 1
+  watch shots quiet_prelude 60; sleep 1; mark "quiet begin"; a shell input tap $BEGIN
+  wait_fight quiet 90; unwatch quiet_prelude; a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet_prelude.txt 2>&1
+  wait_loss quiet; watch shots quiet_recovery 60; sleep 50; unwatch quiet_recovery
+  a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet.txt 2>&1; ending quiet
 }
 skipped() {
   to_begin skip || return 1
@@ -70,7 +78,7 @@ skipped() {
 covers() {    # every hull through the emulator-only gift switch, then the cover picker with two angle images installed
   a shell "touch $T/corsair_titans; chmod 644 $T/corsair_titans"
   a shell am start -n $PKG/.activity.BuyInapp_ >/dev/null; sleep 5
-  for i in 1 2 3 4 5; do a shell input swipe 700 600 700 140 300; sleep 1; done
+  for i in 1 2 3 4 5; do a shell input swipe 520 450 520 100 300; sleep 1; done
   tap_text "id/txtGift" giftbox && { sleep 2; a shell input text CORSAIRDEV; sleep 1; a shell input keyevent KEYCODE_BACK; sleep 1; tap_text "id/btnGift" giftbtn; sleep 2; shot gift; }
   a shell input keyevent KEYCODE_BACK; sleep 12; shot gift_flight   # the code is redeemed by the running game, not the store page
   a shell am force-stop $PKG; a shell "rm -f $T/corsair_titans"; sleep 2; start
@@ -84,10 +92,11 @@ covers() {    # every hull through the emulator-only gift switch, then the cover
 
 a shell "rm -rf $MV; mkdir -p $MV; chmod 777 $MV"; timeout 25 adb push tests/mov1/device_watch.sh $MV/watch.sh >/dev/null
 a shell "svc power stayon true; settings put system screen_off_timeout 1800000; svc wifi disable; svc data disable"
-# two thirds of the size at the same dp layout: software GL has to draw the game behind the movie
-a shell "wm size 720x1520; wm density 293"; sleep 6; a shell wm size > $OUT/mov1_size.txt
+# half the size at the same dp layout: software GL has to draw the game behind the movie
+a shell "wm size 540x1140; wm density 220"; sleep 6; a shell wm size > $OUT/mov1_size.txt
 fresh full; pack_in; watched full; need full
 a shell dumpsys media.metrics > $OUT/mov1_metrics_full.txt 2>&1
+fresh quiet; pack_in; quiet; need quiet
 fresh skip; pack_in; skipped; need skip; covers; need covers
 fresh slides; watched slides; need slides
 a shell dumpsys media.metrics > $OUT/mov1_metrics.txt 2>&1
