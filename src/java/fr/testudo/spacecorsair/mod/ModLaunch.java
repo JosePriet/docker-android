@@ -193,10 +193,8 @@ final class ModLaunch extends ModLaunchPanel {
                             else preload();
                         } else {
                             plan = found;
-                            if (plan.content.changed && !ModContent.safeMode(app) && ModContent.notice == null) {
-                                required = true;
-                                choice(false);
-                            } else preload();
+                            if (plan.game && !offered) { offered = true; offer(); }
+                            else proceed();
                         }
                     }
                 });
@@ -221,6 +219,29 @@ final class ModLaunch extends ModLaunchPanel {
     long space() {
         File f = ModContent.dir(a);
         return f == null ? -1 : f.getUsableSpace();
+    }
+
+    /** A newer game version is offered once per start, before its packs (v49 did this with a dialog). Never mandatory. */
+    private static boolean offered;
+    void offer() {
+        reset();
+        art("cap_spartan");
+        line(tr("NEW GAME VERSION","NUEVA VERSIÓN DEL JUEGO") + "   " + plan.manifest.apkVersion, 23, GOLD);
+        line(ModUpdate.quote(plan.bytes, plan.space), 16, BLUE);
+        if (!plan.afterInstall.missing.isEmpty()) {
+            line(tr("Art packs after the update","Paquetes gráficos después de actualizar"), 15, WHITE);
+            line(ModUpdate.quote(plan.afterInstall.bytes, plan.afterInstall.space), 15, BLUE);
+        }
+        if (metered()) line(tr("Mobile data charges may apply.","Tu operador podría cobrar por los datos móviles."), 15, WHITE);
+        action("game", tr("Update the game","Actualizar el juego"), true);
+        action("later", tr("Later","Más tarde"), false);
+    }
+
+    void proceed() {
+        if (plan.content.changed && !ModContent.safeMode(a) && ModContent.notice == null) {
+            required = true;
+            choice(false);
+        } else preload();
     }
 
     void choice(boolean failed) {
@@ -311,6 +332,23 @@ final class ModLaunch extends ModLaunchPanel {
         else if ("low".equals(key) && insufficient(space(), plan.content.space)) preload();
         else if ("low".equals(key) || "recheck".equals(key)) choice(false);
         else if ("pause".equals(key)) ModUpdate.pauseTransfer();
+        else if ("game".equals(key) || "confirmGame".equals(key)) {
+            if (ModUpdate.working()) { ModUpdate.show(a); return; }
+            if (ModUpdate.last != null && ModUpdate.last != plan) {   // a failed try re-planned: show the new size first
+                plan = ModUpdate.last;
+                if (plan.game) offer(); else proceed();
+            } else if ("game".equals(key) && metered() && plan.bytes > 0) {
+                reset();
+                line(tr("Use mobile data? ","¿Usar datos móviles? ") + ModUpdate.mb(plan.bytes), 19, WHITE);
+                action("confirmGame", tr("Use data","Usar datos"), true);
+                action("offer", tr("Cancel","Cancelar"), false);
+            } else { if ("confirmGame".equals(key)) offer(); ModUpdate.launchGame(a, plan); }
+        }
+        else if ("offer".equals(key)) offer();
+        else if ("later".equals(key)) {
+            if (ModUpdate.working()) ModUpdate.show(a);   // the installer download still runs
+            else { if (ModUpdate.last != null) plan = ModUpdate.last; proceed(); }
+        }
         else if ("download".equals(key) && metered() && plan.content.bytes > 0) {
             reset();
             line(tr("Use mobile data? ","¿Usar datos móviles? ") + ModUpdate.mb(plan.content.bytes), 19, WHITE);
@@ -324,6 +362,7 @@ final class ModLaunch extends ModLaunchPanel {
             activationPage = page;
             ModActivation.activate(this);
         } else if ("retryActivation".equals(key)) apply();
+        else if ("keepPlaying".equals(key)) { ModActivation.pending = false; leave(); }
         else if ("covers".equals(key)) browse(0);
         else if ("prev".equals(key)) browse(preview - 1);
         else if ("next".equals(key)) browse(preview + 1);
@@ -414,6 +453,8 @@ final class ModLaunch extends ModLaunchPanel {
         reset();
         line(tr("Could not load the new content.","No se pudo cargar el contenido nuevo."),16,WHITE);
         action("retryActivation",tr("Retry","Reintentar"),true);
+        // In flight the new content can wait for the next start. At launch there is no game to go back to yet.
+        if (!ModEntry.hold) action("keepPlaying",tr("Keep playing","Seguir jugando"),false);
     }
     void apply() {
         activationPage = -1;
@@ -523,6 +564,9 @@ final class ModLaunch extends ModLaunchPanel {
             line(scene.label(), 15, scene.tint());
             line(tr(scene.en,scene.es), 14, 0xffb5c5db);
         }
+        if (ModPrologue.restoreFailed) line(tr("Your save could not be restored and nothing is being saved. Free some storage and restart the game.",
+            "No se pudo restaurar tu partida y no se está guardando nada. Libera espacio y reinicia el juego."), 14, GOLD);
+        if (ModContent.notice != null) line(ModLang.tr(ModContent.notice), 14, GOLD);   // a failed pack was turned off
         String route = ModPrologue.waiting() ? tr("New game","Nueva partida") : tr("Continue","Continuar");
         if (!ModPrologue.waiting()) try {
             fr.testudo.spacecorsair.engine.ObjectRegistry reg = fr.testudo.spacecorsair.engine.ObjectRegistry.INSTANCE;

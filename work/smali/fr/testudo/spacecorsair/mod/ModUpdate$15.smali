@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 820
+    .line 822
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$c:Landroid/content/Context;
@@ -53,7 +53,7 @@
     .registers 4
 
     .prologue
-    .line 821
+    .line 823
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$15;->val$a:Landroid/app/Activity;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModUpdate$15$1;

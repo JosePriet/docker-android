@@ -37,6 +37,9 @@ final class ModJournal {
         alien.setAccessible(true);
     }
 
+    /** A committed wallet image still waits to be installed; its recovery compares the date of the inventory file. */
+    static boolean open() { SharedPreferences p = ModQol.prefs(); return p == null || p.contains(POINTER); }
+
     static ModJournal current() throws Exception {
         ObjectRegistry r = ObjectRegistry.INSTANCE;
         return new ModJournal(ModQol.prefs(), r.game.playerCurrentShipInventory,

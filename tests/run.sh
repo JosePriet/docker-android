@@ -79,6 +79,10 @@ case $GAME in
   # 2026-12-12 v47 release check: start from the released v46 (downloaded), v46 packs, then update in game to v47 + new packs
   # 2026-12-16 v48 release check: start from the released v47 (downloaded), v47 packs, then update in game to v48 + new packs
   # 2026-12-16 v49 release check: start from the released v48 (downloaded), v48 packs, then update in game to v49 + new packs
+  # 2026-12-25 v50 release check: start from the released v49 (downloaded) on the live channel, then update in game to v50 + new packs
+  sc49rel) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v49.apk; GAME=sc
+     [ -s $APK ] || curl -sSL -o $APK https://github.com/JosePriet/docker-android/releases/download/v49/space-corsair-mod.apk
+     sha256sum $APK | tee -a $OUT/progress.txt ;;
   sc48rel) PKG=fr.testudo.spacecorsair; APK=tests/apks/space-corsair-v48.apk; GAME=sc
      [ -s $APK ] || curl -sSL -o $APK https://github.com/JosePriet/docker-android/releases/download/v48/space-corsair-mod.apk
      sha256sum $APK | tee -a $OUT/progress.txt ;;
@@ -98,7 +102,7 @@ timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 30 adb wait-for-device
 log install; timeout 240 adb install -r $APK > $OUT/install.txt 2>&1; cat $OUT/install.txt
 a shell dumpsys package $PKG | grep -E "versionName|versionCode" >> $OUT/install.txt; cat $OUT/install.txt
 if [ "$GAME" = sc ] || [ "$GAME" = sc44 ]; then
-  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ] || [ "$STAGE" = RELP ] || [ "$STAGE" = REL7 ] || [ "$STAGE" = REL8 ] || [ "$STAGE" = REL9 ]; } && NOPRO=/data/local/tmp/corsair_noprologue
+  NOPRO=""; { [ "$STAGE" = P52E ] || [ "$STAGE" = V49H ] || [ "$STAGE" = V50L ] || [ "$STAGE" = V51T ] || [ "$STAGE" = V56M ] || [ "$STAGE" = V60U ] || [ "$STAGE" = V60P ] || [ "$STAGE" = CCEF ] || [ "$STAGE" = KREG ] || [ "$STAGE" = ELIT ] || [ "$STAGE" = REAV ] || [ "$STAGE" = RELP ] || [ "$STAGE" = REL7 ] || [ "$STAGE" = REL8 ] || [ "$STAGE" = REL9 ] || [ "$STAGE" = REL10 ]; } && NOPRO=/data/local/tmp/corsair_noprologue
   # emulator-only switches read by the mod: gift code also unlocks both titans; big hulls start at 20% hull
   a shell "touch /data/local/tmp/corsair_titans /data/local/tmp/corsair_nodialog $NOPRO && echo $(case "$STAGE" in A|A2) echo 10;; V46) echo 0;; *) echo 34;; esac) > /data/local/tmp/corsair_level && chmod 644 /data/local/tmp/corsair_* && ls -l /data/local/tmp/" | tee $OUT/flags.txt
 fi
@@ -477,6 +481,74 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     sleep 20; shot r49_flight1; sleep 15; shot r49_flight2
     files final
     grep -E "ModTest.*: (update|content)|FATAL|AndroidRuntime: |OutOfMemory" $LG > $OUT/rel7_events.txt
+    a shell "rm -f $T/corsair_upd_url"
+    finish; exit 0
+  fi
+  if [ "$STAGE" = REL10 ]; then
+    # 2026-12-25 v50 release: released v49 -> v49 packs from the LIVE channel (seq 5) -> test channel rel50 (seq 5005):
+    # game update via .scp -> v50, whose new launch flow (v96) offers the packs itself: ART PACKS page > Download ->
+    # wrecks-57-1 + covers-57-1 (build 57) -> own restart -> title. Then: loading slides on a cold start, cover picker,
+    # START > notices > flight.
+    T=/data/local/tmp; LG=$OUT/logcat_live.txt
+    files() { a shell "ls -laR /data/data/$PKG/app_content 2>/dev/null | grep -vE '^total|^$' | head -40" > $OUT/files_$1.txt 2>&1; log "EVIDENCE files $1: $(tr -s ' ' < $OUT/files_$1.txt | cut -d' ' -f5,9 | tr '\n' ' ' | cut -c1-700)"; }
+    boot() { a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; for k in $(seq 1 10); do sleep 8; dump $1_$k; grep -q 'Update available' $OUT/last.xml && break; done; need $1; shot $1
+      log "EVIDENCE $1 prompt: $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Update available|version|Download update|Later|art|Size|•' | tr '\n' ' ')"; }
+    waitdl() { for k in $(seq 1 40); do sleep 10; dump $1_$k; grep -qiE 'Restart the game|refused|failed|damaged|not enough' $OUT/last.xml && break; done; shot $1
+      log "EVIDENCE $1 ($((k*10)) s): $(grep -o 'text="[^"]*"' $OUT/last.xml | grep -iE 'Restart|Content|refused|fail|space|damaged' | tr '\n' ' ')"; }
+    restart() { tap_text "^(Restart the game now|RESTART THE GAME NOW)" $1 || { log "restart: force-stop + relaunch"; a shell am force-stop $PKG; sleep 3; }; sleep 30; [ -z "$(timeout 5 adb shell pidof $PKG)" ] && { a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 25; }; need $1; }
+    credits() { log "EVIDENCE credits $1: $(a shell cat /data/data/$PKG/files/inventory | grep -oE '"(credit|inapCredit)":[0-9.E]+' | tr '\n' ' ')"; }
+    texts() { grep -o 'text="[^"]*"' $OUT/last.xml 2>/dev/null | grep -v 'text=""' | tr '\n' ' ' | cut -c1-600; }
+    # poll the launch pages until the pattern shows
+    page() { for k in $(seq 1 ${3:-20}); do dump $1; grep -qE "$2" $OUT/last.xml 2>/dev/null && return 0; sleep 3; done; log "page $1: '$2' not seen; $(texts)"; return 1; }
+    a shell appops set $PKG REQUEST_INSTALL_PACKAGES allow; sleep 3
+    log "EVIDENCE start version: $(a shell dumpsys package $PKG | grep -E 'versionName|versionCode' | tr -s ' ' | tr '\n' ' ')"
+    boot r49_boot
+    tap_text "^(Download update|DOWNLOAD UPDATE)( |$)" r49_dl; waitdl r49_dl_done; files v49_packs; restart r49_restart
+    log "EVIDENCE v49 chain: $(grep -E 'ModTest.*: content' $LG | tail -3 | sed 's/^.*): //' | tr '\n' ' ')"
+    a shell "echo https://raw.githubusercontent.com/JosePriet/docker-android/claude/project-thread-cbznwf/tests/rel50/ > $T/corsair_upd_url; chmod 644 $T/corsair_*"
+    boot r50_offer
+    a shell dumpsys package $PKG | grep -E "lastUpdateTime" > $OUT/upd_before.txt
+    tap_text "^(Download update|DOWNLOAD UPDATE)( |$)" r50_game; for k in $(seq 1 12); do sleep 10; dump r50_game_$k; grep -qiE 'text="(Install|INSTALL|Update|UPDATE)"' $OUT/last.xml && break; done; shot r50_installer
+    log "EVIDENCE installer screen: $(grep -o 'text="[^"]*"' $OUT/last.xml | head -12 | tr '\n' ' ')"
+    log "EVIDENCE update log v49->v50: $(grep -E 'ModTest.*: update' $LG | tail -6 | sed 's/^.*): //' | tr '\n' ' ')"
+    tap_text "^(Install|INSTALL|Update|UPDATE)( |$)" r50_install; sleep 40; shot r50_installed
+    a shell dumpsys package $PKG | grep -E "lastUpdateTime" > $OUT/upd_after.txt
+    log "EVIDENCE reinstall: before $(tr -d ' ' < $OUT/upd_before.txt) after $(tr -d ' ' < $OUT/upd_after.txt); now $(a shell dumpsys package $PKG | grep -E 'versionName|versionCode' | tr -s ' ' | tr '\n' ' ')"
+    files after_game_update; credits before_v50
+    a shell "rm -f $T/corsair_nodialog"   # this flag also skips the v96 launch flow (ModEntry.attach)
+    a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+    page r50_packs 'text="ART PACKS"'; need r50_packs; shot r50_packs
+    log "EVIDENCE v50 pack page: $(texts)"
+    tap_text "^Download *$" r50_dl; sleep 2   # not the "Download 19 MB" size line
+    dump r50_metered; grep -q 'text="Use data"' $OUT/last.xml && tap_text "^Use data( |$)" r50_confirm
+    page r50_title 'text="START' 60 || { shot r50_title; files v50_packs; finish; exit 0; }; need r50_title; shot r50_title
+    log "EVIDENCE title after packs: $(texts)"
+    log "EVIDENCE update log v50: $(grep -E 'ModTest.*: (update|content)' $LG | tail -10 | sed 's/^.*): //' | tr '\n' ' ')"
+    files v50_packs
+    # cold start with the packs: loading slides on the boot and preload pages
+    a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+    for k in 1 2 3 4 5 6 7 8 9 10; do shot r50_slide_$k; sleep 1; done
+    page r50_after 'text="START' 20; need r50_after; shot r50_after
+    log "EVIDENCE prompt after packs (expect none): $(grep -cE 'Update available|ART PACKS' $OUT/last.xml)"
+    # without corsair_nodialog the game writes no ModTest lines: read the chain the running game booted with
+    log "EVIDENCE chain live: content chain $(a shell cat /data/data/$PKG/app_content/active.txt | tr -d '\r' | awk 'NF{printf "%s%s:%s", (n++ ? "," : ""), $1, substr($2,1,16)} END{printf " (%d active packs)", n}')"
+    credits after_packs
+    tap_text "^Change cover( |$)" r50_covers; page r50_cover_1 '(Use cover|In use|No covers)'; sleep 3; dump r50_cover_1; shot r50_cover_1
+    log "EVIDENCE cover picker: $(texts)"
+    for k in 2 3 4 5; do tap_text "^Next( |$)" r50_next_$k; sleep 4; dump r50_cover_$k; shot r50_cover_$k; log "cover $k: $(texts)"; done
+    tap_text "^Use cover( |$)" r50_use; page r50_title2 'text="START' 6 || { tap_text "^Back( |$)" r50_back; sleep 3; }; shot r50_title2
+    tap_text "^START" r50_start; page r50_notice 'NOTICE BOARD'; shot r50_notice; log "EVIDENCE notices: $(texts)"
+    tap_text "^Continue( |$)" r50_enter
+    sleep 20; shot r50_flight1; sleep 15; dump r50_flight; shot r50_flight2
+    log "EVIDENCE in flight (launch pages gone, expect 0): $(grep -cE 'text="(START|NOTICE BOARD|ART PACKS)' $OUT/last.xml)"
+    # a newer game version on the channel (rel51: manifest only, seq 5006, no payload): the launch flow must offer it, and
+    # Later must reach the title
+    a shell "echo https://raw.githubusercontent.com/JosePriet/docker-android/claude/project-thread-cbznwf/tests/rel51/ > $T/corsair_upd_url; chmod 644 $T/corsair_*"
+    a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null
+    page r51_offer 'text="NEW GAME VERSION'; shot r51_offer; log "EVIDENCE next version offer: $(texts)"
+    tap_text "^Later( |$)" r51_later; page r51_title 'text="START' 20; shot r51_title; log "EVIDENCE title after Later: $(texts)"
+    files final; credits final
+    grep -E "ModTest.*: (update|content)|ModFault|FATAL|AndroidRuntime: |OutOfMemory" $LG > $OUT/rel10_events.txt
     a shell "rm -f $T/corsair_upd_url"
     finish; exit 0
   fi
