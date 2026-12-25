@@ -122,6 +122,7 @@ final class ModActivation {
                 // Stock storage truncates each file first and swallows write errors: never start without room, and never
                 // restart unless the files that hold credits, cargo and pilot read back whole.
                 if (app.getFilesDir().getUsableSpace() < SAVE_ROOM) return null;
+                if (ModJournal.open()) return null;   // the next start installs it, and the packs with it
                 java.io.File cargo = new java.io.File(app.getFilesDir(), "inventory");
                 java.io.File pilot = new java.io.File(app.getFilesDir(), "playerinfo");
                 // An unchanged inventory that reads back whole is left alone, as the stock save does.
