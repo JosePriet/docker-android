@@ -69,6 +69,13 @@ Two kinds of update:
   Numbers only in plain number arrays (e.g. ModV30Data.SITE_COUNTS), never inside mission/contract rows. Arrays never grow.
   The game logs and skips a refused entry; pack_build.py only checks the key shape.
 
+- `loading/sequence.json` (v50, build-specific pack): loading-screen slides for the boot and preload pages
+  (codex/onboarding/LOADING-SLIDES.md). Template: `codex/onboarding/loading/sequence.json` (26 slides: 11 scenes from the
+  covers, 10 ship renders from the covers' `_angle1` files, 5 tips). Art paths may point to `covers/<name>.webp` (shared
+  with covers/index.json, no second copy) or `loading/<name>.webp` (new slide art, lossless WebP). Rows the game refuses
+  are skipped one by one (bad id, unknown type/faction, missing file or language, seconds outside 3-15, `owned`/`stage5`
+  without `ship`). No valid row = the built-in boot art. Ship the file in the same pack as the art it names.
+
 ### Storage on the phone
 At each start the game deletes: the rebuilt game update (`apk/`, about 90 MB) once that build runs or after 7 days;
 packs made for another game build (after a game update) and the chains that used them; unfinished downloads older than

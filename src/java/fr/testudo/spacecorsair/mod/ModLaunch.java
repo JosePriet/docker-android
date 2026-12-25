@@ -124,9 +124,11 @@ final class ModLaunch extends ModLaunchPanel {
         image.setImageBitmap(b);
     }
 
+    private TextView caption, captionLore;
+
     ProgressBar status(ModScene scene, boolean running) {
-        line(scene.label(), 15, 0xffb3bec9);
-        line(tr(scene.en,scene.es), 16, 0xff9ba9bd);
+        caption = line(scene.label(), 15, 0xffb3bec9);
+        captionLore = line(tr(scene.en,scene.es), 16, 0xff9ba9bd);
         progress = line("", 15, scene.tint());
         ProgressBar v = bar();
         v.setIndeterminate(running);
@@ -135,11 +137,37 @@ final class ModLaunch extends ModLaunchPanel {
         return v;
     }
 
+    /** v50 loading slides: once the pack sequence is read (worker), the slide layer replaces the page's single art and its
+     *  caption; status and progress stay. No valid slide = nothing changes. Ends with the page (reset removes it). */
+    void slides() {
+        final int id = page;
+        final Context app = a.getApplicationContext();
+        new Thread(new Runnable() {
+            public void run() {
+                final java.util.List<ModSlides.Slide> list = ModSlides.load(app);
+                if (list.isEmpty()) return;
+                a.runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (!live(id)) return;
+                        try {
+                            root.addView(new ModSlides.Layer(ModLaunch.this, list), Math.min(1, root.getChildCount()),
+                                new android.widget.FrameLayout.LayoutParams(-1, -1));
+                            image.setVisibility(View.INVISIBLE);
+                            if (caption != null) caption.setVisibility(View.GONE);
+                            if (captionLore != null) captionLore.setVisibility(View.GONE);
+                        } catch (RuntimeException e) { ModFault.log("ModLaunch.slides", e); }
+                    }
+                });
+            }
+        }, "launch-slides").start();
+    }
+
     void check() {
         final ModScene scene = ModScene.ALL[0];
         backdrop(scene);
         status(scene, true);
         progress.setText(tr("Checking for updates…","Buscando actualizaciones…"));
+        slides();
         final int id = page;
         final Context app = a.getApplicationContext();
         new Thread(new Runnable() {
@@ -405,6 +433,7 @@ final class ModLaunch extends ModLaunchPanel {
         final String[] labels = {tr("Preparing cover","Preparando portada"),tr("Loading instruments","Cargando instrumentos"),
             tr("Checking weapons","Revisando armas"),tr("Scanning sector","Explorando sector")};
         progress.setText(labels[0]);
+        slides();
         scroll.setVisibility(View.INVISIBLE);
         root.postDelayed(new Runnable() {
             public void run() { if (live(id)) scroll.setVisibility(View.VISIBLE); }
@@ -460,6 +489,8 @@ final class ModLaunch extends ModLaunchPanel {
         picker = onTitle = noticeOpen = false;
         image.animate().cancel();
         image.setAlpha(1f);
+        image.setVisibility(View.VISIBLE);
+        caption = captionLore = null;
         previewArt = null;
         scroll.setVisibility(View.VISIBLE);
         super.reset();

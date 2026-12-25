@@ -113,7 +113,52 @@ public final class VLaunch {
         check(new Handoff().advance(true,true) == Action.RESTART, "held launch needs no gameplay save");
     }
 
+    /** v50 loading slides: row validation, unlock rules and order. */
+    static void slides() {
+        java.util.HashSet<String> files = new java.util.HashSet<String>(java.util.Arrays.asList(
+            "covers/cover_bloodforge.webp", "covers/mantis_angle1.webp", "loading/bg_spartan.webp"));
+        String t = "\"title\":{\"en\":\"T\",\"es\":\"T\"},\"lore\":{\"en\":\"L\",\"es\":\"L\"}";
+        String json = "{\"slides\":["
+            + "{\"id\":\"a\",\"type\":\"scene\",\"bg\":\"covers/cover_bloodforge.webp\",\"faction\":\"reaver\",\"first\":true," + t + "},"
+            + "{\"id\":\"b\",\"type\":\"ship\",\"fg\":\"covers/mantis_angle1.webp\",\"bg\":\"loading/bg_spartan.webp\",\"faction\":\"spartan\",\"unlock\":\"owned\",\"ship\":\"mantis\"," + t + "},"
+            + "{\"id\":\"c\",\"type\":\"tip\",\"seconds\":7," + t + "},"
+            + "{\"id\":\"d\",\"type\":\"ship\",\"fg\":\"covers/missing.webp\",\"faction\":\"spartan\"," + t + "},"          // file not in a pack
+            + "{\"id\":\"e\",\"type\":\"scene\",\"bg\":\"modart/x.webp\",\"faction\":\"reaver\"," + t + "},"                // outside loading/ and covers/
+            + "{\"id\":\"f\",\"type\":\"scene\",\"bg\":\"covers/cover_bloodforge.webp\",\"faction\":\"pirates\"," + t + "}," // unknown faction
+            + "{\"id\":\"g\",\"type\":\"tip\",\"title\":{\"en\":\"T\"},\"lore\":{\"en\":\"L\",\"es\":\"L\"}},"               // no Spanish title
+            + "{\"id\":\"Bad\",\"type\":\"tip\"," + t + "},"                                                                  // bad id
+            + "{\"id\":\"h\",\"type\":\"video\"," + t + "},"                                                                  // unknown type
+            + "{\"id\":\"i\",\"type\":\"tip\",\"seconds\":99," + t + "},"                                                     // seconds out of range
+            + "{\"id\":\"j\",\"type\":\"tip\",\"unlock\":\"stage5\"," + t + "},"                                              // stage5 without a ship
+            + "{\"id\":\"a\",\"type\":\"tip\"," + t + "},"                                                                    // duplicate id
+            + "7]}";
+        java.util.List<ModSlides.Slide> all = ModSlides.parse(json, files);
+        check(all.size() == 3 && all.get(0).id.equals("a") && all.get(1).id.equals("b") && all.get(2).id.equals("c")
+            && all.get(2).seconds == 7 && all.get(0).seconds == 6, "slides: only valid rows, file order " + all.size());
+        check(ModSlides.parse("not json", files).isEmpty() && ModSlides.parse(null, files).isEmpty()
+            && ModSlides.parse("{\"slides\":{}}", files).isEmpty(), "slides: damaged file = none");
+        check(ModContent.safeName(ModSlides.SEQUENCE) && ModContent.safeName("loading/bg_reaver.webp")
+            && !ModContent.safeName("loading/a/b.webp") && !ModContent.safeName("loading/x.png"), "slides: pack paths");
+        // unlocks: no save hides owned/stage5, never unlocks them
+        check(ModSlides.visible(all, null).size() == 2, "slides: no pilot hides owned");
+        ModSlides.Pilot mantis3 = new ModSlides.Pilot() { public int stage(String art) { return "mantis".equals(art) ? 3 : -1; } };
+        check(ModSlides.visible(all, mantis3).size() == 3, "slides: owned hull shows");
+        // order: first boot shows "first" rows first, then each once before any repeats
+        java.util.HashSet<String> seen = new java.util.HashSet<String>();
+        java.util.Random rng = new java.util.Random(5);
+        ModSlides.Slide s = ModSlides.next(all, true, seen, null, rng);
+        check(s.id.equals("a"), "slides: first boot starts with first");
+        java.util.HashSet<String> round = new java.util.HashSet<String>();
+        round.add(s.id);
+        for (int i = 0; i < 2; i++) { s = ModSlides.next(all, true, seen, s, rng); round.add(s.id); }
+        check(round.size() == 3, "slides: no repeat until all seen");
+        ModSlides.Slide again = ModSlides.next(all, false, seen, s, rng);
+        check(again != s && seen.size() == 1, "slides: new round, never the slide just shown");
+        check(ModSlides.join(ModSlides.split("b,a,,c")).equals("a,b,c"), "slides: seen list round trip");
+    }
+
     public static void main(String[] args) {
+        slides();
         activationHandoff();
         settlement();
         weeklyStock();
