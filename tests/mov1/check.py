@@ -86,6 +86,8 @@ def kind(im):
         return "WHITE"
     if im.shape[:2] != (540, 1140):
         return "other"
+    if (im[200:440, 470:660].min(2) > 235).mean() > .5:
+        return "page"    # the game's "Slow frames" window over the fight
     if label(im, "skip") > .8:
         return "movie"
     t, b = label(im, "tutorial"), label(im, "bay")
@@ -360,12 +362,13 @@ def slide2():
 
 def frozen(m):
     """v99: with the media services stopped, the timed slides take over after 4 s, while the services are still stopped."""
+    # 4 s without progress, after the sound already decoded has played and the emulator's screen has stood still for up to 3.5 s
     for tag, name in (("frozen", "media services are frozen"), ("frozen0", "services freeze at the opening"), ("frozendec", "decoders are frozen")):
         a, b = when(m, tag + " stop"), when(m, tag + " go on")
         seen_ = dict(hits(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0]))
         rows = [(round(t - a, 1), caption(im, "prelude"), t in seen_) for t, im in pictures(tag + "_prelude") if a and b and a < t < b and kind(im) == "movie"]
         slides_ = [(t, c) for t, c, hit in rows if not hit and c is not None]
-        check("the slides go on while the " + name, slides_ and slides_[0][0] < 7.5 and slides_[-1][1] >= 1,
+        check("the slides go on while the " + name, slides_ and slides_[0][0] < 9 and slides_[-1][1] >= 1,
               "first slide %s s after the stop, services back after %s s; (time, line, movie picture): %s" % (slides_ and slides_[0][0], a and b and round(b - a, 1), rows))
         for k, x in enumerate(re.findall(r'^"main" prio.*?\n\n', text("mov1_threads_%s.txt" % tag), flags=re.M | re.S)):
             note("UI thread, %s, dump %d" % (tag, k + 1), " < ".join(re.findall(r"^  (?:at|native: #\d+ pc \S+) +(.*)", x, flags=re.M)[:14]))

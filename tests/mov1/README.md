@@ -13,16 +13,22 @@ branch, then `workflow_dispatch` on that branch (own concurrency group, no push 
 - `mov1.sh`: the scenario (sourced by `tests/run.sh`, `STAGE=MOV1`, game `sc51cand`). Offline, no `corsair_*` test flag
   while a movie is tested. The pack is copied into `app_content/` as the updater leaves it (packs/ID.zip + active.txt).
   The skip part is recorded (`screenrecord` keeps every changed frame); the slow part stops the software codec service 70%
-  of the time; the frozen part stops it for 9 s.
+  of the time.
 - `device_watch.sh`: runs on the device, samples the UI tree, the media services or the screen with timestamps.
 - `check.py`: turns the evidence into `out/mov1_checks.txt`; `tests/ci/verdict.py MOV1` requires every check. `text/` holds
   crops of captions and sector names (v50 run, 1140x540), so every picture is sorted into movie, dark, tutorial or fight.
   On the v50 evidence (run 51749728265) the new checks fail as they should. `NOTE` lines are reported, not judged.
 
-Runs of the v51 candidate 9ea0678d (2026-12-25): 51756819628 and 51761227889 both fail on the hand-over to the fight. The game's
-GL thread draws only while its window has the focus, so no fight frame is counted under the launch page: it closes on its 6 s
-limit and the old tutorial frame shows. Start window, slow movie and slide 2 pass (the slow movie in the first run only: the
-second runner played at full speed). 51756030346 stopped before the emulator started (Python 3.14 on the runner).
+Hand-overs after Skip are recorded in the candidate and in the released v50 on the same runner (`new1 old1 new2 old2`), with Home
+in the warp, on the dark page and in the fight, and with Skip right after Begin. The first fight frame must show the boss at 100%
+and the 7 s bounty line must stay, so the fight stood still under the page. Three freezes stop the media services for 12 s; thread
+dumps (`mov1_threads_*.txt`) show what each thread waits for.
+
+Runs of the v51 candidate (2026-12-25). 9ea0678d: 51756819628 and 51761227889 fail on the hand-over (6 s limit, old tutorial frame).
+42a689a6: 51767167659, 51772133218 and 51778245016. The gate was red in all three. With the final checker on the saved evidence the
+third passes completely, the first misses only parts added later, and the second also keeps one real miss: with all media services stopped
+while the game was still loading, the page hung for 10 s. Its cause was not recorded. In the third run the dumps show the movie thread
+and, in one freeze, the GL thread (the game's own music start) waiting for the media service, never the UI thread.
 
 For another build change the build number, name and the two digests in `prepare.sh`, the pack id in `mov1.sh` and `verdict.py`.
 
