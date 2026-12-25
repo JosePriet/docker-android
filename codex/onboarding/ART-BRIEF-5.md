@@ -36,3 +36,5 @@ image for the camera and the reference sheet for the layout.
 gpt-results `32-cover-angles/<ship>_<n>_v3.png`, 1024x1024 RGB, notes in NOTES.md, commit after each ship.
 Order: leviathan, monolith, wraith, bastille, crimson_throne, secret_reaver, imperator, tempest, moth. Then the Mantis angles
 and `cover_mantis.png` from ART-BRIEF-4, with the same depth rules.
+
+The reference sheets of ART-BRIEF-4 (`codex/onboarding/angle-refs/`) are kept out of the current tree. Read them at commit 735d2e23.
