@@ -335,3 +335,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **imperator** · v3 stacks projecting riveted slabs over pistons, with an antenna crown, three twins, six rotaries and four grilles.  
   Rear rotaries turned locally toward the bow. Their yellow muzzle rings remain visible from behind.
+
+- **tempest** · v3 raises the amber X braces over a deep deck trench and lifts the three twins above the side plates.  
+  Six forward rotaries and six stern grilles. Solid riveted keel and shadowed ribs beneath, with no luminous lattice.
