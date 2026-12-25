@@ -4,13 +4,13 @@
 name: testkit
 on:
   push:
-    branches: [claude/project-thread-uo5se3]
+    branches: [claude/project-thread-uo5se3, claude/project-thread-6df5ft]
     paths: ['tests/testkit/**']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: testkit
+  group: testkit-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   run:

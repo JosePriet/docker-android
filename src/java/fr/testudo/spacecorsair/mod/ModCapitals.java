@@ -104,6 +104,19 @@ public final class ModCapitals {
     private static final Vector2 phys = new Vector2(SIZE * 0.55f, SIZE * 0.55f);
     private static final Vector2 a = new Vector2(), b = new Vector2();
 
+    /** Adds the flagships and police titans a doomsday may hit: hostile ones only, so a shot past a neutral flagship starts no
+     *  war. They are GuardianCivilShips, which Mod.enemiesInto (Ennemis only) leaves out. */
+    static void hostilesInto(List<? extends Element> level, List<Element> out) {
+        for (int i = 0; i < level.size(); i++) {
+            Element e = level.get(i);
+            Cap c = cap(e);
+            if (c == null || e.removed) continue;
+            Element prey = ((GuardianCivilShip) e).chasseTarget;   // busy with pirates = not a target (as ModMissile.hostile)
+            if (c.police || (ModLive.titanHostile((GuardianCivilShip) e, c)
+                    && (prey == null || prey.isPlayer || ModLan.isProxy(prey)))) out.add(e);
+        }
+    }
+
     static Cap cap(Object o) {
         return o instanceof GuardianCivilShip ? caps.get(o) : null;
     }

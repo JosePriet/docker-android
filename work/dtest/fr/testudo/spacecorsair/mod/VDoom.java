@@ -86,8 +86,41 @@ public class VDoom {
         float mit = fr.testudo.spacecorsair.business.player.XpBuilder.getMitigedDamage(1, 40, ModTitan.lethal(enemyHp(500000f)));
         is("game mitigation at 39 levels under still kills 500k", mit > 1e6f);
 
+        // the % cap is split over the ticks each doomsday really fires (was 22 for all: the nova stopped at 14/22 of its cap)
+        is("shot ticks: Leviathan 22, other lances 20, nova 14, X-0 15", ModTitan.shotTicks(ModTitan.LEVIATHAN, true) == 22
+            && ModTitan.shotTicks(ModTitan.LEVIATHAN, false) == 20 && ModTitan.shotTicks(ModTitan.THRONE, false) == 14
+            && ModTitan.shotTicks(ModTitan.DEV, false) == 15);
+        checkFlagships();
         System.out.println(bad == 0 ? "VDOOM VALUES-OK" : "VDOOM FAILED " + bad);
         if (bad != 0) System.exit(1);
+    }
+
+    static fr.testudo.spacecorsair.business.world.civil.GuardianCivilShip flagship(boolean police, Element chased) throws Exception {
+        java.lang.reflect.Field u = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        u.setAccessible(true);
+        fr.testudo.spacecorsair.business.world.civil.GuardianCivilShip g = (fr.testudo.spacecorsair.business.world.civil.GuardianCivilShip)
+            ((sun.misc.Unsafe) u.get(null)).allocateInstance(fr.testudo.spacecorsair.business.world.civil.GuardianCivilShip.class);
+        ModCapitals.Cap c = new ModCapitals.Cap();
+        c.f = ModCapitals.FACTIONS[0];
+        c.police = police;
+        ModCapitals.caps.put(g, c);
+        g.chasseTarget = chased;
+        g.maxLife = g.life = 1000000f;
+        return g;
+    }
+
+    /** Owner caps (2026-11-03): one shot takes 7 / 10% of a titan, 10 / 15% of a flagship. They were never reached: not in the target list. */
+    static void checkFlagships() throws Exception {
+        Element foe = new ModWreck(), pirate = new ModWreck();
+        foe.isPlayer = true;
+        Element hostile = flagship(false, foe), police = flagship(true, null), gone = flagship(true, null), calm = flagship(false, null);
+        Element busy = flagship(false, pirate);
+        gone.removed = true;
+        java.util.List<Element> out = new java.util.ArrayList<Element>();
+        ModCapitals.hostilesInto(java.util.Arrays.asList(foe, hostile, police, gone, calm, busy), out);
+        is("doomsday spares a flagship that fights pirates", !out.contains(busy));
+        is("doomsday targets: hostile flagship and police titan", out.contains(hostile) && out.contains(police));
+        is("doomsday spares neutral and removed flagships, and wrecks", out.size() == 2);
     }
 
     /** Use the flown hull and real form lookup, including Genesis (level and stage zero). */
