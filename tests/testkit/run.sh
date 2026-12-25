@@ -48,12 +48,11 @@ getdump() {
 json() { python3 -I -c 'import json,sys
 j=json.load(open(sys.argv[1]))
 sys.exit(0 if eval(sys.argv[2],{"j":j}) else 1)' "$1" "$2" 2>/dev/null; }
-# Targets spawn to the right (+x) of the ship: turn there with the left stick, then hold the fire button.
-attack() {
-  a shell input motionevent DOWN 220 860; sleep 0.2; a shell input motionevent MOVE ${1:-430 860}; sleep 0.8; a shell input motionevent UP ${1:-430 860}; sleep 0.3
-  a shell input motionevent DOWN 1962 940; sleep ${2:-6}
+# Targets spawn to the right (+x) of the ship and the turrets fire where the right stick points; the ship stays put.
+attack() { # DRAG_TO SECONDS
+  a shell input motionevent DOWN 1930 862; sleep 0.2; a shell input motionevent MOVE ${1:-2060 862}; sleep ${2:-6}
 }
-cease() { a shell input motionevent UP 1962 940; }
+cease() { a shell input motionevent UP 2060 862; }
 
 # ---- install, first start on the main profile
 timeout 20 adb root >/dev/null 2>&1; sleep 3; timeout 60 adb wait-for-device
@@ -97,7 +96,7 @@ range() { # TAG LABEL_WORD COMMAND...
   b=$(marks "spawned"); kit "$@"
   waitmark "spawned" $b 15 && pass "$tag spawned: $(grep 'ModTestKit.*spawned' $LG | tail -1 | sed 's/.*spawned//')" || { fail "$tag did not spawn"; shot no_$tag; return; }
   b=$(marks "cmd meter on"); kit cmd "meter on"; sleep 2; shot ${tag}_meter
-  for dir in "430 860" "222 650" "10 860" "222 1040"; do
+  for dir in "2060 862" "2052 912" "2052 812"; do
     attack "$dir" 8; shot ${tag}_fire; cease
     getdump $tag || { fail "$tag dump.json missing"; return; }
     json $OUT/results/dump_$tag.json 'j["hull"]+j["shield"]>0 and j["hits"]>0' && { DEALT=1; break; }
@@ -105,19 +104,34 @@ range() { # TAG LABEL_WORD COMMAND...
   json $OUT/results/dump_$tag.json "'$word' in j['label'] and all(k in j for k in ('seconds','wallSeconds','speed','hull','shield','taken','hits','byFamily'))" \
     && pass "$tag dump" || fail "$tag dump content"
 }
-range dummy dummy dummy 0 20
+range dummy dummy cmd "dummy 0 20 1100"
 for _ in 1 2 3 4; do dump; [ -f $OUT/last.xml ] && break; done
 grep -q 'DPS ' $OUT/last.xml 2>/dev/null && pass "overlay on screen" || log "WARN overlay text not in the UI tree (check the *_meter shots)"
-range class_dummy cruiser cmd "dummy cruiser 0 20"
+range class_dummy cruiser cmd "dummy cruiser 0 20 500"
 [ $DEALT = 1 ] && pass "meter counts player damage" || fail "no player damage counted on any dummy"
 b=$(marks "cmd clear"); kit cmd "clear"; waitmark "cmd clear" $b 10; a shell "rm -f $T/corsair_reaver"; sleep 3; shot cleared
+
+# ---- doomsday reach: Crimson Throne's nova against a flagship and against ordinary hulls, all inside the ring
+nova() { # TAG COMMAND
+  b=$(marks "spawned"); kit cmd "$2"; waitmark "spawned" $b 15 || { fail "nova $1: no target"; return; }
+  sleep 2; a shell input tap 1073 866; sleep 3; shot nova_$1; sleep 9
+  getdump nova_$1 || { fail "nova $1: no dump"; return; }
+  log "nova $1: $(python3 -I -c 'import json,sys; j=json.load(open(sys.argv[1])); print({k:j[k] for k in ("hull","shield","hits","oneShots","maxDoomPct")})' $OUT/results/dump_nova_$1.json)"
+}
+recharge() { kit cmd "speed 4"; sleep 50; kit cmd "speed 1"; }   # up to 90 s of game time
+nova frigate "dummy frigate 1 20 500"
+recharge
+nova flagship "dummy 0 20 500"
+recharge
+nova capital "dummy capital 1 20 500"
+kit cmd clear
 
 # ---- 2 and 3: a boss fight to its result, then one at speed 4
 fight() { # TAG SPEED
   log "fight $1"
   OUT=$OUT/results/$1 timeout 260 bash tools/testkit/sc_battle.sh boss 0 1 90 $2 > $OUT/results/$1.txt 2>&1 & FP=$!
   sleep 8; shot $1_start; k=0
-  while kill -0 $FP 2>/dev/null; do attack "430 860" 8; cease; k=$((k+1)); [ $k = 2 ] && shot $1_mid; done
+  while kill -0 $FP 2>/dev/null; do attack "2060 862" 8; cease; k=$((k+1)); [ $k = 2 ] && shot $1_mid; done
   wait $FP; rc=$?; shot $1_end
   grep '^{' $OUT/results/$1.txt | tail -1 > $OUT/results/$1.json
   log "fight $1 exit $rc: $(cat $OUT/results/$1.json)"

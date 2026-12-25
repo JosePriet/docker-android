@@ -17,6 +17,7 @@ sc_battle.sh cmd "reset | meter on|off | speed <1-4> | dump | clear"
 queue.py battles.txt [--retry-failed] [--timeout SEC]                    one command per line; rerun resumes
 ```
 Classes: frigate destroyer cruiser battlecruiser battleship capital titan; none = the faction's flagship.
+A flagship dummy shoots back; the same ship as class `titan` stays calm, like every class dummy.
 Factions: spartan reaver kretari varn ironclad helion warden (0-6).
 Commands go in through `/data/local/tmp/corsair_testkit`; answers come back in logcat, tag `ModTestKit`. No root needed.
 
