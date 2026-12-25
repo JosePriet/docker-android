@@ -338,3 +338,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **tempest** · v3 raises the amber X braces over a deep deck trench and lifts the three twins above the side plates.  
   Six forward rotaries and six stern grilles. Solid riveted keel and shadowed ribs beneath, with no luminous lattice.
+
+- **moth** · v3 lifts three forward twins along the spine between six deep hangars. Three drives flank each side of the needle tail.  
+  The dark keel stands off the wing undersides. Dimmed the lights below the six bay floors.
