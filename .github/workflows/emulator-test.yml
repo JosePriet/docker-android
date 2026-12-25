@@ -51,7 +51,7 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           emulator-build: ${{ matrix.build }}
-          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -no-snapshot -feature -HardwareDecoder
           disable-animations: true
           emulator-boot-timeout: 600
           script: STAGE=${{ matrix.stage }} MOV1_PACK=${{ github.workspace }}/mov1/movies-57-1.zip bash tests/ci/capture.sh ${{ matrix.game }}

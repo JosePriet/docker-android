@@ -10,3 +10,6 @@ the workflow of the commit named in the audit or thread (`git log --grep MOV1 --
   while a movie is tested. The pack is copied into `app_content/` as the updater leaves it (packs/ID.zip + active.txt).
 - `device_watch.sh`: runs on the device, samples the UI tree or the media services with timestamps.
 - `check.py`: turns the evidence into `out/mov1_checks.txt`; `tests/ci/verdict.py MOV1` requires every check.
+
+Emulator limits met here: the goldfish H.264 decoder drops half the frames (run with `-feature -HardwareDecoder`), and the
+game's own "Slow frames" window pauses the fight (the scenario answers it).

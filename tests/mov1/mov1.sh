@@ -30,10 +30,14 @@ to_begin() {  # splash > check > title > notices > the emergency card
 }
 wait_fight() { for k in $(seq 1 $2); do prologue_done && { mark "$1 fight"; return 0; }; sleep 0.5; done; mark "$1 no fight"; return 1; }
 wait_loss() { # the scripted loss kills the process; the game must come back by itself
-  P0=$(pid); s=$(date +%s)
-  while [ $(( $(date +%s) - s )) -lt 165 ]; do
+  P0=$(pid); s=$(date +%s); ask=1; next=10
+  while [ $(( $(date +%s) - s )) -lt 320 ]; do
     P1=$(pid); [ "$P1" != "$P0" ] && break
-    e=$(( $(date +%s) - s )); [ $((e % 25)) -ge 23 ] && shot $1_fight_$e; sleep 0.7
+    e=$(( $(date +%s) - s ))
+    if [ $e -ge $next ]; then   # the slow emulator raises the game's own "Slow frames" window, which pauses the fight: answer it once
+      if [ $ask = 1 ]; then tap_text "^Don.t ask again( |$)" $1_slow && ask=0; next=$((e + 6)); else shot $1_fight_$e; next=$((e + 40)); fi
+    fi
+    sleep 0.4
   done
   mark "$1 lost pid $P0"
   for k in $(seq 1 20); do P1=$(pid); [ -n "$P1" ] && [ "$P1" != "$P0" ] && { mark "$1 restarted pid $P1"; return 0; }; sleep 0.5; done
@@ -48,25 +52,27 @@ watched() {   # both sequences to their own end, tag full (movies) or slides (fa
   record $1_prelude 60; sleep 1.5; watch media $1_prelude 60; watch ui $1_prelude 60
   mark "$1 begin"; a shell input tap $BEGIN
   wait_fight $1 90; sleep 2; unwatch $1_prelude; shot $1_fight; state "$1 fight"; sleep 3; stoprec
-  record $1_recovery 180; watch media $1_recovery 200
-  wait_loss $1; watch ui $1_recovery 60
+  wait_loss $1; record $1_recovery 120; watch media $1_recovery 100; watch ui $1_recovery 100
   for k in $(seq 1 60); do sleep 1; [ "$(a shell "ls $MV/ui_$1_recovery.idx >/dev/null 2>&1 && grep -l 'Skip' $MV/w_$1_recovery_*.xml 2>/dev/null | wc -l" | tr -d '\r')" -ge 1 ] 2>/dev/null && break; done
-  mark "$1 rescue seen"; sleep 26; unwatch $1_recovery; sleep 4; stoprec; ending $1
+  mark "$1 rescue seen"; sleep 28; unwatch $1_recovery; sleep 4; stoprec; ending $1
 }
 skipped() {
   to_begin skip || return 1
-  record skip_prelude 40; sleep 1; watch media skip_prelude 40; mark "skip begin"; a shell input tap $BEGIN
-  sleep 2.5; dump skip_prelude; shot skip_prelude; XY=$(python3 tests/tap.py $OUT/last.xml "^Skip( |$)"); log "Skip at '$XY'"
-  mark "skip tap1"; a shell input tap $XY; wait_fight skip 40; sleep 2; shot skip_fight; unwatch skip_prelude; stoprec
-  record skip_recovery 180; watch media skip_recovery 200; wait_loss skip
+  # the button's place comes from the full part: a dump takes seconds, and the tap must fall inside the 13.5 s
+  a shell "cat $MV/w_full_prelude_*.xml" > $OUT/skip_button.xml; XY=$(python3 tests/tap.py $OUT/skip_button.xml "^Skip( |$)"); log "Skip at '$XY'"
+  watch media skip_prelude 40; sleep 1; mark "skip begin"; a shell input tap $BEGIN
+  sleep 4; shot skip_prelude
+  mark "skip tap1"; a shell input tap $XY; wait_fight skip 40; sleep 2; shot skip_fight; unwatch skip_prelude
+  wait_loss skip; watch media skip_recovery 100
   page skip_rescue 'text="Skip"' 15; mark "skip rescue seen"; sleep 1; shot skip_rescue; XY=$(python3 tests/tap.py $OUT/last.xml "^Skip( |$)"); log "Skip at '$XY'"
-  mark "skip tap2"; a shell input tap $XY; sleep 5; unwatch skip_recovery; dump skip_after; stoprec; ending skip
+  mark "skip tap2"; a shell input tap $XY; sleep 5; unwatch skip_recovery; ending skip
 }
 covers() {    # every hull through the emulator-only gift switch, then the cover picker with two angle images installed
   a shell "touch $T/corsair_titans; chmod 644 $T/corsair_titans"
   a shell am start -n $PKG/.activity.BuyInapp_ >/dev/null; sleep 5
-  for i in 1 2 3 4 5; do a shell input swipe 1000 900 1000 200 300; sleep 1; done
-  tap_text "id/txtGift" giftbox && { sleep 2; a shell input text CORSAIRDEV; sleep 1; a shell input keyevent KEYCODE_BACK; sleep 1; tap_text "id/btnGift" giftbtn; sleep 6; shot gift; }
+  for i in 1 2 3 4 5; do a shell input swipe 700 600 700 140 300; sleep 1; done
+  tap_text "id/txtGift" giftbox && { sleep 2; a shell input text CORSAIRDEV; sleep 1; a shell input keyevent KEYCODE_BACK; sleep 1; tap_text "id/btnGift" giftbtn; sleep 2; shot gift; }
+  a shell input keyevent KEYCODE_BACK; sleep 12; shot gift_flight   # the code is redeemed by the running game, not the store page
   a shell am force-stop $PKG; a shell "rm -f $T/corsair_titans"; sleep 2; start
   page covers_title 'text="START' 45 || return 1
   tap_text "^Change cover( |$)" covers_open; page covers_1 '(Use cover|In use|No covers)' 10; sleep 3; dump covers_1; shot covers_1; log "EVIDENCE cover 1: $(texts)"
@@ -77,7 +83,9 @@ covers() {    # every hull through the emulator-only gift switch, then the cover
 [ -s "$MOV1_PACK" ] || { log "no pack: $MOV1_PACK"; return; }
 
 a shell "rm -rf $MV; mkdir -p $MV; chmod 777 $MV"; timeout 25 adb push tests/mov1/device_watch.sh $MV/watch.sh >/dev/null
-a shell "svc power stayon true; settings put system screen_off_timeout 1800000; svc wifi disable; svc data disable"; sleep 3
+a shell "svc power stayon true; settings put system screen_off_timeout 1800000; svc wifi disable; svc data disable"
+# two thirds of the size at the same dp layout: software GL has to draw the game behind the movie
+a shell "wm size 720x1520; wm density 293"; sleep 6; a shell wm size > $OUT/mov1_size.txt
 fresh full; pack_in; watched full; need full
 a shell dumpsys media.metrics > $OUT/mov1_metrics_full.txt 2>&1
 fresh skip; pack_in; skipped; need skip; covers; need covers

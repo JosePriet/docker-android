@@ -6,6 +6,7 @@ while [ $(date +%s) -lt $end ] && [ ! -f $D/stop_$TAG ]; do
   if [ $K = ui ]; then
     f=$D/w_${TAG}_$(printf %03d $i).xml; uiautomator dump $f >/dev/null 2>&1
     echo "$s $(date +%s.%N) $(basename $f) $([ -s $f ] && echo ok || echo none)" >> $D/ui_$TAG.idx
+    sleep 0.6
   else
     { echo "T $s pid=$(pidof $P)"
       ls -l /data/data/$P/cache | grep mission- | sed 's/^/CACHE /'
@@ -13,6 +14,6 @@ while [ $(date +%s) -lt $end ] && [ ! -f $D/stop_$TAG ]; do
       dumpsys audio | grep -E 'AudioPlaybackConfiguration|state:started' | sed 's/^/AU /'
     } >> $D/media_$TAG.txt
     [ $i = 6 ] && dumpsys media.audio_flinger > $D/flinger_$TAG.txt 2>&1
-    sleep 0.3
+    sleep 0.7
   fi
 done

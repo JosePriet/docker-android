@@ -104,9 +104,9 @@ def playing(lines):
 def video_box(xmls):
     for x in xmls:
         m = re.search(r'class="android\.widget\.VideoView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
-        r = re.search(r'bounds="\[0,0\]\[(\d+),(\d+)\]"', x)
+        r = (list(re.finditer(r"(\d{3,4})x(\d{3,4})", text("mov1_size.txt"))) or [None])[-1]   # the whole screen: the dialog leaves out the navigation bar
         if m and r:
-            w, h = map(int, r.groups())
+            h, w = sorted(map(int, r.groups()))
             a = list(map(int, m.groups()))
             return a[0] / w, a[1] / h, a[2] / w, a[3] / h
     return None
@@ -137,7 +137,11 @@ def full(m):
         md = media(tag)
         on = [(t, l) for t, l in md if playing(l)]
         body = "\n".join("\n".join(l) for _, l in on)
-        check(part + " sound track open", bool(on) and bool(re.search(r"mp4a|aac|AudioOutput|AudioTrack", body)), "%d samples with the movie open" % len(on))
+        # the movie's own player (VideoView = CONTENT_TYPE_MOVIE) counted as an active sound source, and an AAC track decoded
+        loud = sum(any("android.media.MediaPlayer" in y and "state:started" in y and "CONTENT_TYPE_MOVIE" in y for y in l) for _, l in on)
+        aac = re.search(r"mediaplayer\.audio\.mime=audio/mp4a-latm[^}]*durationMs=%d\d\d[^}]*video/avc" % dur, text("mov1_metrics_full.txt"))
+        f = re.findall(r"numFramesTotal\((\d+)\), numFramesDropped\((\d+)\)", body)
+        check(part + " sound track open", loud >= 3 and aac, "started in %d of %d samples, AAC decoded: %s; video frames (total, dropped) %s" % (loud, len(on), bool(aac), f[-1:]))
         gone = [t for t, l in md if on and t > on[-1][0]]
         left = any(l.startswith("CACHE ") for l in (md[-1][1] if md else ["CACHE none"]))
         check(part + " player released", bool(gone) and not left, "%d samples after the last use, copy left in cache: %s" % (len(gone), left))
@@ -152,7 +156,7 @@ def after(tag, m):
     ok = "<hierarchy" in x and 'package="fr.testudo.spacecorsair"' in x and 'text="Skip"' not in x and "VideoView" not in x
     block = text("mov1_state.txt").partition("== %s after" % tag)[2].partition("== ")[0]
     pid = re.search(r"^pid (\d+)", block, re.M)
-    check(tag + " flight after the rescue", ok and "spacecorsair" in block and pid and when(m, tag + " end"),
+    check(tag + " flight after the rescue", ok and when(m, tag + " restarted") and "spacecorsair" in block and pid and when(m, tag + " end"),
           "pid %s, texts %s" % (pid and pid[1], re.findall(r'text="([^"]+)"', x)[:4]))
 
 
