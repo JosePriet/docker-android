@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModPrologue;->requestBegin()V
+    value = Lfr/testudo/spacecorsair/mod/ModPrologue;->watchBegin()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,12 +18,18 @@
 
 
 # instance fields
-.field final synthetic val$a:Landroid/app/Activity;
+.field retried:Z
+
+.field since:J
+
+.field final synthetic val$ticket:I
+
+.field final synthetic val$ui:Landroid/os/Handler;
 
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;)V
-    .registers 2
+.method constructor <init>(ILandroid/os/Handler;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -31,8 +37,10 @@
     .end annotation
 
     .prologue
-    .line 125
-    iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+    .line 139
+    iput p1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ticket:I
+
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ui:Landroid/os/Handler;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,206 +50,267 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 11
 
     .prologue
-    .line 127
+    const-wide/16 v8, 0x0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    const/4 v0, 0x0
+
+    .line 143
+    iget v3, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ticket:I
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->watch:I
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$000()I
+
+    move-result v4
+
+    if-ne v3, v4, :cond_19
+
     # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->pending:Z
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$000()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_3c
-
-    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$100()Z
 
-    move-result v0
+    move-result v3
 
-    if-nez v0, :cond_3c
+    if-eqz v3, :cond_19
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$200()Z
 
-    sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+    move-result v3
 
-    iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->mainActivity:Lfr/testudo/spacecorsair/activity/Main;
+    if-eqz v3, :cond_1a
 
-    if-ne v0, v1, :cond_3c
+    .line 178
+    :cond_19
+    :goto_19
+    return-void
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+    .line 144
+    :cond_1a
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
-    invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
+    move-result-wide v4
 
-    move-result v0
+    .line 145
+    sget-object v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
-    if-nez v0, :cond_3c
+    iget-object v3, v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->mainActivity:Lfr/testudo/spacecorsair/activity/Main;
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+    .line 146
+    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Lfr/testudo/spacecorsair/mod/ModBriefing;
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$300()Lfr/testudo/spacecorsair/mod/ModBriefing;
 
-    .line 128
-    invoke-virtual {v0}, Landroid/app/Activity;->hasWindowFocus()Z
+    move-result-object v6
 
-    move-result v0
+    .line 147
+    if-eqz v6, :cond_3e
 
-    if-eqz v0, :cond_3c
+    iget-object v7, v6, Lfr/testudo/spacecorsair/mod/ModBriefing;->a:Landroid/app/Activity;
+
+    if-ne v7, v3, :cond_38
+
+    invoke-virtual {v6}, Lfr/testudo/spacecorsair/mod/ModBriefing;->gone()Z
+
+    move-result v7
+
+    if-nez v7, :cond_38
+
+    invoke-virtual {v6}, Lfr/testudo/spacecorsair/mod/ModBriefing;->isShowing()Z
+
+    move-result v7
+
+    if-nez v7, :cond_3e
+
+    .line 148
+    :cond_38
+    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModPrologue;->dismissed(Lfr/testudo/spacecorsair/mod/ModBriefing;)V
+
+    .line 149
+    :try_start_3b
+    invoke-virtual {v6}, Lfr/testudo/spacecorsair/mod/ModBriefing;->leave()V
+    :try_end_3e
+    .catch Ljava/lang/RuntimeException; {:try_start_3b .. :try_end_3e} :catch_b7
+
+    .line 151
+    :cond_3e
+    :goto_3e
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+
+    move-result v6
+
+    if-nez v6, :cond_4e
+
+    sget-boolean v6, Lfr/testudo/spacecorsair/mod/ModEntry;->hold:Z
+
+    if-nez v6, :cond_4e
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModUpdate;->waitForUpdate()Z
 
-    move-result v0
+    move-result v6
 
-    if-nez v0, :cond_3c
+    if-eqz v6, :cond_5a
 
-    .line 129
-    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Ljava/lang/ref/WeakReference;
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$200()Ljava/lang/ref/WeakReference;
+    .line 152
+    :cond_4e
+    iput-wide v8, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
-    move-result-object v0
+    iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
-    if-eqz v0, :cond_3d
+    .line 177
+    :cond_52
+    :goto_52
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$ui:Landroid/os/Handler;
 
-    # getter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Ljava/lang/ref/WeakReference;
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$200()Ljava/lang/ref/WeakReference;
+    const-wide/16 v2, 0xfa
 
-    move-result-object v0
+    invoke-virtual {v0, p0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    goto :goto_19
 
-    move-result-object v0
+    .line 154
+    :cond_5a
+    iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+    cmp-long v6, v6, v8
 
-    if-ne v0, v1, :cond_3d
+    if-nez v6, :cond_62
 
-    .line 146
-    :cond_3c
-    :goto_3c
-    return-void
+    iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
-    .line 130
-    :cond_3d
-    const/4 v0, 0x0
+    .line 155
+    :cond_62
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModDev;->noDialog(Ljava/lang/String;)Z
 
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->noDialog(Ljava/lang/String;)Z
+    move-result v6
 
-    move-result v0
+    if-nez v6, :cond_76
 
-    if-eqz v0, :cond_49
+    iget-boolean v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
-    const/4 v0, 0x1
+    if-eqz v6, :cond_7a
 
+    iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
+
+    sub-long v6, v4, v6
+
+    invoke-static {v6, v7, v2}, Lfr/testudo/spacecorsair/mod/ModPrologue;->expired(JZ)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7a
+
+    .line 156
+    :cond_76
     # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->accepted:Z
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$102(Z)Z
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$202(Z)Z
 
-    goto :goto_3c
+    goto :goto_19
 
-    .line 132
-    :cond_49
-    :try_start_49
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
+    .line 159
+    :cond_7a
+    iget-boolean v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
-    move-result v1
+    if-nez v6, :cond_88
 
-    .line 133
-    new-instance v2, Landroid/app/AlertDialog$Builder;
+    iget-wide v6, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->since:J
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
+    sub-long/2addr v4, v6
 
-    const/4 v3, 0x2
+    invoke-static {v4, v5, v0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->expired(JZ)Z
 
-    invoke-direct {v2, v0, v3}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;I)V
+    move-result v4
 
-    .line 134
-    if-eqz v1, :cond_93
+    if-eqz v4, :cond_88
 
-    const-string v0, "Pr\u00f3logo  /  Se\u00f1al de auxilio"
+    move v0, v2
 
-    :goto_59
-    invoke-virtual {v2, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    .line 160
+    :cond_88
+    if-eqz v0, :cond_8c
 
-    move-result-object v2
+    iput-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->retried:Z
 
-    .line 135
-    if-eqz v1, :cond_96
+    .line 161
+    :cond_8c
+    if-eqz v3, :cond_52
 
-    const-string v0, "La recompensa era una trampa. La Bloodforge bloquea la salida.\n\nMant\u00e9n la distancia y esquiva la embestida. Resiste dos minutos."
+    invoke-virtual {v3}, Landroid/app/Activity;->isFinishing()Z
 
-    :goto_61
-    invoke-virtual {v2, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
+    move-result v2
 
-    move-result-object v0
+    if-nez v2, :cond_52
+
+    if-nez v0, :cond_9c
+
+    invoke-virtual {v3}, Landroid/app/Activity;->hasWindowFocus()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_52
+
+    .line 164
+    :cond_9c
+    :try_start_9c
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModBriefing;
 
     const/4 v2, 0x0
 
-    .line 137
-    invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setCancelable(Z)Landroid/app/AlertDialog$Builder;
+    new-instance v4, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;
 
-    move-result-object v2
+    invoke-direct {v4, p0, v3}, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModPrologue$1;Landroid/app/Activity;)V
 
-    .line 138
-    if-eqz v1, :cond_99
+    invoke-direct {v0, v3, v2, v4}, Lfr/testudo/spacecorsair/mod/ModBriefing;-><init>(Landroid/app/Activity;ILjava/lang/Runnable;)V
+    :try_end_a7
+    .catch Ljava/lang/RuntimeException; {:try_start_9c .. :try_end_a7} :catch_b9
 
-    const-string v0, "Comenzar"
+    .line 170
+    :try_start_a7
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModBriefing;->begin()V
 
-    :goto_6e
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;
+    .line 171
+    # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Lfr/testudo/spacecorsair/mod/ModBriefing;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$302(Lfr/testudo/spacecorsair/mod/ModBriefing;)Lfr/testudo/spacecorsair/mod/ModBriefing;
+    :try_end_ad
+    .catch Ljava/lang/RuntimeException; {:try_start_a7 .. :try_end_ad} :catch_ae
 
-    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModPrologue$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModPrologue$1;)V
+    goto :goto_52
 
-    invoke-virtual {v2, v0, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
+    .line 172
+    :catch_ae
+    move-exception v1
 
-    move-result-object v0
+    .line 173
+    :goto_af
+    if-eqz v0, :cond_52
 
-    .line 142
-    invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
+    :try_start_b1
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModBriefing;->leave()V
+    :try_end_b4
+    .catch Ljava/lang/RuntimeException; {:try_start_b1 .. :try_end_b4} :catch_b5
 
-    move-result-object v0
+    goto :goto_52
 
-    .line 143
-    new-instance v1, Ljava/lang/ref/WeakReference;
-
-    iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModPrologue$1;->val$a:Landroid/app/Activity;
-
-    invoke-direct {v1, v2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
-
-    # setter for: Lfr/testudo/spacecorsair/mod/ModPrologue;->cardOwner:Ljava/lang/ref/WeakReference;
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModPrologue;->access$202(Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;
-
-    .line 144
-    const/4 v1, -0x1
-
-    invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
-
-    move-result-object v0
-
-    const v1, -0x1747b6
-
-    invoke-virtual {v0, v1}, Landroid/widget/Button;->setTextColor(I)V
-
-    goto :goto_3c
-
-    .line 145
-    :catch_91
+    :catch_b5
     move-exception v0
 
-    goto :goto_3c
+    goto :goto_52
 
-    .line 134
-    :cond_93
-    const-string v0, "Prologue  /  Distress signal"
+    .line 149
+    :catch_b7
+    move-exception v6
 
-    goto :goto_59
+    goto :goto_3e
 
-    .line 136
-    :cond_96
-    const-string v0, "The bounty was a trap. The Bloodforge blocks your escape.\n\nKeep your distance and dodge the ram. Hold out for two minutes."
+    .line 172
+    :catch_b9
+    move-exception v0
 
-    goto :goto_61
+    move-object v0, v1
 
-    .line 138
-    :cond_99
-    const-string v0, "Begin"
-    :try_end_9b
-    .catch Landroid/view/WindowManager$BadTokenException; {:try_start_49 .. :try_end_9b} :catch_91
-
-    goto :goto_6e
+    goto :goto_af
 .end method

@@ -69,7 +69,7 @@
     .registers 3
 
     .prologue
-    .line 349
+    .line 350
     const/16 v0, 0x9
 
     new-array v0, v0, [Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
@@ -143,7 +143,7 @@
 
     const/4 v2, 0x0
 
-    .line 350
+    .line 351
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v1, "ESCORT"
@@ -168,7 +168,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->ESCORT:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 351
+    .line 352
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "DEFEND"
@@ -195,7 +195,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->DEFEND:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 352
+    .line 353
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "AMBUSH"
@@ -222,7 +222,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->AMBUSH:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 353
+    .line 354
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "SALVAGE"
@@ -249,7 +249,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->SALVAGE:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 354
+    .line 355
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "BOUNTY"
@@ -276,7 +276,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->BOUNTY:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 355
+    .line 356
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "BLOCKADE"
@@ -299,7 +299,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->BLOCKADE:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 356
+    .line 357
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "FACTION_WAR"
@@ -326,7 +326,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->FACTION_WAR:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 357
+    .line 358
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v4, "RESCUE"
@@ -357,7 +357,7 @@
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->RESCUE:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 358
+    .line 359
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     const-string v1, "RACE"
@@ -386,7 +386,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->RACE:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
-    .line 349
+    .line 350
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->$values()[Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     move-result-object v0
@@ -411,26 +411,26 @@
     .end annotation
 
     .prologue
-    .line 365
+    .line 366
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
-    .line 366
+    .line 367
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->actor:Lfr/testudo/spacecorsair/mod/ModEvents$Actor;
 
-    .line 367
+    .line 368
     iput-object p4, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->action:Lfr/testudo/spacecorsair/mod/ModEvents$Action;
 
-    .line 368
+    .line 369
     iput-object p5, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->brief:Ljava/lang/String;
 
-    .line 369
+    .line 370
     invoke-static {p6}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
 
     move-result-object v0
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->triggers:Ljava/util/List;
 
-    .line 370
+    .line 371
     return-void
 .end method
 
@@ -438,7 +438,7 @@
     .registers 2
 
     .prologue
-    .line 349
+    .line 350
     const-class v0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -454,7 +454,7 @@
     .registers 1
 
     .prologue
-    .line 349
+    .line 350
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->$VALUES:[Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
     invoke-virtual {v0}, [Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->clone()Ljava/lang/Object;
@@ -476,7 +476,7 @@
 
     const/4 v1, 0x0
 
-    .line 373
+    .line 374
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->triggers:Ljava/util/List;
 
     iget-object v3, p1, Lfr/testudo/spacecorsair/mod/ModEvents$Context;->trigger:Lfr/testudo/spacecorsair/mod/ModEvents$Trigger;
@@ -489,12 +489,12 @@
 
     move v0, v1
 
-    .line 377
+    .line 378
     :cond_d
     :goto_d
     return v0
 
-    .line 374
+    .line 375
     :cond_e
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->FACTION_WAR:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 
@@ -516,7 +516,7 @@
 
     iget-object v3, p1, Lfr/testudo/spacecorsair/mod/ModEvents$Context;->faction:Ljava/lang/String;
 
-    .line 375
+    .line 376
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModRep;->index(Ljava/lang/String;)I
 
     move-result v3
@@ -538,7 +538,7 @@
 
     goto :goto_d
 
-    .line 376
+    .line 377
     :cond_34
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModEvents$Objective;->ESCORT:Lfr/testudo/spacecorsair/mod/ModEvents$Objective;
 

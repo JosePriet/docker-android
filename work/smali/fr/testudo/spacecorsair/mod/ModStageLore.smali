@@ -590,7 +590,7 @@
 
     aput-object v3, v2, v6
 
-    const-string v3, "Awakening: split wingtips and darker plates. The prototype starts answering its own diagnostics before the crew asks."
+    const-string v3, "Awakening: split wingtips and darker plates. The thrusters answer the helm faster, and the prototype starts answering its own diagnostics before the crew asks."
 
     aput-object v3, v2, v7
 
@@ -2015,7 +2015,7 @@
 
     aput-object v3, v2, v6
 
-    const-string v3, "Despertar: puntas de ala divididas y placas m\u00e1s oscuras. El prototipo empieza a responder sus propios diagn\u00f3sticos antes de que la tripulaci\u00f3n pregunte."
+    const-string v3, "Despertar: puntas de ala divididas y placas m\u00e1s oscuras. Los propulsores responden antes al tim\u00f3n, y el prototipo empieza a responder sus propios diagn\u00f3sticos antes de que la tripulaci\u00f3n pregunte."
 
     aput-object v3, v2, v7
 
@@ -2023,7 +2023,7 @@
 
     aput-object v3, v2, v8
 
-    const-string v3, "Verdugo: un casco de acero descansa sobre una plataforma giratoria en popa, con un ca\u00f1\u00f3n en la boca. Gira hacia delante para disparar. Se abre otro montaje en el flanco."
+    const-string v3, "Verdugo: un yelmo de acero descansa sobre una plataforma giratoria en popa, con un ca\u00f1\u00f3n en la boca. Gira hacia delante para disparar. Se abre otro montaje en el flanco."
 
     aput-object v3, v2, v9
 

@@ -19,7 +19,7 @@
     .registers 2
 
     .prologue
-    .line 459
+    .line 478
     const-string v0, "Download size changed. Check the new size and try again."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModUpdate;->tr(Ljava/lang/String;)Ljava/lang/String;

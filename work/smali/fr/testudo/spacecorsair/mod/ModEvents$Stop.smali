@@ -35,30 +35,30 @@
     .registers 8
 
     .prologue
-    .line 420
+    .line 421
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 421
+    .line 422
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->action:Lfr/testudo/spacecorsair/mod/ModEvents$Action;
 
-    .line 422
+    .line 423
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->actor:Lfr/testudo/spacecorsair/mod/ModEvents$Actor;
 
-    .line 423
+    .line 424
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->art:Ljava/lang/String;
 
-    .line 424
+    .line 425
     iput p4, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->distance:I
 
-    .line 425
+    .line 426
     iput p5, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->count:I
 
-    .line 426
+    .line 427
     iput p6, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->required:I
 
-    .line 427
+    .line 428
     iput p7, p0, Lfr/testudo/spacecorsair/mod/ModEvents$Stop;->holdSeconds:I
 
-    .line 428
+    .line 429
     return-void
 .end method

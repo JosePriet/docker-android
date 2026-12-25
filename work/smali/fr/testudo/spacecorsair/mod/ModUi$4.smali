@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 205
+    .line 206
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModUi$4;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 3
 
     .prologue
-    .line 205
+    .line 206
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUi$4;->val$activity:Landroid/app/Activity;
 
     # invokes: Lfr/testudo/spacecorsair/mod/ModUi;->sellJunk(Landroid/app/Activity;)V

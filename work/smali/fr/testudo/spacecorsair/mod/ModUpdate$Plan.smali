@@ -56,23 +56,23 @@
 
     const-wide/16 v4, 0x0
 
-    .line 283
+    .line 296
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 284
+    .line 297
     iput-object p4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->manifest:Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;
 
-    .line 285
+    .line 298
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->installed:Ljava/io/File;
 
-    .line 286
+    .line 299
     new-instance v0, Ljava/io/File;
 
     const-string v6, "apk"
 
     invoke-direct {v0, p1, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 287
+    .line 300
     new-instance v6, Ljava/io/File;
 
     const-string v7, "new.apk"
@@ -81,7 +81,7 @@
 
     iput-object v6, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->apk:Ljava/io/File;
 
-    .line 288
+    .line 301
     new-instance v6, Ljava/io/File;
 
     const-string v7, "update.scp"
@@ -90,7 +90,7 @@
 
     iput-object v6, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->delta:Ljava/io/File;
 
-    .line 289
+    .line 302
     iget v0, p4, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkBuild:I
 
     if-le v0, p3, :cond_61
@@ -108,7 +108,7 @@
     :goto_32
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->game:Z
 
-    .line 290
+    .line 303
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->game:Z
 
     if-eqz v0, :cond_63
@@ -120,19 +120,19 @@
     :goto_3b
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->browser:Z
 
-    .line 291
+    .line 304
     new-instance v6, Ljava/util/HashMap;
 
     invoke-direct {v6}, Ljava/util/HashMap;-><init>()V
 
-    .line 292
+    .line 305
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;
 
     invoke-direct {v0, p1, p4, p3, v6}, Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;-><init>(Ljava/io/File;Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;ILjava/util/Map;)V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->content:Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;
 
-    .line 293
+    .line 306
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->game:Z
 
     if-eqz v0, :cond_65
@@ -146,7 +146,7 @@
     :goto_54
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->afterInstall:Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;
 
-    .line 294
+    .line 307
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->game:Z
 
     if-nez v0, :cond_68
@@ -157,29 +157,29 @@
 
     iput-wide v4, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->bytes:J
 
-    .line 302
+    .line 315
     :goto_60
     return-void
 
     :cond_61
     move v0, v2
 
-    .line 289
+    .line 302
     goto :goto_32
 
     :cond_63
     move v0, v2
 
-    .line 290
+    .line 303
     goto :goto_3b
 
-    .line 293
+    .line 306
     :cond_65
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->content:Lfr/testudo/spacecorsair/mod/ModUpdate$Packs;
 
     goto :goto_54
 
-    .line 295
+    .line 308
     :cond_68
     iget-wide v6, p4, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
 
@@ -204,7 +204,7 @@
 
     throw v0
 
-    .line 296
+    .line 309
     :cond_7f
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->browser:Z
 
@@ -224,7 +224,7 @@
 
     if-nez v0, :cond_b2
 
-    .line 297
+    .line 310
     :goto_91
     if-nez v1, :cond_97
 
@@ -238,18 +238,18 @@
     :goto_98
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->patch:Lfr/testudo/spacecorsair/mod/ModUpdate$Patch;
 
-    .line 298
+    .line 311
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->browser:Z
 
     if-eqz v0, :cond_bd
 
     iget-wide v0, p4, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
 
-    .line 299
+    .line 312
     :goto_a0
     iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->bytes:J
 
-    .line 301
+    .line 314
     const-wide/32 v0, 0x1400000
 
     iget-wide v2, p4, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
@@ -272,10 +272,10 @@
     :cond_b2
     move v1, v2
 
-    .line 296
+    .line 309
     goto :goto_91
 
-    .line 297
+    .line 310
     :cond_b4
     invoke-static {p2}, Lfr/testudo/spacecorsair/mod/ModContent;->sha256(Ljava/io/File;)Ljava/lang/String;
 
@@ -287,7 +287,7 @@
 
     goto :goto_98
 
-    .line 298
+    .line 311
     :cond_bd
     if-eqz v1, :cond_c1
 
@@ -312,7 +312,7 @@
 
     goto :goto_a0
 
-    .line 299
+    .line 312
     :cond_d0
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->delta:Ljava/io/File;
 
@@ -330,7 +330,7 @@
 
     goto :goto_a0
 
-    .line 301
+    .line 314
     :cond_df
     iget-wide v0, p4, Lfr/testudo/spacecorsair/mod/ModUpdate$Manifest;->apkSize:J
 
@@ -349,7 +349,7 @@
     .registers 2
 
     .prologue
-    .line 303
+    .line 316
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModUpdate$Plan;->game:Z
 
     if-nez v0, :cond_a

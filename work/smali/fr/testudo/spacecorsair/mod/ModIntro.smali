@@ -18,46 +18,54 @@
     .registers 1
 
     .prologue
-    .line 50
+    .line 51
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPrologue;->draw(Ljavax/microedition/khronos/opengles/GL10;)V
 
-    .line 51
+    .line 52
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModSkill;->drawHud(Ljavax/microedition/khronos/opengles/GL10;)V
 
-    .line 52
+    .line 53
     return-void
 .end method
 
 .method public static dt(J)J
-    .registers 4
+    .registers 6
 
     .prologue
-    .line 36
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->preFrame()V
-
-    .line 37
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->waiting()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_c
-
     const-wide/16 v0, 0x0
 
-    .line 39
-    :goto_b
+    .line 36
+    sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModEntry;->hold:Z
+
+    if-eqz v2, :cond_a
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModNotice;->capture()V
+
+    .line 40
+    :cond_9
+    :goto_9
     return-wide v0
 
+    .line 37
+    :cond_a
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->preFrame()V
+
     .line 38
-    :cond_c
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->preFrame()V
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
+
+    move-result v2
+
+    if-nez v2, :cond_9
 
     .line 39
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->preFrame()V
+
+    .line 40
     invoke-static {p0, p1}, Lfr/testudo/spacecorsair/mod/ModVfx;->warp(J)J
 
     move-result-wide v0
 
-    goto :goto_b
+    goto :goto_9
 .end method
 
 .method public static firstStart()V
@@ -85,14 +93,47 @@
     .registers 8
 
     .prologue
-    .line 45
+    .line 46
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->waiting()Z
 
     move-result v0
 
-    if-nez v0, :cond_a
+    if-nez v0, :cond_10
 
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPrologue;->active:Z
+
+    if-nez v0, :cond_10
+
+    invoke-static/range {p0 .. p6}, Lfr/testudo/spacecorsair/mod/ModEntry;->defer(Lfr/testudo/spacecorsair/engine/GameThread;IIIIZLjava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_12
+
+    :cond_10
+    const/4 v0, 0x1
+
+    :goto_11
+    return v0
+
+    :cond_12
+    const/4 v0, 0x0
+
+    goto :goto_11
+.end method
+
+.method public static isActive()Z
+    .registers 1
+
+    .prologue
+    .line 31
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModEntry;->hold:Z
+
+    if-nez v0, :cond_a
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->waiting()Z
+
+    move-result v0
 
     if-eqz v0, :cond_c
 
@@ -106,18 +147,6 @@
     const/4 v0, 0x0
 
     goto :goto_b
-.end method
-
-.method public static isActive()Z
-    .registers 1
-
-    .prologue
-    .line 31
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->waiting()Z
-
-    move-result v0
-
-    return v0
 .end method
 
 .method static saveIsNew()Z
@@ -188,10 +217,25 @@
     .registers 2
 
     .prologue
-    .line 42
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->waiting()Z
+    .line 43
+    sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModEntry;->hold:Z
+
+    if-nez v0, :cond_a
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPrologue;->visible()Z
 
     move-result v0
 
+    if-eqz v0, :cond_c
+
+    :cond_a
+    const/4 v0, 0x1
+
+    :goto_b
     return v0
+
+    :cond_c
+    const/4 v0, 0x0
+
+    goto :goto_b
 .end method
