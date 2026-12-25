@@ -11,7 +11,8 @@ sudo python3 -m pip install -q --break-system-packages numpy==2.5.3 scipy==1.18.
 python3 -I tools/cinematic/render.py "$PWD" "$O/apk/res/drawable-nodpi-v4" "$O/src/video"
 cp tests/mov1/covers/*.webp work/packcovers/covers/index.json "$O/src/covers/"
 python3 -I tools/updates/pack_build.py "$O/src" "$O/movies-58-1.zip" --id movies-58-1 --build 58
-sha256sum "$O"/src/video/*.mp4 "$O/movies-58-1.zip" | tee out/mov1_media.txt
+python3 -I tools/updates/pack_build.py "$O/src" "$O/movies-57-1.zip" --id movies-57-1 --build 57   # for the comparison with the released v50
+sha256sum "$O"/src/video/*.mp4 "$O"/movies-5?-1.zip | tee out/mov1_media.txt
 
 # The candidate itself must not become public (this repository is), so the runner builds it. As in
 # scripts/test-build-integrity.sh the test key and its pin exist only in a disposable clone. The APK stays outside out/.
@@ -27,7 +28,7 @@ git clone --quiet --no-local "$PWD" "$B"
   MODVER_NAME=v51 bash scripts/check.sh 58 )
 unset LD_LIBRARY_PATH
 mkdir -p scenario/tests/apks; A=scenario/tests/apks/space-corsair-v51.apk
-cp "$B/out/space-corsair-mod-signed-v58.apk" $A
+cp "$B/out/space-corsair-mod-signed-v58.apk" $A; mv "$O/v50.apk" scenario/tests/apks/space-corsair-v50.apk
 # Same content as the candidate out/space-corsair-mod-signed-v58.apk (sha256 d19bce94...) apart from the signature:
 # every other file byte for byte, and the disassembled code.
 unzip -p $A classes.dex >"$O/c.dex"

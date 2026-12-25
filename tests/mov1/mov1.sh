@@ -1,7 +1,8 @@
 # Sourced by tests/run.sh (STAGE=MOV1) after the install of the v51 candidate. Collects evidence only; check.py judges.
 # Parts: full (both movies to the end), quiet (the same without UI and service dumps), skip (Skip on both, with a screen
 # recording of the cold start, the hand-over to the fight and the restart), covers (angle images), slow (rescue movie with
-# a starved decoder), slides (no pack: timed slides), back (Home during the prelude), frozen (decoder stops for 9 s).
+# a starved decoder), slides (no pack: timed slides), back (Home during the prelude), frozen (decoder stops for 9 s),
+# old1 new1 old2 (prelude of the released v50, the candidate and v50 again: what the runner itself does to speed and hand-over).
 LG=$OUT/logcat_live.txt; T=/data/local/tmp; DD=/data/data/$PKG; MV=$T/mov
 # as in run.sh, but never the tree of an earlier page when uiautomator fails
 dump() { rm -f $OUT/last.xml; timeout 12 adb shell "rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml" >/dev/null 2>&1 && timeout 10 adb pull /sdcard/ui.xml "$OUT/ui_$1.xml" >/dev/null 2>&1 && cp "$OUT/ui_$1.xml" $OUT/last.xml; }
@@ -19,10 +20,10 @@ unwatch() { a shell "touch $MV/stop_$1"; }
 prologue_done() { a shell cat $DD/shared_prefs/modqol.xml 2>/dev/null | grep -q 'v46_prologue_done" value="true"'; }
 state() { { echo "== $1"; a shell "ls -l $DD/cache; cat $DD/shared_prefs/corsair_launch.xml; cat $DD/app_content/active.txt; dumpsys activity activities | grep -m1 -E 'mResumedActivity|topResumedActivity'"; echo "pid $(pid)"; } >> $OUT/mov1_state.txt 2>&1; }
 
-pack_in() {   # as ModUpdate leaves it: app_content/packs/ID.zip and active.txt, owned by the app
-  sum=$(sha256sum "$MOV1_PACK" | cut -d' ' -f1)
-  timeout 90 adb push "$MOV1_PACK" $MV/pack.zip >/dev/null
-  a shell "u=\$(stat -c %u $DD); c=\$(ls -Zd $DD | cut -d' ' -f1); mkdir -p $DD/app_content/packs && cp $MV/pack.zip $DD/app_content/packs/movies-58-1.zip && echo movies-58-1 $sum > $DD/app_content/active.txt && chown -R \$u:\$u $DD/app_content && chmod -R 771 $DD/app_content && chcon -R \$c $DD/app_content; ls -lZR $DD/app_content" | tee -a $OUT/mov1_pack.txt
+pack_in() {   # [build] as ModUpdate leaves it: app_content/packs/ID.zip and active.txt, owned by the app
+  B=${1:-58}; F=${MOV1_PACK/58/$B}; sum=$(sha256sum "$F" | cut -d' ' -f1)
+  timeout 90 adb push "$F" $MV/pack.zip >/dev/null
+  a shell "u=\$(stat -c %u $DD); c=\$(ls -Zd $DD | cut -d' ' -f1); mkdir -p $DD/app_content/packs && cp $MV/pack.zip $DD/app_content/packs/movies-$B-1.zip && echo movies-$B-1 $sum > $DD/app_content/active.txt && chown -R \$u:\$u $DD/app_content && chmod -R 771 $DD/app_content && chcon -R \$c $DD/app_content; ls -lZR $DD/app_content" | tee -a $OUT/mov1_pack.txt
 }
 fresh() {     # a new player: no save, no pack, no network, no test flag
   a shell am force-stop $PKG; a shell pm clear $PKG; a shell "rm -f $T/corsair_*"; mark "fresh $1"
@@ -59,15 +60,15 @@ watched() {   # both sequences to their own end, tag full (movies) or slides (fa
   mark "$1 begin"; a shell input tap $BEGIN
   wait_fight $1 90; sleep 8; unwatch $1_prelude; shot $1_fight; state "$1 fight"
   a shell dumpsys media.metrics > $OUT/mov1_metrics_$1_prelude.txt 2>&1
-  wait_loss $1; watch shots $1_recovery 100; watch media $1_recovery 100; watch ui $1_recovery 100
+  wait_loss $1; watch shots $1_recovery 120; watch media $1_recovery 120; watch ui $1_recovery 120
   for k in $(seq 1 60); do sleep 1; [ "$(a shell "ls $MV/ui_$1_recovery.idx >/dev/null 2>&1 && grep -l 'Skip' $MV/w_$1_recovery_*.xml 2>/dev/null | wc -l" | tr -d '\r')" -ge 1 ] 2>/dev/null && break; done
-  mark "$1 rescue seen"; sleep 28; unwatch $1_recovery; sleep 4; ending $1
+  mark "$1 rescue seen"; if [ $1 = slides ]; then sleep 28; else movie_closed $1 120; sleep 4; fi; unwatch $1_recovery; sleep 4; ending $1
 }
 quiet() {     # both movies again with pictures only: the UI and service dumps slow the emulator down
   to_begin quiet || return 1
   watch shots quiet_prelude 60; sleep 1; mark "quiet begin"; a shell input tap $BEGIN
   wait_fight quiet 90; sleep 8; unwatch quiet_prelude; a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet_prelude.txt 2>&1
-  wait_loss quiet; watch shots quiet_recovery 60; sleep 50; unwatch quiet_recovery
+  wait_loss quiet; watch shots quiet_recovery 120; movie_open quiet 60; movie_closed quiet 120; sleep 6; unwatch quiet_recovery
   a shell dumpsys media.metrics > $OUT/mov1_metrics_quiet.txt 2>&1; ending quiet
 }
 skipped() {
@@ -94,13 +95,17 @@ back() {      # Home during the prelude, then back into the game
   to_begin back || return 1
   watch shots back_prelude 90; sleep 1; mark "back begin"; a shell input tap $BEGIN; movie_open back 20; sleep 4
   mark "back home"; a shell input keyevent KEYCODE_HOME; sleep 6; mark "back return"; start
-  wait_fight back 90; sleep 8; unwatch back_prelude; shot back_fight; mark "back end"
+  wait_fight back 90; sleep 20; unwatch back_prelude; shot back_fight; mark "back end"
 }
 frozen() {    # the decoder service stops for 9 s: after 4 s the timed slides must take over, without a hang
   to_begin frozen || return 1
   watch shots frozen_prelude 90; sleep 1; mark "frozen begin"; a shell input tap $BEGIN; movie_open frozen 20; sleep 3
   a shell 'kill -STOP $(pgrep -f swcode[c])'; mark "frozen stop"; sleep 9; a shell 'kill -CONT $(pgrep -f swcode[c])'; mark "frozen go on"
   wait_fight frozen 90; sleep 8; unwatch frozen_prelude; shot frozen_fight; mark "frozen end"
+}
+compare() {   # PART APK BUILD
+  a uninstall $PKG >/dev/null; timeout 240 adb install -r $2 2>&1 | tail -1 >> $OUT/mov1_state.txt; fresh $1; pack_in $3; to_begin $1 || return 1
+  watch shots $1_prelude 90; sleep 1; mark "$1 begin"; a shell input tap $BEGIN; wait_fight $1 90; sleep 9; unwatch $1_prelude; sleep 1
 }
 covers() {    # every hull through the emulator-only gift switch, then the cover picker with two angle images installed
   a shell "touch $T/corsair_titans; chmod 644 $T/corsair_titans"
@@ -129,6 +134,7 @@ fresh slow; pack_in; slow; need slow
 fresh slides; watched slides; need slides
 fresh back; pack_in; back; need back
 fresh frozen; pack_in; frozen; need frozen
+compare old1 tests/apks/space-corsair-v50.apk 57; compare new1 $APK 58; compare old2 tests/apks/space-corsair-v50.apk 57; need compare
 a shell dumpsys media.metrics > $OUT/mov1_metrics.txt 2>&1
 a shell "ls /data/local/tmp" > $OUT/flags.txt
 timeout 400 adb pull $MV $OUT/mov1 > $OUT/pull.txt 2>&1; rm -f $OUT/mov1/pack.zip

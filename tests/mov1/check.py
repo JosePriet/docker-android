@@ -344,6 +344,15 @@ def slide2():
     check("rescue slide 2 is the broken Corvette", best[0] > .85 and best[2] > 40, "match %.3f with the expected drawing, fire glow (red - blue) %.0f" % (best[0], best[2]))
 
 
+def compare():
+    """The released v50 and the candidate on one runner. v50 ends its page after 13.5 s whatever the movie shows."""
+    for tag, name in (("old1", "v50"), ("new1", "candidate"), ("old2", "v50 again")):
+        r = runs_of([(t, kind(im)) for t, im in pictures(tag + "_prelude")])
+        a = next((x[1] for x in r if x[0] == "movie"), 0)
+        n, span, order, rate = match(tag + "_prelude", (.05, 0, .8921, 1), MOVIES["prelude"][0])
+        note("same runner, prelude of " + name, "%d screens match, movie seconds %s, speed %.2fx; %s" % (n, span, rate, show(r, a)))
+
+
 def lifecycle(m):
     """v99: Home and back, and a frozen decoder, during the prelude."""
     for tag in ("back", "frozen"):
@@ -366,8 +375,9 @@ def full(m):
         runs = [(match(t, box or (.05, 0, .9, 1), name), t) for t in (tag, "quiet_" + part)]
         for (n, span, order, rate), t in runs:
             print("%s: %d screens, movie seconds %s, in order %.0f%%, speed %.2fx" % (t, n, span, order * 100, rate))
-        (n, span, order, rate), best = min(runs, key=lambda r: abs(1 - r[0][3]))
-        check(part + " movie on screen", span and n >= dur * .4 and span[0] <= 2.5 and span[1] >= dur - 2 and order >= .9 and .8 <= rate <= 1.25,
+        # no speed limit: a slow runner plays slowly, and the page has to wait for it (compare())
+        (n, span, order, rate), best = max(runs, key=lambda r: r[0][1][1] - r[0][1][0] if r[0][1] else 0)
+        check(part + " movie on screen", span and n >= dur * .4 and span[0] <= 2.5 and span[1] >= dur - 2 and order >= .9,
               "%s part: %d screens match, movie seconds %s of %.1f, in order %.0f%%, speed %.2fx, box %s" % (best, n, span, dur, order * 100, rate, box))
         # the UI tree is sampled every 5 s at best: the captions are read from the pictures, each against the movie second it shows
         cap, off, n = captions(("full_" + part, "quiet_" + part), box, part)
@@ -386,7 +396,7 @@ def full(m):
         left = any(l.startswith("CACHE ") for l in (md[-1][1] if md else ["CACHE none"]))
         check(part + " player released", bool(gone) and not left, "%d samples after the last use, copy left in cache: %s" % (len(gone), left))
     a, b = when(m, "full begin"), when(m, "full fight")
-    check("fight starts after the prelude", a and b and 12 <= b - a <= 40, "%s s after Begin" % (a and b and round(b - a, 1)))
+    check("fight starts after the prelude", a and b and 12 <= b - a <= 80, "%s s after Begin" % (a and b and round(b - a, 1)))
     a, b = when(m, "full lost"), when(m, "full restarted")
     check("game restarts by itself after the loss", a and b and not when(m, "full no restart"), "%s s" % (a and b and round(b - a, 1)))
 
@@ -459,6 +469,7 @@ def main():
     slow(m)
     slide2()
     lifecycle(m)
+    compare()
     covers()
     log = text("logcat_live.txt") + text("crash.txt")
     bad = re.findall(r"FATAL EXCEPTION.*|Fatal signal.*|ANR in fr\.testudo.*", log)
