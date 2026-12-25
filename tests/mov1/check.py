@@ -64,6 +64,7 @@ def screens(tag, box):
 
 
 def norm(f):
+    f = np.array([cv2.GaussianBlur(x, (0, 0), 1.5) for x in f], np.float32)   # thin console lines differ with the scaler
     f = f[:, 14:66, 8:134]   # clear of Skip (top right) and the caption (bottom)
     f = f.reshape(len(f), -1)
     f = f - f.mean(1, keepdims=True)

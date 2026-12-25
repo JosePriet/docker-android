@@ -6,7 +6,7 @@ while [ $(date +%s) -lt $end ] && [ ! -f $D/stop_$TAG ]; do
   if [ $K = ui ]; then
     f=$D/w_${TAG}_$(printf %03d $i).xml; uiautomator dump $f >/dev/null 2>&1
     echo "$s $(date +%s.%N) $(basename $f) $([ -s $f ] && echo ok || echo none)" >> $D/ui_$TAG.idx
-    sleep 3
+    sleep 1
   elif [ $K = shots ]; then   # raw pictures: a screen recording costs more than the movie itself
     f=$D/s_${TAG}_$(printf %03d $i).raw; screencap $f; echo "$s $(basename $f)" >> $D/shots_$TAG.idx; sleep 0.4
   else

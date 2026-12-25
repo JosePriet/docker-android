@@ -2,7 +2,8 @@
 
 Proves in the emulator that `video/prologue_prelude.mp4` and `video/genesis_recovery.mp4` play in the live v50 APK, that
 Skip works, and that the timed slides run when the files are absent. Not wired into `emulator-test.yml`: to run it, use
-the workflow of the commit named in the audit or thread (`git log --grep MOV1 -- .github/workflows/emulator-test.yml`).
+the workflow file of commit 8663d2f4 on a work branch, then `workflow_dispatch` on that branch (own concurrency group, no
+push to `emulator-results`). About 25 minutes.
 
 - `prepare.sh`: renders both movies from the repo (`tools/cinematic/render.py`, stock art from the APK) and builds the
   test pack with `tools/updates/pack_build.py`. No movie is stored in git.
