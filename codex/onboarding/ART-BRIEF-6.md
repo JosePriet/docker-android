@@ -1,8 +1,9 @@
 # Art brief 6: corrections to the depth renders (2026-12-25)
 
 The depth of ART-BRIEF-5 is right. These images have faults against the in-game sprite. Reference sheets:
-`codex/onboarding/angle-refs/<ship>.png` at commit 735d2e23 (left = in-game sprite, top = bow). Everything not named here stays
-as it is: same camera, hull, colours, light and margins.
+`codex/onboarding/angle-refs/<ship>.png` at commit 735d2e23 (left = in-game sprite, top = bow). The owner reviewed all 31 images on
+2026-12-26: Keep on everything except mantis_3 and moth_3. The kept images below only get the named fault repaired. Everything not
+named here stays as it is: same camera, hull, colours, light and margins.
 
 Output: gpt-results `32-cover-angles/<ship>_<n>_v4.png` (Mantis: `mantis_<n>_v2.png`, `cover_mantis_v2.png`). Do not overwrite.
 Order as listed. Commit after each ship.
@@ -10,7 +11,8 @@ Order as listed. Commit after each ship.
 | Image | Fault | Do |
 |---|---|---|
 | mantis_1 | The hull is back to front: it copies mantis_2 and adds a second pair of blue-tipped bow prongs at the stern (upper left) | Regenerate from the sheet. Bow at the lower right: the only pair of blue-tipped prongs, then nose, front turret, blue canopy, long blue spine, two turrets beside the canopy, gold and white feathers trailing to the stern. Side blades point aft. No blue tips and no engine glow at the stern |
-| mantis_3 | Second pair of blue-tipped prongs at the stern (upper left), blue flank crystal sits aft | Remove them. The stern ends in white and gold feather blades. The bow at the upper right is correct |
+| mantis_3 (owner: Redo) | Second pair of blue-tipped prongs at the stern (upper left), blue flank crystal sits aft. Owner: the tail extends upwards in the picture, "thats wrong" | Remove them. The tail runs straight back in line with the hull, nothing stands up at the stern. The stern ends in white and gold feather blades. The bow at the upper right is correct |
+| moth_3 (owner: Redo) | The open hangar bays show on the belly. Owner: "If the hangar bays are visible from above then...they shouldn't be visible from below" | The bays open upward only. Underside of the wings: closed armour plates with ribs, sunken seams and pipes, no openings, no bay lights. Same wing outline and dark keel |
 | mantis_2 | Two engines, the sheet has four | Local edit: add the two small blue nozzles between the two large ones |
 | cover_mantis | Same reversed hull: the drive trails come out beside the bow prongs, one beam crosses the ship's own spine | Regenerate the ship from the corrected mantis_1. Keep the scene. Trails start at the four stern engines. No beam crosses the own hull |
 | monolith_1 | Wings are on backwards: arm toward the stern, feathers toward the bow. The long centre tail feather with the blue line is missing | Same wing layout as monolith_2 and monolith_3: gold arm on the bow side, feathers trail aft. Restore the tail feather |
