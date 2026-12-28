@@ -364,3 +364,5 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **crimson_throne** · v4 replaces all six plain breech boxes with red cheek plates and black mechanical housings.  
   The twin barrels point toward the bow above the original circular mounts.
+- **mantis_1_v3** · Followed the projected sprite at b7705b00 and traced both flanks to check that the blades sweep aft.  
+  **cover_mantis_v4** · The corrected hull leaves two blue trails as its three twin turrets fire clear of the armour at separate Reavers.
