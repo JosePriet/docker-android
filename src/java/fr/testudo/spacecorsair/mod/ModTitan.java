@@ -533,13 +533,14 @@ public final class ModTitan {
         doomShot.alterationSpecs = fr.testudo.spacecorsair.business.loot.stuff.alteration.AlterationSpecs.DEFAULT;
         doomShot.resolveAlteration();
         Mod.enemiesInto(targets);
+        ModCapitals.hostilesInto(ObjectRegistry.INSTANCE.game.currentLevel.elements, targets);
         float sz = ps.shipSpec.drawableSize;
         if (k == THRONE) {
             for (int i = 0; i < targets.size(); i++) {
                 Element e = targets.get(i);
                 if (e.removed) continue;
                 if (e.position.distance(ps.position) <= novaRadius + radiusOf(e)) {
-                    doomHit(e, DMG[k] + ps.level * DMG_LVL[k], TICK_MS[k]);
+                    doomHit(e, DMG[k] + ps.level * DMG_LVL[k], k);
                     ModKretari.scorch(e, null);   // owner 2026-12-02: Furnace Nova ticks are fire hits
                     ModFx.part("fx_fire", e.position.x, e.position.y, 0, 0, 400, 40, 120, 1.0f, 0.5f, 0.15f, 0.9f, true, true);
                     if (e.removed || e.life <= 0) ModFx.boom(e.position.x, e.position.y, Math.max(160, radiusOf(e) * 4), 850, 1.0f, 0.8f, 0.6f);
@@ -562,7 +563,7 @@ public final class ModTitan {
                 Element e = targets.get(i);
                 if (e.removed) continue;
                 if (inLance(e.position.x - a.x, e.position.y - a.y, b.x, b.y, radiusOf(e), REACH[k], h0, h1, grow)) {
-                    doomHit(e, DMG[k] + ps.level * DMG_LVL[k], TICK_MS[k]);
+                    doomHit(e, DMG[k] + ps.level * DMG_LVL[k], k);
                     float[] col = COL[k];
                     ModFx.part("fx_core", e.position.x, e.position.y, 0, 0, 260, 60, 180, col[0], col[1], col[2], 1.0f, true, true);
                     if (e.removed || e.life <= 0) ModFx.boom(e.position.x, e.position.y, Math.max(160, radiusOf(e) * 4), 850, 1.0f, 0.85f, 0.7f);
@@ -621,13 +622,14 @@ public final class ModTitan {
         guestShot.resolveAlteration();
         float base = DMG[k] + level * DMG_LVL[k];
         Mod.enemiesInto(guestTargets);
+        ModCapitals.hostilesInto(ObjectRegistry.INSTANCE.game.currentLevel.elements, guestTargets);
         int n = 0;
         if (k == THRONE) {
             float r = Math.max(0, Math.min(REACH[k], nova));
             for (int i = 0; i < guestTargets.size(); i++) {
                 Element e = guestTargets.get(i);
                 if (e.removed || ModLan.isAlly(e)) continue;
-                if (e.position.distance(from.position) <= r + radiusOf(e)) { doomHit(e, base, TICK_MS[k], guestShot, guestDealt, seq); ModKretari.scorch(e, null); n++; }
+                if (e.position.distance(from.position) <= r + radiusOf(e)) { doomHit(e, base, k, guestShot, guestDealt, seq); ModKretari.scorch(e, null); n++; }
             }
         } else {
             float hw = Math.max(0, Math.min(GUEST_HALF_MAX, half));
@@ -639,7 +641,7 @@ public final class ModTitan {
                 float dx = e.position.x - ga.x, dy = e.position.y - ga.y;
                 float along = dx * gb.x + dy * gb.y;
                 if (along < -radiusOf(e) || along > REACH[k]) continue;
-                if (Math.abs(dx * gb.y - dy * gb.x) <= hw + radiusOf(e)) { doomHit(e, base, TICK_MS[k], guestShot, guestDealt, seq); n++; }
+                if (Math.abs(dx * gb.y - dy * gb.x) <= hw + radiusOf(e)) { doomHit(e, base, k, guestShot, guestDealt, seq); n++; }
             }
         }
         if (n > 0) ModFx.part("fx_core", from.position.x, from.position.y, 0, 0, 260, 60, 180, COL[k][0], COL[k][1], COL[k][2], 0.6f, true, true);
@@ -785,11 +787,16 @@ public final class ModTitan {
     // 15% vs titans and 20% vs bosses. No flyable alien titan has a doomsday yet.
     /** % hull already taken from each target by the current shot (cleared when a new shot charges). */
     static final java.util.Map<Element, Float> doomDealt = new java.util.WeakHashMap<Element, Float>();
-    static final int DOOM_LANCE_TICKS = 22;
 
-    private static void doomHit(Element e, float base, int tickMs) { doomHit(e, base, tickMs, doomShot, doomDealt, levSeq); }
+    /** Damage ticks in one whole shot. The % cap is split over them, so a target held for the whole shot loses the full cap. */
+    static int shotTicks(int k, boolean levSeq) {
+        return (levSeq ? ModLevDoom.FIRE_MS - ModLevDoom.DAMAGE_DELAY_MS : FIRE_MS[k]) / TICK_MS[k];
+    }
 
-    private static void doomHit(Element e, float base, int tickMs, LaserBeam doomShot, java.util.Map<Element, Float> doomDealt, boolean levSeq) {
+    private static void doomHit(Element e, float base, int k) { doomHit(e, base, k, doomShot, doomDealt, levSeq); }
+
+    private static void doomHit(Element e, float base, int k, LaserBeam doomShot, java.util.Map<Element, Float> doomDealt, boolean levSeq) {
+        int tickMs = TICK_MS[k];
         float pct = -1;
         float tp = levSeq ? DOOM_TITAN_PCT : DOOM_TITAN_PCT_OTHER, bp = levSeq ? DOOM_BIG_PCT : DOOM_BIG_PCT_OTHER;
         boolean flagship = ModCapitals.cap(e) != null;
@@ -800,7 +807,7 @@ public final class ModTitan {
                  && ModV35.enemyClass((fr.testudo.spacecorsair.business.ennemis.Ennemis) e) >= ModShips.CAPITAL) pct = bp;
         if (pct > 0) {
             Float done = doomDealt.get(e);
-            float d0 = done == null ? 0 : done, step = Math.min(pct / DOOM_LANCE_TICKS, pct - d0);
+            float d0 = done == null ? 0 : done, step = Math.min(pct / shotTicks(k, levSeq), pct - d0);
             if (step <= 0) return;                       // this shot's share is used up
             doomDealt.put(e, d0 + step);
             float slice = e.maxLife * step * ModCcef.doomScale(e);   // CCEF: half of the capped share
