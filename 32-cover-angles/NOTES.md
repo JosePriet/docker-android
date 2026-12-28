@@ -361,3 +361,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **secret_reaver** · v4 replaces the underside chevrons with a dark keel, transverse ribs and recessed pipes.  
   Six unlit engine housings line the stern in the front view.
+
+- **crimson_throne** · v4 replaces all six plain breech boxes with red cheek plates and black mechanical housings.  
+  The twin barrels point toward the bow above the original circular mounts.
