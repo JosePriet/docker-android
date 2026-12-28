@@ -6,7 +6,8 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;
+        Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;,
+        Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
     }
 .end annotation
 
@@ -22,6 +23,8 @@
 
 .field public static final CIVIL:I = 0x5
 
+.field static final DOOM_SHARE:F = 0.15f
+
 .field public static final DRONE:I = 0x1
 
 .field public static final ENEMY_NPC:I = 0x3
@@ -29,6 +32,8 @@
 .field public static final FACTION_WING:I = 0x4
 
 .field public static final FLAGSHIP:I = 0x6
+
+.field static final HULL_FLOOR:F = 0.1f
 
 .field static final MOUNTS:Ljava/util/Map;
     .annotation system Ldalvik/annotation/Signature;
@@ -51,6 +56,8 @@
 
 .field public static final PROTECTED:I = 0x2
 
+.field static final REPAIR_MS:J = 0x493e0L
+
 .field static final SCAN_MS:J = 0x3e8L
 
 .field static final STOCK_MOUNTS:[F
@@ -67,6 +74,18 @@
             "Ljava/util/ArrayList",
             "<",
             "Lfr/testudo/spacecorsair/business/Element;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final hulls:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map",
+            "<",
+            "Lfr/testudo/spacecorsair/business/Element;",
+            "Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;",
             ">;"
         }
     .end annotation
@@ -101,7 +120,7 @@
 
     const/16 v12, 0x8
 
-    .line 66
+    .line 68
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;
 
     const v2, 0x3e99999a    # 0.3f
@@ -128,146 +147,146 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->NEUTRAL:Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;
 
-    .line 70
+    .line 72
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    .line 72
+    .line 74
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
     const-string v1, "poi_base_helion"
 
     new-array v2, v12, [F
 
-    fill-array-data v2, :array_f0
-
-    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 73
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
-
-    const-string v1, "poi_base_ironclad"
-
-    new-array v2, v12, [F
-
-    fill-array-data v2, :array_104
-
-    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 74
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
-
-    const-string v1, "poi_base_kretari"
-
-    new-array v2, v12, [F
-
-    fill-array-data v2, :array_118
+    fill-array-data v2, :array_f8
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 75
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_base_reaver"
+    const-string v1, "poi_base_ironclad"
 
     new-array v2, v12, [F
 
-    fill-array-data v2, :array_12c
+    fill-array-data v2, :array_10c
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 76
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_base_spartan"
+    const-string v1, "poi_base_kretari"
 
     new-array v2, v12, [F
 
-    fill-array-data v2, :array_140
+    fill-array-data v2, :array_120
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 77
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_base_varn"
+    const-string v1, "poi_base_reaver"
 
     new-array v2, v12, [F
 
-    fill-array-data v2, :array_154
+    fill-array-data v2, :array_134
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 78
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_base_warden"
+    const-string v1, "poi_base_spartan"
 
     new-array v2, v12, [F
 
-    fill-array-data v2, :array_168
+    fill-array-data v2, :array_148
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 79
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_mining_1"
+    const-string v1, "poi_base_varn"
 
-    new-array v2, v13, [F
+    new-array v2, v12, [F
 
-    fill-array-data v2, :array_17c
+    fill-array-data v2, :array_15c
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 80
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_mining_2"
+    const-string v1, "poi_base_warden"
 
-    new-array v2, v13, [F
+    new-array v2, v12, [F
 
-    fill-array-data v2, :array_188
+    fill-array-data v2, :array_170
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 81
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_mining_3"
+    const-string v1, "poi_mining_1"
 
     new-array v2, v13, [F
 
-    fill-array-data v2, :array_194
+    fill-array-data v2, :array_184
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 82
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_outpost_1"
+    const-string v1, "poi_mining_2"
 
-    new-array v2, v12, [F
+    new-array v2, v13, [F
 
-    fill-array-data v2, :array_1a0
+    fill-array-data v2, :array_190
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 83
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
-    const-string v1, "poi_outpost_2"
+    const-string v1, "poi_mining_3"
 
-    new-array v2, v12, [F
+    new-array v2, v13, [F
 
-    fill-array-data v2, :array_1b4
+    fill-array-data v2, :array_19c
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 84
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
+
+    const-string v1, "poi_outpost_1"
+
+    new-array v2, v12, [F
+
+    fill-array-data v2, :array_1a8
+
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 85
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
+
+    const-string v1, "poi_outpost_2"
+
+    new-array v2, v12, [F
+
+    fill-array-data v2, :array_1bc
+
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 86
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
     const-string v1, "poi_outpost_3"
@@ -276,25 +295,25 @@
 
     new-array v2, v2, [F
 
-    fill-array-data v2, :array_1c8
+    fill-array-data v2, :array_1d0
 
     invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 87
+    .line 89
     new-array v0, v12, [F
 
-    fill-array-data v0, :array_1d8
+    fill-array-data v0, :array_1e0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->STOCK_MOUNTS:[F
 
-    .line 105
+    .line 107
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
 
-    .line 114
+    .line 116
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
@@ -313,17 +332,26 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 115
+    .line 117
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->enemies:Ljava/util/ArrayList;
 
+    .line 142
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    sput-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
     return-void
 
-    .line 72
-    :array_f0
+    .line 74
+    nop
+
+    :array_f8
     .array-data 4
         -0x41b6ae7d    # -0.1966f
         -0x418e075f    # -0.2363f
@@ -335,8 +363,8 @@
         0x3e32e48f    # 0.1747f
     .end array-data
 
-    .line 73
-    :array_104
+    .line 75
+    :array_10c
     .array-data 4
         -0x415e4f76    # -0.3158f
         -0x41695e9e    # -0.2942f
@@ -348,8 +376,8 @@
         0x3e946dc6    # 0.2899f
     .end array-data
 
-    .line 74
-    :array_118
+    .line 76
+    :array_120
     .array-data 4
         -0x41761e4f    # -0.2693f
         -0x41e353f8    # -0.153f
@@ -361,8 +389,8 @@
         0x3e1cc63f    # 0.1531f
     .end array-data
 
-    .line 75
-    :array_12c
+    .line 77
+    :array_134
     .array-data 4
         -0x416c710d    # -0.2882f
         -0x41591687    # -0.326f
@@ -374,8 +402,8 @@
         0x3ea5460b    # 0.3228f
     .end array-data
 
-    .line 76
-    :array_140
+    .line 78
+    :array_148
     .array-data 4
         0x3a03126f    # 5.0E-4f
         -0x4158793e    # -0.3272f
@@ -387,8 +415,8 @@
         0x3ea3c9ef    # 0.3199f
     .end array-data
 
-    .line 77
-    :array_154
+    .line 79
+    :array_15c
     .array-data 4
         -0x4217f62b    # -0.1133f
         -0x415db22d    # -0.317f
@@ -400,8 +428,8 @@
         0x3e56d5d0    # 0.2098f
     .end array-data
 
-    .line 78
-    :array_168
+    .line 80
+    :array_170
     .array-data 4
         -0x416bd3c3    # -0.2894f
         -0x41f5dcc6    # -0.1349f
@@ -413,8 +441,8 @@
         0x3dfb7e91    # 0.1228f
     .end array-data
 
-    .line 79
-    :array_17c
+    .line 81
+    :array_184
     .array-data 4
         -0x418a3d71    # -0.24f
         -0x41a8f5c3    # -0.21f
@@ -422,8 +450,8 @@
         0x3e428f5c    # 0.19f
     .end array-data
 
-    .line 80
-    :array_188
+    .line 82
+    :array_190
     .array-data 4
         -0x4175c28f    # -0.27f
         -0x41ae147b    # -0.205f
@@ -431,8 +459,8 @@
         0x0
     .end array-data
 
-    .line 81
-    :array_194
+    .line 83
+    :array_19c
     .array-data 4
         -0x41851eb8    # -0.245f
         -0x417d70a4    # -0.255f
@@ -440,8 +468,8 @@
         0x3da3d70a    # 0.08f
     .end array-data
 
-    .line 82
-    :array_1a0
+    .line 84
+    :array_1a8
     .array-data 4
         -0x4229930c    # -0.1047f
         -0x421d14e4    # -0.1108f
@@ -453,8 +481,8 @@
         0x3ddf6fd2    # 0.1091f
     .end array-data
 
-    .line 83
-    :array_1b4
+    .line 85
+    :array_1bc
     .array-data 4
         -0x423dd97f    # -0.0948f
         -0x423da512    # -0.0949f
@@ -466,8 +494,8 @@
         0x3db2617c    # 0.0871f
     .end array-data
 
-    .line 84
-    :array_1c8
+    .line 86
+    :array_1d0
     .array-data 4
         -0x422c710d    # -0.1033f
         -0x41f7ced9    # -0.133f
@@ -477,8 +505,8 @@
         0x3d401a37    # 0.0469f
     .end array-data
 
-    .line 87
-    :array_1d8
+    .line 89
+    :array_1e0
     .array-data 4
         -0x41800000    # -0.25f
         -0x41800000    # -0.25f
@@ -495,7 +523,7 @@
     .registers 1
 
     .prologue
-    .line 53
+    .line 55
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -507,13 +535,13 @@
     .prologue
     const/high16 v5, 0x40000000    # 2.0f
 
-    .line 280
+    .line 344
     :try_start_2
     sget-object v0, Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpecByLevel;->alienRatSpec:[Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpec;
 
     sget-object v1, Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpecByLevel;->UfoSpec:[Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpec;
 
-    .line 281
+    .line 345
     const/4 v2, 0x0
 
     array-length v3, v0
@@ -534,7 +562,7 @@
 
     move-result v2
 
-    .line 282
+    .line 346
     aget-object v3, v0, v2
 
     iget v3, v3, Lfr/testudo/spacecorsair/business/ennemis/EnnemisSpec;->shootDamage:I
@@ -549,7 +577,7 @@
 
     div-float/2addr v3, v5
 
-    .line 283
+    .line 347
     const/high16 v4, 0x42c80000    # 100.0f
 
     aget-object v0, v0, v2
@@ -570,7 +598,7 @@
 
     move-result v0
 
-    .line 284
+    .line 348
     const/high16 v1, 0x447a0000    # 1000.0f
 
     mul-float/2addr v1, v3
@@ -585,15 +613,15 @@
 
     mul-float/2addr v0, v1
 
-    .line 286
+    .line 350
     :goto_3d
     return v0
 
-    .line 285
+    .line 349
     :catch_3e
     move-exception v0
 
-    .line 286
+    .line 350
     const/high16 v0, 0x41a00000    # 20.0f
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV34;->curve(I)F
@@ -605,6 +633,110 @@
     goto :goto_3d
 .end method
 
+.method static disabled(Lfr/testudo/spacecorsair/business/Element;)Z
+    .registers 2
+
+    .prologue
+    .line 154
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
+
+    .line 155
+    if-eqz v0, :cond_10
+
+    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
+
+    if-eqz v0, :cond_10
+
+    const/4 v0, 0x1
+
+    :goto_f
+    return v0
+
+    :cond_10
+    const/4 v0, 0x0
+
+    goto :goto_f
+.end method
+
+.method static doomed(Lfr/testudo/spacecorsair/business/Element;F)V
+    .registers 5
+
+    .prologue
+    .line 146
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
+
+    .line 147
+    if-nez v0, :cond_14
+
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    new-instance v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
+
+    invoke-direct {v0}, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;-><init>()V
+
+    invoke-interface {v1, p0, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 148
+    :cond_14
+    iget-boolean v1, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
+
+    .line 149
+    invoke-virtual {v0, p1}, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->hit(F)V
+
+    .line 150
+    iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
+
+    if-eqz v0, :cond_3f
+
+    if-nez v1, :cond_3f
+
+    const-string v0, "stationhull"
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "disabled "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 151
+    :cond_3f
+    return-void
+.end method
+
 .method static draw(Lfr/testudo/spacecorsair/business/Element;)V
     .registers 15
 
@@ -613,35 +745,39 @@
 
     const/high16 v6, 0x3f800000    # 1.0f
 
-    .line 394
+    .line 458
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/world/station/Station;
 
-    if-eqz v0, :cond_f
+    if-nez v0, :cond_8
 
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
+    .line 473
+    :cond_7
+    return-void
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+    .line 459
+    :cond_8
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_10
+    if-nez v0, :cond_13
 
-    .line 408
-    :cond_f
-    return-void
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->drawHull(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 395
-    :cond_10
+    .line 460
+    :cond_13
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->post(Lfr/testudo/spacecorsair/business/Element;)Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;
 
     move-result-object v12
 
-    .line 396
-    if-eqz v12, :cond_f
+    .line 461
+    if-eqz v12, :cond_7
 
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->art:Ljava/lang/String;
 
-    if-eqz v0, :cond_22
+    if-eqz v0, :cond_25
 
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->art:Ljava/lang/String;
 
@@ -649,10 +785,10 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_7
 
-    .line 397
-    :cond_22
+    .line 462
+    :cond_25
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->mounts:[F
 
     array-length v0, v0
@@ -661,11 +797,11 @@
 
     move v11, v10
 
-    .line 398
-    :goto_28
-    if-ge v11, v13, :cond_f
+    .line 463
+    :goto_2b
+    if-ge v11, v13, :cond_7
 
-    .line 399
+    .line 464
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/business/world/station/Station;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -700,19 +836,19 @@
 
     invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 400
+    .line 465
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->ang:[F
 
     aget v5, v0, v11
 
-    .line 401
+    .line 466
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->kick:[I
 
     aget v0, v0, v11
 
-    if-lez v0, :cond_7b
+    if-lez v0, :cond_7e
 
-    .line 402
+    .line 467
     iget v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->ts:F
 
     const v1, 0x3e3851ec    # 0.18f
@@ -731,14 +867,14 @@
 
     div-float/2addr v0, v1
 
-    .line 403
+    .line 468
     float-to-double v2, v5
 
     invoke-static {v2, v3}, Ljava/lang/Math;->toRadians(D)D
 
     move-result-wide v2
 
-    .line 404
+    .line 469
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModStationGuns;->a:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
@@ -761,8 +897,8 @@
 
     invoke-virtual {v1, v4, v0}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 406
-    :cond_7b
+    .line 471
+    :cond_7e
     iget-object v0, v12, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->tex:Ljava/lang/String;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModStationGuns;->a:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -785,19 +921,157 @@
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 398
+    .line 463
     add-int/lit8 v0, v11, 0x1
 
     move v11, v0
 
-    goto :goto_28
+    goto :goto_2b
+.end method
+
+.method private static drawHull(Lfr/testudo/spacecorsair/business/Element;)V
+    .registers 8
+
+    .prologue
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    const/4 v3, 0x0
+
+    .line 168
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
+
+    .line 169
+    if-nez v0, :cond_e
+
+    .line 176
+    :goto_d
+    return-void
+
+    .line 170
+    :cond_e
+    invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/Element;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLive;->sizeOf(Lfr/testudo/spacecorsair/display/Drawable;)F
+
+    move-result v5
+
+    .line 171
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
+
+    if-nez v1, :cond_32
+
+    new-instance v1, Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-direct {v1, v3, v3}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>(FF)V
+
+    const/high16 v4, 0x43200000    # 160.0f
+
+    const v6, 0x3ecccccd    # 0.4f
+
+    mul-float/2addr v6, v5
+
+    invoke-static {v4, v6}, Ljava/lang/Math;->max(FF)F
+
+    move-result v4
+
+    float-to-int v4, v4
+
+    const/16 v6, 0x14
+
+    invoke-static {v1, v4, v6}, Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;->newGreen(Lfr/testudo/spacecorsair/engine/Vector2;II)Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
+
+    move-result-object v1
+
+    iput-object v1, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
+
+    .line 172
+    :cond_32
+    iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
+
+    iget-boolean v1, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
+
+    if-eqz v1, :cond_68
+
+    move v1, v2
+
+    :goto_39
+    iget-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
+
+    if-eqz v4, :cond_6a
+
+    move v4, v3
+
+    :goto_3e
+    invoke-virtual {v6, v2, v1, v4, v3}, Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;->setValueColor(FFFF)V
+
+    .line 173
+    iget-object v1, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
+
+    const/high16 v2, 0x42c80000    # 100.0f
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
+
+    mul-float/2addr v2, v4
+
+    invoke-virtual {v1, v2}, Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;->setValue(F)V
+
+    .line 174
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModStationGuns;->a:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v1, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-result-object v1
+
+    const/high16 v2, 0x3f000000    # 0.5f
+
+    mul-float/2addr v2, v5
+
+    const/high16 v4, 0x42200000    # 40.0f
+
+    add-float/2addr v2, v4
+
+    invoke-virtual {v1, v3, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 175
+    sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->renderQueue:Lfr/testudo/spacecorsair/engine/RenderQueue;
+
+    sget-object v2, Lfr/testudo/spacecorsair/mod/ModStationGuns;->a:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->bar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
+
+    invoke-virtual {v1, v2, v0}, Lfr/testudo/spacecorsair/engine/RenderQueue;->addToWaitingQueue(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/display/hud/InfoBar;)V
+
+    goto :goto_d
+
+    :cond_68
+    move v1, v3
+
+    .line 172
+    goto :goto_39
+
+    :cond_6a
+    move v4, v2
+
+    goto :goto_3e
 .end method
 
 .method static factionOf(Lfr/testudo/spacecorsair/business/world/station/Station;Lfr/testudo/spacecorsair/game/levels/LevelId;)I
     .registers 4
 
     .prologue
-    .line 271
+    .line 335
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/world/station/AlienTradeStation;
 
     if-eqz v0, :cond_b
@@ -808,17 +1082,17 @@
 
     move-result v0
 
-    .line 274
+    .line 338
     :goto_a
     return v0
 
-    .line 272
+    .line 336
     :cond_b
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModSector;->basePoint(Lfr/testudo/spacecorsair/game/levels/LevelId;)Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-result-object v0
 
-    .line 273
+    .line 337
     if-eqz v0, :cond_22
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/world/station/Station;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -839,7 +1113,7 @@
 
     goto :goto_a
 
-    .line 274
+    .line 338
     :cond_22
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModMap;->owner(Lfr/testudo/spacecorsair/game/levels/LevelId;)I
 
@@ -852,7 +1126,7 @@
     .registers 3
 
     .prologue
-    .line 109
+    .line 111
     const/4 v0, 0x0
 
     move v1, v0
@@ -888,11 +1162,11 @@
 
     iget v0, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
-    .line 110
+    .line 112
     :goto_20
     return v0
 
-    .line 109
+    .line 111
     :cond_21
     add-int/lit8 v0, v1, 0x1
 
@@ -900,7 +1174,7 @@
 
     goto :goto_2
 
-    .line 110
+    .line 112
     :cond_25
     const/4 v0, -0x1
 
@@ -911,7 +1185,7 @@
     .registers 28
 
     .prologue
-    .line 370
+    .line 434
     move/from16 v0, p3
 
     float-to-double v2, v0
@@ -920,7 +1194,7 @@
 
     move-result-wide v2
 
-    .line 371
+    .line 435
     invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
 
     move-result-wide v4
@@ -939,7 +1213,7 @@
 
     move/from16 v17, v0
 
-    .line 372
+    .line 436
     move-object/from16 v0, p2
 
     iget v2, v0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -972,7 +1246,7 @@
 
     add-float v19, v2, v3
 
-    .line 373
+    .line 437
     const/4 v2, 0x0
 
     move v11, v2
@@ -984,7 +1258,7 @@
 
     if-ge v11, v2, :cond_d7
 
-    .line 374
+    .line 438
     move-object/from16 v0, p1
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;->shots:I
@@ -1018,7 +1292,7 @@
     :goto_56
     add-float v12, p3, v2
 
-    .line 375
+    .line 439
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newEnnergyBullet()Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;
 
     move-result-object v2
@@ -1053,19 +1327,19 @@
 
     move/from16 v3, p5
 
-    .line 376
+    .line 440
     invoke-virtual/range {v2 .. v10}, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->init(FILfr/testudo/spacecorsair/business/Element;FFFFLfr/testudo/spacecorsair/business/loot/stuff/alteration/AlterationSpecs;)Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;
 
     move-result-object v2
 
-    .line 377
+    .line 441
     invoke-virtual/range {p6 .. p6}, Lfr/testudo/spacecorsair/business/Element;->getLevel()I
 
     move-result v3
 
     iput v3, v2, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->level:I
 
-    .line 378
+    .line 442
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     move/from16 v0, v18
@@ -1074,7 +1348,7 @@
 
     invoke-virtual {v3, v0, v1}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 379
+    .line 443
     iget-object v3, v2, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
 
     const/4 v4, 0x0
@@ -1097,10 +1371,10 @@
 
     invoke-virtual {v3, v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;->applyRotatation(D)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 380
+    .line 444
     iput v12, v2, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->spin:F
 
-    .line 381
+    .line 445
     move-object/from16 v0, p1
 
     iget v3, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;->range:F
@@ -1123,7 +1397,7 @@
 
     iput-wide v4, v2, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->lifeTimeInMilli:J
 
-    .line 382
+    .line 446
     sget-object v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v3, v3, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -1134,14 +1408,14 @@
 
     invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 373
+    .line 437
     add-int/lit8 v2, v11, 0x1
 
     move v11, v2
 
     goto/16 :goto_38
 
-    .line 374
+    .line 438
     :cond_c6
     invoke-static {}, Ljava/lang/Math;->random()D
 
@@ -1165,7 +1439,7 @@
 
     goto :goto_56
 
-    .line 384
+    .line 448
     :cond_d7
     move-object/from16 v0, p1
 
@@ -1177,7 +1451,7 @@
 
     const/high16 v9, 0x43200000    # 160.0f
 
-    .line 385
+    .line 449
     :goto_e0
     const-string v2, "fx_core"
 
@@ -1215,7 +1489,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 386
+    .line 450
     const-string v2, "fx_glow"
 
     const/high16 v3, 0x42200000    # 40.0f
@@ -1268,7 +1542,7 @@
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
 
-    .line 387
+    .line 451
     const/4 v2, 0x0
 
     const/high16 v3, 0x3f800000    # 1.0f
@@ -1293,7 +1567,7 @@
 
     move-result v2
 
-    .line 388
+    .line 452
     const v3, 0x3d4ccccd    # 0.05f
 
     cmpl-float v3, v2, v3
@@ -1347,11 +1621,11 @@
 
     invoke-static {v3, v4, v2, v6, v7}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 389
+    .line 453
     :cond_185
     return-void
 
-    .line 384
+    .line 448
     :cond_186
     move-object/from16 v0, p1
 
@@ -1368,7 +1642,7 @@
 
     goto/16 :goto_e0
 
-    .line 388
+    .line 452
     :cond_194
     const/high16 v2, 0x3f800000    # 1.0f
 
@@ -1379,7 +1653,7 @@
     .registers 22
 
     .prologue
-    .line 298
+    .line 362
     move-object/from16 v0, p0
 
     iget-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->aimLeft:J
@@ -1390,7 +1664,7 @@
 
     iput-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->aimLeft:J
 
-    .line 299
+    .line 363
     move-object/from16 v0, p0
 
     iget-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->aimLeft:J
@@ -1423,7 +1697,7 @@
 
     if-nez v2, :cond_38
 
-    .line 300
+    .line 364
     :cond_2a
     const-wide/16 v2, 0x190
 
@@ -1431,7 +1705,7 @@
 
     iput-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->aimLeft:J
 
-    .line 301
+    .line 365
     invoke-static/range {p0 .. p2}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->pick(Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/game/levels/LevelId;)Lfr/testudo/spacecorsair/business/Element;
 
     move-result-object v2
@@ -1440,13 +1714,13 @@
 
     iput-object v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->target:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 303
+    .line 367
     :cond_38
     move-object/from16 v0, p0
 
     iget-object v8, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->target:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 304
+    .line 368
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->mounts:[F
@@ -1455,7 +1729,7 @@
 
     div-int/lit8 v11, v2, 0x2
 
-    .line 305
+    .line 369
     const/4 v2, 0x0
 
     move v10, v2
@@ -1463,7 +1737,7 @@
     :goto_45
     if-ge v10, v11, :cond_205
 
-    .line 306
+    .line 370
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->guns:[Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;
@@ -1478,7 +1752,7 @@
 
     aget-object v3, v2, v3
 
-    .line 307
+    .line 371
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->reload:[I
@@ -1501,7 +1775,7 @@
 
     aput v4, v2, v10
 
-    .line 308
+    .line 372
     :cond_68
     move-object/from16 v0, p0
 
@@ -1525,7 +1799,7 @@
 
     aput v4, v2, v10
 
-    .line 309
+    .line 373
     :cond_7c
     move-object/from16 v0, p0
 
@@ -1573,19 +1847,19 @@
 
     invoke-static {v2, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 310
+    .line 374
     move-object/from16 v0, p0
 
     invoke-static {v0, v10}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->outward(Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;I)F
 
     move-result v2
 
-    .line 311
+    .line 375
     if-nez v8, :cond_158
 
     const v6, 0x7f7fffff    # Float.MAX_VALUE
 
-    .line 312
+    .line 376
     :goto_b4
     if-eqz v8, :cond_162
 
@@ -1597,7 +1871,7 @@
 
     const/high16 v4, 0x44160000    # 600.0f
 
-    .line 313
+    .line 377
     :goto_be
     if-eqz v8, :cond_165
 
@@ -1611,11 +1885,11 @@
 
     const/4 v4, 0x1
 
-    .line 314
+    .line 378
     :goto_c9
     if-eqz v4, :cond_111
 
-    .line 315
+    .line 379
     iget v2, v3, Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;->speed:F
 
     const/high16 v5, 0x42c80000    # 100.0f
@@ -1624,7 +1898,7 @@
 
     div-float v2, v6, v2
 
-    .line 316
+    .line 380
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModStationGuns;->aim:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v7, v8, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1661,7 +1935,7 @@
 
     invoke-virtual {v5, v7, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 317
+    .line 381
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModStationGuns;->aim:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
@@ -1700,7 +1974,7 @@
 
     add-float/2addr v2, v5
 
-    .line 319
+    .line 383
     :cond_111
     move-object/from16 v0, p0
 
@@ -1714,7 +1988,7 @@
 
     move-result v2
 
-    .line 320
+    .line 384
     iget v5, v3, Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;->turn:F
 
     move-wide/from16 v0, p3
@@ -1727,7 +2001,7 @@
 
     div-float/2addr v5, v7
 
-    .line 321
+    .line 385
     move-object/from16 v0, p0
 
     iget-object v7, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->ang:[F
@@ -1756,7 +2030,7 @@
 
     aput v5, v7, v10
 
-    .line 322
+    .line 386
     if-eqz v4, :cond_153
 
     move-object/from16 v0, p0
@@ -1777,7 +2051,7 @@
 
     if-lez v2, :cond_168
 
-    .line 305
+    .line 369
     :cond_153
     :goto_153
     add-int/lit8 v2, v10, 0x1
@@ -1786,7 +2060,7 @@
 
     goto/16 :goto_45
 
-    .line 311
+    .line 375
     :cond_158
     iget-object v4, v8, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -1798,19 +2072,19 @@
 
     goto/16 :goto_b4
 
-    .line 312
+    .line 376
     :cond_162
     const/4 v4, 0x0
 
     goto/16 :goto_be
 
-    .line 313
+    .line 377
     :cond_165
     const/4 v4, 0x0
 
     goto/16 :goto_c9
 
-    .line 323
+    .line 387
     :cond_168
     move-object/from16 v0, p0
 
@@ -1840,7 +2114,7 @@
 
     aput v4, v2, v10
 
-    .line 324
+    .line 388
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->kick:[I
@@ -1849,7 +2123,7 @@
 
     aput v4, v2, v10
 
-    .line 326
+    .line 390
     move-object/from16 v0, p0
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->shot:F
@@ -1876,7 +2150,7 @@
 
     div-float v7, v2, v4
 
-    .line 327
+    .line 391
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModStationGuns;->mz:Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-object/from16 v0, p0
@@ -1891,7 +2165,7 @@
 
     invoke-static/range {v2 .. v9}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->fire(Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 328
+    .line 392
     move-object/from16 v0, p0
 
     iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->logged:Z
@@ -1906,14 +2180,14 @@
 
     if-eqz v2, :cond_153
 
-    .line 329
+    .line 393
     const/4 v2, 0x1
 
     move-object/from16 v0, p0
 
     iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->logged:Z
 
-    .line 330
+    .line 394
     const-string v2, "ModStationGuns"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1982,7 +2256,7 @@
 
     goto/16 :goto_153
 
-    .line 333
+    .line 397
     :cond_205
     return-void
 .end method
@@ -1995,19 +2269,19 @@
 
     const/4 v1, 0x0
 
-    .line 147
+    .line 208
     if-eqz p1, :cond_8
 
     iget-boolean v2, p1, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
     if-eqz v2, :cond_9
 
-    .line 156
+    .line 217
     :cond_8
     :goto_8
     return v1
 
-    .line 148
+    .line 209
     :cond_9
     instance-of v2, p1, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
@@ -2029,13 +2303,13 @@
 
     goto :goto_8
 
-    .line 149
+    .line 210
     :cond_1c
     iget-boolean v2, p1, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
 
     if-nez v2, :cond_8
 
-    .line 150
+    .line 211
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/Mod;->isDrone(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v2
@@ -2054,7 +2328,7 @@
 
     goto :goto_8
 
-    .line 151
+    .line 212
     :cond_31
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModPolice;->isPolice(Lfr/testudo/spacecorsair/business/Element;)Z
 
@@ -2062,12 +2336,12 @@
 
     if-nez v2, :cond_8
 
-    .line 152
+    .line 213
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v2
 
-    .line 153
+    .line 214
     if-eqz v2, :cond_50
 
     iget-boolean v3, v2, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
@@ -2096,7 +2370,7 @@
 
     goto :goto_4c
 
-    .line 154
+    .line 215
     :cond_50
     instance-of v0, p1, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
@@ -2114,7 +2388,7 @@
 
     goto :goto_8
 
-    .line 155
+    .line 216
     :cond_5e
     instance-of v0, p1, Lfr/testudo/spacecorsair/business/world/civil/CivilShip;
 
@@ -2147,7 +2421,7 @@
 
     const/4 v2, 0x1
 
-    .line 184
+    .line 245
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/projectiles/Projectile;
 
     if-eqz v0, :cond_24
@@ -2164,7 +2438,7 @@
 
     move v1, v2
 
-    .line 185
+    .line 246
     :goto_10
     instance-of v0, p1, Lfr/testudo/spacecorsair/business/projectiles/Projectile;
 
@@ -2182,7 +2456,7 @@
 
     move v0, v2
 
-    .line 186
+    .line 247
     :goto_1e
     if-nez v1, :cond_28
 
@@ -2190,7 +2464,7 @@
 
     move v2, v3
 
-    .line 188
+    .line 249
     :cond_23
     :goto_23
     return v2
@@ -2198,16 +2472,16 @@
     :cond_24
     move v1, v3
 
-    .line 184
+    .line 245
     goto :goto_10
 
     :cond_26
     move v0, v3
 
-    .line 185
+    .line 246
     goto :goto_1e
 
-    .line 187
+    .line 248
     :cond_28
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/projectiles/Projectile;
 
@@ -2217,7 +2491,7 @@
 
     if-nez v0, :cond_23
 
-    .line 188
+    .line 249
     :cond_30
     if-eqz v1, :cond_3e
 
@@ -2255,12 +2529,12 @@
     .registers 5
 
     .prologue
-    .line 134
+    .line 195
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV34;->factionOf(Lfr/testudo/spacecorsair/business/Element;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 135
+    .line 196
     if-eqz v0, :cond_d
 
     invoke-virtual {v0}, Ljava/lang/String;->length()I
@@ -2269,11 +2543,11 @@
 
     if-lez v1, :cond_d
 
-    .line 139
+    .line 200
     :goto_c
     return-object v0
 
-    .line 136
+    .line 197
     :cond_d
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/AlienRat;
 
@@ -2296,13 +2570,13 @@
 
     goto :goto_c
 
-    .line 137
+    .line 198
     :cond_20
     invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModMap;->owner(Lfr/testudo/spacecorsair/game/levels/LevelId;)I
 
     move-result v0
 
-    .line 138
+    .line 199
     if-ltz v0, :cond_37
 
     const-string v1, "reaver"
@@ -2323,7 +2597,7 @@
 
     goto :goto_c
 
-    .line 139
+    .line 200
     :cond_37
     const-string v0, ""
 
@@ -2334,7 +2608,7 @@
     .registers 7
 
     .prologue
-    .line 291
+    .line 355
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->mounts:[F
 
     mul-int/lit8 v1, p1, 0x2
@@ -2349,7 +2623,7 @@
 
     aget v1, v1, v2
 
-    .line 292
+    .line 356
     iget-object v2, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/business/world/station/Station;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2370,7 +2644,7 @@
 
     invoke-static {v2, v3, v0, v1, v4}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 293
+    .line 357
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->mz:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v0, v0, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
@@ -2422,10 +2696,10 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 337
+    .line 401
     const/4 v2, 0x0
 
-    .line 338
+    .line 402
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->range:F
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->side:F
@@ -2436,7 +2710,7 @@
 
     add-float/2addr v1, v0
 
-    .line 339
+    .line 403
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
     invoke-static {v0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hostile(ILfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/game/levels/LevelId;)Z
@@ -2445,7 +2719,7 @@
 
     if-eqz v0, :cond_d3
 
-    .line 340
+    .line 404
     iget-object v0, p1, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
@@ -2456,12 +2730,12 @@
 
     move-result v0
 
-    .line 341
+    .line 405
     cmpg-float v3, v0, v1
 
     if-gez v3, :cond_d3
 
-    .line 343
+    .line 407
     :goto_20
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModStationGuns;->enemies:Ljava/util/ArrayList;
 
@@ -2473,7 +2747,7 @@
 
     move-object v3, p1
 
-    .line 344
+    .line 408
     :goto_28
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->enemies:Ljava/util/ArrayList;
 
@@ -2483,7 +2757,7 @@
 
     if-ge v4, v0, :cond_53
 
-    .line 345
+    .line 409
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->enemies:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -2492,7 +2766,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 346
+    .line 410
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
@@ -2503,7 +2777,7 @@
 
     move-result v1
 
-    .line 347
+    .line 411
     cmpg-float v6, v1, v2
 
     if-gez v6, :cond_cf
@@ -2516,7 +2790,7 @@
 
     if-eqz v6, :cond_cf
 
-    .line 344
+    .line 408
     :goto_4e
     add-int/lit8 v4, v4, 0x1
 
@@ -2526,13 +2800,13 @@
 
     goto :goto_28
 
-    .line 349
+    .line 413
     :cond_53
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
     if-ltz v0, :cond_8b
 
-    .line 350
+    .line 414
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCapitals;->caps:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
@@ -2557,10 +2831,10 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 351
+    .line 415
     if-eqz v0, :cond_61
 
-    .line 352
+    .line 416
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v6, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
@@ -2575,7 +2849,7 @@
 
     sub-float/2addr v1, v6
 
-    .line 353
+    .line 417
     cmpg-float v6, v1, v2
 
     if-gez v6, :cond_61
@@ -2594,13 +2868,13 @@
 
     goto :goto_61
 
-    .line 356
+    .line 420
     :cond_8b
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
     if-ltz v0, :cond_c9
 
-    .line 357
+    .line 421
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -2609,7 +2883,7 @@
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/game/levels/Level;->elements:Ljava/util/List;
 
-    .line 358
+    .line 422
     :goto_97
     invoke-interface {v4}, Ljava/util/List;->size()I
 
@@ -2617,14 +2891,14 @@
 
     if-ge v5, v0, :cond_c9
 
-    .line 359
+    .line 423
     invoke-interface {v4, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 360
+    .line 424
     instance-of v1, v0, Lfr/testudo/spacecorsair/business/world/civil/CivilShip;
 
     if-nez v1, :cond_b0
@@ -2635,14 +2909,14 @@
 
     if-nez v1, :cond_b0
 
-    .line 358
+    .line 422
     :cond_ad
     :goto_ad
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_97
 
-    .line 361
+    .line 425
     :cond_b0
     iget-object v1, v0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -2654,7 +2928,7 @@
 
     move-result v1
 
-    .line 362
+    .line 426
     cmpg-float v6, v1, v2
 
     if-gez v6, :cond_ad
@@ -2673,13 +2947,13 @@
 
     goto :goto_ad
 
-    .line 365
+    .line 429
     :cond_c9
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->enemies:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 366
+    .line 430
     return-object v3
 
     :cond_cf
@@ -2701,7 +2975,7 @@
     .registers 1
 
     .prologue
-    .line 120
+    .line 181
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPolice;->heat()I
 
     move-result v0
@@ -2723,7 +2997,7 @@
     .registers 2
 
     .prologue
-    .line 266
+    .line 330
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/world/station/ThreeDockStation;
 
     if-nez v0, :cond_14
@@ -2760,7 +3034,7 @@
     .registers 3
 
     .prologue
-    .line 192
+    .line 253
     const/4 v0, 0x0
 
     move v1, v0
@@ -2794,11 +3068,11 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;
 
-    .line 193
+    .line 254
     :goto_1e
     return-object v0
 
-    .line 192
+    .line 253
     :cond_1f
     add-int/lit8 v0, v1, 0x1
 
@@ -2806,7 +3080,7 @@
 
     goto :goto_2
 
-    .line 193
+    .line 254
     :cond_23
     const/4 v0, 0x0
 
@@ -2819,7 +3093,7 @@
     .prologue
     const/4 v0, -0x1
 
-    .line 124
+    .line 185
     if-ltz p0, :cond_b
 
     if-eqz p1, :cond_b
@@ -2830,12 +3104,12 @@
 
     if-nez v1, :cond_c
 
-    .line 128
+    .line 189
     :cond_b
     :goto_b
     return v0
 
-    .line 125
+    .line 186
     :cond_c
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
@@ -2851,19 +3125,19 @@
 
     move-result v2
 
-    .line 126
+    .line 187
     if-ltz v1, :cond_b
 
     if-ltz v2, :cond_b
 
-    .line 127
+    .line 188
     if-ne v1, v2, :cond_22
 
     const/4 v0, 0x2
 
     goto :goto_b
 
-    .line 128
+    .line 189
     :cond_22
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModRep;->REL:[[I
 
@@ -2872,6 +3146,80 @@
     aget v0, v0, v2
 
     goto :goto_b
+.end method
+
+.method private static repairs(J)V
+    .registers 6
+
+    .prologue
+    .line 159
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_a
+    :goto_a
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3b
+
+    .line 160
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Map$Entry;
+
+    .line 161
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
+
+    invoke-virtual {v1, p0, p1}, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->repair(J)V
+
+    .line 162
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lfr/testudo/spacecorsair/business/Element;
+
+    iget-boolean v1, v1, Lfr/testudo/spacecorsair/business/Element;->removed:Z
+
+    if-nez v1, :cond_37
+
+    invoke-interface {v0}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;
+
+    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    cmpl-float v0, v0, v1
+
+    if-ltz v0, :cond_a
+
+    :cond_37
+    invoke-interface {v2}, Ljava/util/Iterator;->remove()V
+
+    goto :goto_a
+
+    .line 164
+    :cond_3b
+    return-void
 .end method
 
 .method public static rule(IILjava/lang/String;ZZ)Z
@@ -2884,18 +3232,18 @@
 
     const/4 v0, 0x1
 
-    .line 161
+    .line 222
     packed-switch p1, :pswitch_data_36
 
     :pswitch_6
     move v0, v1
 
-    .line 169
+    .line 230
     :cond_7
     :goto_7
     return v0
 
-    .line 162
+    .line 223
     :pswitch_8
     if-eqz p3, :cond_c
 
@@ -2909,10 +3257,10 @@
     :pswitch_e
     move v0, p3
 
-    .line 163
+    .line 224
     goto :goto_7
 
-    .line 165
+    .line 226
     :pswitch_10
     if-eqz p2, :cond_7
 
@@ -2924,7 +3272,7 @@
 
     if-ltz p0, :cond_7
 
-    .line 166
+    .line 227
     invoke-static {p0, p2}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->rel(ILjava/lang/String;)I
 
     move-result v2
@@ -2935,7 +3283,7 @@
 
     goto :goto_7
 
-    .line 167
+    .line 228
     :pswitch_22
     if-ltz p0, :cond_2a
 
@@ -2950,7 +3298,7 @@
 
     goto :goto_7
 
-    .line 168
+    .line 229
     :pswitch_2c
     if-ltz p0, :cond_34
 
@@ -2965,7 +3313,7 @@
 
     goto :goto_7
 
-    .line 161
+    .line 222
     :pswitch_data_36
     .packed-switch 0x0
         :pswitch_8
@@ -2988,7 +3336,7 @@
 
     const/4 v3, 0x0
 
-    .line 224
+    .line 288
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
@@ -3027,13 +3375,13 @@
 
     goto :goto_c
 
-    .line 225
+    .line 289
     :cond_25
     iget-object v9, p0, Lfr/testudo/spacecorsair/game/levels/Level;->elements:Ljava/util/List;
 
     move v2, v3
 
-    .line 226
+    .line 290
     :goto_28
     invoke-interface {v9}, Ljava/util/List;->size()I
 
@@ -3041,14 +3389,14 @@
 
     if-ge v2, v0, :cond_13f
 
-    .line 227
+    .line 291
     invoke-interface {v9, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 228
+    .line 292
     instance-of v1, v0, Lfr/testudo/spacecorsair/business/world/station/Station;
 
     if-eqz v1, :cond_48
@@ -3069,7 +3417,7 @@
 
     if-eqz v1, :cond_4c
 
-    .line 226
+    .line 290
     :cond_48
     :goto_48
     add-int/lit8 v0, v2, 0x1
@@ -3078,21 +3426,21 @@
 
     goto :goto_28
 
-    .line 229
+    .line 293
     :cond_4c
     check-cast v0, Lfr/testudo/spacecorsair/business/world/station/Station;
 
-    .line 230
+    .line 294
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPoi;->artFor(Lfr/testudo/spacecorsair/business/world/station/Station;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 231
+    .line 295
     if-nez v4, :cond_f2
 
     move-object v1, v5
 
-    .line 232
+    .line 296
     :goto_55
     if-eqz v1, :cond_5d
 
@@ -3102,13 +3450,13 @@
 
     if-eqz v6, :cond_48
 
-    .line 233
+    .line 297
     :cond_5d
     if-nez v1, :cond_fc
 
     move v8, v7
 
-    .line 234
+    .line 298
     :goto_60
     if-eqz v8, :cond_65
 
@@ -3116,34 +3464,34 @@
 
     move-object v4, v5
 
-    .line 235
+    .line 299
     :cond_65
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/world/station/Station;->getDrawableObject()Lfr/testudo/spacecorsair/display/Drawable;
 
     move-result-object v6
 
-    .line 236
+    .line 300
     if-eqz v6, :cond_48
 
     iget-object v10, v6, Lfr/testudo/spacecorsair/display/Drawable;->dimensions:Lfr/testudo/spacecorsair/engine/Vector2;
 
     if-eqz v10, :cond_48
 
-    .line 237
+    .line 301
     new-instance v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;
 
     invoke-direct {v10}, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;-><init>()V
 
-    .line 238
+    .line 302
     iput-object v0, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
 
-    .line 239
+    .line 303
     iput-object v4, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->art:Ljava/lang/String;
 
-    .line 240
+    .line 304
     iput-object v1, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->mounts:[F
 
-    .line 241
+    .line 305
     iget-object v11, v6, Lfr/testudo/spacecorsair/display/Drawable;->dimensions:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v11, v11, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -3158,7 +3506,7 @@
 
     iput v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->side:F
 
-    .line 242
+    .line 306
     iget v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->side:F
 
     const v11, 0x3e19999a    # 0.15f
@@ -3167,14 +3515,14 @@
 
     iput v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->ts:F
 
-    .line 243
+    .line 307
     invoke-static {v0, p1}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->factionOf(Lfr/testudo/spacecorsair/business/world/station/Station;Lfr/testudo/spacecorsair/game/levels/LevelId;)I
 
     move-result v6
 
     iput v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
-    .line 244
+    .line 308
     iget v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
     if-ltz v6, :cond_ff
@@ -3188,7 +3536,7 @@
     :goto_a0
     iput-object v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->guns:[Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;
 
-    .line 245
+    .line 309
     iget v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
     if-ltz v6, :cond_106
@@ -3204,12 +3552,12 @@
     :goto_ae
     iput-object v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->tex:Ljava/lang/String;
 
-    .line 246
+    .line 310
     iget-object v6, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->tex:Ljava/lang/String;
 
     invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModArt;->prefetch(Ljava/lang/String;)V
 
-    .line 247
+    .line 311
     if-eqz v8, :cond_10b
 
     instance-of v4, v0, Lfr/testudo/spacecorsair/business/world/station/AlienTradeStation;
@@ -3235,13 +3583,13 @@
     :cond_cb
     move v0, v7
 
-    .line 249
+    .line 313
     :goto_cc
     if-eqz v0, :cond_112
 
     const/high16 v0, 0x40200000    # 2.5f
 
-    .line 250
+    .line 314
     :goto_d0
     iget v4, p1, Lfr/testudo/spacecorsair/game/levels/LevelId;->levelMax:I
 
@@ -3257,7 +3605,7 @@
 
     iput v0, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->shot:F
 
-    .line 251
+    .line 315
     iget-object v4, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->guns:[Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;
 
     array-length v6, v4
@@ -3283,7 +3631,7 @@
 
     goto :goto_e1
 
-    .line 231
+    .line 295
     :cond_f2
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModStationGuns;->MOUNTS:Ljava/util/Map;
 
@@ -3298,10 +3646,10 @@
     :cond_fc
     move v8, v3
 
-    .line 233
+    .line 297
     goto/16 :goto_60
 
-    .line 244
+    .line 308
     :cond_ff
     new-array v6, v7, [Lfr/testudo/spacecorsair/mod/ModCapitals$Gun;
 
@@ -3311,7 +3659,7 @@
 
     goto :goto_a0
 
-    .line 245
+    .line 309
     :cond_106
     const-string v6, "hw_turret_cap_spartan"
 
@@ -3320,10 +3668,10 @@
     :cond_109
     move v0, v3
 
-    .line 247
+    .line 311
     goto :goto_cc
 
-    .line 248
+    .line 312
     :cond_10b
     const-string v0, "poi_base_"
 
@@ -3333,40 +3681,40 @@
 
     goto :goto_cc
 
-    .line 249
+    .line 313
     :cond_112
     const/high16 v0, 0x3fc00000    # 1.5f
 
     goto :goto_d0
 
-    .line 252
+    .line 316
     :cond_115
     array-length v0, v1
 
     div-int/lit8 v1, v0, 0x2
 
-    .line 253
+    .line 317
     new-array v0, v1, [F
 
     iput-object v0, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->ang:[F
 
-    .line 254
+    .line 318
     new-array v0, v1, [I
 
     iput-object v0, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->reload:[I
 
-    .line 255
+    .line 319
     new-array v0, v1, [I
 
     iput-object v0, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->kick:[I
 
     move v0, v3
 
-    .line 256
+    .line 320
     :goto_125
     if-ge v0, v1, :cond_138
 
-    .line 257
+    .line 321
     iget-object v4, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->ang:[F
 
     invoke-static {v10, v0}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->outward(Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;I)F
@@ -3375,19 +3723,19 @@
 
     aput v6, v4, v0
 
-    .line 258
+    .line 322
     iget-object v4, v10, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->reload:[I
 
     mul-int/lit16 v6, v0, 0xfa
 
     aput v6, v4, v0
 
-    .line 256
+    .line 320
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_125
 
-    .line 260
+    .line 324
     :cond_138
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
 
@@ -3395,7 +3743,7 @@
 
     goto/16 :goto_48
 
-    .line 262
+    .line 326
     :cond_13f
     return-void
 .end method
@@ -3406,28 +3754,28 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 176
+    .line 237
     instance-of v1, p0, Lfr/testudo/spacecorsair/business/world/station/Station;
 
     if-nez v1, :cond_7
 
     const/4 v0, 0x0
 
-    .line 179
+    .line 240
     :cond_6
     :goto_6
     return v0
 
-    .line 177
+    .line 238
     :cond_7
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->post(Lfr/testudo/spacecorsair/business/Element;)Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;
 
     move-result-object v1
 
-    .line 178
+    .line 239
     if-eqz v1, :cond_6
 
-    .line 179
+    .line 240
     iget v1, v1, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->f:I
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModStationGuns;->level:Lfr/testudo/spacecorsair/game/levels/LevelId;
@@ -3451,7 +3799,7 @@
 
     const/4 v0, 0x0
 
-    .line 199
+    .line 260
     :try_start_3
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -3459,33 +3807,50 @@
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/game/Game;->currentLevel:Lfr/testudo/spacecorsair/game/levels/Level;
 
-    .line 200
-    if-nez v1, :cond_2c
+    .line 261
+    if-nez v1, :cond_3c
 
     move-object v2, v0
 
-    .line 201
+    .line 262
     :goto_c
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->level:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
-    if-eq v2, v0, :cond_1b
+    if-eq v2, v0, :cond_20
 
-    .line 202
+    .line 263
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 203
+    .line 264
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0}, Ljava/util/Map;->clear()V
+
+    .line 265
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModStationGuns;->level:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
-    .line 204
+    .line 266
     const-wide/16 v4, 0x0
 
     sput-wide v4, Lfr/testudo/spacecorsair/mod/ModStationGuns;->scanLeft:J
 
-    .line 206
-    :cond_1b
-    if-eqz v2, :cond_2b
+    .line 268
+    :cond_20
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->hulls:Ljava/util/Map;
+
+    invoke-interface {v0}, Ljava/util/Map;->isEmpty()Z
+
+    move-result v0
+
+    if-nez v0, :cond_2b
+
+    invoke-static {p1, p2}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->repairs(J)V
+
+    .line 269
+    :cond_2b
+    if-eqz v2, :cond_3b
 
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -3493,66 +3858,66 @@
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/game/Game;->mapMode:Z
 
-    if-nez v0, :cond_2b
+    if-nez v0, :cond_3b
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModSector;->excluded(Lfr/testudo/spacecorsair/game/levels/LevelId;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_30
+    if-eqz v0, :cond_40
 
-    .line 221
-    :cond_2b
-    :goto_2b
+    .line 285
+    :cond_3b
+    :goto_3b
     return-void
 
-    .line 200
-    :cond_2c
+    .line 261
+    :cond_3c
     iget-object v0, v1, Lfr/testudo/spacecorsair/game/levels/Level;->id:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
     move-object v2, v0
 
     goto :goto_c
 
-    .line 207
-    :cond_30
+    .line 270
+    :cond_40
     sget-wide v4, Lfr/testudo/spacecorsair/mod/ModStationGuns;->scanLeft:J
 
     sub-long/2addr v4, p1
 
     sput-wide v4, Lfr/testudo/spacecorsair/mod/ModStationGuns;->scanLeft:J
 
-    .line 208
+    .line 271
     sget-wide v4, Lfr/testudo/spacecorsair/mod/ModStationGuns;->scanLeft:J
 
     cmp-long v0, v4, v6
 
-    if-gtz v0, :cond_42
+    if-gtz v0, :cond_52
 
-    .line 209
+    .line 272
     const-wide/16 v4, 0x3e8
 
     sput-wide v4, Lfr/testudo/spacecorsair/mod/ModStationGuns;->scanLeft:J
 
-    .line 210
+    .line 273
     invoke-static {v1, v2}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->scan(Lfr/testudo/spacecorsair/game/levels/Level;Lfr/testudo/spacecorsair/game/levels/LevelId;)V
 
-    .line 212
-    :cond_42
+    .line 275
+    :cond_52
     const/4 v0, 0x0
 
     move v1, v0
 
-    :goto_44
+    :goto_54
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    if-ge v1, v0, :cond_2b
+    if-ge v1, v0, :cond_3b
 
-    .line 213
+    .line 276
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModStationGuns;->posts:Ljava/util/ArrayList;
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -3561,23 +3926,45 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;
 
-    .line 214
+    .line 277
     iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
 
     iget-boolean v3, v3, Lfr/testudo/spacecorsair/business/world/station/Station;->removed:Z
 
-    if-eqz v3, :cond_5e
+    if-eqz v3, :cond_6e
 
-    .line 212
-    :goto_5a
+    .line 275
+    :goto_6a
     add-int/lit8 v0, v1, 0x1
 
     move v1, v0
 
-    goto :goto_44
+    goto :goto_54
 
-    .line 215
-    :cond_5e
+    .line 278
+    :cond_6e
+    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
+
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->disabled(Lfr/testudo/spacecorsair/business/Element;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_7c
+
+    const/4 v3, 0x0
+
+    iput-object v3, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->target:Lfr/testudo/spacecorsair/business/Element;
+
+    goto :goto_6a
+
+    .line 282
+    :catch_7a
+    move-exception v0
+
+    goto :goto_3b
+
+    .line 279
+    :cond_7c
     iget-object v3, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->st:Lfr/testudo/spacecorsair/business/world/station/Station;
@@ -3596,25 +3983,19 @@
 
     cmpl-float v3, v3, v4
 
-    if-lez v3, :cond_78
+    if-lez v3, :cond_94
 
     const/4 v3, 0x0
 
     iput-object v3, v0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;->target:Lfr/testudo/spacecorsair/business/Element;
 
-    goto :goto_5a
+    goto :goto_6a
 
-    .line 218
-    :catch_76
-    move-exception v0
-
-    goto :goto_2b
-
-    .line 216
-    :cond_78
+    .line 280
+    :cond_94
     invoke-static {v0, p0, v2, p1, p2}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->guns(Lfr/testudo/spacecorsair/mod/ModStationGuns$Post;Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/game/levels/LevelId;J)V
-    :try_end_7b
-    .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_7b} :catch_76
+    :try_end_97
+    .catch Ljava/lang/Throwable; {:try_start_3 .. :try_end_97} :catch_7a
 
-    goto :goto_5a
+    goto :goto_6a
 .end method

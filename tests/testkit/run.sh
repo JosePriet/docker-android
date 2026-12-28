@@ -114,6 +114,9 @@ recharge
 nova flagship "dummy 0 20 500"
 recharge
 nova capital "dummy capital 1 20 500"
+recharge
+nova calm "dummy titan 0 20 500"   # the same flagship, not hostile: 85% less (owner 2026-12-28)
+json $OUT/results/dump_nova_calm.json '1.4<=j["maxDoomPct"]<=1.6' && pass "nova takes 1.5% of a neutral flagship" || fail "nova share of a neutral flagship is not 1.5%"
 kit cmd clear
 json $OUT/results/dump_nova_frigate.json 'j["oneShots"]>0' && pass "doomsday kills count on a dummy" || fail "doomsday kills not counted"
 for t in flagship capital; do   # the nova's cap on both is 10% of the hull, all of it for a target inside the ring from the start

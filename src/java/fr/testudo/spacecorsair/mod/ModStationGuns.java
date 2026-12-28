@@ -19,6 +19,7 @@ import fr.testudo.spacecorsair.business.world.station.MissionStation;
 import fr.testudo.spacecorsair.business.world.station.Station;
 import fr.testudo.spacecorsair.business.world.station.ThreeDockStation;
 import fr.testudo.spacecorsair.display.Drawable;
+import fr.testudo.spacecorsair.display.hud.InfoBarEnnemis;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
 import fr.testudo.spacecorsair.engine.Vector2;
 import fr.testudo.spacecorsair.game.levels.Level;
@@ -26,6 +27,7 @@ import fr.testudo.spacecorsair.game.levels.LevelId;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -114,6 +116,65 @@ public final class ModStationGuns {
     private static final Vector2 mz = new Vector2(), aim = new Vector2(), a = new Vector2();
     private static final ArrayList<Element> enemies = new ArrayList<Element>();
 
+    // ------------------------------------------------------------------ station hull (owner 2026-12-28)
+    /** Doomsdays are the only thing that hurts a station: DOOM_SHARE of its hull per full shot, never below HULL_FLOOR. At the
+     *  floor it is disabled: its turrets stop until the hull is whole again. Shops, docks and missions stay open. */
+    static final float DOOM_SHARE = 0.15f, HULL_FLOOR = 0.10f;
+    static final long REPAIR_MS = 5 * 60 * 1000;   // empty to full; starts at once
+
+    static final class Hull {
+        float left = 1f;            // 0..1
+        boolean disabled;
+        InfoBarEnnemis bar;
+
+        void hit(float share) {
+            left = Math.max(HULL_FLOOR, left - share);
+            if (left <= HULL_FLOOR + 1e-4f) disabled = true;
+        }
+
+        void repair(long ms) {
+            left = Math.min(1f, left + ms / (float) REPAIR_MS);
+            if (left >= 1f) disabled = false;
+        }
+    }
+
+    /** Damaged stations of the current sector only: a station is whole again when the sector is loaded anew. */
+    private static final Map<Element, Hull> hulls = new HashMap<Element, Hull>();
+
+    /** ModTitan.doomHit: one doomsday tick on a station. */
+    static void doomed(Element st, float share) {
+        Hull h = hulls.get(st);
+        if (h == null) hulls.put(st, h = new Hull());
+        boolean was = h.disabled;
+        h.hit(share);
+        if (h.disabled && !was) ModDev.ev("stationhull", "disabled " + st.getClass().getSimpleName());
+    }
+
+    static boolean disabled(Element st) {
+        Hull h = hulls.get(st);
+        return h != null && h.disabled;
+    }
+
+    private static void repairs(long j) {
+        for (Iterator<Map.Entry<Element, Hull>> it = hulls.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<Element, Hull> en = it.next();
+            en.getValue().repair(j);
+            if (en.getKey().removed || en.getValue().left >= 1f) it.remove();
+        }
+    }
+
+    /** Health bar above a damaged station: green, red while it is disabled. */
+    private static void drawHull(Element e) {
+        Hull h = hulls.get(e);
+        if (h == null) return;
+        float side = ModLive.sizeOf(e.getDrawableObject());
+        if (h.bar == null) h.bar = InfoBarEnnemis.newGreen(new Vector2(0, 0), (int) Math.max(160, side * 0.4f), 20);
+        h.bar.setValueColor(1f, h.disabled ? 1f : 0f, h.disabled ? 0f : 1f, 0f);
+        h.bar.setValue(100f * h.left);
+        a.setSameAs(e.position).add(0, side * 0.5f + 40);
+        ObjectRegistry.INSTANCE.renderQueue.addToWaitingQueue(a, h.bar);
+    }
+
     // ------------------------------------------------------------------ rules
     /** The player counts as hostile to stations while the sector's police are after them. */
     static boolean playerWanted() {
@@ -200,9 +261,11 @@ public final class ModStationGuns {
             LevelId id = lvl == null ? null : lvl.id;
             if (id != level) {
                 posts.clear();
+                hulls.clear();
                 level = id;
                 scanLeft = 0;
             }
+            if (!hulls.isEmpty()) repairs(j);
             if (id == null || ObjectRegistry.INSTANCE.game.mapMode || ModSector.excluded(id)) return;
             scanLeft -= j;
             if (scanLeft <= 0) {
@@ -212,6 +275,7 @@ public final class ModStationGuns {
             for (int i = 0; i < posts.size(); i++) {
                 Post p = posts.get(i);
                 if (p.st.removed) continue;
+                if (disabled(p.st)) { p.target = null; continue; }
                 if (ps.position.distance(p.st.position) > ACTIVE + p.range) { p.target = null; continue; }
                 guns(p, ps, id, j);
             }
@@ -391,7 +455,8 @@ public final class ModStationGuns {
     // ------------------------------------------------------------------ draw
     /** ModLive.draw, after the station is queued: its turrets on top, each at its tracked angle, kicked back on fire. */
     static void draw(Element e) {
-        if (!(e instanceof Station) || posts.isEmpty()) return;
+        if (!(e instanceof Station)) return;
+        if (!hulls.isEmpty()) drawHull(e);
         Post p = post(e);
         if (p == null || (p.art != null && ModArt.ready(p.art) == null)) return;
         int n = p.mounts.length / 2;

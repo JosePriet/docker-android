@@ -339,6 +339,7 @@ public final class ModTitan {
 
     /** Per frame from ModShips.tick (replaces the old automatic lance). */
     public static void tick(PlayerShip ps, long j) {
+        ModDoom.tick();
         int k = kind(ps);
         boolean map = ObjectRegistry.INSTANCE.game.mapMode;
         for (int i = 0; i < 16; i++) {
@@ -390,6 +391,7 @@ public final class ModTitan {
                     state = CHARGE;
                     doomDealt.clear();                   // v42: a new shot, a new % budget per target
                     doomShotSeq++;                       // BH04 prototype: the host keeps a guest shot's budget by this number
+                    ModDoom.mine.start(doomShotSeq);
                     levSeq = k == LEVIATHAN && ModLevDoom.is(ModCaps.profile(ps));
                     timer = levSeq ? ModLevDoom.CHARGE_MS : CHARGE_MS[k];
                     lockSpin = ps.spin;
@@ -532,8 +534,7 @@ public final class ModTitan {
         doomShot.mass = 0.0f;
         doomShot.alterationSpecs = fr.testudo.spacecorsair.business.loot.stuff.alteration.AlterationSpecs.DEFAULT;
         doomShot.resolveAlteration();
-        Mod.enemiesInto(targets);
-        ModCapitals.hostilesInto(ObjectRegistry.INSTANCE.game.currentLevel.elements, targets);
+        ModDoom.mine.targets(ObjectRegistry.INSTANCE.game.currentLevel.elements, targets);
         float sz = ps.shipSpec.drawableSize;
         if (k == THRONE) {
             for (int i = 0; i < targets.size(); i++) {
@@ -612,7 +613,7 @@ public final class ModTitan {
         if (k != LEVIATHAN && k != THRONE) return -1;
         if (seq && k != LEVIATHAN) seq = false;
         if (guestShot == null) guestShot = new LaserBeam();
-        if (shotId != guestShotId) { guestShotId = shotId; guestDealt.clear(); }
+        if (shotId != guestShotId) { guestShotId = shotId; guestDealt.clear(); ModDoom.guest.start(shotId); }
         guestShot.sender = from;
         guestShot.level = level;
         guestShot.destroyedOnImpact = false;
@@ -621,31 +622,33 @@ public final class ModTitan {
         guestShot.alterationSpecs = fr.testudo.spacecorsair.business.loot.stuff.alteration.AlterationSpecs.DEFAULT;
         guestShot.resolveAlteration();
         float base = DMG[k] + level * DMG_LVL[k];
-        Mod.enemiesInto(guestTargets);
-        ModCapitals.hostilesInto(ObjectRegistry.INSTANCE.game.currentLevel.elements, guestTargets);
+        float r = Math.max(0, Math.min(REACH[k], nova)), hw = Math.max(0, Math.min(GUEST_HALF_MAX, half));
+        ga.set(ax, ay);
+        gb.set(0, -1).applyRotatation(Math.toRadians(spin));
         int n = 0;
-        if (k == THRONE) {
-            float r = Math.max(0, Math.min(REACH[k], nova));
-            for (int i = 0; i < guestTargets.size(); i++) {
-                Element e = guestTargets.get(i);
-                if (e.removed || ModLan.isAlly(e)) continue;
-                if (e.position.distance(from.position) <= r + radiusOf(e)) { doomHit(e, base, k, guestShot, guestDealt, seq); ModKretari.scorch(e, null); n++; }
-            }
-        } else {
-            float hw = Math.max(0, Math.min(GUEST_HALF_MAX, half));
-            ga.set(ax, ay);
-            gb.set(0, -1).applyRotatation(Math.toRadians(spin));
-            for (int i = 0; i < guestTargets.size(); i++) {
-                Element e = guestTargets.get(i);
-                if (e.removed || ModLan.isAlly(e)) continue;
-                float dx = e.position.x - ga.x, dy = e.position.y - ga.y;
-                float along = dx * gb.x + dy * gb.y;
-                if (along < -radiusOf(e) || along > REACH[k]) continue;
-                if (Math.abs(dx * gb.y - dy * gb.x) <= hw + radiusOf(e)) { doomHit(e, base, k, guestShot, guestDealt, seq); n++; }
-            }
+        ModDoom.guest.targets(ObjectRegistry.INSTANCE.game.currentLevel.elements, guestTargets);
+        for (int i = 0; i < guestTargets.size(); i++) {
+            Element e = guestTargets.get(i);
+            if (e.removed || !guestReaches(e, from, k, r, hw)) continue;
+            doomHit(e, base, k, guestShot, guestDealt, seq, ModDoom.guest);
+            if (k == THRONE) ModKretari.scorch(e, null);
+            n++;
         }
+        Mod.breakablesInto(guestTargets);   // owner 2026-12-28: the guest's shot breaks rocks, mines and wrecks here too
+        for (int i = 0; i < guestTargets.size(); i++) {
+            Element e = guestTargets.get(i);
+            if (!e.removed && guestReaches(e, from, k, r, hw) && doomBreak(e, guestShot)) n++;
+        }
+        guestTargets.clear();
         if (n > 0) ModFx.part("fx_core", from.position.x, from.position.y, 0, 0, 260, 60, 180, COL[k][0], COL[k][1], COL[k][2], 0.6f, true, true);
         return n;
+    }
+
+    private static boolean guestReaches(Element e, Element from, int k, float r, float hw) {
+        float rad = radiusOf(e);
+        if (k == THRONE) return e.position.distance(from.position) <= r + rad;
+        float dx = e.position.x - ga.x, dy = e.position.y - ga.y, along = dx * gb.x + dy * gb.y;
+        return along >= -rad && along <= REACH[k] && Math.abs(dx * gb.y - dy * gb.x) <= hw + rad;
     }
 
     /** Full beam width = 60% of the firing titan's width (wingtip to wingtip, from the sprite). */
@@ -720,7 +723,7 @@ public final class ModTitan {
     }
 
     /** v90 (owner 2026-12-16): world objects a doomsday destroys besides ships: asteroids of every kind, mines and solid
-     *  wreck pieces (derelicts and kept flagship wrecks too). Never ships, stations, portals or invincible mission props. */
+     *  wreck pieces (derelicts and kept flagship wrecks too). Ships and stations: ModDoom. Never portals or invincible props. */
     static boolean breakable(Element e) {
         if (e == null || e.removed || e.invincible || e.isPlayer) return false;
         if (e instanceof fr.testudo.spacecorsair.business.ennemis.Ennemis) return false;
@@ -736,7 +739,9 @@ public final class ModTitan {
 
     /** v90: one doomsday hit on a rock, mine or wreck piece through the normal hit path (loot, mine blast, kept-wreck records);
      *  if anything still leaves it standing, a direct lethal hit finishes it. True when it is gone. */
-    static boolean doomBreak(Element e) {
+    static boolean doomBreak(Element e) { return doomBreak(e, doomShot); }
+
+    private static boolean doomBreak(Element e, LaserBeam doomShot) {
         if (!breakable(e)) return false;
         doomShot.damage = lethal(e);
         try { e.applyProjectileHit(doomShot); } catch (Throwable t) { ModFault.log("ModTitan.doomBreak", t); }
@@ -793,31 +798,92 @@ public final class ModTitan {
         return (levSeq ? ModLevDoom.FIRE_MS - ModLevDoom.DAMAGE_DELAY_MS : FIRE_MS[k]) / TICK_MS[k];
     }
 
-    private static void doomHit(Element e, float base, int k) { doomHit(e, base, k, doomShot, doomDealt, levSeq); }
+    private static void doomHit(Element e, float base, int k) { doomHit(e, base, k, doomShot, doomDealt, levSeq, ModDoom.mine); }
 
-    private static void doomHit(Element e, float base, int k, LaserBeam doomShot, java.util.Map<Element, Float> doomDealt, boolean levSeq) {
-        int tickMs = TICK_MS[k];
-        float pct = -1;
+    /** One tick on one target, by its status when the shot started (ModDoom). */
+    private static void doomHit(Element e, float base, int k, LaserBeam shot, java.util.Map<Element, Float> dealt, boolean seq, ModDoom.Shot s) {
+        int kind = s.kindOf(e);
+        if (kind == ModDoom.STATION) {
+            float step = doomStep(e, ModStationGuns.DOOM_SHARE, k, dealt, seq);
+            if (step > 0) ModStationGuns.doomed(e, step);
+            return;
+        }
+        boolean domed = e.invincible && ModTitanAI.domed(e);   // owner 2026-12-28: the Spartan dome does not stop a doomsday
+        if (domed) e.invincible = false;
+        try {
+            if (kind == ModDoom.SPARED) sparedHit(e, k, shot, dealt, seq, s);
+            else foeHit(e, k, shot, dealt, seq);
+        } finally {
+            if (domed && !e.removed) e.invincible = true;
+        }
+    }
+
+    /** This tick's part of a per-shot share of the hull, 0 when the shot's share is used up. */
+    static float doomStep(Element e, float pct, int k, java.util.Map<Element, Float> dealt, boolean seq) {
+        Float done = dealt.get(e);
+        float d0 = done == null ? 0 : done, step = Math.min(pct / shotTicks(k, seq), pct - d0);
+        if (step <= 0) return 0;
+        dealt.put(e, d0 + step);
+        return step;
+    }
+
+    /** Hull share one whole shot takes from a capped target, -1 = no cap (destroyed). */
+    static float doomCap(Element e, boolean levSeq) {
         float tp = levSeq ? DOOM_TITAN_PCT : DOOM_TITAN_PCT_OTHER, bp = levSeq ? DOOM_BIG_PCT : DOOM_BIG_PCT_OTHER;
         boolean flagship = ModCapitals.cap(e) != null;
-        if (flagship && ModPoliceTitan.isPoliceTitan(e)) pct = tp;                 // police titans are titans
-        else if (flagship || ModBoss.isBoss(e)) pct = bp;
-        else if (titanClass.containsKey(e)) pct = tp;
-        else if (e instanceof fr.testudo.spacecorsair.business.ennemis.Ennemis
-                 && ModV35.enemyClass((fr.testudo.spacecorsair.business.ennemis.Ennemis) e) >= ModShips.CAPITAL) pct = bp;
+        if (flagship && ModPoliceTitan.isPoliceTitan(e)) return tp;                 // police titans are titans
+        if (flagship || ModBoss.isBoss(e)) return bp;
+        if (titanClass.containsKey(e)) return tp;
+        if (e instanceof fr.testudo.spacecorsair.business.ennemis.Ennemis
+            && ModV35.enemyClass((fr.testudo.spacecorsair.business.ennemis.Ennemis) e) >= ModShips.CAPITAL) return bp;
+        return -1;
+    }
+
+    /** Not hostile when the shot started: 85% less (15% of the hull, or 15% of the cap), straight off the hull. */
+    static void sparedHit(Element e, int k, LaserBeam shot, java.util.Map<Element, Float> dealt, boolean seq, ModDoom.Shot s) {
+        if (e.invincible) return;   // mission props
+        float cap = doomCap(e, seq), step = doomStep(e, (cap > 0 ? cap * ModCcef.doomScale(e) : 1f) * ModDoom.SPARED_SHARE, k, dealt, seq);
+        if (step <= 0) return;
+        float slice = e.maxLife * step;
+        // enemies (burrowed) and pirate stations are nobody's friends: only neutral ships get the free first shot
+        boolean accident = (e instanceof fr.testudo.spacecorsair.business.world.civil.CivilShip || ModCcef.isSweeper(e)) && s.accident(e);
+        if (e.life - slice > 1) {
+            takeSlice(e, slice, shot, !accident);
+            if (accident) return;   // no anger, wanted level or standing loss
+            shot.damage = 0.001f;
+            e.applyProjectileHit(shot);
+        } else {
+            shot.damage = lethal(e);   // the shot destroys it: the normal kill path, with its consequences
+            float before = e.life;
+            e.applyProjectileHit(shot);
+            if (e.life < before) finish(e, shot);
+        }
+    }
+
+    /** Hull straight off, no resistances and no shield. counts = it adds to what the ship remembers as damage by the player
+     *  (anger; for flagships also the standing loss, pursuit and reward when destroyed). */
+    private static void takeSlice(Element e, float slice, LaserBeam shot, boolean counts) {
+        e.life -= slice;
+        if (counts && e instanceof fr.testudo.spacecorsair.business.world.civil.CivilShip)
+            ((fr.testudo.spacecorsair.business.world.civil.CivilShip) e).damageRecievedByPlayer += (int) slice;
+        creditSlice(shot.sender, slice);
+        ModTestKit.slice(shot.sender, e, slice);   // dev test kit (test profile only)
+        ModReaver.slice(shot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
+        e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
+        fr.testudo.spacecorsair.display.hud.InfoBarEnnemis bar = e instanceof fr.testudo.spacecorsair.business.world.station.DestroyablePirateStation
+            ? ((fr.testudo.spacecorsair.business.world.station.DestroyablePirateStation) e).lifeBar : e.lifeBar;   // it hides Element's field
+        if (bar != null) bar.setValue(e.lifeInPourc);
+    }
+
+    private static void foeHit(Element e, int k, LaserBeam doomShot, java.util.Map<Element, Float> doomDealt, boolean levSeq) {
+        int tickMs = TICK_MS[k];
+        float pct = doomCap(e, levSeq);
         if (pct > 0) {
-            Float done = doomDealt.get(e);
-            float d0 = done == null ? 0 : done, step = Math.min(pct / shotTicks(k, levSeq), pct - d0);
+            float step = doomStep(e, pct, k, doomDealt, levSeq);
             if (step <= 0) return;                       // this shot's share is used up
-            doomDealt.put(e, d0 + step);
             float slice = e.maxLife * step * ModCcef.doomScale(e);   // CCEF: half of the capped share
-            if (e.life - slice > 1) {                    // straight off the hull: no resistances, no shield
-                e.life -= slice;
-                creditSlice(doomShot.sender, slice);
-                ModTestKit.slice(doomShot.sender, e, slice);   // dev test kit (test profile only)
-                ModReaver.slice(doomShot.sender, e, slice);   // owner 2026-12-03: Furnace Nova slices feed Reaver lifesteal
-                e.lifeInPourc = e.maxLife > 0 ? 100f * e.life / e.maxLife : 0;
-                if (e.lifeBar != null) e.lifeBar.setValue(e.lifeInPourc);
+            if (e.life - slice > 1) {
+                takeSlice(e, slice, doomShot, true);
                 doomShot.damage = 0.001f;               // still a hit by the player (aggro, hostility, kill credit)
             } else {
                 doomShot.damage = e.life + e.maxLife;    // the slice finishes it: the normal kill path

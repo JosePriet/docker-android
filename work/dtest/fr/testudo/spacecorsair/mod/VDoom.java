@@ -109,18 +109,89 @@ public class VDoom {
         return g;
     }
 
-    /** Owner caps (2026-11-03): one shot takes 7 / 10% of a titan, 10 / 15% of a flagship. They were never reached: not in the target list. */
+    @SuppressWarnings("unchecked")
+    static <T> T raw(Class<T> c) throws Exception {
+        java.lang.reflect.Field u = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+        u.setAccessible(true);
+        return (T) ((sun.misc.Unsafe) u.get(null)).allocateInstance(c);
+    }
+
+    static fr.testudo.spacecorsair.business.world.civil.PoliceShip patrol(Element chased, fr.testudo.spacecorsair.business.world.civil.CivilState st) throws Exception {
+        fr.testudo.spacecorsair.business.world.civil.PoliceShip p = raw(fr.testudo.spacecorsair.business.world.civil.PoliceShip.class);
+        p.chasseTarget = chased;
+        p.curState = st;
+        p.maxLife = p.life = 10000f;
+        return p;
+    }
+
+    /** Owner 2026-12-28: enemies and ships fighting the player take the full doomsday, everything else 85% less, allies nothing. */
     static void checkFlagships() throws Exception {
+        final int NONE = ModDoom.NONE, FOE = ModDoom.FOE, SPARED = ModDoom.SPARED;
+        fr.testudo.spacecorsair.business.world.civil.CivilState hunt = fr.testudo.spacecorsair.business.world.civil.CivilState.ATTACK_TARGET,
+            flee = fr.testudo.spacecorsair.business.world.civil.CivilState.ESCAPE;
         Element foe = new ModWreck(), pirate = new ModWreck();
         foe.isPlayer = true;
         Element hostile = flagship(false, foe), police = flagship(true, null), gone = flagship(true, null), calm = flagship(false, null);
         Element busy = flagship(false, pirate);
         gone.removed = true;
+        is("hostile flagship and police titan: full", ModDoom.kind(hostile) == FOE && ModDoom.kind(police) == FOE);
+        is("neutral flagship and one fighting pirates: 85% less", ModDoom.kind(calm) == SPARED && ModDoom.kind(busy) == SPARED);
+        is("player, removed ships and wrecks are not ship targets", ModDoom.kind(foe) == NONE && ModDoom.kind(gone) == NONE && ModDoom.kind(pirate) == NONE);
+        fr.testudo.spacecorsair.business.world.civil.PoliceShip idle = patrol(null, null);
+        is("neutral patrol: 85% less", ModDoom.kind(idle) == SPARED);
+        is("patrol fighting the player: full", ModDoom.kind(patrol(foe, hunt)) == FOE);
+        is("patrol fighting pirates or fleeing: 85% less", ModDoom.kind(patrol(pirate, hunt)) == SPARED && ModDoom.kind(patrol(foe, flee)) == SPARED);
+        fr.testudo.spacecorsair.business.ennemis.TaupeShip mole = raw(fr.testudo.spacecorsair.business.ennemis.TaupeShip.class);
+        is("surfaced mole: full", ModDoom.kind(mole) == FOE);
+        mole.isHiddenMode = true;
+        is("burrowed mole: 85% less", ModDoom.kind(mole) == SPARED);
+        fr.testudo.spacecorsair.business.ennemis.RocketTourelle turret = raw(fr.testudo.spacecorsair.business.ennemis.RocketTourelle.class);
+        turret.hidden = true;
+        is("retracted rocket turret: full", ModDoom.kind(turret) == FOE);
+        fr.testudo.spacecorsair.business.world.station.DestroyablePirateStation pir = raw(fr.testudo.spacecorsair.business.world.station.DestroyablePirateStation.class);
+        pir.life = pir.maxLife = 5000;
+        is("mission pirate station: 85% less", ModDoom.kind(pir) == SPARED);
+        is("normal station: its own hull", ModDoom.kind(raw(fr.testudo.spacecorsair.business.world.station.BasicTradeStation.class)) == ModDoom.STATION);
+
+        // the status is fixed when the shot starts
+        ModDoom.Shot s = new ModDoom.Shot();
         java.util.List<Element> out = new java.util.ArrayList<Element>();
-        ModCapitals.hostilesInto(java.util.Arrays.asList(foe, hostile, police, gone, calm, busy), out);
-        is("doomsday spares a flagship that fights pirates", !out.contains(busy));
-        is("doomsday targets: hostile flagship and police titan", out.contains(hostile) && out.contains(police));
-        is("doomsday spares neutral and removed flagships, and wrecks", out.size() == 2);
+        s.start(1);
+        s.targets(java.util.Arrays.asList(foe, hostile, gone, calm, idle), out);
+        is("target list: hostile, neutral and patrol", out.size() == 3 && out.contains(hostile) && out.contains(calm) && out.contains(idle));
+        idle.chasseTarget = foe; idle.curState = hunt;
+        s.targets(java.util.Arrays.asList(foe, hostile, gone, calm, idle), out);
+        is("angered mid-shot: still 85% less", s.kindOf(idle) == SPARED);
+        is("the whole first shot is an accident", s.accident(idle) && s.accident(idle));
+        s.start(2);
+        s.targets(java.util.Arrays.asList(foe, hostile, gone, calm, idle), out);
+        is("next shot: full, and no longer an accident", s.kindOf(idle) == FOE && !s.accident(idle));
+
+        // shares of one whole shot, first (accidental) shot: straight off the hull, not remembered as an attack
+        idle.chasseTarget = null; idle.curState = null;
+        is("patrol loses 15%", near(shot(idle, ModTitan.LEVIATHAN, true), 0.15f) && idle.damageRecievedByPlayer == 0);
+        is("neutral flagship loses 1.5% (nova), 2.25% (Leviathan)", near(shot(calm, ModTitan.THRONE, false), 0.015f) && near(shot(calm, ModTitan.LEVIATHAN, true), 0.0225f));
+
+        ModStationGuns.Hull h = new ModStationGuns.Hull();
+        h.hit(ModStationGuns.DOOM_SHARE);
+        is("station loses 15% and still fires", near(h.left, 0.85f) && !h.disabled);
+        for (int i = 0; i < 9; i++) h.hit(ModStationGuns.DOOM_SHARE);
+        is("station stops at 10%, disabled", near(h.left, 0.10f) && h.disabled);
+        h.repair(ModStationGuns.REPAIR_MS / 2);
+        is("half repaired: still disabled", near(h.left, 0.60f) && h.disabled);
+        h.repair(ModStationGuns.REPAIR_MS / 2);
+        is("whole again after 5 minutes at most: fires", h.left == 1f && !h.disabled);
+    }
+
+    /** Hull share lost to one whole shot by a non-hostile ship that was never hit before. */
+    static float shot(Element e, int k, boolean seq) throws Exception {
+        e.life = e.maxLife;
+        ModDoom.Shot s = new ModDoom.Shot();
+        s.start(7);
+        java.util.Map<Element, Float> dealt = new java.util.HashMap<Element, Float>();
+        fr.testudo.spacecorsair.business.projectiles.LaserBeam b = raw(fr.testudo.spacecorsair.business.projectiles.LaserBeam.class);
+        for (int i = 0; i < ModTitan.shotTicks(k, seq) + 3; i++) ModTitan.sparedHit(e, k, b, dealt, seq, s);
+        return 1 - e.life / e.maxLife;
     }
 
     /** Use the flown hull and real form lookup, including Genesis (level and stage zero). */
