@@ -348,3 +348,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 ## Art brief 6
 
 - **mantis** · v2 keeps the blue fork at the bow and sweeps the white and gold stern blades aft. The belly view removes both upright fins.  
+
+- **moth** · v4 seals both wing undersides with ribbed violet plates and narrow pipes.  
+  All six hangars open upward only. No bay lights show beneath the wings.
