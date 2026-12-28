@@ -27,3 +27,7 @@ Owner rules of 2026-12-28 (19:02, 19:07, 19:10 and 19:14 UTC). They replace the 
 
 Waiting for the owner, not in this change: turret strength and doomsday resistance by sector level cap, a delay before repairs start,
 and when a disabled station's turrets come back.
+
+Checked: `VDoom` (JVM) and the testkit emulator run 52394599500 (all pass): Furnace Nova takes 10% of a hostile flagship (88,000 of
+880,000), 1.5% of the same ship when not hostile (13,200), 10% of a capital, and destroys a frigate. Civilians, patrols, stations, their
+bar and co-op were not run in the emulator.
