@@ -578,8 +578,11 @@ public class ModV35 {
     // Visual forms never feed back into stage(level), turret plans or combat stats.
     private static final java.util.Map<String, int[]> FORMS = new java.util.concurrent.ConcurrentHashMap<String, int[]>();
 
+    /** 3D test build (owner 2026-12-28): these hulls were rebuilt as code models; only form I exists, so every refit shows it. */
+    static final java.util.Set<String> CODE3D = new java.util.HashSet<String>(java.util.Arrays.asList("viper", "hornet", "raptor", "ironside", "sunlance"));
+
     static int form(String base, int requested) {
-        if (base == null || requested <= 0) return 0;
+        if (base == null || requested <= 0 || CODE3D.contains(base)) return 0;
         int[] forms = FORMS.get(base);
         if (forms == null) {
             forms = new int[STAGES + 1];
@@ -657,6 +660,7 @@ public class ModV35 {
     }
 
     static String enemyArt(String a, int stage) {
+        if (CODE3D.contains(a)) return a;   // 3D test build: enemies of these hulls show the code model too
         String[] by = RESOLVED.get(a);
         if (by == null) {
             by = new String[STAGES + 1];
