@@ -344,3 +344,7 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **mantis** · Lift white and gold blades above the blue spine. Three twins, two main blue drives and two smaller inboard blue inserts.  
   The 1670×941 cover threads the enemy formation with two blue trails and three separate targets. Front rerolled for an extra mount.
+
+## Art brief 6
+
+- **mantis** · v2 keeps the blue fork at the bow and sweeps the white and gold stern blades aft. The belly view removes both upright fins.  
