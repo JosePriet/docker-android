@@ -33,6 +33,7 @@ public class V60U {
     }
 
     public static void main(String[] a) throws Exception {
+        ModV35.CODE3D.clear();   // 3D test build: check the normal refit-form rules
         File tmp = new File(System.getProperty("java.io.tmpdir"), "v60u-" + System.nanoTime());
         tmp.mkdirs();
 
