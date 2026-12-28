@@ -352,3 +352,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **moth** · v4 seals both wing undersides with ribbed violet plates and narrow pipes.  
   All six hangars open upward only. No bay lights show beneath the wings.
+
+- **monolith** · v4 moves the gold arms to the leading edges of both wings, with the silver feathers trailing aft.  
+  The blue line continues to the tip of the longest central tail feather.
