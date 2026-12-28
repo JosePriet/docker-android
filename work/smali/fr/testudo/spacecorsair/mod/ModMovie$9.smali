@@ -35,7 +35,7 @@
     .end annotation
 
     .prologue
-    .line 125
+    .line 131
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$9;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iput p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$9;->val$w:I
@@ -53,7 +53,7 @@
     .registers 3
 
     .prologue
-    .line 127
+    .line 133
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$9;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$9;->val$w:I
@@ -68,12 +68,12 @@
     # setter for: Lfr/testudo/spacecorsair/mod/ModMovie;->videoHeight:I
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$1102(Lfr/testudo/spacecorsair/mod/ModMovie;I)I
 
-    .line 128
+    .line 134
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$9;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->requestLayout()V
 
-    .line 129
+    .line 135
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$9;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->events:Lfr/testudo/spacecorsair/mod/ModMovie$Events;
@@ -83,6 +83,6 @@
 
     invoke-interface {v0}, Lfr/testudo/spacecorsair/mod/ModMovie$Events;->ready()V
 
-    .line 130
+    .line 136
     return-void
 .end method

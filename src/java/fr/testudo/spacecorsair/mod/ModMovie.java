@@ -23,11 +23,12 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     private final File file;
     private final Events events;
     private final Handler ui = new Handler(Looper.getMainLooper()), work;
-    private volatile boolean closed, surface;
+    private volatile boolean closed, surface, wanted;
     private volatile int position;
     private int videoWidth, videoHeight;     // UI thread
     private MediaPlayer player;              // movie thread, like everything below
-    private boolean prepared, focus;
+    private boolean prepared;
+    private boolean focus;                  // guarded by this
     // Other apps get the sound back when the movie stops. Losing it to them does not stop the movie.
     private final AudioManager.OnAudioFocusChangeListener focusListener = new AudioManager.OnAudioFocusChangeListener() {
         public void onAudioFocusChange(int change) { }
@@ -49,6 +50,8 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     int position() { return position; }
 
     void play(final boolean on) {
+        wanted = on;
+        if (!on) focus(false);
         work.post(new Runnable() {
             public void run() {
                 if (!prepared) return;
@@ -58,9 +61,10 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
         });
     }
 
-    /** Music from other apps pauses while the movie plays and resumes after it. The movie plays even if Android refuses. */
-    private void focus(boolean on) {
-        if (focus == on) return;
+    /** Music from other apps pauses while the movie plays and resumes after it. The movie plays even if Android refuses.
+     *  Given back on the caller's thread: the movie's own thread can be stuck in a media service that stopped answering. */
+    private synchronized void focus(boolean on) {
+        if (focus == on || on && (closed || !surface || !wanted)) return;
         try {
             AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
             if (on) focus = am.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
@@ -73,6 +77,7 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     void close() {
         if (closed) return;
         closed = true;
+        focus(false);
         work.post(new Runnable() {
             public void run() {
                 release();
@@ -89,6 +94,7 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     public void surfaceChanged(SurfaceHolder holder, int format, int w, int h) { }
     public void surfaceDestroyed(SurfaceHolder holder) {
         surface = false;
+        focus(false);
         work.post(new Runnable() { public void run() { release(); } });
     }
 
@@ -151,7 +157,6 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     private void release() {
         work.removeCallbacks(poll);
         prepared = false;
-        focus(false);   // before the player: its release can block
         MediaPlayer p = player;
         player = null;
         if (p != null) try { p.release(); } catch (RuntimeException e) { /* already gone */ }

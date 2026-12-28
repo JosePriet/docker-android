@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 136
+    .line 142
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$10;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 5
 
     .prologue
-    .line 138
+    .line 144
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$10;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->prepared:Z
@@ -50,11 +50,11 @@
 
     if-nez v0, :cond_9
 
-    .line 141
+    .line 147
     :goto_8
     return-void
 
-    .line 139
+    .line 145
     :cond_9
     :try_start_9
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$10;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
@@ -75,7 +75,7 @@
     :try_end_18
     .catch Ljava/lang/RuntimeException; {:try_start_9 .. :try_end_18} :catch_24
 
-    .line 140
+    .line 146
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$10;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
@@ -89,7 +89,7 @@
 
     goto :goto_8
 
-    .line 139
+    .line 145
     :catch_24
     move-exception v0
 

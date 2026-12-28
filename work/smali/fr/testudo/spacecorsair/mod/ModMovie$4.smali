@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 87
+    .line 92
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->val$holder:Landroid/view/SurfaceHolder;
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 87
+    .line 92
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->val$holder:Landroid/view/SurfaceHolder;

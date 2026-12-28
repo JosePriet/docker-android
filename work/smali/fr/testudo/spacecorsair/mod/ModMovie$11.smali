@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 148
+    .line 154
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$11;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 2
 
     .prologue
-    .line 148
+    .line 154
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$11;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->events:Lfr/testudo/spacecorsair/mod/ModMovie$Events;

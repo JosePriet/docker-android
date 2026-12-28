@@ -41,6 +41,8 @@
 
 .field private videoWidth:I
 
+.field private volatile wanted:Z
+
 .field private final work:Landroid/os/Handler;
 
 
@@ -49,7 +51,7 @@
     .registers 6
 
     .prologue
-    .line 38
+    .line 39
     invoke-direct {p0, p1}, Landroid/view/SurfaceView;-><init>(Landroid/content/Context;)V
 
     .line 25
@@ -63,37 +65,37 @@
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->ui:Landroid/os/Handler;
 
-    .line 32
+    .line 33
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModMovie$1;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModMovie$1;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;)V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->focusListener:Landroid/media/AudioManager$OnAudioFocusChangeListener;
 
-    .line 136
+    .line 142
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModMovie$10;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModMovie$10;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;)V
 
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->poll:Ljava/lang/Runnable;
 
-    .line 39
+    .line 40
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->file:Ljava/io/File;
 
-    .line 40
+    .line 41
     iput-object p3, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->events:Lfr/testudo/spacecorsair/mod/ModMovie$Events;
 
-    .line 41
+    .line 42
     new-instance v0, Landroid/os/HandlerThread;
 
     const-string v1, "story-movie"
 
     invoke-direct {v0, v1}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 42
+    .line 43
     invoke-virtual {v0}, Landroid/os/HandlerThread;->start()V
 
-    .line 43
+    .line 44
     new-instance v1, Landroid/os/Handler;
 
     invoke-virtual {v0}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
@@ -104,19 +106,19 @@
 
     iput-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
-    .line 44
+    .line 45
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->setKeepScreenOn(Z)V
 
-    .line 45
+    .line 46
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModMovie;->getHolder()Landroid/view/SurfaceHolder;
 
     move-result-object v0
 
     invoke-interface {v0, p0}, Landroid/view/SurfaceHolder;->addCallback(Landroid/view/SurfaceHolder$Callback;)V
 
-    .line 46
+    .line 47
     return-void
 .end method
 
@@ -274,7 +276,7 @@
     .registers 3
 
     .prologue
-    .line 146
+    .line 152
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
 
     if-ne p1, v0, :cond_8
@@ -283,18 +285,18 @@
 
     if-nez v0, :cond_9
 
-    .line 149
+    .line 155
     :cond_8
     :goto_8
     return-void
 
-    .line 147
+    .line 153
     :cond_9
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->prepared:Z
 
-    .line 148
+    .line 154
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModMovie$11;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModMovie$11;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;)V
@@ -304,7 +306,7 @@
     goto :goto_8
 .end method
 
-.method private focus(Z)V
+.method private declared-synchronized focus(Z)V
     .registers 8
 
     .prologue
@@ -312,18 +314,40 @@
 
     const/4 v2, 0x0
 
-    .line 63
+    .line 67
+    monitor-enter p0
+
+    :try_start_3
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->focus:Z
 
-    if-ne v0, p1, :cond_7
+    if-eq v0, p1, :cond_15
 
-    .line 70
-    :goto_6
+    if-eqz p1, :cond_17
+
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->closed:Z
+
+    if-nez v0, :cond_15
+
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->surface:Z
+
+    if-eqz v0, :cond_15
+
+    iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->wanted:Z
+    :try_end_13
+    .catchall {:try_start_3 .. :try_end_13} :catchall_3a
+
+    if-nez v0, :cond_17
+
+    .line 74
+    :cond_15
+    :goto_15
+    monitor-exit p0
+
     return-void
 
-    .line 65
-    :cond_7
-    :try_start_7
+    .line 69
+    :cond_17
+    :try_start_17
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/mod/ModMovie;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -336,8 +360,8 @@
 
     check-cast v0, Landroid/media/AudioManager;
 
-    .line 66
-    if-eqz p1, :cond_2c
+    .line 70
+    if-eqz p1, :cond_3f
 
     iget-object v3, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->focusListener:Landroid/media/AudioManager$OnAudioFocusChangeListener;
 
@@ -349,57 +373,70 @@
 
     move-result v0
 
-    if-ne v0, v1, :cond_2a
+    if-ne v0, v1, :cond_3d
 
     move v0, v1
 
-    :goto_20
+    :goto_30
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->focus:Z
-    :try_end_22
-    .catch Ljava/lang/RuntimeException; {:try_start_7 .. :try_end_22} :catch_23
+    :try_end_32
+    .catch Ljava/lang/RuntimeException; {:try_start_17 .. :try_end_32} :catch_33
+    .catchall {:try_start_17 .. :try_end_32} :catchall_3a
 
-    goto :goto_6
+    goto :goto_15
 
-    .line 69
-    :catch_23
+    .line 73
+    :catch_33
     move-exception v0
 
+    :try_start_34
     const-string v1, "ModMovie.focus"
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_39
+    .catchall {:try_start_34 .. :try_end_39} :catchall_3a
 
-    goto :goto_6
+    goto :goto_15
 
-    :cond_2a
+    .line 67
+    :catchall_3a
+    move-exception v0
+
+    monitor-exit p0
+
+    throw v0
+
+    :cond_3d
     move v0, v2
 
-    .line 66
-    goto :goto_20
+    .line 70
+    goto :goto_30
 
-    .line 68
-    :cond_2c
+    .line 72
+    :cond_3f
     const/4 v1, 0x0
 
-    :try_start_2d
+    :try_start_40
     iput-boolean v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->focus:Z
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->focusListener:Landroid/media/AudioManager$OnAudioFocusChangeListener;
 
     invoke-virtual {v0, v1}, Landroid/media/AudioManager;->abandonAudioFocus(Landroid/media/AudioManager$OnAudioFocusChangeListener;)I
-    :try_end_34
-    .catch Ljava/lang/RuntimeException; {:try_start_2d .. :try_end_34} :catch_23
+    :try_end_47
+    .catch Ljava/lang/RuntimeException; {:try_start_40 .. :try_end_47} :catch_33
+    .catchall {:try_start_40 .. :try_end_47} :catchall_3a
 
-    goto :goto_6
+    goto :goto_15
 .end method
 
 .method private open(Landroid/view/SurfaceHolder;)V
     .registers 4
 
     .prologue
-    .line 96
+    .line 102
     invoke-direct {p0}, Lfr/testudo/spacecorsair/mod/ModMovie;->release()V
 
-    .line 97
+    .line 103
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->closed:Z
 
     if-nez v0, :cond_b
@@ -408,42 +445,42 @@
 
     if-nez v0, :cond_c
 
-    .line 118
+    .line 124
     :cond_b
     :goto_b
     return-void
 
-    .line 98
+    .line 104
     :cond_c
     new-instance v0, Landroid/media/MediaPlayer;
 
     invoke-direct {v0}, Landroid/media/MediaPlayer;-><init>()V
 
-    .line 99
+    .line 105
     iput-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
 
-    .line 101
+    .line 107
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$6;
 
     invoke-direct {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie$6;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnPreparedListener(Landroid/media/MediaPlayer$OnPreparedListener;)V
 
-    .line 104
+    .line 110
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$7;
 
     invoke-direct {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie$7;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
 
-    .line 109
+    .line 115
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$8;
 
     invoke-direct {v1, p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie$8;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setOnErrorListener(Landroid/media/MediaPlayer$OnErrorListener;)V
 
-    .line 113
+    .line 119
     :try_start_2b
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->file:Ljava/io/File;
 
@@ -453,22 +490,22 @@
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setDataSource(Ljava/lang/String;)V
 
-    .line 114
+    .line 120
     invoke-virtual {v0, p1}, Landroid/media/MediaPlayer;->setDisplay(Landroid/view/SurfaceHolder;)V
 
-    .line 115
+    .line 121
     const/4 v1, 0x3
 
     invoke-virtual {v0, v1}, Landroid/media/MediaPlayer;->setAudioStreamType(I)V
 
-    .line 116
+    .line 122
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->prepareAsync()V
     :try_end_3e
     .catch Ljava/lang/Exception; {:try_start_2b .. :try_end_3e} :catch_3f
 
     goto :goto_b
 
-    .line 117
+    .line 123
     :catch_3f
     move-exception v1
 
@@ -481,7 +518,7 @@
     .registers 5
 
     .prologue
-    .line 122
+    .line 128
     :try_start_0
     invoke-virtual {p1}, Landroid/media/MediaPlayer;->getVideoWidth()I
 
@@ -491,7 +528,7 @@
 
     move-result v1
 
-    .line 123
+    .line 129
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->position:I
 
     if-lez v2, :cond_11
@@ -500,20 +537,20 @@
 
     invoke-virtual {p1, v2}, Landroid/media/MediaPlayer;->seekTo(I)V
 
-    .line 124
+    .line 130
     :cond_11
     const/4 v2, 0x1
 
     iput-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->prepared:Z
 
-    .line 125
+    .line 131
     new-instance v2, Lfr/testudo/spacecorsair/mod/ModMovie$9;
 
     invoke-direct {v2, p0, v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie$9;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie;II)V
 
     invoke-direct {p0, v2}, Lfr/testudo/spacecorsair/mod/ModMovie;->tell(Ljava/lang/Runnable;)V
 
-    .line 132
+    .line 138
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->poll:Ljava/lang/Runnable;
@@ -522,11 +559,11 @@
     :try_end_23
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_23} :catch_24
 
-    .line 134
+    .line 140
     :goto_23
     return-void
 
-    .line 133
+    .line 139
     :catch_24
     move-exception v0
 
@@ -536,57 +573,54 @@
 .end method
 
 .method private release()V
-    .registers 4
+    .registers 3
 
     .prologue
-    const/4 v2, 0x0
-
-    .line 152
+    .line 158
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->poll:Ljava/lang/Runnable;
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 153
-    iput-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->prepared:Z
+    .line 159
+    const/4 v0, 0x0
 
-    .line 154
-    invoke-direct {p0, v2}, Lfr/testudo/spacecorsair/mod/ModMovie;->focus(Z)V
+    iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->prepared:Z
 
-    .line 155
+    .line 160
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
 
-    .line 156
+    .line 161
     const/4 v1, 0x0
 
     iput-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
 
-    .line 157
-    if-eqz v0, :cond_17
+    .line 162
+    if-eqz v0, :cond_14
 
-    :try_start_14
+    :try_start_11
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->release()V
-    :try_end_17
-    .catch Ljava/lang/RuntimeException; {:try_start_14 .. :try_end_17} :catch_18
+    :try_end_14
+    .catch Ljava/lang/RuntimeException; {:try_start_11 .. :try_end_14} :catch_15
 
-    .line 158
-    :cond_17
-    :goto_17
+    .line 163
+    :cond_14
+    :goto_14
     return-void
 
-    .line 157
-    :catch_18
+    .line 162
+    :catch_15
     move-exception v0
 
-    goto :goto_17
+    goto :goto_14
 .end method
 
 .method private tell(Ljava/lang/Runnable;)V
     .registers 4
 
     .prologue
-    .line 161
+    .line 166
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->ui:Landroid/os/Handler;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$12;
@@ -595,7 +629,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 162
+    .line 167
     return-void
 .end method
 
@@ -605,22 +639,27 @@
     .registers 3
 
     .prologue
-    .line 74
+    .line 78
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->closed:Z
 
     if-eqz v0, :cond_5
 
-    .line 83
+    .line 88
     :goto_4
     return-void
 
-    .line 75
+    .line 79
     :cond_5
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->closed:Z
 
-    .line 76
+    .line 80
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->focus(Z)V
+
+    .line 81
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$3;
@@ -636,7 +675,7 @@
     .registers 7
 
     .prologue
-    .line 166
+    .line 171
     invoke-static {p1}, Landroid/view/View$MeasureSpec;->getSize(I)I
 
     move-result v1
@@ -645,7 +684,7 @@
 
     move-result v0
 
-    .line 167
+    .line 172
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->videoWidth:I
 
     if-lez v2, :cond_1e
@@ -654,7 +693,7 @@
 
     if-lez v2, :cond_1e
 
-    .line 168
+    .line 173
     iget v2, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->videoWidth:I
 
     mul-int/2addr v2, v0
@@ -673,15 +712,15 @@
 
     div-int/2addr v1, v2
 
-    .line 171
+    .line 176
     :cond_1e
     :goto_1e
     invoke-virtual {p0, v1, v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->setMeasuredDimension(II)V
 
-    .line 172
+    .line 177
     return-void
 
-    .line 169
+    .line 174
     :cond_22
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->videoHeight:I
 
@@ -698,7 +737,18 @@
     .registers 4
 
     .prologue
-    .line 52
+    .line 53
+    iput-boolean p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->wanted:Z
+
+    .line 54
+    if-nez p1, :cond_8
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->focus(Z)V
+
+    .line 55
+    :cond_8
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$2;
@@ -707,7 +757,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 59
+    .line 62
     return-void
 .end method
 
@@ -715,7 +765,7 @@
     .registers 2
 
     .prologue
-    .line 49
+    .line 50
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->position:I
 
     return v0
@@ -725,7 +775,7 @@
     .registers 5
 
     .prologue
-    .line 89
+    .line 94
     return-void
 .end method
 
@@ -733,12 +783,12 @@
     .registers 4
 
     .prologue
-    .line 86
+    .line 91
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->surface:Z
 
-    .line 87
+    .line 92
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$4;
@@ -747,7 +797,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 88
+    .line 93
     return-void
 .end method
 
@@ -755,12 +805,15 @@
     .registers 4
 
     .prologue
-    .line 91
     const/4 v0, 0x0
 
+    .line 96
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->surface:Z
 
-    .line 92
+    .line 97
+    invoke-direct {p0, v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->focus(Z)V
+
+    .line 98
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie;->work:Landroid/os/Handler;
 
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$5;
@@ -769,6 +822,6 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 93
+    .line 99
     return-void
 .end method

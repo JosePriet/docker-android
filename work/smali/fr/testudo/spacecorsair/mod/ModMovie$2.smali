@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 52
+    .line 55
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$2;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iput-boolean p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$2;->val$on:Z
@@ -49,7 +49,7 @@
     .registers 3
 
     .prologue
-    .line 54
+    .line 57
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$2;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->prepared:Z
@@ -59,11 +59,11 @@
 
     if-nez v0, :cond_9
 
-    .line 57
+    .line 60
     :goto_8
     return-void
 
-    .line 55
+    .line 58
     :cond_9
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$2;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
@@ -72,7 +72,7 @@
     # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->focus(Z)V
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$100(Lfr/testudo/spacecorsair/mod/ModMovie;Z)V
 
-    .line 56
+    .line 59
     :try_start_10
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$2;->val$on:Z
 

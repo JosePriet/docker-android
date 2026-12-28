@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 161
+    .line 166
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$12;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$12;->val$event:Ljava/lang/Runnable;
@@ -49,7 +49,7 @@
     .registers 2
 
     .prologue
-    .line 161
+    .line 166
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$12;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->closed:Z
