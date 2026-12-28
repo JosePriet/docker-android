@@ -355,3 +355,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **monolith** · v4 moves the gold arms to the leading edges of both wings, with the silver feathers trailing aft.  
   The blue line continues to the tip of the longest central tail feather.
+
+- **imperator** · v4 seats six small rotary guns on round bases inside the armour edges, all facing the bow.  
+  The front view shows two pairs of unlit grilles along the stern.
