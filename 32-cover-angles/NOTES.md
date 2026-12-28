@@ -358,3 +358,6 @@ SQUARE 1024x1024 game picker painting, ONE complete spaceship centered occupying
 
 - **imperator** · v4 seats six small rotary guns on round bases inside the armour edges, all facing the bow.  
   The front view shows two pairs of unlit grilles along the stern.
+
+- **secret_reaver** · v4 replaces the underside chevrons with a dark keel, transverse ribs and recessed pipes.  
+  Six unlit engine housings line the stern in the front view.
