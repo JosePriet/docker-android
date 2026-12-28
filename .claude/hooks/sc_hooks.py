@@ -42,6 +42,86 @@ DEL_RE = re.compile(r"(?:\b(?:rm|rmdir|del|erase|rd|unlink|shred|mv|move)\b|Remo
 SCRIPT_EDIT_RE = re.compile(r"\bsed\s+(?:-[a-zA-Z]*\s+)*-[a-zA-Z]*i|\bperl\s+-[a-zA-Z]*i|"
                             r"\bpython3?\s+(?:-I\s+)?(?:-c\b|-\s*<<)[\s\S]*(?:\.write\(|write_text\(|open\([^)]*['\"][wa]['\"])")
 DIFF_RE = re.compile(r"^git\s+(?:-C\s+\S+\s+)?(?:diff|show|log\s+.*-p)\b")
+# Owner 2026-12-19: game-design rules (candlesan videos + decisions) must not be ignored. design-rules.md holds one
+# "R<n>. ..." line per rule; session start shows them all; a commit whose added game code touches a topic is held
+# once per session per rule, showing that rule.
+DESIGN_RULES = os.environ.get("SC_HOOK_DESIGN", "/mnt/project-files/claude-hooks/design-rules.md")
+DESIGN_CODE_EXT = (".java", ".kt", ".cs", ".py", ".js", ".ts", ".gd", ".lua", ".cpp", ".c", ".h", ".smali")
+DESIGN_SKIP_RE = re.compile(r"(^|/)(tests?|dtest|codex|docs|tools|bp-refs|audits|\.claude|\.github)/|(^|/)test_", re.I)
+DESIGN_TOPICS = [
+    ("R1", re.compile(r"\bloot|rarit|rarety|drop_?(?:chance|rate|table)", re.I)),
+    # chance checks only (random < p), not cosmetic jitter (angle = random * 2pi)
+    ("R2", re.compile(r"(?:Math\.random\(\)|\.next(?:Float|Double)\(\)|Random\.value|\brandom\.random\(\))\s*<|"
+                      r"<=?\s*(?:Math\.random\(\)|Random\.value)|\.nextInt\([^)]*\)\s*<|(?:crit|proc|evade|dodge)\w*\s*=.*random", re.I)),
+    ("R3", re.compile(r"armou?r|resist|deflect|mitigat|penetrat", re.I)),
+    ("R4", re.compile(r"\bboss|one_?shot|low_?hull|difficult|catch_?up_?xp|progression_?xp", re.I)),
+    ("R5", re.compile(r"addShake|slow_?mo\b|hit_?stop|recoil|knockback|push_?in|ease_?out|fullscreen|screen_?flash", re.I)),
+    ("R6", re.compile(r"hp_?bar|health_?bar|boss_?bar|damage_?num|dmg_?num|range_?arc", re.I)),
+]
+
+
+def design_rules():
+    try:
+        with open(DESIGN_RULES) as fh:
+            return dict(re.findall(r"^(R\d+)\.\s+(.+)$", fh.read(), re.M))
+    except OSError:
+        return {}
+
+
+def design_added(top, cmd):
+    """Added lines of game-code files in this commit (staged; plus unstaged/untracked when -a or git add is used)."""
+    def keep(path):
+        return path.lower().endswith(DESIGN_CODE_EXT) and not DESIGN_SKIP_RE.search(path)
+    diffs = [git(["diff", "--cached", "-U0", "--no-color", "--no-ext-diff"], top)]
+    late = re.search(r"\bgit\s+add\b", cmd) or re.search(r"commit\b[^\n;&|]*\s(-[a-zA-Z]*a[a-zA-Z]*|--all)\b", cmd)
+    if late:
+        diffs.append(git(["diff", "-U0", "--no-color", "--no-ext-diff"], top))
+    lines, cur = [], ""
+    for d in diffs:
+        for l in d.splitlines():
+            if l.startswith("+++ "):
+                cur = l[4:].rstrip("\t").strip('"')  # "a b.py<TAB>" and quoted paths
+                cur = cur[2:] if cur.startswith("b/") else ""
+            elif l.startswith("+") and keep(cur):
+                lines.append(l[1:])
+    if late and re.search(r"\bgit\s+add\b", cmd):
+        for l in git(["status", "--porcelain", "-uall"], top).splitlines():
+            p = l[3:]
+            if l.startswith("??") and keep(p):
+                try:
+                    with open(os.path.join(top, p), errors="replace") as fh:
+                        lines.append(fh.read(200000))
+                except OSError:
+                    pass
+    return "\n".join(lines)
+
+
+def design_guard(top, cmd, sid):
+    rules = design_rules()
+    added = design_added(top, cmd) if rules else ""
+    if not added:
+        return
+    hit = [r for r, rx in DESIGN_TOPICS if r in rules and rx.search(added)]
+    if not hit:
+        return
+    seen_dir = os.path.join(os.environ.get("TMPDIR", "/tmp"), "sc-hook-design")
+    seen_f = os.path.join(seen_dir, re.sub(r"[^\w-]", "_", sid or "nosession") + ".txt")
+    try:
+        seen = set(open(seen_f).read().split())
+    except OSError:
+        seen = set()
+    new = [r for r in hit if r not in seen]
+    if not new:
+        return
+    try:
+        os.makedirs(seen_dir, exist_ok=True)
+        with open(seen_f, "w") as fh:
+            fh.write(" ".join(sorted(seen | set(new))))
+    except OSError:
+        return  # cannot remember it was shown: do not hold commits forever
+    deny("Owner's game-design rules apply to the game code in this commit. Check the change follows them; where "
+         "it knowingly doesn't, say why in the commit message. Then rerun the same command (held once per session "
+         "per rule). Full rules: %s\n" % DESIGN_RULES + "\n".join("%s. %s" % (r, rules[r]) for r in new))
 
 
 def out(obj):
@@ -618,6 +698,14 @@ def pre_bash(data):
             if lossy:
                 deny("Lossy WebP in shipped art: %s. Art is lossless only (scripts/losslessify.py on the "
                      "original, never re-encode a lossy file)." % ", ".join(sorted(lossy)[:5]))
+            # 3c. Owner's game-design rules (soft: SC_HOOK_OK=1 skips; shown once per session per rule).
+            if is_commit and not bypass:
+                try:
+                    design_guard(top, cmd, str(data.get("session_id") or ""))
+                except SystemExit:
+                    raise
+                except Exception:
+                    pass
 
     if bypass:
         return
@@ -794,7 +882,16 @@ def start(data):
          "final pre-release check; one directive audit per release, done on the exact APK (its SHA-256 in "
          "audits/<ver>-*directive-audit.md). Models: Opus 5.5 for coding; Sonnet 5.5 for "
          "docs, audits, prompts, packaging, subagent verification; Haiku 5.5 for lookups and simple searches. "
-         "Subagents: pass `model` accordingly." + (" This session started on %s." % model[:60] if model else "")}})
+         "Subagents: pass `model` accordingly." + (" This session started on %s." % model[:60] if model else "")
+         + design_start()}})
+
+
+def design_start():
+    rules = design_rules()
+    if not rules:
+        return ""
+    return ("\nOwner's game-design rules (all game projects; apply them in designs, specs, reviews and code; full "
+            "text %s):\n" % DESIGN_RULES + "\n".join("%s. %s" % kv for kv in sorted(rules.items(), key=lambda kv: int(kv[0][1:]))))
 
 
 def main():
