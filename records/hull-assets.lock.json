@@ -342,15 +342,15 @@
 "hornet": {
 "layers": {
 "fxdata": "8944f43f46976142",
-"glow_e": "55dcf6d4e5ec4080",
-"glow_l": "afd92b2079fe1183",
+"glow_e": "27a315149c1f0c1f",
+"glow_l": "5c58f1e5d55ca18b",
 "stage2": "b28a5502f98b80a4",
 "stage3": "5270f8733abff505",
 "stage4": "12b8b7a26c2e85d8",
 "stage5": "a7037162c7f15941",
 "wreck": "e90714ee64a81885"
 },
-"sha": "328beac21f647a58",
+"sha": "10cce3b358e8f768",
 "source": "work/modart/hornet.webp"
 },
 "hornet_stage2": {
@@ -483,8 +483,8 @@
 "ironside": {
 "layers": {
 "fxdata": "b3d78db5c97a50e2",
-"glow_e": "42c8e1e6b71bca25",
-"glow_l": "f8fc0fb3a2ec0cd8",
+"glow_e": "b24f4f2f35f1786e",
+"glow_l": "d4fb5e7c7995c029",
 "stage1": "6dd66226e2f49e6b",
 "stage2": "cb5ef05ce94950dd",
 "stage3": "532998c78f2234bf",
@@ -492,7 +492,7 @@
 "stage5": "3579b426028953e8",
 "wreck": "cbdb9aefeb4d7082"
 },
-"sha": "68ff27704fef6eca",
+"sha": "3fa3081d83933f65",
 "source": "work/modart/ironside.webp"
 },
 "kite": {
@@ -818,14 +818,14 @@
 "raptor": {
 "layers": {
 "fxdata": "be8002702140c989",
-"glow_e": "f2af9e221d7de09a",
-"glow_l": "dce306eb536fb9a7",
+"glow_e": "4fbfc198fb7dd72c",
+"glow_l": "1f2690ecf9b3f83c",
 "stage1": "4bf93b9c315a347b",
 "stage3": "5ecb6683480f404f",
 "stage5": "b090bd0767addde3",
 "wreck": "1ca5c828fe72afaa"
 },
-"sha": "170490c6cf3db982",
+"sha": "a96146d2ec7f1dfe",
 "source": "work/modart/raptor.webp"
 },
 "raven": {
@@ -1020,12 +1020,12 @@
 "sunlance": {
 "layers": {
 "fxdata": "0254d5fba37339e6",
-"glow_e": "a5d99e0aa825cd05",
-"glow_l": "90e7945fe374e27a",
+"glow_e": "7ceb572bc67f52a3",
+"glow_l": "28a99dc905ac194f",
 "stage3": "5eca224017a41dd5",
 "wreck": "c2a51c0662a23ee6"
 },
-"sha": "3fbf67c27cf132be",
+"sha": "eb47a88dea02e4b0",
 "source": "work/modart/sunlance.webp"
 },
 "talon": {
@@ -1184,15 +1184,13 @@
 "viper": {
 "layers": {
 "fxdata": "21000d179deccc30",
-"glow_e": "aa17a7cfff543944",
-"glow_l": "282816c3e8b43ced",
 "stage1": "7a9816f28066638d",
 "stage2": "e16f3b3a9f1ce017",
 "stage3": "9c83680e08da93f2",
 "stage4": "bda6c576b692f98a",
 "stage5": "302019e33332d929"
 },
-"sha": "65f609b6ec528551",
+"sha": "ba8250be03d1eaae",
 "source": "work/modart/viper.webp"
 },
 "warden_battlecruiser_1": {
