@@ -143,24 +143,7 @@ a shell "rm -rf $MV; mkdir -p $MV; chmod 777 $MV"; timeout 25 adb push tests/mov
 a shell "svc power stayon true; settings put system screen_off_timeout 1800000; svc wifi disable; svc data disable"
 # half the size at the same dp layout: software GL has to draw the game behind the movie
 a shell "wm size 540x1140; wm density 220"; sleep 6; a shell wm size > $OUT/mov1_size.txt
-fresh full; pack_in; watched full; need full
-a shell dumpsys media.metrics > $OUT/mov1_metrics_full.txt 2>&1
-fresh quiet; pack_in; quiet; need quiet
-fresh skip; pack_in; skipped; need skip; covers; need covers
-fresh slow; pack_in; slow; need slow
-fresh slides; watched slides; need slides
-fresh back; pack_in; back; need back
-fresh frozen; pack_in; frozen frozen 3 "$MEDIA"; need frozen
-fresh frozen0; pack_in; frozen frozen0 0 "$MEDIA"; need frozen
-fresh frozendec; pack_in; frozen frozendec 3 "$DEC"; need frozen
-fresh home; pack_in; home home 0.5; need home
-fresh home0; pack_in; home home0 0; need home
-fresh flight; pack_in; home flight 8; need home
-fresh early; pack_in; early early; need early
-compare new1 $APK 58; compare old1 tests/apks/space-corsair-v50.apk 57
-# what v50 does with the same taps
-fresh oldearly; pack_in 57; early oldearly; fresh oldhome; pack_in 57; home oldhome 0.5; fresh oldflight; pack_in 57; home oldflight 8
-compare new2 $APK 58; compare old2 tests/apks/space-corsair-v50.apk 57; need compare
+. tests/mov1/sound.sh
 a shell dumpsys media.metrics > $OUT/mov1_metrics.txt 2>&1
 a shell "ls /data/local/tmp" > $OUT/flags.txt
 timeout 400 adb pull $MV $OUT/mov1 > $OUT/pull.txt 2>&1; rm -f $OUT/mov1/pack.zip
