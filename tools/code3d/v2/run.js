@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const root=path.join(__dirname,'..');const [,,ship='raptor',S='2048',pitch='0',yaw='0',tag='top']=process.argv;
+const s=http.createServer((q,r)=>{const u=q.url.split('?')[0];if(u.startsWith('/save/')){q.pipe(fs.createWriteStream(path.join(__dirname,path.basename(u)+'.f32'))).on('finish',()=>r.end());return;}
+const f=path.join(root,u);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':f.endsWith('.js')?'text/javascript':'text/html'});fs.createReadStream(f).pipe(r);}).listen(0,async()=>{
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log(m.text()));
+await p.goto(`http://localhost:${s.address().port}/v2/index.html`);await p.waitForFunction('window.ready',null,{timeout:20000});console.log(await p.evaluate(a=>gbuf(...a),[ship,+S,+pitch,+yaw,tag]));await b.close();s.close();});
