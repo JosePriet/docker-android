@@ -42,6 +42,86 @@ DEL_RE = re.compile(r"(?:\b(?:rm|rmdir|del|erase|rd|unlink|shred|mv|move)\b|Remo
 SCRIPT_EDIT_RE = re.compile(r"\bsed\s+(?:-[a-zA-Z]*\s+)*-[a-zA-Z]*i|\bperl\s+-[a-zA-Z]*i|"
                             r"\bpython3?\s+(?:-I\s+)?(?:-c\b|-\s*<<)[\s\S]*(?:\.write\(|write_text\(|open\([^)]*['\"][wa]['\"])")
 DIFF_RE = re.compile(r"^git\s+(?:-C\s+\S+\s+)?(?:diff|show|log\s+.*-p)\b")
+# Owner 2026-12-19: game-design rules (candlesan videos + decisions) must not be ignored. design-rules.md holds one
+# "R<n>. ..." line per rule; session start shows them all; a commit whose added game code touches a topic is held
+# once per session per rule, showing that rule.
+DESIGN_RULES = os.environ.get("SC_HOOK_DESIGN", "/mnt/project-files/claude-hooks/design-rules.md")
+DESIGN_CODE_EXT = (".java", ".kt", ".cs", ".py", ".js", ".ts", ".gd", ".lua", ".cpp", ".c", ".h", ".smali")
+DESIGN_SKIP_RE = re.compile(r"(^|/)(tests?|dtest|codex|docs|tools|bp-refs|audits|\.claude|\.github)/|(^|/)test_", re.I)
+DESIGN_TOPICS = [
+    ("R1", re.compile(r"\bloot|rarit|rarety|drop_?(?:chance|rate|table)", re.I)),
+    # chance checks only (random < p), not cosmetic jitter (angle = random * 2pi)
+    ("R2", re.compile(r"(?:Math\.random\(\)|\.next(?:Float|Double)\(\)|Random\.value|\brandom\.random\(\))\s*<|"
+                      r"<=?\s*(?:Math\.random\(\)|Random\.value)|\.nextInt\([^)]*\)\s*<|(?:crit|proc|evade|dodge)\w*\s*=.*random", re.I)),
+    ("R3", re.compile(r"armou?r|resist|deflect|mitigat|penetrat", re.I)),
+    ("R4", re.compile(r"\bboss|one_?shot|low_?hull|difficult|catch_?up_?xp|progression_?xp", re.I)),
+    ("R5", re.compile(r"addShake|slow_?mo\b|hit_?stop|recoil|knockback|push_?in|ease_?out|fullscreen|screen_?flash", re.I)),
+    ("R6", re.compile(r"hp_?bar|health_?bar|boss_?bar|damage_?num|dmg_?num|range_?arc", re.I)),
+]
+
+
+def design_rules():
+    try:
+        with open(DESIGN_RULES) as fh:
+            return dict(re.findall(r"^(R\d+)\.\s+(.+)$", fh.read(), re.M))
+    except OSError:
+        return {}
+
+
+def design_added(top, cmd):
+    """Added lines of game-code files in this commit (staged; plus unstaged/untracked when -a or git add is used)."""
+    def keep(path):
+        return path.lower().endswith(DESIGN_CODE_EXT) and not DESIGN_SKIP_RE.search(path)
+    diffs = [git(["diff", "--cached", "-U0", "--no-color", "--no-ext-diff"], top)]
+    late = re.search(r"\bgit\s+add\b", cmd) or re.search(r"commit\b[^\n;&|]*\s(-[a-zA-Z]*a[a-zA-Z]*|--all)\b", cmd)
+    if late:
+        diffs.append(git(["diff", "-U0", "--no-color", "--no-ext-diff"], top))
+    lines, cur = [], ""
+    for d in diffs:
+        for l in d.splitlines():
+            if l.startswith("+++ "):
+                cur = l[4:].rstrip("\t").strip('"')  # "a b.py<TAB>" and quoted paths
+                cur = cur[2:] if cur.startswith("b/") else ""
+            elif l.startswith("+") and keep(cur):
+                lines.append(l[1:])
+    if late and re.search(r"\bgit\s+add\b", cmd):
+        for l in git(["status", "--porcelain", "-uall"], top).splitlines():
+            p = l[3:]
+            if l.startswith("??") and keep(p):
+                try:
+                    with open(os.path.join(top, p), errors="replace") as fh:
+                        lines.append(fh.read(200000))
+                except OSError:
+                    pass
+    return "\n".join(lines)
+
+
+def design_guard(top, cmd, sid):
+    rules = design_rules()
+    added = design_added(top, cmd) if rules else ""
+    if not added:
+        return
+    hit = [r for r, rx in DESIGN_TOPICS if r in rules and rx.search(added)]
+    if not hit:
+        return
+    seen_dir = os.path.join(os.environ.get("TMPDIR", "/tmp"), "sc-hook-design")
+    seen_f = os.path.join(seen_dir, re.sub(r"[^\w-]", "_", sid or "nosession") + ".txt")
+    try:
+        seen = set(open(seen_f).read().split())
+    except OSError:
+        seen = set()
+    new = [r for r in hit if r not in seen]
+    if not new:
+        return
+    try:
+        os.makedirs(seen_dir, exist_ok=True)
+        with open(seen_f, "w") as fh:
+            fh.write(" ".join(sorted(seen | set(new))))
+    except OSError:
+        return  # cannot remember it was shown: do not hold commits forever
+    deny("Owner's game-design rules apply to the game code in this commit. Check the change follows them; where "
+         "it knowingly doesn't, say why in the commit message. Then rerun the same command (held once per session "
+         "per rule). Full rules: %s\n" % DESIGN_RULES + "\n".join("%s. %s" % (r, rules[r]) for r in new))
 
 
 def out(obj):
@@ -525,10 +605,779 @@ def pre_agent(data):
          "prompts, packaging and verification, haiku for lookups and simple searches. Retry with model set.")
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# A0 OWNER APPROVAL FIRST (owner 2026-12-28, option B): every change waits for a yes the owner writes after
+# Claude has shown the change. Reading, searching, answering, drafts and messages to the owner pass. A change is
+# allowed once Claude runs `python3 <this file> approve <owner message id>`: the hook checks the session
+# transcript holds that message written by the owner (human, principal), after a reply or card from Claude. The
+# approval lapses when a newer owner message arrives. Every approval and every change it lets through is logged.
+# SC_HOOK_OK=1 does not pass this guard. Rule text: owner-rules.md (read live).
+A0_RULES = os.environ.get("SC_HOOK_OWNER_RULES", "/mnt/project-files/claude-hooks/owner-rules.md")
+A0_STATE = os.environ.get("SC_HOOK_A0_STATE", "/mnt/project-files/claude-hooks/state")
+A0_LOG = os.environ.get("SC_HOOK_A0_LOG", "/mnt/project-files/claude-hooks/alerts/approvals.md")
+A0_OFF = os.environ.get("SC_HOOK_A0_OFF") == "1"  # tests of the other guards only; set in the hook's env, not a command
+A0_READ_CMDS = {
+    "cat", "head", "tail", "less", "more", "wc", "ls", "tree", "find", "grep", "egrep", "fgrep", "rg", "sed", "awk",
+    "sort", "uniq", "cut", "tr", "paste", "column", "nl", "diff", "cmp", "comm", "file", "stat", "du", "df", "pwd",
+    "echo", "printf", "true", "false", "test", "[", "[[", "which", "type", "date", "whoami", "id", "uname", "hostname",
+    "printenv", "basename", "dirname", "realpath", "readlink", "jq", "xxd", "od", "hexdump", "strings", "md5sum",
+    "sha1sum", "sha256sum", "sha512sum", "shasum", "cksum", "b2sum", "base64", "zipinfo", "zcat", "zgrep", "bzcat",
+    "xzcat", "sleep", "cd", "pushd", "popd", "ps", "free", "uptime", "nproc", "ffprobe", "identify", "git", "gh",
+    "curl", "unzip", "tar", "tee", "mkdir", "touch", "cp", "mv", "rm", "rmdir", "ln", "export", "set", "read",
+    "command", "env", "lsof", "locale", "getconf", "seq", "rev", "fold", "expand", "fmt", "look", "join"}
+A0_FILE_OPS = {"mkdir", "touch", "mv", "rm", "rmdir", "ln", "tee"}  # every path argument must be scratch/drafts
+A0_GIT_READ = {"status", "log", "diff", "show", "rev-parse", "ls-files", "ls-tree", "cat-file", "blame", "describe",
+               "shortlog", "grep", "fetch", "rev-list", "merge-base", "show-ref", "for-each-ref", "name-rev",
+               "whatchanged", "ls-remote", "check-ignore", "check-attr", "count-objects", "var", "help", "version",
+               "cherry", "range-diff", "verify-commit", "verify-tag", "diff-tree", "diff-files", "diff-index"}
+A0_BAD_ENV = re.compile(r"PAGER|EDITOR|EXTERNAL|SSH|^LD_|BASH_ENV|^ENV$|^PATH$|GIT_DIR|GIT_WORK_TREE|PYTHONSTARTUP|"
+                        r"PROMPT_COMMAND|GIT_CONFIG|ASKPASS|^IFS$")
+# MCP tools that change nothing (or only talk to the owner/other sessions). Everything else that matches
+# A0_MCP_CHANGE is a change.
+A0_MCP_PASS = re.compile(
+    r"^(?:post_message|react|unreact|update_progress_checklist|request_decision|close_decision|message_coordinator|"
+    r"message_thread|edit_message|no_reply_needed|post_widget|mark_draft_sent|suggest_connectors|connect_device|"
+    r"send_message|send_later|subscribe_pr_activity|memory_append|device_request_folder_access|device_stage_files|"
+    r"request_access|guide|answer_question|tabs_\w+|show_helpline_card|tabs_context_mcp|read_page|find|navigate|"
+    r"resize_window|zoom|screenshot|cursor_position|wait)$")
+# Reads by name, checked before A0_MCP_CHANGE so `list_commits` or `read_comments` is not taken for a write.
+A0_MCP_READ = re.compile(r"^(?:db_|computer_|preview_|browser_)?(?:get|list|search|read|describe|query|fetch|download|view|show|find|"
+                         r"check|suggest|preview_get|whoami|profiles|usage)(?:_\w+)?$", re.I)
+A0_MCP_CHANGE = re.compile(
+    r"publish|edit|create|update|delete|remove|batch|write|replace|copy|move|share|trash|upload|commit|merge|push|"
+    r"fork|rename|resolve|reminder|archive|interrupt|stop|start|fire_|switch_|add_repo|unsubscribe|set_|pin|"
+    r"declare|reply|comment|import|install|save|register|trust|unwatch|form_input|javascript|computer$|click|"
+    r"type$|key$|drag|scroll|open_application|left_mouse|hold_key|press_and_hold|write_clipboard|"
+    r"request_full_control|db_|emulator_type|menu|run_|run$|send_|star|assign|request_copilot|request_review|"
+    r"approve|dismiss|close|lock|transfer|invite|label|watch|subscribe|enable|disable|cancel|rerun|dispatch|"
+    r"release|deploy|post_|apply|execute|respond|add_|clear|pause|resume|insert|drop|reset|restore|grant|revoke|"
+    r"kill|terminate|enqueue|schedule|book|accept|decline|mark_|toggle|sync|link|unlink|attach|detach",
+    re.I)
+
+
+def a0_scratch(path, cwd):
+    """True for scratch space (/tmp, $TMPDIR) and folders named drafts/ or next/; never the hook's own state.
+    Symlinks are resolved, so a link from scratch into a repo does not count as scratch. cwd None = unknown."""
+    if not path or re.search(r"[$`{}\x00]", path):
+        return False
+    if not os.path.isabs(os.path.expanduser(path)) and cwd is None:
+        return False
+    try:
+        p = os.path.realpath(os.path.join(cwd or "/", os.path.expanduser(path)))
+    except (ValueError, OSError):
+        return False
+    if p in ("/dev/null", "/dev/stdout", "/dev/stderr", "/dev/tty"):
+        return True
+    state = os.path.realpath(A0_STATE)
+    if p == state or p.startswith(state + "/"):
+        return False
+    tmp = os.path.realpath(os.environ.get("TMPDIR", "/tmp"))
+    if p == "/tmp" or p.startswith("/tmp/") or p == tmp or p.startswith(tmp + "/"):
+        return True
+    return any(part in ("drafts", "next") for part in p.split("/")[:-1])
+
+
+A0_OPS = {"&&", "||", ";", "|", "&", "|&", ";;", "(", ")", "\n"}
+A0_REDIR = {">", ">>", ">|", "&>", "&>>", "<>", ">&"}
+A0_KEYWORDS = {"if", "then", "else", "elif", "fi", "do", "done", "while", "until", "{", "}", "!", "time", "exec",
+               "nohup", "sudo"}
+A0_CURL_VAL = set("XodFTHuAemwxbcKrEYyzCPQUD")
+A0_PUNCT_RE = re.compile(r"&&|\|\||;;|&>>|>>|&>|>&|>\||<<<|<<-|<<|<&|<>|\|&|[;&|()<>\n]")
+Q_MARK = "\x01"
+
+
+def a0_mask(text):
+    """Hide quoted strings and backslash escapes behind placeholders so their contents never read as operators,
+    heredoc markers or comments. Returns (masked text, list of literal values)."""
+    vals = []
+
+    def keep(v):
+        vals.append(v)
+        return "%s%d%s" % (Q_MARK, len(vals) - 1, Q_MARK)
+    out, i, n = [], 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            out.append(keep(text[i + 1]) if text[i + 1] != "\n" else " ")
+            i += 2
+        elif ch == "'":
+            j = text.find("'", i + 1)
+            if j < 0:
+                raise ValueError("unclosed quote")
+            out.append(keep(text[i + 1:j]))
+            i = j + 1
+        elif ch == '"':
+            j, buf = i + 1, []
+            while j < n and text[j] != '"':
+                if text[j] == "\\" and j + 1 < n:
+                    buf.append(text[j + 1])
+                    j += 2
+                    continue
+                buf.append(text[j])
+                j += 1
+            if j >= n:
+                raise ValueError("unclosed quote")
+            out.append(keep("".join(buf)))
+            i = j + 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out), vals
+
+
+def a0_unmask(tok, vals):
+    return re.sub(re.escape(Q_MARK) + r"(\d+)" + re.escape(Q_MARK), lambda m: vals[int(m.group(1))], tok)
+
+
+def a0_subst(cmd):
+    """Bodies of $( ... ) with balanced parentheses (quotes inside are skipped)."""
+    found, i = [], cmd.find("$(")
+    while i >= 0:
+        depth, j, q = 0, i + 1, None
+        while j < len(cmd):
+            c = cmd[j]
+            if q:
+                if c == q:
+                    q = None
+            elif c in "'\"":
+                q = c
+            elif c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+                if depth == 0:
+                    found.append(cmd[i + 2:j])
+                    break
+            j += 1
+        else:
+            raise ValueError("unbalanced $(")
+        i = cmd.find("$(", j)
+    return found
+
+
+def a0_tokens(cmd):
+    """[(token, quoted)] with operators split out; heredoc bodies and comments removed."""
+    masked, vals = a0_mask(cmd)
+    lines, kept, i = masked.split("\n"), [], 0
+    while i < len(lines):
+        ln = re.sub(r"(^|\s)#.*$", r"\1", lines[i])  # comment (quoted # is masked)
+        kept.append(ln)
+        tags = re.findall(r"<<-?\s*(" + re.escape(Q_MARK) + r"\d+" + re.escape(Q_MARK) + r"|\w+)", ln)
+        i += 1
+        for tag in tags:
+            tag = a0_unmask(tag, vals)
+            while i < len(lines) and a0_unmask(lines[i], vals).strip() != tag:
+                i += 1
+            i += 1
+    toks = []
+    for ln in kept:
+        for word in re.split(r"[ \t\r]+", ln):
+            if not word:
+                continue
+            pos = 0
+            for m in A0_PUNCT_RE.finditer(word):
+                if m.start() > pos:
+                    toks.append((a0_unmask(word[pos:m.start()], vals), Q_MARK in word[pos:m.start()]))
+                toks.append((m.group(0), False))
+                pos = m.end()
+            if pos < len(word):
+                toks.append((a0_unmask(word[pos:], vals), Q_MARK in word[pos:]))
+        toks.append(("\n", False))
+    return toks
+
+
+def a0_bash_change(cmd, cwd, depth=0):
+    """None if the command only reads (or writes only scratch/drafts), else a short reason. A tripwire against
+    unapproved changes, not a sandbox: deliberate shell tricks can still get past it."""
+    if depth > 3:
+        return "nested too deep"
+    if "`" in cmd:
+        return "backtick command substitution"
+    try:
+        for inner in a0_subst(cmd):
+            why = a0_bash_change(inner, cwd, depth + 1)
+            if why:
+                return why
+        toks = a0_tokens(cmd)
+    except ValueError as e:
+        return "could not parse the command (%s)" % e
+    if re.search(r"[<>]\(", cmd):
+        return "process substitution"
+    # cwd stays known only along a plain `cd <dir> && ...` chain; anything else makes relative paths unknown.
+    segs, cur, seps = [], [], []
+    j = 0
+    while j < len(toks):
+        t, q = toks[j]
+        if not q and (t in A0_REDIR or re.match(r"^\d+$", t) and j + 1 < len(toks) and toks[j + 1][0] in A0_REDIR
+                      and not toks[j + 1][1]):
+            if re.match(r"^\d+$", t):
+                j += 1
+                t = toks[j][0]
+            tgt = toks[j + 1][0] if j + 1 < len(toks) else ""
+            if t == ">&" and re.match(r"^\d+$|^-$", tgt):
+                j += 2
+                continue
+            segs.append(("redir", tgt))
+            j += 2
+            continue
+        if not q and t in ("<", "<<", "<<<", "<<-", "<&"):
+            j += 2
+            continue
+        if not q and t in A0_OPS:
+            if cur:
+                segs.append(("cmd", cur))
+            segs.append(("op", t))
+            cur = []
+        else:
+            cur.append(t)
+        j += 1
+    if cur:
+        segs.append(("cmd", cur))
+    known = True
+    prev_op = None
+    for kind, val in segs:
+        if kind == "op":
+            prev_op = val
+            if val != "&&":
+                known = False
+            continue
+        if kind == "redir":
+            if not a0_scratch(val, cwd if known else None):
+                return "writes %s" % val
+            continue
+        tok = list(val)
+        while tok:
+            if tok[0] in A0_KEYWORDS:
+                tok = tok[1:]
+            elif re.match(r"^[A-Za-z_]\w*=", tok[0]):
+                if A0_BAD_ENV.search(tok[0].split("=", 1)[0]):
+                    return "sets %s" % tok[0].split("=", 1)[0]
+                tok = tok[1:]
+            elif tok[0] == "timeout":
+                tok = tok[1:]
+                while tok and tok[0].startswith("-"):
+                    tok = tok[2:] if tok[0] in ("-s", "-k", "--signal", "--kill-after") else tok[1:]
+                tok = tok[1:]  # the duration
+            else:
+                break
+        if not tok:
+            continue
+        c, args = os.path.basename(tok[0]), tok[1:]
+        if c in ("for", "case", "select", "esac", "function"):
+            continue  # loop header; the body segments are checked on their own
+        if args and all(a in ("--version", "-V", "--help", "-h") for a in args):
+            continue
+        if c == "command" and args[:1] in (["-v"], ["-V"]):
+            continue
+        if c == "xargs":
+            k = 0
+            while k < len(args) and args[k].startswith("-"):
+                k += 2 if args[k] in ("-n", "-I", "-P", "-L", "-d", "-s", "-E", "-a") else 1
+            if k >= len(args):
+                continue
+            c, args = os.path.basename(args[k]), args[k + 1:]
+            if c in A0_FILE_OPS or c == "cp":
+                return "xargs %s (paths come from input)" % c
+        if c in ("bash", "sh", "zsh", "dash") and len(args) >= 2 and args[0] == "-c":
+            why = a0_bash_change(args[1], cwd if known else "/nonexistent-cwd", depth + 1)
+            if why:
+                return why
+            continue
+        if c in ("cd", "pushd"):
+            dest = [a for a in args if a not in ("--", "-L", "-P")]
+            if prev_op not in (None, "&&", "\n") or not dest or dest[0] == "-" or not known:
+                known = False
+            else:
+                cwd = os.path.join(cwd, os.path.expanduser(dest[0]))
+                if not os.path.isdir(cwd):
+                    known = False
+            continue
+        if c == "popd":
+            known = False
+            continue
+        if c not in A0_READ_CMDS:
+            return "runs %s" % c
+        here = cwd if known else None
+        pos = [a for a in args if not a.startswith("-")]
+        tdir = []  # -t DIR / --target-directory=DIR (also inside a short-flag cluster such as -rt)
+        for k, a in enumerate(args):
+            if a.startswith("--target-directory"):
+                tdir.append(a.split("=", 1)[1] if "=" in a else (args[k + 1] if k + 1 < len(args) else ""))
+            elif re.match(r"^-[a-zA-Z]*t$", a) and c in ("cp", "mv", "ln") and k + 1 < len(args):
+                tdir.append(args[k + 1])
+        if c in A0_FILE_OPS:
+            if not (pos or tdir) or not all(a0_scratch(a, here) for a in pos + tdir):
+                return "%s outside scratch/drafts" % c
+        elif c == "cp":
+            if any(re.match(r"^-[a-zA-Z]*[sl]", a) or a in ("--symbolic-link", "--link") for a in args):
+                return "cp -s/-l links"
+            dest = tdir[0] if tdir else (pos[-1] if pos else "")
+            if not dest or not a0_scratch(dest, here):
+                return "cp outside scratch/drafts"
+        elif c == "sed":
+            if any(re.match(r"^-[a-zA-Z]*[if]|^--in-place|^--file", a) for a in args):
+                return "sed -i/-f"
+            scripts = pos + [a.split("=", 1)[1] for a in args if a.startswith("--expression=")] + \
+                [args[k + 1] for k, a in enumerate(args) if a in ("-e", "--expression") and k + 1 < len(args)]
+            if any(re.search(r"(?:^|[;\n}/])\s*[\d,$]*\s*[wWe](?:\s|$)|/[gpIiMm\d]*[we](?:\s|$)", s) for s in scripts):
+                return "sed w/e command"
+        elif c == "awk":
+            if any(re.match(r"^-[a-zA-Z]*[if]|^--(?:include|file|load)", a) for a in args) or \
+                    re.search(r"system\s*\(|print[^;}]*>|\|\s*getline|\|\s*\"|fflush\s*\(\s*\"|\bprintf?[^;}]*\|", " ".join(args)):
+                return "awk writing or running"
+        elif c == "find":
+            if any(a in ("-delete", "-exec", "-execdir", "-ok", "-okdir", "-fprint", "-fprint0", "-fprintf", "-fls")
+                   for a in args):
+                return "find -delete/-exec"
+        elif c == "sort":
+            if any(re.match(r"^-[a-zA-Z]*o|^--output|^--compress-program", a) for a in args):
+                return "sort -o"
+        elif c == "uniq" and len(pos) > 1:
+            return "uniq writes %s" % pos[1]
+        elif c == "xxd" and any(a.startswith("-r") for a in args) and len(pos) > 1:
+            return "xxd -r writes"
+        elif c == "tree" and any(re.match(r"^-[a-zA-Z]*o", a) for a in args):
+            return "tree -o"
+        elif c in ("less", "more") and any(re.match(r"^-[a-zA-Z]*[oO]|^--log-file", a) for a in args):
+            return "less -o"
+        elif c == "date" and any(re.match(r"^-[a-zA-Z]*s|^--set", a) for a in args):
+            return "date -s"
+        elif c in ("rg", "grep") and any(re.match(r"^--pre|^-O|^--open-files-in-pager", a) for a in args):
+            return "%s runs a program" % c
+        elif c == "env" and pos:
+            return "env runs %s" % pos[0]
+        elif c == "git":
+            ga, k = [], 0
+            while k < len(args):
+                if not ga and args[k] in ("-C", "-c", "--git-dir", "--work-tree", "--exec-path"):
+                    if args[k] != "-C":
+                        return "git %s" % args[k]
+                    k += 2
+                    continue
+                if not ga and args[k].startswith("-"):
+                    if args[k] in ("-p", "--paginate") or args[k].startswith(("--exec-path", "--git-dir", "--work-tree", "-c")):
+                        return "git %s" % args[k]
+                    k += 1
+                    continue
+                ga.append(args[k])
+                k += 1
+            s, rest = (ga[0], ga[1:]) if ga else ("", [])
+            rpos = [a for a in rest if not a.startswith("-")]
+            if any(re.match(r"^--(?:output|ext-diff|upload-pack|exec|textconv|open-files-in-pager)|^-O", a) for a in rest):
+                return "git %s %s" % (s, [a for a in rest if a.startswith("-")][0])
+            if s == "fetch" and (any(":" in a for a in rpos) or rpos[:1] == ["."]):
+                return "git fetch into a local branch"
+            if s in A0_GIT_READ:
+                continue
+            if s == "reflog" and (not rpos or rpos[0] == "show"):
+                continue
+            if s == "branch":
+                bad = any(re.match(r"^-[a-zA-Z]*[dDmMcCuf]|^--(?:delete|move|copy|set-upstream|unset-upstream|"
+                                   r"edit-description|force|track)", a) for a in rest)
+                listing = any(re.match(r"^-[avr]+$|^--(?:list|show-current|all|remotes|contains|no-contains|merged|"
+                                       r"no-merged|points-at|sort|format|column|verbose)", a) for a in rest)
+                if not bad and (listing or not rpos):
+                    continue
+            if s == "remote" and (not rpos or rpos[0] in ("show", "get-url")):
+                continue
+            if s == "tag" and (not rpos or "-l" in rest or "--list" in rest):
+                continue
+            if s in ("stash", "worktree") and rpos[:1] in (["list"], ["show"]):
+                continue
+            if s == "config" and (len(rpos) <= 1 and not any(a in ("--unset", "--add", "--replace-all", "--edit", "-e",
+                                                                       "--unset-all", "--rename-section",
+                                                                       "--remove-section") for a in rest)):
+                continue
+            return "git %s" % (s or "?")
+        elif c == "gh":
+            if args[:1] != ["api"]:
+                if len(args) >= 2 and args[0] in ("pr", "issue", "run", "repo", "release", "workflow", "search") and \
+                        args[1] in ("view", "list", "diff", "status", "checks"):
+                    continue
+                return "gh %s" % (" ".join(args[:2]))
+            meth = None
+            for k, a in enumerate(args):
+                if a in ("-X", "--method") and k + 1 < len(args):
+                    meth = args[k + 1]
+                elif a.startswith("--method="):
+                    meth = a.split("=", 1)[1]
+                elif re.match(r"^-[a-zA-Z]*X", a) and not a.startswith("--"):
+                    rest_ = a[a.index("X") + 1:]
+                    meth = rest_ or (args[k + 1] if k + 1 < len(args) else "")
+            fields = any(re.match(r"^-[a-zA-Z]*[fF]|^--(?:raw-)?field|^--input", a) and not a.startswith("--f")
+                         or a.startswith(("--field", "--raw-field", "--input")) for a in args)
+            if (meth and meth.upper() != "GET") or (fields and not meth):
+                return "gh api write"
+        elif c == "curl":
+            k = 0
+            while k < len(args):
+                a = args[k]
+                if a.startswith("--"):
+                    name, _, val = a[2:].partition("=")
+                    nxt = val or (args[k + 1] if k + 1 < len(args) else "")
+                    if name.startswith(("data", "form", "json", "upload-file", "config")) or name in ("post301",):
+                        return "curl sends data or reads a config"
+                    if name == "request" and nxt.upper() not in ("GET", "HEAD"):
+                        return "curl %s" % nxt
+                    if name in ("output", "cookie-jar", "dump-header", "trace", "trace-ascii", "libcurl", "stderr",
+                                "etag-save", "hsts", "alt-svc") and not a0_scratch(nxt, here):
+                        return "curl writes %s" % nxt
+                    if name in ("remote-name", "remote-name-all", "output-dir") and not a0_scratch(".", here):
+                        return "curl writes a file here"
+                elif a.startswith("-") and len(a) > 1:
+                    for n_, ch in enumerate(a[1:]):
+                        if ch == "O" and not a0_scratch(".", here):
+                            return "curl writes a file here"
+                        if ch in A0_CURL_VAL:
+                            val = a[n_ + 2:] or (args[k + 1] if k + 1 < len(args) else "")
+                            if ch in "dFTK":
+                                return "curl sends data or reads a config"
+                            if ch == "X" and val.upper() not in ("GET", "HEAD"):
+                                return "curl %s" % val
+                            if ch in "ocD" and not a0_scratch(val, here):
+                                return "curl writes %s" % val
+                            if not a[n_ + 2:]:
+                                k += 1
+                            break
+                k += 1
+        elif c == "unzip" and not any(a in ("-l", "-Z", "-p", "-t", "-v", "-lv", "-Z1") for a in args):
+            d = [args[k + 1] for k, a in enumerate(args) if a == "-d" and k + 1 < len(args)]
+            if not (d and a0_scratch(d[0], here)):
+                return "unzip outside scratch"
+        elif c == "tar":
+            f = args[0] if args else ""
+            if not re.match(r"^-?[a-zA-Z]*t", f) or re.match(r"^-?[a-zA-Z]*[cxru]", f):
+                d = [args[k + 1] for k, a in enumerate(args) if a == "-C" and k + 1 < len(args)]
+                if not (re.match(r"^-?[a-zA-Z]*x", f) and d and a0_scratch(d[0], here)):
+                    return "tar writes"
+    return None
+
+
+def a0_owner_msgs(tp):
+    """[(line, kind, id)] for owner-written messages, in order. Only entries the platform marks as typed by a human
+    (origin.kind == "human") count, plus `<cited author="user">` copies inside a server relay; never tool results,
+    Claude's own text, hook messages, task notifications or subagent reports."""
+    found = []
+    try:
+        fh = open(tp, encoding="utf-8", errors="replace")
+    except (OSError, TypeError):
+        return found
+    with fh:
+        for i, line in enumerate(fh):
+            if '"origin"' not in line:
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            text, origin = "", None
+            if o.get("type") == "user" and isinstance((o.get("message") or {}).get("content"), str):
+                text, origin = o["message"]["content"], o.get("origin")
+            elif o.get("type") == "attachment" and isinstance(o.get("attachment"), dict) and \
+                    o["attachment"].get("type") == "queued_command" and isinstance(o["attachment"].get("prompt"), str):
+                text, origin = o["attachment"]["prompt"], o["attachment"].get("origin")
+            if not text or not isinstance(origin, dict):
+                continue
+            kind = origin.get("kind")
+            if kind == "human":
+                hit = False
+                for tag in re.findall(r"<message\b[^>]*>", text):
+                    if 'from="human"' in tag and 'trust="principal"' in tag:
+                        mid = re.search(r'(?<![\w-])id="([^"]+)"', tag)
+                        if mid:
+                            found.append((i, "message", mid.group(1)))
+                            hit = True
+                if 'reason="decision-chosen"' in text:
+                    for d in re.findall(r"decision_id=(cmsg_\w+)", text):
+                        found.append((i, "decision", d))
+                        hit = True
+                if not hit and "<wake" not in text:  # a plain session: the typed prompt itself
+                    found.append((i, "prompt", str(o.get("uuid") or o.get("promptId") or "prompt-%d" % i)))
+            elif kind == "task-notification" and origin.get("subkind") == "projects-relay":
+                for tag in re.findall(r"<cited\b[^>]*>", text):
+                    if 'author="user"' in tag:
+                        mid = re.search(r'(?<![\w-])id="([^"]+)"', tag)
+                        if mid:
+                            found.append((i, "cited", mid.group(1)))
+    return found
+
+
+A0_SHOWN = re.compile(r'"name"\s*:\s*"mcp__hearthbot__(?:post_message|request_decision|post_widget)"')
+
+
+def a0_shown_between(tp, lo, hi):
+    """True if Claude posted to the owner (or, outside project threads, replied in text) between lines lo and hi."""
+    try:
+        with open(tp, encoding="utf-8", errors="replace") as fh:
+            for i, line in enumerate(fh):
+                if i >= hi:
+                    return False
+                if i <= lo or '"assistant"' not in line:
+                    continue
+                if A0_SHOWN.search(line):
+                    return True
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    continue
+                if o.get("isSidechain"):
+                    continue
+                for b in (o.get("message") or {}).get("content") or []:
+                    if isinstance(b, dict) and b.get("type") == "text" and b.get("text", "").strip():
+                        return True
+    except (OSError, TypeError):
+        pass
+    return False
+
+
+def a0_log(text):
+    try:
+        os.makedirs(os.path.dirname(A0_LOG), exist_ok=True)
+        with open(A0_LOG, "a") as fh:
+            fh.write("- %s %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), text))
+    except OSError:
+        pass
+
+
+def a0_state_path(sid):
+    return os.path.join(A0_STATE, "approval-%s.json" % re.sub(r"[^\w-]", "_", sid or "nosid"))
+
+
+def a0_approve(data, mid):
+    """Record an approval (pre-bash sees the exact command `python3 <hook> approve <id>`); deny if invalid.
+    Owner pick B: the yes must come after Claude showed the change, i.e. Claude posted between the owner's previous
+    message and this one. `last` names the owner's latest message (plain sessions have no message ids)."""
+    tp = data.get("transcript_path") or ""
+    sid = str(data.get("session_id") or "")
+    msgs = a0_owner_msgs(tp)
+    if mid == "last" and msgs:
+        mid = msgs[-1][2]
+    hit = [k for k, m in enumerate(msgs) if m[2] == mid]
+    if not hit:
+        deny("A0: %s is not a message the owner wrote in this session's transcript. Only the owner's own message "
+             "(their reply, a card they tapped, or one the coordinator attached) can approve a change." % mid)
+    k = hit[-1]
+    line = msgs[k][0]
+    prev = max([m[0] for m in msgs[:k] if m[0] < line] or [-1])
+    if prev < 0 or not a0_shown_between(tp, prev, line):
+        deny("A0 (owner pick B): the approval must be the owner's yes to a change you showed them. %s was not "
+             "written after a reply or card from you (or it is the first owner message). Show the change, then "
+             "wait for their yes." % mid)
+    later = [m for m in msgs if m[0] > line and m[2] != mid]
+    if later:
+        deny("A0: the owner wrote again after %s (latest %s); an approval lapses when the owner writes again "
+             "(owner pick). Ask again if needed." % (mid, later[-1][2]))
+    try:
+        os.makedirs(A0_STATE, exist_ok=True)
+        with open(a0_state_path(sid), "w") as fh:
+            json.dump({"msg": mid, "line": line, "at": time.time()}, fh)
+    except OSError as e:
+        deny("A0: could not record the approval (%s)." % e)
+    a0_log("APPROVED session %s by owner message %s" % (sid[:12], mid))
+    out({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow",
+                                "permissionDecisionReason": "A0 approval recorded: %s" % mid}})
+
+
+def a0_approved(data):
+    """The approving message id if this session holds an approval with no newer owner message, else None."""
+    sid = str(data.get("session_id") or "")
+    try:
+        with open(a0_state_path(sid)) as fh:
+            st = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    msgs = a0_owner_msgs(data.get("transcript_path") or "")
+    at = [m[0] for m in msgs if m[2] == st.get("msg")]
+    if msgs and (not at or any(m[0] > at[-1] and m[2] != st.get("msg") for m in msgs)):
+        return None  # owner wrote again: approval lapses (a subagent transcript holds no owner messages: kept)
+    return st.get("msg")
+
+
+A0_EXEMPT = os.environ.get("SC_HOOK_A0_EXEMPT", "/mnt/project-files/claude-hooks/a0-exempt.txt")
+
+
+def a0_exempt(data):
+    """True for a thread the owner exempted (claude-hooks/a0-exempt.txt: one thread id per line, # comments)."""
+    try:
+        ids = {l.split("#", 1)[0].strip() for l in open(A0_EXEMPT)} - {""}
+    except OSError:
+        return False
+    if not ids:
+        return False
+    try:
+        with open(data.get("transcript_path") or "", errors="replace") as fh:
+            head = fh.read(60000)
+    except (OSError, TypeError):
+        return False
+    tm = re.search(r'<thread ts=\\*"(cmsg_[A-Za-z0-9]+)', head)  # transcript JSON escapes the quotes
+    return bool(tm and tm.group(1) in ids)
+
+
+def a0_gate(data, what):
+    """Deny `what` unless approved or exempt; log it when it goes through."""
+    sid = str(data.get("session_id") or "")[:12]
+    if a0_exempt(data):
+        a0_log("change by session %s (exempt thread): %s" % (sid, what[:200]))
+        return
+    mid = a0_approved(data)
+    if mid:
+        a0_log("change by session %s under %s: %s" % (sid, mid, what[:200]))
+        return
+    deny("A0 OWNER APPROVAL FIRST: this is a change (%s). Show the owner exactly what will change, wait for "
+         "their yes, then run exactly `python3 /mnt/project-files/claude-hooks/sc_hooks.py approve <their message "
+         "id>` (or `approve last` outside project threads) and retry. The approval lapses when the owner writes "
+         "again. Drafts in /tmp, $TMPDIR, or a folder named drafts/ or next/ need no approval. SC_HOOK_OK=1 does "
+         "not pass this." % what[:200])
+
+
+A0_APPROVE_CMD = re.compile(r"^\s*python3\s+/mnt/project-files/claude-hooks/sc_hooks\.py\s+approve\s+(cmsg_\w+|last)\s*$")
+
+
+def a0_bash(data):
+    if A0_OFF:
+        return
+    cmd = (data.get("tool_input") or {}).get("command", "") or ""
+    cwd = data.get("cwd") or os.getcwd()
+    m = A0_APPROVE_CMD.match(cmd)
+    if m:
+        a0_approve(data, m.group(1))
+    try:
+        why = a0_bash_change(cmd, cwd)
+    except Exception as e:  # A0 fails closed: an unchecked call counts as a change
+        why = "could not be checked (%s)" % type(e).__name__
+    if why:
+        a0_gate(data, "Bash: %s: %s" % (why, cmd.strip().splitlines()[0] if cmd.strip() else ""))
+
+
+def a0_change_of(name, ti, cwd, gate_only=False):
+    """A short description if this tool call changes something, else None. gate_only: leave out what passes the
+    gate by rule (new memory notes, additions to a note) but still belongs in the end-of-turn list."""
+    if name in ("Edit", "Write", "NotebookEdit", "MultiEdit"):
+        p = ti.get("file_path") or ti.get("notebook_path") or ""
+        return None if a0_scratch(p, cwd) else "%s %s" % (name, p)
+    if name in ("Bash", "Monitor"):
+        cmd = ti.get("command") or ""
+        if A0_APPROVE_CMD.match(cmd):
+            return None
+        why = a0_bash_change(cmd, cwd)
+        return "%s (%s): %s" % (name, why, (cmd.strip().splitlines() or [""])[0][:120]) if why else None
+    if not name.startswith("mcp__"):
+        return None
+    short = name.rsplit("__", 1)[-1]
+    if short.startswith("memory_"):
+        if short in ("memory_read", "memory_list", "memory_search"):
+            return None
+        new = (short == "memory_append" or (short == "memory_write" and str(ti.get("if_version", "")).strip() == "new")
+               or (short == "memory_str_replace" and ti.get("old_str") and ti.get("old_str") in str(ti.get("new_str") or "")))
+        if new and gate_only:
+            return None
+        return "%s %s" % (short, ti.get("path", ""))
+    if A0_MCP_PASS.match(short) or (A0_MCP_READ.match(short) and not re.search(
+            r"_or_|_and_|create|update|delete|set_|write|insert|apply|execute|clear|pause|reset|add_", short)):
+        return None
+    if short == "computer" and str(ti.get("action", "")) in ("screenshot", "zoom", "cursor_position", "wait", "scroll"):
+        return None
+    if A0_MCP_CHANGE.search(short):
+        return "%s %s" % (name.replace("mcp__", ""), json.dumps(ti)[:100])
+    return None
+
+
+def pre_change(data):
+    """PreToolUse on Edit/Write/NotebookEdit/MultiEdit, Monitor and MCP tools: A0 owner approval first."""
+    if A0_OFF:
+        return
+    name = data.get("tool_name") or ""
+    ti = data.get("tool_input") or {}
+    if name in ("Edit", "Write", "NotebookEdit", "MultiEdit"):
+        p = os.path.realpath(ti.get("file_path") or ti.get("notebook_path") or "/")
+        st = os.path.realpath(A0_STATE)
+        if p == st or p.startswith(st + "/"):
+            deny("A0: the approval state is written only by the hook.")
+    try:
+        what = a0_change_of(name, ti, data.get("cwd") or "/", gate_only=True)
+    except Exception as e:  # A0 fails closed: an unchecked call counts as a change
+        what = "%s could not be checked (%s)" % (name, type(e).__name__)
+    if what:
+        a0_gate(data, what)
+
+
+def a0_turn_rows(tp):
+    """Tool calls Claude made since the owner's latest message (origin human), main thread only."""
+    rows = []
+    with open(tp, encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if '"origin"' in line and '"human"' in line:
+                try:
+                    o = json.loads(line)
+                except ValueError:
+                    o = {}
+                org = o.get("origin") or (o.get("attachment") or {}).get("origin") or {}
+                if isinstance(org, dict) and org.get("kind") == "human":
+                    rows = []
+                    continue
+            if '"assistant"' not in line or '"tool_use"' not in line:
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if o.get("type") != "assistant" or o.get("isSidechain"):
+                continue
+            for b in (o.get("message") or {}).get("content") or []:
+                if isinstance(b, dict) and b.get("type") == "tool_use":
+                    rows.append((b.get("name") or "", b.get("input") or {}))
+    return rows
+
+
+def a0_hidden_changes(tp, cwd, sid):
+    """Owner 2026-12-28 (hidden updates): changes made since the owner last wrote must be followed by a message to
+    the owner. Blocks the stop once with the list (Claude must post it); logs the changes."""
+    rows = a0_turn_rows(tp)
+    changes, last_post = [], -1
+    for i, (n, ti) in enumerate(rows):
+        if n in ("mcp__hearthbot__post_message", "mcp__hearthbot__request_decision", "mcp__hearthbot__post_widget"):
+            last_post = i
+            continue
+        try:
+            c = a0_change_of(n, ti, cwd)
+        except Exception:
+            c = None
+        if c:
+            changes.append((i, c))
+    unreported = [c for i, c in changes if i > last_post]
+    if not unreported:
+        return
+    for c in unreported:
+        a0_log("unreported change, session %s: %s" % (sid[:12], c[:200]))
+    safe = [re.sub(r"[<>]", "", c)[:200] for c in unreported[:30]]  # never echo tag-like text back
+    out({"decision": "block", "reason":
+         "[project hook] Owner rule (hidden updates): you changed things after your last message to the owner. "
+         "Before ending, post the owner a plain list of every change (in a project thread: "
+         "mcp__hearthbot__post_message). Changes the hook saw:\n- " + "\n- ".join(safe)})
+
+
+def a0_rules_text():
+    try:
+        with open(A0_RULES, encoding="utf-8") as fh:
+            return "\n".join(l.rstrip() for l in fh if re.match(r"A\d+\.\s", l))
+    except OSError:
+        return ""
+
+
+def prompt(data):
+    """UserPromptSubmit: the owner's A0 rule on every incoming message."""
+    t = a0_rules_text()
+    if t:
+        out({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "[owner rule] " + t}})
+
+
 def pre_bash(data):
     cmd = (data.get("tool_input") or {}).get("command", "") or ""
     cwd = data.get("cwd") or os.getcwd()
     bypass = bool(BYPASS_RE.search(cmd))
+
+    # 0. A0 owner approval first (no bypass).
+    a0_bash(data)
 
     # 1. Owner's Downloads folder: never delete there (no bypass).
     if DEL_RE.search(cmd):
@@ -618,6 +1467,14 @@ def pre_bash(data):
             if lossy:
                 deny("Lossy WebP in shipped art: %s. Art is lossless only (scripts/losslessify.py on the "
                      "original, never re-encode a lossy file)." % ", ".join(sorted(lossy)[:5]))
+            # 3c. Owner's game-design rules (soft: SC_HOOK_OK=1 skips; shown once per session per rule).
+            if is_commit and not bypass:
+                try:
+                    design_guard(top, cmd, str(data.get("session_id") or ""))
+                except SystemExit:
+                    raise
+                except Exception:
+                    pass
 
     if bypass:
         return
@@ -718,6 +1575,8 @@ def stop(data):
     tp = data.get("transcript_path") or ""
     if not sid or not os.path.isfile(tp):
         return
+    if not A0_OFF:
+        a0_hidden_changes(tp, data.get("cwd") or "/", sid)
     tmp = os.environ.get("TMPDIR", "/tmp")
     m_verify, m_long = os.path.join(tmp, "sc-hooks-stop-" + sid), os.path.join(tmp, "sc-hooks-long-" + sid)
     agents, code_lines, stamps, model = 0, 0, [], ""
@@ -794,22 +1653,34 @@ def start(data):
          "final pre-release check; one directive audit per release, done on the exact APK (its SHA-256 in "
          "audits/<ver>-*directive-audit.md). Models: Opus 5.5 for coding; Sonnet 5.5 for "
          "docs, audits, prompts, packaging, subagent verification; Haiku 5.5 for lookups and simple searches. "
-         "Subagents: pass `model` accordingly." + (" This session started on %s." % model[:60] if model else "")}})
+         "Subagents: pass `model` accordingly." + (" This session started on %s." % model[:60] if model else "")
+         + design_start() + ("\n[owner rule] " + a0_rules_text() if a0_rules_text() else "")}})
+
+
+def design_start():
+    rules = design_rules()
+    if not rules:
+        return ""
+    return ("\nOwner's game-design rules (all game projects; apply them in designs, specs, reviews and code; full "
+            "text %s):\n" % DESIGN_RULES + "\n".join("%s. %s" % kv for kv in sorted(rules.items(), key=lambda kv: int(kv[0][1:]))))
 
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
+    if mode == "approve":  # run by Claude; the pre-bash hook already checked and recorded the approval
+        print("A0: approval for %s recorded by the hook (if it was refused, the hook said why)." % " ".join(sys.argv[2:3]))
+        sys.exit(0)
     try:
         data = json.load(sys.stdin)
     except Exception:
         data = {}
     try:
         {"pre-bash": pre_bash, "pre-read": pre_read, "pre-mcp": pre_mcp, "pre-agent": pre_agent, "stop": stop,
-         "start": start}.get(mode, lambda d: None)(data)
+         "start": start, "pre-change": pre_change, "prompt": prompt}.get(mode, lambda d: None)(data)
     except SystemExit:
         raise
-    except Exception:
-        pass
+    except Exception as e:  # fail open, but leave a trace the owner can read
+        a0_log("HOOK ERROR in %s (call allowed): %s: %s" % (mode, type(e).__name__, str(e)[:150]))
     sys.exit(0)
 
 
