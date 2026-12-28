@@ -401,6 +401,7 @@ public class Mod {
         try {
             ModFx.update(j);
             ModCaps.tick(ps, j);
+            ModTestKit.tick(ps, j);   // dev test kit: commands, battle test, damage meter (test profile only)
             ModTitan.tick(ps, j);
             ModSkill.tick(ps, j);   // v59 items 4-6: Battleship/Capital/Titan active skills
             ModAnchor.tick(ps, j);   // v39: Leviathan anchor stance

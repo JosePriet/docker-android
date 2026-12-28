@@ -172,7 +172,7 @@ public class ModPolice {
     private static int lastRadioTier = NONE;
     private static boolean heatRose;
     private static long quietMs, sinceWave = Long.MAX_VALUE / 4, waveTimer, joinTimer, swTimer;
-    private static LevelId here;
+    static LevelId here;   // ModTestRange (dev test kit) clears it while a police target is up
     private static Object lastLevel;
     private static Element titan;
     static boolean spawning;                    // our own setAtackPlayerMode calls must not count as offences

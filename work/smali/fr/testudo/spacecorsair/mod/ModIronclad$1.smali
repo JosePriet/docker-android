@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 438
+    .line 439
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModIronclad$1;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 6
 
     .prologue
-    .line 440
+    .line 441
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;
 
     invoke-direct {v0, p0}, Lfr/testudo/spacecorsair/mod/ModIronclad$1$1;-><init>(Lfr/testudo/spacecorsair/mod/ModIronclad$1;)V
@@ -58,6 +58,6 @@
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModGameQueue;->submit(Ljava/util/concurrent/Callable;Lfr/testudo/spacecorsair/mod/ModGameQueue$Reply;)V
 
-    .line 448
+    .line 449
     return-void
 .end method
