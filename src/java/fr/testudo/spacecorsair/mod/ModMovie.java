@@ -27,7 +27,11 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     private volatile int position;
     private int videoWidth, videoHeight;     // UI thread
     private MediaPlayer player;              // movie thread, like everything below
-    private boolean prepared;
+    private boolean prepared, focus;
+    // Other apps get the sound back when the movie stops. Losing it to them does not stop the movie.
+    private final AudioManager.OnAudioFocusChangeListener focusListener = new AudioManager.OnAudioFocusChangeListener() {
+        public void onAudioFocusChange(int change) { }
+    };
 
     /** Owns the file: it is deleted once the player has let go of it. */
     ModMovie(Context c, File file, Events events) {
@@ -48,9 +52,21 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
         work.post(new Runnable() {
             public void run() {
                 if (!prepared) return;
+                focus(on);
                 try { if (on) player.start(); else player.pause(); } catch (RuntimeException e) { fail(player); }
             }
         });
+    }
+
+    /** Music from other apps pauses while the movie plays and resumes after it. The movie plays even if Android refuses. */
+    private void focus(boolean on) {
+        if (focus == on) return;
+        try {
+            AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
+            if (on) focus = am.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+            else { focus = false; am.abandonAudioFocus(focusListener); }
+        } catch (RuntimeException e) { ModFault.log("ModMovie.focus", e); }
     }
 
     /** Returns at once. The player, the thread and the file go when the media service lets them. */
@@ -135,6 +151,7 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
     private void release() {
         work.removeCallbacks(poll);
         prepared = false;
+        focus(false);   // before the player: its release can block
         MediaPlayer p = player;
         player = null;
         if (p != null) try { p.release(); } catch (RuntimeException e) { /* already gone */ }

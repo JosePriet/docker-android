@@ -62,5 +62,5 @@ Open, all low:
 Real phone (speed, sound), Android 12+, Spanish, a media service that never returns. `ModMovie` has no JVM test (Android classes
 only).
 
-Known: a video that is not ready within 1.5 s is still replaced by the slides (unchanged). Unlike `VideoView`, `ModMovie`
-does not ask for audio focus, so music from another app keeps playing during a movie.
+Known: a video that is not ready within 1.5 s is still replaced by the slides (unchanged). Music from other apps during a
+movie: see `v99-movie-sound-angles-changes.md`.

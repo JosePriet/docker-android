@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModMovie;->surfaceCreated(Landroid/view/SurfaceHolder;)V
+    value = Lfr/testudo/spacecorsair/mod/ModMovie;->close()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-.field final synthetic val$holder:Landroid/view/SurfaceHolder;
-
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/view/SurfaceHolder;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;)V
+    .registers 2
 
     .prologue
-    .line 71
+    .line 76
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$3;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
-
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$3;->val$holder:Landroid/view/SurfaceHolder;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,16 +37,32 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 2
 
     .prologue
-    .line 71
+    .line 78
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$3;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$3;->val$holder:Landroid/view/SurfaceHolder;
+    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->release()V
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$400(Lfr/testudo/spacecorsair/mod/ModMovie;)V
 
-    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->open(Landroid/view/SurfaceHolder;)V
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$500(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/view/SurfaceHolder;)V
+    .line 79
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$3;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
+    # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->file:Ljava/io/File;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$500(Lfr/testudo/spacecorsair/mod/ModMovie;)Ljava/io/File;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/io/File;->delete()Z
+
+    .line 80
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/os/Looper;->quit()V
+
+    .line 81
     return-void
 .end method
