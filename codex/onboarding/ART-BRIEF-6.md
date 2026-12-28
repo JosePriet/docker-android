@@ -24,3 +24,7 @@ Order as listed. Commit after each ship.
 
 One generation per image where possible. Regenerate only if the named fault is still there or something else broke.
 Two lines per ship in NOTES.md.
+
+Accepted versions (2026-12-28): mantis_1_v3, mantis_2_v2, mantis_3_v2, cover_mantis_v4, moth_3_v4, monolith_1_v4, imperator_1_v4, imperator_2_v4,
+secret_reaver_1_v4, secret_reaver_3_v4, crimson_throne_2_v4. Lesson: for a new camera angle, attach the in-game sprite already rotated and
+foreshortened to that camera. A text description of the hull direction was not enough twice.
