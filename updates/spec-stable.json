@@ -1,23 +1,27 @@
 {
- "seq": 6,
+ "seq": 7,
  "apk": {
-  "version": "v50",
-  "build": 57,
-  "path": "apk/space-corsair-mod-signed-v50.apk",
-  "url": "https://github.com/JosePriet/docker-android/releases/download/v50/space-corsair-mod.apk"
+  "version": "v51",
+  "build": 59,
+  "path": "apk/space-corsair-mod-signed-v51.apk",
+  "url": "https://github.com/JosePriet/docker-android/releases/download/v51/space-corsair-mod.apk"
  },
  "patches": [
   {
-   "path": "updates/channel-stable/patch-v49-v50.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v49-v50.scp"
+   "path": "updates/channel-stable/patch-v51b58-v51.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v51b58-v51.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v48-v50.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v48-v50.scp"
+   "path": "updates/channel-stable/patch-v50-v51.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v50-v51.scp"
   },
   {
-   "path": "updates/channel-stable/patch-v47-v50.scp",
-   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v47-v50.scp"
+   "path": "updates/channel-stable/patch-v49-v51.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v49-v51.scp"
+  },
+  {
+   "path": "updates/channel-stable/patch-v48-v51.scp",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/patch-v48-v51.scp"
   }
  ],
  "packs": [
@@ -137,6 +141,24 @@
    "api": 1,
    "en": "Launch covers and loading screens",
    "es": "Portadas de inicio y pantallas de carga"
+  },
+  {
+   "path": "updates/channel-stable/wrecks-59-1.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/wrecks-59-1.zip",
+   "id": "wrecks-59-1",
+   "build": 59,
+   "api": 1,
+   "en": "Crimson Throne wreck redraw",
+   "es": "Restos redibujados del Crimson Throne"
+  },
+  {
+   "path": "updates/channel-stable/covers-59-1.zip",
+   "url": "https://github.com/JosePriet/docker-android/releases/download/channel-stable/covers-59-1.zip",
+   "id": "covers-59-1",
+   "build": 59,
+   "api": 1,
+   "en": "Covers, ship angles and story movies",
+   "es": "Portadas, vistas de naves y vídeos de historia"
   }
  ],
  "revoked": [
