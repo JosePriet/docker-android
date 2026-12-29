@@ -578,6 +578,12 @@ public class ModShips {
         return null;
     }
 
+    /** Class index of a flown ship, mod hull or original; -1 unknown. */
+    static int classOf(PlayerShipSpec spec) {
+        Hull h = hullFor(spec);
+        return h != null ? h.cls : originalClass(spec);
+    }
+
     /** Class / tech of an original (non-mod) ship spec; -1 / 1 when unknown. */
     public static int originalClass(PlayerShipSpec spec) {
         SpaceObjectType t = typeOf(spec);

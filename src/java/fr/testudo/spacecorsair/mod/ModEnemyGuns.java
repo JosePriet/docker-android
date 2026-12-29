@@ -365,7 +365,7 @@ public final class ModEnemyGuns {
             int f = shooter(b.sender)[0];
             long now = System.currentTimeMillis();
             if (f == KRETARI && fam == ModWeapons.AUTO && !shrapnel.containsKey(b)) {
-                acidDps = Math.max(now < acidUntil ? acidDps : 0, b.damage * ACID_FRAC);
+                acidDps = Math.max(now < acidUntil ? acidDps : 0, ModStationGuns.damageIn(ps, b.damage * ACID_FRAC, b));
                 acidUntil = now + ACID_MS;
                 acidFrom = b.sender;
                 log("acid", "kretari acid dps=" + acidDps);

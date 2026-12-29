@@ -151,7 +151,22 @@ public class VDoom {
         fr.testudo.spacecorsair.business.world.station.DestroyablePirateStation pir = raw(fr.testudo.spacecorsair.business.world.station.DestroyablePirateStation.class);
         pir.life = pir.maxLife = 5000;
         is("mission pirate station: 85% less", ModDoom.kind(pir) == SPARED);
-        is("normal station: its own hull", ModDoom.kind(raw(fr.testudo.spacecorsair.business.world.station.BasicTradeStation.class)) == ModDoom.STATION);
+        Element shop = raw(fr.testudo.spacecorsair.business.world.station.BasicTradeStation.class);
+        java.lang.reflect.Field heat = ModPolice.class.getDeclaredField("heat");
+        heat.setAccessible(true);
+        ModDoom.Shot w = new ModDoom.Shot();
+        java.util.List<Element> hitList = new java.util.ArrayList<Element>();
+        w.start(1);
+        w.targets(java.util.Arrays.asList(shop), hitList);
+        is("normal station, player not wanted: immune", ModDoom.kind(shop) == NONE && hitList.isEmpty());
+        heat.setInt(null, 5);
+        w.targets(java.util.Arrays.asList(shop), hitList);
+        is("wanted mid-shot: station still immune", hitList.isEmpty() && w.kindOf(shop) == NONE);
+        w.start(2);
+        w.targets(java.util.Arrays.asList(shop), hitList);
+        is("wanted: next shot hits the station's own hull", hitList.size() == 1 && w.kindOf(shop) == ModDoom.STATION);
+        is("wanted: pirate station still 85% less", ModDoom.kind(pir) == SPARED);
+        heat.setInt(null, 0);
 
         // the status is fixed when the shot starts
         ModDoom.Shot s = new ModDoom.Shot();
@@ -177,10 +192,35 @@ public class VDoom {
         is("station loses 15% and still fires", near(h.left, 0.85f) && !h.disabled);
         for (int i = 0; i < 9; i++) h.hit(ModStationGuns.DOOM_SHARE);
         is("station stops at 10%, disabled", near(h.left, 0.10f) && h.disabled);
+        h.repair(ModStationGuns.REPAIR_DELAY_MS - 1000);
+        is("no repair in the first 3 minutes", near(h.left, 0.10f));
+        h.hit(0.01f);
+        h.repair(ModStationGuns.REPAIR_DELAY_MS);
+        is("another hit starts the 3 minutes again", near(h.left, 0.10f));
         h.repair(ModStationGuns.REPAIR_MS / 2);
         is("half repaired: still disabled", near(h.left, 0.60f) && h.disabled);
         h.repair(ModStationGuns.REPAIR_MS / 2);
         is("whole again after 5 minutes at most: fires", h.left == 1f && !h.disabled);
+
+        // sector danger: level cap 3 -> 40
+        is("turrets x1 at 2 and 3, x2 at 40", ModStationGuns.turretMult(2) == 1f && ModStationGuns.turretMult(3) == 1f && near(ModStationGuns.turretMult(40), 2f));
+        is("full shot: 15% at 3, 7.5% at 40", near(ModStationGuns.doomShare(3), 0.15f) && near(ModStationGuns.doomShare(40), 0.075f));
+
+        // players' ships resist turrets by class; enemies do not
+        float last = 101;
+        for (int c = ModShips.FRIGATE; c <= ModShips.TITAN; c++) {
+            float d = ModStationGuns.resist(c, 100);
+            is("class " + c + " takes less than the one below: " + d, d > 0 && d < last);
+            last = d;
+        }
+        fr.testudo.spacecorsair.business.projectiles.EnergyBullet b = raw(fr.testudo.spacecorsair.business.projectiles.EnergyBullet.class);
+        b.sender = shop;
+        PlayerShip me = raw(PlayerShip.class);
+        for (ModShips.Hull x : ModShips.HULLS) if (x != null && x.cls == ModShips.TITAN) me.shipSpec = x.spec;
+        is("player titan takes 1/7 of a turret shot", near(ModStationGuns.damageIn(me, 700, b) / 1000, 0.1f));
+        is("enemy takes all of it", ModStationGuns.damageIn(mole, 700, b) == 700);
+        b.sender = hostile;
+        is("other guns are not resisted", ModStationGuns.damageIn(me, 700, b) == 700);
     }
 
     /** Hull share lost to one whole shot by a non-hostile ship that was never hit before. */

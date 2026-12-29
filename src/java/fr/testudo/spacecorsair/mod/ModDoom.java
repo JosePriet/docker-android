@@ -107,7 +107,8 @@ final class ModDoom {
         if (e instanceof Ennemis) return e instanceof TaupeShip && ((TaupeShip) e).isHiddenMode ? SPARED : FOE;
         if (e instanceof CivilShip) return hostile((CivilShip) e) ? FOE : SPARED;
         if (e instanceof DestroyablePirateStation) return e.invincible || e.life <= 0 ? NONE : SPARED;
-        if (e instanceof Station) return STATION;
+        // owner 2026-12-29: immune until the player is wanted here, the same condition that makes its turrets fire at the player
+        if (e instanceof Station) return ModStationGuns.playerWanted() ? STATION : NONE;
         return NONE;
     }
 

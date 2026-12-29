@@ -49,7 +49,8 @@ import java.util.Map;
  *
  * Guns: the station faction's flagship battery types (ModCapitals.GUNS: family, reload, speed, range, colour); neutral
  * stations fire a light autocannon. Each turret deals TURRET_DPS x the damage per second of a destroyer of the sector's
- * top level (stock rat/ufo rows x ModV34.curve), so stations scale with the sector, not with the player.
+ * top level (stock rat/ufo rows x ModV34.curve), so stations scale with the sector, not with the player;
+ * turretMult adds up to x2 by the sector's level cap. Players' ships resist these shots by class (RESIST).
  */
 public final class ModStationGuns {
     private ModStationGuns() {}
@@ -118,21 +119,56 @@ public final class ModStationGuns {
 
     // ------------------------------------------------------------------ station hull (owner 2026-12-28)
     /** Doomsdays are the only thing that hurts a station: DOOM_SHARE of its hull per full shot, never below HULL_FLOOR. At the
-     *  floor it is disabled: its turrets stop until the hull is whole again. Shops, docks and missions stay open. */
+     *  floor it is disabled: its turrets stop until the hull is whole again. Shops, docks and missions stay open.
+     *  Immune until the player is wanted in the sector (owner 2026-12-29), see ModDoom.kind. */
     static final float DOOM_SHARE = 0.15f, HULL_FLOOR = 0.10f;
-    static final long REPAIR_MS = 5 * 60 * 1000;   // empty to full; starts at once
+    static final long REPAIR_MS = 5 * 60 * 1000;         // empty to full
+    static final long REPAIR_DELAY_MS = 3 * 60 * 1000;   // after the last hit (owner 2026-12-29)
+
+    /** Sector danger 0..1 from its level cap: 0 up to SAFE_CAP, 1 at TOP_CAP. Turrets hit up to 2x as hard, stations lose half
+     *  as much hull to a doomsday (owner 2026-12-29). */
+    static final int SAFE_CAP = 3, TOP_CAP = 40;
+
+    static float danger(int cap) { return Math.max(0f, Math.min(1f, (cap - SAFE_CAP) / (float) (TOP_CAP - SAFE_CAP))); }
+
+    static float turretMult(int cap) { return 1f + danger(cap); }
+
+    /** Hull share one full doomsday shot takes from a station of the current sector. */
+    static float doomShare() { return doomShare(level == null ? 0 : level.levelMax); }
+
+    static float doomShare(int cap) { return DOOM_SHARE * (1f - 0.5f * danger(cap)); }
+
+    /** Players' ships resist station turrets by class (owner 2026-12-29): damage x 100 / (100 + rating), no cap. Index = ModShips class:
+     *  frigate, destroyer, cruiser, battlecruiser, battleship, capital, titan, industrial. */
+    static final float[] RESIST = {25, 50, 100, 150, 250, 400, 600, 100};
+
+    static float resist(int cls, float dmg) { return cls < 0 || cls >= RESIST.length ? dmg : dmg * 100f / (100f + RESIST[cls]); }
+
+    /** Station shots on the player, and on the co-op guest's stand-in by the ship the guest declared. From ModLive.hit, and for the
+     *  damage that skips it: artillery splash (ModWeapons) and Kre'tari acid (ModEnemyGuns). */
+    static float damageIn(Element target, float dmg, Projectile p) {
+        if (p == null || !(p.sender instanceof Station) || target == null) return dmg;
+        if (target instanceof PlayerShip) return resist(ModShips.classOf(((PlayerShip) target).shipSpec), dmg);
+        if (ModLan.isProxy(target)) return resist(ModLanCheck.shipClass(ModLan.lastDecl), dmg);
+        return dmg;
+    }
 
     static final class Hull {
         float left = 1f;            // 0..1
+        long wait;                  // ms until repairs start
         boolean disabled;
         InfoBarEnnemis bar;
 
         void hit(float share) {
             left = Math.max(HULL_FLOOR, left - share);
+            wait = REPAIR_DELAY_MS;
             if (left <= HULL_FLOOR + 1e-4f) disabled = true;
         }
 
         void repair(long ms) {
+            long idle = Math.min(wait, ms);
+            wait -= idle;
+            ms -= idle;
             left = Math.min(1f, left + ms / (float) REPAIR_MS);
             if (left >= 1f) disabled = false;
         }
@@ -311,7 +347,7 @@ public final class ModStationGuns {
             boolean base = stock ? (st instanceof AlienTradeStation || (ModMap.isHome(id) && ModMap.owner(id) >= 0 && !(st instanceof ThreeDockStation)))
                 : art.startsWith("poi_base_");
             float mult = base ? BASE_DPS : OUTPOST_DPS;
-            p.shot = destroyerDps(Math.max(1, id.levelMax)) * mult;
+            p.shot = destroyerDps(Math.max(1, id.levelMax)) * mult * turretMult(id.levelMax);
             for (ModCapitals.Gun g : p.guns) p.range = Math.max(p.range, g.range);
             int n = m.length / 2;
             p.ang = new float[n];

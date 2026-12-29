@@ -21,16 +21,18 @@
 
 .field left:F
 
+.field wait:J
+
 
 # direct methods
 .method constructor <init>()V
     .registers 2
 
     .prologue
-    .line 125
+    .line 156
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 126
+    .line 157
     const/high16 v0, 0x3f800000    # 1.0f
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
@@ -44,7 +46,7 @@
     .registers 4
 
     .prologue
-    .line 131
+    .line 163
     const v0, 0x3dcccccd    # 0.1f
 
     iget v1, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
@@ -57,21 +59,26 @@
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
 
-    .line 132
+    .line 164
+    const-wide/32 v0, 0x2bf20
+
+    iput-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->wait:J
+
+    .line 165
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
 
     const v1, 0x3dcd013b    # 0.1001f
 
     cmpg-float v0, v0, v1
 
-    if-gtz v0, :cond_18
+    if-gtz v0, :cond_1d
 
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
 
-    .line 133
-    :cond_18
+    .line 166
+    :cond_1d
     return-void
 .end method
 
@@ -79,37 +86,54 @@
     .registers 8
 
     .prologue
-    const/high16 v3, 0x3f800000    # 1.0f
+    const/high16 v4, 0x3f800000    # 1.0f
 
-    .line 136
-    iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
+    .line 169
+    iget-wide v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->wait:J
 
-    long-to-float v1, p1
+    invoke-static {v0, v1, p1, p2}, Ljava/lang/Math;->min(JJ)J
 
-    const v2, 0x48927c00    # 300000.0f
+    move-result-wide v0
 
-    div-float/2addr v1, v2
+    .line 170
+    iget-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->wait:J
 
-    add-float/2addr v0, v1
+    sub-long/2addr v2, v0
 
-    invoke-static {v3, v0}, Ljava/lang/Math;->min(FF)F
+    iput-wide v2, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->wait:J
+
+    .line 171
+    sub-long v0, p1, v0
+
+    .line 172
+    iget v2, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
+
+    long-to-float v0, v0
+
+    const v1, 0x48927c00    # 300000.0f
+
+    div-float/2addr v0, v1
+
+    add-float/2addr v0, v2
+
+    invoke-static {v4, v0}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
     iput v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
 
-    .line 137
+    .line 173
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->left:F
 
-    cmpl-float v0, v0, v3
+    cmpl-float v0, v0, v4
 
-    if-ltz v0, :cond_19
+    if-ltz v0, :cond_26
 
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModStationGuns$Hull;->disabled:Z
 
-    .line 138
-    :cond_19
+    .line 174
+    :cond_26
     return-void
 .end method

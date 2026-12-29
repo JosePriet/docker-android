@@ -2772,7 +2772,7 @@
 
     .line 356
     :cond_3b
-    packed-switch v3, :pswitch_data_340
+    packed-switch v3, :pswitch_data_346
 
     .line 426
     :pswitch_3e
@@ -3202,13 +3202,13 @@
 
     .line 386
     :cond_19a
-    if-nez v4, :cond_1d0
+    if-nez v4, :cond_1d6
 
-    if-eqz v5, :cond_1d0
+    if-eqz v5, :cond_1d6
 
     move-object/from16 v0, p1
 
-    if-eq v0, v5, :cond_1d0
+    if-eq v0, v5, :cond_1d6
 
     iget-object v2, v5, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -3224,7 +3224,7 @@
 
     cmpg-float v2, v2, v3
 
-    if-gez v2, :cond_1d0
+    if-gez v2, :cond_1d6
 
     move-object/from16 v0, p0
 
@@ -3239,7 +3239,7 @@
 
     move-result v2
 
-    if-eqz v2, :cond_1d0
+    if-eqz v2, :cond_1d6
 
     .line 388
     :cond_1c0
@@ -3253,6 +3253,12 @@
 
     move-object/from16 v0, p0
 
+    invoke-static {v5, v2, v0}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->damageIn(Lfr/testudo/spacecorsair/business/Element;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+
+    move-result v2
+
+    move-object/from16 v0, p0
+
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->sender:Lfr/testudo/spacecorsair/business/Element;
 
     move-object/from16 v0, p0
@@ -3260,7 +3266,7 @@
     invoke-virtual {v5, v2, v3, v0}, Lfr/testudo/spacecorsair/business/player/PlayerShip;->applyDamage(FLfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/projectiles/Projectile;)V
 
     .line 389
-    :cond_1d0
+    :cond_1d6
     const-string v2, "fx_core"
 
     move-object/from16 v0, p1
@@ -3343,12 +3349,12 @@
 
     move/from16 v16, v2
 
-    :goto_21d
+    :goto_223
     const/4 v2, 0x4
 
     move/from16 v0, v16
 
-    if-ge v0, v2, :cond_262
+    if-ge v0, v2, :cond_268
 
     .line 392
     const-string v2, "fx_smoke"
@@ -3411,10 +3417,10 @@
 
     move/from16 v16, v2
 
-    goto :goto_21d
+    goto :goto_223
 
     .line 395
-    :cond_262
+    :cond_268
     const-string v2, "titan_blast"
 
     const v3, 0x3ee66666    # 0.45f
@@ -3428,15 +3434,15 @@
     goto/16 :goto_6
 
     .line 399
-    :pswitch_270
-    if-eqz v4, :cond_2a5
+    :pswitch_276
+    if-eqz v4, :cond_2ab
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModWeapons;->near:Ljava/util/ArrayList;
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/Mod;->enemiesInto(Ljava/util/List;)V
 
     .line 402
-    :goto_277
+    :goto_27d
     const/4 v3, 0x0
 
     .line 403
@@ -3448,10 +3454,10 @@
 
     move-object/from16 v9, p1
 
-    :goto_27d
+    :goto_283
     const/4 v2, 0x2
 
-    if-ge v7, v2, :cond_2bb
+    if-ge v7, v2, :cond_2c1
 
     .line 404
     const/4 v5, 0x0
@@ -3464,14 +3470,14 @@
 
     move v6, v2
 
-    :goto_285
+    :goto_28b
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModWeapons;->near:Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v2
 
-    if-ge v6, v2, :cond_2b9
+    if-ge v6, v2, :cond_2bf
 
     .line 407
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModWeapons;->near:Ljava/util/ArrayList;
@@ -3485,36 +3491,36 @@
     .line 408
     move-object/from16 v0, p1
 
-    if-eq v2, v0, :cond_33d
+    if-eq v2, v0, :cond_343
 
-    if-eq v2, v9, :cond_33d
+    if-eq v2, v9, :cond_343
 
     iget-boolean v4, v2, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-eqz v4, :cond_2ab
+    if-eqz v4, :cond_2b1
 
     move-object v2, v5
 
     .line 406
-    :goto_2a0
+    :goto_2a6
     add-int/lit8 v4, v6, 0x1
 
     move v6, v4
 
     move-object v5, v2
 
-    goto :goto_285
+    goto :goto_28b
 
     .line 400
-    :cond_2a5
+    :cond_2ab
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModWeapons;->near:Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
 
-    goto :goto_277
+    goto :goto_27d
 
     .line 409
-    :cond_2ab
+    :cond_2b1
     iget-object v4, v2, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget-object v10, v9, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -3526,18 +3532,18 @@
     .line 410
     cmpg-float v10, v4, v3
 
-    if-gez v10, :cond_33d
+    if-gez v10, :cond_343
 
     move v3, v4
 
-    goto :goto_2a0
+    goto :goto_2a6
 
     .line 412
-    :cond_2b9
-    if-nez v5, :cond_2e3
+    :cond_2bf
+    if-nez v5, :cond_2e9
 
     .line 419
-    :cond_2bb
+    :cond_2c1
     const-string v2, "fx_spark"
 
     move-object/from16 v0, p1
@@ -3585,7 +3591,7 @@
     goto/16 :goto_6
 
     .line 413
-    :cond_2e3
+    :cond_2e9
     move-object/from16 v0, p0
 
     iget v2, v0, Lfr/testudo/spacecorsair/business/projectiles/EnergyBullet;->damage:F
@@ -3638,10 +3644,10 @@
 
     move-object v9, v5
 
-    goto/16 :goto_27d
+    goto/16 :goto_283
 
     .line 423
-    :pswitch_315
+    :pswitch_31b
     const-string v2, "fx_streak"
 
     move-object/from16 v0, p1
@@ -3685,25 +3691,25 @@
     const/4 v15, 0x1
 
     invoke-static/range {v2 .. v15}, Lfr/testudo/spacecorsair/mod/ModFx;->part(Ljava/lang/String;FFFFFFFFFFFZZ)V
-    :try_end_33b
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_33b} :catch_66
+    :try_end_341
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_341} :catch_66
 
     goto/16 :goto_6
 
-    :cond_33d
+    :cond_343
     move-object v2, v5
 
-    goto/16 :goto_2a0
+    goto/16 :goto_2a6
 
     .line 356
-    :pswitch_data_340
+    :pswitch_data_346
     .packed-switch 0x0
-        :pswitch_315
+        :pswitch_31b
         :pswitch_3e
         :pswitch_14e
         :pswitch_3e
         :pswitch_6b
-        :pswitch_270
+        :pswitch_276
     .end packed-switch
 .end method
 

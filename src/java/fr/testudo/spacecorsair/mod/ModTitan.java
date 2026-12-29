@@ -804,7 +804,7 @@ public final class ModTitan {
     private static void doomHit(Element e, float base, int k, LaserBeam shot, java.util.Map<Element, Float> dealt, boolean seq, ModDoom.Shot s) {
         int kind = s.kindOf(e);
         if (kind == ModDoom.STATION) {
-            float step = doomStep(e, ModStationGuns.DOOM_SHARE, k, dealt, seq);
+            float step = doomStep(e, ModStationGuns.doomShare(), k, dealt, seq);
             if (step > 0) ModStationGuns.doomed(e, step);
             return;
         }
