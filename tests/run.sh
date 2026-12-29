@@ -511,7 +511,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     launch() { a shell am force-stop $PKG; sleep 3; a shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null; }
     active() { log "EVIDENCE $1 content chain $(a shell cat /data/data/$PKG/app_content/active.txt | tr -d '\r' | awk 'NF{printf "%s%s:%s", (n++ ? "," : ""), $1, substr($2,1,16)} END{printf " (%d active packs)", n}')"; }
     a shell "rm -f $T/corsair_nodialog"; launch
-    page r50_packs 'text="ART PACKS"'; need r50_packs; shot r50_packs; tap_text "^Download *$" r50_dl; sleep 2
+    page r50_packs 'text="ART PACKS"'; need r50_packs; shot r50_packs; a shell input swipe 600 900 600 150 400; sleep 2; tap_text "^Download *$" r50_dl; sleep 2
     dump r50_metered; grep -q 'text="Use data"' $OUT/last.xml && tap_text "^Use data( |$)" r50_confirm
     page r50_title 'text="START' 90; need r50_title; shot r50_title; files v50_packs; active "v50 chain:"
     tap_text "^START" r50_start; page r50_notice 'NOTICE BOARD'; tap_text "^Continue( |$)" r50_enter; sleep 60; need r50_flight; shot r50_flight   # writes the save
@@ -527,7 +527,7 @@ elif [ $GAME = sc ] || [ $GAME = sc44 ]; then
     launch
     page r51_packs 'text="ART PACKS"'; need r51_packs; shot r51_packs
     log "EVIDENCE v51 pack page: $(texts)"
-    tap_text "^Download *$" r51_dl; sleep 2   # not the "Download 19 MB" size line
+    a shell input swipe 600 900 600 150 400; sleep 2; tap_text "^Download *$" r51_dl; sleep 2   # not the "Download 19 MB" size line
     dump r51_metered; grep -q 'text="Use data"' $OUT/last.xml && tap_text "^Use data( |$)" r51_confirm
     page r51_title 'text="START' 60 || { shot r51_title; files v51_packs; finish; exit 0; }; need r51_title; shot r51_title
     log "EVIDENCE title after packs: $(texts)"
