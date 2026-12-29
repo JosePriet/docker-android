@@ -21,19 +21,20 @@ The numbers in `v99-covers-pack-2-changes.md` (30 angles, 31 new picker rows, co
 - check.sh 58 (v51): PASS.
 - The game's own pack reader on the v51 chain: both build 58 packs accepted, 29 of 29 loading slides, Mantis and Pillager's Due 4 picker rows each,
   every other ship as before (45 rows in total).
-- Emulator, Android 11, run 52366528832, with a small test music app that follows Android's sound rules: it paused when the prelude started and
-  resumed when it ended, the same for the rescue movie, and it resumed after Home during the prelude.
+- Emulator, Android 11, run 52424717261, on the final code (9b98d8ee), with a small test music app that follows Android's sound rules:
+  - Both movies to the end: the music paused at each start and resumed at each end.
+  - Skip on both movies: the music resumed and the game went on (fight, then tutorial).
+  - Home during the prelude, four times (after 1, 3, 3 and 6 s; away for 1 to 12 s): the music resumed while away and paused again on return,
+    the movie went on and the fight opened. No player error. Before the fix, both earlier runs that did this showed the error
+    (51778245016 and 52366528832).
+- Independent check (one subagent): scope, angles, pack and notes pass. One defect in the sound code (a frozen media service kept other music
+  paused under the still pictures), fixed: the sound is given back at once, without waiting for that service. Recheck and the fix below: PASS.
 
-- Independent check (one subagent): scope, angles, pack and notes pass. One defect in the sound code, fixed (see Not proven); recheck: PASS.
+## Fixed after a second approval
+Owner approval: decision card 2026-12-29 01:21 UTC, "Fix it, test again, then merge card". Home during the prelude, then back: the still pictures
+could replace the movie. The page paused a movie that had opened but not started, which Android answers with an error (`pause called in state 8`,
+error -38). `ModMovie.play` now pauses only a movie that is playing. The bug is older than this change (seen on 2026-12-25).
 
 ## Not proven
-- The emulator run used the first version (164eb598). The independent check then found that a frozen media service kept other music paused under
-  the still pictures. The sound is now given back at once, without waiting for that service. This last version passed check.sh 58 and the
-  second independent check, but has not run in the emulator.
-- Skip in the emulator: the test tap missed the button. Skip and the normal end run the same code (`ModBriefing.go("end")`).
-- A refused request (a call), Android 12+, a real phone with a real music app.
-
-## Found, not changed
-Home during the prelude, then back: the movie may be replaced by the still pictures, and other music then plays again. The page pauses a movie
-that has opened but not started yet, which Android answers with an error (`pause called in state 8`, error -38). The build before this change did
-the same (run 51778245016, 12:01:16). Waits for the owner's decision.
+- After Home and back the rest of the prelude took 30 to 45 s in the emulator, which draws the game behind it in software. Not measured on a phone.
+- A frozen media service, a refused request (a call), Android 12+, a real phone with a real music app.
