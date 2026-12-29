@@ -4057,10 +4057,12 @@
     .line 806
     const/4 v2, 0x3
 
-    if-ne v1, v2, :cond_19
+    if-ne v1, v2, :cond_1a
 
     .line 807
-    const v0, 0x3e19999a    # 0.15f
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->doomShare()F
+
+    move-result v0
 
     invoke-static {p0, v0, p2, p4, p5}, Lfr/testudo/spacecorsair/mod/ModTitan;->doomStep(Lfr/testudo/spacecorsair/business/Element;FILjava/util/Map;Z)F
 
@@ -4071,40 +4073,40 @@
 
     cmpl-float v1, v0, v1
 
-    if-lez v1, :cond_18
+    if-lez v1, :cond_19
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->doomed(Lfr/testudo/spacecorsair/business/Element;F)V
 
     .line 819
-    :cond_18
-    :goto_18
+    :cond_19
+    :goto_19
     return-void
 
     .line 811
-    :cond_19
+    :cond_1a
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
 
-    if-eqz v2, :cond_3d
+    if-eqz v2, :cond_3e
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->domed(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v2
 
-    if-eqz v2, :cond_3d
+    if-eqz v2, :cond_3e
 
     move v6, v7
 
     .line 812
-    :goto_24
-    if-eqz v6, :cond_28
+    :goto_25
+    if-eqz v6, :cond_29
 
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
 
     .line 814
-    :cond_28
+    :cond_29
     const/4 v0, 0x2
 
-    if-ne v1, v0, :cond_3f
+    if-ne v1, v0, :cond_40
 
     move-object v0, p0
 
@@ -4118,52 +4120,52 @@
 
     move-object v5, p6
 
-    :try_start_31
+    :try_start_32
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->sparedHit(Lfr/testudo/spacecorsair/business/Element;ILfr/testudo/spacecorsair/business/projectiles/LaserBeam;Ljava/util/Map;ZLfr/testudo/spacecorsair/mod/ModDoom$Shot;)V
-    :try_end_34
-    .catchall {:try_start_31 .. :try_end_34} :catchall_43
+    :try_end_35
+    .catchall {:try_start_32 .. :try_end_35} :catchall_44
 
     .line 817
-    :goto_34
-    if-eqz v6, :cond_18
+    :goto_35
+    if-eqz v6, :cond_19
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-nez v0, :cond_18
+    if-nez v0, :cond_19
 
     iput-boolean v7, p0, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
 
-    goto :goto_18
+    goto :goto_19
 
-    :cond_3d
+    :cond_3e
     move v6, v0
 
     .line 811
-    goto :goto_24
+    goto :goto_25
 
     .line 815
-    :cond_3f
-    :try_start_3f
+    :cond_40
+    :try_start_40
     invoke-static {p0, p2, p3, p4, p5}, Lfr/testudo/spacecorsair/mod/ModTitan;->foeHit(Lfr/testudo/spacecorsair/business/Element;ILfr/testudo/spacecorsair/business/projectiles/LaserBeam;Ljava/util/Map;Z)V
-    :try_end_42
-    .catchall {:try_start_3f .. :try_end_42} :catchall_43
+    :try_end_43
+    .catchall {:try_start_40 .. :try_end_43} :catchall_44
 
-    goto :goto_34
+    goto :goto_35
 
     .line 817
-    :catchall_43
+    :catchall_44
     move-exception v0
 
-    if-eqz v6, :cond_4c
+    if-eqz v6, :cond_4d
 
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/Element;->removed:Z
 
-    if-nez v1, :cond_4c
+    if-nez v1, :cond_4d
 
     iput-boolean v7, p0, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
 
     .line 818
-    :cond_4c
+    :cond_4d
     throw v0
 .end method
 

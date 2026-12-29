@@ -141,10 +141,10 @@
 
     const/4 v2, 0x0
 
-    .line 117
+    .line 118
     iget-object v3, p0, Lfr/testudo/spacecorsair/business/world/civil/CivilShip;->chasseTarget:Lfr/testudo/spacecorsair/business/Element;
 
-    .line 118
+    .line 119
     if-eqz v3, :cond_29
 
     iget-boolean v0, v3, Lfr/testudo/spacecorsair/business/Element;->isPlayer:Z
@@ -160,13 +160,13 @@
     :cond_10
     move v0, v1
 
-    .line 119
+    .line 120
     :goto_11
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v4
 
-    .line 120
+    .line 121
     if-eqz v4, :cond_2b
 
     iget-boolean v5, v4, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
@@ -188,7 +188,7 @@
     :cond_27
     move v2, v1
 
-    .line 121
+    .line 122
     :cond_28
     :goto_28
     return v2
@@ -196,10 +196,10 @@
     :cond_29
     move v0, v2
 
-    .line 118
+    .line 119
     goto :goto_11
 
-    .line 121
+    .line 122
     :cond_2b
     if-eqz v0, :cond_35
 
@@ -226,9 +226,9 @@
     .prologue
     const/4 v1, 0x1
 
-    const/4 v2, 0x0
-
     const/4 v0, 0x2
+
+    const/4 v2, 0x0
 
     .line 105
     if-eqz p0, :cond_13
@@ -250,7 +250,7 @@
     :cond_13
     move v0, v2
 
-    .line 111
+    .line 112
     :cond_14
     :goto_14
     return v0
@@ -330,20 +330,29 @@
 
     goto :goto_14
 
-    .line 110
+    .line 111
     :cond_4c
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/world/station/Station;
 
-    if-eqz v0, :cond_52
+    if-eqz v0, :cond_59
 
-    const/4 v0, 0x3
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModStationGuns;->playerWanted()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_57
+
+    const/4 v2, 0x3
+
+    :cond_57
+    move v0, v2
 
     goto :goto_14
 
-    :cond_52
+    :cond_59
     move v0, v2
 
-    .line 111
+    .line 112
     goto :goto_14
 .end method
 

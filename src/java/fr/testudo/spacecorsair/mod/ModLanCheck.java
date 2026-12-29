@@ -139,6 +139,12 @@ final class ModLanCheck {
         return s instanceof MissileSpec ? Math.max(0, ModSpecs.tierOf((MissileSpec) s)) : 0;
     }
 
+    /** ModShips class of the ship a guest declared, -1 unknown. */
+    static int shipClass(Decl d) {
+        GearSpec s = d == null ? null : spec(d.ship);
+        return s instanceof PlayerShipSpec ? ModShips.classOf((PlayerShipSpec) s) : -1;
+    }
+
     static GearSpec spec(String n) {
         try {
             if (n == null || n.length() == 0 || n.length() > MAX_NAME) return null;

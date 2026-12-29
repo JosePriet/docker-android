@@ -650,6 +650,7 @@ public final class ModLive {
             out = ModResolute.hitIn(target, out, p);   // v64 Resolute: fire-back vs big targets, police Resolute window, engaged target
             out = ModTitanAI.damageIn(target, out, p);
             out = ModPolice.armor(target, out);   // v43a-11 (owner 11-14): police take 25% less, police titans 30% less
+            out = ModStationGuns.damageIn(target, out, p);   // owner 2026-12-29: players' ships resist station turrets by class
             out = ModCcef.damageIn(target, out, p);   // CCEF hunt: CCEF hulls take 50%, the player deals +15%
             float pre = out;   // Reaver lifesteal counts shield and hull damage
             out = ModPoliceTitan.overAbsorb(target, out);   // owner 2026-11-12: police titan overshield, before its shield
