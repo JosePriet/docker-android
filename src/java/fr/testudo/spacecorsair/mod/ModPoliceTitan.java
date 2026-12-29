@@ -30,8 +30,13 @@ public final class ModPoliceTitan {
     // enrage); a skill whose cooldown is ready waits for the gap
     static final int SKILL_GAP_MS = 3000;
     private static int gapMs;
-    static boolean gapped(GuardianCivilShip g) { return g == titan && gapMs > 0; }
-    static void skillUsed(GuardianCivilShip g) { if (g == titan) gapMs = SKILL_GAP_MS; }
+    /** A ready kit skill asks last, once everything else allows it: true = it fires now and the gap starts. Flagships always may. */
+    static boolean take(GuardianCivilShip g) {
+        if (g != titan) return true;
+        if (gapMs > 0) return false;
+        gapMs = SKILL_GAP_MS;
+        return true;
+    }
     // owner 2026-12-29 (item 13c): faction pulls (Warden tractor, Reaver harpoon) on police titans
     static final float PULL_FORCE = 0.003f;              // per ms of frame time: 300/s of speed per second
     static final int PULL_COOLDOWN_MS = 15000;

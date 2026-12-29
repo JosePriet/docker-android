@@ -1,4 +1,4 @@
-Status 2026-12-15: v47 RELEASED 2026-12-12 (build 54). What is live and what is merged since: docs/RELEASES.md. Entries below are history; "not released" is as of their date (newer handoffs live in audits/).
+Status 2026-12-29: v51 RELEASED (build 59). What is live and what is merged since: docs/RELEASES.md. Entries below are history; "not released" is as of their date (newer handoffs live in audits/).
 Policy 2026-11-21 (see CLAUDE.md): project hooks active; two-agent check only for big code changes + final pre-release; one directive audit per release; models by task.
 
 # Handoff (2026-11-22): CCEF elite police hunt CODED (not merged, not released)

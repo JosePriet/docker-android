@@ -104,7 +104,7 @@
     .registers 1
 
     .prologue
-    .line 67
+    .line 72
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     array-length v0, v0
@@ -113,19 +113,19 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->POL:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
-    .line 70
+    .line 75
     const/4 v0, -0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testMs:I
 
-    .line 71
+    .line 76
     new-instance v0, Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-direct {v0}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>()V
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->v:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 92
+    .line 97
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     array-length v0, v0
@@ -151,10 +151,10 @@
     .registers 2
 
     .prologue
-    .line 161
+    .line 166
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 162
+    .line 167
     if-eqz v0, :cond_12
 
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->removed:Z
@@ -184,7 +184,7 @@
     .registers 2
 
     .prologue
-    .line 80
+    .line 85
     const-string v0, "kretari"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -198,35 +198,35 @@
     .registers 16
 
     .prologue
-    .line 375
+    .line 380
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     if-eq p0, v0, :cond_5
 
-    .line 392
+    .line 397
     :cond_4
     :goto_4
     return-void
 
-    .line 376
+    .line 381
     :cond_5
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v11, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 377
+    .line 382
     if-eqz v11, :cond_4
 
     iget-boolean v0, v11, Lfr/testudo/spacecorsair/business/player/PlayerShip;->removed:Z
 
     if-nez v0, :cond_4
 
-    .line 378
+    .line 383
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v12
 
-    .line 379
+    .line 384
     const-wide/16 v0, 0x1f4
 
     rem-long v0, v12, v0
@@ -239,13 +239,13 @@
 
     const/4 v0, 0x1
 
-    .line 380
+    .line 385
     :goto_1e
     sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
     if-lez v1, :cond_7c
 
-    .line 381
+    .line 386
     if-eqz v0, :cond_e8
 
     const/high16 v6, 0x3f800000    # 1.0f
@@ -260,7 +260,7 @@
 
     const v8, 0x3dcccccd    # 0.1f
 
-    .line 382
+    .line 387
     :goto_30
     const-string v0, "marker_hostile"
 
@@ -292,7 +292,7 @@
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->sprR(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 383
+    .line 388
     const-string v0, "fx_shock"
 
     iget-object v1, v11, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -315,7 +315,7 @@
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 384
+    .line 389
     const-string v0, "fx_beam"
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -342,13 +342,13 @@
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 386
+    .line 391
     :cond_7c
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
     if-lez v0, :cond_4
 
-    .line 387
+    .line 392
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
     int-to-float v0, v0
@@ -357,7 +357,7 @@
 
     div-float v14, v0, v1
 
-    .line 388
+    .line 393
     const/high16 v0, 0x43be0000    # 380.0f
 
     const/high16 v1, 0x44af0000    # 1400.0f
@@ -366,7 +366,7 @@
 
     add-float v3, v0, v1
 
-    .line 389
+    .line 394
     const-string v0, "marker_hostile"
 
     iget-object v1, v11, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -403,7 +403,7 @@
 
     invoke-static/range {v0 .. v10}, Lfr/testudo/spacecorsair/mod/ModFx;->sprR(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 390
+    .line 395
     const-string v0, "fx_beam"
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -458,13 +458,13 @@
 
     goto/16 :goto_4
 
-    .line 379
+    .line 384
     :cond_e5
     const/4 v0, 0x0
 
     goto/16 :goto_1e
 
-    .line 381
+    .line 386
     :cond_e8
     const v6, 0x3e19999a    # 0.15f
 
@@ -487,22 +487,22 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 316
+    .line 321
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
-    .line 317
+    .line 322
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
-    .line 318
+    .line 323
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->jamSaid:Z
 
-    .line 320
+    .line 325
     :try_start_7
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 321
+    .line 326
     if-eqz v0, :cond_1c
 
     iget v1, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->alterationSnareValue:F
@@ -523,40 +523,16 @@
     :try_end_1c
     .catch Ljava/lang/Throwable; {:try_start_7 .. :try_end_1c} :catch_1d
 
-    .line 325
+    .line 330
     :cond_1c
     :goto_1c
     return-void
 
-    .line 322
+    .line 327
     :catch_1d
     move-exception v0
 
     goto :goto_1c
-.end method
-
-.method static gapped(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)Z
-    .registers 2
-
-    .prologue
-    .line 33
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
-
-    if-ne p0, v0, :cond_a
-
-    sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
-
-    if-lez v0, :cond_a
-
-    const/4 v0, 0x1
-
-    :goto_9
-    return v0
-
-    :cond_a
-    const/4 v0, 0x0
-
-    goto :goto_9
 .end method
 
 .method static gone(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Z)V
@@ -565,7 +541,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 202
+    .line 207
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     if-ne p0, v0, :cond_20
@@ -576,7 +552,7 @@
 
     const/4 v0, 0x1
 
-    .line 203
+    .line 208
     :goto_a
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
@@ -590,18 +566,18 @@
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->endLockdown()V
 
-    .line 204
+    .line 209
     :cond_16
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModV34;->bigShield:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 205
+    .line 210
     if-eqz p1, :cond_1f
 
     if-eqz v0, :cond_22
 
-    .line 212
+    .line 217
     :cond_1f
     :goto_1f
     return-void
@@ -609,16 +585,16 @@
     :cond_20
     move v0, v1
 
-    .line 202
+    .line 207
     goto :goto_a
 
-    .line 206
+    .line 211
     :cond_22
     const-string v0, "killed"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->log(Ljava/lang/String;)V
 
-    .line 208
+    .line 213
     :try_start_27
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPolice;->onTitanKilled()V
     :try_end_2a
@@ -626,7 +602,7 @@
 
     goto :goto_1f
 
-    .line 209
+    .line 214
     :catch_2b
     move-exception v0
 
@@ -637,12 +613,12 @@
     .registers 2
 
     .prologue
-    .line 185
+    .line 190
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v0
 
-    .line 186
+    .line 191
     if-eqz v0, :cond_c
 
     iget-boolean v0, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
@@ -670,7 +646,7 @@
 
     const v3, 0x3e99999a    # 0.3f
 
-    .line 302
+    .line 307
     iget v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->alterationSnareValue:F
 
     cmpl-float v1, v1, v2
@@ -679,7 +655,7 @@
 
     iput v2, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->alterationSnareValue:F
 
-    .line 303
+    .line 308
     :cond_e
     iget v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->alterationSnareDuree:I
 
@@ -691,16 +667,16 @@
 
     iput v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->alterationSnareDuree:I
 
-    .line 304
+    .line 309
     :cond_18
     iget-boolean v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->hyperDriveJumpRequested:Z
 
     if-eqz v1, :cond_30
 
-    .line 305
+    .line 310
     iput-boolean v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->hyperDriveJumpRequested:Z
 
-    .line 306
+    .line 311
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->jamSaid:Z
 
     if-nez v1, :cond_30
@@ -719,7 +695,7 @@
 
     invoke-static {p0, v1, v2, v3, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 308
+    .line 313
     :cond_30
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -731,7 +707,7 @@
 
     move v2, v0
 
-    .line 309
+    .line 314
     :goto_39
     invoke-interface {v3}, Ljava/util/List;->size()I
 
@@ -739,14 +715,14 @@
 
     if-ge v2, v0, :cond_56
 
-    .line 310
+    .line 315
     invoke-interface {v3, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lfr/testudo/spacecorsair/business/Element;
 
-    .line 311
+    .line 316
     instance-of v1, v0, Lfr/testudo/spacecorsair/business/world/Portal;
 
     if-eqz v1, :cond_52
@@ -761,7 +737,7 @@
 
     iput v0, v1, Lfr/testudo/spacecorsair/business/world/Portal;->jumpCountDown:I
 
-    .line 309
+    .line 314
     :cond_52
     add-int/lit8 v0, v2, 0x1
 
@@ -769,7 +745,7 @@
 
     goto :goto_39
 
-    .line 313
+    .line 318
     :cond_56
     return-void
 .end method
@@ -778,7 +754,7 @@
     .registers 2
 
     .prologue
-    .line 396
+    .line 401
     const-string v0, "corsair_nodialog"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
@@ -791,7 +767,7 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 397
+    .line 402
     :cond_d
     return-void
 .end method
@@ -804,22 +780,22 @@
 
     const/4 v0, 0x0
 
-    .line 192
+    .line 197
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 193
+    .line 198
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->ccef:Z
 
-    .line 194
+    .line 199
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
-    .line 195
+    .line 200
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
-    .line 196
+    .line 201
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->endLockdown()V
 
-    .line 197
+    .line 202
     const-string v0, "corsair_poltitan"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->testFlag(Ljava/lang/String;)Z
@@ -833,10 +809,10 @@
     :goto_17
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testMs:I
 
-    .line 198
+    .line 203
     return-void
 
-    .line 197
+    .line 202
     :cond_1a
     const/4 v0, -0x1
 
@@ -857,7 +833,7 @@
 
     const/4 v4, 0x0
 
-    .line 217
+    .line 222
     cmpg-float v0, p1, v4
 
     if-lez v0, :cond_14
@@ -868,25 +844,25 @@
 
     if-eq p0, v0, :cond_15
 
-    .line 229
+    .line 234
     :cond_14
     :goto_14
     return p1
 
-    .line 218
+    .line 223
     :cond_15
     const-wide/16 v2, 0x0
 
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overQuietMs:J
 
-    .line 219
+    .line 224
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
     cmpg-float v0, v0, v4
 
     if-lez v0, :cond_14
 
-    .line 220
+    .line 225
     const-string v0, "police_titan.over_pass"
 
     const v2, 0x3e99999a    # 0.3f
@@ -905,24 +881,24 @@
 
     move-result v12
 
-    .line 221
+    .line 226
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
     sub-float/2addr v0, v12
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
-    .line 222
+    .line 227
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
     cmpg-float v0, v0, v4
 
     if-gtz v0, :cond_6d
 
-    .line 223
+    .line 228
     sput v4, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
-    .line 224
+    .line 229
     const-string v0, "fx_shock"
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -943,7 +919,7 @@
 
     invoke-static/range {v0 .. v11}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 225
+    .line 230
     const-string v0, "warp_in"
 
     const v1, 0x3f333333    # 0.7f
@@ -954,7 +930,7 @@
 
     invoke-static {v0, v1, v2, v4, v5}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 226
+    .line 231
     const-string v0, "OVERSHIELD DOWN"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -963,12 +939,12 @@
 
     invoke-static {p0, v0, v8, v9, v10}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 227
+    .line 232
     const-string v0, "overshield down"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->log(Ljava/lang/String;)V
 
-    .line 229
+    .line 234
     :cond_6d
     sub-float/2addr p1, v12
 
@@ -981,7 +957,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 258
+    .line 263
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     if-ne p0, v0, :cond_15
@@ -1002,12 +978,12 @@
 
     if-nez v0, :cond_16
 
-    .line 267
+    .line 272
     :cond_15
     :goto_15
     return-void
 
-    .line 260
+    .line 265
     :cond_16
     :try_start_16
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
@@ -1036,7 +1012,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
-    .line 261
+    .line 266
     :cond_2e
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
@@ -1052,7 +1028,7 @@
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;->setValue(F)V
 
-    .line 262
+    .line 267
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-virtual {p1, v0}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1071,7 +1047,7 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 263
+    .line 268
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->renderQueue:Lfr/testudo/spacecorsair/engine/RenderQueue;
@@ -1084,7 +1060,7 @@
 
     goto :goto_15
 
-    .line 264
+    .line 269
     :catch_57
     move-exception v0
 
@@ -1097,7 +1073,7 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 250
+    .line 255
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     if-ne p0, v0, :cond_11
@@ -1114,12 +1090,12 @@
 
     if-gtz v0, :cond_12
 
-    .line 254
+    .line 259
     :cond_11
     :goto_11
     return-void
 
-    .line 251
+    .line 256
     :cond_12
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
@@ -1131,7 +1107,7 @@
 
     mul-float v3, p1, v0
 
-    .line 252
+    .line 257
     const v0, 0x3f59999a    # 0.85f
 
     const v1, 0x3e19999a    # 0.15f
@@ -1156,7 +1132,7 @@
 
     add-float v9, v0, v1
 
-    .line 253
+    .line 258
     const-string v0, "shield_shell"
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1198,7 +1174,7 @@
     .prologue
     const/4 v5, 0x0
 
-    .line 234
+    .line 239
     if-eqz p0, :cond_d
 
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->removed:Z
@@ -1211,12 +1187,12 @@
 
     if-gtz v0, :cond_e
 
-    .line 246
+    .line 251
     :cond_d
     :goto_d
     return-void
 
-    .line 235
+    .line 240
     :cond_e
     iget v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->life:F
 
@@ -1230,13 +1206,13 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overQuietMs:J
 
-    .line 236
+    .line 241
     :cond_1a
     iget v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->life:F
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overLastLife:F
 
-    .line 237
+    .line 242
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
     sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overCap:F
@@ -1245,14 +1221,14 @@
 
     if-gez v0, :cond_d
 
-    .line 238
+    .line 243
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overQuietMs:J
 
     add-long/2addr v0, p1
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overQuietMs:J
 
-    .line 239
+    .line 244
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overQuietMs:J
 
     const-wide/16 v2, 0x4e20
@@ -1261,7 +1237,7 @@
 
     if-ltz v0, :cond_d
 
-    .line 240
+    .line 245
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
     cmpg-float v0, v0, v5
@@ -1270,7 +1246,7 @@
 
     const/4 v0, 0x1
 
-    .line 241
+    .line 246
     :goto_3a
     sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overCap:F
 
@@ -1294,7 +1270,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
 
-    .line 242
+    .line 247
     if-eqz v0, :cond_d
 
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->over:F
@@ -1303,7 +1279,7 @@
 
     if-lez v0, :cond_d
 
-    .line 243
+    .line 248
     const-string v0, "OVERSHIELD RESTORED"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1318,7 +1294,7 @@
 
     invoke-static {p0, v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 244
+    .line 249
     const-string v0, "warp_in"
 
     const/high16 v1, 0x3f000000    # 0.5f
@@ -1331,7 +1307,7 @@
 
     goto :goto_d
 
-    .line 240
+    .line 245
     :cond_73
     const/4 v0, 0x0
 
@@ -1342,27 +1318,10 @@
     .registers 1
 
     .prologue
-    .line 156
+    .line 161
     sput-object p0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->name:Ljava/lang/String;
 
-    .line 157
-    return-void
-.end method
-
-.method static skillUsed(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)V
-    .registers 2
-
-    .prologue
-    .line 34
-    sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
-
-    if-ne p0, v0, :cond_8
-
-    const/16 v0, 0xbb8
-
-    sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
-
-    :cond_8
+    .line 162
     return-void
 .end method
 
@@ -1370,17 +1329,17 @@
     .registers 19
 
     .prologue
-    .line 329
+    .line 334
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     if-eq p0, v0, :cond_5
 
-    .line 363
+    .line 368
     :cond_4
     :goto_4
     return-void
 
-    .line 330
+    .line 335
     :cond_5
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockCd:I
 
@@ -1392,7 +1351,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockCd:I
 
-    .line 331
+    .line 336
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->breakCd:I
 
     int-to-long v0, v0
@@ -1403,7 +1362,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->breakCd:I
 
-    .line 332
+    .line 337
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
     if-lez v0, :cond_21
@@ -1418,7 +1377,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
-    .line 333
+    .line 338
     :cond_21
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
@@ -1438,12 +1397,12 @@
 
     if-gez v0, :cond_73
 
-    .line 334
+    .line 339
     const/16 v0, 0xbb8
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
-    .line 335
+    .line 340
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->ccef:Z
 
     if-eqz v0, :cond_a9
@@ -1453,17 +1412,17 @@
     :goto_3e
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockCd:I
 
-    .line 336
+    .line 341
     const/16 v0, 0x1388
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
-    .line 337
+    .line 342
     const/4 v0, 0x0
 
     sput-boolean v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->jamSaid:Z
 
-    .line 338
+    .line 343
     const-string v0, "LOCKDOWN"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1478,7 +1437,7 @@
 
     invoke-static {p0, v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Ljava/lang/String;FFF)V
 
-    .line 339
+    .line 344
     const-string v0, "Engines locked down, jump drive jammed!"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1493,17 +1452,17 @@
 
     invoke-static {p2, v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 340
+    .line 345
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/engine/SoundManager;->playDanger()V
 
-    .line 341
+    .line 346
     invoke-static {p2}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockdown(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 343
+    .line 348
     :cond_73
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
@@ -1523,12 +1482,12 @@
 
     if-gez v0, :cond_af
 
-    .line 344
+    .line 349
     const/16 v0, 0xbb8
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
-    .line 345
+    .line 350
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->ccef:Z
 
     if-eqz v0, :cond_ac
@@ -1538,12 +1497,12 @@
     :goto_90
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->breakCd:I
 
-    .line 346
+    .line 351
     const/16 v0, 0x4b0
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
-    .line 347
+    .line 352
     const-string v0, "SHIELD BREAKER"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1560,25 +1519,25 @@
 
     goto/16 :goto_4
 
-    .line 335
+    .line 340
     :cond_a9
     const/16 v0, 0x61a8
 
     goto :goto_3e
 
-    .line 345
+    .line 350
     :cond_ac
     const/16 v0, 0x4650
 
     goto :goto_90
 
-    .line 348
+    .line 353
     :cond_af
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
     if-lez v0, :cond_4
 
-    .line 349
+    .line 354
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
     int-to-long v0, v0
@@ -1589,20 +1548,20 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
-    .line 350
+    .line 355
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
     if-gtz v0, :cond_4
 
-    .line 351
+    .line 356
     const/4 v0, 0x0
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
 
-    .line 352
+    .line 357
     const/4 v0, 0x0
 
-    .line 353
+    .line 358
     iget-object v1, p2, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
     if-eqz v1, :cond_df
@@ -1617,7 +1576,7 @@
 
     if-lez v1, :cond_df
 
-    .line 354
+    .line 359
     iget-object v0, p2, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
     iget v0, v0, Lfr/testudo/spacecorsair/business/player/Shield;->currentValue:F
@@ -1626,7 +1585,7 @@
 
     mul-float/2addr v0, v1
 
-    .line 355
+    .line 360
     iget-object v1, p2, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
     iget v2, v1, Lfr/testudo/spacecorsair/business/player/Shield;->currentValue:F
@@ -1638,7 +1597,7 @@
     :cond_df
     move v12, v0
 
-    .line 357
+    .line 362
     const-string v0, "fx_shock"
 
     const/4 v1, 0x1
@@ -1667,14 +1626,14 @@
 
     invoke-static/range {v0 .. v11}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 358
+    .line 363
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/engine/SoundManager;->playShockWave()V
 
-    .line 359
+    .line 364
     const-string v0, "Shield drained!"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1689,7 +1648,7 @@
 
     invoke-static {p2, v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 360
+    .line 365
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1721,7 +1680,7 @@
     .registers 5
 
     .prologue
-    .line 84
+    .line 89
     const/4 v0, 0x0
 
     const/high16 v1, 0x3f800000    # 1.0f
@@ -1737,7 +1696,7 @@
     .registers 17
 
     .prologue
-    .line 98
+    .line 103
     :try_start_0
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->active()Z
 
@@ -1750,11 +1709,11 @@
     :cond_8
     const/4 v0, 0x0
 
-    .line 150
+    .line 155
     :goto_9
     return-object v0
 
-    .line 99
+    .line 104
     :cond_a
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
@@ -1762,7 +1721,7 @@
 
     add-int/lit8 v8, v0, -0x1
 
-    .line 100
+    .line 105
     const/4 v1, 0x0
 
     :goto_10
@@ -1793,13 +1752,13 @@
 
     goto :goto_10
 
-    .line 101
+    .line 106
     :cond_26
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     aget-object v9, v0, v8
 
-    .line 102
+    .line 107
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->POL:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     aget-object v0, v0, v8
@@ -1816,7 +1775,7 @@
 
     if-eqz v0, :cond_c1
 
-    .line 103
+    .line 108
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     iget-object v1, v9, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
@@ -1849,11 +1808,11 @@
 
     invoke-direct/range {v0 .. v7}, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lfr/testudo/spacecorsair/game/levels/LevelId;FFF)V
 
-    .line 104
+    .line 109
     :goto_5c
     aput-object v0, v10, v8
 
-    .line 107
+    .line 112
     :cond_5e
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -1871,7 +1830,7 @@
 
     iget v0, v0, Lfr/testudo/spacecorsair/business/player/PlayerInfo;->level:I
 
-    .line 108
+    .line 113
     :goto_6e
     const/4 v1, 0x0
 
@@ -1891,7 +1850,7 @@
 
     move-result v10
 
-    .line 109
+    .line 114
     if-eqz p3, :cond_a3
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->CC:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
@@ -1926,7 +1885,7 @@
 
     aput-object v0, v11, v8
 
-    .line 110
+    .line 115
     :cond_a3
     if-eqz p3, :cond_ea
 
@@ -1953,14 +1912,14 @@
 
     move-result-object v0
 
-    .line 111
+    .line 116
     if-nez v0, :cond_ef
 
     const/4 v0, 0x0
 
     goto/16 :goto_9
 
-    .line 104
+    .line 109
     :cond_c1
     new-instance v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
@@ -1996,22 +1955,22 @@
 
     goto/16 :goto_5c
 
-    .line 149
+    .line 154
     :catch_e4
     move-exception v0
 
-    .line 150
+    .line 155
     const/4 v0, 0x0
 
     goto/16 :goto_9
 
-    .line 107
+    .line 112
     :cond_e8
     const/4 v0, 0x0
 
     goto :goto_6e
 
-    .line 110
+    .line 115
     :cond_ea
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->POL:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
@@ -2019,19 +1978,19 @@
 
     goto :goto_a9
 
-    .line 112
+    .line 117
     :cond_ef
     sput-boolean p3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->ccef:Z
 
-    .line 113
+    .line 118
     const/4 v1, 0x0
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
 
-    .line 114
+    .line 119
     if-eqz p3, :cond_110
 
-    .line 115
+    .line 120
     iget v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->maxPouseeForce:F
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModCcef;->speed()F
@@ -2042,7 +2001,7 @@
 
     iput v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->maxPouseeForce:F
 
-    .line 116
+    .line 121
     iget v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->pouseeForce:F
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModCcef;->speed()F
@@ -2053,7 +2012,7 @@
 
     iput v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->pouseeForce:F
 
-    .line 117
+    .line 122
     iget v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->maxTurnFactor:F
 
     const v2, 0x3fa66666    # 1.3f
@@ -2062,7 +2021,7 @@
 
     iput v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->maxTurnFactor:F
 
-    .line 119
+    .line 124
     :cond_110
     const/4 v1, 0x6
 
@@ -2070,7 +2029,7 @@
 
     move-result-object v2
 
-    .line 121
+    .line 126
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModCapitals;->SHIELD_MULT:[F
 
     array-length v1, v1
@@ -2081,16 +2040,16 @@
 
     aget v1, v1, v8
 
-    .line 122
+    .line 127
     :goto_11e
     if-eqz v2, :cond_144
 
-    .line 123
+    .line 128
     new-instance v3, Lfr/testudo/spacecorsair/mod/ModV34$Sh;
 
     invoke-direct {v3}, Lfr/testudo/spacecorsair/mod/ModV34$Sh;-><init>()V
 
-    .line 124
+    .line 129
     const/4 v4, 0x0
 
     aget v4, v2, v4
@@ -2107,7 +2066,7 @@
 
     iput v4, v3, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->cap:F
 
-    .line 125
+    .line 130
     const/4 v4, 0x1
 
     aget v4, v2, v4
@@ -2122,12 +2081,12 @@
 
     iput v4, v3, Lfr/testudo/spacecorsair/mod/ModV34$Sh;->rate:F
 
-    .line 126
+    .line 131
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModV34;->bigShield:Ljava/util/WeakHashMap;
 
     invoke-virtual {v4, v0, v3}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 128
+    .line 133
     :cond_144
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -2151,7 +2110,7 @@
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModArt;->lazyTex(Ljava/lang/String;)Lfr/testudo/spacecorsair/display/Texture;
 
-    .line 129
+    .line 134
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2174,15 +2133,15 @@
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModArt;->prefetch(Ljava/lang/String;)V
 
-    .line 130
+    .line 135
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 131
+    .line 136
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->specificName:Ljava/lang/String;
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->name:Ljava/lang/String;
 
-    .line 132
+    .line 137
     iget v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->maxLife:F
 
     const v4, 0x3ecccccd    # 0.4f
@@ -2193,54 +2152,54 @@
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overCap:F
 
-    .line 133
+    .line 138
     const-wide/16 v4, 0x0
 
     sput-wide v4, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overQuietMs:J
 
-    .line 134
+    .line 139
     iget v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->life:F
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overLastLife:F
 
-    .line 135
+    .line 140
     const/4 v3, 0x0
 
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overBar:Lfr/testudo/spacecorsair/display/hud/InfoBarEnnemis;
 
-    .line 136
+    .line 141
     const/16 v3, 0x1388
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockCd:I
 
-    .line 137
+    .line 142
     const/16 v3, 0x2328
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->breakCd:I
 
-    .line 138
+    .line 143
     const/4 v3, 0x0
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
-    .line 139
+    .line 144
     const/4 v3, 0x0
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->chargeMs:I
     :try_end_19d
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_19d} :catch_e4
 
-    .line 140
+    .line 145
     :try_start_19d
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->attackPlayerIfItNotTheCaseAlready()V
     :try_end_1a0
     .catch Ljava/lang/Throwable; {:try_start_19d .. :try_end_1a0} :catch_22e
 
-    .line 141
+    .line 146
     :goto_1a0
     if-nez p3, :cond_1dc
 
-    .line 142
+    .line 147
     :try_start_1a2
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -2254,7 +2213,7 @@
 
     invoke-static {v3, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->arrival(Lfr/testudo/spacecorsair/engine/Vector2;FFFF)V
 
-    .line 143
+    .line 148
     const-string v3, "flagship_horn"
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -2265,7 +2224,7 @@
 
     invoke-static {v3, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 144
+    .line 149
     const-string v3, "warp_in"
 
     const v4, 0x3f666666    # 0.9f
@@ -2276,7 +2235,7 @@
 
     invoke-static {v3, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 145
+    .line 150
     const-string v3, "%s has arrived. It will not stop until you are destroyed."
 
     const/4 v4, 0x1
@@ -2295,7 +2254,7 @@
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModQol;->post(Ljava/lang/String;)V
 
-    .line 147
+    .line 152
     :cond_1dc
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -2362,13 +2321,13 @@
 
     goto/16 :goto_9
 
-    .line 121
+    .line 126
     :cond_21d
     const/high16 v1, 0x3f800000    # 1.0f
 
     goto/16 :goto_11e
 
-    .line 147
+    .line 152
     :cond_221
     const/4 v4, 0x0
 
@@ -2388,7 +2347,7 @@
 
     goto :goto_210
 
-    .line 140
+    .line 145
     :catch_22e
     move-exception v3
 
@@ -2404,7 +2363,7 @@
     .registers 5
 
     .prologue
-    .line 89
+    .line 94
     const/4 v0, 0x1
 
     invoke-static {p0, p1, p2, v0, p3}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->spawn(Ljava/lang/String;ILfr/testudo/spacecorsair/engine/Vector2;ZF)Lfr/testudo/spacecorsair/business/Element;
@@ -2418,33 +2377,33 @@
     .registers 13
 
     .prologue
-    .line 167
+    .line 172
     sget-object v12, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 168
+    .line 173
     if-nez v12, :cond_5
 
-    .line 182
+    .line 187
     :cond_4
     :goto_4
     return-void
 
-    .line 169
+    .line 174
     :cond_5
     const/4 v0, 0x0
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 170
+    .line 175
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->endLockdown()V
 
-    .line 172
+    .line 177
     :try_start_b
     iget-boolean v0, v12, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->removed:Z
 
     if-nez v0, :cond_4
 
-    .line 173
+    .line 178
     const-string v0, "fx_shock"
 
     const/4 v1, 0x1
@@ -2473,7 +2432,7 @@
 
     invoke-static/range {v0 .. v11}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 174
+    .line 179
     const-string v0, "warp_in"
 
     const v1, 0x3f4ccccd    # 0.8f
@@ -2484,12 +2443,12 @@
 
     invoke-static {v0, v1, v2, v4, v5}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 175
+    .line 180
     const/4 v0, 0x1
 
     iput-boolean v0, v12, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->removed:Z
 
-    .line 176
+    .line 181
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -2500,7 +2459,7 @@
 
     invoke-interface {v0, v12}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 177
+    .line 182
     const-string v0, "%s warps out."
 
     const/4 v1, 0x1
@@ -2519,7 +2478,7 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModQol;->post(Ljava/lang/String;)V
 
-    .line 178
+    .line 183
     const-string v0, "stand down"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->log(Ljava/lang/String;)V
@@ -2528,18 +2487,52 @@
 
     goto :goto_4
 
-    .line 179
+    .line 184
     :catch_5e
     move-exception v0
 
     goto :goto_4
 .end method
 
+.method static take(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)Z
+    .registers 3
+
+    .prologue
+    const/4 v0, 0x1
+
+    .line 35
+    sget-object v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
+
+    if-eq p0, v1, :cond_6
+
+    .line 38
+    :goto_5
+    return v0
+
+    .line 36
+    :cond_6
+    sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
+
+    if-lez v1, :cond_c
+
+    const/4 v0, 0x0
+
+    goto :goto_5
+
+    .line 37
+    :cond_c
+    const/16 v1, 0xbb8
+
+    sput v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapMs:I
+
+    goto :goto_5
+.end method
+
 .method private static testSpawn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
     .registers 9
 
     .prologue
-    .line 289
+    .line 294
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -2549,12 +2542,12 @@
 
     iget-object v1, v0, Lfr/testudo/spacecorsair/game/levels/Level;->id:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
-    .line 290
+    .line 295
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModMap;->owner(Lfr/testudo/spacecorsair/game/levels/LevelId;)I
 
     move-result v0
 
-    .line 291
+    .line 296
     if-ltz v0, :cond_75
 
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
@@ -2569,7 +2562,7 @@
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
 
-    .line 292
+    .line 297
     :goto_19
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->v:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -2601,7 +2594,7 @@
 
     invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->add(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 293
+    .line 298
     iget v2, v1, Lfr/testudo/spacecorsair/game/levels/LevelId;->levelMax:I
 
     new-instance v3, Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2620,7 +2613,7 @@
 
     move-result-object v2
 
-    .line 294
+    .line 299
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -2660,17 +2653,17 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->log(Ljava/lang/String;)V
 
-    .line 298
+    .line 303
     :goto_74
     return-void
 
-    .line 291
+    .line 296
     :cond_75
     const-string v0, "warden"
 
     goto :goto_19
 
-    .line 294
+    .line 299
     :cond_78
     const-string v0, ""
     :try_end_7a
@@ -2678,11 +2671,11 @@
 
     goto :goto_69
 
-    .line 295
+    .line 300
     :catch_7b
     move-exception v0
 
-    .line 296
+    .line 301
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2710,17 +2703,17 @@
     .registers 8
 
     .prologue
-    .line 271
+    .line 276
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
     invoke-static {v0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->overTick(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;J)V
 
-    .line 272
+    .line 277
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testMs:I
 
     if-ltz v0, :cond_1d
 
-    .line 273
+    .line 278
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testMs:I
 
     int-to-long v0, v0
@@ -2731,7 +2724,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testMs:I
 
-    .line 274
+    .line 279
     sget v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testMs:I
 
     if-gez v0, :cond_1d
@@ -2744,11 +2737,11 @@
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->testSpawn(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 276
+    .line 281
     :cond_1d
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->titan:Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 277
+    .line 282
     if-eqz v0, :cond_32
 
     iget-boolean v1, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->removed:Z
@@ -2765,13 +2758,13 @@
 
     if-nez v1, :cond_32
 
-    .line 278
+    .line 283
     :try_start_2f
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->attackPlayerIfItNotTheCaseAlready()V
     :try_end_32
     .catch Ljava/lang/Throwable; {:try_start_2f .. :try_end_32} :catch_51
 
-    .line 280
+    .line 285
     :cond_32
     :goto_32
     sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
@@ -2780,7 +2773,7 @@
 
     if-eqz p0, :cond_4c
 
-    .line 281
+    .line 286
     sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
     int-to-long v2, v1
@@ -2791,7 +2784,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
-    .line 282
+    .line 287
     sget v1, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockMs:I
 
     if-lez v1, :cond_49
@@ -2805,18 +2798,18 @@
     :cond_49
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->endLockdown()V
 
-    .line 285
+    .line 290
     :cond_4c
     :goto_4c
     return-void
 
-    .line 283
+    .line 288
     :cond_4d
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->lockdown(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
     goto :goto_4c
 
-    .line 278
+    .line 283
     :catch_51
     move-exception v1
 
@@ -2827,10 +2820,10 @@
     .registers 11
 
     .prologue
-    .line 367
+    .line 372
     invoke-static {p0, p1, p2, p3, p4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 368
+    .line 373
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->name:Ljava/lang/String;
 
     const/16 v5, 0x898
@@ -2845,7 +2838,7 @@
 
     invoke-static/range {v0 .. v5}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->callout(Ljava/lang/String;Ljava/lang/String;FFFI)V
 
-    .line 369
+    .line 374
     const-string v0, "doom_charge"
 
     const/high16 v1, 0x3f400000    # 0.75f
@@ -2856,7 +2849,7 @@
 
     invoke-static {v0, v1, v2, v4, v5}, Lfr/testudo/spacecorsair/mod/ModSound;->play(Ljava/lang/String;FFJ)I
 
-    .line 370
+    .line 375
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2877,6 +2870,6 @@
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->log(Ljava/lang/String;)V
 
-    .line 371
+    .line 376
     return-void
 .end method

@@ -1,4 +1,4 @@
-"""Fail closed on nonzero test status or incomplete REL7/REL9/REL10/MOV1 evidence."""
+"""Fail closed on nonzero test status or incomplete REL7/REL9/REL10/REL11/MOV1 evidence."""
 import re
 import sys
 from pathlib import Path
@@ -15,7 +15,7 @@ def read(name):
     return path.read_text(errors="replace").replace("\r", "")
 
 
-BUILDS = {"48": "55", "49": "56", "50": "57"}
+BUILDS = {"48": "55", "49": "56", "50": "57", "51": "59"}
 
 
 def check_chain(line, release):
@@ -100,6 +100,33 @@ def rel10(progress):
     require("START" in line("title after Later:"), "Later did not reach the title")
 
 
+def rel11(progress):
+    def line(label):
+        hits = [s for s in progress.splitlines() if "EVIDENCE " + label in s]
+        require(hits, "missing REL11 evidence: " + label)
+        return hits[-1]
+
+    require("versionName=mod v50 (base 1.5.1)" in line("start version:"), "wrong initial APK")
+    check_chain(line("v50 chain:"), "50")
+    require("NEW GAME VERSION" in line("v51 offer:") and "v51" in line("v51 offer:"), "v51 not offered at start")
+    installed = line("reinstall:").partition("now ")[2]
+    require("versionName=mod v51 (base 1.5.1)" in installed and
+            re.search(r"versionCode=1059\b", installed), "v51 install not confirmed")
+    require("Covers, ship angles and story movies" in line("v51 pack page:"), "covers pack not offered")
+    require("START" in line("title after packs:"), "title page not reached after the packs")
+    require(line("prompt after packs").strip().endswith(": 0"), "pack prompt still present")
+    require("<hierarchy" in read("ui_r51_after.xml"), "invalid final UI dump")
+    check_chain(line("chain live:"), "51")
+    saved = [line("credits " + s + ":").partition(s + ":")[2].split() for s in ("before_v51", "after_packs", "final")]
+    require(saved[0] and saved[0] == saved[1] == saved[2], "saved credits changed across the update")
+    require("NOTICE BOARD" in line("notices:"), "notice board not reached")
+    require(line("in flight").strip().endswith(": 0"), "launch pages still open")
+    require("<hierarchy" in read("ui_r51_flight.xml"), "invalid flight UI dump")
+    require("shot r51_flight2 ok" in progress, "missing final flight screenshot marker")
+    for step in ("prelude movie open", "Skip closed the movie", "fight started"):
+        require("EVIDENCE new player: " + step in progress, "new player: no " + step)
+
+
 MOV1 = """prelude movie on screen|prelude captions over the movie|prelude Skip button over the movie
 prelude sound track open|prelude player released|recovery movie on screen|recovery captions over the movie
 recovery Skip button over the movie|recovery sound track open|recovery player released|fight starts after the prelude
@@ -122,7 +149,7 @@ closed movies leave no file and no thread""".replace("\n", "|").split("|")
 def mov1(progress):
     # tests/mov1/check.py judged the recordings and dumps; every named check must be there and pass.
     require("versionName=mod v51 (base 1.5.1)" in read("install.txt") and
-            re.search(r"versionCode=1058\b", read("install.txt")), "wrong APK")
+            re.search(r"versionCode=1059\b", read("install.txt")), "wrong APK")
     require("same as the candidate" in read("mov1_apk.txt"), "the runner built something else than the candidate")
     require("scenario MOV1 complete" in progress, "scenario stopped early")
     lines = read("mov1_checks.txt").splitlines()
@@ -134,7 +161,7 @@ def mov1(progress):
 def main(stage):
     status = read("test.exit").strip()
     require(status == "0", "emulator test exit " + status)
-    require(stage in ("REL7", "REL9", "REL10", "MOV1"), "missing scenario validator for " + stage)
+    require(stage in ("REL7", "REL9", "REL10", "REL11", "MOV1"), "missing scenario validator for " + stage)
     progress = read("progress.txt")
     require("done; errors:" in progress, "scenario did not finish")
     require(not re.search(r"EMULATOR GONE|\bFAIL(?:ED)?\b", progress), "emulator or test failure")
@@ -143,7 +170,7 @@ def main(stage):
     require(not re.search(r"FATAL EXCEPTION|Fatal signal|ANR in fr\.testudo\.spacecorsair|"
                           r"java\.lang\.(?:VerifyError|OutOfMemoryError|NoSuchMethodError|NoSuchFieldError)", log),
             "runtime failure in logcat")
-    {"REL7": rel7, "REL9": rel9, "REL10": rel10, "MOV1": mov1}[stage](progress)
+    {"REL7": rel7, "REL9": rel9, "REL10": rel10, "REL11": rel11, "MOV1": mov1}[stage](progress)
     print("EMULATOR " + stage + " OK")
 
 
