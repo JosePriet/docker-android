@@ -668,10 +668,11 @@ public final class ModVfx {
 
     // Death effect by hull class (owner rule 2026-11-03: smaller classes get less; audit 2026-11-30 gap (a)).
     // cls: 0 frigate/fighter, 1 destroyer, 2 cruiser/battlecruiser, 3 battleship and bigger (ModWreck.sizeClass).
-    static final float[] FLASH_A = {0.45f, 0.6f, 0.7f, 0.5f};    // big deaths halved from 0.9 (whited out the screen)
-    static final float[] FLASH_S = {1.3f, 1.6f, 1.9f, 1.6f};     // flash end size x hull size (was 2.2 for every class)
-    static final float[] RING_A = {0.30f, 0.40f, 0.50f, 0.50f};
-    static final int[] SPARKS_HIGH = {3, 5, 7, 8}, SPARKS_MED = {1, 2, 3, 4};
+    // owner 2026-12-29 (item 10, all yes): smaller classes dimmer and smaller; battleship and bigger unchanged
+    static final float[] FLASH_A = {0.25f, 0.35f, 0.5f, 0.5f};   // was 0.45 / 0.6 / 0.7 / 0.5 (big deaths halved from 0.9)
+    static final float[] FLASH_S = {1.0f, 1.2f, 1.5f, 1.6f};     // flash end size x hull size (was 1.3 / 1.6 / 1.9 / 1.6)
+    static final float[] RING_A = {0.15f, 0.25f, 0.40f, 0.50f};  // was 0.30 / 0.40 / 0.50 / 0.50
+    static final int[] SPARKS_HIGH = {2, 3, 5, 8}, SPARKS_MED = {1, 2, 3, 4};   // High was 3 / 5 / 7 / 8
     static final String BOOM_SMALL = "fx_boom_small_sheet", BOOM_MEDIUM = "fx_boom_medium_sheet", DEBRIS = "fx_debris_sheet";
 
     /** ModWreck.onDestroyed: every ship death (aliens keep their spore dissolve; drones none). size = hull sprite size. */
@@ -701,7 +702,7 @@ public final class ModVfx {
             {
                 String sheet = cls >= 2 ? BOOM_MEDIUM : BOOM_SMALL;
                 if (ModArt.lazyTex(sheet) != null && ModArt.ready(sheet) != null) {
-                    float[] sz = {1.4f, 1.6f, 1.8f, 1.7f};
+                    float[] sz = {1.1f, 1.3f, 1.8f, 1.7f};   // owner 2026-12-29 (item 10d): frigate/destroyer were 1.4 / 1.6
                     long[] ms = {600, 750, 950, 1100};
                     ModLive.fx(sheet, 8, 64, x, y, size * sz[cls] * (high ? 1 : 0.85f), high ? ms[cls] : ms[cls] * 3 / 4, 1.0f, 0.95f, 0.9f, true);
                     if (cls == 3 && high) ModFx.boom(x, y, size * 1.3f, 850, 1.0f, 0.8f, 0.6f);
