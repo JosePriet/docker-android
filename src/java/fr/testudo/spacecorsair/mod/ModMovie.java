@@ -56,7 +56,7 @@ final class ModMovie extends SurfaceView implements SurfaceHolder.Callback {
             public void run() {
                 if (!prepared) return;
                 focus(on);
-                try { if (on) player.start(); else player.pause(); } catch (RuntimeException e) { fail(player); }
+                try { if (on) player.start(); else if (player.isPlaying()) player.pause(); } catch (RuntimeException e) { fail(player); }
             }
         });
     }

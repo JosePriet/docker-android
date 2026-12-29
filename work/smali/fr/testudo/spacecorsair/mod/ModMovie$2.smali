@@ -60,6 +60,7 @@
     if-nez v0, :cond_9
 
     .line 60
+    :cond_8
     :goto_8
     return-void
 
@@ -117,9 +118,22 @@
 
     move-result-object v0
 
+    invoke-virtual {v0}, Landroid/media/MediaPlayer;->isPlaying()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_8
+
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$2;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$200(Lfr/testudo/spacecorsair/mod/ModMovie;)Landroid/media/MediaPlayer;
+
+    move-result-object v0
+
     invoke-virtual {v0}, Landroid/media/MediaPlayer;->pause()V
-    :try_end_34
-    .catch Ljava/lang/RuntimeException; {:try_start_2b .. :try_end_34} :catch_1e
+    :try_end_40
+    .catch Ljava/lang/RuntimeException; {:try_start_2b .. :try_end_40} :catch_1e
 
     goto :goto_8
 .end method
