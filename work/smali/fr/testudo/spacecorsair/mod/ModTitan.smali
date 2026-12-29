@@ -9436,7 +9436,7 @@
     .line 1301
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
-    if-nez v0, :cond_15a
+    if-nez v0, :cond_169
 
     move v0, v1
 
@@ -9475,14 +9475,14 @@
     move-result-object v0
 
     .line 1302
-    const-string v2, "<b>Doomsday Lance</b> (DOOMSDAY button): immobilizes the titan and disables its weapons for a {0} s charge, then fires a {1} s lance ({2} range, {3}% of hull width) that destroys everything in its path, taking up to {4}% of a titan\'s hull and {5}% of a capital\'s, flagship\'s or mission boss\'s hull per shot (ignores resistances); any other ship, asteroid, mine or wreck it touches is destroyed. While firing, turn speed is limited to {6} deg/s; afterward, movement resumes, but weapons stay offline for {7} s while the titan vents. Cooldown: {8} s."
+    const-string v2, "<b>Doomsday Lance</b> (DOOMSDAY button): immobilizes the titan and disables its weapons for a {0} s charge, then fires a {1} s lance ({2} range, {3}% of hull width) that destroys everything in its path, taking up to {4}% of a titan\'s hull and {5}% of a capital\'s, flagship\'s or mission boss\'s hull per shot (ignores resistances); any other hostile ship, asteroid, mine or wreck it touches is destroyed. Ships that are not hostile lose {6}% of their hull (flagships less), and allies are not hurt. While firing, turn speed is limited to {7} deg/s; afterward, movement resumes, but weapons stay offline for {8} s while the titan vents. Cooldown: {9} s."
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
     .line 1303
-    const/16 v3, 0x9
+    const/16 v3, 0xa
 
     new-array v3, v3, [Ljava/lang/String;
 
@@ -9559,16 +9559,30 @@
 
     const/4 v4, 0x6
 
-    const/high16 v5, 0x40a00000    # 5.0f
+    const v5, 0x41700001    # 15.000001f
 
     .line 1305
-    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dec(F)Ljava/lang/String;
+    invoke-static {v5}, Ljava/lang/Math;->round(F)I
+
+    move-result v5
+
+    invoke-static {v5}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v5
 
     aput-object v5, v3, v4
 
     const/4 v4, 0x7
+
+    const/high16 v5, 0x40a00000    # 5.0f
+
+    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModTitan;->dec(F)Ljava/lang/String;
+
+    move-result-object v5
+
+    aput-object v5, v3, v4
+
+    const/16 v4, 0x8
 
     const-wide/16 v6, 0x898
 
@@ -9578,7 +9592,7 @@
 
     aput-object v5, v3, v4
 
-    const/16 v4, 0x8
+    const/16 v4, 0x9
 
     sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitan;->COOL_MS:[I
 
@@ -9739,7 +9753,7 @@
     return-object v0
 
     .line 1301
-    :cond_15a
+    :cond_169
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModShips$Hull;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
     iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;->missileCount:I

@@ -15,3 +15,13 @@ Owner answers to the unrequested-changes list (items 13, 10, 22), message 2026-1
 
 Checks: `MODVER_NAME=v100-test bash scripts/check.sh 58` PASS. Not tested in game or emulator.
 Overlap: PR 108 also changes ModTitanAI.java (helper near line 135) and its smali; whichever merges second rebuilds that smali.
+
+## Correction before the v51 release (owner card 2026-12-29 02:52 UTC, "Fix first, then publish")
+Row 2 was only partly met: the gap started after the faction kit had run, so every skill that was ready in the same frame fired
+together (found by the v51 release check and the directive audit, build 58). Now each kit skill and the enrage take the gap when
+they fire (`ModPoliceTitan.take`), so only one fires and the others wait their own 3 s. Order when several are ready: lockdown,
+shield breaker, enrage, then the faction kit in its listed order. Row 7's hold-and-restore code in `run` is gone. Faction
+flagships are unchanged. This also covers CCEF titans, which use the same class (as in rows 1-4).
+
+Same card: the Leviathan's doomsday text (EN and ES) said any other ship it touches is destroyed. It now says any other hostile
+ship; ships that are not hostile lose 15% of their hull (flagships less) and allies are not hurt (rule of PR #108).
