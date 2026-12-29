@@ -3172,7 +3172,7 @@
     goto :goto_7
 .end method
 
-.method private static isSweeper(Ljava/lang/Object;)Z
+.method static isSweeper(Ljava/lang/Object;)Z
     .registers 3
 
     .prologue

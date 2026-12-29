@@ -135,6 +135,15 @@ public final class ModTitanAI {
         s.domedWas.clear();
     }
 
+    /** Made invincible by a Spartan flagship's dome (doomsdays go through it, owner 2026-12-28), not by something else. */
+    static boolean domed(Element e) {
+        for (T s : st.values()) {
+            int i = s.domed.indexOf(e);
+            if (i >= 0) return !s.domedWas.get(i);
+        }
+        return false;
+    }
+
     /** ModCapitals: a flagship left the sector, died, or a pooled Guardian is reused: its skill state goes with it. */
     static void forget(GuardianCivilShip g) {
         T s = st.remove(g);

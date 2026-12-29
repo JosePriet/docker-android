@@ -256,7 +256,7 @@ public final class ModCcef {
     private static int sweepPhase, sweepTries;   // 0 none, 1 armed (timer), 2 on the field
     private static long sweepLeft, sweepIdle, sweepClock;
 
-    private static boolean isSweeper(Object e) {
+    static boolean isSweeper(Object e) {
         return e != null && sweepPhase == 2 && sweepers.contains(e);
     }
 
