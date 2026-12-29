@@ -44,6 +44,34 @@ public final class ModBal {
     // ------------------------------------------------------------------ flagship range hold
     private static final float VMAX = 3.0f;   // per 10 ms (300 u/s), well under the ram dash (9)
 
+    // owner 2026-12-29 (item 13a): police titans hold 40-65% of gun range measured from their hull edge (half the 1,500
+    // hull added), not their centre; the near edge stays at least 500 inside the far edge when the screen caps it
+    static final float POLICE_GAP = 500f;
+
+    private static float policeRange(ModCapitals.Cap c) {
+        float r = 0;
+        int fi = ModCapitals.indexOf(c.f);
+        if (fi >= 0) for (ModCapitals.Gun gun : ModCapitals.GUNS[fi]) r = Math.max(r, gun.range);
+        return r;
+    }
+
+    private static float policeHi(float r, float hard) {
+        return Math.min(r * ModTune.f("hold.police_hi", 0.65f, 0.1f, 1.5f) + ModCapitals.SIZE * 0.5f, hard * 0.85f);
+    }
+
+    private static float policeLo(float r) {
+        float hard = ModView.radius() + ModCapitals.SIZE * 0.4f;
+        float lo = r * ModTune.f("hold.police_lo", 0.4f, 0.1f, 1.5f) + ModCapitals.SIZE * 0.5f;
+        return Math.max(0, Math.min(lo, policeHi(r, hard) - POLICE_GAP));
+    }
+
+    /** ModTitanAI: a police titan's near hold edge (its tractor/harpoon pull stops there). 0 = no band. */
+    static float policeNear(ModCapitals.Cap c) {
+        if (c == null || !c.police) return 0;
+        float r = policeRange(c);
+        return r > 0 ? policeLo(r) : 0;
+    }
+
     /** Per frame from ModTitanAI.tick, before the skills (a skill dash that sets the speed still wins). */
     static void holdRange(GuardianCivilShip g, ModCapitals.Cap c, PlayerShip ps, long j) {
         refresh();
@@ -71,7 +99,10 @@ public final class ModBal {
             g.position.y += dy / d * step;
         }
         float lo, hi;
-        if (r <= 0) { lo = 0; hi = hard * 0.85f; } else {
+        if (r <= 0) { lo = 0; hi = hard * 0.85f; } else if (c.police) {
+            lo = policeLo(r);
+            hi = policeHi(r, hard);
+        } else {
             lo = r * (c.police ? ModTune.f("hold.police_lo", 0.4f, 0.1f, 1.5f) : ModTune.f("hold.flag_lo", 0.5f, 0.1f, 1.5f));
             hi = Math.min(r * (c.police ? ModTune.f("hold.police_hi", 0.65f, 0.1f, 1.5f) : ModTune.f("hold.flag_hi", 0.8f, 0.1f, 1.5f)), hard * 0.85f);
             lo = Math.min(lo, hi * 0.6f);

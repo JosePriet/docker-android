@@ -25,7 +25,16 @@ public final class ModPoliceTitan {
     // [D] v42 plan, police titan
     static final float POLICE_TITAN_MULT = 1.2f;         // every stat over the faction flagship in its own HQ
     static final float POLICE_TITAN_SHIELD_MULT = 1.2f;  // v43a-4: kept at x1.2 (owner rule: +20% on everything)
-    static final int LOCKDOWN_MS = 6000;
+    static final int LOCKDOWN_MS = 5000;                 // owner 2026-12-29 (item 13d): 6 s -> 5 s
+    // owner 2026-12-29 (item 13): at least 3 s between any two police titan skills (lockdown, shield breaker, faction kit,
+    // enrage); a skill whose cooldown is ready waits for the gap
+    static final int SKILL_GAP_MS = 3000;
+    private static int gapMs;
+    static boolean gapped(GuardianCivilShip g) { return g == titan && gapMs > 0; }
+    static void skillUsed(GuardianCivilShip g) { if (g == titan) gapMs = SKILL_GAP_MS; }
+    // owner 2026-12-29 (item 13c): faction pulls (Warden tractor, Reaver harpoon) on police titans
+    static final float PULL_FORCE = 0.003f;              // per ms of frame time: 300/s of speed per second
+    static final int PULL_COOLDOWN_MS = 15000;
     static final int LOCKDOWN_COOLDOWN_MS = 25000;
     static final float LOCKDOWN_SPEED = 0.5f;            // player speed x0.5 (game snare multiplier)
     static final float LOCKDOWN_RANGE = 5000f;
@@ -101,6 +110,7 @@ public final class ModPoliceTitan {
             GuardianCivilShip g = ModCapitals.spawnPolice(fi, lvl, at, asCcef ? CC[fi] : POL[fi], ModTune.f("police_titan.stat_mult", POLICE_TITAN_MULT, 0.5f, 5f) * scale);
             if (g == null) return null;
             ccef = asCcef;
+            gapMs = 0;
             if (asCcef) {
                 g.maxPouseeForce *= ModCcef.speed();
                 g.pouseeForce *= ModCcef.speed();
@@ -182,6 +192,7 @@ public final class ModPoliceTitan {
         titan = null;
         ccef = false;
         overBar = null;
+        gapMs = 0;
         endLockdown();
         testMs = ModDev.testFlag("corsair_poltitan") ? TEST_DELAY_MS : -1;
     }
@@ -318,7 +329,9 @@ public final class ModPoliceTitan {
         if (g != titan) return;
         lockCd -= j;
         breakCd -= j;
-        if (lockCd <= 0 && lockMs <= 0 && dist < LOCKDOWN_RANGE) {
+        if (gapMs > 0) gapMs -= j;
+        if (gapMs <= 0 && lockCd <= 0 && lockMs <= 0 && dist < LOCKDOWN_RANGE) {
+            gapMs = SKILL_GAP_MS;
             lockCd = ccef ? (int) (LOCKDOWN_COOLDOWN_MS * CCEF_SKILL_CD) : LOCKDOWN_COOLDOWN_MS;
             lockMs = LOCKDOWN_MS;
             jamSaid = false;
@@ -327,7 +340,8 @@ public final class ModPoliceTitan {
             ObjectRegistry.INSTANCE.soundManager.playDanger();
             lockdown(ps);
         }
-        if (chargeMs <= 0 && breakCd <= 0 && dist < SHIELD_BREAK_RANGE) {
+        if (gapMs <= 0 && chargeMs <= 0 && breakCd <= 0 && dist < SHIELD_BREAK_RANGE) {
+            gapMs = SKILL_GAP_MS;
             breakCd = ccef ? (int) (SHIELD_BREAK_COOLDOWN_MS * CCEF_SKILL_CD) : SHIELD_BREAK_COOLDOWN_MS;
             chargeMs = SHIELD_BREAK_CHARGE_MS;
             use(g, ModLang.tr("SHIELD BREAKER"), POLICE_R, POLICE_G, POLICE_B);

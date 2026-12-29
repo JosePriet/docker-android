@@ -323,9 +323,22 @@ public final class ModTitanAI {
         if (s.act2 > 0) s.act2 -= j;
         if (s.enrageMs > 0) s.enrageMs -= j;
         float hp = g.maxLife > 0 ? g.life / g.maxLife : 1;
-        boolean enrageNow = !s.enraged && hp < 0.3f;
+        // owner 2026-12-29 (item 13): a police titan waits 3 s between skills; held skills (and its enrage) keep their
+        // ready cooldown and fire once the gap ends
+        boolean gap = c.police && ModPoliceTitan.gapped(g);
+        boolean enrageNow = !s.enraged && hp < 0.3f && !gap;
         if (enrageNow) { s.enraged = true; enrageCallout(g, f); }
         String[] d = data(f);
+        int sa = s.a, sb = s.b, sc = s.c;
+        if (gap) { if (s.a <= 0) s.a = 1; if (s.b <= 0) s.b = 1; if (s.c <= 0) s.c = 1; }
+        kit(g, c, s, ps, j, dist, f, k, d, pa, pa2, enrageNow);
+        if (gap) { if (sa <= 0) s.a = sa; if (sb <= 0) s.b = sb; if (sc <= 0) s.c = sc; }
+        else if (c.police && (enrageNow || s.a > sa || s.b > sb || s.c > sc)) ModPoliceTitan.skillUsed(g);
+    }
+
+    /** run(): the faction kit (police titans carry a copy of their faction's). */
+    private static void kit(GuardianCivilShip g, ModCapitals.Cap c, T s, PlayerShip ps, long j, float dist, int f, String k,
+                            String[] d, int pa, int pa2, boolean enrageNow) {
 
         if ("spartan".equals(k)) {
             // the shield wall is passive (damageIn); enrage: dome over allies for 12 s
@@ -345,11 +358,12 @@ public final class ModTitanAI {
             }
         } else if ("reaver".equals(k)) {
             if (s.a <= 0 && dist < 2300 && (!c.boss || (s.act2 <= 0 && s.b > 2000))) {
-                s.a = c.boss ? 14000 : 10000;
+                s.a = c.boss ? 14000 : c.police ? ModPoliceTitan.PULL_COOLDOWN_MS : 10000;
                 s.act = c.boss ? 650 : 2000;
                 use(g, f, d[4], 1.0f, 0.5f, 0.2f);
             }
-            if (s.act > 0) pull(ps, g.position, c.boss ? .0008f * Math.min(j, s.act) : .006f * j);
+            if (s.act > 0 && c.police) policePull(g, c, ps, j, dist);
+            else if (s.act > 0) pull(ps, g.position, c.boss ? .0008f * Math.min(j, s.act) : .006f * j);
             if ((s.b <= 0 && dist < 2600) || (!c.boss && enrageNow)) {
                 s.b = c.boss ? RAM_GAP : 16000;
                 s.act2 = c.boss ? WINDUP + DASH : 2600;
@@ -474,10 +488,11 @@ public final class ModTitanAI {
             }
         } else if ("warden".equals(k)) {
             if (s.a <= 0 && dist < 2600) {           // tractor beam 3 s
-                s.a = 10000; s.act = 3000;
+                s.a = c.police ? ModPoliceTitan.PULL_COOLDOWN_MS : 10000; s.act = 3000;
                 use(g, f, d[4], 0.5f, 0.7f, 1.0f);
             }
-            if (s.act > 0) pull(ps, g.position, 0.005f * j);
+            if (s.act > 0 && c.police) policePull(g, c, ps, j, dist);
+            else if (s.act > 0) pull(ps, g.position, 0.005f * j);
             if (s.b <= 0 && dist < 3000) {           // boost disruptor 4 s
                 s.b = 12000;
                 lockBoost(ps, 4000);
@@ -616,6 +631,12 @@ public final class ModTitanAI {
     }
 
     // ------------------------------------------------------------------ helpers
+    /** Owner 2026-12-29 (item 13c): police titan tractor/harpoon pulls at 300/s per s and stops at the hold zone's near edge. */
+    private static void policePull(GuardianCivilShip g, ModCapitals.Cap c, PlayerShip ps, long j, float dist) {
+        if (dist <= ModBal.policeNear(c)) return;
+        pull(ps, g.position, ModPoliceTitan.PULL_FORCE * j);
+    }
+
     private static void pull(PlayerShip ps, Vector2 to, float force) {
         dir(ps.position, to, v);
         ps.speed.add(v.x * force, v.y * force);

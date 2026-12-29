@@ -517,7 +517,7 @@
     .registers 19
 
     .prologue
-    .line 503
+    .line 518
     move-object/from16 v0, p0
 
     instance-of v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
@@ -526,34 +526,34 @@
 
     if-nez p2, :cond_9
 
-    .line 535
+    .line 550
     :cond_8
     :goto_8
     return p1
 
-    .line 504
+    .line 519
     :cond_9
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
     move-result-object v14
 
-    .line 505
+    .line 520
     if-eqz v14, :cond_8
 
-    .line 506
+    .line 521
     check-cast p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;
 
-    .line 507
+    .line 522
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->t(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)Lfr/testudo/spacecorsair/mod/ModTitanAI$T;
 
     move-result-object v15
 
-    .line 508
+    .line 523
     iget-object v2, v14, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->f:Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
 
-    .line 509
+    .line 524
     const-string v3, "spartan"
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -562,7 +562,7 @@
 
     if-eqz v3, :cond_aa
 
-    .line 511
+    .line 526
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -593,7 +593,7 @@
 
     move-result v2
 
-    .line 512
+    .line 527
     move-object/from16 v0, p0
 
     iget v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->spin:F
@@ -614,7 +614,7 @@
 
     if-gez v2, :cond_8
 
-    .line 513
+    .line 528
     const-string v2, "shield_ripple"
 
     const/4 v3, 0x1
@@ -653,12 +653,12 @@
 
     invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 514
+    .line 529
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    .line 515
+    .line 530
     iget-wide v4, v15, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->wallSaid:J
 
     sub-long v4, v2, v4
@@ -703,7 +703,7 @@
 
     invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
 
-    .line 516
+    .line 531
     :cond_a3
     const v2, 0x3dcccccd    # 0.1f
 
@@ -711,7 +711,7 @@
 
     goto/16 :goto_8
 
-    .line 518
+    .line 533
     :cond_aa
     const-string v3, "ironclad"
 
@@ -725,7 +725,7 @@
 
     if-eqz v3, :cond_137
 
-    .line 520
+    .line 535
     const/4 v2, 0x0
 
     :goto_b7
@@ -735,7 +735,7 @@
 
     if-ge v2, v3, :cond_8
 
-    .line 521
+    .line 536
     iget-object v3, v15, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->plates:[F
 
     aget v3, v3, v2
@@ -746,18 +746,18 @@
 
     if-gtz v3, :cond_c8
 
-    .line 520
+    .line 535
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_b7
 
-    .line 522
+    .line 537
     :cond_c8
     const v3, 0x3f333333    # 0.7f
 
     mul-float v14, p1, v3
 
-    .line 523
+    .line 538
     iget-object v3, v15, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->plates:[F
 
     aget v4, v3, v2
@@ -766,7 +766,7 @@
 
     aput v4, v3, v2
 
-    .line 524
+    .line 539
     iget-object v3, v15, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->plates:[F
 
     aget v3, v3, v2
@@ -777,7 +777,7 @@
 
     if-gtz v3, :cond_130
 
-    .line 525
+    .line 540
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -798,7 +798,7 @@
 
     invoke-static {v3, v4, v5, v2, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 526
+    .line 541
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
 
     move-object/from16 v0, p0
@@ -811,7 +811,7 @@
 
     invoke-static {v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModWreck;->debris(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;FI)V
 
-    .line 527
+    .line 542
     const-string v2, "fx_sparks_sheet"
 
     const/4 v3, 0x4
@@ -840,7 +840,7 @@
 
     invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
 
-    .line 528
+    .line 543
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
 
     move-result v2
@@ -860,19 +860,19 @@
 
     invoke-static {v0, v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/Mod;->floatText(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
 
-    .line 530
+    .line 545
     :cond_130
     sub-float p1, p1, v14
 
     goto/16 :goto_8
 
-    .line 528
+    .line 543
     :cond_134
     const-string v2, "ARMOUR PLATE DOWN"
 
     goto :goto_123
 
-    .line 532
+    .line 547
     :cond_137
     const-string v3, "varn"
 
@@ -886,7 +886,7 @@
 
     if-lez v2, :cond_8
 
-    .line 533
+    .line 548
     const/high16 v2, 0x3f000000    # 0.5f
 
     mul-float p1, p1, v2
@@ -924,7 +924,7 @@
     .registers 9
 
     .prologue
-    .line 626
+    .line 647
     iget v0, p1, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
     iget v1, p0, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -937,7 +937,7 @@
 
     sub-float/2addr v1, v2
 
-    .line 627
+    .line 648
     const/high16 v2, 0x3f800000    # 1.0f
 
     mul-float v3, v0, v0
@@ -958,14 +958,14 @@
 
     move-result v2
 
-    .line 628
+    .line 649
     div-float/2addr v0, v2
 
     div-float/2addr v1, v2
 
     invoke-virtual {p2, v0, v1}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 629
+    .line 650
     return-void
 .end method
 
@@ -973,7 +973,7 @@
     .registers 22
 
     .prologue
-    .line 547
+    .line 562
     move-object/from16 v0, p1
 
     iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
@@ -982,7 +982,7 @@
 
     invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->draw(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)V
 
-    .line 548
+    .line 563
     :cond_9
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->st:Ljava/util/Map;
 
@@ -996,36 +996,36 @@
 
     check-cast v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;
 
-    .line 549
+    .line 564
     if-nez v13, :cond_17
 
-    .line 616
+    .line 631
     :cond_16
     :goto_16
     return-void
 
-    .line 550
+    .line 565
     :cond_17
     sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v14, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->playerShip:Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
-    .line 551
+    .line 566
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v16
 
-    .line 552
+    .line 567
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->f:Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     iget-object v15, v2, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
 
-    .line 553
+    .line 568
     const v18, 0x44bb8000    # 1500.0f
 
-    .line 554
+    .line 569
     const-string v2, "spartan"
 
     invoke-virtual {v2, v15}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1034,14 +1034,14 @@
 
     if-eqz v2, :cond_c0
 
-    .line 555
+    .line 570
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->chasseTarget:Lfr/testudo/spacecorsair/business/Element;
 
     if-eqz v2, :cond_7d
 
-    .line 556
+    .line 571
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1064,7 +1064,7 @@
 
     invoke-static {v2, v3, v4, v5, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 557
+    .line 572
     const-string v2, "shield_segment"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1115,7 +1115,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->sprR(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 559
+    .line 574
     :cond_7d
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
 
@@ -1187,7 +1187,7 @@
 
     goto/16 :goto_16
 
-    .line 560
+    .line 575
     :cond_c0
     const-string v2, "reaver"
 
@@ -1207,13 +1207,13 @@
 
     if-lez v2, :cond_1c9
 
-    .line 561
+    .line 576
     :cond_d2
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     if-lez v2, :cond_11f
 
-    .line 562
+    .line 577
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1244,7 +1244,7 @@
 
     invoke-static/range {v2 .. v9}, Lfr/testudo/spacecorsair/mod/ModFx;->line(FFFFFFFF)V
 
-    .line 563
+    .line 578
     const-string v2, "fx_beam"
 
     move-object/from16 v0, p0
@@ -1281,13 +1281,13 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 565
+    .line 580
     :cond_11f
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
 
     if-lez v2, :cond_16
 
-    .line 566
+    .line 581
     move-object/from16 v0, p0
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1310,7 +1310,7 @@
 
     invoke-static {v2, v3, v4, v5, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 567
+    .line 582
     const-string v2, "fx_fire"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1353,7 +1353,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 568
+    .line 583
     const v2, 0x4428c000    # 675.0f
 
     const v3, 0x4059999a    # 3.4f
@@ -1376,7 +1376,7 @@
 
     add-float v6, v2, v3
 
-    .line 569
+    .line 584
     const-string v2, "fx_beam"
 
     invoke-static {v15, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->tele(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1395,7 +1395,7 @@
 
     iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
 
-    .line 570
+    .line 585
     move-object/from16 v0, p1
 
     iget-boolean v5, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
@@ -1416,7 +1416,7 @@
 
     add-float/2addr v5, v7
 
-    .line 571
+    .line 586
     :goto_19a
     move-object/from16 v0, p1
 
@@ -1451,12 +1451,12 @@
 
     const/4 v12, 0x1
 
-    .line 569
+    .line 584
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
     goto/16 :goto_16
 
-    .line 570
+    .line 585
     :cond_1bf
     iget-object v5, v14, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -1464,7 +1464,7 @@
 
     goto :goto_19a
 
-    .line 571
+    .line 586
     :cond_1c4
     iget-object v6, v14, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
@@ -1472,7 +1472,7 @@
 
     goto :goto_1ac
 
-    .line 573
+    .line 588
     :cond_1c9
     const-string v2, "ironclad"
 
@@ -1486,7 +1486,7 @@
 
     if-eqz v2, :cond_32c
 
-    .line 574
+    .line 589
     const/4 v2, 0x0
 
     move v14, v2
@@ -1498,7 +1498,7 @@
 
     if-ge v14, v2, :cond_21f
 
-    .line 575
+    .line 590
     iget-object v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->plates:[F
 
     aget v2, v2, v14
@@ -1509,7 +1509,7 @@
 
     if-gtz v2, :cond_1e9
 
-    .line 574
+    .line 589
     :goto_1e5
     add-int/lit8 v2, v14, 0x1
 
@@ -1517,7 +1517,7 @@
 
     goto :goto_1d7
 
-    .line 576
+    .line 591
     :cond_1e9
     move-object/from16 v0, p0
 
@@ -1539,7 +1539,7 @@
 
     invoke-static {v2, v3, v4, v5, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 577
+    .line 592
     const-string v2, "fx_hex"
 
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1572,13 +1572,13 @@
 
     goto :goto_1e5
 
-    .line 579
+    .line 594
     :cond_21f
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     if-lez v2, :cond_16
 
-    .line 580
+    .line 595
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     int-to-float v2, v2
@@ -1587,7 +1587,7 @@
 
     div-float v14, v2, v3
 
-    .line 581
+    .line 596
     const/high16 v2, 0x3f000000    # 0.5f
 
     const/high16 v3, 0x3f000000    # 0.5f
@@ -1610,7 +1610,7 @@
 
     add-float v18, v2, v3
 
-    .line 582
+    .line 597
     const-string v2, "fx_glow"
 
     iget-object v3, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1645,7 +1645,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 583
+    .line 598
     const-string v2, "marker_hostile"
 
     invoke-static {v15, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->tele(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1708,7 +1708,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->sprR(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 584
+    .line 599
     const-string v2, "fx_shock"
 
     iget-object v3, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1743,14 +1743,14 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 585
+    .line 600
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     const/16 v3, 0x1f4
 
     if-ge v2, v3, :cond_16
 
-    .line 586
+    .line 601
     const/high16 v2, 0x3f800000    # 1.0f
 
     iget v3, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
@@ -1763,7 +1763,7 @@
 
     sub-float/2addr v2, v3
 
-    .line 587
+    .line 602
     move-object/from16 v0, p0
 
     iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1808,7 +1808,7 @@
 
     add-float/2addr v4, v2
 
-    .line 588
+    .line 603
     const-string v2, "fx_core"
 
     const/high16 v5, 0x43200000    # 160.0f
@@ -1829,7 +1829,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->spr(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 589
+    .line 604
     const-string v5, "fx_beam"
 
     move-object/from16 v0, p0
@@ -1864,7 +1864,7 @@
 
     goto/16 :goto_16
 
-    .line 592
+    .line 607
     :cond_32c
     const-string v2, "helion"
 
@@ -1874,12 +1874,12 @@
 
     if-eqz v2, :cond_3e8
 
-    .line 593
+    .line 608
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     if-lez v2, :cond_3ad
 
-    .line 594
+    .line 609
     const/high16 v2, 0x3f800000    # 1.0f
 
     iget v3, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
@@ -1892,7 +1892,7 @@
 
     sub-float/2addr v2, v3
 
-    .line 595
+    .line 610
     iget v3, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
 
     iget v4, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang1:F
@@ -1911,7 +1911,7 @@
 
     move-result-wide v2
 
-    .line 596
+    .line 611
     move-object/from16 v0, p0
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -1948,7 +1948,7 @@
 
     add-float v6, v4, v2
 
-    .line 597
+    .line 612
     const-string v2, "vfx_lance_core"
 
     move-object/from16 v0, p0
@@ -1977,7 +1977,7 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 598
+    .line 613
     const-string v2, "fx_glow"
 
     move-object/from16 v0, p0
@@ -2006,13 +2006,13 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 600
+    .line 615
     :cond_3ad
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
 
     if-lez v2, :cond_16
 
-    .line 601
+    .line 616
     const v2, 0x453b8000    # 3000.0f
 
     const/high16 v3, 0x3f800000    # 1.0f
@@ -2029,7 +2029,7 @@
 
     mul-float v6, v2, v3
 
-    .line 602
+    .line 617
     const-string v2, "vfx_nova_ring"
 
     move-object/from16 v0, p0
@@ -2068,7 +2068,7 @@
 
     goto/16 :goto_16
 
-    .line 604
+    .line 619
     :cond_3e8
     const-string v2, "warden"
 
@@ -2078,7 +2078,7 @@
 
     if-eqz v2, :cond_4ae
 
-    .line 605
+    .line 620
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     if-lez v2, :cond_41d
@@ -2121,13 +2121,13 @@
 
     invoke-static/range {v2 .. v12}, Lfr/testudo/spacecorsair/mod/ModFx;->strip(Ljava/lang/String;FFFFFFFFFZ)V
 
-    .line 606
+    .line 621
     :cond_41d
     iget v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
 
     if-lez v2, :cond_16
 
-    .line 607
+    .line 622
     const/high16 v2, 0x3f800000    # 1.0f
 
     iget v3, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
@@ -2140,7 +2140,7 @@
 
     sub-float v10, v2, v3
 
-    .line 608
+    .line 623
     iget-object v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -2173,7 +2173,7 @@
 
     add-float v5, v2, v3
 
-    .line 609
+    .line 624
     iget-object v2, v13, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
 
     iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -2198,7 +2198,7 @@
 
     invoke-static/range {v2 .. v9}, Lfr/testudo/spacecorsair/mod/ModFx;->line(FFFFFFFF)V
 
-    .line 610
+    .line 625
     const/high16 v2, 0x3f000000    # 0.5f
 
     const/high16 v3, 0x3f000000    # 0.5f
@@ -2231,7 +2231,7 @@
 
     add-float/2addr v2, v3
 
-    .line 611
+    .line 626
     const-string v3, "fx_beam"
 
     invoke-static {v15, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->tele(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -2278,7 +2278,7 @@
 
     goto/16 :goto_16
 
-    .line 613
+    .line 628
     :cond_4ae
     const-string v2, "kretari"
 
@@ -2294,7 +2294,7 @@
 
     if-eqz v14, :cond_16
 
-    .line 614
+    .line 629
     const-string v2, "fx_shock"
 
     iget-object v3, v14, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2746,7 +2746,7 @@
     .prologue
     const v3, 0x3cf5c28f    # 0.03f
 
-    .line 539
+    .line 554
     const/4 v0, 0x4
 
     new-array v0, v0, [F
@@ -2784,6 +2784,2226 @@
     aput v2, v0, v1
 
     return-object v0
+.end method
+
+.method private static kit(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;Lfr/testudo/spacecorsair/mod/ModTitanAI$T;Lfr/testudo/spacecorsair/business/player/PlayerShip;JFILjava/lang/String;[Ljava/lang/String;IIZ)V
+    .registers 27
+
+    .prologue
+    .line 343
+    const-string v2, "spartan"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_7a
+
+    .line 345
+    if-eqz p12, :cond_12
+
+    const/16 v2, 0x2ee0
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    .line 346
+    :cond_12
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    if-lez v2, :cond_6c
+
+    .line 347
+    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/game/Game;->currentLevel:Lfr/testudo/spacecorsair/game/levels/Level;
+
+    iget-object v4, v2, Lfr/testudo/spacecorsair/game/levels/Level;->elements:Ljava/util/List;
+
+    .line 348
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_22
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge v3, v2, :cond_79
+
+    .line 349
+    invoke-interface {v4, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lfr/testudo/spacecorsair/business/Element;
+
+    .line 350
+    instance-of v5, v2, Lfr/testudo/spacecorsair/business/world/civil/CivilShip;
+
+    if-eqz v5, :cond_68
+
+    if-eq v2, p0, :cond_68
+
+    iget-boolean v5, v2, Lfr/testudo/spacecorsair/business/Element;->removed:Z
+
+    if-nez v5, :cond_68
+
+    iget-object v5, v2, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget-object v6, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v5, v6}, Lfr/testudo/spacecorsair/engine/Vector2;->distance(Lfr/testudo/spacecorsair/engine/Vector2;)F
+
+    move-result v5
+
+    const v6, 0x45228000    # 2600.0f
+
+    cmpg-float v5, v5, v6
+
+    if-gez v5, :cond_68
+
+    move-object/from16 v0, p2
+
+    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domed:Ljava/util/ArrayList;
+
+    invoke-virtual {v5, v2}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_68
+
+    .line 351
+    move-object/from16 v0, p2
+
+    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domed:Ljava/util/ArrayList;
+
+    invoke-virtual {v5, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 352
+    move-object/from16 v0, p2
+
+    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domedWas:Ljava/util/ArrayList;
+
+    iget-boolean v6, v2, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
+
+    invoke-static {v6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 353
+    const/4 v5, 0x1
+
+    iput-boolean v5, v2, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
+
+    .line 348
+    :cond_68
+    add-int/lit8 v2, v3, 0x1
+
+    move v3, v2
+
+    goto :goto_22
+
+    .line 356
+    :cond_6c
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domed:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_79
+
+    .line 357
+    invoke-static/range {p2 .. p2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->undome(Lfr/testudo/spacecorsair/mod/ModTitanAI$T;)V
+
+    .line 514
+    :cond_79
+    :goto_79
+    return-void
+
+    .line 359
+    :cond_7a
+    const-string v2, "reaver"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_286
+
+    .line 360
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    if-gtz v2, :cond_c7
+
+    const v2, 0x450fc000    # 2300.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_c7
+
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_a3
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    if-gtz v2, :cond_c7
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    const/16 v3, 0x7d0
+
+    if-le v2, v3, :cond_c7
+
+    .line 361
+    :cond_a3
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_23f
+
+    const/16 v2, 0x36b0
+
+    :goto_a9
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    .line 362
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_24b
+
+    const/16 v2, 0x28a
+
+    :goto_b3
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    .line 363
+    const/4 v2, 0x4
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const/high16 v6, 0x3f000000    # 0.5f
+
+    const v7, 0x3e4ccccd    # 0.2f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 365
+    :cond_c7
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-lez v2, :cond_24f
+
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
+
+    if-eqz v2, :cond_24f
+
+    move-object v3, p0
+
+    move-object v4, p1
+
+    move-object/from16 v5, p3
+
+    move-wide/from16 v6, p4
+
+    move/from16 v8, p6
+
+    invoke-static/range {v3 .. v8}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->policePull(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;Lfr/testudo/spacecorsair/business/player/PlayerShip;JF)V
+
+    .line 367
+    :cond_dc
+    :goto_dc
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    if-gtz v2, :cond_e9
+
+    const v2, 0x45228000    # 2600.0f
+
+    cmpg-float v2, p6, v2
+
+    if-ltz v2, :cond_ef
+
+    :cond_e9
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-nez v2, :cond_12a
+
+    if-eqz p12, :cond_12a
+
+    .line 368
+    :cond_ef
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_27a
+
+    const/16 v2, 0x4e20
+
+    :goto_f5
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    .line 369
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_27e
+
+    const/16 v2, 0x13ec
+
+    :goto_ff
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    .line 370
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_114
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p2
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
+
+    .line 371
+    :cond_114
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 372
+    const/4 v2, 0x6
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const v6, 0x3ee66666    # 0.45f
+
+    const v7, 0x3e19999a    # 0.15f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 374
+    :cond_12a
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_13d
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget-object v4, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v5, p2
+
+    move-wide/from16 v6, p4
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->approach(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/mod/ModTitanAI$T;J)V
+
+    .line 375
+    :cond_13d
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    if-lez v2, :cond_198
+
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_14f
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    const/16 v3, 0xe10
+
+    if-gt v2, v3, :cond_198
+
+    .line 376
+    :cond_14f
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-nez v2, :cond_171
+
+    .line 377
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
+
+    .line 378
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    const/high16 v4, 0x41100000    # 9.0f
+
+    mul-float/2addr v3, v4
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    const/high16 v5, 0x41100000    # 9.0f
+
+    mul-float/2addr v4, v5
+
+    invoke-virtual {v2, v3, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 380
+    :cond_171
+    move-object/from16 v0, p2
+
+    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    if-nez v2, :cond_198
+
+    const v2, 0x4428c000    # 675.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_198
+
+    .line 381
+    const/4 v2, 0x1
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 382
+    move-object/from16 v0, p3
+
+    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
+
+    const v3, 0x3dcccccd    # 0.1f
+
+    mul-float/2addr v2, v3
+
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+
+    .line 383
+    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
+
+    invoke-virtual {v2}, Lfr/testudo/spacecorsair/engine/SoundManager;->playShockWave()V
+
+    .line 386
+    :cond_198
+    move-object/from16 v0, p2
+
+    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enraged:Z
+
+    if-eqz v2, :cond_79
+
+    .line 387
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    .line 388
+    move-object/from16 v0, p2
+
+    iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trailAt:J
+
+    sub-long v4, v2, v4
+
+    const-wide/16 v6, 0xdc
+
+    cmp-long v4, v4, v6
+
+    if-lez v4, :cond_204
+
+    .line 389
+    move-object/from16 v0, p2
+
+    iput-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trailAt:J
+
+    .line 390
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v3, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->spin:F
+
+    const/4 v4, 0x0
+
+    const v5, 0x441d8000    # 630.0f
+
+    sget-object v6, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v2, v3, v4, v5, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 391
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
+
+    new-instance v3, Lfr/testudo/spacecorsair/engine/Vector2;
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    invoke-direct {v3, v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>(FF)V
+
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 392
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    const/16 v3, 0x12
+
+    if-le v2, v3, :cond_1e7
+
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
+
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+
+    .line 393
+    :cond_1e7
+    const-string v2, "fx_fire_sheet"
+
+    const/4 v3, 0x4
+
+    const/16 v4, 0x10
+
+    sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sget-object v6, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    const/high16 v7, 0x43d20000    # 420.0f
+
+    const-wide/16 v8, 0x708
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    const v11, 0x3f0ccccd    # 0.55f
+
+    const v12, 0x3e4ccccd    # 0.2f
+
+    const/4 v13, 0x1
+
+    invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
+
+    .line 395
+    :cond_204
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_206
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    if-ge v3, v2, :cond_79
+
+    .line 396
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
+
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v2, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->distance(Lfr/testudo/spacecorsair/engine/Vector2;)F
+
+    move-result v2
+
+    const/high16 v4, 0x43660000    # 230.0f
+
+    cmpg-float v2, v2, v4
+
+    if-gez v2, :cond_282
+
+    move-object/from16 v0, p3
+
+    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
+
+    const v3, 0x3ca3d70a    # 0.02f
+
+    mul-float/2addr v2, v3
+
+    move-wide/from16 v0, p4
+
+    long-to-float v3, v0
+
+    mul-float/2addr v2, v3
+
+    const/high16 v3, 0x447a0000    # 1000.0f
+
+    div-float/2addr v2, v3
+
+    const/4 v3, 0x1
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+
+    goto/16 :goto_79
+
+    .line 361
+    :cond_23f
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
+
+    if-eqz v2, :cond_247
+
+    const/16 v2, 0x3a98
+
+    goto/16 :goto_a9
+
+    :cond_247
+    const/16 v2, 0x2710
+
+    goto/16 :goto_a9
+
+    .line 362
+    :cond_24b
+    const/16 v2, 0x7d0
+
+    goto/16 :goto_b3
+
+    .line 366
+    :cond_24f
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-lez v2, :cond_dc
+
+    iget-object v3, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
+
+    if-eqz v2, :cond_272
+
+    const v2, 0x3a51b717    # 8.0E-4f
+
+    move-object/from16 v0, p2
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    int-to-long v4, v4
+
+    move-wide/from16 v0, p4
+
+    invoke-static {v0, v1, v4, v5}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v4
+
+    long-to-float v4, v4
+
+    mul-float/2addr v2, v4
+
+    :goto_26b
+    move-object/from16 v0, p3
+
+    invoke-static {v0, v3, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->pull(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
+
+    goto/16 :goto_dc
+
+    :cond_272
+    const v2, 0x3bc49ba6    # 0.006f
+
+    move-wide/from16 v0, p4
+
+    long-to-float v4, v0
+
+    mul-float/2addr v2, v4
+
+    goto :goto_26b
+
+    .line 368
+    :cond_27a
+    const/16 v2, 0x3e80
+
+    goto/16 :goto_f5
+
+    .line 369
+    :cond_27e
+    const/16 v2, 0xa28
+
+    goto/16 :goto_ff
+
+    .line 395
+    :cond_282
+    add-int/lit8 v2, v3, 0x1
+
+    move v3, v2
+
+    goto :goto_206
+
+    .line 399
+    :cond_286
+    const-string v2, "kretari"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_360
+
+    .line 400
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    if-gtz v2, :cond_2d4
+
+    const v2, 0x453b8000    # 3000.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_2d4
+
+    .line 401
+    const/16 v2, 0x32c8
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    .line 402
+    const/16 v2, 0xfa0
+
+    sput v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->radarMs:I
+
+    .line 403
+    const/4 v2, 0x4
+
+    aget-object v4, p9, v2
+
+    const v5, 0x3f4ccccd    # 0.8f
+
+    const v6, 0x3ecccccd    # 0.4f
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 404
+    const-string v2, "fx_spore_sheet"
+
+    const/4 v3, 0x4
+
+    const/16 v4, 0x10
+
+    iget-object v5, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    iget-object v6, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    const/high16 v7, 0x45480000    # 3200.0f
+
+    const-wide/16 v8, 0x384
+
+    const/high16 v10, 0x3f400000    # 0.75f
+
+    const v11, 0x3ecccccd    # 0.4f
+
+    const/high16 v12, 0x3f800000    # 1.0f
+
+    const/4 v13, 0x1
+
+    invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
+
+    .line 406
+    :cond_2d4
+    if-eqz p12, :cond_322
+
+    .line 407
+    const/16 v2, 0x1f40
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    .line 408
+    const/4 v2, 0x0
+
+    :goto_2dd
+    const/4 v3, 0x4
+
+    if-ge v2, v3, :cond_322
+
+    .line 409
+    iget v3, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->level:I
+
+    invoke-static {v3}, Lfr/testudo/spacecorsair/business/ennemis/EnnemisFactory;->newAlienRat(I)Lfr/testudo/spacecorsair/business/ennemis/AlienRat;
+
+    move-result-object v3
+
+    .line 410
+    int-to-double v4, v2
+
+    const-wide v6, 0x400921fb54442d18L    # Math.PI
+
+    mul-double/2addr v4, v6
+
+    const-wide/high16 v6, 0x4000000000000000L    # 2.0
+
+    div-double/2addr v4, v6
+
+    .line 411
+    iget-object v6, v3, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v7, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v6, v7}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-result-object v6
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v8
+
+    double-to-float v7, v8
+
+    const/high16 v8, 0x43d20000    # 420.0f
+
+    mul-float/2addr v7, v8
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v4
+
+    double-to-float v4, v4
+
+    const/high16 v5, 0x43d20000    # 420.0f
+
+    mul-float/2addr v4, v5
+
+    invoke-virtual {v6, v7, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 412
+    invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->updateSapCoords()V
+
+    .line 413
+    move-object/from16 v0, p3
+
+    invoke-virtual {v3, v0}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->initAttackTarget(Lfr/testudo/spacecorsair/business/Element;)V
+
+    .line 414
+    invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->addToCurrentLevel()V
+
+    .line 415
+    move-object/from16 v0, p2
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
+
+    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 408
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_2dd
+
+    .line 418
+    :cond_322
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    if-lez v2, :cond_350
+
+    .line 419
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_330
+    :goto_330
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_79
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
+
+    iget-boolean v4, v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->removed:Z
+
+    if-nez v4, :cond_330
+
+    iget-object v4, v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v5, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->spin:F
+
+    iput v4, v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->spin:F
+
+    goto :goto_330
+
+    .line 420
+    :cond_350
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModWarpOut;->startAll(Ljava/util/List;)V
+
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
+
+    invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
+
+    goto/16 :goto_79
+
+    .line 421
+    :cond_360
+    const-string v2, "varn"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_435
+
+    .line 422
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    if-gtz v2, :cond_3aa
+
+    const v2, 0x45228000    # 2600.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_3aa
+
+    .line 423
+    const/16 v2, 0x2328
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    .line 424
+    const/4 v2, 0x0
+
+    :goto_37e
+    const/4 v3, 0x3
+
+    if-ge v2, v3, :cond_39a
+
+    .line 425
+    iget-object v3, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->spin:F
+
+    add-int/lit8 v5, v2, -0x1
+
+    mul-int/lit16 v5, v5, 0x12c
+
+    int-to-float v5, v5
+
+    const v6, 0x443b8000    # 750.0f
+
+    sget-object v7, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v3, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 426
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->mine(Lfr/testudo/spacecorsair/engine/Vector2;)V
+
+    .line 424
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_37e
+
+    .line 428
+    :cond_39a
+    const/4 v2, 0x4
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const/high16 v6, 0x3f400000    # 0.75f
+
+    const v7, 0x3eb33333    # 0.35f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 430
+    :cond_3aa
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    if-gtz v2, :cond_3d3
+
+    const v2, 0x453b8000    # 3000.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_3d3
+
+    .line 431
+    const/16 v2, 0x3a98
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    const/16 v2, 0xfa0
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    .line 432
+    const/4 v2, 0x6
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const/high16 v6, 0x3f400000    # 0.75f
+
+    const v7, 0x3eb33333    # 0.35f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 434
+    :cond_3d3
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-lez v2, :cond_416
+
+    const v2, 0x3e0f5c29    # 0.14f
+
+    :goto_3dc
+    iput v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->a:F
+
+    .line 435
+    if-eqz p12, :cond_41f
+
+    .line 436
+    const/4 v2, 0x0
+
+    :goto_3e1
+    const/16 v3, 0x8
+
+    if-ge v2, v3, :cond_419
+
+    .line 437
+    int-to-double v4, v2
+
+    const-wide v6, 0x400921fb54442d18L    # Math.PI
+
+    mul-double/2addr v4, v6
+
+    const-wide/high16 v6, 0x4010000000000000L    # 4.0
+
+    div-double/2addr v4, v6
+
+    .line 438
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v6, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v3, v6}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-result-object v3
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
+
+    move-result-wide v6
+
+    double-to-float v6, v6
+
+    const v7, 0x44228000    # 650.0f
+
+    mul-float/2addr v6, v7
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
+
+    move-result-wide v4
+
+    double-to-float v4, v4
+
+    const v5, 0x44228000    # 650.0f
+
+    mul-float/2addr v4, v5
+
+    invoke-virtual {v3, v6, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 439
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->mine(Lfr/testudo/spacecorsair/engine/Vector2;)V
+
+    .line 436
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_3e1
+
+    .line 434
+    :cond_416
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    goto :goto_3dc
+
+    .line 441
+    :cond_419
+    const/16 v2, 0x1388
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    .line 443
+    :cond_41f
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    if-lez v2, :cond_430
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->baseForce:F
+
+    const/high16 v3, 0x40400000    # 3.0f
+
+    mul-float/2addr v2, v3
+
+    :goto_42c
+    iput v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->pouseeForce:F
+
+    goto/16 :goto_79
+
+    :cond_430
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->baseForce:F
+
+    goto :goto_42c
+
+    .line 444
+    :cond_435
+    const-string v2, "ironclad"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4ff
+
+    .line 445
+    if-eqz p12, :cond_45c
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->full(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)[F
+
+    move-result-object v2
+
+    move-object/from16 v0, p2
+
+    iput-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->plates:[F
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4fb
+
+    const-string v2, "BLINDAJE RESTAURADO"
+
+    :goto_451
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    const v4, 0x3f4ccccd    # 0.8f
+
+    const v5, 0x3e99999a    # 0.3f
+
+    invoke-static {p0, v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
+
+    .line 446
+    :cond_45c
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    if-gtz v2, :cond_49e
+
+    const v2, 0x456d8000    # 3800.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_49e
+
+    .line 447
+    const/16 v2, 0x1770
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    const/16 v2, 0x7d0
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 448
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->isCcef(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    invoke-static {v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->artilleryPoint(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Z)V
+
+    .line 449
+    const/4 v2, 0x6
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const v6, 0x3f4ccccd    # 0.8f
+
+    const v7, 0x3e99999a    # 0.3f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 451
+    :cond_49e
+    if-lez p10, :cond_79
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-gtz v2, :cond_79
+
+    move-object/from16 v0, p2
+
+    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    if-nez v2, :cond_79
+
+    .line 452
+    const/4 v2, 0x1
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 453
+    const-string v2, "fx_explosion_big_sheet"
+
+    const/16 v3, 0x8
+
+    const/16 v4, 0x40
+
+    move-object/from16 v0, p2
+
+    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    move-object/from16 v0, p2
+
+    iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    const/high16 v7, 0x44610000    # 900.0f
+
+    const-wide/16 v8, 0x384
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    const/high16 v11, 0x3f400000    # 0.75f
+
+    const v12, 0x3ecccccd    # 0.4f
+
+    const/4 v13, 0x1
+
+    invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
+
+    .line 454
+    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
+
+    invoke-virtual {v2}, Lfr/testudo/spacecorsair/engine/SoundManager;->playRandomExplode()V
+
+    .line 455
+    move-object/from16 v0, p3
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p2
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->distance(Lfr/testudo/spacecorsair/engine/Vector2;)F
+
+    move-result v2
+
+    const/high16 v3, 0x43be0000    # 380.0f
+
+    cmpg-float v2, v2, v3
+
+    if-gez v2, :cond_79
+
+    move-object/from16 v0, p3
+
+    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
+
+    const v3, 0x3df5c28f    # 0.12f
+
+    mul-float/2addr v2, v3
+
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+
+    goto/16 :goto_79
+
+    .line 445
+    :cond_4fb
+    const-string v2, "ARMOUR RESTORED"
+
+    goto/16 :goto_451
+
+    .line 457
+    :cond_4ff
+    const-string v2, "helion"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_681
+
+    .line 458
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    if-gtz v2, :cond_562
+
+    const v2, 0x453b8000    # 3000.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_562
+
+    .line 459
+    const/16 v2, 0x2ee0
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    const/16 v2, 0xbb8
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    .line 460
+    move-object/from16 v0, p3
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    iget-object v3, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sub-float/2addr v2, v3
+
+    float-to-double v2, v2
+
+    move-object/from16 v0, p3
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    iget-object v5, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sub-float/2addr v4, v5
+
+    float-to-double v4, v4
+
+    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->atan2(DD)D
+
+    move-result-wide v2
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->toDegrees(D)D
+
+    move-result-wide v2
+
+    double-to-float v2, v2
+
+    .line 461
+    const/high16 v3, 0x420c0000    # 35.0f
+
+    sub-float v3, v2, v3
+
+    move-object/from16 v0, p2
+
+    iput v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
+
+    const/high16 v3, 0x420c0000    # 35.0f
+
+    add-float/2addr v2, v3
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang1:F
+
+    .line 462
+    const/4 v2, 0x4
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const v6, 0x3f666666    # 0.9f
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 464
+    :cond_562
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-lez v2, :cond_5d4
+
+    .line 465
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    move-object/from16 v0, p2
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    int-to-float v3, v3
+
+    const v4, 0x453b8000    # 3000.0f
+
+    div-float/2addr v3, v4
+
+    sub-float/2addr v2, v3
+
+    .line 466
+    move-object/from16 v0, p2
+
+    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
+
+    move-object/from16 v0, p2
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang1:F
+
+    move-object/from16 v0, p2
+
+    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
+
+    sub-float/2addr v4, v5
+
+    mul-float/2addr v2, v4
+
+    add-float/2addr v2, v3
+
+    .line 467
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    iget-object v4, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    sub-float/2addr v3, v4
+
+    float-to-double v4, v3
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    iget-object v6, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    sub-float/2addr v3, v6
+
+    float-to-double v6, v3
+
+    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->atan2(DD)D
+
+    move-result-wide v4
+
+    invoke-static {v4, v5}, Ljava/lang/Math;->toDegrees(D)D
+
+    move-result-wide v4
+
+    double-to-float v3, v4
+
+    .line 468
+    sub-float v2, v3, v2
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLive;->normDelta(F)F
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v2
+
+    const/high16 v3, 0x40800000    # 4.0f
+
+    cmpg-float v2, v2, v3
+
+    if-gez v2, :cond_5d4
+
+    const/high16 v2, 0x45480000    # 3200.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_5d4
+
+    .line 469
+    const/4 v2, 0x1
+
+    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
+
+    .line 470
+    :try_start_5bd
+    move-object/from16 v0, p3
+
+    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
+
+    const/high16 v3, 0x3e800000    # 0.25f
+
+    mul-float/2addr v2, v3
+
+    move-wide/from16 v0, p4
+
+    long-to-float v3, v0
+
+    mul-float/2addr v2, v3
+
+    const/high16 v3, 0x447a0000    # 1000.0f
+
+    div-float/2addr v2, v3
+
+    const/4 v3, 0x1
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+    :try_end_5d1
+    .catchall {:try_start_5bd .. :try_end_5d1} :catchall_67c
+
+    const/4 v2, 0x0
+
+    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
+
+    .line 473
+    :cond_5d4
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    if-gtz v2, :cond_5fd
+
+    const v2, 0x455ac000    # 3500.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_5fd
+
+    .line 474
+    const/16 v2, 0x1f40
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    const/16 v2, 0x384
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    .line 475
+    const/4 v2, 0x6
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f800000    # 1.0f
+
+    const v6, 0x3f666666    # 0.9f
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 477
+    :cond_5fd
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    if-lez v2, :cond_632
+
+    .line 478
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
+
+    .line 479
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    neg-float v3, v3
+
+    const/high16 v4, 0x41300000    # 11.0f
+
+    mul-float/2addr v3, v4
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    const/high16 v5, 0x40800000    # 4.0f
+
+    mul-float/2addr v4, v5
+
+    add-float/2addr v3, v4
+
+    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
+
+    const/high16 v5, 0x41300000    # 11.0f
+
+    mul-float/2addr v4, v5
+
+    sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
+
+    const/high16 v6, 0x40800000    # 4.0f
+
+    mul-float/2addr v5, v6
+
+    add-float/2addr v4, v5
+
+    invoke-virtual {v2, v3, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 481
+    :cond_632
+    if-eqz p12, :cond_63f
+
+    const/16 v2, 0x9c4
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 482
+    :cond_63f
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    if-lez v2, :cond_79
+
+    .line 483
+    const v2, 0x453b8000    # 3000.0f
+
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    move-object/from16 v0, p2
+
+    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+
+    int-to-float v4, v4
+
+    const v5, 0x451c4000    # 2500.0f
+
+    div-float/2addr v4, v5
+
+    sub-float/2addr v3, v4
+
+    mul-float/2addr v2, v3
+
+    .line 484
+    move-object/from16 v0, p2
+
+    iget-boolean v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    if-nez v3, :cond_79
+
+    sub-float v2, p6, v2
+
+    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
+
+    move-result v2
+
+    const/high16 v3, 0x43340000    # 180.0f
+
+    cmpg-float v2, v2, v3
+
+    if-gez v2, :cond_79
+
+    .line 485
+    const/4 v2, 0x1
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 486
+    move-object/from16 v0, p3
+
+    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
+
+    const v3, 0x3e3851ec    # 0.18f
+
+    mul-float/2addr v2, v3
+
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+
+    goto/16 :goto_79
+
+    .line 470
+    :catchall_67c
+    move-exception v2
+
+    const/4 v3, 0x0
+
+    sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
+
+    throw v2
+
+    .line 489
+    :cond_681
+    const-string v2, "warden"
+
+    move-object/from16 v0, p8
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_79
+
+    .line 490
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    if-gtz v2, :cond_6b8
+
+    const v2, 0x45228000    # 2600.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_6b8
+
+    .line 491
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
+
+    if-eqz v2, :cond_78d
+
+    const/16 v2, 0x3a98
+
+    :goto_69e
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    const/16 v2, 0xbb8
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    .line 492
+    const/4 v2, 0x4
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    const v6, 0x3f333333    # 0.7f
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 494
+    :cond_6b8
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-lez v2, :cond_791
+
+    iget-boolean v2, p1, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
+
+    if-eqz v2, :cond_791
+
+    move-object v3, p0
+
+    move-object v4, p1
+
+    move-object/from16 v5, p3
+
+    move-wide/from16 v6, p4
+
+    move/from16 v8, p6
+
+    invoke-static/range {v3 .. v8}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->policePull(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;Lfr/testudo/spacecorsair/business/player/PlayerShip;JF)V
+
+    .line 496
+    :cond_6cd
+    :goto_6cd
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    if-gtz v2, :cond_6f7
+
+    const v2, 0x453b8000    # 3000.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_6f7
+
+    .line 497
+    const/16 v2, 0x2ee0
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    .line 498
+    const/16 v2, 0xfa0
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->lockBoost(Lfr/testudo/spacecorsair/business/player/PlayerShip;I)V
+
+    .line 499
+    const/4 v2, 0x6
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    const v6, 0x3f333333    # 0.7f
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 501
+    :cond_6f7
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
+
+    if-gtz v2, :cond_73a
+
+    const v2, 0x45834000    # 4200.0f
+
+    cmpg-float v2, p6, v2
+
+    if-gez v2, :cond_73a
+
+    .line 502
+    const/16 v2, 0x2328
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
+
+    const/16 v2, 0x4b0
+
+    move-object/from16 v0, p2
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 503
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    iget-object v3, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 504
+    move-object/from16 v0, p2
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p3
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
+
+    .line 505
+    const/16 v2, 0x8
+
+    aget-object v4, p9, v2
+
+    const/high16 v5, 0x3f000000    # 0.5f
+
+    const v6, 0x3f333333    # 0.7f
+
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    move-object v2, p0
+
+    move/from16 v3, p7
+
+    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+
+    .line 507
+    :cond_73a
+    if-lez p11, :cond_778
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+
+    if-gtz v2, :cond_778
+
+    move-object/from16 v0, p2
+
+    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    if-nez v2, :cond_778
+
+    .line 508
+    const/4 v2, 0x1
+
+    move-object/from16 v0, p2
+
+    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+
+    .line 509
+    move-object/from16 v0, p3
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p2
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    move-object/from16 v0, p2
+
+    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->segDist(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)F
+
+    move-result v2
+
+    const/high16 v3, 0x430c0000    # 140.0f
+
+    cmpg-float v2, v2, v3
+
+    if-gez v2, :cond_771
+
+    move-object/from16 v0, p3
+
+    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
+
+    const v3, 0x3e19999a    # 0.15f
+
+    mul-float/2addr v2, v3
+
+    const/4 v3, 0x0
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, p0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+
+    .line 510
+    :cond_771
+    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
+
+    invoke-virtual {v2}, Lfr/testudo/spacecorsair/engine/SoundManager;->playElectricSpark()V
+
+    .line 512
+    :cond_778
+    if-eqz p12, :cond_79
+
+    const/16 v2, 0x1770
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->lockBoost(Lfr/testudo/spacecorsair/business/player/PlayerShip;I)V
+
+    sget v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->noMissileMs:I
+
+    const/16 v3, 0x1770
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    sput v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->noMissileMs:I
+
+    goto/16 :goto_79
+
+    .line 491
+    :cond_78d
+    const/16 v2, 0x2710
+
+    goto/16 :goto_69e
+
+    .line 495
+    :cond_791
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+
+    if-lez v2, :cond_6cd
+
+    iget-object v2, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    const v3, 0x3ba3d70a    # 0.005f
+
+    move-wide/from16 v0, p4
+
+    long-to-float v4, v0
+
+    mul-float/2addr v3, v4
+
+    move-object/from16 v0, p3
+
+    invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->pull(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
+
+    goto/16 :goto_6cd
 .end method
 
 .method private static lockBoost(Lfr/testudo/spacecorsair/business/player/PlayerShip;I)V
@@ -2867,7 +5087,7 @@
     .registers 5
 
     .prologue
-    .line 643
+    .line 664
     :try_start_0
     invoke-static {}, Lfr/testudo/spacecorsair/business/factory/GamePools;->newMine()Lfr/testudo/spacecorsair/business/world/Mine;
 
@@ -2889,7 +5109,7 @@
 
     move-result-object v0
 
-    .line 644
+    .line 665
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -2902,11 +5122,11 @@
     :try_end_1f
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_1f} :catch_20
 
-    .line 648
+    .line 669
     :goto_1f
     return-void
 
-    .line 645
+    .line 666
     :catch_20
     move-exception v0
 
@@ -2917,7 +5137,7 @@
     .registers 3
 
     .prologue
-    .line 542
+    .line 557
     rem-int/lit8 v0, p0, 0x2
 
     if-nez v0, :cond_d
@@ -2945,7 +5165,7 @@
     .registers 3
 
     .prologue
-    .line 543
+    .line 558
     const/4 v0, 0x2
 
     if-ge p0, v0, :cond_c
@@ -2969,18 +5189,50 @@
     goto :goto_4
 .end method
 
+.method private static policePull(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;Lfr/testudo/spacecorsair/business/player/PlayerShip;JF)V
+    .registers 9
+
+    .prologue
+    .line 636
+    invoke-static {p1}, Lfr/testudo/spacecorsair/mod/ModBal;->policeNear(Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;)F
+
+    move-result v0
+
+    cmpg-float v0, p5, v0
+
+    if-gtz v0, :cond_9
+
+    .line 638
+    :goto_8
+    return-void
+
+    .line 637
+    :cond_9
+    iget-object v0, p0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+
+    const v1, 0x3b449ba6    # 0.003f
+
+    long-to-float v2, p3
+
+    mul-float/2addr v1, v2
+
+    invoke-static {p2, v0, v1}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->pull(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
+
+    goto :goto_8
+.end method
+
 .method private static pull(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
     .registers 6
 
     .prologue
-    .line 620
+    .line 641
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
 
     invoke-static {v0, p1, v1}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
 
-    .line 621
+    .line 642
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
@@ -2997,7 +5249,7 @@
 
     invoke-virtual {v0, v1, v2}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 622
+    .line 643
     return-void
 .end method
 
@@ -3121,13 +5373,13 @@
 .end method
 
 .method private static run(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;Lfr/testudo/spacecorsair/mod/ModTitanAI$T;Lfr/testudo/spacecorsair/business/player/PlayerShip;J)V
-    .registers 22
+    .registers 26
 
     .prologue
     .line 301
     invoke-static/range {p0 .. p1}, Lfr/testudo/spacecorsair/mod/ModLive;->titanHostile(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;)Z
 
-    move-result v9
+    move-result v11
 
     .line 302
     move-object/from16 v0, p0
@@ -3145,14 +5397,14 @@
     .line 303
     invoke-static/range {p1 .. p1}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->fi(Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;)I
 
-    move-result v10
+    move-result v9
 
     .line 304
     move-object/from16 v0, p1
 
     iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->f:Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
-    iget-object v11, v2, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
+    iget-object v10, v2, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
 
     .line 305
     move-object/from16 v0, p2
@@ -3177,7 +5429,7 @@
     :cond_2b
     const-string v2, "ironclad"
 
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v2, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
@@ -3199,7 +5451,7 @@
 
     .line 307
     :cond_41
-    if-eqz v9, :cond_4a
+    if-eqz v11, :cond_4a
 
     const v2, 0x45bb8000    # 6000.0f
 
@@ -3282,7 +5534,7 @@
 
     .line 310
     :cond_90
-    if-nez v9, :cond_97
+    if-nez v11, :cond_97
 
     const/4 v2, 0x0
 
@@ -3290,7 +5542,7 @@
 
     iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->engaged:Z
 
-    .line 499
+    .line 337
     :cond_97
     :goto_97
     return-void
@@ -3335,14 +5587,14 @@
     iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->engaged:Z
 
     .line 316
-    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->data(I)[Ljava/lang/String;
+    invoke-static {v9}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->data(I)[Ljava/lang/String;
 
     move-result-object v2
 
     .line 317
     const-string v3, "spartan"
 
-    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
@@ -3350,11 +5602,11 @@
 
     const-string v3, "ironclad"
 
-    invoke-virtual {v3, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-eqz v3, :cond_1eb
+    if-eqz v3, :cond_1ea
 
     :cond_cf
     const/4 v3, 0x4
@@ -3381,7 +5633,7 @@
 
     move-object/from16 v2, p0
 
-    move v3, v10
+    move v3, v9
 
     invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
 
@@ -3433,11 +5685,11 @@
     .line 321
     move-object/from16 v0, p2
 
-    iget v9, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
+    iget v12, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
 
     move-object/from16 v0, p2
 
-    iget v12, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+    iget v13, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
 
     .line 322
     move-object/from16 v0, p2
@@ -3514,7 +5766,7 @@
 
     cmpl-float v2, v2, v3
 
-    if-lez v2, :cond_1f2
+    if-lez v2, :cond_1f1
 
     move-object/from16 v0, p0
 
@@ -3526,27 +5778,45 @@
 
     div-float/2addr v2, v3
 
-    .line 326
+    .line 328
     :goto_15e
+    move-object/from16 v0, p1
+
+    iget-boolean v3, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
+
+    if-eqz v3, :cond_1f5
+
+    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->gapped(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1f5
+
+    const/4 v3, 0x1
+
+    move v15, v3
+
+    .line 329
+    :goto_16c
     move-object/from16 v0, p2
 
     iget-boolean v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enraged:Z
 
-    if-nez v3, :cond_1f6
+    if-nez v3, :cond_1f9
 
     const v3, 0x3e99999a    # 0.3f
 
     cmpg-float v2, v2, v3
 
-    if-gez v2, :cond_1f6
+    if-gez v2, :cond_1f9
 
-    const/4 v2, 0x1
+    if-nez v15, :cond_1f9
 
-    move v14, v2
+    const/4 v14, 0x1
 
-    .line 327
-    :goto_16d
-    if-eqz v14, :cond_179
+    .line 330
+    :goto_17c
+    if-eqz v14, :cond_188
 
     const/4 v2, 0x1
 
@@ -3556,2244 +5826,183 @@
 
     move-object/from16 v0, p0
 
-    invoke-static {v0, v10}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->enrageCallout(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;I)V
+    invoke-static {v0, v9}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->enrageCallout(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;I)V
 
-    .line 328
-    :cond_179
-    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->data(I)[Ljava/lang/String;
+    .line 331
+    :cond_188
+    invoke-static {v9}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->data(I)[Ljava/lang/String;
 
-    move-result-object v13
-
-    .line 330
-    const-string v2, "spartan"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_209
+    move-result-object v11
 
     .line 332
-    if-eqz v14, :cond_18d
+    move-object/from16 v0, p2
 
-    const/16 v2, 0x2ee0
+    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
+
+    move/from16 v16, v0
 
     move-object/from16 v0, p2
 
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
+    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
+
+    move/from16 v17, v0
+
+    move-object/from16 v0, p2
+
+    iget v0, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
+
+    move/from16 v18, v0
 
     .line 333
-    :cond_18d
-    move-object/from16 v0, p2
+    if-eqz v15, :cond_1c1
 
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    if-lez v2, :cond_1fa
-
-    .line 334
-    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/game/Game;->currentLevel:Lfr/testudo/spacecorsair/game/levels/Level;
-
-    iget-object v4, v2, Lfr/testudo/spacecorsair/game/levels/Level;->elements:Ljava/util/List;
-
-    .line 335
-    const/4 v2, 0x0
-
-    move v3, v2
-
-    :goto_19d
-    invoke-interface {v4}, Ljava/util/List;->size()I
-
-    move-result v2
-
-    if-ge v3, v2, :cond_97
-
-    .line 336
-    invoke-interface {v4, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lfr/testudo/spacecorsair/business/Element;
-
-    .line 337
-    instance-of v5, v2, Lfr/testudo/spacecorsair/business/world/civil/CivilShip;
-
-    if-eqz v5, :cond_1e7
-
-    move-object/from16 v0, p0
-
-    if-eq v2, v0, :cond_1e7
-
-    iget-boolean v5, v2, Lfr/testudo/spacecorsair/business/Element;->removed:Z
-
-    if-nez v5, :cond_1e7
-
-    iget-object v5, v2, Lfr/testudo/spacecorsair/business/Element;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p0
-
-    iget-object v6, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v5, v6}, Lfr/testudo/spacecorsair/engine/Vector2;->distance(Lfr/testudo/spacecorsair/engine/Vector2;)F
-
-    move-result v5
-
-    const v6, 0x45228000    # 2600.0f
-
-    cmpg-float v5, v5, v6
-
-    if-gez v5, :cond_1e7
-
-    move-object/from16 v0, p2
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domed:Ljava/util/ArrayList;
-
-    invoke-virtual {v5, v2}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_1e7
-
-    .line 338
-    move-object/from16 v0, p2
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domed:Ljava/util/ArrayList;
-
-    invoke-virtual {v5, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 339
-    move-object/from16 v0, p2
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domedWas:Ljava/util/ArrayList;
-
-    iget-boolean v6, v2, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
-
-    invoke-static {v6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 340
-    const/4 v5, 0x1
-
-    iput-boolean v5, v2, Lfr/testudo/spacecorsair/business/Element;->invincible:Z
-
-    .line 335
-    :cond_1e7
-    add-int/lit8 v2, v3, 0x1
-
-    move v3, v2
-
-    goto :goto_19d
-
-    .line 318
-    :cond_1eb
-    const-string v2, "engaged"
-
-    invoke-static {v10, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->log(ILjava/lang/String;)V
-
-    goto/16 :goto_ea
-
-    .line 325
-    :cond_1f2
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    goto/16 :goto_15e
-
-    .line 326
-    :cond_1f6
-    const/4 v2, 0x0
-
-    move v14, v2
-
-    goto/16 :goto_16d
-
-    .line 343
-    :cond_1fa
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->domed:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v2
-
-    if-nez v2, :cond_97
-
-    .line 344
-    invoke-static/range {p2 .. p2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->undome(Lfr/testudo/spacecorsair/mod/ModTitanAI$T;)V
-
-    goto/16 :goto_97
-
-    .line 346
-    :cond_209
-    const-string v2, "reaver"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_41f
-
-    .line 347
     move-object/from16 v0, p2
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
 
-    if-gtz v2, :cond_25a
+    if-gtz v2, :cond_1ab
 
-    const v2, 0x450fc000    # 2300.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_25a
-
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_232
-
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    if-gtz v2, :cond_25a
-
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    const/16 v3, 0x7d0
-
-    if-le v2, v3, :cond_25a
-
-    .line 348
-    :cond_232
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_402
-
-    const/16 v2, 0x36b0
-
-    :goto_23a
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    .line 349
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_406
-
-    const/16 v2, 0x28a
-
-    :goto_246
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    .line 350
-    const/4 v2, 0x4
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const/high16 v6, 0x3f000000    # 0.5f
-
-    const v7, 0x3e4ccccd    # 0.2f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 352
-    :cond_25a
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    if-lez v2, :cond_27f
-
-    move-object/from16 v0, p0
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_40a
-
-    const v2, 0x3a51b717    # 8.0E-4f
-
-    move-object/from16 v0, p2
-
-    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    int-to-long v4, v4
-
-    move-wide/from16 v0, p4
-
-    invoke-static {v0, v1, v4, v5}, Ljava/lang/Math;->min(JJ)J
-
-    move-result-wide v4
-
-    long-to-float v4, v4
-
-    mul-float/2addr v2, v4
-
-    :goto_27a
-    move-object/from16 v0, p3
-
-    invoke-static {v0, v3, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->pull(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
-
-    .line 353
-    :cond_27f
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    if-gtz v2, :cond_28c
-
-    const v2, 0x45228000    # 2600.0f
-
-    cmpg-float v2, v8, v2
-
-    if-ltz v2, :cond_294
-
-    :cond_28c
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-nez v2, :cond_2d7
-
-    if-eqz v14, :cond_2d7
-
-    .line 354
-    :cond_294
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_413
-
-    const/16 v2, 0x4e20
-
-    :goto_29c
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    .line 355
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_417
-
-    const/16 v2, 0x13ec
-
-    :goto_2a8
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    .line 356
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_2c1
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p2
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
-
-    .line 357
-    :cond_2c1
-    const/4 v2, 0x0
-
-    move-object/from16 v0, p2
-
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 358
-    const/4 v2, 0x6
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const v6, 0x3ee66666    # 0.45f
-
-    const v7, 0x3e19999a    # 0.15f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 360
-    :cond_2d7
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_2f0
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v5, p2
-
-    move-wide/from16 v6, p4
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->approach(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/mod/ModTitanAI$T;J)V
-
-    .line 361
-    :cond_2f0
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    if-lez v2, :cond_355
-
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-eqz v2, :cond_304
-
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    const/16 v3, 0xe10
-
-    if-gt v2, v3, :cond_355
-
-    .line 362
-    :cond_304
-    move-object/from16 v0, p1
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->boss:Z
-
-    if-nez v2, :cond_32c
-
-    .line 363
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
-
-    .line 364
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    const/high16 v4, 0x41100000    # 9.0f
-
-    mul-float/2addr v3, v4
-
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    const/high16 v5, 0x41100000    # 9.0f
-
-    mul-float/2addr v4, v5
-
-    invoke-virtual {v2, v3, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 366
-    :cond_32c
-    move-object/from16 v0, p2
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    if-nez v2, :cond_355
-
-    const v2, 0x4428c000    # 675.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_355
-
-    .line 367
     const/4 v2, 0x1
 
     move-object/from16 v0, p2
 
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 368
-    move-object/from16 v0, p3
-
-    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
-
-    const v3, 0x3dcccccd    # 0.1f
-
-    mul-float/2addr v2, v3
-
-    const/4 v3, 0x0
-
-    move-object/from16 v0, p3
-
-    move-object/from16 v1, p0
-
-    invoke-static {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
-
-    .line 369
-    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
-
-    invoke-virtual {v2}, Lfr/testudo/spacecorsair/engine/SoundManager;->playShockWave()V
-
-    .line 372
-    :cond_355
-    move-object/from16 v0, p2
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enraged:Z
-
-    if-eqz v2, :cond_97
-
-    .line 373
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    .line 374
-    move-object/from16 v0, p2
-
-    iget-wide v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trailAt:J
-
-    sub-long v4, v2, v4
-
-    const-wide/16 v6, 0xdc
-
-    cmp-long v4, v4, v6
-
-    if-lez v4, :cond_3c5
-
-    .line 375
-    move-object/from16 v0, p2
-
-    iput-wide v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trailAt:J
-
-    .line 376
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->spin:F
-
-    const/4 v4, 0x0
-
-    const v5, 0x441d8000    # 630.0f
-
-    sget-object v6, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v2, v3, v4, v5, v6}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 377
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
-
-    new-instance v3, Lfr/testudo/spacecorsair/engine/Vector2;
-
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    invoke-direct {v3, v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;-><init>(FF)V
-
-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 378
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
-
-    move-result v2
-
-    const/16 v3, 0x12
-
-    if-le v2, v3, :cond_3a8
-
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
-
-    .line 379
-    :cond_3a8
-    const-string v2, "fx_fire_sheet"
-
-    const/4 v3, 0x4
-
-    const/16 v4, 0x10
-
-    sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sget-object v6, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    const/high16 v7, 0x43d20000    # 420.0f
-
-    const-wide/16 v8, 0x708
-
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    const v11, 0x3f0ccccd    # 0.55f
-
-    const v12, 0x3e4ccccd    # 0.2f
-
-    const/4 v13, 0x1
-
-    invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
-
-    .line 381
-    :cond_3c5
-    const/4 v2, 0x0
-
-    move v3, v2
-
-    :goto_3c7
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
-
-    move-result v2
-
-    if-ge v3, v2, :cond_97
-
-    .line 382
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->trail:Ljava/util/ArrayList;
-
-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v2, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->distance(Lfr/testudo/spacecorsair/engine/Vector2;)F
-
-    move-result v2
-
-    const/high16 v4, 0x43660000    # 230.0f
-
-    cmpg-float v2, v2, v4
-
-    if-gez v2, :cond_41b
-
-    move-object/from16 v0, p3
-
-    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
-
-    const v3, 0x3ca3d70a    # 0.02f
-
-    mul-float/2addr v2, v3
-
-    move-wide/from16 v0, p4
-
-    long-to-float v3, v0
-
-    mul-float/2addr v2, v3
-
-    const/high16 v3, 0x447a0000    # 1000.0f
-
-    div-float/2addr v2, v3
-
-    const/4 v3, 0x1
-
-    move-object/from16 v0, p3
-
-    move-object/from16 v1, p0
-
-    invoke-static {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
-
-    goto/16 :goto_97
-
-    .line 348
-    :cond_402
-    const/16 v2, 0x2710
-
-    goto/16 :goto_23a
-
-    .line 349
-    :cond_406
-    const/16 v2, 0x7d0
-
-    goto/16 :goto_246
-
-    .line 352
-    :cond_40a
-    const v2, 0x3bc49ba6    # 0.006f
-
-    move-wide/from16 v0, p4
-
-    long-to-float v4, v0
-
-    mul-float/2addr v2, v4
-
-    goto/16 :goto_27a
-
-    .line 354
-    :cond_413
-    const/16 v2, 0x3e80
-
-    goto/16 :goto_29c
-
-    .line 355
-    :cond_417
-    const/16 v2, 0xa28
-
-    goto/16 :goto_2a8
-
-    .line 381
-    :cond_41b
-    add-int/lit8 v2, v3, 0x1
-
-    move v3, v2
-
-    goto :goto_3c7
-
-    .line 385
-    :cond_41f
-    const-string v2, "kretari"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_4fd
-
-    .line 386
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    if-gtz v2, :cond_46f
-
-    const v2, 0x453b8000    # 3000.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_46f
-
-    .line 387
-    const/16 v2, 0x32c8
-
-    move-object/from16 v0, p2
-
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
 
-    .line 388
-    const/16 v2, 0xfa0
-
-    sput v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->radarMs:I
-
-    .line 389
-    const/4 v2, 0x4
-
-    aget-object v4, v13, v2
-
-    const v5, 0x3f4ccccd    # 0.8f
-
-    const v6, 0x3ecccccd    # 0.4f
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 390
-    const-string v2, "fx_spore_sheet"
-
-    const/4 v3, 0x4
-
-    const/16 v4, 0x10
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    move-object/from16 v0, p0
-
-    iget-object v6, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    const/high16 v7, 0x45480000    # 3200.0f
-
-    const-wide/16 v8, 0x384
-
-    const/high16 v10, 0x3f400000    # 0.75f
-
-    const v11, 0x3ecccccd    # 0.4f
-
-    const/high16 v12, 0x3f800000    # 1.0f
-
-    const/4 v13, 0x1
-
-    invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
-
-    .line 392
-    :cond_46f
-    if-eqz v14, :cond_4bf
-
-    .line 393
-    const/16 v2, 0x1f40
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    .line 394
-    const/4 v2, 0x0
-
-    :goto_478
-    const/4 v3, 0x4
-
-    if-ge v2, v3, :cond_4bf
-
-    .line 395
-    move-object/from16 v0, p0
-
-    iget v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->level:I
-
-    invoke-static {v3}, Lfr/testudo/spacecorsair/business/ennemis/EnnemisFactory;->newAlienRat(I)Lfr/testudo/spacecorsair/business/ennemis/AlienRat;
-
-    move-result-object v3
-
-    .line 396
-    int-to-double v4, v2
-
-    const-wide v6, 0x400921fb54442d18L    # Math.PI
-
-    mul-double/2addr v4, v6
-
-    const-wide/high16 v6, 0x4000000000000000L    # 2.0
-
-    div-double/2addr v4, v6
-
-    .line 397
-    iget-object v6, v3, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v7, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v6, v7}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-result-object v6
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
-
-    move-result-wide v8
-
-    double-to-float v7, v8
-
-    const/high16 v8, 0x43d20000    # 420.0f
-
-    mul-float/2addr v7, v8
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
-
-    move-result-wide v4
-
-    double-to-float v4, v4
-
-    const/high16 v5, 0x43d20000    # 420.0f
-
-    mul-float/2addr v4, v5
-
-    invoke-virtual {v6, v7, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 398
-    invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->updateSapCoords()V
-
-    .line 399
-    move-object/from16 v0, p3
-
-    invoke-virtual {v3, v0}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->initAttackTarget(Lfr/testudo/spacecorsair/business/Element;)V
-
-    .line 400
-    invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->addToCurrentLevel()V
-
-    .line 401
-    move-object/from16 v0, p2
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
-
-    invoke-virtual {v4, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    .line 394
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_478
-
-    .line 404
-    :cond_4bf
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    if-lez v2, :cond_4ed
-
-    .line 405
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v3
-
-    :cond_4cd
-    :goto_4cd
-    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_97
-
-    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
-
-    iget-boolean v4, v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->removed:Z
-
-    if-nez v4, :cond_4cd
-
-    iget-object v4, v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v4, v5}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->spin:F
-
-    iput v4, v2, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->spin:F
-
-    goto :goto_4cd
-
-    .line 406
-    :cond_4ed
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModWarpOut;->startAll(Ljava/util/List;)V
-
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->mirror:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->clear()V
-
-    goto/16 :goto_97
-
-    .line 407
-    :cond_4fd
-    const-string v2, "varn"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_5d8
-
-    .line 408
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    if-gtz v2, :cond_549
-
-    const v2, 0x45228000    # 2600.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_549
-
-    .line 409
-    const/16 v2, 0x2328
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    .line 410
-    const/4 v2, 0x0
-
-    :goto_519
-    const/4 v3, 0x3
-
-    if-ge v2, v3, :cond_539
-
-    .line 411
-    move-object/from16 v0, p0
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p0
-
-    iget v4, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->spin:F
-
-    add-int/lit8 v5, v2, -0x1
-
-    mul-int/lit16 v5, v5, 0x12c
-
-    int-to-float v5, v5
-
-    const v6, 0x443b8000    # 750.0f
-
-    sget-object v7, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v3, v4, v5, v6, v7}, Lfr/testudo/spacecorsair/mod/ModFx;->local(Lfr/testudo/spacecorsair/engine/Vector2;FFFLfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 412
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->mine(Lfr/testudo/spacecorsair/engine/Vector2;)V
-
-    .line 410
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_519
-
-    .line 414
-    :cond_539
-    const/4 v2, 0x4
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const/high16 v6, 0x3f400000    # 0.75f
-
-    const v7, 0x3eb33333    # 0.35f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 416
-    :cond_549
+    :cond_1ab
     move-object/from16 v0, p2
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
 
-    if-gtz v2, :cond_572
+    if-gtz v2, :cond_1b6
 
-    const v2, 0x453b8000    # 3000.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_572
-
-    .line 417
-    const/16 v2, 0x3a98
+    const/4 v2, 0x1
 
     move-object/from16 v0, p2
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
 
-    const/16 v2, 0xfa0
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    .line 418
-    const/4 v2, 0x6
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const/high16 v6, 0x3f400000    # 0.75f
-
-    const v7, 0x3eb33333    # 0.35f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 420
-    :cond_572
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    if-lez v2, :cond_5b7
-
-    const v2, 0x3e0f5c29    # 0.14f
-
-    :goto_57b
-    move-object/from16 v0, p0
-
-    iput v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->a:F
-
-    .line 421
-    if-eqz v14, :cond_5c0
-
-    .line 422
-    const/4 v2, 0x0
-
-    :goto_582
-    const/16 v3, 0x8
-
-    if-ge v2, v3, :cond_5ba
-
-    .line 423
-    int-to-double v4, v2
-
-    const-wide v6, 0x400921fb54442d18L    # Math.PI
-
-    mul-double/2addr v4, v6
-
-    const-wide/high16 v6, 0x4010000000000000L    # 4.0
-
-    div-double/2addr v4, v6
-
-    .line 424
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v6, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v3, v6}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-result-object v3
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->cos(D)D
-
-    move-result-wide v6
-
-    double-to-float v6, v6
-
-    const v7, 0x44228000    # 650.0f
-
-    mul-float/2addr v6, v7
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->sin(D)D
-
-    move-result-wide v4
-
-    double-to-float v4, v4
-
-    const v5, 0x44228000    # 650.0f
-
-    mul-float/2addr v4, v5
-
-    invoke-virtual {v3, v6, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->add(FF)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 425
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->w:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->mine(Lfr/testudo/spacecorsair/engine/Vector2;)V
-
-    .line 422
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_582
-
-    .line 420
-    :cond_5b7
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    goto :goto_57b
-
-    .line 427
-    :cond_5ba
-    const/16 v2, 0x1388
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    .line 429
-    :cond_5c0
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    if-lez v2, :cond_5d3
-
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->baseForce:F
-
-    const/high16 v3, 0x40400000    # 3.0f
-
-    mul-float/2addr v2, v3
-
-    :goto_5cd
-    move-object/from16 v0, p0
-
-    iput v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->pouseeForce:F
-
-    goto/16 :goto_97
-
-    :cond_5d3
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->baseForce:F
-
-    goto :goto_5cd
-
-    .line 430
-    :cond_5d8
-    const-string v2, "ironclad"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6a4
-
-    .line 431
-    if-eqz v14, :cond_5ff
-
-    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->full(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)[F
-
-    move-result-object v2
-
-    move-object/from16 v0, p2
-
-    iput-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->plates:[F
-
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLang;->spanish()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6a0
-
-    const-string v2, "BLINDAJE RESTAURADO"
-
-    :goto_5f2
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    const v4, 0x3f4ccccd    # 0.8f
-
-    const v5, 0x3e99999a    # 0.3f
-
-    move-object/from16 v0, p0
-
-    invoke-static {v0, v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->say(Lfr/testudo/spacecorsair/business/Element;Ljava/lang/String;FFF)V
-
-    .line 432
-    :cond_5ff
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    if-gtz v2, :cond_641
-
-    const v2, 0x456d8000    # 3800.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_641
-
-    .line 433
-    const/16 v2, 0x1770
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    const/16 v2, 0x7d0
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    const/4 v2, 0x0
-
-    move-object/from16 v0, p2
-
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 434
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModCcef;->isCcef(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    invoke-static {v2, v3, v4, v5}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->artilleryPoint(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Z)V
-
-    .line 435
-    const/4 v2, 0x6
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const v6, 0x3f4ccccd    # 0.8f
-
-    const v7, 0x3e99999a    # 0.3f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 437
-    :cond_641
-    if-lez v9, :cond_97
-
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    if-gtz v2, :cond_97
-
-    move-object/from16 v0, p2
-
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    if-nez v2, :cond_97
-
-    .line 438
-    const/4 v2, 0x1
-
-    move-object/from16 v0, p2
-
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 439
-    const-string v2, "fx_explosion_big_sheet"
-
-    const/16 v3, 0x8
-
-    const/16 v4, 0x40
-
-    move-object/from16 v0, p2
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    move-object/from16 v0, p2
-
-    iget-object v6, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    const/high16 v7, 0x44610000    # 900.0f
-
-    const-wide/16 v8, 0x384
-
-    const/high16 v10, 0x3f800000    # 1.0f
-
-    const/high16 v11, 0x3f400000    # 0.75f
-
-    const v12, 0x3ecccccd    # 0.4f
-
-    const/4 v13, 0x1
-
-    invoke-static/range {v2 .. v13}, Lfr/testudo/spacecorsair/mod/ModLive;->fx(Ljava/lang/String;IIFFFJFFFZ)V
-
-    .line 440
-    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
-
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
-
-    invoke-virtual {v2}, Lfr/testudo/spacecorsair/engine/SoundManager;->playRandomExplode()V
-
-    .line 441
-    move-object/from16 v0, p3
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p2
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->distance(Lfr/testudo/spacecorsair/engine/Vector2;)F
-
-    move-result v2
-
-    const/high16 v3, 0x43be0000    # 380.0f
-
-    cmpg-float v2, v2, v3
-
-    if-gez v2, :cond_97
-
-    move-object/from16 v0, p3
-
-    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
-
-    const v3, 0x3df5c28f    # 0.12f
-
-    mul-float/2addr v2, v3
-
-    const/4 v3, 0x0
-
-    move-object/from16 v0, p3
-
-    move-object/from16 v1, p0
-
-    invoke-static {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
-
-    goto/16 :goto_97
-
-    .line 431
-    :cond_6a0
-    const-string v2, "ARMOUR RESTORED"
-
-    goto/16 :goto_5f2
-
-    .line 443
-    :cond_6a4
-    const-string v2, "helion"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_834
-
-    .line 444
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    if-gtz v2, :cond_709
-
-    const v2, 0x453b8000    # 3000.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_709
-
-    .line 445
-    const/16 v2, 0x2ee0
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    const/16 v2, 0xbb8
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    .line 446
-    move-object/from16 v0, p3
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v2, v2, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    move-object/from16 v0, p0
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    sub-float/2addr v2, v3
-
-    float-to-double v2, v2
-
-    move-object/from16 v0, p3
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    move-object/from16 v0, p0
-
-    iget-object v5, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sub-float/2addr v4, v5
-
-    float-to-double v4, v4
-
-    invoke-static {v2, v3, v4, v5}, Ljava/lang/Math;->atan2(DD)D
-
-    move-result-wide v2
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->toDegrees(D)D
-
-    move-result-wide v2
-
-    double-to-float v2, v2
-
-    .line 447
-    const/high16 v3, 0x420c0000    # 35.0f
-
-    sub-float v3, v2, v3
-
-    move-object/from16 v0, p2
-
-    iput v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
-
-    const/high16 v3, 0x420c0000    # 35.0f
-
-    add-float/2addr v2, v3
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang1:F
-
-    .line 448
-    const/4 v2, 0x4
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const v6, 0x3f666666    # 0.9f
-
-    const/high16 v7, 0x3f000000    # 0.5f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 450
-    :cond_709
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    if-lez v2, :cond_781
-
-    .line 451
-    const/high16 v2, 0x3f800000    # 1.0f
-
-    move-object/from16 v0, p2
-
-    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    int-to-float v3, v3
-
-    const v4, 0x453b8000    # 3000.0f
-
-    div-float/2addr v3, v4
-
-    sub-float/2addr v2, v3
-
-    .line 452
-    move-object/from16 v0, p2
-
-    iget v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
-
-    move-object/from16 v0, p2
-
-    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang1:F
-
-    move-object/from16 v0, p2
-
-    iget v5, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->ang0:F
-
-    sub-float/2addr v4, v5
-
-    mul-float/2addr v2, v4
-
-    add-float/2addr v2, v3
-
-    .line 453
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    move-object/from16 v0, p0
-
-    iget-object v4, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    sub-float/2addr v3, v4
-
-    float-to-double v4, v3
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    move-object/from16 v0, p0
-
-    iget-object v6, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v6, v6, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    sub-float/2addr v3, v6
-
-    float-to-double v6, v3
-
-    invoke-static {v4, v5, v6, v7}, Ljava/lang/Math;->atan2(DD)D
-
-    move-result-wide v4
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->toDegrees(D)D
-
-    move-result-wide v4
-
-    double-to-float v3, v4
-
-    .line 454
-    sub-float v2, v3, v2
-
-    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLive;->normDelta(F)F
-
-    move-result v2
-
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
-
-    move-result v2
-
-    const/high16 v3, 0x40800000    # 4.0f
-
-    cmpg-float v2, v2, v3
-
-    if-gez v2, :cond_781
-
-    const/high16 v2, 0x45480000    # 3200.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_781
-
-    .line 455
-    const/4 v2, 0x1
-
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
-
-    .line 456
-    :try_start_768
-    move-object/from16 v0, p3
-
-    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
-
-    const/high16 v3, 0x3e800000    # 0.25f
-
-    mul-float/2addr v2, v3
-
-    move-wide/from16 v0, p4
-
-    long-to-float v3, v0
-
-    mul-float/2addr v2, v3
-
-    const/high16 v3, 0x447a0000    # 1000.0f
-
-    div-float/2addr v2, v3
-
-    const/4 v3, 0x1
-
-    move-object/from16 v0, p3
-
-    move-object/from16 v1, p0
-
-    invoke-static {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
-    :try_end_77e
-    .catchall {:try_start_768 .. :try_end_77e} :catchall_82f
-
-    const/4 v2, 0x0
-
-    sput-boolean v2, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
-
-    .line 459
-    :cond_781
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    if-gtz v2, :cond_7aa
-
-    const v2, 0x455ac000    # 3500.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_7aa
-
-    .line 460
-    const/16 v2, 0x1f40
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    const/16 v2, 0x384
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    .line 461
-    const/4 v2, 0x6
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f800000    # 1.0f
-
-    const v6, 0x3f666666    # 0.9f
-
-    const/high16 v7, 0x3f000000    # 0.5f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 463
-    :cond_7aa
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    if-lez v2, :cond_7e3
-
-    .line 464
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->dir(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)V
-
-    .line 465
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->speed:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    sget-object v3, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v3, v3, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    neg-float v3, v3
-
-    const/high16 v4, 0x41300000    # 11.0f
-
-    mul-float/2addr v3, v4
-
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    const/high16 v5, 0x40800000    # 4.0f
-
-    mul-float/2addr v4, v5
-
-    add-float/2addr v3, v4
-
-    sget-object v4, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v4, v4, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
-
-    const/high16 v5, 0x41300000    # 11.0f
-
-    mul-float/2addr v4, v5
-
-    sget-object v5, Lfr/testudo/spacecorsair/mod/ModTitanAI;->v:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/engine/Vector2;->y:F
-
-    const/high16 v6, 0x40800000    # 4.0f
-
-    mul-float/2addr v5, v6
-
-    add-float/2addr v4, v5
-
-    invoke-virtual {v2, v3, v4}, Lfr/testudo/spacecorsair/engine/Vector2;->set(FF)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 467
-    :cond_7e3
-    if-eqz v14, :cond_7f0
-
-    const/16 v2, 0x9c4
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    const/4 v2, 0x0
-
-    move-object/from16 v0, p2
-
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 468
-    :cond_7f0
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    if-lez v2, :cond_97
-
-    .line 469
-    const v2, 0x453b8000    # 3000.0f
-
-    const/high16 v3, 0x3f800000    # 1.0f
-
-    move-object/from16 v0, p2
-
-    iget v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->enrageMs:I
-
-    int-to-float v4, v4
-
-    const v5, 0x451c4000    # 2500.0f
-
-    div-float/2addr v4, v5
-
-    sub-float/2addr v3, v4
-
-    mul-float/2addr v2, v3
-
-    .line 470
-    move-object/from16 v0, p2
-
-    iget-boolean v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    if-nez v3, :cond_97
-
-    sub-float v2, v8, v2
-
-    invoke-static {v2}, Ljava/lang/Math;->abs(F)F
-
-    move-result v2
-
-    const/high16 v3, 0x43340000    # 180.0f
-
-    cmpg-float v2, v2, v3
-
-    if-gez v2, :cond_97
-
-    .line 471
-    const/4 v2, 0x1
-
-    move-object/from16 v0, p2
-
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 472
-    move-object/from16 v0, p3
-
-    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
-
-    const v3, 0x3e3851ec    # 0.18f
-
-    mul-float/2addr v2, v3
-
-    const/4 v3, 0x0
-
-    move-object/from16 v0, p3
-
-    move-object/from16 v1, p0
-
-    invoke-static {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
-
-    goto/16 :goto_97
-
-    .line 456
-    :catchall_82f
-    move-exception v2
-
-    const/4 v3, 0x0
-
-    sput-boolean v3, Lfr/testudo/spacecorsair/mod/ModResolute;->lanceHit:Z
-
-    throw v2
-
-    .line 475
-    :cond_834
-    const-string v2, "warden"
-
-    invoke-virtual {v2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_97
-
-    .line 476
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    if-gtz v2, :cond_865
-
-    const v2, 0x45228000    # 2600.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_865
-
-    .line 477
-    const/16 v2, 0x2710
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
-
-    const/16 v2, 0xbb8
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    .line 478
-    const/4 v2, 0x4
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    const v6, 0x3f333333    # 0.7f
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 480
-    :cond_865
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act:I
-
-    if-lez v2, :cond_87b
-
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    const v3, 0x3ba3d70a    # 0.005f
-
-    move-wide/from16 v0, p4
-
-    long-to-float v4, v0
-
-    mul-float/2addr v3, v4
-
-    move-object/from16 v0, p3
-
-    invoke-static {v0, v2, v3}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->pull(Lfr/testudo/spacecorsair/business/player/PlayerShip;Lfr/testudo/spacecorsair/engine/Vector2;F)V
-
-    .line 481
-    :cond_87b
-    move-object/from16 v0, p2
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    if-gtz v2, :cond_8a5
-
-    const v2, 0x453b8000    # 3000.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_8a5
-
-    .line 482
-    const/16 v2, 0x2ee0
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
-
-    .line 483
-    const/16 v2, 0xfa0
-
-    move-object/from16 v0, p3
-
-    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->lockBoost(Lfr/testudo/spacecorsair/business/player/PlayerShip;I)V
-
-    .line 484
-    const/4 v2, 0x6
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    const v6, 0x3f333333    # 0.7f
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    move-object/from16 v2, p0
-
-    move v3, v10
-
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
-
-    .line 486
-    :cond_8a5
+    :cond_1b6
     move-object/from16 v0, p2
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
 
-    if-gtz v2, :cond_8ea
+    if-gtz v2, :cond_1c1
 
-    const v2, 0x45834000    # 4200.0f
-
-    cmpg-float v2, v8, v2
-
-    if-gez v2, :cond_8ea
-
-    .line 487
-    const/16 v2, 0x2328
+    const/4 v2, 0x1
 
     move-object/from16 v0, p2
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
 
-    const/16 v2, 0x4b0
-
-    move-object/from16 v0, p2
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
-
-    const/4 v2, 0x0
-
-    move-object/from16 v0, p2
-
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
-
-    .line 488
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p0
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 489
-    move-object/from16 v0, p2
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    move-object/from16 v0, p3
-
-    iget-object v3, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
-
-    invoke-virtual {v2, v3}, Lfr/testudo/spacecorsair/engine/Vector2;->setSameAs(Lfr/testudo/spacecorsair/engine/Vector2;)Lfr/testudo/spacecorsair/engine/Vector2;
-
-    .line 490
-    const/16 v2, 0x8
-
-    aget-object v4, v13, v2
-
-    const/high16 v5, 0x3f000000    # 0.5f
-
-    const v6, 0x3f333333    # 0.7f
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
+    :cond_1c1
     move-object/from16 v2, p0
 
-    move v3, v10
+    move-object/from16 v3, p1
 
-    invoke-static/range {v2 .. v7}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->use(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;ILjava/lang/String;FFF)V
+    move-object/from16 v4, p2
 
-    .line 492
-    :cond_8ea
-    if-lez v12, :cond_92a
+    move-object/from16 v5, p3
 
-    move-object/from16 v0, p2
+    move-wide/from16 v6, p4
 
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->act2:I
+    .line 334
+    invoke-static/range {v2 .. v14}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->kit(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;Lfr/testudo/spacecorsair/mod/ModTitanAI$T;Lfr/testudo/spacecorsair/business/player/PlayerShip;JFILjava/lang/String;[Ljava/lang/String;IIZ)V
 
-    if-gtz v2, :cond_92a
+    .line 335
+    if-eqz v15, :cond_1fb
 
-    move-object/from16 v0, p2
+    if-gtz v16, :cond_1d8
 
-    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+    move/from16 v0, v16
 
-    if-nez v2, :cond_92a
+    move-object/from16 v1, p2
 
-    .line 493
-    const/4 v2, 0x1
+    iput v0, v1, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
 
-    move-object/from16 v0, p2
+    :cond_1d8
+    if-gtz v17, :cond_1e0
 
-    iput-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->hitDone:Z
+    move/from16 v0, v17
 
-    .line 494
-    move-object/from16 v0, p3
+    move-object/from16 v1, p2
 
-    iget-object v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->position:Lfr/testudo/spacecorsair/engine/Vector2;
+    iput v0, v1, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
 
-    move-object/from16 v0, p2
+    :cond_1e0
+    if-gtz v18, :cond_97
 
-    iget-object v3, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p1:Lfr/testudo/spacecorsair/engine/Vector2;
+    move/from16 v0, v18
 
-    move-object/from16 v0, p2
+    move-object/from16 v1, p2
 
-    iget-object v4, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->p2:Lfr/testudo/spacecorsair/engine/Vector2;
+    iput v0, v1, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
 
-    invoke-static {v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->segDist(Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;Lfr/testudo/spacecorsair/engine/Vector2;)F
+    goto/16 :goto_97
 
-    move-result v2
+    .line 318
+    :cond_1ea
+    const-string v2, "engaged"
 
-    const/high16 v3, 0x430c0000    # 140.0f
+    invoke-static {v9, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->log(ILjava/lang/String;)V
 
-    cmpg-float v2, v2, v3
+    goto/16 :goto_ea
 
-    if-gez v2, :cond_923
+    .line 325
+    :cond_1f1
+    const/high16 v2, 0x3f800000    # 1.0f
 
-    move-object/from16 v0, p3
+    goto/16 :goto_15e
 
-    iget v2, v0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
-
-    const v3, 0x3e19999a    # 0.15f
-
-    mul-float/2addr v2, v3
-
+    .line 328
+    :cond_1f5
     const/4 v3, 0x0
 
-    move-object/from16 v0, p3
+    move v15, v3
 
-    move-object/from16 v1, p0
+    goto/16 :goto_16c
 
-    invoke-static {v0, v1, v2, v3}, Lfr/testudo/spacecorsair/mod/ModV34;->skillHit(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/Element;FZ)V
+    .line 329
+    :cond_1f9
+    const/4 v14, 0x0
 
-    .line 495
-    :cond_923
-    sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+    goto :goto_17c
 
-    iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->soundManager:Lfr/testudo/spacecorsair/engine/SoundManager;
+    .line 336
+    :cond_1fb
+    move-object/from16 v0, p1
 
-    invoke-virtual {v2}, Lfr/testudo/spacecorsair/engine/SoundManager;->playElectricSpark()V
+    iget-boolean v2, v0, Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;->police:Z
 
-    .line 497
-    :cond_92a
-    if-eqz v14, :cond_97
+    if-eqz v2, :cond_97
 
-    const/16 v2, 0x1770
+    if-nez v14, :cond_21b
 
-    move-object/from16 v0, p3
+    move-object/from16 v0, p2
 
-    invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModTitanAI;->lockBoost(Lfr/testudo/spacecorsair/business/player/PlayerShip;I)V
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->a:I
 
-    sget v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->noMissileMs:I
+    move/from16 v0, v16
 
-    const/16 v3, 0x1770
+    if-gt v2, v0, :cond_21b
 
-    invoke-static {v2, v3}, Ljava/lang/Math;->max(II)I
+    move-object/from16 v0, p2
 
-    move-result v2
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->b:I
 
-    sput v2, Lfr/testudo/spacecorsair/mod/ModTitanAI;->noMissileMs:I
+    move/from16 v0, v17
+
+    if-gt v2, v0, :cond_21b
+
+    move-object/from16 v0, p2
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModTitanAI$T;->c:I
+
+    move/from16 v0, v18
+
+    if-le v2, v0, :cond_97
+
+    :cond_21b
+    invoke-static/range {p0 .. p0}, Lfr/testudo/spacecorsair/mod/ModPoliceTitan;->skillUsed(Lfr/testudo/spacecorsair/business/world/civil/GuardianCivilShip;)V
 
     goto/16 :goto_97
 .end method
@@ -5925,7 +6134,7 @@
     .registers 11
 
     .prologue
-    .line 632
+    .line 653
     iget v0, p2, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
     iget v1, p1, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
@@ -5938,14 +6147,14 @@
 
     sub-float/2addr v1, v2
 
-    .line 633
+    .line 654
     mul-float v2, v0, v0
 
     mul-float v3, v1, v1
 
     add-float/2addr v2, v3
 
-    .line 634
+    .line 655
     const/high16 v3, 0x3f800000    # 1.0f
 
     cmpg-float v3, v2, v3
@@ -5956,11 +6165,11 @@
 
     move-result v0
 
-    .line 638
+    .line 659
     :goto_19
     return v0
 
-    .line 636
+    .line 657
     :cond_1a
     const/4 v3, 0x0
 
@@ -5994,7 +6203,7 @@
 
     move-result v2
 
-    .line 637
+    .line 658
     iget v3, p1, Lfr/testudo/spacecorsair/engine/Vector2;->x:F
 
     mul-float/2addr v0, v2
@@ -6015,7 +6224,7 @@
 
     sub-float/2addr v1, v2
 
-    .line 638
+    .line 659
     mul-float/2addr v0, v0
 
     mul-float/2addr v1, v1
