@@ -16,6 +16,7 @@ The untouched Space Corsair release every mod build was made from, for side-by-s
 <!-- releases:start -->
 | Version | Date | Size | SHA-256 | Notes | Download |
 |---|---|---|---|---|---|
+| v51 | 2026-12-29 | 71.0 MB | `573c7cc1464683375b241732109e4e5082b09cb6961465ad4f6f36b0d7ee0dd7` | v51: story movies, ship views, doomsday and station rules, police titan pacing (build 59) | [space-corsair-mod-signed-v51.apk](https://github.com/JosePriet/docker-android/raw/releases/apk/space-corsair-mod-signed-v51.apk) |
 | v50 | 2026-12-25 | 71.0 MB | `f36d9a05acc18c40e2fc146f46b70dcf88588c978d1bc2a3a8e000b8f7f7fec2` | New launch screens with 3D covers and loading slides, faster early leveling, X-0 form swaps in flight, safer saves during updates | [space-corsair-mod-signed-v50.apk](https://github.com/JosePriet/docker-android/raw/releases/apk/space-corsair-mod-signed-v50.apk) |
 | v49 | 2026-12-16 | 71.0 MB | `c37e34a16ad051fff67ad39eece873c9ba136255001dbdc5eda3c31e4e9cb25d` | X-0 forms I-V, doomsdays destroy uncapped targets, stages-5 pack | [space-corsair-mod-signed-v49.apk](https://github.com/JosePriet/docker-android/raw/releases/apk/space-corsair-mod-signed-v49.apk) |
 | v48 | 2026-12-16 | 71.0 MB | `52d5b64d1d330f2035e1b7a4d97da7bd7fb5f3e2bce91753e2ac206cbd432fa7` | v48: Dec 14 GPT art (Comet s2-s5, wing splits, Foundry Sentinel, Phoenix Lance icon), round 3-6 stage art, Astra audit fixes, Crimson Throne wrecks, update-check fix | [space-corsair-mod-signed-v48.apk](https://github.com/JosePriet/docker-android/raw/releases/apk/space-corsair-mod-signed-v48.apk) |
