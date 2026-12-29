@@ -1,0 +1,8 @@
+apk_sha256=573c7cc1464683375b241732109e4e5082b09cb6961465ad4f6f36b0d7ee0dd7
+source_sha=0c48debcf9351c38f08486cfea2af5b99a99c343
+version=v51
+version_code=1059
+emulator=PASS REL11 run https://github.com/JosePriet/docker-android/actions/runs/52439263134 (active packs and credits verified)
+cross_review=PASS audits/v51-release-two-agent-check.md (two Claude agents; Astra not reachable)
+directive_audit=PASS audits/v51-release-directive-audit.md
+owner=PASS owner tapped "Publish v51 after the checks" 2026-12-29 02:39 UTC and "Fix first, then publish" 02:52 UTC in the project thread
