@@ -1,0 +1,30 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 493906 Realtime: 493906
+
+** MEMINFO in pid 5313 [fr.testudo.spacecorsair] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    32846    32772        0        0    35264    40416    34683     2731
+  Dalvik Heap    18899    18772        0        0    22792    19781     9891     9890
+ Dalvik Other     1352     1104        0        0     2348                           
+        Stack      628      628        0        0      640                           
+       Ashmem    11058    10748        0        0    11504                           
+    Other dev       92        0       92        0      300                           
+     .so mmap     4426      256      400        0    44448                           
+    .jar mmap     1451        0       64        0    22044                           
+    .apk mmap     1095        0       64        0    24812                           
+    .ttf mmap       33        0        0        0      236                           
+    .dex mmap     3150       12     3124        0     3276                           
+    .oat mmap      994        0        4        0    15844                           
+    .art mmap     1668     1028        4        0    19964                           
+   Other mmap      445       36      144        0     2796                           
+      Unknown      415      396        0        0      844                           
+        TOTAL    78552    65752     3896        0    78552    60197    44574    12621
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    19804                          42756
+         Native Heap:    32772                          35264
+                Code:     3924                         111188

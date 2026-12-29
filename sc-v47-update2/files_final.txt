@@ -1,0 +1,20 @@
+/data/data/fr.testudo.spacecorsair/app_content:
+drwxrwx--x 4 u0_a130 u0_a130 4096 2026-12-29 03:48 .
+drwx------ 8 u0_a130 u0_a130 4096 2026-12-29 03:41 ..
+-rw------- 1 u0_a130 u0_a130  441 2026-12-29 03:47 active.txt
+drwx------ 2 u0_a130 u0_a130 4096 2026-12-29 03:46 apk
+-rw------- 1 u0_a130 u0_a130  162 2026-12-29 03:48 boot.txt
+drwx------ 2 u0_a130 u0_a130 4096 2026-12-29 03:47 packs
+-rw------- 1 u0_a130 u0_a130    0 2026-12-29 03:47 previous.txt
+/data/data/fr.testudo.spacecorsair/app_content/apk:
+drwx------ 2 u0_a130 u0_a130 4096 2026-12-29 03:46 .
+drwxrwx--x 4 u0_a130 u0_a130 4096 2026-12-29 03:48 ..
+/data/data/fr.testudo.spacecorsair/app_content/packs:
+drwx------ 2 u0_a130 u0_a130     4096 2026-12-29 03:47 .
+drwxrwx--x 4 u0_a130 u0_a130     4096 2026-12-29 03:48 ..
+-rw------- 1 u0_a130 u0_a130 70482213 2026-12-29 03:43 art-1.zip
+-rw------- 1 u0_a130 u0_a130 13833905 2026-12-29 03:46 art-2.zip
+-rw------- 1 u0_a130 u0_a130 51219152 2026-12-29 03:46 stages-2.zip
+-rw------- 1 u0_a130 u0_a130 53345172 2026-12-29 03:47 stages-3.zip
+-rw------- 1 u0_a130 u0_a130 19949230 2026-12-29 03:46 wrecks-2.zip
+-rw------- 1 u0_a130 u0_a130  3721602 2026-12-29 03:46 wrecks-54-1.zip
