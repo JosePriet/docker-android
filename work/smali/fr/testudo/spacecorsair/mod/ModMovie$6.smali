@@ -3,7 +3,7 @@
 .source "ModMovie.java"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnCompletionListener;
+.implements Landroid/media/MediaPlayer$OnPreparedListener;
 
 
 # annotations
@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 88
+    .line 107
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$6;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$6;->val$p:Landroid/media/MediaPlayer;
@@ -45,32 +45,29 @@
 
 
 # virtual methods
-.method public onCompletion(Landroid/media/MediaPlayer;)V
+.method public onPrepared(Landroid/media/MediaPlayer;)V
     .registers 4
 
     .prologue
-    .line 90
+    .line 108
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$6;->val$p:Landroid/media/MediaPlayer;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$6;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
-    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$100(Lfr/testudo/spacecorsair/mod/ModMovie;)Landroid/media/MediaPlayer;
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$200(Lfr/testudo/spacecorsair/mod/ModMovie;)Landroid/media/MediaPlayer;
 
     move-result-object v1
 
-    if-ne v0, v1, :cond_14
+    if-ne v0, v1, :cond_11
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$6;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$6$1;
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$6;->val$p:Landroid/media/MediaPlayer;
 
-    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModMovie$6$1;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie$6;)V
+    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->prepared(Landroid/media/MediaPlayer;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$700(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
 
-    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->tell(Ljava/lang/Runnable;)V
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$800(Lfr/testudo/spacecorsair/mod/ModMovie;Ljava/lang/Runnable;)V
-
-    .line 91
-    :cond_14
+    :cond_11
     return-void
 .end method

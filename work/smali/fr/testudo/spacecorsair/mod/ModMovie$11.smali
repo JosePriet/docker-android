@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModMovie;->tell(Ljava/lang/Runnable;)V
+    value = Lfr/testudo/spacecorsair/mod/ModMovie;->fail(Landroid/media/MediaPlayer;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,23 +20,14 @@
 # instance fields
 .field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-.field final synthetic val$event:Ljava/lang/Runnable;
-
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;Ljava/lang/Runnable;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;)V
+    .registers 2
 
     .prologue
-    .line 144
+    .line 154
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$11;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
-
-    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$11;->val$event:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,20 +40,15 @@
     .registers 2
 
     .prologue
-    .line 144
+    .line 154
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$11;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->closed:Z
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$1300(Lfr/testudo/spacecorsair/mod/ModMovie;)Z
+    # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->events:Lfr/testudo/spacecorsair/mod/ModMovie$Events;
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$800(Lfr/testudo/spacecorsair/mod/ModMovie;)Lfr/testudo/spacecorsair/mod/ModMovie$Events;
 
-    move-result v0
+    move-result-object v0
 
-    if-nez v0, :cond_d
+    invoke-interface {v0}, Lfr/testudo/spacecorsair/mod/ModMovie$Events;->failed()V
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$11;->val$event:Ljava/lang/Runnable;
-
-    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
-
-    :cond_d
     return-void
 .end method

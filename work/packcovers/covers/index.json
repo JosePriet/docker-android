@@ -240,8 +240,7 @@
       "unlock": "owned",
       "angles": [
         "covers/secret_reaver_angle1.webp",
-        "covers/secret_reaver_angle2.webp",
-        "covers/secret_reaver_angle3.webp"
+        "covers/secret_reaver_angle2.webp"
       ]
     },
     {
@@ -286,8 +285,7 @@
       "unlock": "owned",
       "angles": [
         "covers/mantis_angle1.webp",
-        "covers/mantis_angle2.webp",
-        "covers/mantis_angle3.webp"
+        "covers/mantis_angle2.webp"
       ]
     },
     {

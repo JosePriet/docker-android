@@ -3,7 +3,7 @@
 .source "ModMovie.java"
 
 # interfaces
-.implements Landroid/media/MediaPlayer$OnErrorListener;
+.implements Landroid/media/MediaPlayer$OnCompletionListener;
 
 
 # annotations
@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 93
+    .line 110
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$7;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$7;->val$p:Landroid/media/MediaPlayer;
@@ -45,19 +45,32 @@
 
 
 # virtual methods
-.method public onError(Landroid/media/MediaPlayer;II)Z
-    .registers 6
+.method public onCompletion(Landroid/media/MediaPlayer;)V
+    .registers 4
 
     .prologue
-    .line 94
+    .line 112
+    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$7;->val$p:Landroid/media/MediaPlayer;
+
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$7;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
+
+    # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->player:Landroid/media/MediaPlayer;
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$200(Lfr/testudo/spacecorsair/mod/ModMovie;)Landroid/media/MediaPlayer;
+
+    move-result-object v1
+
+    if-ne v0, v1, :cond_14
+
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$7;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$7;->val$p:Landroid/media/MediaPlayer;
+    new-instance v1, Lfr/testudo/spacecorsair/mod/ModMovie$7$1;
 
-    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->fail(Landroid/media/MediaPlayer;)V
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$200(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
+    invoke-direct {v1, p0}, Lfr/testudo/spacecorsair/mod/ModMovie$7$1;-><init>(Lfr/testudo/spacecorsair/mod/ModMovie$7;)V
 
-    const/4 v0, 0x1
+    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->tell(Ljava/lang/Runnable;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$900(Lfr/testudo/spacecorsair/mod/ModMovie;Ljava/lang/Runnable;)V
 
-    return v0
+    .line 113
+    :cond_14
+    return-void
 .end method

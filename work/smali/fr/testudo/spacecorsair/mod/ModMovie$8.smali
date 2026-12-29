@@ -3,12 +3,12 @@
 .source "ModMovie.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/media/MediaPlayer$OnErrorListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModMovie;->prepared(Landroid/media/MediaPlayer;)V
+    value = Lfr/testudo/spacecorsair/mod/ModMovie;->open(Landroid/view/SurfaceHolder;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,14 +20,12 @@
 # instance fields
 .field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-.field final synthetic val$h:I
-
-.field final synthetic val$w:I
+.field final synthetic val$p:Landroid/media/MediaPlayer;
 
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;II)V
-    .registers 4
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -35,12 +33,10 @@
     .end annotation
 
     .prologue
-    .line 109
+    .line 115
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    iput p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->val$w:I
-
-    iput p3, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->val$h:I
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->val$p:Landroid/media/MediaPlayer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,40 +45,19 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 3
+.method public onError(Landroid/media/MediaPlayer;II)Z
+    .registers 6
 
     .prologue
-    .line 111
+    .line 116
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->val$w:I
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->val$p:Landroid/media/MediaPlayer;
 
-    # setter for: Lfr/testudo/spacecorsair/mod/ModMovie;->videoWidth:I
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$902(Lfr/testudo/spacecorsair/mod/ModMovie;I)I
+    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->fail(Landroid/media/MediaPlayer;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$300(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/media/MediaPlayer;)V
 
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
+    const/4 v0, 0x1
 
-    iget v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->val$h:I
-
-    # setter for: Lfr/testudo/spacecorsair/mod/ModMovie;->videoHeight:I
-    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$1002(Lfr/testudo/spacecorsair/mod/ModMovie;I)I
-
-    .line 112
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
-
-    invoke-virtual {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->requestLayout()V
-
-    .line 113
-    iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$8;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
-
-    # getter for: Lfr/testudo/spacecorsair/mod/ModMovie;->events:Lfr/testudo/spacecorsair/mod/ModMovie$Events;
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$700(Lfr/testudo/spacecorsair/mod/ModMovie;)Lfr/testudo/spacecorsair/mod/ModMovie$Events;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Lfr/testudo/spacecorsair/mod/ModMovie$Events;->ready()V
-
-    .line 114
-    return-void
+    return v0
 .end method

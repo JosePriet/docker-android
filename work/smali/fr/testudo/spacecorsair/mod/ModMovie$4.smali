@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lfr/testudo/spacecorsair/mod/ModMovie;->surfaceDestroyed(Landroid/view/SurfaceHolder;)V
+    value = Lfr/testudo/spacecorsair/mod/ModMovie;->surfaceCreated(Landroid/view/SurfaceHolder;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,14 +20,23 @@
 # instance fields
 .field final synthetic this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
+.field final synthetic val$holder:Landroid/view/SurfaceHolder;
+
 
 # direct methods
-.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;)V
-    .registers 2
+.method constructor <init>(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/view/SurfaceHolder;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .prologue
-    .line 76
+    .line 92
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
+
+    iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->val$holder:Landroid/view/SurfaceHolder;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -37,14 +46,16 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
     .prologue
-    .line 76
+    .line 92
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->this$0:Lfr/testudo/spacecorsair/mod/ModMovie;
 
-    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->release()V
-    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$300(Lfr/testudo/spacecorsair/mod/ModMovie;)V
+    iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModMovie$4;->val$holder:Landroid/view/SurfaceHolder;
+
+    # invokes: Lfr/testudo/spacecorsair/mod/ModMovie;->open(Landroid/view/SurfaceHolder;)V
+    invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModMovie;->access$600(Lfr/testudo/spacecorsair/mod/ModMovie;Landroid/view/SurfaceHolder;)V
 
     return-void
 .end method
