@@ -162,8 +162,8 @@ public class ModLoot {
     private static final float[] CLASS_Q = {0, 3, 7, 12};
     private static final float[] CLASS_CHANCE = {0.04f, 0.08f, 0.22f, 0.6f};
 
-    /** Rarity roll: size class and level drive it; elites never roll below Rare; the sector scales Rare+ odds. */
-    static LootRarety roll(int level, int cls, boolean elite, int bonus) {
+    /** The rarity odds {rare, exceptional, legendary} of one roll (the sector already applied). */
+    static float[] odds(int level, int cls, boolean elite, int bonus) {
         cls = Math.max(0, Math.min(3, cls));
         float q = level + CLASS_Q[cls] + bonus * 4;
         float pR = clamp(0.02f + q * 0.012f, 0, 0.45f);
@@ -172,12 +172,102 @@ public class ModLoot {
         if (cls == 0 && !elite) { pR *= 0.35f; pE *= 0.15f; pL = 0; }
         if (elite) { pR = Math.max(pR, 0.55f); pE = Math.max(pE, 0.3f); pL = Math.max(pL, 0.06f); }
         float m = sectorMod();
-        pR *= m; pE *= m; pL *= m;
+        return new float[] {pR * m, pE * m, pL * m};
+    }
+
+    /** Rarity roll: size class and level drive it; elites never roll below Rare; the sector scales Rare+ odds. */
+    static LootRarety roll(int level, int cls, boolean elite, int bonus) {
+        float[] o = odds(level, cls, elite, bonus);
+        float pR = o[0], pE = o[1], pL = o[2];
         double r = Math.random();
         if (r < pL) return LootRarety.LEGENDARY;
         if (r < pL + pE) return LootRarety.EXCEPTIONAL;
         if (r < pL + pE + pR || elite) return LootRarety.RARE;
         return Math.random() < 0.5 ? LootRarety.FINE : LootRarety.BASIC;
+    }
+
+    // ------------------------------------------------------------------ pity meters
+    /*
+     * Owner 2026-12-30 (pick A): a hidden meter per rarity (legendary, exceptional) works like drawing from a bag without
+     * putting back. Every enemy kill adds its chance of that rarity (drop chance x rarity odds); one payout hides at a
+     * random spot on the meter, and the kill that passes it drops an item of that rarity. When the meter is full a new
+     * bag starts with a new spot. The normal lucky rolls stay and leave the meter alone, so payouts come on top. Only
+     * kills fill it (no wrecks). New and existing saves start half full with the spot in the empty half. Each phone keeps
+     * its own (the co-op guest rolls drops() for itself). Nothing is kept during the prologue, which never saves.
+     */
+    static final int M_LEG = 0, M_EXC = 1;
+    static final float[] meterFill = new float[2], meterSpot = new float[2];
+    static boolean metersLoaded;
+    private static final String[] FILL_KEY = {"pity_leg_fill", "pity_exc_fill"};
+    private static final String[] SPOT_KEY = {"pity_leg_spot", "pity_exc_spot"};
+
+    private static void loadMeters() {
+        if (metersLoaded) return;
+        metersLoaded = true;
+        android.content.SharedPreferences p = ModQol.prefs();
+        for (int m = 0; m < 2; m++) {
+            float f = p == null ? -1f : ModQol.saved(p, FILL_KEY[m], -1f);
+            float s = p == null ? -1f : ModQol.saved(p, SPOT_KEY[m], -1f);
+            if (f < 0f || f >= 1f || s <= 0f || s > 1f) {          // no meter yet (new or older save): half full
+                f = 0.5f;
+                s = 0.5f + 0.5f * (float) Math.random();
+                if (s <= f) s = 1f;
+            }
+            meterFill[m] = f;
+            meterSpot[m] = s;
+        }
+        saveMeters();
+    }
+
+    private static void saveMeters() {
+        try {
+            android.content.SharedPreferences p = ModQol.prefs();
+            if (p == null) return;
+            p.edit().putFloat(FILL_KEY[0], meterFill[0]).putFloat(SPOT_KEY[0], meterSpot[0])
+                    .putFloat(FILL_KEY[1], meterFill[1]).putFloat(SPOT_KEY[1], meterSpot[1]).apply();
+        } catch (Throwable t) {
+            ModFault.log("ModLoot.saveMeters", t);
+        }
+    }
+
+    /** Pure meter step: adds chance c to meter m; true when this kill passes the hidden spot. */
+    static boolean meterStep(int m, double c) {
+        if (!(c > 0)) return false;
+        float before = meterFill[m];
+        float after = before + (float) Math.min(c, 1.0);
+        boolean hit = before < meterSpot[m] && after >= meterSpot[m];
+        if (after >= 1f) {                                         // bag used up: a new one with a new spot
+            after -= 1f;
+            float s = (float) Math.random();
+            if (s <= 0f) s = Float.MIN_VALUE;
+            if (s <= after) {
+                if (hit) s = after + (1f - after) * (float) Math.random();   // one payout per kill: keep it ahead
+                else hit = true;
+            }
+            meterSpot[m] = Math.max(s, Float.MIN_VALUE);
+        }
+        meterFill[m] = after;
+        return hit;
+    }
+
+    /** Fills both meters for one kill; returns {legendary payout, exceptional payout}. */
+    static boolean[] meters(float dropChance, float[] o) {
+        boolean[] out = new boolean[2];
+        if (ModPrologue.active) return out;
+        loadMeters();
+        out[M_LEG] = meterStep(M_LEG, dropChance * o[2]);
+        out[M_EXC] = meterStep(M_EXC, dropChance * o[1]);
+        if (dropChance * (o[1] + o[2]) > 0) saveMeters();
+        return out;
+    }
+
+    /** One item of a meter's rarity (legendary: never the faction swap; exceptional: today's 3 in 10 swap). */
+    private static void payout(Ennemis e, LootRarety r) {
+        SpaceObjectType t = null;
+        if (r == LootRarety.EXCEPTIONAL && Math.random() < 0.3) t = factionItem();
+        if (t == null) t = pick(r, Math.max(e.level, 1));
+        if (t == null) t = pick(r, 999);
+        drop(e, t);
     }
 
     private static float clamp(float v, float lo, float hi) {
@@ -213,6 +303,9 @@ public class ModLoot {
             // v30 table
             int cls = ModWreck.sizeClass(e);
             float p = e.elite ? 1.0f : Math.min(0.9f, (CLASS_CHANCE[cls] + e.level * 0.002f * (cls + 1)) * ModV35.lootMult());   // v35: Varn refit trait
+            boolean[] pity = meters(p, odds(e.level, cls, e.elite, 0));   // owner 2026-12-30: pity meters, on top of the rolls
+            if (pity[M_LEG]) payout(e, LootRarety.LEGENDARY);
+            if (pity[M_EXC]) payout(e, LootRarety.EXCEPTIONAL);
             if (Math.random() < p) {
                 LootRarety r = roll(e.level, cls, e.elite, 0);
                 SpaceObjectType t = null;
