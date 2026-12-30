@@ -206,9 +206,13 @@ public class ModLoot {
         metersLoaded = true;
         android.content.SharedPreferences p = ModQol.prefs();
         for (int m = 0; m < 2; m++) {
-            float f = p == null ? -1f : ModQol.saved(p, FILL_KEY[m], -1f);
-            float s = p == null ? -1f : ModQol.saved(p, SPOT_KEY[m], -1f);
-            if (f < 0f || f >= 1f || s <= 0f || s > 1f) {          // no meter yet (new or older save): half full
+            float f = -1f, s = -1f;
+            try {
+                if (p != null) { f = p.getFloat(FILL_KEY[m], -1f); s = p.getFloat(SPOT_KEY[m], -1f); }
+            } catch (Throwable t) {
+                ModFault.log("ModLoot.loadMeters", t);              // odd saved value: start fresh
+            }
+            if (!(f >= 0f && f < 1f && s > 0f && s <= 1f)) {        // no meter yet (new or older save, or bad value): half full
                 f = 0.5f;
                 s = 0.5f + 0.5f * (float) Math.random();
                 if (s <= f) s = 1f;
