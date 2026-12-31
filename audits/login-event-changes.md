@@ -14,7 +14,9 @@ Base: sc-mod-workspace b9a17bad. Not released. No emulator run.
 3. Test `VLogin` (day counting, clock rules, year change, end after day 7, reward pools at every level 0-40 never empty and only equippable-now items); added to `build.sh` and its marker `VLOGIN VALUES-OK` to `scripts/check.sh`.
 
 ## Not asked
-1. Co-op: the popup waits until the player flies solo, so a co-op session is never paused by it. Rewards are still per phone and per save.
+1. Co-op: the popup waits until the player has flown solo for 45 s (longer than the 30 s reconnect window), so a co-op session is never paused by it. Rewards are still per phone and per save.
+5. Day 4 and day 7 prefer gear that fits the current hull's weapon slot; if none fits, any item from the pool is given.
+6. If the game resumes behind a still-open popup (back from another app), it is paused again; a second popup is never stacked.
 2. The popup is not shown during the prologue or the launch hold.
 3. The game checks about once a minute in flight, so a game left open past midnight still offers the next day; a popup lost when Android rebuilds the screen is offered again (found by the verifier).
 4. The stock legendary gear (Bad Ass Laser, Diamond Shield, Fermium Laser, Agressor mod, Spartan Blocker Plus, extra booster and hyperdrive) is on the game's old in-app list. Normal loot skips that list, so the day 7 pool does not, or it would be empty.
@@ -25,5 +27,5 @@ Base: sc-mod-workspace b9a17bad. Not released. No emulator run.
 
 ## Checks
 - `MODVER_NAME=v52-test bash scripts/check.sh 60`: PASS, VLogin 21 ok, all other markers present.
-- One Sonnet verifier read the code: one finding (popup not re-offered in a long-lived process), fixed and re-checked. Astra was not used.
+- Two-agent check (Sonnet): verifier found the popup was not re-offered in a long-lived process; cross-check found stacking popups after returning from another app, gear not fitting the hull's slot, and the popup during a co-op reconnect. All four fixed and re-checked. Astra was not used.
 - Not proven by the build: how the popup looks, Spanish text fit, real-device clock behaviour.

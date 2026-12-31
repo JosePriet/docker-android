@@ -19,7 +19,7 @@ import static fr.testudo.spacecorsair.mod.ModLaunchPanel.tr;
  * Beginner login event (owner 2026-12-31): 7 rewards, one per calendar day the game is opened, for new and existing saves.
  * A missed day loses nothing. A claim needs a new phone date and 12 hours since the last claim; a clock set back blocks
  * claims until it passes the last claim again. Kept per save in "modqol" (the test profile has its own). In co-op the
- * popup waits for the next solo flight, so the session is never paused.
+ * popup waits until 45 s of solo flight (past the reconnect window), so a shared session is never paused.
  */
 final class ModLogin {
     private ModLogin() {}
@@ -31,7 +31,9 @@ final class ModLogin {
     static final String K_N = "login_n", K_DAY = "login_day", K_MS = "login_ms";
 
     private static volatile boolean open, claimNow;
-    private static long flightMs, openMs;
+    private static volatile AlertDialog dlg;
+    private static long flightMs, openMs, coopSeenMs;
+    static final long COOP_QUIET_MS = 45000;   // longer than the 30 s co-op reconnect window
 
     // ------------------------------------------------------------------ rules (pure, JVM-tested by VLogin)
 
@@ -99,14 +101,20 @@ final class ModLogin {
         try {
             if (claimNow) { claimNow = false; open = false; claim(); return; }
             if (open) {
-                // The popup pauses the game, so frames running for 3 s without a Claim mean it was lost
-                // (activity rebuilt): offer it again later.
+                // The popup pauses the game. Frames running means the game resumed behind it (returning from another
+                // app resumes the game) or the popup was lost with a rebuilt screen.
                 openMs += j;
-                if (openMs > 3000) { open = false; flightMs = 0; }
+                if (openMs > 1000) {
+                    final AlertDialog d = dlg;
+                    if (d != null && d.isShowing()) { openMs = 0; repause(); }   // still up: pause again, never stack a second one
+                    else if (openMs > 3000) { open = false; dlg = null; flightMs = 0; }   // lost: offer it again later
+                }
                 return;
             }
+            long now = System.currentTimeMillis();
+            if (ModLan.connected || ModLan.role != ModLan.NONE) coopSeenMs = now;
             if (ps == null || ps.removed || ObjectRegistry.INSTANCE.game.mapMode) return;
-            if (ModIntro.isActive() || ModPrologue.ownsScreen() || ModLan.connected) { flightMs = 0; return; }
+            if (ModIntro.isActive() || ModPrologue.ownsScreen() || now - coopSeenMs < COOP_QUIET_MS) { flightMs = 0; return; }
             flightMs += j;
             if (flightMs < 4000) return;   // let the sector settle first
             flightMs = -56000;             // then check about once a minute of flight (the game can stay open past midnight)
@@ -175,8 +183,11 @@ final class ModLogin {
         return s.toString();
     }
 
+    /** From the pool, keeping only gear that fits the current hull's weapon slot when any does. */
     static SpaceObjectType pick(LootRarety r, int level) {
-        ArrayList<SpaceObjectType> l = pool(r, level);
+        ArrayList<SpaceObjectType> l = pool(r, level), fit = new ArrayList<SpaceObjectType>();
+        for (SpaceObjectType t : l) if (ModV34.fits(t)) fit.add(t);
+        if (!fit.isEmpty()) l = fit;
         return l.isEmpty() ? null : l.get((int) (Math.random() * l.size()));
     }
 
@@ -205,6 +216,18 @@ final class ModLogin {
             b.toString(), tr("Claim", "Reclamar"));
     }
 
+    private static void repause() {
+        try {
+            ObjectRegistry.INSTANCE.mainActivity.runOnUiThread(new Runnable() {
+                public void run() {
+                    try { if (dlg != null && dlg.isShowing()) ObjectRegistry.INSTANCE.game.pause(); } catch (Throwable t) { /* ignore */ }
+                }
+            });
+        } catch (Throwable t) {
+            ModFault.log("ModLogin.repause", t);
+        }
+    }
+
     /** claim != null: the button sets claimNow (paid on the game thread after resume). */
     private static void dialog(final String title, final String text, final String claim) {
         try {
@@ -213,13 +236,14 @@ final class ModLogin {
                 public void run() {
                     try {
                         ObjectRegistry.INSTANCE.game.pause();
-                        new AlertDialog.Builder(a).setTitle(title).setMessage(text).setCancelable(false)
+                        AlertDialog shown = new AlertDialog.Builder(a).setTitle(title).setMessage(text).setCancelable(false)
                             .setPositiveButton(claim != null ? claim : ModLang.tr("OK"), new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface d, int w) {
-                                    if (claim != null) claimNow = true;
+                                    if (claim != null) { dlg = null; claimNow = true; }
                                     ObjectRegistry.resume();
                                 }
                             }).show();
+                        if (claim != null) dlg = shown;
                     } catch (Throwable t) {
                         try { ObjectRegistry.resume(); } catch (Throwable t2) { /* ignore */ }
                     }
