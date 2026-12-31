@@ -192,6 +192,7 @@ public final class ModCaps {
         ModRep.tick(ps, j);
         ModAlerts.tick(ps, j);
         ModShield.tick(ps, j);
+        ModGear.tick(j);   // Afterglow's free boost time
         ModCapitals.checkDestroyed();
         ModTitanAI.tick(ps, j);
         if (lvl != level) {

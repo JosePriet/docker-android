@@ -337,7 +337,8 @@ public final class ModFitting {
         }
         if (g instanceof ShieldSpec) {
             ShieldSpec s = (ShieldSpec) g;
-            return lv + " · " + s.capacity + " " + ModLang.tr("HP") + " · +" + s.reloadBySec + ModLang.tr("/s · delay ") + f1(s.deadTime / 1000f) + " s";
+            return lv + " · " + s.capacity + " " + ModLang.tr("HP") + " · +" + s.reloadBySec + ModLang.tr("/s · delay ") + f1(s.deadTime / 1000f) + " s"
+                + (ModGear.cut(s) > 0 ? ModLang.tr(" · damage taken ") + "-" + Math.round(ModGear.cut(s) * 100) + "%" : "");
         }
         if (g instanceof BoosterSpec) {
             BoosterSpec b = (BoosterSpec) g;
@@ -360,7 +361,7 @@ public final class ModFitting {
     static float headline(SpaceObjectType t) {
         GearSpec g = t == null ? null : t.getGearSpec();
         if (g instanceof LaserSpec) return fitDps((LaserSpec) g);
-        if (g instanceof ShieldSpec) return ((ShieldSpec) g).capacity;
+        if (g instanceof ShieldSpec) return Math.round(((ShieldSpec) g).capacity / (1f - ModGear.cut((ShieldSpec) g)));   // damage it can absorb
         if (g instanceof MissileSpec) return empty(t) ? 0 : ((MissileSpec) g).damage + ((MissileSpec) g).radiusDamage;
         if (g instanceof BoosterSpec) return empty(t) ? 0 : ((BoosterSpec) g).boostPower;
         return Float.NaN;
@@ -860,6 +861,8 @@ public final class ModFitting {
                     row(ModLang.tr("Shield HP"), (int) ps.shield.currentValue + " / " + (int) ps.shield.capacity);
                     row(ModLang.tr("Shield regen"), "+" + f1(ps.shield.reloadUnitBySec) + " /s");
                     row(ModLang.tr("Regen delay"), f1(ps.shield.reloadTime / 1000f) + " s");
+                    float cut = ModGear.cut(ps.shield.spec);
+                    if (cut > 0) row(ModLang.tr("Shield damage cut"), Math.round(cut * 100) + "%");
                 }
             }
             if (spec != null) row(ModLang.tr("Armour rating"), spec.armorInformational + " / 100");
@@ -885,7 +888,8 @@ public final class ModFitting {
             }
             SpaceObjectType mt = pi.playerGear.missile;
             if (!empty(mt) && ps != null && ps.missileSpec != null) {
-                row(ModLang.tr("Missile damage"), (int) ps.missileSpec.damage + " + " + (int) ps.missileSpec.radiusDamage);
+                float mk = ModTitan.missileMult(ps);   // the hull class bonus is in the number shown
+                row(ModLang.tr("Missile damage"), Math.round(ps.missileSpec.damage * mk) + " + " + Math.round(ps.missileSpec.radiusDamage * mk) + (mk > 1.0f ? "  (x" + mk + ")" : ""));
                 row(ModLang.tr("Missile reload"), f1(ps.milleSecBetweenMissileShots / 1000f) + " s");
                 if (spec != null) row(ModLang.tr("Launchers"), String.valueOf(spec.missileCount));
                 row(ModLang.tr("Missiles"), inv.getMissileCount() + " / " + ps.missileSpec.maxCountInventory);

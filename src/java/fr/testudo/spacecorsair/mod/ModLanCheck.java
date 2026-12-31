@@ -250,8 +250,11 @@ final class ModLanCheck {
         // second check S5: what an honest build can really do. A refit pick and the faction trait can both land on damage
         // and on reload (upper bound), the hull reload speeds the guns, and the disintegrator ramps to x2 on one target.
         float rf = ModV35.pickMult(refit) * ModV35.traitMult(refit), rp = ramp ? 2f : 1f;
-        m.expShot = hullDmg * rf * Math.max(1f, Math.max(shot * rp, mShot));
-        m.expDps = hullDmg * rf * Math.max(1f, dps * rp * rf * hullRate + mDps * misRate);   // hull missile reload too (reviewer)
+        GearSpec hull = d == null ? null : spec(d.ship);
+        int hc = hull instanceof PlayerShipSpec ? ModShips.classOf((PlayerShipSpec) hull) : ModShips.TITAN;
+        float mk = hc < 0 || hc >= ModGear.CLASS_MISSILE.length ? 1f : ModGear.CLASS_MISSILE[hc];   // missiles scale with the hull class (unknown hull: the most)
+        m.expShot = hullDmg * rf * Math.max(1f, Math.max(shot * rp, mShot * mk));
+        m.expDps = hullDmg * rf * Math.max(1f, dps * rp * rf * hullRate + mDps * mk * misRate);   // hull missile reload too (reviewer)
         m.doom = doomsday;
         if (doomsday) { m.shot = Math.max(m.shot, DOOMSDAY_DPS); m.dps += DOOMSDAY_DPS; m.expShot = Math.max(m.expShot, DOOMSDAY_DPS); m.expDps += DOOMSDAY_DPS; }
         m.hull = Math.max(1f, XpBuilder.PLAYER_SHIP_LIFE[L] * Math.max(0.1f, booster) * HULL_SLACK);

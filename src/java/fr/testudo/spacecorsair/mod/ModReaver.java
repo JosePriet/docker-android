@@ -231,9 +231,8 @@ public final class ModReaver {
             Element s = p.sender;
             boolean sr = isReaver(s);
             if (sr && s != target) {
-                float shield = 0;
-                if (target instanceof PlayerShip && ((PlayerShip) target).shield != null) shield = Math.max(0, ((PlayerShip) target).shield.currentValue);
-                float dealt = Math.max(0, pre - out) + Math.min(out, Math.max(0, target.life) + shield);
+                fr.testudo.spacecorsair.business.player.Shield sh = target instanceof PlayerShip ? ((PlayerShip) target).shield : null;
+                float dealt = Math.max(0, pre - out) + ModGear.shieldLoss(sh, out) + Math.min(Math.max(0, target.life), ModGear.hullLoss(sh, out));   // late shields cut damage: only what was really lost
                 dealt(s, target, dealt, p.position);
                 stripHit(target, p.position);
             }

@@ -704,6 +704,140 @@
 
 .field public static final enum modPhoenixLanceMk3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
+.field public static final enum modRailgunVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRailgunPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRailgunFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRailgunVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRailgunAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modAutocannonVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modAutocannonPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modAutocannonFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modAutocannonVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modAutocannonAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArtilleryVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArtilleryPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArtilleryFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArtilleryVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArtilleryAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBlasterVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBlasterPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBlasterFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBlasterVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBlasterAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modDisintegratorVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modDisintegratorPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modDisintegratorFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modDisintegratorVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modDisintegratorAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArcProjectorVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArcProjectorPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArcProjectorFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArcProjectorVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modArcProjectorAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlakVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlakPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlakFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlakVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlakAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modLanceVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modLancePar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modLanceFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modLanceVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modLanceAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBioSpineVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBioSpinePar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBioSpineFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBioSpineVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBioSpineAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBulkhead1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBulkhead2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modBulkhead3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlicker1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlicker2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFlicker3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRampart1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRampart2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modRampart3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modPatrolShield1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modPatrolShield2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modPatrolShield3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modSlipstream:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modAfterglow:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modLongstride:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modFarwake:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modHullcracker1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modHullcracker2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modHullcracker3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modOsmium1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modOsmium2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+.field public static final enum modOsmium3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
 
 
 
@@ -10871,8 +11005,1281 @@
     invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
     sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPhoenixLanceMk3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRailgunVan"
+    const/16 v2, 0x15a
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x0
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRailgunPar"
+    const/16 v2, 0x15b
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRailgunFld"
+    const/16 v2, 0x15c
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x2
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRailgunVet"
+    const/16 v2, 0x15d
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x3
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRailgunAst"
+    const/16 v2, 0x15e
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x4
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modAutocannonVan"
+    const/16 v2, 0x15f
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x5
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modAutocannonPar"
+    const/16 v2, 0x160
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x6
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modAutocannonFld"
+    const/16 v2, 0x161
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x7
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modAutocannonVet"
+    const/16 v2, 0x162
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x8
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modAutocannonAst"
+    const/16 v2, 0x163
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x9
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArtilleryVan"
+    const/16 v2, 0x164
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xa
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArtilleryPar"
+    const/16 v2, 0x165
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xb
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArtilleryFld"
+    const/16 v2, 0x166
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xc
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArtilleryVet"
+    const/16 v2, 0x167
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xd
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArtilleryAst"
+    const/16 v2, 0x168
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xe
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBlasterVan"
+    const/16 v2, 0x169
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xf
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBlasterPar"
+    const/16 v2, 0x16a
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x10
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBlasterFld"
+    const/16 v2, 0x16b
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x11
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBlasterVet"
+    const/16 v2, 0x16c
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x12
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBlasterAst"
+    const/16 v2, 0x16d
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x13
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modDisintegratorVan"
+    const/16 v2, 0x16e
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x14
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modDisintegratorPar"
+    const/16 v2, 0x16f
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x15
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modDisintegratorFld"
+    const/16 v2, 0x170
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x16
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modDisintegratorVet"
+    const/16 v2, 0x171
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x17
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modDisintegratorAst"
+    const/16 v2, 0x172
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x18
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArcProjectorVan"
+    const/16 v2, 0x173
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x19
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArcProjectorPar"
+    const/16 v2, 0x174
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1a
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArcProjectorFld"
+    const/16 v2, 0x175
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1b
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArcProjectorVet"
+    const/16 v2, 0x176
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1c
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modArcProjectorAst"
+    const/16 v2, 0x177
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1d
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlakVan"
+    const/16 v2, 0x178
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1e
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlakPar"
+    const/16 v2, 0x179
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1f
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlakFld"
+    const/16 v2, 0x17a
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x20
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlakVet"
+    const/16 v2, 0x17b
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x21
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlakAst"
+    const/16 v2, 0x17c
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x22
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modLanceVan"
+    const/16 v2, 0x17d
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x23
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modLancePar"
+    const/16 v2, 0x17e
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x24
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLancePar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modLanceFld"
+    const/16 v2, 0x17f
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x25
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modLanceVet"
+    const/16 v2, 0x180
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x26
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modLanceAst"
+    const/16 v2, 0x181
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x27
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBioSpineVan"
+    const/16 v2, 0x182
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x249f0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x28
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBioSpinePar"
+    const/16 v2, 0x183
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x61a80
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x29
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpinePar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBioSpineFld"
+    const/16 v2, 0x184
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0xea60
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x2a
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBioSpineVet"
+    const/16 v2, 0x185
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x30d40
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x2b
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBioSpineAst"
+    const/16 v2, 0x186
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070265
+    const/16 v5, 0xa
+    const v6, 0x7f0200ca
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x668a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x2c
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModWeapons;->extraSpec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ee
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBulkhead1"
+    const/16 v2, 0x187
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x0
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBulkhead1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBulkhead2"
+    const/16 v2, 0x188
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x1
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBulkhead2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modBulkhead3"
+    const/16 v2, 0x189
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x2
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBulkhead3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlicker1"
+    const/16 v2, 0x18a
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x3
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlicker1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlicker2"
+    const/16 v2, 0x18b
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x4
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlicker2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFlicker3"
+    const/16 v2, 0x18c
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x5
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlicker3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRampart1"
+    const/16 v2, 0x18d
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x6
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRampart1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRampart2"
+    const/16 v2, 0x18e
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x7
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRampart2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modRampart3"
+    const/16 v2, 0x18f
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x8
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRampart3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modPatrolShield1"
+    const/16 v2, 0x190
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x9
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPatrolShield1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modPatrolShield2"
+    const/16 v2, 0x191
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xa
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPatrolShield2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modPatrolShield3"
+    const/16 v2, 0x192
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033a
+    const/16 v5, 0x82
+    const v6, 0x7f0200d0
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xb
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ed
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPatrolShield3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modSlipstream"
+    const/16 v2, 0x193
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f0702ad
+    const/16 v5, 0x32
+    const v6, 0x7f0200c5
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xc
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ff
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modSlipstream:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modAfterglow"
+    const/16 v2, 0x194
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f0702ad
+    const/16 v5, 0x32
+    const v6, 0x7f0200c5
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xd
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700ff
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAfterglow:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modLongstride"
+    const/16 v2, 0x195
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f0702d4
+    const/16 v5, 0x32
+    const v6, 0x7f0200b9
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xe
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f070109
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLongstride:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modFarwake"
+    const/16 v2, 0x196
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f0702d4
+    const/16 v5, 0x32
+    const v6, 0x7f0200b9
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0xf
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f070109
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFarwake:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modHullcracker1"
+    const/16 v2, 0x197
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070273
+    const/16 v5, 0x5f
+    const v6, 0x7f0200e6
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x10
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700f2
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modHullcracker1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modHullcracker2"
+    const/16 v2, 0x198
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070273
+    const/16 v5, 0x5f
+    const v6, 0x7f0200e6
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x11
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700f2
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modHullcracker2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modHullcracker3"
+    const/16 v2, 0x199
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f070273
+    const/16 v5, 0x5f
+    const v6, 0x7f0200e6
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x12
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f0700f2
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modHullcracker3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modOsmium1"
+    const/16 v2, 0x19a
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033f
+    const/16 v5, 0x50
+    const v6, 0x7f0200e6
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x13
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f070110
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modOsmium1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modOsmium2"
+    const/16 v2, 0x19b
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033f
+    const/16 v5, 0x50
+    const v6, 0x7f0200e6
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x14
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f070110
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modOsmium2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    new-instance v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    const-string v1, "modOsmium3"
+    const/16 v2, 0x19c
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->RARE:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    const v4, 0x7f07033f
+    const/16 v5, 0x50
+    const v6, 0x7f0200e6
+    const/4 v7, 0x0
+    const/4 v8, 0x1
+    const v9, 0x186a0
+    invoke-static {v9}, Lfr/testudo/spacecorsair/business/economy/Price;->newStatic(I)Lfr/testudo/spacecorsair/business/economy/Price;
+    move-result-object v9
+    const/16 v10, 0x15
+    invoke-static {v10}, Lfr/testudo/spacecorsair/mod/ModGear;->spec(I)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    move-result-object v10
+    const v11, 0x7f070110
+    invoke-direct/range {v0 .. v11}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;-><init>(Ljava/lang/String;ILfr/testudo/spacecorsair/business/loot/LootRarety;IIIZZLfr/testudo/spacecorsair/business/economy/Price;Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;I)V
+    sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modOsmium3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
     .line 28
-    const/16 v0, 0x15a
+    const/16 v0, 0x19d
 
     new-array v0, v0, [Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
@@ -12708,6 +14115,274 @@
 
     const/16 v1, 0x159
     sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPhoenixLanceMk3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15a
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15b
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15c
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15d
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15e
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRailgunAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x15f
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x160
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x161
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x162
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x163
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAutocannonAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x164
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x165
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x166
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x167
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x168
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArtilleryAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x169
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16a
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16b
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16c
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16d
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBlasterAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16e
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16f
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x170
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x171
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x172
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modDisintegratorAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x173
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x174
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x175
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x176
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x177
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modArcProjectorAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x178
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x179
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakPar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17a
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17b
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17c
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlakAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17d
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17e
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLancePar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17f
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x180
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x181
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLanceAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x182
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineVan:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x183
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpinePar:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x184
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineFld:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x185
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineVet:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x186
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBioSpineAst:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x187
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBulkhead1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x188
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBulkhead2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x189
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modBulkhead3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18a
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlicker1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18b
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlicker2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18c
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFlicker3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18d
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRampart1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18e
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRampart2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18f
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modRampart3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x190
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPatrolShield1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x191
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPatrolShield2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x192
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modPatrolShield3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x193
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modSlipstream:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x194
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modAfterglow:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x195
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modLongstride:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x196
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modFarwake:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x197
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modHullcracker1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x198
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modHullcracker2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x199
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modHullcracker3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x19a
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modOsmium1:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x19b
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modOsmium2:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x19c
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->modOsmium3:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
     aput-object v2, v0, v1
 
     sput-object v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->$VALUES:[Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;

@@ -6793,7 +6793,7 @@
 
     if-eqz v0, :cond_25
 
-    const-string v0, "Guardian-class cruisers carry this. Pilots who take them down sometimes come home with one."
+    const-string v0, "Only missions, shops and Guardian-class bosses give this."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
@@ -6809,7 +6809,7 @@
 
     .line 935
     :cond_25
-    const-string v0, "Alien hulls sometimes carry this. The bigger the alien, the better the odds."
+    const-string v0, "Only missions, shops and alien bosses give this."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 

@@ -274,8 +274,8 @@ public final class ModResolute {
             }
             float out = amount * (1f - dr());
             if (s5 && s.phase == READY) {
-                float sh = ps.shield == null ? 0 : Math.max(0f, Math.min(out, ps.shield.currentValue));
-                if (window(s, s.clock, out - sh, sh, ps.maxLife, shieldCapOf(ps), windowMs(), trigHull(), trigShield())) {
+                float sh = ModGear.shieldLoss(ps.shield, out);
+                if (window(s, s.clock, ModGear.hullLoss(ps.shield, out), sh, ps.maxLife, shieldCapOf(ps), windowMs(), trigHull(), trigShield())) {
                     start(s, soakMs());
                     Mod.floatText(ps, ModLang.tr("EMITTERS SOAKING"), 0.45f, 0.95f, 1.0f);
                     ModSound.play("shield_up", 0.55f, 1.25f, 500);

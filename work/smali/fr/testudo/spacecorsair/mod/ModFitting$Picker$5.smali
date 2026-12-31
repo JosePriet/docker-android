@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 1518
+    .line 1522
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$5;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
     .registers 3
 
     .prologue
-    .line 1519
+    .line 1523
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$5;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFitting;->refresh(Landroid/app/Activity;)V

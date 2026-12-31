@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 1505
+    .line 1509
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$3;->val$dlg:Landroid/app/Dialog;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$3;->val$a:Landroid/app/Activity;
@@ -49,12 +49,12 @@
     .registers 4
 
     .prologue
-    .line 1507
+    .line 1511
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$3;->val$dlg:Landroid/app/Dialog;
 
     invoke-virtual {v0}, Landroid/app/Dialog;->dismiss()V
 
-    .line 1508
+    .line 1512
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$3;->val$a:Landroid/app/Activity;
 
     const-string v1, "txtShowInventory"
@@ -71,12 +71,12 @@
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting;->invoke(Landroid/app/Activity;Ljava/lang/String;)V
 
-    .line 1509
+    .line 1513
     :cond_16
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Picker$3;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModFitting;->attach(Landroid/app/Activity;)V
 
-    .line 1510
+    .line 1514
     return-void
 .end method

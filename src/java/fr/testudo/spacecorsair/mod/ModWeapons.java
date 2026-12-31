@@ -107,6 +107,68 @@ public final class ModWeapons {
         }
     }
 
+    // ------------------------------------------------------------------ gear batch 1 (owner 2026-12-31): extra tiers
+    /**
+     * Five more tiers for all nine families (six families, then the three reskins): Vanguard and Paragon (legendary, +15% range), Field and
+     * Veteran (rare), Assault (exceptional). Drop only, except Assault (Omicron Prime). MULT = share of the Siege tier's damage per second.
+     */
+    static final String[] EXTRA = {"Van", "Par", "Fld", "Vet", "Ast"};
+    static final int EXTRA_FIRST = 4, ASSAULT = 8;
+    static final String[] EXTRA_NAME = {ModLang.tr("Vanguard"), ModLang.tr("Paragon"), ModLang.tr("Field"), ModLang.tr("Veteran"), ModLang.tr("Assault")};
+    static final int[] EXTRA_REQ = {7, 22, 15, 30, 30};
+    static final float[] EXTRA_MULT = {0.72f, 0.92f, 0.66f, 0.84f, 0.90f};
+    static final float LEGENDARY_RANGE = 1.15f;
+    static final LaserSpec[][] XSPECS = new LaserSpec[COUNT + 3][EXTRA.length];
+
+    static {
+        for (int f = 0; f < COUNT + 3; f++) {
+            boolean rs = f >= COUNT;
+            float[] st = rs ? RESKIN_STAT[f - COUNT] : STAT[f], col = rs ? RESKIN_COLOR[f - COUNT] : COLOR[f];
+            for (int x = 0; x < EXTRA.length; x++) {
+                LaserSpec s = new LaserSpec();
+                s.rarety = x < 2 ? LootRarety.LEGENDARY : x < 4 ? LootRarety.RARE : LootRarety.EXCEPTIONAL;
+                s.level = EXTRA_REQ[x];
+                float exact = st[0] * EXTRA_MULT[x];
+                s.damage = Math.max(1, Math.round(exact));
+                s.reload = Math.round(st[1] * s.damage / exact);   // whole-number damage: the reload keeps the exact damage per second
+                s.precision = (int) st[2];
+                s.bulletSpeed = st[3];
+                s.heatBySec = 5;
+                s.r = col[0];
+                s.g = col[1];
+                s.b = col[2];
+                s.alterationSpecs = TAG[rs ? RESKIN_PARENT[f - COUNT] : f];
+                XSPECS[f][x] = s;
+            }
+        }
+    }
+
+    /** Used by the hooks101_gear enum constants: extraSpec(family or 6 + reskin, times 5, + extra tier). */
+    public static GearSpec extraSpec(int i) {
+        return XSPECS[i / EXTRA.length][i % EXTRA.length];
+    }
+
+    /** Range factor of the fitted gun on top of its family's: +15% on Vanguard and Paragon. */
+    static float extraRange(LaserSpec s) {
+        if (s == null) return 1.0f;
+        for (LaserSpec[] f : XSPECS) if (f[0] == s || f[1] == s) return LEGENDARY_RANGE;
+        return 1.0f;
+    }
+
+    static String tierName(int t) {
+        return ModLang.re(t < EXTRA_FIRST ? TIER_NAME[t] : EXTRA_NAME[t - EXTRA_FIRST]);
+    }
+
+    /** Item-name suffix of a tier: "" / L5 / L10 / L15, then the extra tiers. */
+    static String suffix(int t) {
+        return t == 0 ? "" : t < EXTRA_FIRST ? "L" + ModSpecs.TIER_LEVELS[t] : EXTRA[t - EXTRA_FIRST];
+    }
+
+    private static int tierOf(String suffix) {
+        for (int t = 0; t < EXTRA_FIRST + EXTRA.length; t++) if (suffix(t).equals(suffix)) return t;
+        return -1;
+    }
+
     /** Used by the hooks34c enum constants: reskinSpec(reskin * 4 + tier). */
     public static GearSpec reskinSpec(int i) {
         return RSPECS[i / 4][i % 4];
@@ -116,6 +178,7 @@ public final class ModWeapons {
     static int reskinOf(LaserSpec s) {
         if (s == null) return -1;
         for (int r = 0; r < 3; r++) for (int t = 0; t < 4; t++) if (RSPECS[r][t] == s) return r;
+        for (int r = 0; r < 3; r++) for (LaserSpec x : XSPECS[COUNT + r]) if (x == s) return r;
         return -1;
     }
 
@@ -146,21 +209,19 @@ public final class ModWeapons {
     }
 
     static String typeName(int f, int t) {
-        return t == 0 ? BASE[f] : BASE[f] + "L" + ModSpecs.TIER_LEVELS[t];
+        return BASE[f] + suffix(t);
     }
 
     private static int[] parse(String n) {
         for (int r = 0; r < 3; r++) {
             if (!n.startsWith(RESKIN_BASE[r])) continue;
-            String rest = n.substring(RESKIN_BASE[r].length());
-            if (rest.length() == 0) return new int[]{RESKIN_PARENT[r], 0, r};
-            for (int t = 1; t < 4; t++) if (rest.equals("L" + ModSpecs.TIER_LEVELS[t])) return new int[]{RESKIN_PARENT[r], t, r};
+            int t = tierOf(n.substring(RESKIN_BASE[r].length()));
+            if (t >= 0) return new int[]{RESKIN_PARENT[r], t, r};
         }
         for (int f = 0; f < COUNT; f++) {
             if (!n.startsWith(BASE[f])) continue;
-            String rest = n.substring(BASE[f].length());
-            if (rest.length() == 0) return new int[]{f, 0};
-            for (int t = 1; t < 4; t++) if (rest.equals("L" + ModSpecs.TIER_LEVELS[t])) return new int[]{f, t};
+            int t = tierOf(n.substring(BASE[f].length()));
+            if (t >= 0) return new int[]{f, t};
         }
         return null;
     }
@@ -169,8 +230,8 @@ public final class ModWeapons {
         String lance = ModLance.label(t);   // v43a-17
         if (lance != null) return lance;
         int[] ft = parse(t.name());
-        if (ft != null && ft.length > 2) return ModLang.re(TIER_NAME[ft[1]]) + " " + ModLang.re(RESKIN_NAME[ft[2]]);
-        return ft == null ? null : ModLang.re(TIER_NAME[ft[1]]) + " " + ModLang.re(NAME[ft[0]]);
+        if (ft != null && ft.length > 2) return tierName(ft[1]) + " " + ModLang.re(RESKIN_NAME[ft[2]]);
+        return ft == null ? null : tierName(ft[1]) + " " + ModLang.re(NAME[ft[0]]);
     }
 
     public static String desc(SpaceObjectType t) {
@@ -182,7 +243,7 @@ public final class ModWeapons {
         if (ft.length > 2) {
             String[] rd = {ModLang.tr("A Reaver shell scatters jagged metal across the target's path."), ModLang.tr("A Helion focusing array channels its charge into a narrow, brilliant lance."),
                 ModLang.tr("Living Kre'tari weapons shed hardened spines grown within their own bodies.")};
-            return "<b>" + ModLang.re(RESKIN_NAME[ft[2]]) + "</b>: " + rd[ft[2]] + ModLang.tr("<br><br><font color='#6ad0ff'><b>Sold at:</b> ") + soldAt(ft[0], ft[1]) + "</font>";
+            return "<b>" + ModLang.re(RESKIN_NAME[ft[2]]) + "</b>: " + rd[ft[2]] + source(ft[0], ft[1]);
         }
         switch (ft[0]) {
             case RAIL: d = ModLang.tr("<b>Railgun</b>: magnetic slug thrower. Very long range, near-instant slugs, heavy damage per shot, slow reload."); break;
@@ -192,7 +253,16 @@ public final class ModWeapons {
             case DISINT: d = ModLang.tr("<b>Disintegrator</b>: entropic beam pulses. Damage ramps up to +100% while you keep hitting the same target, resets when you switch."); break;
             default: d = ModLang.tr("<b>Arc Projector</b>: lightning bolts that jump from the target to 2 more enemies within 450 (60% damage each)."); break;
         }
-        return d + ModLang.tr("<br><br><font color='#6ad0ff'><b>Sold at:</b> ") + soldAt(ft[0], ft[1]) + "</font>";
+        return d + source(ft[0], ft[1]);
+    }
+
+    /** Where a gun comes from: its shops, or the enemy level it drops around (extra tiers no shop sells). */
+    private static String source(int f, int t) {
+        String range = t == EXTRA_FIRST || t == EXTRA_FIRST + 1 ? "<br><br>" + ModLang.tr("15% longer range than other guns of its kind.") : "";
+        if (t >= EXTRA_FIRST && t != ASSAULT) {
+            return range + ModLang.tr("<br><br><font color='#c8c8c8'><b>Found:</b> dropped by enemies around level ") + EXTRA_REQ[t - EXTRA_FIRST] + ".</font>";
+        }
+        return ModLang.tr("<br><br><font color='#6ad0ff'><b>Sold at:</b> ") + soldAt(f, t) + "</font>";
     }
 
     // ------------------------------------------------------------------ shops
@@ -209,7 +279,7 @@ public final class ModWeapons {
         if (t == 1 && (f == AUTO || f == BLAST || f == RAIL)) out.add(new String[]{UniverseName.STATION_REPLEX_INC, "Replex laser inc (Ventohigh)"});
         if ((t == 1 || t == 2) && (f == AUTO || f == ARTY || f == DISINT)) out.add(new String[]{"smuggler", ModLang.tr("Smuggler stations (Pirate Bay, Solar Field)")});
         if ((t == 1 || t == 2) && (f == RAIL || f == BLAST || f == ARTY || f == ARC)) out.add(new String[]{UniverseName.SPARTAN_LASER_FACTORY, "Laser shop (Spartan HQ)"});
-        if (t == 3 || (t == 2 && (f == DISINT || f == ARC))) out.add(new String[]{UniverseName.STATION_OMICRON_PRIME_GOODS, "Omicron goods station (Omicron Prime)"});
+        if (t == 3 || t == ASSAULT || (t == 2 && (f == DISINT || f == ARC))) out.add(new String[]{UniverseName.STATION_OMICRON_PRIME_GOODS, "Omicron goods station (Omicron Prime)"});
         return out.toArray(new String[out.size()][]);
     }
 
@@ -229,13 +299,13 @@ public final class ModWeapons {
                 String n = st.name.toLowerCase();
                 boolean any = false;
                 for (int f = 0; f < COUNT; f++) {
-                    for (int t = 0; t < 4; t++) {
+                    for (int t = 0; t <= ASSAULT; t++) {
                         for (String[] r : SHOP_RULES(f, t)) {
                             if (r[0] != null && n.contains(r[0].toLowerCase())) {
                                 st.inventory.addObject(SpaceObject.ofInfinite(SpaceObjectType.valueOf(typeName(f, t))));
                                 for (int k = 0; k < 3; k++) {
                                     if (RESKIN_PARENT[k] != f) continue;   // v34: reskins sit next to their parent family
-                                    st.inventory.addObject(SpaceObject.ofInfinite(SpaceObjectType.valueOf(t == 0 ? RESKIN_BASE[k] : RESKIN_BASE[k] + "L" + ModSpecs.TIER_LEVELS[t])));
+                                    st.inventory.addObject(SpaceObject.ofInfinite(SpaceObjectType.valueOf(RESKIN_BASE[k] + suffix(t))));
                                 }
                                 any = true;
                             }
@@ -262,7 +332,7 @@ public final class ModWeapons {
             b.g = col[1];
             b.b = col[2];
             b.a = 1.0f;
-            b.lifeTimeInMilli = (long) (b.lifeTimeInMilli * STAT[f][4]);
+            b.lifeTimeInMilli = (long) (b.lifeTimeInMilli * STAT[f][4] * (ps == null ? 1.0f : extraRange(ps.laserSpec)));
             // v60: the muzzle effect is ModShots.spawned's (per weapon look)
         } catch (Throwable t) {
             return;

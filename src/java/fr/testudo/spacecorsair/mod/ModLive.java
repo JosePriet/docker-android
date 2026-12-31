@@ -640,7 +640,8 @@ public final class ModLive {
             ModDrones.onHit(target, p);   // v65: drone boats remember who they shot and who shot them
             out = ModAnchor.beam(target, out, p);   // v39: enemy beams through the Leviathan anchor wall
             if (out <= 0 && dmg > 0) return 0;
-            out = ModReaver.outgoing(p, out);   // owner 2026-12-02: Reaver blood drain damage ramp (+5% to +25%)
+            out = ModGear.hitIn(target, out, p);   // Hullcracker torpedoes: x1.5 on battleships and bigger, x0.5 on frigates
+            out = ModReaver.outgoing(p, out);  // owner 2026-12-02: Reaver blood drain damage ramp (+5% to +25%)
             out = ModHelion.hitIn(target, out, p);   // v66: cloaked big Helion +20-35% out, 10% less in; combat state
             out = ModDimension.hitIn(target, out, p);   // v67 Kre'tari dimension shift: +30% dealt, NPCs -35% taken, +1% energy per hit
             out = ModSkill.damageIn(target, out, p);   // v59 Bulwark Field: less damage inside the dome
