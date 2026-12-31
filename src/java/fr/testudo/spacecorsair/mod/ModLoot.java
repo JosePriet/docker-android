@@ -269,9 +269,25 @@ public class ModLoot {
     private static void payout(Ennemis e, LootRarety r) {
         SpaceObjectType t = null;
         if (r == LootRarety.EXCEPTIONAL && Math.random() < 0.3) t = factionItem();
-        if (t == null) t = pick(r, Math.max(e.level, 1));
+        int lvl = Math.max(e.level, 1);
+        if (t == null) t = pick(r, lvl);
+        if (r == LootRarety.LEGENDARY && (t == null || t.getRarety() != LootRarety.LEGENDARY)) t = legendaryAbove(lvl);   // owner 2026-12-31 pick A
         if (t == null) t = pick(r, 999);
         drop(e, t);
+    }
+
+    /** Owner 2026-12-31 (pick A): no legendary fits the level, so one of the closest legendaries above it (kept until equippable). */
+    static SpaceObjectType legendaryAbove(int level) {
+        index();
+        ArrayList<SpaceObjectType> l = byRarity[LootRarety.LEGENDARY.getRaretySort()];
+        int best = Integer.MAX_VALUE;
+        for (SpaceObjectType t : l) {
+            int gl = t.getGearSpec().level;
+            if (gl > level + 2 && gl < best) best = gl;
+        }
+        ArrayList<SpaceObjectType> near = new ArrayList<SpaceObjectType>();
+        for (SpaceObjectType t : l) if (t.getGearSpec().level == best) near.add(t);
+        return near.isEmpty() ? null : near.get((int) (Math.random() * near.size()));
     }
 
     private static float clamp(float v, float lo, float hi) {

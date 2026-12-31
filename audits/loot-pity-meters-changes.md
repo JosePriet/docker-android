@@ -11,6 +11,8 @@ Owner request: thread "Limit unlucky loot streaks". Approved with "Yes A" (2026-
 6. Co-op: the guest already runs `drops()` on its own phone for every kill, so each phone keeps its own meters.
 7. Test `work/dtest/.../VPity.java` (marker `VPITY VALUES-OK`), added to `build.sh` and to the marker gate in `scripts/check.sh`.
 
+8. Owner 2026-12-31 (pick A, after the two-agent check): if no legendary fits the level, a legendary payout gives one of the closest legendaries above the level. The player keeps it until they can equip it, so the payout is never downgraded (`legendaryAbove()`). Exceptional payouts keep the usual fallback to a lower rarity.
+
 ## Not asked (made necessary by the work)
 - The rarity odds were moved from `roll()` into a new `odds()` helper so the meters can use them. `roll()` gives exactly the same results as before.
 - The meters do nothing during the prologue, because the prologue never writes anything to the save (its existing rule).

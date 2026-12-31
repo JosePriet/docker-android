@@ -262,16 +262,16 @@
     .prologue
     const/4 v0, 0x1
 
-    .line 373
+    .line 389
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModV35;->bossCores(I)V
 
-    .line 375
+    .line 391
     :try_start_4
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLoot;->tierForPilot()I
 
     move-result v1
 
-    .line 376
+    .line 392
     if-ne p0, v0, :cond_62
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLoot;->SPARTAN:[I
@@ -295,7 +295,7 @@
 
     invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModLoot;->toHold(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;Ljava/lang/String;FFF)V
 
-    .line 377
+    .line 393
     const/4 v0, 0x1
 
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
@@ -310,7 +310,7 @@
 
     move-result v1
 
-    .line 378
+    .line 394
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v2
@@ -323,19 +323,19 @@
 
     div-double/2addr v2, v4
 
-    .line 379
+    .line 395
     const-wide v4, 0x3faeb851eb851eb8L    # 0.06
 
     cmpg-double v0, v2, v4
 
     if-gez v0, :cond_65
 
-    .line 380
+    .line 396
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLoot;->secretItem()Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
 
-    .line 381
+    .line 397
     if-nez v0, :cond_4f
 
     sget-object v0, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
@@ -346,7 +346,7 @@
 
     move-result-object v0
 
-    .line 382
+    .line 398
     :cond_4f
     if-eqz v0, :cond_61
 
@@ -364,18 +364,18 @@
 
     invoke-static {v0, v1, v2, v3, v4}, Lfr/testudo/spacecorsair/mod/ModLoot;->toHold(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;Ljava/lang/String;FFF)V
 
-    .line 391
+    .line 407
     :cond_61
     :goto_61
     return-void
 
-    .line 376
+    .line 392
     :cond_62
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLoot;->ALIEN:[I
 
     goto :goto_c
 
-    .line 383
+    .line 399
     :cond_65
     const-wide v4, 0x3fd6666666666666L    # 0.35
 
@@ -383,7 +383,7 @@
 
     if-gez v0, :cond_61
 
-    .line 384
+    .line 400
     sget-object v0, Lfr/testudo/spacecorsair/business/loot/LootRarety;->EXCEPTIONAL:Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
     add-int/lit8 v1, v1, 0x1
@@ -392,7 +392,7 @@
 
     move-result-object v0
 
-    .line 385
+    .line 401
     if-eqz v0, :cond_61
 
     const-string v1, "RARE DROP: "
@@ -413,11 +413,11 @@
 
     goto :goto_61
 
-    .line 387
+    .line 403
     :catch_8a
     move-exception v0
 
-    .line 388
+    .line 404
     const-string v1, "ModLoot.bossBonus"
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
@@ -429,7 +429,7 @@
     .registers 4
 
     .prologue
-    .line 278
+    .line 294
     cmpg-float v0, p0, p1
 
     if-gez v0, :cond_5
@@ -517,7 +517,7 @@
     .prologue
     const-wide/16 v2, 0x0
 
-    .line 292
+    .line 308
     if-eqz p0, :cond_10
 
     :try_start_4
@@ -533,21 +533,21 @@
 
     if-eqz v0, :cond_11
 
-    .line 331
+    .line 347
     :cond_10
     :goto_10
     return-void
 
-    .line 295
+    .line 311
     :cond_11
     sget-object v4, Lfr/testudo/spacecorsair/mod/ModLoot;->ALIEN:[I
 
-    .line 296
+    .line 312
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/AlienBlatte;
 
     if-eqz v0, :cond_f1
 
-    .line 297
+    .line 313
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->elite:Z
 
     if-eqz v0, :cond_ea
@@ -557,7 +557,7 @@
     :goto_1d
     move-wide v6, v0
 
-    .line 304
+    .line 320
     :goto_1e
     cmpl-double v0, v6, v2
 
@@ -571,7 +571,7 @@
 
     if-gez v0, :cond_35
 
-    .line 305
+    .line 321
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLoot;->tierForPilot()I
 
     move-result v0
@@ -582,20 +582,20 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModLoot;->drop(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)V
 
-    .line 308
+    .line 324
     :cond_35
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModWreck;->sizeClass(Lfr/testudo/spacecorsair/business/Element;)I
 
     move-result v1
 
-    .line 309
+    .line 325
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->elite:Z
 
     if-eqz v0, :cond_11f
 
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 310
+    .line 326
     :goto_3f
     iget v2, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->level:I
 
@@ -611,7 +611,7 @@
 
     move-result-object v2
 
-    .line 311
+    .line 327
     const/4 v3, 0x0
 
     aget-boolean v3, v2, v3
@@ -622,7 +622,7 @@
 
     invoke-static {p0, v3}, Lfr/testudo/spacecorsair/mod/ModLoot;->payout(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;Lfr/testudo/spacecorsair/business/loot/LootRarety;)V
 
-    .line 312
+    .line 328
     :cond_56
     const/4 v3, 0x1
 
@@ -634,7 +634,7 @@
 
     invoke-static {p0, v2}, Lfr/testudo/spacecorsair/mod/ModLoot;->payout(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;Lfr/testudo/spacecorsair/business/loot/LootRarety;)V
 
-    .line 313
+    .line 329
     :cond_60
     invoke-static {}, Ljava/lang/Math;->random()D
 
@@ -646,7 +646,7 @@
 
     if-gez v0, :cond_b8
 
-    .line 314
+    .line 330
     iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->level:I
 
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->elite:Z
@@ -657,10 +657,10 @@
 
     move-result-object v1
 
-    .line 315
+    .line 331
     const/4 v0, 0x0
 
-    .line 316
+    .line 332
     invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/LootRarety;->getRaretySort()I
 
     move-result v2
@@ -687,7 +687,7 @@
 
     move-result-object v0
 
-    .line 317
+    .line 333
     :cond_90
     if-nez v0, :cond_9d
 
@@ -703,7 +703,7 @@
 
     move-result-object v0
 
-    .line 318
+    .line 334
     :cond_9d
     if-nez v0, :cond_a5
 
@@ -713,7 +713,7 @@
 
     move-result-object v0
 
-    .line 319
+    .line 335
     :cond_a5
     if-nez v0, :cond_b5
 
@@ -731,11 +731,11 @@
 
     move-result-object v0
 
-    .line 320
+    .line 336
     :cond_b5
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModLoot;->drop(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)V
 
-    .line 322
+    .line 338
     :cond_b8
     invoke-static {}, Ljava/lang/Math;->random()D
 
@@ -752,7 +752,7 @@
 
     if-gez v0, :cond_10
 
-    .line 324
+    .line 340
     invoke-static {}, Ljava/lang/Math;->random()D
 
     move-result-wide v0
@@ -763,7 +763,7 @@
 
     double-to-int v0, v0
 
-    .line 325
+    .line 341
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLoot;->tierForPilot()I
 
     move-result v1
@@ -782,24 +782,24 @@
 
     goto/16 :goto_10
 
-    .line 327
+    .line 343
     :catch_e2
     move-exception v0
 
-    .line 328
+    .line 344
     const-string v1, "ModLoot.drops"
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto/16 :goto_10
 
-    .line 297
+    .line 313
     :cond_ea
     const-wide v0, 0x3fb47ae147ae147bL    # 0.08
 
     goto/16 :goto_1d
 
-    .line 298
+    .line 314
     :cond_f1
     :try_start_f1
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/UfoAlienShip;
@@ -810,7 +810,7 @@
 
     if-eqz v0, :cond_107
 
-    .line 299
+    .line 315
     :cond_f9
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->elite:Z
 
@@ -828,20 +828,20 @@
 
     goto :goto_102
 
-    .line 300
+    .line 316
     :cond_107
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Albatros;
 
     if-eqz v0, :cond_143
 
-    .line 301
+    .line 317
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->elite:Z
 
     if-eqz v0, :cond_119
 
     const-wide v6, 0x3fc999999999999aL    # 0.2
 
-    .line 302
+    .line 318
     :goto_114
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModLoot;->SPARTAN:[I
 
@@ -849,13 +849,13 @@
 
     goto/16 :goto_1e
 
-    .line 301
+    .line 317
     :cond_119
     const-wide v6, 0x3faeb851eb851eb8L    # 0.06
 
     goto :goto_114
 
-    .line 309
+    .line 325
     :cond_11f
     const v0, 0x3f666666    # 0.9f
 
@@ -893,7 +893,7 @@
 
     goto/16 :goto_3f
 
-    .line 322
+    .line 338
     :cond_13d
     const-wide v0, 0x3f889374bc6a7efaL    # 0.012
 
@@ -1085,13 +1085,13 @@
 
     const/4 v2, 0x0
 
-    .line 336
+    .line 352
     :try_start_5
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->group:[Z
 
     if-eqz v4, :cond_17
 
-    .line 337
+    .line 353
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->group:[Z
 
     const/4 v5, 0x0
@@ -1100,12 +1100,12 @@
 
     if-eqz v4, :cond_11
 
-    .line 356
+    .line 372
     :cond_10
     :goto_10
     return-void
 
-    .line 338
+    .line 354
     :cond_11
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->group:[Z
 
@@ -1115,7 +1115,7 @@
 
     aput-boolean v6, v4, v5
 
-    .line 340
+    .line 356
     :cond_17
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->lootKey:Ljava/lang/String;
 
@@ -1125,7 +1125,7 @@
 
     invoke-static {v4}, Lfr/testudo/spacecorsair/mod/ModSector;->looted(Ljava/lang/String;)V
 
-    .line 341
+    .line 357
     :cond_20
     const/4 v5, 0x1
 
@@ -1140,7 +1140,7 @@
 
     move-result v5
 
-    .line 342
+    .line 358
     iget-object v4, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->lootKey:Ljava/lang/String;
 
     if-eqz v4, :cond_cf
@@ -1157,7 +1157,7 @@
 
     move v4, v0
 
-    .line 343
+    .line 359
     :goto_3a
     if-eqz v4, :cond_40
 
@@ -1165,7 +1165,7 @@
 
     if-nez v6, :cond_10
 
-    .line 344
+    .line 360
     :cond_40
     iget-boolean v6, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->srcBoss:Z
 
@@ -1173,7 +1173,7 @@
 
     if-eqz v4, :cond_d2
 
-    .line 345
+    .line 361
     :cond_46
     :goto_46
     invoke-static {}, Ljava/lang/Math;->random()D
@@ -1186,7 +1186,7 @@
 
     if-gez v3, :cond_10
 
-    .line 346
+    .line 362
     iget-boolean v3, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->derelict:Z
 
     if-eqz v3, :cond_fa
@@ -1201,7 +1201,7 @@
     :goto_58
     add-int/2addr v1, v3
 
-    .line 347
+    .line 363
     iget-boolean v2, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->husk:Z
 
     if-eqz v2, :cond_100
@@ -1213,7 +1213,7 @@
 
     move-result-object v2
 
-    .line 348
+    .line 364
     invoke-virtual {v2}, Lfr/testudo/spacecorsair/business/loot/LootRarety;->getRaretySort()I
 
     move-result v0
@@ -1245,14 +1245,14 @@
 
     move-result-object v0
 
-    .line 349
+    .line 365
     :goto_81
     if-eqz v0, :cond_113
 
     :goto_83
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModLoot;->drop(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)V
 
-    .line 350
+    .line 366
     if-eqz v4, :cond_93
 
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModEvents;->salvageDouble:Z
@@ -1265,7 +1265,7 @@
 
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModLoot;->drop(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)V
 
-    .line 351
+    .line 367
     :cond_93
     iget-boolean v0, p0, Lfr/testudo/spacecorsair/mod/ModWreck;->husk:Z
 
@@ -1309,18 +1309,18 @@
 
     goto/16 :goto_10
 
-    .line 352
+    .line 368
     :catch_bd
     move-exception v0
 
-    .line 353
+    .line 369
     const-string v1, "ModLoot.fromWreck"
 
     invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto/16 :goto_10
 
-    .line 341
+    .line 357
     :cond_c5
     :try_start_c5
     sget-object v4, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
@@ -1336,10 +1336,10 @@
     :cond_cf
     move v4, v2
 
-    .line 342
+    .line 358
     goto/16 :goto_3a
 
-    .line 344
+    .line 360
     :cond_d2
     const/high16 v6, 0x3f800000    # 1.0f
 
@@ -1388,7 +1388,7 @@
     :cond_fa
     move v3, v2
 
-    .line 346
+    .line 362
     goto/16 :goto_54
 
     :cond_fd
@@ -1396,7 +1396,7 @@
 
     goto/16 :goto_58
 
-    .line 347
+    .line 363
     :cond_100
     const/4 v0, 0x2
 
@@ -1408,7 +1408,7 @@
 
     goto/16 :goto_5d
 
-    .line 348
+    .line 364
     :cond_109
     const-wide v0, 0x3fd3333333333333L    # 0.3
 
@@ -1419,7 +1419,7 @@
 
     goto/16 :goto_81
 
-    .line 349
+    .line 365
     :cond_113
     invoke-static {v2, v5}, Lfr/testudo/spacecorsair/mod/ModLoot;->pick(Lfr/testudo/spacecorsair/business/loot/LootRarety;I)Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
     :try_end_116
@@ -1583,6 +1583,146 @@
     sput-object v2, Lfr/testudo/spacecorsair/mod/ModLoot;->byRarity:[Ljava/util/ArrayList;
 
     goto :goto_6
+.end method
+
+.method static legendaryAbove(I)Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    .registers 7
+
+    .prologue
+    .line 281
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLoot;->index()V
+
+    .line 282
+    sget-object v0, Lfr/testudo/spacecorsair/mod/ModLoot;->byRarity:[Ljava/util/ArrayList;
+
+    sget-object v1, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+
+    invoke-virtual {v1}, Lfr/testudo/spacecorsair/business/loot/LootRarety;->getRaretySort()I
+
+    move-result v1
+
+    aget-object v2, v0, v1
+
+    .line 283
+    const v0, 0x7fffffff
+
+    .line 284
+    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    move v1, v0
+
+    :goto_15
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f
+
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    .line 285
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+
+    move-result-object v0
+
+    iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;->level:I
+
+    .line 286
+    add-int/lit8 v4, p0, 0x2
+
+    if-le v0, v4, :cond_6a
+
+    if-ge v0, v1, :cond_6a
+
+    :goto_2d
+    move v1, v0
+
+    .line 287
+    goto :goto_15
+
+    .line 288
+    :cond_2f
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    .line 289
+    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_38
+    :goto_38
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_50
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+
+    move-result-object v4
+
+    iget v4, v4, Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;->level:I
+
+    if-ne v4, v1, :cond_38
+
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_38
+
+    .line 290
+    :cond_50
+    invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_58
+
+    const/4 v0, 0x0
+
+    :goto_57
+    return-object v0
+
+    :cond_58
+    invoke-static {}, Ljava/lang/Math;->random()D
+
+    move-result-wide v0
+
+    invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    int-to-double v4, v2
+
+    mul-double/2addr v0, v4
+
+    double-to-int v0, v0
+
+    invoke-virtual {v3, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    goto :goto_57
+
+    :cond_6a
+    move v0, v1
+
+    goto :goto_2d
 .end method
 
 .method private static loadMeters()V
@@ -2112,25 +2252,25 @@
     .registers 2
 
     .prologue
-    .line 283
+    .line 299
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModAegisDrones;->isDrone(Ljava/lang/Object;)Z
 
     move-result v0
 
     if-eqz v0, :cond_7
 
-    .line 287
+    .line 303
     :goto_6
     return-void
 
-    .line 284
+    .line 300
     :cond_7
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModRep;->enemyKilled(Lfr/testudo/spacecorsair/business/Element;)V
 
-    .line 285
+    .line 301
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLan;->killed(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;)V
 
-    .line 286
+    .line 302
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLoot;->drops(Lfr/testudo/spacecorsair/business/ennemis/Ennemis;)V
 
     goto :goto_6
@@ -2164,23 +2304,45 @@
 
     .line 272
     :cond_16
+    iget v1, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->level:I
+
+    const/4 v2, 0x1
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    .line 273
     if-nez v0, :cond_23
 
-    iget v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;->level:I
-
-    const/4 v1, 0x1
-
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
-
-    move-result v0
-
-    invoke-static {p1, v0}, Lfr/testudo/spacecorsair/mod/ModLoot;->pick(Lfr/testudo/spacecorsair/business/loot/LootRarety;I)Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+    invoke-static {p1, v1}, Lfr/testudo/spacecorsair/mod/ModLoot;->pick(Lfr/testudo/spacecorsair/business/loot/LootRarety;I)Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v0
 
-    .line 273
+    .line 274
     :cond_23
-    if-nez v0, :cond_2b
+    sget-object v2, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+
+    if-ne p1, v2, :cond_35
+
+    if-eqz v0, :cond_31
+
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
+
+    move-result-object v2
+
+    sget-object v3, Lfr/testudo/spacecorsair/business/loot/LootRarety;->LEGENDARY:Lfr/testudo/spacecorsair/business/loot/LootRarety;
+
+    if-eq v2, v3, :cond_35
+
+    :cond_31
+    invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLoot;->legendaryAbove(I)Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    move-result-object v0
+
+    .line 275
+    :cond_35
+    if-nez v0, :cond_3d
 
     const/16 v0, 0x3e7
 
@@ -2188,11 +2350,11 @@
 
     move-result-object v0
 
-    .line 274
-    :cond_2b
+    .line 276
+    :cond_3d
     invoke-static {p0, v0}, Lfr/testudo/spacecorsair/mod/ModLoot;->drop(Lfr/testudo/spacecorsair/business/Element;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)V
 
-    .line 275
+    .line 277
     return-void
 .end method
 
@@ -2552,12 +2714,12 @@
     .registers 6
 
     .prologue
-    .line 360
+    .line 376
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 361
+    .line 377
     invoke-static {}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->values()[Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
     move-result-object v3
@@ -2573,7 +2735,7 @@
 
     aget-object v0, v3, v1
 
-    .line 363
+    .line 379
     :try_start_10
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModRep;->secretIndex(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
@@ -2599,7 +2761,7 @@
     :try_end_27
     .catch Ljava/lang/Throwable; {:try_start_10 .. :try_end_27} :catch_2b
 
-    .line 361
+    .line 377
     :cond_27
     :goto_27
     add-int/lit8 v0, v1, 0x1
@@ -2608,18 +2770,18 @@
 
     goto :goto_c
 
-    .line 364
+    .line 380
     :catch_2b
     move-exception v0
 
-    .line 365
+    .line 381
     const-string v5, "ModLoot.secretItem"
 
     invoke-static {v5, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     goto :goto_27
 
-    .line 368
+    .line 384
     :cond_32
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
