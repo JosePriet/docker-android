@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 240
+    .line 259
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModLogin$2;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 4
 
     .prologue
-    .line 242
+    .line 261
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2$1;->this$0:Lfr/testudo/spacecorsair/mod/ModLogin$2;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModLogin$2;->val$claim:Ljava/lang/String;
@@ -57,10 +57,10 @@
     # setter for: Lfr/testudo/spacecorsair/mod/ModLogin;->claimNow:Z
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLogin;->access$102(Z)Z
 
-    .line 243
+    .line 262
     :cond_e
     invoke-static {}, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->resume()V
 
-    .line 244
+    .line 263
     return-void
 .end method

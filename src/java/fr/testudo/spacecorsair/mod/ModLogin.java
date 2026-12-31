@@ -47,16 +47,33 @@ final class ModLogin {
         return today > lastDay && now - lastMs >= GAP_MS;
     }
 
-    /** One line per day for the popup. */
-    static String rewardText(int day) {
+    /**
+     * Credit days scale with the pilot's level (owner 2026-12-31): the level 1 amount x bounty per kill at the level /
+     * bounty at level 1 x (1 - cut), rounded to 1,000. The cut grows evenly from none at level 1 to 20% at level 20, then
+     * to 50% at level 40. Totals: 185,000 at level 1, 2,486,000 at 20, 3,470,000 at 40.
+     */
+    static float cut(int level) {
+        if (level <= 1) return 0f;
+        if (level <= 20) return 0.2f * (level - 1) / 19f;
+        return Math.min(0.5f, 0.2f + 0.3f * (level - 20) / 20f);
+    }
+
+    static int scaled(int base, int level) {
+        int l = Math.max(1, Math.min(ModV34.CAP, level));
+        double v = base * (double) ModV34.bounty(l) / ModV34.bounty(1) * (1 - cut(l));
+        return (int) (Math.round(v / 1000.0) * 1000);
+    }
+
+    /** One line per day for the popup, with the credit amounts for this level. */
+    static String rewardText(int day, int level) {
         switch (day) {
-            case 1: return credits(C_DAY1);
+            case 1: return credits(scaled(C_DAY1, level));
             case 2: return REPAIR_KITS + " " + tr("instant repair kits", "kits de reparación instantánea");
-            case 3: return credits(C_DAY3);
+            case 3: return credits(scaled(C_DAY3, level));
             case 4: return tr("A random rare item for your level", "Un objeto raro al azar para tu nivel");
-            case 5: return credits(C_DAY5);
+            case 5: return credits(scaled(C_DAY5, level));
             case 6: return tr("Free ship: Hornet (flyable from level ", "Nave gratis: Hornet (pilotable desde el nivel ") + shipLevel() + ")";
-            case 7: return tr("A random legendary item you can equip, plus ", "Un objeto legendario al azar que puedas equipar, más ") + credits(C_DAY7);
+            case 7: return tr("A random legendary item you can equip, plus ", "Un objeto legendario al azar que puedas equipar, más ") + credits(scaled(C_DAY7, level));
             default: return "";
         }
     }
@@ -152,14 +169,14 @@ final class ModLogin {
         PlayerInfo pi = ObjectRegistry.INSTANCE.game.playerInfo;
         StringBuilder s = new StringBuilder();
         switch (day) {
-            case 1: pay(C_DAY1, s); break;
+            case 1: pay(scaled(C_DAY1, pi.level), s); break;
             case 2:
                 for (int i = 0; i < REPAIR_KITS; i++) item(SpaceObjectType.instaRepair, s, false);
                 s.append(REPAIR_KITS).append(" x ").append(Mod.label(SpaceObjectType.instaRepair));
                 break;
-            case 3: pay(C_DAY3, s); break;
+            case 3: pay(scaled(C_DAY3, pi.level), s); break;
             case 4: item(pick(LootRarety.RARE, pi.level), s, true); break;
-            case 5: pay(C_DAY5, s); break;
+            case 5: pay(scaled(C_DAY5, pi.level), s); break;
             case 6: {
                 SpaceObjectType hull = SpaceObjectType.valueOf(SHIP);
                 if (!pi.availShips.contains(hull)) {
@@ -176,7 +193,7 @@ final class ModLogin {
             case 7:
                 item(pick(LootRarety.LEGENDARY, pi.level), s, true);
                 s.append('\n');
-                pay(C_DAY7, s);
+                pay(scaled(C_DAY7, pi.level), s);
                 break;
             default: break;
         }
@@ -205,10 +222,12 @@ final class ModLogin {
     // ------------------------------------------------------------------ UI thread
 
     private static void offer(int day) {
+        int level = 1;
+        try { level = ObjectRegistry.INSTANCE.game.playerInfo.level; } catch (Throwable t) { /* level 1 amounts */ }
         StringBuilder b = new StringBuilder();
         for (int d = 1; d <= DAYS; d++) {
             b.append(d < day ? "\u2713 " : d == day ? "\u25B6 " : "\u2022 ")
-                .append(tr("Day ", "Día ")).append(d).append(": ").append(rewardText(d)).append('\n');
+                .append(tr("Day ", "Día ")).append(d).append(": ").append(rewardText(d, level)).append('\n');
         }
         b.append('\n').append(tr("One reward per day you play. Missed days are kept.",
             "Una recompensa por cada día que juegues. Los días perdidos se guardan."));

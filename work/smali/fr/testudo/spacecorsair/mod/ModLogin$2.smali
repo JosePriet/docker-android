@@ -37,7 +37,7 @@
     .end annotation
 
     .prologue
-    .line 235
+    .line 254
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2;->val$a:Lfr/testudo/spacecorsair/activity/Main;
 
     iput-object p2, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2;->val$title:Ljava/lang/String;
@@ -57,7 +57,7 @@
     .registers 4
 
     .prologue
-    .line 238
+    .line 257
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -65,7 +65,7 @@
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/game/Game;->pause()V
 
-    .line 239
+    .line 258
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2;->val$a:Lfr/testudo/spacecorsair/activity/Main;
@@ -90,7 +90,7 @@
 
     move-result-object v1
 
-    .line 240
+    .line 259
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2;->val$claim:Ljava/lang/String;
 
     if-eqz v0, :cond_3a
@@ -106,12 +106,12 @@
 
     move-result-object v0
 
-    .line 245
+    .line 264
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object v0
 
-    .line 246
+    .line 265
     iget-object v1, p0, Lfr/testudo/spacecorsair/mod/ModLogin$2;->val$claim:Ljava/lang/String;
 
     if-eqz v1, :cond_39
@@ -119,12 +119,12 @@
     # setter for: Lfr/testudo/spacecorsair/mod/ModLogin;->dlg:Landroid/app/AlertDialog;
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLogin;->access$002(Landroid/app/AlertDialog;)Landroid/app/AlertDialog;
 
-    .line 250
+    .line 269
     :cond_39
     :goto_39
     return-void
 
-    .line 240
+    .line 259
     :cond_3a
     const-string v0, "OK"
 
@@ -136,11 +136,11 @@
 
     goto :goto_25
 
-    .line 247
+    .line 266
     :catch_41
     move-exception v0
 
-    .line 248
+    .line 267
     :try_start_42
     invoke-static {}, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->resume()V
     :try_end_45

@@ -13,6 +13,11 @@ public class VLogin {
 
     static final long H = 3600L * 1000;
 
+    static int total(int lvl) {
+        return ModLogin.scaled(ModLogin.C_DAY1, lvl) + ModLogin.scaled(ModLogin.C_DAY3, lvl)
+            + ModLogin.scaled(ModLogin.C_DAY5, lvl) + ModLogin.scaled(ModLogin.C_DAY7, lvl);
+    }
+
     static int key(int y, int m, int d) { return ModLogin.dayKey(new GregorianCalendar(y, m, d)); }
 
     public static void main(String[] a) {
@@ -32,8 +37,22 @@ public class VLogin {
         is("after day 7: event over", !ModLogin.due(7, d0, t0, key(2027, Calendar.FEBRUARY, 1), t0 + 40 * 24 * H));
         is("bad count ignored", !ModLogin.due(-1, 0, 0, d0, t0));
 
-        for (int d = 1; d <= 7; d++) is("day " + d + " has text", ModLogin.rewardText(d).length() > 0);
+        for (int d = 1; d <= 7; d++) is("day " + d + " has text", ModLogin.rewardText(d, 1).length() > 0);
         is("credits add up to 185,000", ModLogin.C_DAY1 + ModLogin.C_DAY3 + ModLogin.C_DAY5 + ModLogin.C_DAY7 == 185000);
+        int prev = 0;
+        boolean up = true;
+        for (int lvl = 0; lvl <= 40; lvl++) {
+            int t = total(lvl);
+            if (t < prev) { up = false; System.out.println("VLogin total drops at level " + lvl + ": " + t + " < " + prev); }
+            prev = t;
+            if (lvl == 1 || lvl == 5 || lvl == 10 || lvl == 20 || lvl == 30 || lvl == 40)
+                System.out.println("VLogin L" + lvl + " credits " + ModLogin.scaled(ModLogin.C_DAY1, lvl) + " " + ModLogin.scaled(ModLogin.C_DAY3, lvl)
+                    + " " + ModLogin.scaled(ModLogin.C_DAY5, lvl) + " " + ModLogin.scaled(ModLogin.C_DAY7, lvl) + " total " + t);
+        }
+        is("level 0 and 1 pay the base amounts", total(0) == 185000 && total(1) == 185000);
+        is("level 20 total 2,486,000 (20% cut)", total(20) == 2486000);
+        is("level 40 total 3,470,000 (50% cut)", total(40) == 3470000);
+        is("amounts never drop as the level rises", up);
         is("Hornet exists", SpaceObjectType.valueOf(ModLogin.SHIP) != null);
         System.out.println("VLogin Hornet level " + ModLogin.shipLevel());
 

@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 221
+    .line 240
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 2
 
     .prologue
-    .line 223
+    .line 242
     :try_start_0
     # getter for: Lfr/testudo/spacecorsair/mod/ModLogin;->dlg:Landroid/app/AlertDialog;
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLogin;->access$000()Landroid/app/AlertDialog;
@@ -62,12 +62,12 @@
     :try_end_17
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_17} :catch_18
 
-    .line 224
+    .line 243
     :cond_17
     :goto_17
     return-void
 
-    .line 223
+    .line 242
     :catch_18
     move-exception v0
 

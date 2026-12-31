@@ -5,7 +5,8 @@ Base: sc-mod-workspace b9a17bad. Not released. No emulator run.
 
 ## Asked
 1. `ModLogin.java` (new): 7 rewards, one per calendar day the game is opened.
-   - Day 1: 10,000 credits. Day 2: 3 instant repair kits. Day 3: 25,000. Day 4: random rare item at or below the pilot's level (prefers items within 6 levels). Day 5: 50,000. Day 6: Hornet (flyable from level 10); if already owned, its price (80,000) in credits. Day 7: random legendary item the pilot can equip now, plus 100,000.
+   - Credit days scale with the level at claim time (owner 2026-12-31 05:20-05:21 UTC): level 1 amount x bounty per kill at the level / bounty at level 1 x (1 - cut), rounded to 1,000; cut 0 at level 1, even steps to 20% at level 20, then to 50% at level 40. Totals: L1 185,000; L5 662,000; L10 1,295,000; L20 2,486,000; L30 3,225,000; L40 3,470,000. The owned-Hornet payout stays a fixed 80,000.
+   - Day 1: 10,000 credits (at level 1). Day 2: 3 instant repair kits. Day 3: 25,000. Day 4: random rare item at or below the pilot's level (prefers items within 6 levels). Day 5: 50,000. Day 6: Hornet (flyable from level 10); if already owned, its price (80,000) in credits. Day 7: random legendary item the pilot can equip now, plus 100,000.
    - Day 7 pool leaves out faction weapons, faction secrets, ship-locked gear (alien, Megatron, Phoenix Lance), the DEV kit and the stock debug shield. Day 4 leaves out ship-locked gear and DEV items.
    - Missed days lose nothing. A claim needs a new phone date and 12 hours since the last claim. A clock set back blocks claims until it passes the last claim again. Year change handled.
    - New and existing saves. State in the per-save `modqol` prefs (`login_n`, `login_day`, `login_ms`); the test profile has its own.
