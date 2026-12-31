@@ -409,6 +409,7 @@ public class Mod {
             ModReaver.tick(ps, j);   // owner 2026-12-02: Reaver blood drain (player, enemy Reavers, co-op guest)
             ModMonoBurn.tick(ps, j);   // v69: Monolith s5 burn aura (owner 2026-12-08)
             ModDimension.tick(ps, j);   // v67 Kre'tari dimension shift (player, Kre'tari NPCs, Brood-Mother enrage)
+            ModLogin.tick(ps, j);   // owner 2026-12-31: 7-day beginner login rewards
         } catch (Exception e) {
             // v17 visuals never break the frame
         }
