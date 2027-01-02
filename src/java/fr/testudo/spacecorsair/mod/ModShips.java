@@ -762,6 +762,7 @@ public class ModShips {
     // ------------------------------------------------------------------ skills
 
     public static float cargoMult() {
+        if (ModTestMode.on) return 100.0f;   // the test hold carries the 67 gear batch 1 items (2,700 t) and still has room
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             Hull h = ps == null ? null : hullFor(ps.shipSpec);

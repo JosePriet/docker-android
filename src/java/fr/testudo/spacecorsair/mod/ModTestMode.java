@@ -332,11 +332,29 @@ public final class ModTestMode {
                 for (SpaceObjectType m : maps) if (!lp.unlockedMapAndTreasures.contains(m)) lp.unlockedMapAndTreasures.add(m);
                 ModDev.ev("v40test", "map sectors " + lp.visitedLevels.size() + "/" + LevelId.values().length);
             }
+            newGear();
             topUp();
             Context c = ObjectRegistry.INSTANCE.mainActivity;
             if (c != null) Toast.makeText(c, ModLang.tr("TEST MODE: this profile is separate from your normal save."), Toast.LENGTH_LONG).show();
         } catch (Throwable t) {
             android.util.Log.w("ModTestMode", "grants " + t);
+        }
+    }
+
+    /** Owner 2027-01-02: one of each gear batch 1 item in the hold, so drop-only gear can be tested (missing ones come back at every start). */
+    private static void newGear() {
+        try {
+            Inventory inv = ObjectRegistry.INSTANCE.game.playerCurrentShipInventory;
+            if (inv == null) return;
+            int added = 0;
+            for (SpaceObjectType t : SpaceObjectType.values()) {
+                if (!ModGear.batch1(t) || inv.getQuantityOf(t) > 0) continue;
+                inv.forceAddObject(fr.testudo.spacecorsair.business.loot.SpaceObject.of(t));
+                added++;
+            }
+            ModDev.ev("v40test", "new gear +" + added);
+        } catch (Throwable t) {
+            ModFault.log("ModTestMode.newGear", t);
         }
     }
 

@@ -134,6 +134,14 @@ public final class ModGear {
         return -1;
     }
 
+    /** One of the 67 items of gear batch 1 (these 22 and the 45 extra-tier guns). */
+    static boolean batch1(SpaceObjectType t) {
+        if (indexOf(t) >= 0) return true;
+        GearSpec g = t == null ? null : t.getGearSpec();
+        for (GearSpec[] f : ModWeapons.XSPECS) for (GearSpec s : f) if (s == g) return true;
+        return false;
+    }
+
     // ------------------------------------------------------------------ late shields
     private static int shieldIndex(ShieldSpec s) {
         if (s == null) return -1;

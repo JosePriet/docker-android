@@ -67,7 +67,10 @@ public class VGear {
             if (gun || ModGear.indexOf(t) >= 0) { fresh.add(t); names.add(gun ? ModWeapons.label(t) : ModGear.label(t)); }
         }
         is("67 new items, " + fresh.size(), fresh.size() == 67 && ordinals == 0);
-        is("67 different names", names.size() == 67 && !names.contains(null));
+        int hold = 0;
+        for (SpaceObjectType t : SpaceObjectType.values()) if (ModGear.batch1(t)) hold++;
+        is("test mode hold gets exactly these 67", hold == 67);
+        is("67 different names",names.size() == 67 && !names.contains(null));
         boolean rar = true, eq = true, txt = true;
         for (SpaceObjectType t : fresh) {
             rar &= t.getRarety() == t.getGearSpec().rarety;

@@ -81,7 +81,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->PREFS:[Ljava/lang/String;
 
-    .line 493
+    .line 511
     const/16 v0, 0xa
 
     new-array v0, v0, [J
@@ -109,23 +109,23 @@
 
     const/4 v0, 0x0
 
-    .line 498
+    .line 516
     sget-object v2, Lfr/testudo/spacecorsair/game/achievements/Achievement;->killByTheDev:Lfr/testudo/spacecorsair/game/achievements/Achievement;
 
     if-eq p1, v2, :cond_7
 
-    .line 509
+    .line 527
     :goto_6
     return v0
 
-    .line 500
+    .line 518
     :cond_7
     :try_start_7
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 501
+    .line 519
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->taps:[J
 
     const/4 v4, 0x1
@@ -138,21 +138,21 @@
 
     invoke-static {v0, v4, v5, v6, v7}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 502
+    .line 520
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->taps:[J
 
     const/16 v4, 0x9
 
     aput-wide v2, v0, v4
 
-    .line 503
+    .line 521
     sget v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->tapCount:I
 
     add-int/lit8 v0, v0, 0x1
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->tapCount:I
 
-    .line 504
+    .line 522
     const-string v0, "v40test"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -177,7 +177,7 @@
 
     invoke-static {v0, v4}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 505
+    .line 523
     sget v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->tapCount:I
 
     const/16 v4, 0xa
@@ -208,10 +208,10 @@
     :goto_53
     move v0, v1
 
-    .line 509
+    .line 527
     goto :goto_6
 
-    .line 506
+    .line 524
     :catch_55
     move-exception v0
 
@@ -222,12 +222,12 @@
     .registers 2
 
     .prologue
-    .line 514
+    .line 532
     const/4 v0, 0x0
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->tapCount:I
 
-    .line 515
+    .line 533
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v0, :cond_c
@@ -236,7 +236,7 @@
 
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTestMode;->showButton(Landroid/app/Activity;)V
 
-    .line 516
+    .line 534
     :cond_c
     return-void
 .end method
@@ -262,7 +262,7 @@
 
     if-nez v0, :cond_12
 
-    .line 341
+    .line 342
     :cond_e
     :goto_e
     return-void
@@ -557,14 +557,17 @@
 
     .line 335
     :cond_106
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTestMode;->topUp()V
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTestMode;->newGear()V
 
     .line 336
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTestMode;->topUp()V
+
+    .line 337
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->mainActivity:Lfr/testudo/spacecorsair/activity/Main;
 
-    .line 337
+    .line 338
     if-eqz v0, :cond_e
 
     const-string v1, "TEST MODE: this profile is separate from your normal save."
@@ -580,16 +583,16 @@
     move-result-object v0
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
-    :try_end_11d
-    .catch Ljava/lang/Throwable; {:try_start_12 .. :try_end_11d} :catch_11f
+    :try_end_120
+    .catch Ljava/lang/Throwable; {:try_start_12 .. :try_end_120} :catch_122
 
     goto/16 :goto_e
 
-    .line 338
-    :catch_11f
+    .line 339
+    :catch_122
     move-exception v0
 
-    .line 339
+    .line 340
     const-string v1, "ModTestMode"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -958,17 +961,17 @@
 
     const/4 v1, -0x1
 
-    .line 450
+    .line 468
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModPrologue;->active:Z
 
     if-eqz v2, :cond_7
 
-    .line 455
+    .line 473
     :cond_6
     :goto_6
     return v0
 
-    .line 451
+    .line 469
     :cond_7
     sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
@@ -978,7 +981,7 @@
 
     goto :goto_6
 
-    .line 453
+    .line 471
     :cond_d
     :try_start_d
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTestMode;->sector(Lfr/testudo/spacecorsair/game/levels/LevelId;)Z
@@ -1003,13 +1006,13 @@
 
     goto :goto_6
 
-    .line 454
+    .line 472
     :catch_1f
     move-exception v0
 
     move v0, v1
 
-    .line 455
+    .line 473
     goto :goto_6
 .end method
 
@@ -1017,30 +1020,30 @@
     .registers 4
 
     .prologue
-    .line 586
+    .line 604
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v0, :cond_35
 
-    .line 587
+    .line 605
     const-string v0, "Log out of test mode? The game restarts on your normal save, as it was when you logged in."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 589
+    .line 607
     :goto_a
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 590
+    .line 608
     invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    .line 591
+    .line 609
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v0, :cond_3c
@@ -1062,7 +1065,7 @@
 
     const-string v1, "Cancel"
 
-    .line 594
+    .line 612
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1073,13 +1076,13 @@
 
     move-result-object v0
 
-    .line 595
+    .line 613
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 596
+    .line 614
     return-void
 
-    .line 588
+    .line 606
     :cond_35
     const-string v0, "Log in to test mode? The game saves and restarts on a separate test profile: max level, everything unlocked, whole map visible, every mission repeatable, free instant jumps. Your normal save is kept apart and comes back when you log out."
 
@@ -1089,7 +1092,7 @@
 
     goto :goto_a
 
-    .line 591
+    .line 609
     :cond_3c
     const-string v0, "LOG IN"
 
@@ -1256,7 +1259,7 @@
     .registers 2
 
     .prologue
-    .line 460
+    .line 478
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModPrologue;->active:Z
 
     if-eqz v0, :cond_6
@@ -1320,7 +1323,7 @@
     .registers 5
 
     .prologue
-    .line 404
+    .line 422
     if-eqz p0, :cond_d
 
     :try_start_2
@@ -1336,12 +1339,12 @@
 
     if-gtz v0, :cond_e
 
-    .line 415
+    .line 433
     :cond_d
     :goto_d
     return-void
 
-    .line 405
+    .line 423
     :cond_e
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -1353,12 +1356,12 @@
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/business/player/PlayerGear;->playerShip:Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    .line 406
+    .line 424
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v2
 
-    .line 407
+    .line 425
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->hulledShip:Ljava/lang/Object;
 
     if-eq v0, v1, :cond_27
@@ -1371,7 +1374,7 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->hullUntil:J
 
-    .line 408
+    .line 426
     :cond_27
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->hullUntil:J
 
@@ -1387,17 +1390,17 @@
 
     if-gez v0, :cond_d
 
-    .line 409
+    .line 427
     iget v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
 
     iput v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->life:F
 
-    .line 410
+    .line 428
     const/high16 v0, 0x42c80000    # 100.0f
 
     iput v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->lifeInPourc:F
 
-    .line 411
+    .line 429
     const-string v0, "v40test"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1430,7 +1433,7 @@
 
     goto :goto_d
 
-    .line 412
+    .line 430
     :catch_5c
     move-exception v0
 
@@ -1441,7 +1444,7 @@
     .registers 2
 
     .prologue
-    .line 463
+    .line 481
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v0, :cond_6
@@ -1461,7 +1464,7 @@
     .registers 1
 
     .prologue
-    .line 470
+    .line 488
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v0, :cond_6
@@ -2052,7 +2055,7 @@
     .registers 7
 
     .prologue
-    .line 346
+    .line 364
     :try_start_0
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -2060,12 +2063,12 @@
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/game/Game;->playerInfo:Lfr/testudo/spacecorsair/business/player/PlayerInfo;
 
-    .line 347
+    .line 365
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->levelProperties:Lfr/testudo/spacecorsair/game/levels/LevelsGlobalProperties;
 
-    .line 348
+    .line 366
     const-string v2, "v40test"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2134,7 +2137,7 @@
 
     iget-object v3, v3, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
 
-    .line 349
+    .line 367
     invoke-virtual {v3}, Lfr/testudo/spacecorsair/business/player/Inventory;->getCredit()J
 
     move-result-wide v4
@@ -2163,7 +2166,7 @@
 
     move-result-object v3
 
-    .line 350
+    .line 368
     if-nez v1, :cond_8e
 
     const/4 v0, -0x1
@@ -2197,14 +2200,14 @@
 
     move-result-object v0
 
-    .line 348
+    .line 366
     invoke-static {v2, v0}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 354
+    .line 372
     :goto_8d
     return-void
 
-    .line 350
+    .line 368
     :cond_8e
     iget-object v0, v1, Lfr/testudo/spacecorsair/game/levels/LevelsGlobalProperties;->visitedLevels:Ljava/util/List;
 
@@ -2216,11 +2219,11 @@
 
     goto :goto_6e
 
-    .line 351
+    .line 369
     :catch_95
     move-exception v0
 
-    .line 352
+    .line 370
     const-string v1, "v40test"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2266,7 +2269,7 @@
     .registers 2
 
     .prologue
-    .line 467
+    .line 485
     if-nez p0, :cond_a
 
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
@@ -2287,6 +2290,117 @@
     const/4 v0, 0x0
 
     goto :goto_b
+.end method
+
+.method private static newGear()V
+    .registers 7
+
+    .prologue
+    const/4 v2, 0x0
+
+    .line 347
+    :try_start_1
+    sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
+
+    iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
+
+    iget-object v3, v0, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
+
+    .line 348
+    if-nez v3, :cond_a
+
+    .line 359
+    :goto_9
+    return-void
+
+    .line 350
+    :cond_a
+    invoke-static {}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->values()[Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
+
+    move-result-object v4
+
+    array-length v5, v4
+
+    move v1, v2
+
+    move v0, v2
+
+    :goto_11
+    if-ge v1, v5, :cond_2e
+
+    aget-object v2, v4, v1
+
+    .line 351
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModGear;->batch1(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_21
+
+    invoke-virtual {v3, v2}, Lfr/testudo/spacecorsair/business/player/Inventory;->getQuantityOf(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
+
+    move-result v6
+
+    if-lez v6, :cond_24
+
+    .line 350
+    :cond_21
+    :goto_21
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_11
+
+    .line 352
+    :cond_24
+    invoke-static {v2}, Lfr/testudo/spacecorsair/business/loot/SpaceObject;->of(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Lfr/testudo/spacecorsair/business/loot/SpaceObject;
+
+    move-result-object v2
+
+    invoke-virtual {v3, v2}, Lfr/testudo/spacecorsair/business/player/Inventory;->forceAddObject(Lfr/testudo/spacecorsair/business/loot/SpaceObject;)V
+
+    .line 353
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_21
+
+    .line 355
+    :cond_2e
+    const-string v1, "v40test"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "new gear +"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_46
+    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_46} :catch_47
+
+    goto :goto_9
+
+    .line 356
+    :catch_47
+    move-exception v0
+
+    .line 357
+    const-string v1, "ModTestMode.newGear"
+
+    invoke-static {v1, v0}, Lfr/testudo/spacecorsair/mod/ModFault;->log(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_9
 .end method
 
 .method static profileMarker(Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
@@ -3049,7 +3163,7 @@
     .registers 3
 
     .prologue
-    .line 357
+    .line 375
     if-eqz p0, :cond_10
 
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/game/levels/LevelId;->name()Ljava/lang/String;
@@ -3085,7 +3199,7 @@
 
     const/high16 v8, 0x40800000    # 4.0f
 
-    .line 522
+    .line 540
     const v0, 0x1020002
 
     :try_start_9
@@ -3095,7 +3209,7 @@
 
     check-cast v0, Landroid/view/ViewGroup;
 
-    .line 523
+    .line 541
     if-eqz v0, :cond_19
 
     const-string v1, "corsair_testmode_btn"
@@ -3106,23 +3220,23 @@
 
     if-eqz v1, :cond_1a
 
-    .line 583
+    .line 601
     :cond_19
     :goto_19
     return-void
 
-    .line 524
+    .line 542
     :cond_1a
     new-instance v2, Landroid/widget/Button;
 
     invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
-    .line 525
+    .line 543
     const-string v1, "corsair_testmode_btn"
 
     invoke-virtual {v2, v1}, Landroid/widget/Button;->setTag(Ljava/lang/Object;)V
 
-    .line 526
+    .line 544
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v1, :cond_1a0
@@ -3136,19 +3250,19 @@
     :goto_2e
     invoke-virtual {v2, v1}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
 
-    .line 527
+    .line 545
     const/4 v1, 0x2
 
     const/high16 v3, 0x41300000    # 11.0f
 
     invoke-virtual {v2, v1, v3}, Landroid/widget/Button;->setTextSize(IF)V
 
-    .line 528
+    .line 546
     const/4 v1, -0x1
 
     invoke-virtual {v2, v1}, Landroid/widget/Button;->setTextColor(I)V
 
-    .line 529
+    .line 547
     sget-boolean v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-eqz v1, :cond_1a8
@@ -3158,7 +3272,7 @@
     :goto_42
     invoke-virtual {v2, v1}, Landroid/widget/Button;->setBackgroundColor(I)V
 
-    .line 530
+    .line 548
     invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -3168,117 +3282,6 @@
     move-result-object v1
 
     iget v1, v1, Landroid/util/DisplayMetrics;->density:F
-
-    .line 531
-    mul-float v3, v9, v1
-
-    float-to-int v3, v3
-
-    mul-float v4, v8, v1
-
-    float-to-int v4, v4
-
-    mul-float v5, v9, v1
-
-    float-to-int v5, v5
-
-    mul-float v6, v8, v1
-
-    float-to-int v6, v6
-
-    invoke-virtual {v2, v3, v4, v5, v6}, Landroid/widget/Button;->setPadding(IIII)V
-
-    .line 532
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinHeight(I)V
-
-    .line 533
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinimumHeight(I)V
-
-    .line 534
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinWidth(I)V
-
-    .line 535
-    const/4 v3, 0x0
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinimumWidth(I)V
-
-    .line 536
-    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/4 v4, -0x2
-
-    const/4 v5, -0x2
-
-    const/16 v6, 0x35
-
-    invoke-direct {v3, v4, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    .line 537
-    const/4 v4, 0x0
-
-    mul-float v5, v10, v1
-
-    float-to-int v5, v5
-
-    mul-float v6, v10, v1
-
-    float-to-int v6, v6
-
-    const/4 v7, 0x0
-
-    invoke-virtual {v3, v4, v5, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
-
-    .line 538
-    new-instance v4, Lfr/testudo/spacecorsair/mod/ModTestMode$1;
-
-    invoke-direct {v4, p0}, Lfr/testudo/spacecorsair/mod/ModTestMode$1;-><init>(Landroid/app/Activity;)V
-
-    invoke-virtual {v2, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 541
-    invoke-virtual {v0, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 543
-    new-instance v2, Landroid/widget/Button;
-
-    invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
-
-    .line 544
-    const-string v3, "corsair_testmode_btnprologue"
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setTag(Ljava/lang/Object;)V
-
-    .line 545
-    const-string v3, "REPLAY PROLOGUE"
-
-    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
-
-    .line 546
-    const/4 v3, 0x2
-
-    const/high16 v4, 0x41300000    # 11.0f
-
-    invoke-virtual {v2, v3, v4}, Landroid/widget/Button;->setTextSize(IF)V
-
-    .line 547
-    const/4 v3, -0x1
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setTextColor(I)V
-
-    .line 548
-    const v3, -0x3395c5c6    # -6.140132E7f
-
-    invoke-virtual {v2, v3}, Landroid/widget/Button;->setBackgroundColor(I)V
 
     .line 549
     mul-float v3, v9, v1
@@ -3333,9 +3336,7 @@
     .line 555
     const/4 v4, 0x0
 
-    const/high16 v5, 0x42200000    # 40.0f
-
-    mul-float/2addr v5, v1
+    mul-float v5, v10, v1
 
     float-to-int v5, v5
 
@@ -3348,19 +3349,14 @@
     invoke-virtual {v3, v4, v5, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
 
     .line 556
-    new-instance v4, Lfr/testudo/spacecorsair/mod/ModTestMode$2;
+    new-instance v4, Lfr/testudo/spacecorsair/mod/ModTestMode$1;
 
-    invoke-direct {v4, p0}, Lfr/testudo/spacecorsair/mod/ModTestMode$2;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v4, p0}, Lfr/testudo/spacecorsair/mod/ModTestMode$1;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v2, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 559
     invoke-virtual {v0, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 560
-    sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
-
-    if-eqz v2, :cond_165
 
     .line 561
     new-instance v2, Landroid/widget/Button;
@@ -3368,30 +3364,14 @@
     invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
 
     .line 562
-    const-string v3, "corsair_testmode_btnperf"
+    const-string v3, "corsair_testmode_btnprologue"
 
     invoke-virtual {v2, v3}, Landroid/widget/Button;->setTag(Ljava/lang/Object;)V
 
     .line 563
-    new-instance v3, Ljava/lang/StringBuilder;
+    const-string v3, "REPLAY PROLOGUE"
 
-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v4, "PERF: "
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->switchLabel()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -3410,7 +3390,7 @@
     invoke-virtual {v2, v3}, Landroid/widget/Button;->setTextColor(I)V
 
     .line 566
-    const v3, -0x33c5a5c6    # -4.8851176E7f
+    const v3, -0x3395c5c6    # -6.140132E7f
 
     invoke-virtual {v2, v3}, Landroid/widget/Button;->setBackgroundColor(I)V
 
@@ -3467,6 +3447,140 @@
     .line 573
     const/4 v4, 0x0
 
+    const/high16 v5, 0x42200000    # 40.0f
+
+    mul-float/2addr v5, v1
+
+    float-to-int v5, v5
+
+    mul-float v6, v10, v1
+
+    float-to-int v6, v6
+
+    const/4 v7, 0x0
+
+    invoke-virtual {v3, v4, v5, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
+
+    .line 574
+    new-instance v4, Lfr/testudo/spacecorsair/mod/ModTestMode$2;
+
+    invoke-direct {v4, p0}, Lfr/testudo/spacecorsair/mod/ModTestMode$2;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {v2, v4}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 577
+    invoke-virtual {v0, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 578
+    sget-boolean v2, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
+
+    if-eqz v2, :cond_165
+
+    .line 579
+    new-instance v2, Landroid/widget/Button;
+
+    invoke-direct {v2, p0}, Landroid/widget/Button;-><init>(Landroid/content/Context;)V
+
+    .line 580
+    const-string v3, "corsair_testmode_btnperf"
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setTag(Ljava/lang/Object;)V
+
+    .line 581
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "PERF: "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-static {}, Lfr/testudo/spacecorsair/mod/ModPerf;->switchLabel()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setText(Ljava/lang/CharSequence;)V
+
+    .line 582
+    const/4 v3, 0x2
+
+    const/high16 v4, 0x41300000    # 11.0f
+
+    invoke-virtual {v2, v3, v4}, Landroid/widget/Button;->setTextSize(IF)V
+
+    .line 583
+    const/4 v3, -0x1
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setTextColor(I)V
+
+    .line 584
+    const v3, -0x33c5a5c6    # -4.8851176E7f
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setBackgroundColor(I)V
+
+    .line 585
+    mul-float v3, v9, v1
+
+    float-to-int v3, v3
+
+    mul-float v4, v8, v1
+
+    float-to-int v4, v4
+
+    mul-float v5, v9, v1
+
+    float-to-int v5, v5
+
+    mul-float v6, v8, v1
+
+    float-to-int v6, v6
+
+    invoke-virtual {v2, v3, v4, v5, v6}, Landroid/widget/Button;->setPadding(IIII)V
+
+    .line 586
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinHeight(I)V
+
+    .line 587
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinimumHeight(I)V
+
+    .line 588
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinWidth(I)V
+
+    .line 589
+    const/4 v3, 0x0
+
+    invoke-virtual {v2, v3}, Landroid/widget/Button;->setMinimumWidth(I)V
+
+    .line 590
+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v4, -0x2
+
+    const/4 v5, -0x2
+
+    const/16 v6, 0x35
+
+    invoke-direct {v3, v4, v5, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 591
+    const/4 v4, 0x0
+
     const/high16 v5, 0x42940000    # 74.0f
 
     mul-float/2addr v5, v1
@@ -3481,17 +3595,17 @@
 
     invoke-virtual {v3, v4, v5, v1, v6}, Landroid/widget/FrameLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 574
+    .line 592
     new-instance v1, Lfr/testudo/spacecorsair/mod/ModTestMode$3;
 
     invoke-direct {v1, v2}, Lfr/testudo/spacecorsair/mod/ModTestMode$3;-><init>(Landroid/widget/Button;)V
 
     invoke-virtual {v2, v1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 577
+    .line 595
     invoke-virtual {v0, v2, v3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 579
+    .line 597
     :cond_165
     const-string v1, "v40test"
 
@@ -3526,11 +3640,11 @@
 
     goto/16 :goto_19
 
-    .line 580
+    .line 598
     :catch_185
     move-exception v0
 
-    .line 581
+    .line 599
     const-string v1, "ModTestMode"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -3555,7 +3669,7 @@
 
     goto/16 :goto_19
 
-    .line 526
+    .line 544
     :cond_1a0
     :try_start_1a0
     const-string v1, "LOGIN"
@@ -3566,13 +3680,13 @@
 
     goto/16 :goto_2e
 
-    .line 529
+    .line 547
     :cond_1a8
     const v1, -0x33d5b596    # -4.464068E7f
 
     goto/16 :goto_42
 
-    .line 579
+    .line 597
     :cond_1ad
     const-string v0, "login"
     :try_end_1af
@@ -3761,7 +3875,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 601
+    .line 619
     :try_start_1
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModSave;->strictInputs:Z
 
@@ -3781,11 +3895,11 @@
     :try_end_11
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_11} :catch_11
 
-    .line 613
+    .line 631
     :catch_11
     move-exception v0
 
-    .line 614
+    .line 632
     const-string v1, "ModTestMode"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -3808,7 +3922,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 615
+    .line 633
     const-string v0, "Could not switch profiles."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3823,11 +3937,11 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 620
+    .line 638
     :goto_38
     return-void
 
-    .line 602
+    .line 620
     :cond_39
     :try_start_39
     const-string v0, "v40test"
@@ -3852,19 +3966,19 @@
 
     invoke-static {v0, v2}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 603
+    .line 621
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->storageManager:Lfr/testudo/spacecorsair/storage/StorageManager;
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/storage/StorageManager;->save()V
 
-    .line 604
+    .line 622
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v2
 
-    .line 605
+    .line 623
     sget-object v3, Lfr/testudo/spacecorsair/mod/ModTestMode;->PREFS:[Ljava/lang/String;
 
     array-length v4, v3
@@ -3902,7 +4016,7 @@
 
     goto :goto_60
 
-    .line 606
+    .line 624
     :cond_7d
     new-instance v0, Ljava/io/File;
 
@@ -3914,14 +4028,14 @@
 
     invoke-direct {v0, v3, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 607
+    .line 625
     sget-boolean v3, Lfr/testudo/spacecorsair/mod/ModSave;->strictInputs:Z
 
     if-eqz v3, :cond_b1
 
     invoke-static {v0, p1}, Lfr/testudo/spacecorsair/mod/ModTestMode;->replaceMarker(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 608
+    .line 626
     :goto_8f
     invoke-virtual {v2}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -3935,20 +4049,20 @@
 
     move-result-object v0
 
-    .line 609
+    .line 627
     if-eqz v0, :cond_a6
 
-    .line 610
+    .line 628
     const v2, 0x10008000
 
     invoke-virtual {v0, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 611
+    .line 629
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_a6
     .catch Ljava/lang/Throwable; {:try_start_39 .. :try_end_a6} :catch_11
 
-    .line 618
+    .line 636
     :cond_a6
     invoke-static {}, Landroid/os/Process;->myPid()I
 
@@ -3956,12 +4070,12 @@
 
     invoke-static {v0}, Landroid/os/Process;->killProcess(I)V
 
-    .line 619
+    .line 637
     invoke-static {v1}, Ljava/lang/System;->exit(I)V
 
     goto :goto_38
 
-    .line 607
+    .line 625
     :cond_b1
     :try_start_b1
     invoke-static {v0, p1}, Lfr/testudo/spacecorsair/mod/ModTestMode;->write(Ljava/io/File;Ljava/lang/String;)V
@@ -3975,14 +4089,14 @@
     .registers 7
 
     .prologue
-    .line 476
+    .line 494
     const-string v0, "corsair_tmjump"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->testValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 477
+    .line 495
     if-eqz v1, :cond_10
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->tJump:Ljava/lang/String;
@@ -3993,16 +4107,16 @@
 
     if-eqz v0, :cond_11
 
-    .line 489
+    .line 507
     :cond_10
     :goto_10
     return-void
 
-    .line 478
+    .line 496
     :cond_11
     sput-object v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->tJump:Ljava/lang/String;
 
-    .line 480
+    .line 498
     :try_start_13
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -4012,7 +4126,7 @@
 
     move-result-object v0
 
-    .line 481
+    .line 499
     sget-object v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v2, v2, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -4025,7 +4139,7 @@
 
     move-result v2
 
-    .line 482
+    .line 500
     const-string v3, "v40test"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -4066,7 +4180,7 @@
 
     move-result-object v4
 
-    .line 483
+    .line 501
     invoke-static {v0}, Lfr/testudo/spacecorsair/business/world/PathFinder;->canJumpTo(Lfr/testudo/spacecorsair/game/levels/LevelId;)Z
 
     move-result v5
@@ -4105,7 +4219,7 @@
 
     move-result-object v2
 
-    .line 484
+    .line 502
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v4
@@ -4118,21 +4232,21 @@
 
     move-result-object v2
 
-    .line 482
+    .line 500
     invoke-static {v3, v2}, Lfr/testudo/spacecorsair/mod/ModDev;->ev(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 485
+    .line 503
     invoke-virtual {p0, v0}, Lfr/testudo/spacecorsair/business/player/PlayerShip;->initHyperdriveJumpRequest(Lfr/testudo/spacecorsair/game/levels/LevelId;)V
     :try_end_88
     .catch Ljava/lang/Throwable; {:try_start_13 .. :try_end_88} :catch_89
 
     goto :goto_10
 
-    .line 486
+    .line 504
     :catch_89
     move-exception v0
 
-    .line 487
+    .line 505
     const-string v2, "v40test"
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -4176,14 +4290,14 @@
 
     const/4 v1, 0x0
 
-    .line 422
+    .line 440
     const-string v0, "corsair_tmmiss"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->testValue(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 423
+    .line 441
     if-eqz v3, :cond_12
 
     sget-object v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->tMiss:Ljava/lang/String;
@@ -4194,16 +4308,16 @@
 
     if-eqz v0, :cond_13
 
-    .line 444
+    .line 462
     :cond_12
     :goto_12
     return-void
 
-    .line 424
+    .line 442
     :cond_13
     sput-object v3, Lfr/testudo/spacecorsair/mod/ModTestMode;->tMiss:Ljava/lang/String;
 
-    .line 426
+    .line 444
     :try_start_15
     const-string v0, ","
 
@@ -4211,12 +4325,12 @@
 
     move-result-object v2
 
-    .line 427
+    .line 445
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v4, v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->missionRepository:Lfr/testudo/spacecorsair/business/mission/MissionRepository;
 
-    .line 428
+    .line 446
     const/4 v0, 0x0
 
     aget-object v0, v2, v0
@@ -4233,7 +4347,7 @@
 
     move-result-object v0
 
-    .line 429
+    .line 447
     array-length v5, v2
 
     if-le v5, v6, :cond_f5
@@ -4254,7 +4368,7 @@
 
     if-eqz v5, :cond_f5
 
-    .line 431
+    .line 449
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -4280,11 +4394,11 @@
 
     goto :goto_44
 
-    .line 441
+    .line 459
     :catch_56
     move-exception v0
 
-    .line 442
+    .line 460
     const-string v1, "v40test"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -4319,7 +4433,7 @@
 
     goto :goto_12
 
-    .line 432
+    .line 450
     :cond_7a
     const/4 v0, 0x0
 
@@ -4340,13 +4454,13 @@
 
     move-object v2, v0
 
-    .line 435
+    .line 453
     :goto_8a
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 436
+    .line 454
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v5
@@ -4364,7 +4478,7 @@
 
     check-cast v0, Lfr/testudo/spacecorsair/business/mission/Mission;
 
-    .line 437
+    .line 455
     sget-object v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v6, v6, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->missionRepository:Lfr/testudo/spacecorsair/business/mission/MissionRepository;
@@ -4379,7 +4493,7 @@
 
     add-int/lit8 v1, v1, 0x1
 
-    .line 438
+    .line 456
     :cond_ad
     iget-object v0, v0, Lfr/testudo/spacecorsair/business/mission/Mission;->missionId:Ljava/lang/String;
 
@@ -4393,7 +4507,7 @@
 
     goto :goto_93
 
-    .line 440
+    .line 458
     :cond_b9
     const-string v0, "v40test"
 
@@ -4465,28 +4579,28 @@
     .registers 8
 
     .prologue
-    .line 382
+    .line 400
     sget-boolean v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->on:Z
 
     if-nez v0, :cond_5
 
-    .line 396
+    .line 414
     :cond_4
     :goto_4
     return-void
 
-    .line 383
+    .line 401
     :cond_5
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTestMode;->fullHull(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 384
+    .line 402
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->topMs:J
 
     sub-long/2addr v0, p1
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->topMs:J
 
-    .line 385
+    .line 403
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->topMs:J
 
     const-wide/16 v2, 0x0
@@ -4495,21 +4609,21 @@
 
     if-gtz v0, :cond_4
 
-    .line 386
+    .line 404
     const-wide/16 v0, 0x1f4
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModTestMode;->topMs:J
 
-    .line 387
+    .line 405
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTestMode;->topUp()V
 
-    .line 388
+    .line 406
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModTestMode;->testJump(Lfr/testudo/spacecorsair/business/player/PlayerShip;)V
 
-    .line 389
+    .line 407
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModTestMode;->testMissions()V
 
-    .line 391
+    .line 409
     :try_start_22
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -4519,7 +4633,7 @@
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/game/levels/Level;->id:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
-    .line 392
+    .line 410
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModTestMode;->tAt:Lfr/testudo/spacecorsair/game/levels/LevelId;
 
     if-eq v0, v1, :cond_4
@@ -4588,7 +4702,7 @@
 
     goto :goto_4
 
-    .line 393
+    .line 411
     :catch_6d
     move-exception v0
 
@@ -4603,7 +4717,7 @@
 
     const/16 v6, 0x9
 
-    .line 362
+    .line 380
     :try_start_4
     sget-object v0, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
@@ -4611,7 +4725,7 @@
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/game/Game;->playerCurrentShipInventory:Lfr/testudo/spacecorsair/business/player/Inventory;
 
-    .line 363
+    .line 381
     if-eqz v0, :cond_23
 
     invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/player/Inventory;->getCredit()J
@@ -4636,25 +4750,25 @@
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/business/player/Inventory;->addCredit(I)V
 
-    .line 364
+    .line 382
     :cond_23
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModQol;->prefs()Landroid/content/SharedPreferences;
 
     move-result-object v3
 
-    .line 365
+    .line 383
     if-nez v3, :cond_2a
 
-    .line 376
+    .line 394
     :cond_29
     :goto_29
     return-void
 
-    .line 366
+    .line 384
     :cond_2a
     const/4 v0, 0x0
 
-    .line 367
+    .line 385
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModV35;->parts()I
 
     move-result v1
@@ -4673,7 +4787,7 @@
 
     move-result-object v0
 
-    .line 368
+    .line 386
     :cond_3d
     const/4 v1, 0x0
 
@@ -4686,7 +4800,7 @@
 
     if-gt v2, v1, :cond_7c
 
-    .line 369
+    .line 387
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModCapitals;->FACTIONS:[Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;
 
     array-length v1, v1
@@ -4699,7 +4813,7 @@
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/mod/ModCapitals$Faction;->key:Ljava/lang/String;
 
-    .line 370
+    .line 388
     :goto_4f
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModV35;->cores(Ljava/lang/String;)I
 
@@ -4734,7 +4848,7 @@
 
     move-result-object v0
 
-    .line 368
+    .line 386
     :cond_70
     add-int/lit8 v1, v2, 0x1
 
@@ -4742,13 +4856,13 @@
 
     goto :goto_3f
 
-    .line 369
+    .line 387
     :cond_74
     const-string v1, "neutral"
 
     goto :goto_4f
 
-    .line 370
+    .line 388
     :cond_77
     invoke-interface {v3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -4756,7 +4870,7 @@
 
     goto :goto_57
 
-    .line 372
+    .line 390
     :cond_7c
     if-eqz v0, :cond_29
 
@@ -4766,7 +4880,7 @@
 
     goto :goto_29
 
-    .line 373
+    .line 391
     :catch_82
     move-exception v0
 
