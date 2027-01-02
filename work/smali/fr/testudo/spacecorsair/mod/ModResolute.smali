@@ -4559,24 +4559,27 @@
     mul-float v14, v2, v5
 
     .line 276
-    if-eqz v4, :cond_c6
+    if-eqz v4, :cond_cb
 
     iget v4, v3, Lfr/testudo/spacecorsair/mod/ModResolute$St;->phase:I
 
-    if-nez v4, :cond_c6
+    if-nez v4, :cond_cb
 
     .line 277
     iget-object v4, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
-    if-nez v4, :cond_c9
+    invoke-static {v4, v14}, Lfr/testudo/spacecorsair/mod/ModGear;->shieldLoss(Lfr/testudo/spacecorsair/business/player/Shield;F)F
 
-    const/4 v7, 0x0
+    move-result v7
 
     .line 278
-    :goto_5a
     iget-wide v4, v3, Lfr/testudo/spacecorsair/mod/ModResolute$St;->clock:J
 
-    sub-float v6, v14, v7
+    iget-object v6, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
+
+    invoke-static {v6, v14}, Lfr/testudo/spacecorsair/mod/ModGear;->hullLoss(Lfr/testudo/spacecorsair/business/player/Shield;F)F
+
+    move-result v6
 
     iget v8, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->maxLife:F
 
@@ -4600,7 +4603,7 @@
 
     move-result v4
 
-    if-eqz v4, :cond_c6
+    if-eqz v4, :cond_cb
 
     .line 279
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModResolute;->soakMs()J
@@ -4677,35 +4680,17 @@
     move-result-object v3
 
     invoke-static {v3}, Lfr/testudo/spacecorsair/mod/ModResolute;->log(Ljava/lang/String;)V
+    :try_end_cb
+    .catch Ljava/lang/Throwable; {:try_start_c .. :try_end_cb} :catch_ce
 
-    :cond_c6
+    :cond_cb
     move v2, v14
 
     .line 285
     goto/16 :goto_b
 
-    .line 277
-    :cond_c9
-    const/4 v4, 0x0
-
-    iget-object v5, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
-
-    iget v5, v5, Lfr/testudo/spacecorsair/business/player/Shield;->currentValue:F
-
-    invoke-static {v14, v5}, Ljava/lang/Math;->min(FF)F
-
-    move-result v5
-
-    invoke-static {v4, v5}, Ljava/lang/Math;->max(FF)F
-    :try_end_d5
-    .catch Ljava/lang/Throwable; {:try_start_c .. :try_end_d5} :catch_d7
-
-    move-result v7
-
-    goto :goto_5a
-
     .line 286
-    :catch_d7
+    :catch_ce
     move-exception v3
 
     goto/16 :goto_b

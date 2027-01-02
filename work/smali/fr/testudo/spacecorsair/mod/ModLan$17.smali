@@ -22,7 +22,7 @@
     .registers 1
 
     .prologue
-    .line 2965
+    .line 2964
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,7 +34,7 @@
     .registers 1
 
     .prologue
-    .line 2965
+    .line 2964
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLan;->kick()V
 
     return-void

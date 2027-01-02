@@ -1,16 +1,13 @@
 package fr.testudo.spacecorsair.mod;
 
 import fr.testudo.spacecorsair.business.Element;
-import fr.testudo.spacecorsair.business.ennemis.Albatros;
-import fr.testudo.spacecorsair.business.ennemis.AlienBlatte;
-import fr.testudo.spacecorsair.business.ennemis.AlienRat;
 import fr.testudo.spacecorsair.business.ennemis.Ennemis;
-import fr.testudo.spacecorsair.business.ennemis.UfoAlienShip;
 import fr.testudo.spacecorsair.business.factory.GamePools;
 import fr.testudo.spacecorsair.business.loot.LootRarety;
 import fr.testudo.spacecorsair.business.loot.SpaceObject;
 import fr.testudo.spacecorsair.business.loot.SpaceObjectType;
 import fr.testudo.spacecorsair.business.loot.stuff.GearSpec;
+import fr.testudo.spacecorsair.business.loot.stuff.playerShip.PlayerShipSpec;
 import fr.testudo.spacecorsair.engine.ObjectRegistry;
 import java.util.ArrayList;
 
@@ -76,9 +73,13 @@ public class ModLoot {
         for (SpaceObjectType t : SpaceObjectType.values()) {
             try {
                 if (!t.isEquipable() || t.isConsommable() || t.isMap()) continue;
-                if (SpaceObjectType.ALL_SHIPS.contains(t) || SpaceObjectType.ALL_INAPP.contains(t)) continue;
                 GearSpec g = t.getGearSpec();
                 if (g == null || t.getRarety() == null) continue;
+                // owner 2026-12-31: store gear can drop (ships never do); dev and debug items never drop; ship-locked gear only comes from its
+                // mission, its shop or the boss drop
+                if (g instanceof PlayerShipSpec || SpaceObjectType.ALL_SHIPS.contains(t)) continue;
+                if (ModDev.isDev(t) || t.name().startsWith("dev") || t.name().startsWith("debug")) continue;
+                if (ModLock.requiredShip(t) != null) continue;
                 if (ModRep.secretIndex(t) >= 0) continue;            // faction secrets stay faction rewards
                 b[t.getRarety().getRaretySort()].add(t);
             } catch (Throwable e) {
@@ -133,9 +134,9 @@ public class ModLoot {
      * owner's table; unclaimed space draws from everything.
      */
     private static final int[][] FACTION_FAMILIES = {
-        {ModWeapons.RAIL, ModWeapons.BLAST},      // spartan (+ Megatron gear)
+        {ModWeapons.RAIL, ModWeapons.BLAST},      // spartan
         {ModWeapons.AUTO, ModWeapons.ARTY},       // reaver
-        {},                                        // kretari: alien gear
+        {},                                        // kretari: no local guns (alien gear is ship-locked)
         {ModWeapons.DISINT, ModWeapons.RAIL},     // varn
         {ModWeapons.ARTY, ModWeapons.AUTO},       // ironclad
         {ModWeapons.BLAST, ModWeapons.DISINT},    // helion
@@ -148,10 +149,8 @@ public class ModLoot {
             int f = ModMap.owner(ObjectRegistry.INSTANCE.game.currentLevel.id);
             if (f < 0 || f >= FACTION_FAMILIES.length) return null;
             int tier = tierForPilot();
-            String k = ModCapitals.FACTIONS[f].key;
-            if ("kretari".equals(k)) return family(ALIEN, tier);
-            if ("spartan".equals(k) && Math.random() < 0.3) return family(SPARTAN, tier);
             int[] fam = FACTION_FAMILIES[f];
+            if (fam.length == 0) return null;                      // kretari: its gear only fits alien ships (owner 2026-12-31)
             return SpaceObjectType.valueOf(ModWeapons.typeName(fam[(int) (Math.random() * fam.length)], tier));
         } catch (Throwable t) {
             ModFault.log("ModLoot.factionItem", t);
@@ -159,7 +158,21 @@ public class ModLoot {
         }
     }
 
-    private static final float[] CLASS_Q = {0, 3, 7, 12};
+    /** The sector owner's gun as a legendary near a level (Vanguard, Paragon or Siege), or null in unclaimed and Kre'tari space. */
+    static SpaceObjectType factionLegendary(int level) {
+        try {
+            int f = ModMap.owner(ObjectRegistry.INSTANCE.game.currentLevel.id);
+            if (f < 0 || f >= FACTION_FAMILIES.length || FACTION_FAMILIES[f].length == 0) return null;
+            int[] fam = FACTION_FAMILIES[f];
+            int tier = level + 2 >= ModSpecs.TIER_REQ[3] ? 3 : level + 2 >= ModWeapons.EXTRA_REQ[1] ? ModWeapons.EXTRA_FIRST + 1 : ModWeapons.EXTRA_FIRST;
+            return SpaceObjectType.valueOf(ModWeapons.typeName(fam[(int) (Math.random() * fam.length)], tier));
+        } catch (Throwable t) {
+            ModFault.log("ModLoot.factionLegendary", t);
+            return null;
+        }
+    }
+
+    private static final float[] CLASS_Q ={0, 3, 7, 12};
     private static final float[] CLASS_CHANCE = {0.04f, 0.08f, 0.22f, 0.6f};
 
     /** The rarity odds {rare, exceptional, legendary} of one roll (the sector already applied). */
@@ -265,11 +278,11 @@ public class ModLoot {
         return out;
     }
 
-    /** One item of a meter's rarity (legendary: never the faction swap; exceptional: today's 3 in 10 swap). */
+    /** One item of a meter's rarity; 3 in 10 are the sector owner's gun (legendary: always a legendary one, owner 2026-12-31). */
     private static void payout(Ennemis e, LootRarety r) {
         SpaceObjectType t = null;
-        if (r == LootRarety.EXCEPTIONAL && Math.random() < 0.3) t = factionItem();
         int lvl = Math.max(e.level, 1);
+        if (Math.random() < 0.3) t = r == LootRarety.LEGENDARY ? factionLegendary(lvl) : factionItem();
         if (t == null) t = pick(r, lvl);
         if (r == LootRarety.LEGENDARY && (t == null || t.getRarety() != LootRarety.LEGENDARY)) t = legendaryAbove(lvl);   // owner 2026-12-31 pick A
         if (t == null) t = pick(r, 999);
@@ -306,21 +319,7 @@ public class ModLoot {
     static void drops(Ennemis e) {
         try {
             if (e == null || ModBoss.isBoss(e) || ModPolice.isPolice(e)) return;   // v42 owner: police pay a flat bounty only
-            // the old alien / Megatron family drops stay (their own rare table)
-            double chance = 0.0d;
-            int[] fam = ALIEN;
-            if (e instanceof AlienBlatte) {
-                chance = e.elite ? 0.25d : 0.08d;
-            } else if (e instanceof UfoAlienShip || e instanceof AlienRat) {
-                chance = e.elite ? 0.04d : 0.0d;
-            } else if (e instanceof Albatros) {
-                chance = e.elite ? 0.20d : 0.06d;
-                fam = SPARTAN;
-            }
-            if (chance > 0.0d && Math.random() < chance) {
-                drop(e, family(fam, tierForPilot()));
-            }
-            // v30 table
+            // v30 table (alien and Megatron gear no longer drops here, owner 2026-12-31: missions, shops and bosses only)
             int cls = ModWreck.sizeClass(e);
             float p = e.elite ? 1.0f : Math.min(0.9f, (CLASS_CHANCE[cls] + e.level * 0.002f * (cls + 1)) * ModV35.lootMult());   // v35: Varn refit trait
             boolean[] pity = meters(p, odds(e.level, cls, e.elite, 0));   // owner 2026-12-30: pity meters, on top of the rolls
@@ -332,7 +331,6 @@ public class ModLoot {
                 if (r.getRaretySort() >= LootRarety.RARE.getRaretySort() && Math.random() < 0.3) t = factionItem();   // the owner's table
                 if (t == null) t = pick(r, Math.max(e.level, 1));
                 if (t == null) t = pick(r, 999);
-                if (t == null && e.elite) t = family(ALIEN, tierForPilot());
                 drop(e, t);
             }
             if (Math.random() < (e.elite ? 0.05d : 0.012d)) {

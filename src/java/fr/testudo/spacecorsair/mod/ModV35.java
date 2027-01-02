@@ -965,7 +965,7 @@ public class ModV35 {
                 if (g == null || pr == null || pr.inapp || !pr.fixed || g instanceof PlayerShipSpec) continue;
                 if (ModWeapons.label(t) != null || ModRep.secretIndex(t) >= 0 || ModDev.isDev(t)) continue;   // mod gear keeps its own prices
                 if (t.getRarety().ordinal() == 0 || pr.min <= 10) continue;   // basic placeholders and free starter gear stay stock
-                int v = gearPrice(t.getRarety().ordinal(), ModV34.lvl(g.level));
+                int v = gearPrice(t.getRarety().ordinal(), ModGear.indexOf(t) >= 0 ? g.level : ModV34.lvl(g.level));   // ModGear levels are already on the 0-40 scale
                 mn.setInt(pr, v);
                 mx.setInt(pr, v);
                 pr.current = v;

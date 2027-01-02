@@ -6048,97 +6048,101 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
-    move-result-object v1
+    move-result-object v2
 
     .line 959
     const-class v0, Lfr/testudo/spacecorsair/business/economy/Price;
 
-    const-string v2, "max"
+    const-string v1, "max"
 
-    invoke-virtual {v0, v2}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
+    invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
-    move-result-object v2
+    move-result-object v3
 
     .line 960
     const/4 v0, 0x1
 
-    invoke-virtual {v1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+    invoke-virtual {v2, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
     .line 961
     const/4 v0, 0x1
 
-    invoke-virtual {v2, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
+    invoke-virtual {v3, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
     .line 962
     invoke-static {}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->values()[Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
-    move-result-object v3
+    move-result-object v4
 
-    array-length v4, v3
+    array-length v5, v4
 
     const/4 v0, 0x0
 
-    :goto_26
-    if-ge v0, v4, :cond_5
+    move v1, v0
 
-    aget-object v5, v3, v0
+    :goto_27
+    if-ge v1, v5, :cond_5
+
+    aget-object v0, v4, v1
 
     .line 963
-    invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
     move-result-object v6
 
     .line 964
-    invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getObjectPrice()Lfr/testudo/spacecorsair/business/economy/Price;
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getObjectPrice()Lfr/testudo/spacecorsair/business/economy/Price;
 
     move-result-object v7
 
     .line 965
-    if-eqz v6, :cond_42
+    if-eqz v6, :cond_43
 
-    if-eqz v7, :cond_42
+    if-eqz v7, :cond_43
 
     iget-boolean v8, v7, Lfr/testudo/spacecorsair/business/economy/Price;->inapp:Z
 
-    if-nez v8, :cond_42
+    if-nez v8, :cond_43
 
     iget-boolean v8, v7, Lfr/testudo/spacecorsair/business/economy/Price;->fixed:Z
 
-    if-eqz v8, :cond_42
+    if-eqz v8, :cond_43
 
     instance-of v8, v6, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
-    if-eqz v8, :cond_45
+    if-eqz v8, :cond_47
 
     .line 962
-    :cond_42
-    :goto_42
-    add-int/lit8 v0, v0, 0x1
+    :cond_43
+    :goto_43
+    add-int/lit8 v0, v1, 0x1
 
-    goto :goto_26
+    move v1, v0
+
+    goto :goto_27
 
     .line 966
-    :cond_45
-    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModWeapons;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+    :cond_47
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModWeapons;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v8
 
-    if-nez v8, :cond_42
+    if-nez v8, :cond_43
 
-    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModRep;->secretIndex(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
-
-    move-result v8
-
-    if-gez v8, :cond_42
-
-    invoke-static {v5}, Lfr/testudo/spacecorsair/mod/ModDev;->isDev(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModRep;->secretIndex(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
     move-result v8
 
-    if-nez v8, :cond_42
+    if-gez v8, :cond_43
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModDev;->isDev(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
+
+    move-result v8
+
+    if-nez v8, :cond_43
 
     .line 967
-    invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
     move-result-object v8
 
@@ -6146,53 +6150,66 @@
 
     move-result v8
 
-    if-eqz v8, :cond_42
+    if-eqz v8, :cond_43
 
     iget v8, v7, Lfr/testudo/spacecorsair/business/economy/Price;->min:I
 
     const/16 v9, 0xa
 
-    if-le v8, v9, :cond_42
+    if-le v8, v9, :cond_43
 
     .line 968
-    invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
+    invoke-virtual {v0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getRarety()Lfr/testudo/spacecorsair/business/loot/LootRarety;
 
-    move-result-object v5
+    move-result-object v8
 
-    invoke-virtual {v5}, Lfr/testudo/spacecorsair/business/loot/LootRarety;->ordinal()I
+    invoke-virtual {v8}, Lfr/testudo/spacecorsair/business/loot/LootRarety;->ordinal()I
 
-    move-result v5
+    move-result v8
 
-    iget v6, v6, Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;->level:I
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGear;->indexOf(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
-    invoke-static {v6}, Lfr/testudo/spacecorsair/mod/ModV34;->lvl(I)I
+    move-result v0
 
-    move-result v6
+    if-ltz v0, :cond_8a
 
-    invoke-static {v5, v6}, Lfr/testudo/spacecorsair/mod/ModV35;->gearPrice(II)I
+    iget v0, v6, Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;->level:I
 
-    move-result v5
+    :goto_79
+    invoke-static {v8, v0}, Lfr/testudo/spacecorsair/mod/ModV35;->gearPrice(II)I
+
+    move-result v0
 
     .line 969
-    invoke-virtual {v1, v7, v5}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
+    invoke-virtual {v2, v7, v0}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
     .line 970
-    invoke-virtual {v2, v7, v5}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
+    invoke-virtual {v3, v7, v0}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
 
     .line 971
-    int-to-float v5, v5
+    int-to-float v0, v0
 
-    iput v5, v7, Lfr/testudo/spacecorsair/business/economy/Price;->current:F
-    :try_end_82
-    .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_82} :catch_83
+    iput v0, v7, Lfr/testudo/spacecorsair/business/economy/Price;->current:F
 
-    goto :goto_42
+    goto :goto_43
 
     .line 973
-    :catch_83
+    :catch_87
     move-exception v0
 
-    goto :goto_5
+    goto/16 :goto_5
+
+    .line 968
+    :cond_8a
+    iget v0, v6, Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;->level:I
+
+    invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModV34;->lvl(I)I
+    :try_end_8f
+    .catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_8f} :catch_87
+
+    move-result v0
+
+    goto :goto_79
 .end method
 
 .method private static refitLevel(I)I

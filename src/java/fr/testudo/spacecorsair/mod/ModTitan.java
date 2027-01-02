@@ -190,12 +190,21 @@ public final class ModTitan {
     }
 
     // ------------------------------------------------------------------ missiles
+    /** The hull class factor on the player's missiles, for the stats window (same rule as onMissile). */
+    static float missileMult(PlayerShip ps) {
+        int k = kind(ps);
+        return k == NONE ? ModGear.classMissile(ps) : k == DEV ? 1.0f : MISSILE_DAMAGE;
+    }
+
     /** Hook: PlayerShip.shootMissile, before the missile joins the level. */
     public static void onMissile(Missile m) {
         try {
             PlayerShip ps = ObjectRegistry.INSTANCE.playerShip;
             int k = kind(ps);
-            if (k == NONE) return;
+            if (k == NONE) {
+                ModGear.launched(ps, m);   // owner 2026-12-31: missiles scale with the hull class
+                return;
+            }
             if (k != DEV) {
                 m.damage *= MISSILE_DAMAGE;
                 m.radiusDamage *= MISSILE_DAMAGE;

@@ -55,7 +55,7 @@
     .registers 6
 
     .prologue
-    .line 306
+    .line 309
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, p3, v0}, Lfr/testudo/spacecorsair/mod/ModLanCheck;->allow(Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;FJZ)F
@@ -73,23 +73,23 @@
 
     const/4 v1, 0x0
 
-    .line 309
+    .line 312
     cmpl-float v0, p1, v1
 
     if-gtz v0, :cond_9
 
     move p1, v1
 
-    .line 321
+    .line 324
     :cond_8
     :goto_8
     return p1
 
-    .line 310
+    .line 313
     :cond_9
     if-eqz p0, :cond_8
 
-    .line 311
+    .line 314
     if-eqz p4, :cond_23
 
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->dpsPvp:F
@@ -101,13 +101,13 @@
 
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->shotPvp:F
 
-    .line 312
+    .line 315
     :goto_14
     const/high16 v3, 0x40400000    # 3.0f
 
     mul-float/2addr v3, v2
 
-    .line 313
+    .line 316
     cmpl-float v4, v3, v1
 
     if-lez v4, :cond_21
@@ -123,7 +123,7 @@
 
     goto :goto_8
 
-    .line 311
+    .line 314
     :cond_23
     iget v0, p0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->dps:F
 
@@ -136,7 +136,7 @@
 
     goto :goto_14
 
-    .line 314
+    .line 317
     :cond_2a
     sget v4, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
@@ -155,7 +155,7 @@
     :cond_38
     sput v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
-    .line 315
+    .line 318
     :cond_3a
     sget-wide v4, Lfr/testudo/spacecorsair/mod/ModLanCheck;->roomAt:J
 
@@ -165,16 +165,16 @@
 
     sput v3, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
-    .line 317
+    .line 320
     :goto_42
     sput-wide p2, Lfr/testudo/spacecorsair/mod/ModLanCheck;->roomAt:J
 
-    .line 318
+    .line 321
     invoke-static {p1, v0}, Ljava/lang/Math;->min(FF)F
 
     move-result v0
 
-    .line 319
+    .line 322
     sget v2, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
     cmpl-float v2, v0, v2
@@ -187,7 +187,7 @@
 
     move-result v0
 
-    .line 320
+    .line 323
     :cond_54
     sget v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
@@ -197,10 +197,10 @@
 
     move p1, v0
 
-    .line 321
+    .line 324
     goto :goto_8
 
-    .line 316
+    .line 319
     :cond_5b
     sget v4, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
@@ -1071,7 +1071,7 @@
     move-result-object v14
 
     .line 202
-    if-nez p0, :cond_35e
+    if-nez p0, :cond_378
 
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModLanCheck;->maxLevel()I
 
@@ -1154,7 +1154,7 @@
     const/16 v3, 0xa
 
     .line 211
-    if-nez p0, :cond_369
+    if-nez p0, :cond_383
 
     const/4 v2, 0x1
 
@@ -1167,7 +1167,7 @@
     iput-boolean v4, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->exact:Z
 
     .line 213
-    if-eqz p0, :cond_3e2
+    if-eqz p0, :cond_410
 
     .line 214
     move-object/from16 v0, p0
@@ -1303,7 +1303,7 @@
 
     .line 221
     :cond_ca
-    if-eqz v23, :cond_3df
+    if-eqz v23, :cond_40d
 
     .line 222
     check-cast v2, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -1370,7 +1370,7 @@
 
     move-result v7
 
-    if-eqz v7, :cond_3db
+    if-eqz v7, :cond_409
 
     invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModV38;->turretPlan(Lfr/testudo/spacecorsair/mod/ModShips$Hull;)[I
 
@@ -1386,11 +1386,11 @@
 
     aget v13, v7, v13
     :try_end_114
-    .catch Ljava/lang/Throwable; {:try_start_fc .. :try_end_114} :catch_36c
+    .catch Ljava/lang/Throwable; {:try_start_fc .. :try_end_114} :catch_386
 
     .line 230
     :goto_114
-    if-eqz v2, :cond_3d7
+    if-eqz v2, :cond_405
 
     const/high16 v7, 0x3f800000    # 1.0f
 
@@ -1439,7 +1439,7 @@
 
     invoke-static/range {v18 .. v19}, Ljava/lang/Math;->max(FF)F
     :try_end_145
-    .catch Ljava/lang/Throwable; {:try_start_118 .. :try_end_145} :catch_3ce
+    .catch Ljava/lang/Throwable; {:try_start_118 .. :try_end_145} :catch_3fc
 
     move-result v9
 
@@ -1464,7 +1464,7 @@
 
     invoke-static {v0, v2}, Ljava/lang/Math;->max(FF)F
     :try_end_15a
-    .catch Ljava/lang/Throwable; {:try_start_14d .. :try_end_15a} :catch_3d2
+    .catch Ljava/lang/Throwable; {:try_start_14d .. :try_end_15a} :catch_400
 
     move-result v2
 
@@ -1510,14 +1510,14 @@
 
     const/4 v7, 0x4
 
-    if-ne v2, v7, :cond_37d
+    if-ne v2, v7, :cond_397
 
     :cond_17e
     const/16 v18, 0x1
 
     .line 235
     :goto_180
-    if-eqz v25, :cond_381
+    if-eqz v25, :cond_39b
 
     move-object v2, v3
 
@@ -1545,7 +1545,7 @@
     :goto_191
     instance-of v2, v4, Lfr/testudo/spacecorsair/business/loot/stuff/missile/MissileSpec;
 
-    if-eqz v2, :cond_38a
+    if-eqz v2, :cond_3a4
 
     move-object v2, v4
 
@@ -1577,7 +1577,7 @@
     :goto_1aa
     instance-of v2, v5, Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;
 
-    if-eqz v2, :cond_3a4
+    if-eqz v2, :cond_3be
 
     move-object v2, v5
 
@@ -1609,9 +1609,9 @@
 
     .line 245
     :goto_1c6
-    if-eqz v23, :cond_3be
+    if-eqz v23, :cond_3d8
 
-    if-eqz v25, :cond_3be
+    if-eqz v25, :cond_3d8
 
     const/4 v2, 0x1
 
@@ -1701,66 +1701,105 @@
 
     move-result v5
 
-    mul-float/2addr v3, v5
+    mul-float/2addr v5, v3
 
-    if-eqz v2, :cond_3c1
+    if-eqz v2, :cond_3db
 
     const/high16 v2, 0x40000000    # 2.0f
 
+    move v3, v2
+
     .line 253
-    :goto_21c
-    mul-float v5, v11, v3
+    :goto_21d
+    if-nez p0, :cond_3e0
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    const/4 v2, 0x0
 
-    mul-float v15, v23, v2
+    .line 254
+    :goto_220
+    instance-of v7, v2, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
+
+    if-eqz v7, :cond_3ea
+
+    check-cast v2, Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModShips;->classOf(Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;)I
+
+    move-result v2
+
+    .line 255
+    :goto_22a
+    if-ltz v2, :cond_231
+
+    sget-object v7, Lfr/testudo/spacecorsair/mod/ModGear;->CLASS_MISSILE:[F
+
+    array-length v7, v7
+
+    if-lt v2, v7, :cond_3ed
+
+    :cond_231
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    .line 256
+    :goto_233
+    mul-float v7, v11, v5
+
+    const/high16 v15, 0x3f800000    # 1.0f
+
+    mul-float v16, v23, v3
+
+    mul-float/2addr v13, v2
+
+    move/from16 v0, v16
+
+    invoke-static {v0, v13}, Ljava/lang/Math;->max(FF)F
+
+    move-result v13
 
     invoke-static {v15, v13}, Ljava/lang/Math;->max(FF)F
 
     move-result v13
 
-    invoke-static {v7, v13}, Ljava/lang/Math;->max(FF)F
-
-    move-result v7
-
-    mul-float/2addr v5, v7
+    mul-float/2addr v7, v13
 
     move-object/from16 v0, v24
 
-    iput v5, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->expShot:F
+    iput v7, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->expShot:F
 
-    .line 254
-    mul-float v5, v11, v3
+    .line 257
+    mul-float v7, v11, v5
 
-    const/high16 v7, 0x3f800000    # 1.0f
+    const/high16 v11, 0x3f800000    # 1.0f
 
-    mul-float v2, v2, v22
+    mul-float v3, v3, v22
 
-    mul-float/2addr v2, v3
+    mul-float/2addr v3, v5
 
-    mul-float/2addr v2, v9
+    mul-float/2addr v3, v9
 
-    mul-float v3, v4, v8
+    mul-float/2addr v2, v4
+
+    mul-float/2addr v2, v8
 
     add-float/2addr v2, v3
 
-    invoke-static {v7, v2}, Ljava/lang/Math;->max(FF)F
+    invoke-static {v11, v2}, Ljava/lang/Math;->max(FF)F
 
     move-result v2
 
-    mul-float/2addr v2, v5
+    mul-float/2addr v2, v7
 
     move-object/from16 v0, v24
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->expDps:F
 
-    .line 255
+    .line 258
     move-object/from16 v0, v24
 
     iput-boolean v12, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->doom:Z
 
-    .line 256
-    if-eqz v12, :cond_27f
+    .line 259
+    if-eqz v12, :cond_299
 
     move-object/from16 v0, v24
 
@@ -1814,8 +1853,8 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->expDps:F
 
-    .line 257
-    :cond_27f
+    .line 260
+    :cond_299
     const/high16 v2, 0x3f800000    # 1.0f
 
     sget-object v3, Lfr/testudo/spacecorsair/business/player/XpBuilder;->PLAYER_SHIP_LIFE:[I
@@ -1844,7 +1883,7 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->hull:F
 
-    .line 258
+    .line 261
     const/high16 v2, 0x3f800000    # 1.0f
 
     mul-float v3, v21, v10
@@ -1861,12 +1900,12 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->shield:F
 
-    .line 259
+    .line 262
     const/4 v2, 0x0
 
     cmpl-float v2, v20, v2
 
-    if-ltz v2, :cond_3c5
+    if-ltz v2, :cond_3f3
 
     mul-float v2, v20, v10
 
@@ -1874,12 +1913,12 @@
 
     mul-float/2addr v2, v3
 
-    :goto_2b3
+    :goto_2cd
     move-object/from16 v0, v24
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->regen:F
 
-    .line 260
+    .line 263
     move-object/from16 v0, v24
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->regen:F
@@ -1888,7 +1927,7 @@
 
     cmpl-float v2, v2, v3
 
-    if-ltz v2, :cond_2ca
+    if-ltz v2, :cond_2e4
 
     move-object/from16 v0, v24
 
@@ -1898,24 +1937,24 @@
 
     move-result v2
 
-    if-eqz v2, :cond_2cf
+    if-eqz v2, :cond_2e9
 
-    :cond_2ca
+    :cond_2e4
     const/4 v2, 0x0
 
     move-object/from16 v0, v24
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->regen:F
 
-    .line 261
-    :cond_2cf
+    .line 264
+    :cond_2e9
     const/16 v2, 0x12c
 
     move-object/from16 v0, v24
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->shotsPerSec:I
 
-    .line 262
+    .line 265
     move-object/from16 v0, v24
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->shot:F
@@ -1988,10 +2027,10 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->shield:F
 
-    .line 263
-    if-eqz p0, :cond_35d
+    .line 266
+    if-eqz p0, :cond_377
 
-    .line 264
+    .line 267
     move-object/from16 v0, p0
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->maxHull:F
@@ -2000,7 +2039,7 @@
 
     cmpl-float v2, v2, v3
 
-    if-ltz v2, :cond_334
+    if-ltz v2, :cond_34e
 
     move-object/from16 v0, p0
 
@@ -2012,9 +2051,9 @@
 
     cmpl-float v2, v2, v3
 
-    if-lez v2, :cond_33e
+    if-lez v2, :cond_358
 
-    :cond_334
+    :cond_34e
     move-object/from16 v0, v24
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
@@ -2025,8 +2064,8 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
 
-    .line 265
-    :cond_33e
+    .line 268
+    :cond_358
     move-object/from16 v0, p0
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->maxShield:F
@@ -2035,7 +2074,7 @@
 
     cmpl-float v2, v2, v3
 
-    if-ltz v2, :cond_353
+    if-ltz v2, :cond_36d
 
     move-object/from16 v0, p0
 
@@ -2047,9 +2086,9 @@
 
     cmpl-float v2, v2, v3
 
-    if-lez v2, :cond_35d
+    if-lez v2, :cond_377
 
-    :cond_353
+    :cond_36d
     move-object/from16 v0, v24
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
@@ -2060,12 +2099,12 @@
 
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
 
-    .line 267
-    :cond_35d
+    .line 270
+    :cond_377
     return-object v24
 
     .line 202
-    :cond_35e
+    :cond_378
     move-object/from16 v0, p0
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->level:I
@@ -2079,13 +2118,13 @@
     goto/16 :goto_10
 
     .line 211
-    :cond_369
+    :cond_383
     const/4 v2, 0x0
 
     goto/16 :goto_4b
 
     .line 231
-    :catch_36c
+    :catch_386
     move-exception v13
 
     move-object/from16 v18, v13
@@ -2094,7 +2133,7 @@
 
     move/from16 v2, v19
 
-    :goto_372
+    :goto_38c
     const-string v9, "ModLanCheck.limits"
 
     move-object/from16 v0, v18
@@ -2108,13 +2147,13 @@
     goto/16 :goto_15f
 
     .line 234
-    :cond_37d
+    :cond_397
     const/16 v18, 0x0
 
     goto/16 :goto_180
 
     .line 238
-    :cond_381
+    :cond_39b
     const/4 v2, 0x1
 
     aget v2, v22, v2
@@ -2130,39 +2169,10 @@
     goto/16 :goto_191
 
     .line 242
-    :cond_38a
-    move-object/from16 v0, p0
-
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->missile:Ljava/lang/String;
-
-    invoke-virtual {v2}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    if-lez v2, :cond_39e
-
-    move-object/from16 v0, v24
-
-    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
-
-    add-int/lit8 v2, v2, 0x1
-
-    move-object/from16 v0, v24
-
-    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
-
-    :cond_39e
-    move/from16 v4, v16
-
-    move/from16 v13, v17
-
-    goto/16 :goto_1aa
-
-    .line 244
     :cond_3a4
     move-object/from16 v0, p0
 
-    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->shield:Ljava/lang/String;
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->missile:Ljava/lang/String;
 
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -2181,6 +2191,35 @@
     iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
 
     :cond_3b8
+    move/from16 v4, v16
+
+    move/from16 v13, v17
+
+    goto/16 :goto_1aa
+
+    .line 244
+    :cond_3be
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->shield:Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    if-lez v2, :cond_3d2
+
+    move-object/from16 v0, v24
+
+    iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
+
+    add-int/lit8 v2, v2, 0x1
+
+    move-object/from16 v0, v24
+
+    iput v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->flags:I
+
+    :cond_3d2
     move/from16 v15, v20
 
     move/from16 v16, v21
@@ -2188,19 +2227,47 @@
     goto/16 :goto_1c6
 
     .line 245
-    :cond_3be
+    :cond_3d8
     const/4 v2, 0x0
 
     goto/16 :goto_1cb
 
     .line 252
-    :cond_3c1
+    :cond_3db
     const/high16 v2, 0x3f800000    # 1.0f
 
-    goto/16 :goto_21c
+    move v3, v2
 
-    .line 259
-    :cond_3c5
+    goto/16 :goto_21d
+
+    .line 253
+    :cond_3e0
+    move-object/from16 v0, p0
+
+    iget-object v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->ship:Ljava/lang/String;
+
+    invoke-static {v2}, Lfr/testudo/spacecorsair/mod/ModLanCheck;->spec(Ljava/lang/String;)Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+
+    move-result-object v2
+
+    goto/16 :goto_220
+
+    .line 254
+    :cond_3ea
+    const/4 v2, 0x6
+
+    goto/16 :goto_22a
+
+    .line 255
+    :cond_3ed
+    sget-object v7, Lfr/testudo/spacecorsair/mod/ModGear;->CLASS_MISSILE:[F
+
+    aget v2, v7, v2
+
+    goto/16 :goto_233
+
+    .line 262
+    :cond_3f3
     move-object/from16 v0, v24
 
     iget v2, v0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Limits;->shield:F
@@ -2209,45 +2276,45 @@
 
     div-float/2addr v2, v3
 
-    goto/16 :goto_2b3
+    goto/16 :goto_2cd
 
     .line 231
-    :catch_3ce
+    :catch_3fc
     move-exception v18
 
     move v7, v9
 
     move v2, v13
 
-    goto :goto_372
+    goto :goto_38c
 
-    :catch_3d2
+    :catch_400
     move-exception v9
 
     move-object/from16 v18, v9
 
     move v2, v13
 
-    goto :goto_372
+    goto :goto_38c
 
-    :cond_3d7
+    :cond_405
     move v2, v8
 
     move v7, v9
 
     goto/16 :goto_15d
 
-    :cond_3db
+    :cond_409
     move/from16 v13, v19
 
     goto/16 :goto_114
 
-    :cond_3df
+    :cond_40d
     move v14, v7
 
     goto/16 :goto_15f
 
-    :cond_3e2
+    :cond_410
     move v5, v3
 
     move v14, v7
@@ -2457,7 +2524,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 287
+    .line 290
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModLanCheck;->secAt:J
 
     sub-long v2, p2, v2
@@ -2476,7 +2543,7 @@
 
     sput v0, Lfr/testudo/spacecorsair/mod/ModLanCheck;->shotsSec:I
 
-    .line 288
+    .line 291
     :cond_12
     sget v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->secSum:F
 
@@ -2484,14 +2551,14 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->secSum:F
 
-    .line 289
+    .line 292
     sget v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->shotsSec:I
 
     add-int/lit8 v1, v1, 0x1
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->shotsSec:I
 
-    .line 290
+    .line 293
     sget v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->peakShot:F
 
     cmpl-float v1, p1, v1
@@ -2500,7 +2567,7 @@
 
     sput p1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->peakShot:F
 
-    .line 291
+    .line 294
     :cond_25
     sget v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->secSum:F
 
@@ -2514,7 +2581,7 @@
 
     sput v1, Lfr/testudo/spacecorsair/mod/ModLanCheck;->peakDps:F
 
-    .line 292
+    .line 295
     :cond_31
     if-eqz p0, :cond_39
 
@@ -2539,7 +2606,7 @@
 
     const/4 v0, 0x0
 
-    .line 277
+    .line 280
     sput v0, Lfr/testudo/spacecorsair/mod/ModLanCheck;->room:F
 
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModLanCheck;->roomAt:J
@@ -2563,7 +2630,7 @@
     .registers 7
 
     .prologue
-    .line 297
+    .line 300
     if-eqz p0, :cond_b
 
     if-eqz p1, :cond_b
@@ -2579,7 +2646,7 @@
     :cond_b
     const/4 v0, 0x0
 
-    .line 298
+    .line 301
     :goto_c
     return-object v0
 
@@ -2826,7 +2893,7 @@
 
     const/16 v2, 0x15
 
-    .line 299
+    .line 302
     if-eqz p2, :cond_106
 
     const-string v0, "1"
@@ -2836,10 +2903,10 @@
 
     move-object v0, v1
 
-    .line 298
+    .line 301
     goto/16 :goto_c
 
-    .line 299
+    .line 302
     :cond_106
     const-string v0, "0"
 
@@ -2852,7 +2919,7 @@
     .prologue
     const/high16 v0, 0x3f800000    # 1.0f
 
-    .line 271
+    .line 274
     cmpl-float v1, p0, v0
 
     if-ltz v1, :cond_d

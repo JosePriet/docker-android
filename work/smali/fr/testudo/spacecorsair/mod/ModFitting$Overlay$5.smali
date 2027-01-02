@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 599
+    .line 600
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$5;->this$0:Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .registers 4
 
     .prologue
-    .line 600
+    .line 601
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$5;->this$0:Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->act:Landroid/app/Activity;
