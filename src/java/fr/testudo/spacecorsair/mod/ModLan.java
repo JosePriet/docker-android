@@ -2002,7 +2002,7 @@ public final class ModLan {
                 for (Field f : dmgF) f.setFloat(p, f.getFloat(p) * k);
             }
             p.sender = from;
-            p.alterationSpecs = null;
+            p.alterationSpecs = ModGear.remoteTag(p, lastDecl);   // Hullcracker torpedoes keep their big-ship bonus on the host; every other shot: none
             p.poisonSource = null;
             p.removed = false;
             p.isPlayer = false;
@@ -2751,7 +2751,7 @@ public final class ModLan {
         // GPT check BH06: what the declared shield can absorb and regenerate during this round counts too
         ModLanCheck.Limits lmS = limits != null ? limits : undeclared();
         float secs = Math.max(0f, (System.currentTimeMillis() - roundAt) / 1000f);
-        boolean soaked = s != null && s.maxLife > 0 && roundDmg > 4.0f * s.maxLife + 2000f + lmS.shield + lmS.regen * secs;
+        boolean soaked = s != null && s.maxLife > 0 && roundDmg > 4.0f * s.maxLife + 2000f + (lmS.shield + lmS.regen * secs) * ModGear.declaredHold(lastDecl);   // late shields cut damage
         if (soaked) { flags++; ModDev.ev("lan", "duel round forced, dmg " + roundDmg); }
         if (s != null && (s.defeats > seenDefeats || soaked)) {   // the guest's hull hit its floor: host wins the round
             roundDmg = 0; roundAt = System.currentTimeMillis();
@@ -2861,9 +2861,8 @@ public final class ModLan {
      */
     static float duelFloor(PlayerShip ps, float amount) {
         if (!pvp || !connected || ps == null || amount <= 0 || !inBay()) return amount;
-        float sh = 0;
-        try { if (ps.shield != null) sh = Math.max(0f, ps.shield.currentValue); } catch (Throwable t) { ModFault.log("ModLan.duelFloor", t); sh = 0; }
-        float room = ps.life - 1.0f + sh;   // second check S6: what the shield would absorb does not lose the round
+        float room = ps.life - 1.0f;
+        try { room = ModGear.hitFor(ps.shield, room); } catch (Throwable t) { ModFault.log("ModLan.duelFloor", t); }   // second check S6: what the shield would absorb does not lose the round
         if (amount >= room) {
             lostRound = true;
             return Math.max(0f, room);

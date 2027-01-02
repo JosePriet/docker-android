@@ -931,8 +931,8 @@ public class ModQol {
             String n = t.name();
             for (String f : ModSpecs.FAMILY_NAMES) {
                 if (n.startsWith(f)) {
-                    if (n.startsWith("megatron")) return hint(ModLang.tr("Guardian-class cruisers carry this. Pilots who take them down sometimes come home with one."));
-                    return hint(ModLang.tr("Alien hulls sometimes carry this. The bigger the alien, the better the odds."));
+                    if (n.startsWith("megatron")) return hint(ModLang.tr("Only missions, shops and Guardian-class bosses give this."));
+                    return hint(ModLang.tr("Only missions, shops and alien bosses give this."));
                 }
             }
             String shop = ModSources.shop(n);

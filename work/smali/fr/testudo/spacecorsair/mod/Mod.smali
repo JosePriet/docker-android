@@ -191,7 +191,7 @@
 
     sput-object v0, Lfr/testudo/spacecorsair/mod/Mod;->hud:Lfr/testudo/spacecorsair/engine/Vector2;
 
-    .line 967
+    .line 969
     const-string v0, "<br><br><font color=\'#d21aff\'><b>SPECIAL SKILL</b></font><br>"
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -646,7 +646,7 @@
     .registers 3
 
     .prologue
-    .line 956
+    .line 958
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->name()Ljava/lang/String;
 
     move-result-object v0
@@ -655,7 +655,7 @@
 
     move-result-object v0
 
-    .line 957
+    .line 959
     const-string v1, "alienBeamLaser"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -666,11 +666,11 @@
 
     const-string v0, "Banshee Beam"
 
-    .line 964
+    .line 966
     :goto_12
     return-object v0
 
-    .line 958
+    .line 960
     :cond_13
     const-string v1, "regentBeamLaser"
 
@@ -684,7 +684,7 @@
 
     goto :goto_12
 
-    .line 959
+    .line 961
     :cond_1e
     const-string v1, "arwingBoltLaser"
 
@@ -698,7 +698,7 @@
 
     goto :goto_12
 
-    .line 960
+    .line 962
     :cond_29
     const-string v1, "megatronBattery"
 
@@ -712,7 +712,7 @@
 
     goto :goto_12
 
-    .line 961
+    .line 963
     :cond_34
     const-string v1, "megatronSalvo"
 
@@ -726,7 +726,7 @@
 
     goto :goto_12
 
-    .line 962
+    .line 964
     :cond_3f
     const-string v1, "regentHiveBay"
 
@@ -740,7 +740,7 @@
 
     goto :goto_12
 
-    .line 963
+    .line 965
     :cond_4a
     const-string v1, "megatronShip"
 
@@ -754,7 +754,7 @@
 
     goto :goto_12
 
-    .line 964
+    .line 966
     :cond_55
     const/4 v0, 0x0
 
@@ -1147,75 +1147,83 @@
     .registers 5
 
     .prologue
-    .line 981
+    .line 983
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModWeapons;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 982
+    .line 984
     if-eqz v1, :cond_7
 
-    .line 1005
+    .line 1009
     :cond_6
     :goto_6
     return-object v1
 
-    .line 983
-    :cond_7
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModRep;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 984
-    if-nez v1, :cond_6
-
     .line 985
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDev;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+    :cond_7
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v1
 
     .line 986
     if-nez v1, :cond_6
 
+    .line 987
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModRep;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 988
+    if-nez v1, :cond_6
+
     .line 989
-    :try_start_13
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDev;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 990
+    if-nez v1, :cond_6
+
+    .line 993
+    :try_start_19
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->classLine(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
-    :try_end_16
-    .catch Ljava/lang/Exception; {:try_start_13 .. :try_end_16} :catch_3c
+    :try_end_1c
+    .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_1c} :catch_42
 
     move-result-object v0
 
-    .line 993
-    :goto_17
+    .line 997
+    :goto_1d
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->descBody(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 994
-    if-nez v0, :cond_44
+    .line 998
+    if-nez v0, :cond_4a
 
-    .line 995
+    .line 999
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModQol;->source(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 996
+    .line 1000
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-eqz v0, :cond_6
 
-    .line 999
+    .line 1003
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    if-eqz v1, :cond_3f
+    if-eqz v1, :cond_45
 
     move-object v0, v1
 
-    :goto_2f
+    :goto_35
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -1230,38 +1238,38 @@
 
     goto :goto_6
 
-    .line 990
-    :catch_3c
+    .line 994
+    :catch_42
     move-exception v0
 
-    .line 991
+    .line 995
     const/4 v0, 0x0
 
-    goto :goto_17
+    goto :goto_1d
 
-    .line 999
-    :cond_3f
+    .line 1003
+    :cond_45
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->original(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v0
 
-    goto :goto_2f
+    goto :goto_35
 
-    .line 1001
-    :cond_44
-    if-nez v1, :cond_4c
+    .line 1005
+    :cond_4a
+    if-nez v1, :cond_52
 
-    .line 1002
+    .line 1006
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->desc(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 1003
-    if-eqz v1, :cond_66
+    .line 1007
+    if-eqz v1, :cond_6c
 
-    .line 1005
-    :cond_4c
-    :goto_4c
+    .line 1009
+    :cond_52
+    :goto_52
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1288,20 +1296,20 @@
 
     goto :goto_6
 
-    .line 1003
-    :cond_66
+    .line 1007
+    :cond_6c
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->original(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v1
 
-    goto :goto_4c
+    goto :goto_52
 .end method
 
 .method private static descBody(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
     .registers 3
 
     .prologue
-    .line 1009
+    .line 1013
     invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->name()Ljava/lang/String;
 
     move-result-object v0
@@ -1310,7 +1318,7 @@
 
     move-result-object v0
 
-    .line 1010
+    .line 1014
     const-string v1, "alienRat"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1319,7 +1327,7 @@
 
     if-eqz v1, :cond_36
 
-    .line 1011
+    .line 1015
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1356,11 +1364,11 @@
 
     move-result-object v0
 
-    .line 1071
+    .line 1075
     :goto_35
     return-object v0
 
-    .line 1013
+    .line 1017
     :cond_36
     const-string v1, "alienUfo"
 
@@ -1370,7 +1378,7 @@
 
     if-eqz v1, :cond_64
 
-    .line 1014
+    .line 1018
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1409,7 +1417,7 @@
 
     goto :goto_35
 
-    .line 1016
+    .line 1020
     :cond_64
     const-string v1, "alienBlatte"
 
@@ -1419,7 +1427,7 @@
 
     if-eqz v1, :cond_92
 
-    .line 1017
+    .line 1021
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1458,7 +1466,7 @@
 
     goto :goto_35
 
-    .line 1021
+    .line 1025
     :cond_92
     const-string v1, "policeShip"
 
@@ -1468,7 +1476,7 @@
 
     if-eqz v1, :cond_c1
 
-    .line 1022
+    .line 1026
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1507,7 +1515,7 @@
 
     goto/16 :goto_35
 
-    .line 1024
+    .line 1028
     :cond_c1
     const-string v1, "hullBreaker"
 
@@ -1517,7 +1525,7 @@
 
     if-eqz v1, :cond_f0
 
-    .line 1025
+    .line 1029
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1556,7 +1564,7 @@
 
     goto/16 :goto_35
 
-    .line 1027
+    .line 1031
     :cond_f0
     const-string v1, "corvette"
 
@@ -1566,7 +1574,7 @@
 
     if-eqz v1, :cond_11f
 
-    .line 1028
+    .line 1032
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1605,7 +1613,7 @@
 
     goto/16 :goto_35
 
-    .line 1030
+    .line 1034
     :cond_11f
     const-string v1, "alienBeamLaser"
 
@@ -1615,7 +1623,7 @@
 
     if-eqz v1, :cond_12f
 
-    .line 1031
+    .line 1035
     const-string v0, "Alien beam emitter salvaged from a Banshee UFO, the same weapon its pilots use against you.<br><br>It locks onto the closest enemy in front of your ship and fires short red beam pulses. Each pulse lands once per reload, never misses, but only reaches targets within short range (600).<br><br>Works on fixed-cannon and turret ships alike."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1624,7 +1632,7 @@
 
     goto/16 :goto_35
 
-    .line 1036
+    .line 1040
     :cond_12f
     const-string v1, "regentBeamLaser"
 
@@ -1634,7 +1642,7 @@
 
     if-eqz v1, :cond_13f
 
-    .line 1037
+    .line 1041
     const-string v0, "The purple venom beam of the Regent command ship.<br><br>Pulsed, auto-targeted and reaches twice as far as the Banshee Beam (1200). Each pulse can inject a long-lasting alien poison into the target.<br><br>Works on fixed-cannon and turret ships alike."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1643,7 +1651,7 @@
 
     goto/16 :goto_35
 
-    .line 1042
+    .line 1046
     :cond_13f
     const-string v1, "arwingBoltLaser"
 
@@ -1653,7 +1661,7 @@
 
     if-eqz v1, :cond_14f
 
-    .line 1043
+    .line 1047
     const-string v0, "The green plasma cannon of the Arwing interceptor.<br><br>Fires fast alien plasma bolts at a high rate. Lower damage per bolt than human lasers, but very quick reload."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1662,7 +1670,7 @@
 
     goto/16 :goto_35
 
-    .line 1046
+    .line 1050
     :cond_14f
     const-string v1, "megatronBattery"
 
@@ -1672,7 +1680,7 @@
 
     if-eqz v1, :cond_15f
 
-    .line 1047
+    .line 1051
     const-string v0, "Heavy turret battery taken from a SPARTAN Guardian-class cruiser.<br><br>Slow, hard-hitting and very fast shells. Best mounted on the three turrets of the Megatron."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1681,7 +1689,7 @@
 
     goto/16 :goto_35
 
-    .line 1050
+    .line 1054
     :cond_15f
     const-string v1, "megatronSalvo"
 
@@ -1691,7 +1699,7 @@
 
     if-eqz v1, :cond_16f
 
-    .line 1051
+    .line 1055
     const-string v0, "<b>A missile modification defines the characteristics of the missile you fire.</b><br><br>Heavy homing missile carried by Guardian-class cruisers. Huge payload and blast radius, slow to manoeuvre. Ships with two launch tubes fire a salvo of two."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1700,7 +1708,7 @@
 
     goto/16 :goto_35
 
-    .line 1055
+    .line 1059
     :cond_16f
     const-string v1, "regentHiveBay"
 
@@ -1710,7 +1718,7 @@
 
     if-eqz v1, :cond_17f
 
-    .line 1056
+    .line 1060
     const-string v0, "<b>Replaces your missiles with alien drones.</b><br><br>Each launch uses one missile from your hold and releases 1 Banshee UFO and 1 Arwing (at most one of each out at a time). Drones are always built at your current pilot level and kills made by drones count as yours.<br><br><b>Stance</b>: while drones are out and the bay is reloading (or full), tap the missile button to switch:<br><b>Defense</b> (default): drones stay within 900 of your ship and deal +25% damage.<br><b>Attack</b>: drones hunt anything within 2500 but deal 15% less damage.<br><br>Higher tiers make stronger, longer-lived drones and reload faster."
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModLang;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1719,7 +1727,7 @@
 
     goto/16 :goto_35
 
-    .line 1064
+    .line 1068
     :cond_17f
     const-string v1, "megatronShip"
 
@@ -1729,7 +1737,7 @@
 
     if-eqz v0, :cond_1b0
 
-    .line 1065
+    .line 1069
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1746,7 +1754,7 @@
 
     sget-object v1, Lfr/testudo/spacecorsair/mod/Mod;->SKILL:Ljava/lang/String;
 
-    .line 1067
+    .line 1071
     invoke-static {v1}, Lfr/testudo/spacecorsair/mod/ModLang;->re(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -1771,7 +1779,7 @@
 
     goto/16 :goto_35
 
-    .line 1071
+    .line 1075
     :cond_1b0
     const/4 v0, 0x0
 
@@ -2645,7 +2653,7 @@
     .registers 7
 
     .prologue
-    .line 947
+    .line 949
     sget-object v2, Lfr/testudo/spacecorsair/mod/ModSpecs;->FAMILY_NAMES:[Ljava/lang/String;
 
     array-length v3, v2
@@ -2659,7 +2667,7 @@
 
     aget-object v0, v2, v1
 
-    .line 948
+    .line 950
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v4
@@ -2697,11 +2705,11 @@
     :cond_2b
     move-object p0, v0
 
-    .line 952
+    .line 954
     :cond_2c
     return-object p0
 
-    .line 947
+    .line 949
     :cond_2d
     add-int/lit8 v0, v1, 0x1
 
@@ -3464,14 +3472,14 @@
 
     move-result-object v0
 
-    .line 933
+    .line 935
     :cond_a
     :goto_a
     return-object v0
 
     .line 921
     :cond_b
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModRep;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -3486,7 +3494,7 @@
 
     .line 923
     :cond_16
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDev;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModRep;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -3501,14 +3509,29 @@
 
     .line 925
     :cond_21
-    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModDev;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v0
 
     .line 926
+    if-eqz v0, :cond_2c
+
+    invoke-static {v0, p0}, Lfr/testudo/spacecorsair/mod/Mod;->withLevel(Ljava/lang/String;Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+
+    move-result-object v0
+
+    goto :goto_a
+
+    .line 927
+    :cond_2c
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModShips;->label(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 928
     if-nez v0, :cond_a
 
-    .line 929
+    .line 931
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/Mod;->baseLabel(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Ljava/lang/String;
 
     move-result-object v0
@@ -3517,7 +3540,7 @@
 
     move-result-object v0
 
-    .line 930
+    .line 932
     if-eqz v0, :cond_a
 
     const-string v1, "megatronShip"
@@ -3532,7 +3555,7 @@
 
     if-nez v1, :cond_a
 
-    .line 933
+    .line 935
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4661,7 +4684,7 @@
     .registers 3
 
     .prologue
-    .line 971
+    .line 973
     :try_start_0
     const-class v0, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;
 
@@ -4671,17 +4694,17 @@
 
     move-result-object v0
 
-    .line 972
+    .line 974
     const/4 v1, 0x1
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 973
+    .line 975
     invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
 
     move-result v0
 
-    .line 974
+    .line 976
     sget-object v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->INSTANCE:Lfr/testudo/spacecorsair/engine/ObjectRegistry;
 
     iget-object v1, v1, Lfr/testudo/spacecorsair/engine/ObjectRegistry;->game:Lfr/testudo/spacecorsair/game/Game;
@@ -4694,15 +4717,15 @@
 
     move-result-object v0
 
-    .line 976
+    .line 978
     :goto_1a
     return-object v0
 
-    .line 975
+    .line 977
     :catch_1b
     move-exception v0
 
-    .line 976
+    .line 978
     const-string v0, ""
 
     goto :goto_1a
@@ -6126,7 +6149,7 @@
     .registers 5
 
     .prologue
-    .line 939
+    .line 941
     :try_start_0
     invoke-virtual {p1}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->isEquipable()Z
 
@@ -6144,12 +6167,12 @@
 
     if-nez v0, :cond_11
 
-    .line 942
+    .line 944
     :cond_10
     :goto_10
     return-object p0
 
-    .line 940
+    .line 942
     :cond_11
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -6201,7 +6224,7 @@
 
     goto :goto_10
 
-    .line 941
+    .line 943
     :catch_42
     move-exception v0
 

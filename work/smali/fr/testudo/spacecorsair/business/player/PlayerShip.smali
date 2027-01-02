@@ -2348,9 +2348,9 @@
 
     iget v0, v0, Lfr/testudo/spacecorsair/business/player/Shield;->capacity:F
 
-    iget-object v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->boosterSpec:Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;
+    invoke-static {p0, p1, p2}, Lfr/testudo/spacecorsair/mod/ModGear;->boostUse(Lfr/testudo/spacecorsair/business/player/PlayerShip;J)F
 
-    iget v1, v1, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;->shieldConsumeBySecInPourc:F
+    move-result v1
 
     mul-float/2addr v0, v1
 
@@ -2665,7 +2665,7 @@
     :cond_1d
     iget-object v1, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shield:Lfr/testudo/spacecorsair/business/player/Shield;
 
-    invoke-virtual {v1, p1, p3}, Lfr/testudo/spacecorsair/business/player/Shield;->applyDamage(FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
+    invoke-static {v1, p1, p3}, Lfr/testudo/spacecorsair/mod/ModGear;->shieldHit(Lfr/testudo/spacecorsair/business/player/Shield;FLfr/testudo/spacecorsair/business/projectiles/Projectile;)F
 
     move-result v1
 

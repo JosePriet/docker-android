@@ -41,3 +41,4 @@ hooks66_helion 2026-12-07: PlayerShip.applyDamage -> ModHelion.playerDamage befo
 hooks68_ironclad 2026-12-07: Element.applyDamage -> ModIronclad.damage after ModResolute.enemyDamage, before ModScars.damage (v68 Ironclad armour: 75% of each hull hit to armour)
 hooks68b_ironclad_death 2026-12-08: PlayerShip.onDestroyed -> ModIronclad.playerDestroyed after the removed check (v68 Ironclad armour restored on death; ModCaps.tick never sees the dead frame)
 hooks97_achdmg 2026-12-25: Element.applyProjectileHit damage-achievement credit -> ModTitan.achDamage (doomsday shots credit at most the target's remaining hull; Astra v49 #4)
+hooks101_gear 2026-12-31: SpaceObjectType +67 constants 0x15a..0x19c (45 guns, 12 shields, 2 boosters, 2 warp drives, 6 missiles); PlayerShip.applyDamage shield step -> ModGear.shieldHit (late shields damage cut); PlayerShip.applyAcceleration booster use -> ModGear.boostUse (Afterglow)

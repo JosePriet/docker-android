@@ -26,7 +26,7 @@
     .registers 2
 
     .prologue
-    .line 610
+    .line 611
     iput-object p1, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$6;->this$0:Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,18 +42,18 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 612
+    .line 613
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$6;->this$0:Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;
 
     iget-object v0, v0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->act:Landroid/app/Activity;
 
     invoke-static {v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting;->setClassic(Landroid/content/Context;Z)V
 
-    .line 613
+    .line 614
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay$6;->this$0:Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;
 
     invoke-virtual {v0, v1}, Lfr/testudo/spacecorsair/mod/ModFitting$Overlay;->tick(Z)V
 
-    .line 614
+    .line 615
     return-void
 .end method

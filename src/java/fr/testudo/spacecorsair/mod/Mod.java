@@ -918,6 +918,8 @@ public class Mod {
     public static String label(SpaceObjectType t) {
         String wpn = ModWeapons.label(t);
         if (wpn != null) return withLevel(wpn, t);   // v44: mod gear gets the stock "Lev. N" suffix too
+        String gear = ModGear.label(t);
+        if (gear != null) return withLevel(gear, t);
         String secret = ModRep.label(t);
         if (secret != null) return withLevel(secret, t);
         String devName = ModDev.label(t);
@@ -980,6 +982,8 @@ public class Mod {
     public static String desc(SpaceObjectType t) {
         String wpn = ModWeapons.desc(t);
         if (wpn != null) return wpn;
+        String gear = ModGear.desc(t);
+        if (gear != null) return gear;
         String secret = ModRep.desc(t);
         if (secret != null) return secret;
         String dev = ModDev.desc(t);
