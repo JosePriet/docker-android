@@ -989,14 +989,97 @@
     return-void
 .end method
 
+.method static batch1(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)Z
+    .registers 11
+
+    .prologue
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    .line 139
+    invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->indexOf(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
+
+    move-result v0
+
+    if-ltz v0, :cond_a
+
+    move v0, v1
+
+    .line 142
+    :goto_9
+    return v0
+
+    .line 140
+    :cond_a
+    if-nez p0, :cond_1f
+
+    const/4 v0, 0x0
+
+    .line 141
+    :goto_d
+    sget-object v5, Lfr/testudo/spacecorsair/mod/ModWeapons;->XSPECS:[[Lfr/testudo/spacecorsair/business/loot/stuff/laser/LaserSpec;
+
+    array-length v6, v5
+
+    move v4, v2
+
+    :goto_11
+    if-ge v4, v6, :cond_2b
+
+    aget-object v7, v5, v4
+
+    array-length v8, v7
+
+    move v3, v2
+
+    :goto_17
+    if-ge v3, v8, :cond_27
+
+    aget-object v9, v7, v3
+
+    if-ne v9, v0, :cond_24
+
+    move v0, v1
+
+    goto :goto_9
+
+    .line 140
+    :cond_1f
+    invoke-virtual {p0}, Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;->getGearSpec()Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
+
+    move-result-object v0
+
+    goto :goto_d
+
+    .line 141
+    :cond_24
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_17
+
+    :cond_27
+    add-int/lit8 v3, v4, 0x1
+
+    move v4, v3
+
+    goto :goto_11
+
+    :cond_2b
+    move v0, v2
+
+    .line 142
+    goto :goto_9
+.end method
+
 .method public static boostUse(Lfr/testudo/spacecorsair/business/player/PlayerShip;J)F
     .registers 10
 
     .prologue
-    .line 204
+    .line 212
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->boosterSpec:Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;
 
-    .line 205
+    .line 213
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModGear;->SPECS:[Lfr/testudo/spacecorsair/business/loot/stuff/GearSpec;
 
     const/16 v2, 0xd
@@ -1012,17 +1095,17 @@
     :cond_e
     iget v0, v0, Lfr/testudo/spacecorsair/business/loot/stuff/booster/BoosterSpec;->shieldConsumeBySecInPourc:F
 
-    .line 209
+    .line 217
     :goto_10
     return v0
 
-    .line 206
+    .line 214
     :cond_11
     const-wide/16 v2, 0x0
 
     sput-wide v2, Lfr/testudo/spacecorsair/mod/ModGear;->idle:J
 
-    .line 207
+    .line 215
     sget-wide v2, Lfr/testudo/spacecorsair/mod/ModGear;->freeUsed:J
 
     const-wide/16 v4, 0x7d0
@@ -1035,7 +1118,7 @@
 
     goto :goto_10
 
-    .line 208
+    .line 216
     :cond_20
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModGear;->freeUsed:J
 
@@ -1049,7 +1132,7 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModGear;->freeUsed:J
 
-    .line 209
+    .line 217
     const/4 v0, 0x0
 
     goto :goto_10
@@ -1094,7 +1177,7 @@
     .registers 3
 
     .prologue
-    .line 214
+    .line 222
     if-eqz p0, :cond_6
 
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
@@ -1104,7 +1187,7 @@
     :cond_6
     const/4 v0, -0x1
 
-    .line 215
+    .line 223
     :goto_7
     if-ltz v0, :cond_11
 
@@ -1124,7 +1207,7 @@
     :goto_13
     return v0
 
-    .line 214
+    .line 222
     :cond_14
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;->shipSpec:Lfr/testudo/spacecorsair/business/loot/stuff/playerShip/PlayerShipSpec;
 
@@ -1134,7 +1217,7 @@
 
     goto :goto_7
 
-    .line 215
+    .line 223
     :cond_1b
     sget-object v1, Lfr/testudo/spacecorsair/mod/ModGear;->CLASS_MISSILE:[F
 
@@ -1147,12 +1230,12 @@
     .registers 3
 
     .prologue
-    .line 146
+    .line 154
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->shieldIndex(Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;)I
 
     move-result v0
 
-    .line 147
+    .line 155
     if-gez v0, :cond_8
 
     const/4 v0, 0x0
@@ -1190,12 +1273,12 @@
     .prologue
     const/high16 v1, 0x3f800000    # 1.0f
 
-    .line 188
+    .line 196
     if-nez p0, :cond_14
 
     const/4 v0, 0x0
 
-    .line 189
+    .line 197
     :goto_5
     instance-of v2, v0, Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;
 
@@ -1214,7 +1297,7 @@
     :goto_13
     return v0
 
-    .line 188
+    .line 196
     :cond_14
     iget-object v0, p0, Lfr/testudo/spacecorsair/mod/ModLanCheck$Decl;->shield:Ljava/lang/String;
 
@@ -1227,7 +1310,7 @@
     :cond_1b
     move v0, v1
 
-    .line 189
+    .line 197
     goto :goto_13
 .end method
 
@@ -1237,21 +1320,21 @@
     .prologue
     const/16 v2, 0xc
 
-    .line 268
+    .line 276
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->indexOf(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
     move-result v1
 
-    .line 269
+    .line 277
     if-gez v1, :cond_a
 
     const/4 v0, 0x0
 
-    .line 282
+    .line 290
     :goto_9
     return-object v0
 
-    .line 271
+    .line 279
     :cond_a
     const/4 v0, 0x3
 
@@ -1271,7 +1354,7 @@
 
     move-result-object v0
 
-    .line 272
+    .line 280
     invoke-static {}, Lfr/testudo/spacecorsair/mod/ModGear;->legendaryShield()Ljava/lang/String;
 
     move-result-object v2
@@ -1284,7 +1367,7 @@
 
     move-result-object v0
 
-    .line 282
+    .line 290
     :goto_28
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1326,7 +1409,7 @@
 
     goto :goto_9
 
-    .line 273
+    .line 281
     :cond_50
     const/4 v0, 0x6
 
@@ -1360,7 +1443,7 @@
 
     goto :goto_28
 
-    .line 274
+    .line 282
     :cond_6f
     const/16 v0, 0x9
 
@@ -1402,7 +1485,7 @@
 
     goto :goto_28
 
-    .line 275
+    .line 283
     :cond_97
     if-ge v1, v2, :cond_be
 
@@ -1442,7 +1525,7 @@
 
     goto/16 :goto_28
 
-    .line 276
+    .line 284
     :cond_be
     if-ne v1, v2, :cond_c8
 
@@ -1454,7 +1537,7 @@
 
     goto/16 :goto_28
 
-    .line 277
+    .line 285
     :cond_c8
     const/16 v0, 0xd
 
@@ -1468,7 +1551,7 @@
 
     goto/16 :goto_28
 
-    .line 278
+    .line 286
     :cond_d4
     const/16 v0, 0xe
 
@@ -1482,7 +1565,7 @@
 
     goto/16 :goto_28
 
-    .line 279
+    .line 287
     :cond_e0
     const/16 v0, 0xf
 
@@ -1496,7 +1579,7 @@
 
     goto/16 :goto_28
 
-    .line 280
+    .line 288
     :cond_ec
     const/16 v0, 0x13
 
@@ -1530,7 +1613,7 @@
 
     goto/16 :goto_28
 
-    .line 281
+    .line 289
     :cond_10d
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1599,14 +1682,14 @@
     .prologue
     const/high16 v3, 0x3f800000    # 1.0f
 
-    .line 181
+    .line 189
     if-nez p0, :cond_5
 
-    .line 183
+    .line 191
     :goto_4
     return p1
 
-    .line 182
+    .line 190
     :cond_5
     const/4 v0, 0x0
 
@@ -1632,7 +1715,7 @@
 
     move-result v1
 
-    .line 183
+    .line 191
     mul-float v2, v0, v1
 
     cmpg-float v2, p1, v2
@@ -1660,7 +1743,7 @@
     .registers 5
 
     .prologue
-    .line 242
+    .line 250
     instance-of v0, p2, Lfr/testudo/spacecorsair/business/projectiles/Missile;
 
     if-eqz v0, :cond_a
@@ -1671,7 +1754,7 @@
 
     if-eq v0, v1, :cond_b
 
-    .line 243
+    .line 251
     :cond_a
     :goto_a
     return p1
@@ -1696,7 +1779,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 174
+    .line 182
     if-eqz p0, :cond_7
 
     cmpg-float v0, p1, v1
@@ -1708,11 +1791,11 @@
 
     move-result v0
 
-    .line 176
+    .line 184
     :goto_b
     return v0
 
-    .line 175
+    .line 183
     :cond_c
     iget v0, p0, Lfr/testudo/spacecorsair/business/player/Shield;->currentValue:F
 
@@ -1736,7 +1819,7 @@
 
     move-result v0
 
-    .line 176
+    .line 184
     sub-float v1, p1, v0
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/Shield;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;
@@ -1756,12 +1839,12 @@
     .registers 2
 
     .prologue
-    .line 236
+    .line 244
     if-nez p0, :cond_5
 
     const/high16 v0, 0x3f000000    # 0.5f
 
-    .line 237
+    .line 245
     :goto_4
     return v0
 
@@ -1841,21 +1924,21 @@
     .registers 4
 
     .prologue
-    .line 254
+    .line 262
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->indexOf(Lfr/testudo/spacecorsair/business/loot/SpaceObjectType;)I
 
     move-result v1
 
-    .line 255
+    .line 263
     if-gez v1, :cond_8
 
     const/4 v0, 0x0
 
-    .line 263
+    .line 271
     :goto_7
     return-object v0
 
-    .line 256
+    .line 264
     :cond_8
     const/4 v0, 0x6
 
@@ -1901,7 +1984,7 @@
 
     goto :goto_15
 
-    .line 257
+    .line 265
     :cond_2f
     const/16 v0, 0xc
 
@@ -1951,11 +2034,11 @@
 
     goto :goto_42
 
-    .line 258
+    .line 266
     :cond_5c
     packed-switch v1, :pswitch_data_c0
 
-    .line 263
+    .line 271
     const/16 v0, 0x13
 
     if-ge v1, v0, :cond_a0
@@ -1990,7 +2073,7 @@
 
     goto :goto_7
 
-    .line 259
+    .line 267
     :pswitch_81
     const-string v0, "Slipstream"
 
@@ -2000,7 +2083,7 @@
 
     goto :goto_7
 
-    .line 260
+    .line 268
     :pswitch_88
     const-string v0, "Afterglow"
 
@@ -2010,7 +2093,7 @@
 
     goto/16 :goto_7
 
-    .line 261
+    .line 269
     :pswitch_90
     const-string v0, "Longstride"
 
@@ -2020,7 +2103,7 @@
 
     goto/16 :goto_7
 
-    .line 262
+    .line 270
     :pswitch_98
     const-string v0, "Farwake"
 
@@ -2030,7 +2113,7 @@
 
     goto/16 :goto_7
 
-    .line 263
+    .line 271
     :cond_a0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -2062,7 +2145,7 @@
 
     goto/16 :goto_7
 
-    .line 258
+    .line 266
     nop
 
     :pswitch_data_c0
@@ -2078,26 +2161,26 @@
     .registers 4
 
     .prologue
-    .line 220
+    .line 228
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->classMissile(Lfr/testudo/spacecorsair/business/player/PlayerShip;)F
 
     move-result v0
 
-    .line 221
+    .line 229
     iget v1, p1, Lfr/testudo/spacecorsair/business/projectiles/Missile;->damage:F
 
     mul-float/2addr v1, v0
 
     iput v1, p1, Lfr/testudo/spacecorsair/business/projectiles/Missile;->damage:F
 
-    .line 222
+    .line 230
     iget v1, p1, Lfr/testudo/spacecorsair/business/projectiles/Missile;->radiusDamage:F
 
     mul-float/2addr v0, v1
 
     iput v0, p1, Lfr/testudo/spacecorsair/business/projectiles/Missile;->radiusDamage:F
 
-    .line 223
+    .line 231
     return-void
 .end method
 
@@ -2105,12 +2188,12 @@
     .registers 3
 
     .prologue
-    .line 151
+    .line 159
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModGear;->shieldIndex(Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;)I
 
     move-result v0
 
-    .line 152
+    .line 160
     if-ltz v0, :cond_d
 
     const/4 v1, 0x6
@@ -2132,7 +2215,7 @@
     .registers 2
 
     .prologue
-    .line 286
+    .line 294
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2164,7 +2247,7 @@
     .registers 2
 
     .prologue
-    .line 290
+    .line 298
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2198,7 +2281,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 248
+    .line 256
     instance-of v1, p0, Lfr/testudo/spacecorsair/business/projectiles/Missile;
 
     if-eqz v1, :cond_b
@@ -2209,7 +2292,7 @@
 
     if-nez v1, :cond_c
 
-    .line 249
+    .line 257
     :cond_b
     :goto_b
     return-object v0
@@ -2238,14 +2321,14 @@
 
     const/4 v2, 0x0
 
-    .line 160
+    .line 168
     iget-object v0, p0, Lfr/testudo/spacecorsair/business/player/Shield;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;
 
     invoke-static {v0}, Lfr/testudo/spacecorsair/mod/ModGear;->cut(Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;)F
 
     move-result v0
 
-    .line 161
+    .line 169
     cmpg-float v1, v0, v2
 
     if-lez v1, :cond_17
@@ -2265,11 +2348,11 @@
 
     move-result v0
 
-    .line 164
+    .line 172
     :goto_1b
     return v0
 
-    .line 162
+    .line 170
     :cond_1c
     sub-float v1, v3, v0
 
@@ -2279,7 +2362,7 @@
 
     move-result v1
 
-    .line 163
+    .line 171
     invoke-static {v2, v1}, Ljava/lang/Math;->max(FF)F
 
     move-result v1
@@ -2292,7 +2375,7 @@
 
     move-result v0
 
-    .line 164
+    .line 172
     sub-float v1, p1, v0
 
     iget-object v2, p0, Lfr/testudo/spacecorsair/business/player/Shield;->spec:Lfr/testudo/spacecorsair/business/loot/stuff/shield/ShieldSpec;
@@ -2314,17 +2397,17 @@
     .prologue
     const/4 v1, -0x1
 
-    .line 139
+    .line 147
     if-nez p0, :cond_5
 
     move v0, v1
 
-    .line 141
+    .line 149
     :cond_4
     :goto_4
     return v0
 
-    .line 140
+    .line 148
     :cond_5
     const/4 v0, 0x0
 
@@ -2348,7 +2431,7 @@
     :cond_14
     move v0, v1
 
-    .line 141
+    .line 149
     goto :goto_4
 .end method
 
@@ -2358,7 +2441,7 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 169
+    .line 177
     if-eqz p0, :cond_7
 
     cmpg-float v1, p1, v0
@@ -2413,7 +2496,7 @@
     .prologue
     const/4 v1, -0x1
 
-    .line 227
+    .line 235
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModLan;->isProxy(Lfr/testudo/spacecorsair/business/Element;)Z
 
     move-result v0
@@ -2426,11 +2509,11 @@
 
     move-result v0
 
-    .line 232
+    .line 240
     :goto_d
     return v0
 
-    .line 228
+    .line 236
     :cond_e
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/player/PlayerShip;
 
@@ -2459,7 +2542,7 @@
 
     goto :goto_d
 
-    .line 229
+    .line 237
     :cond_24
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModCapitals;->cap(Ljava/lang/Object;)Lfr/testudo/spacecorsair/mod/ModCapitals$Cap;
 
@@ -2478,7 +2561,7 @@
 
     goto :goto_d
 
-    .line 230
+    .line 238
     :cond_32
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModPolice;->isPolice(Lfr/testudo/spacecorsair/business/Element;)Z
 
@@ -2492,7 +2575,7 @@
 
     goto :goto_d
 
-    .line 231
+    .line 239
     :cond_3d
     instance-of v0, p0, Lfr/testudo/spacecorsair/business/ennemis/Ennemis;
 
@@ -2506,7 +2589,7 @@
 
     move-result v1
 
-    .line 232
+    .line 240
     :cond_48
     invoke-static {p0}, Lfr/testudo/spacecorsair/mod/ModBoss;->isBoss(Lfr/testudo/spacecorsair/business/Element;)Z
 
@@ -2532,7 +2615,7 @@
     .prologue
     const-wide/16 v4, 0x0
 
-    .line 197
+    .line 205
     cmp-long v0, p0, v4
 
     if-lez v0, :cond_c
@@ -2543,12 +2626,12 @@
 
     if-gtz v0, :cond_d
 
-    .line 200
+    .line 208
     :cond_c
     :goto_c
     return-void
 
-    .line 198
+    .line 206
     :cond_d
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModGear;->idle:J
 
@@ -2556,7 +2639,7 @@
 
     sput-wide v0, Lfr/testudo/spacecorsair/mod/ModGear;->idle:J
 
-    .line 199
+    .line 207
     sget-wide v0, Lfr/testudo/spacecorsair/mod/ModGear;->idle:J
 
     const-wide/16 v2, 0xbb8
